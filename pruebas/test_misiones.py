@@ -249,7 +249,15 @@ def test_todas_las_misiones(robot):
         robot.saltar_dialogos()
     # Una partida solo recorre una rama de cada decisión: las misiones de las otras ramas no le salen nunca.
     otras_ramas = [m["id"] for m in p.datos["misiones"] if (m.get("si_clave") or m.get("si_cruce")) and not p.cumple_decision(m)]
-    faltan = [m["id"] for m in p.datos["misiones"] if m["id"] not in p.completadas and not m.get("adultos") and m["id"] not in otras_ramas]
+    # La historia de Marli (1.8.7) empieza con un sueño y lleva escenas propias que esta partida automática no juega: la juega
+    # entera, con sus menús, test_227_historia_desaparecidos
+    import json as _json
+    import os as _os
+    from juego import rutas as _rutas
+    with open(_os.path.join(_rutas.DATOS, "misiones_marli.json"), encoding="utf-8") as f:
+        de_marli = {m["id"] for m in _json.load(f)["misiones"]}
+    faltan = [m["id"] for m in p.datos["misiones"] if m["id"] not in p.completadas and not m.get("adultos") and m["id"] not in otras_ramas
+              and m["id"] not in de_marli]
     assert not faltan, f"faltan: {faltan}"
     import json
     import os
@@ -261,7 +269,7 @@ def test_todas_las_misiones(robot):
         de_new_calder = {m["id"] for m in json.load(f)["misiones"]}
     otras_nc = [i for i in otras_ramas if i in de_new_calder]
     assert len(otras_nc) == 15 and {"nc_bando", "nc_libro"} <= set(p.decisiones)   # New Calder (1.8.3): dos de sus tres ramas, de cinco misiones, y cinco de sus seis finales
-    assert len(p.completadas) == total - len(otras_ramas) and len(otras_ramas) - len(otras_rv) - len(otras_nc) == 11          # seis de las encrucijadas, dos de los tres finales cruzados, una de las dos ramas del buen camino y dos de los tres finales de La urna (1.8.3)
+    assert len(p.completadas) == total - len(otras_ramas) - len(de_marli) and len(otras_ramas) - len(otras_rv) - len(otras_nc) == 11          # seis de las encrucijadas, dos de los tres finales cruzados, una de las dos ramas del buen camino y dos de los tres finales de La urna (1.8.3)
     assert len(otras_rv) == 14 and {"rv_bando", "rv_carta"} <= set(p.decisiones)     # Rocaviva (1.8.1): dos de sus tres bandos, de cinco misiones, y cuatro de sus cinco finales
     assert set(p.decisiones) >= {"concejal", "cooperativa", "trono", "oc_nombre", "_final"}          # ha pasado por las cuatro encrucijadas
     assert set(p.decisiones) >= {"cartera", "proteccion", "mordida", "_final_honrado"}               # y por el buen camino, hasta uno de sus finales

@@ -26955,5 +26955,6 @@
   "Para las marcas de género de este papel, [rol:o|a], y, si protagoniza la escena, para las de siempre, [o|a]. Sin valor, el del personaje o la persona de los que sale, o en masculino.": "Для пометок пола этой роли, [rol:ый|ая], а если она в центре сцены — и для обычных, [ый|ая]. Без значения: пол персонажа или человека, от которого она происходит, или мужской род.",
   "Ermita de la Cumbre": "Часовня на вершине",
   "Mesón de la Trucha": "Трактир «Форель»",
-  "Poza del Río Frío": "Заводь реки Фрио"
+  "Poza del Río Frío": "Заводь реки Фрио",
+  "{pareja}, {ex}, {hijo}, {decision} (lo último que decidiste en una historia) y {nombre}; [o|a] cambia con tu protagonista": "{pareja}, {ex}, {hijo}, {decision} (последнее решение в истории) и {nombre}; [ый|ая] меняется по полу героя"
 }
