@@ -125,7 +125,7 @@ class HistoriaMas(Subsistema):
                 e[k] = max(0, min(100, int(e.get(k, 0)) + int(v)))
             return e
         if p.j.pareja:
-            out.append((p.j.pareja, tr("tu pareja"), ejes("pareja", {"confianza": 70, "carino": 80, "respeto": 60, "miedo": 5, "deuda": 10})))
+            out.append((p.nombre_social(p.j.pareja, tr("Sin nombre")), tr("tu pareja"), ejes("pareja", {"confianza": 70, "carino": 80, "respeto": 60, "miedo": 5, "deuda": 10})))
         try:
             for x in p.sis.familia_prota.miembros():
                 c = int(p.sis.familia_prota.reg(x).get("carino", 60))
@@ -153,8 +153,7 @@ class HistoriaMas(Subsistema):
         except AttributeError:
             pass
         if p.j.pareja:
-            pers = p.persona_social(p.j.pareja) if hasattr(p, "persona_social") else None
-            lineas.append(tr("{n}: tu pareja").format(n=pers["nombre"] if pers else p.j.pareja))
+            lineas.append(tr("{n}: tu pareja").format(n=p.nombre_social(p.j.pareja, tr("Sin nombre"))))
         for h in (p.j.familia or {}).get("hijos", []) if isinstance(p.j.familia, dict) else []:
             if isinstance(h, dict) and h.get("nombre"):
                 if h.get("tutela"):                              # un hermano o un sobrino a tu cargo (familia_prota.al_relevo)

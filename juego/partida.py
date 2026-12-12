@@ -10,7 +10,7 @@ from . import genero, gente, registro
 from . import mundo as M
 from .combate import Combate
 from .conduccion import Conduccion
-from .adultos import Adultos
+from .adultos import Adultos, reparar_contacto
 from .azar import Azar
 from .entidades import Jugador, Objeto, Persona, Vehiculo
 from .extras import Extras
@@ -718,8 +718,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
                 r.setdefault("dia_invitacion", -999)
                 if r.get("invitacion") is not None and not isinstance(r["invitacion"], dict):
                     r.pop("invitacion")
-                if r.get("contacto") is not None and not (isinstance(r["contacto"], dict) and r["contacto"].get("id")):
-                    r.pop("contacto")
+                reparar_contacto(r)                              # sus datos rotos fuera, y su nombre en la relación (adultos.py)
         genero.poner(self.j.genero)
         if self.j.personaje == "propio":
             registro.ocultar(self.j.nombre)
