@@ -3,15 +3,19 @@ el precio de la protección», con sus subopciones (lo que pesan las consecuenci
 
 Cada barrio tuyo te paga cada medianoche su tributo (extras3.ingresos_territorios) y, si alguno de los tuyos cobra allí
 protección (banda_propia.py), deja más dinero en la caja. Desde el móvil, en Territorios, «El precio de la protección»,
-pones tú lo que se cobra: para todos tus barrios a la vez o barrio por barrio, baja, normal, alta o abusiva, o una
-cantidad exacta de euros por noche. Y cada precio trae lo suyo:
+pones tú lo que se cobra: para todos tus barrios a la vez o barrio por barrio, sin cobrar, contratos voluntarios, baja,
+normal, alta o abusiva, o una cantidad exacta de euros por noche. Y cada precio trae lo suyo:
+
+- Sin cobrar o con contratos voluntarios: el barrio te ayuda (te avisa de la policía, te esconde, te pasa información) y
+  nadie habla con la prensa, pero a los tuyos les llega poco o nada y se desaniman (proteccion_vecinos.py).
 
 - Barato: los vecinos te lo agradecen (la lealtad del barrio sube un poco cada día), pero a los tuyos les toca menos
   (cobran menos de comisión) y se van enfriando con la banda.
 - Caro: los vecinos se quejan y su lealtad baja (reconquista.py: un barrio poco leal cae antes), algún comercio cierra
   (el barrio da menos hasta que reabre) o te denuncia (una multa, o detienen a quien cobra allí), otra banda puede
   aliarse con los vecinos para quitártelo, y con el precio abusivo y el barrio harto, los vecinos se organizan: si no lo
-  bajas antes de la medianoche siguiente, hay revuelta y el barrio deja de ser tuyo.
+  bajas antes de la medianoche siguiente, hay revuelta y el barrio deja de ser tuyo. Y cuanto más cobras, más fácil es que
+  un comerciante lo cuente en la prensa: pierdes fama y el barrio vende menos unos días (proteccion_vecinos.py).
 
 Igual para protagonistas hombres y mujeres. Solo sin conexión: en un servidor los barrios los lleva el servidor. Los
 números, las frases y los precios están en data/datos/foro_banda.json (secciones proteccion_barrios y
@@ -52,17 +56,24 @@ AJ = Ajustes("proteccion_barrios", {
          "alianza_lealtad_resta", "rep_revuelta", "banda_todos_pct"))
 
 # Los precios, de más barato a más caro (los datos: niveles_proteccion). pct: lo que se cobra respecto al de siempre;
-# barrio: lealtad del barrio por día; banda: lealtad por día de los tuyos; queja, cierre, denuncia, alianza y revuelta:
-# probabilidad por ciento cada medianoche, en cada barrio con ese precio.
+# barrio: lealtad del barrio por día; banda: lealtad por día de los tuyos; queja, cierre, denuncia, alianza, revuelta, periodico
+# (un comerciante habla con la prensa) y ayuda (los vecinos te echan una mano, proteccion_vecinos.py): probabilidad por
+# ciento cada medianoche, en cada barrio con ese precio.
 _NIVELES_SERIE = [
+    {"id": "nada", "nombre": tr("sin cobrar"), "pct": 0, "barrio": 2.0, "banda": -2.0, "queja": 0, "cierre": 0, "denuncia": 0, "alianza": 0, "revuelta": 0,
+     "periodico": 0, "ayuda": 18,
+     "desc": tr("No cobras nada: el barrio te quiere y te ayuda (te avisa de la policía, te esconde y te pasa información), pero a los tuyos no les llega nada y se desaniman.")},
+    {"id": "voluntaria", "nombre": tr("contratos voluntarios"), "pct": 45, "barrio": 1.0, "banda": -1.0, "queja": 0, "cierre": 0, "denuncia": 0, "alianza": 0,
+     "revuelta": 0, "periodico": 0, "ayuda": 8,
+     "desc": tr("Solo pagan los comerciantes que quieren, menos y por gusto, a cambio de que cuidéis la calle: nadie se queja ni habla con la prensa, y el barrio te echa una mano de vez en cuando.")},
     {"id": "baja", "nombre": tr("baja"), "pct": 60, "barrio": 1.0, "banda": -1.0, "queja": 0, "cierre": 0, "denuncia": 0, "alianza": 0, "revuelta": 0,
-     "desc": tr("Cobras poco: los vecinos te aprecian y su lealtad sube, pero a los tuyos les toca menos y se enfrían.")},
+     "periodico": 1, "ayuda": 3, "desc": tr("Cobras poco: los vecinos te aprecian y su lealtad sube, pero a los tuyos les toca menos y se enfrían.")},
     {"id": "normal", "nombre": tr("normal"), "pct": 100, "barrio": 0, "banda": 0, "queja": 0, "cierre": 0, "denuncia": 0, "alianza": 0, "revuelta": 0,
-     "desc": tr("Lo de siempre: nadie se queja y nadie da las gracias.")},
+     "periodico": 3, "ayuda": 0, "desc": tr("Lo de siempre: nadie se queja y nadie da las gracias.")},
     {"id": "alta", "nombre": tr("alta"), "pct": 140, "barrio": -1.5, "banda": 0.5, "queja": 20, "cierre": 5, "denuncia": 4, "alianza": 3, "revuelta": 0,
-     "desc": tr("Cobras más: los vecinos se quejan y se enfrían, y algún comercio puede cerrar o denunciarte.")},
+     "periodico": 8, "ayuda": 0, "desc": tr("Cobras más: los vecinos se quejan y se enfrían, y algún comercio puede cerrar o denunciarte.")},
     {"id": "abusiva", "nombre": tr("abusiva"), "pct": 200, "barrio": -4.0, "banda": 1.0, "queja": 55, "cierre": 14, "denuncia": 10, "alianza": 10, "revuelta": 25,
-     "desc": tr("Un abuso: el barrio se harta deprisa, cierran comercios, llueven denuncias, otra banda puede aliarse con los vecinos y, si el barrio ya no te quiere, hay revuelta.")},
+     "periodico": 15, "ayuda": 0, "desc": tr("Un abuso: el barrio se harta deprisa, cierran comercios, llueven denuncias, otra banda puede aliarse con los vecinos y, si el barrio ya no te quiere, hay revuelta.")},
 ]
 NIVELES = []
 CONSECUENCIAS = ("normales", "suaves", "duras", "ninguna")
@@ -74,12 +85,12 @@ def configurar(datos):
         if not isinstance(d, dict) or not d.get("id") or not d.get("nombre"):
             continue
         n = {"id": str(d["id"]), "nombre": str(d["nombre"]), "desc": str(d.get("desc") or "")}
-        for k in ("pct", "barrio", "banda", "queja", "cierre", "denuncia", "alianza", "revuelta"):
+        for k in ("pct", "barrio", "banda", "queja", "cierre", "denuncia", "alianza", "revuelta", "periodico", "ayuda"):
             try:
                 n[k] = float(d.get(k, 0) or 0)
             except (TypeError, ValueError):
                 n[k] = 0.0
-        n["pct"] = max(1.0, n["pct"])
+        n["pct"] = max(0.0, n["pct"])                     # cero: no se cobra (los vecinos te ayudan, proteccion_vecinos.py)
         NIVELES.append(n)
     if not NIVELES:
         NIVELES.extend(dict(x) for x in _NIVELES_SERIE)
@@ -165,7 +176,8 @@ class ProteccionBarrios:
         if not activo(self):
             return 1.0
         cerrados = int((self.prot()["barrios"].get(bid) or {}).get("cerrados", 0) or 0)
-        return self.prot_pct(bid) / 100.0 * max(0.0, 1.0 - cerrados * AJ("cierre_pct") / 100.0)
+        return (self.prot_pct(bid) / 100.0 * max(0.0, 1.0 - cerrados * AJ("cierre_pct") / 100.0)
+                * self.sis.proteccion_vecinos.factor(bid))      # con la prensa hablando de lo que cobras, se vende menos
 
     def prot_tributo(self, bid):
         """Lo que te paga ese barrio cada medianoche."""
@@ -250,6 +262,7 @@ class ProteccionBarrios:
             # una denuncia
             if azar.random() * 100 < n["denuncia"] * k:
                 avisos.append(self._prot_denuncia(bid, barrio, azar))
+            avisos += self.sis.proteccion_vecinos.al_dia_barrio(bid, barrio, n, k, azar)      # la prensa, o la ayuda de los vecinos
             # otra banda se alía con los vecinos
             if lealtad < AJ("alianza_lealtad") and azar.random() * 100 < n["alianza"] * k:
                 t = self._prot_alianza(bid, barrio, azar)
@@ -345,6 +358,8 @@ class ProteccionBarrios:
         partes.append(tr("lealtad del barrio, {n} de 100").format(n=int(self.prot_lealtad(bid)["lealtad"])))
         if int(st.get("cerrados", 0) or 0):
             partes.append(tr("{n} comercios cerrados").format(n=int(st["cerrados"])))
+        if self.sis.proteccion_vecinos.factor(bid) < 1.0:
+            partes.append(tr("la prensa habla de lo que cobras y sus negocios venden menos"))
         if int(st.get("revuelta", 0) or 0):
             partes.append(tr("los vecinos preparan una revuelta para esta medianoche: baja el precio"))
         return ". ".join(partes)
@@ -438,7 +453,8 @@ def como_funciona(p):
     lineas += [tr("Lo que cobran los tuyos por protección en un barrio también sube o baja con su precio."),
                tr("Cada comercio que cierra quita un {pct} por ciento a lo que da el barrio; con un precio normal o barato, vuelven a abrir poco a poco.").format(pct=AJ.entero("cierre_pct")),
                tr("Con el precio abusivo y la lealtad del barrio por debajo de {n}, los vecinos se organizan: si no bajas el precio antes de la medianoche siguiente, pierdes el barrio.").format(n=AJ.entero("revuelta_lealtad")),
-               tr("En Opciones, La calle, eliges lo que pesan las consecuencias y si hay revueltas.")]
+               *p.sis.proteccion_vecinos.explicacion(),
+               tr("En Opciones, La calle, eliges lo que pesan las consecuencias, si hay revueltas, si los comerciantes hablan con la prensa y si los barrios que no pagan te ayudan.")]
     ops = [Opcion(t, ayuda=tr("Una parte de la explicación.")) for t in lineas]
     m = Menu(app, tr("Cómo funciona el precio de la protección"), ops)
     app.abrir(m)

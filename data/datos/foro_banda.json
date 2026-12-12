@@ -65,6 +65,36 @@
   ],
   "niveles_proteccion": [
     {
+      "id": "nada",
+      "nombre": "sin cobrar",
+      "pct": 0,
+      "barrio": 2.0,
+      "banda": -2.0,
+      "queja": 0,
+      "cierre": 0,
+      "denuncia": 0,
+      "alianza": 0,
+      "revuelta": 0,
+      "periodico": 0,
+      "ayuda": 18,
+      "desc": "No cobras nada: el barrio te quiere y te ayuda (te avisa de la policía, te esconde y te pasa información), pero a los tuyos no les llega nada y se desaniman."
+    },
+    {
+      "id": "voluntaria",
+      "nombre": "contratos voluntarios",
+      "pct": 45,
+      "barrio": 1.0,
+      "banda": -1.0,
+      "queja": 0,
+      "cierre": 0,
+      "denuncia": 0,
+      "alianza": 0,
+      "revuelta": 0,
+      "periodico": 0,
+      "ayuda": 8,
+      "desc": "Solo pagan los comerciantes que quieren, menos y por gusto, a cambio de que cuidéis la calle: nadie se queja ni habla con la prensa, y el barrio te echa una mano de vez en cuando."
+    },
+    {
       "id": "baja",
       "nombre": "baja",
       "pct": 60,
@@ -75,6 +105,8 @@
       "denuncia": 0,
       "alianza": 0,
       "revuelta": 0,
+      "periodico": 1,
+      "ayuda": 3,
       "desc": "Cobras poco: los vecinos te aprecian y su lealtad sube, pero a los tuyos les toca menos y se enfrían."
     },
     {
@@ -88,6 +120,8 @@
       "denuncia": 0,
       "alianza": 0,
       "revuelta": 0,
+      "periodico": 3,
+      "ayuda": 0,
       "desc": "Lo de siempre: nadie se queja y nadie da las gracias."
     },
     {
@@ -101,6 +135,8 @@
       "denuncia": 4,
       "alianza": 3,
       "revuelta": 0,
+      "periodico": 8,
+      "ayuda": 0,
       "desc": "Cobras más: los vecinos se quejan y se enfrían, y algún comercio puede cerrar o denunciarte."
     },
     {
@@ -114,6 +150,8 @@
       "denuncia": 10,
       "alianza": 10,
       "revuelta": 25,
+      "periodico": 15,
+      "ayuda": 0,
       "desc": "Un abuso: el barrio se harta deprisa, cierran comercios, llueven denuncias, otra banda puede aliarse con los vecinos y, si el barrio ya no te quiere, hay revuelta."
     }
   ],
@@ -889,6 +927,242 @@
       "frases_denuncia_falsa": [
         "{companero} te ha denunciado ante asuntos internos con pruebas falsas: te abren expediente."
       ]
+    }
+  ],
+  "proteccion_vecinos": [
+    {
+      "id": "general",
+      "prensa_rep": 2,
+      "prensa_ciudadania": 2,
+      "prensa_dias": 3,
+      "prensa_pct": 20,
+      "aviso_puntos": 3,
+      "info_dias": 4,
+      "chivatazo_dias": 3,
+      "esconde_pct": 35,
+      "esconde_cada": 90,
+      "esconde_lealtad": 40,
+      "frases_prensa": [
+        "Un comerciante de {barrio} ha contado en el periódico lo que le cobras. Con tanto miedo en la calle, los negocios del barrio venden menos unos días, y tu nombre queda feo.",
+        "Sale en la prensa: los tenderos de {barrio} denuncian que pagan protección. La gente compra menos allí estos días, y se habla mal de ti."
+      ],
+      "frases_aviso": [
+        "Los vecinos de {barrio} te avisan: la policía prepara un operativo por la zona. Hoy los tuyos irán con más cuidado.",
+        "Una vecina de {barrio} te llama en voz baja: esta noche hay controles de la policía. Lo saben los tuyos."
+      ],
+      "frases_aviso_busqueda": [
+        "Cambias tus rutas y tu pista se enfría."
+      ],
+      "frases_info": [
+        "Una vecina de {barrio} te cuenta que los de {banda} rondan el barrio. Si preparan algo contra ti, lo sabrás antes.",
+        "En {barrio} te dicen por dónde se mueven los de {banda} estos días. Ya no te pillarán por sorpresa."
+      ],
+      "frases_chivatazo": [
+        "Un tendero de {barrio} te pasa un chivatazo: los de {banda} guardan su recaudación en un sitio sin vigilancia. Si mandas a alguien a robarles estos días, lo tendrá más fácil."
+      ],
+      "frases_esconde": [
+        "Un vecino de {barrio} te abre su portal sin decir nada: esperas dentro hasta que pasa la policía.",
+        "En {barrio} una vecina te mete en su tienda y baja la persiana. La policía pasa de largo."
+      ]
+    }
+  ],
+  "banda_encargos": [
+    {
+      "id": "general",
+      "exp_por_dificultad": 3,
+      "falta_pct": 7,
+      "exp_bono": 2,
+      "exp_bono_max": 20,
+      "atributo_peso": 40,
+      "exp_fallo": 1,
+      "exp_oficio": 5,
+      "exp_veterano": 12,
+      "merito": 2,
+      "lealtad_exito": 2,
+      "desanimo_lealtad": 35,
+      "desanimo_pct": 15,
+      "cansancio_veces": 3,
+      "cansancio_pct": 8,
+      "ventana_dias": 7,
+      "desplazado_min": 4,
+      "desplazado_lealtad": 2,
+      "desplazado_aviso_pct": 35,
+      "delata_lealtad": 40,
+      "delata_pct": 50,
+      "delata_novato_pct": 25,
+      "baja_dias": 3,
+      "riesgo_bajo_pct": 50,
+      "riesgo_alto_pct": 160,
+      "rival_rep": 10,
+      "avisado_pct": 50,
+      "chivatazo_pct": 20,
+      "fuera_max": 6,
+      "prob_min": 5,
+      "prob_max": 95,
+      "frases_sale": [
+        "{n} sale a {encargo}. Volverá en unas {horas} horas.",
+        "{n} coge la chaqueta y se va a {encargo}. En unas {horas} horas sabrás cómo ha ido."
+      ],
+      "frases_exito": [
+        "{n} vuelve de {encargo}: ha salido bien. {euros} a la caja de la banda.",
+        "Buen trabajo de {n}: {encargo} ha salido redondo, y deja {euros} en la caja."
+      ],
+      "frases_exito_fachada": [
+        "{n} vuelve de {encargo} con {euros}, limpios y con su factura. Nadie hace preguntas."
+      ],
+      "frases_exito_rival": [
+        "{n} ha dado el golpe a los de {banda}: {euros} a la caja. No les va a hacer ninguna gracia.",
+        "Los de {banda} se han quedado sin su recaudación: {n} vuelve con {euros} para la caja."
+      ],
+      "frases_fallo": [
+        "{n} vuelve de {encargo} con las manos vacías: no ha salido.",
+        "{encargo} se ha torcido: {n} vuelve sin nada, pero entero."
+      ],
+      "frases_herido": [
+        "{n} vuelve herid{o} de {encargo}: unos días de baja.",
+        "A {n} le han dado en {encargo}. Vuelve como puede; estará unos días de baja."
+      ],
+      "frases_muere": [
+        "{n} no vuelve de {encargo}. Te lo cuentan los demás, en voz baja.",
+        "{encargo} ha salido fatal: {n} no ha vuelto."
+      ],
+      "frases_detenido": [
+        "Han detenido a {n} en {encargo}.",
+        "{n} ha caído en {encargo}: se l{o} han llevado detenid{o}."
+      ],
+      "frases_delata": [
+        "{n} no ha aguantado el interrogatorio: ha dado tu nombre. La policía te busca.",
+        "{n} ha cantado para salvarse: la policía ya sabe quién manda en tu banda."
+      ],
+      "frases_calla": [
+        "{n} no ha abierto la boca en comisaría. De esa gente queda poca."
+      ],
+      "frases_desplazado": [
+        "{n} se siente desplazad{o}: «Siempre mandas a los mismos. ¿Yo para qué estoy?»",
+        "Te llega que {n} anda quejándose: los encargos son siempre para los mismos, y se le van las ganas."
+      ]
+    }
+  ],
+  "encargos_banda": [
+    {
+      "id": "fachada",
+      "nombre": "un trabajo de fachada",
+      "dificultad": 1,
+      "horas": 6,
+      "euros_min": 120,
+      "euros_max": 260,
+      "atributo": "nervios",
+      "exito": 95,
+      "detencion": 0,
+      "herido": 2,
+      "muere": 0,
+      "busqueda": 0,
+      "antecedente": 0,
+      "fama": 0,
+      "exp": 1,
+      "rival": false,
+      "fachada": true,
+      "desc": "Descargar en el mercado, de portero en un local o una mudanza: poco dinero, limpio y con factura. Nadie hace preguntas, y es buena escuela para los nuevos."
+    },
+    {
+      "id": "recado",
+      "nombre": "llevar un paquete al otro lado de la ciudad",
+      "dificultad": 1,
+      "horas": 3,
+      "euros_min": 150,
+      "euros_max": 400,
+      "atributo": "conduccion",
+      "exito": 85,
+      "detencion": 5,
+      "herido": 3,
+      "muere": 0,
+      "busqueda": 1,
+      "antecedente": 1,
+      "fama": 0,
+      "exp": 1,
+      "rival": false,
+      "fachada": false,
+      "desc": "Sin preguntar qué lleva. Poco riesgo, si no le para la policía por el camino."
+    },
+    {
+      "id": "deuda",
+      "nombre": "cobrar una deuda grande",
+      "dificultad": 2,
+      "horas": 4,
+      "euros_min": 400,
+      "euros_max": 1000,
+      "atributo": "nervios",
+      "exito": 70,
+      "detencion": 8,
+      "herido": 12,
+      "muere": 0,
+      "busqueda": 1,
+      "antecedente": 1,
+      "fama": 0.5,
+      "exp": 2,
+      "rival": false,
+      "fachada": false,
+      "desc": "Un prestamista que se resiste a pagar. Hay que saber apretar sin que se líe."
+    },
+    {
+      "id": "rival",
+      "nombre": "robar a una banda rival",
+      "dificultad": 3,
+      "horas": 8,
+      "euros_min": 700,
+      "euros_max": 2600,
+      "atributo": "punteria",
+      "exito": 55,
+      "detencion": 6,
+      "herido": 25,
+      "muere": 6,
+      "busqueda": 1,
+      "antecedente": 1,
+      "fama": 1.5,
+      "exp": 3,
+      "rival": true,
+      "fachada": false,
+      "desc": "Su alijo, su recaudación o su furgoneta, en vez de apretar a los vecinos. Si sale bien, esa banda te odia un poco más; si sale mal, vuelve herido o no vuelve."
+    },
+    {
+      "id": "almacen",
+      "nombre": "vaciar un almacén del puerto de noche",
+      "dificultad": 3,
+      "horas": 10,
+      "euros_min": 900,
+      "euros_max": 3200,
+      "atributo": "conduccion",
+      "exito": 50,
+      "detencion": 16,
+      "herido": 8,
+      "muere": 2,
+      "busqueda": 2,
+      "antecedente": 2,
+      "fama": 1,
+      "exp": 3,
+      "rival": false,
+      "fachada": false,
+      "desc": "Cargar una furgoneta y salir antes de que pase el vigilante. Hay que conducir bien."
+    },
+    {
+      "id": "furgon",
+      "nombre": "asaltar un furgón de recaudación",
+      "dificultad": 5,
+      "horas": 12,
+      "euros_min": 4000,
+      "euros_max": 10000,
+      "atributo": "punteria",
+      "exito": 30,
+      "detencion": 25,
+      "herido": 25,
+      "muere": 8,
+      "busqueda": 3,
+      "antecedente": 3,
+      "fama": 3,
+      "exp": 5,
+      "rival": false,
+      "fachada": false,
+      "desc": "Mucho dinero y mucho peligro. Solo para quien ya ha hecho muchos encargos: un novato aquí cae seguro."
     }
   ]
 }

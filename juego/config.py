@@ -316,6 +316,9 @@ POR_DEFECTO = {
     "enfermedades": "normales",    # enfermedades comunes: normales | suaves | no (salud.py, 1.8.6, issue 141)
     "banda_viva": True,            # una banda viva: charlas, relaciones, peleas, la sede que se oye, llamadas, opiniones y momentos juntos (1.8.6, issue 139)
     "llamadas_banda": "todas",     # los tuyos te llaman: todas | pocas | no (banda_viva.py)
+    "banda_encargos": True,        # mandar a los tuyos a un encargo por su cuenta, que vuelven con el resultado (banda_encargos.py)
+    "encargos_riesgo": "normal",   # el riesgo cuando un encargo sale mal: normal | bajo | alto
+    "encargos_celos": True,        # los que no mandas a los encargos se sienten desplazados
     "banda_tareas_mas": True,      # más tareas para tu banda: robar coches, seguir, cobrar, reclutar, carteles, sacar, venganza, entrenar... (banda_tareas.py)
     "banda_romance": True,         # romance con alguien de tu banda, con el contenido para adultos (banda_romance.py)
     "banda_chofer": True,          # que conduzca uno de los tuyos, con órdenes desde el asiento de al lado (banda_chofer.py)
@@ -416,6 +419,8 @@ POR_DEFECTO = {
     "precio_proteccion": True,     # poner el precio de la protección en tus barrios, con sus consecuencias (1.8.3, proteccion_barrios.py)
     "proteccion_consecuencias": "normales",  # cuánto pesan: normales | suaves | duras | ninguna (foro_banda.json)
     "proteccion_revueltas": True,  # con un precio abusivo y poca lealtad, el barrio se puede rebelar
+    "proteccion_ayuda": True,      # los barrios donde no cobras, o con contratos voluntarios, te ayudan (proteccion_vecinos.py)
+    "proteccion_prensa": True,     # al cobrar, algún comerciante habla con la prensa: fama y ventas del barrio (proteccion_vecinos.py)
     "prestar_vehiculos": True,     # prestar coche, lancha, helicóptero o avioneta a uno de tu banda para llevar mercancía a otra localidad (1.8.3, prestamo_vehiculos.py)
     "prestamo_riesgo": "normal",   # el riesgo del viaje: normal | bajo | alto
     "prestamo_fugas": True,        # el poco leal puede escaparse con el vehículo y la mercancía
@@ -769,6 +774,7 @@ OPCIONES = {
     "coche_funebre": ["normal", "exigente", "tranquilo", "no"],
     "sepulturero_noche": ["normal", "tranquila", "no"],
     "proteccion_consecuencias": ["normales", "suaves", "duras", "ninguna"],
+    "encargos_riesgo": ["normal", "bajo", "alto"],
     "prestamo_riesgo": ["normal", "bajo", "alto"],
     "tareas_grupo_orden": ["rango", "nombre", "lealtad", "tarea"],
     "antiguo_dueno_denuncias": ["normal", "pocas", "muchas", "nunca"],

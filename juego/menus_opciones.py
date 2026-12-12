@@ -5,7 +5,7 @@ from .i18n import tr
 from . import esquiva, muelle_gente, packs, contratos
 from . import banda_chofer, banda_negocios, banda_romance, banda_viva, alquileres, carnes, clientela, deportes, familia_prota, reglas, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, ciudad_mas, vida_mas, mundo_vida, sonido_mas, historia_mas, adultos_ciudad, cruces, fiestas_mas, metas, oficios_jugados, salud, movil_vivo, negocios_mas, noqueo, tragaperras, calle_ausencia      # las opciones de la 1.8.6
 from . import carretera, parque_rampas, piloto_vehiculos, palmares, torre      # carreteras, tráileres, piloto en todo, parque de rampas, palmarés y la radio con la torre
-from . import llamar_encargado      # llamar a tus encargados desde el móvil
+from . import llamar_encargado, banda_encargos, proteccion_vecinos      # llamar a tus encargados; los encargos de tu banda; lo que hacen los vecinos según lo que cobras
 from . import afluencia      # cuánta gente entra en tus negocios y los eventos
 from . import coche_funebre, sepulturero, carpinteria_ataudes, funeraria_propia, funeraria_comun      # noqa: F401  el trabajo en la funeraria (issue 168)
 from . import mercado_precios       # el mercado de casas, negocios, armas y vehículos (issue 171)
@@ -1101,6 +1101,7 @@ def opciones(app, abrir=True, construir=False):
                   tr("Con sí, que es lo de serie, si cobras un precio abusivo y la lealtad del barrio cae muy baja, el barrio se rebela: no paga ese día, tu fama baja y el barrio puede "
                      "acabar en manos de quien lo quiera. Con no, no hay revueltas, aunque sigue habiendo quejas y cierres."),
                   depende=D("proteccion_consecuencias", "precio_proteccion", cuando=lambda c: c["precio_proteccion"] and c["proteccion_consecuencias"] != "ninguna")),
+            *proteccion_vecinos.opciones(si_no, D),      # la prensa y la ayuda de los barrios según lo que cobras
             si_no("prestar_vehiculos", tr("Prestar un vehículo a los tuyos para llevar mercancía"),
                   tr("Con sí, que es lo de serie, en Tu banda puedes prestar a uno de los tuyos un coche, una lancha, un helicóptero o una avioneta tuyos para que lleve mercancía de tus armarios "
                      "a otra localidad y la venda allí. Te dice antes lo que cabe, lo que puedes ganar y el riesgo; vuelve al día siguiente con el dinero, o no: puede caer en un control "
@@ -1661,6 +1662,7 @@ def opciones(app, abrir=True, construir=False):
             *sedes_banda.opciones(lista_p),
             *banda_negocios.opciones(lista_p),
             *banda_viva.opciones(lista_p, si_no),         # una banda viva y sus tareas nuevas (issue 139)
+            *banda_encargos.opciones(lista_p, si_no),     # mandar a los tuyos a un encargo por su cuenta
             *banda_chofer.opciones(si_no),
             *banda_romance.opciones(si_no),
         ], tr("El armero de tu banda y el arma de cada uno, el taller de armas por modelos, los que esperan un ascenso que no cabe y las sedes de la banda en el mapa.")),

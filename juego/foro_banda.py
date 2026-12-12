@@ -7,13 +7,14 @@ Partida, su estado guardado y sus ganchos de cada medianoche y de cada fotograma
 - El antiguo dueño de los locales tomados (antiguo_dueno.py, solo menús).
 - La reserva de la policía y los avisos que suben (reserva_policia.py).
 - La duración del día (duracion_dia.py).
+- Lo que hacen los vecinos según lo que cobras (proteccion_vecinos.py) y los encargos para tu banda (banda_encargos.py).
 - 1.8.4, foro: que te roben el vehículo aparcado en la calle, su seguridad y recuperarlo (robo_vehiculos.py), y de agente,
   las bandas desde el otro lado: operaciones, sobornos, el compañero corrupto y las represalias (policia_bandas.py).
 
 Cada una con su opción y sus subopciones. Los datos de todas, en data/datos/foro_banda.json; en el editor, «La banda, el
 territorio, la policía y el reloj». El estado se guarda en Jugador.foro_banda.
 """
-from . import contenido
+from . import banda_encargos, contenido, proteccion_vecinos      # noqa: F401  (proteccion_vecinos apunta sus ajustes al cargarse)
 from .duracion_dia import DuracionDia
 from .policia_bandas import PoliciaBandas
 from .prestamo_vehiculos import PrestamoVehiculos
@@ -24,7 +25,7 @@ from .robo_vehiculos import RoboVehiculos
 # Las secciones de foro_banda.json (mundo.py las carga y los mods las mezclan)
 SECCIONES = ("proteccion_barrios", "niveles_proteccion", "prestamo_vehiculos", "clases_prestamo", "localidades_prestamo", "tareas_grupo",
              "antiguo_dueno", "caracteres_dueno", "reserva_policia", "encargos_especiales", "avisos_progreso", "duracion_dia",
-             "robo_vehiculos", "barrios_robo", "aparcamientos_vigilados", "policia_bandas")
+             "robo_vehiculos", "barrios_robo", "aparcamientos_vigilados", "policia_bandas", "proteccion_vecinos", "banda_encargos", "encargos_banda")
 
 
 def configurar(datos):
@@ -35,6 +36,7 @@ def configurar(datos):
     reserva_policia.configurar(datos)
     from . import robo_vehiculos
     robo_vehiculos.configurar(datos)                          # el riesgo de cada barrio y los aparcamientos vigilados (1.8.4)
+    banda_encargos.configurar(datos)                          # los encargos que se mandan a los tuyos
 
 
 class ForoBanda(ProteccionBarrios, PrestamoVehiculos, ReservaPolicia, DuracionDia, RoboVehiculos, PoliciaBandas):

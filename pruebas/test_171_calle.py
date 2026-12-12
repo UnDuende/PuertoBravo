@@ -962,7 +962,8 @@ def test_las_opciones_estan_en_el_menu_con_su_ayuda(robot):
              "cara_nueva": True, "condena_por_otro": True, "recursos_juicio": True, "sociedad_carcel": True, "infiltrados": True,   # y los bajos fondos (issue 143)
              "sotano_mercancia": True,                                   # y el sótano de los bajos fondos (issue 154)
              "policia_jurisdiccion": True,                               # y la búsqueda donde no hay policía (issues 177 y 179)
-             "ventaja_mision": True}                                     # y la ventaja al volver a una misión tras la detención (aviso en GitHub)
+             "ventaja_mision": True,                                     # y la ventaja al volver a una misión tras la detención (aviso en GitHub)
+             "proteccion_ayuda": True, "proteccion_prensa": True}        # y los vecinos según lo que cobras de protección (foro)
     for k, v in serie.items():
         assert config.POR_DEFECTO[k] == v, k
     menus_juego.opciones(robot.app)

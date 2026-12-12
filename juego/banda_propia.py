@@ -368,6 +368,8 @@ class BandaPropia:
             return self.sis.banda_negocios.tarea_txt(bid)           # lleva un negocio tuyo en su turno (banda_negocios.py, issue 140)
         if que == "prestamo":
             return self.pres_tarea_txt(bid)                      # de viaje con un vehículo tuyo (prestamo_vehiculos.py, 1.8.3)
+        if que == "encargo":
+            return self.sis.banda_encargos.tarea_txt(bid)        # fuera, de encargo (banda_encargos.py)
         return self.sis.banda_tareas.tarea_txt(que, bid)            # las tareas nuevas (banda_tareas.py, issue 139)
 
     def bp_en_barrio(self, que, bid):
@@ -421,6 +423,10 @@ class BandaPropia:
                 f["tarea"] = ""                                  # ese barrio ya no es tuyo: se queda sin tarea
                 avisos.append(tr('{n} se queda sin tarea: {barrio} ya no es vuestro.').format(n=f["n"], barrio=_barrio_nombre(self, bid)))
                 continue
+            if que == "proteccion" and self.prot_factor(bid) <= 0:
+                f["tarea"] = "vigilar:" + bid                    # allí ya no se cobra: lo vigila (proteccion_vecinos.py)
+                que = "vigilar"
+                avisos.append(tr('{n} deja de cobrar en {barrio}, que ya no paga protección: ahora lo vigila.').format(n=f["n"], barrio=_barrio_nombre(self, bid)))
             if que == "proteccion":
                 if random.random() * 100 < AJ("proteccion_detencion"):
                     f["baja"] = self.dia + AJ.entero("proteccion_baja_dias")
