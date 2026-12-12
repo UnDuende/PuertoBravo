@@ -235,7 +235,7 @@ SECCIONES_EVOLUCION = ("joyas_puestas", "arsenal_banda", "taller_modelos", "mode
                        "sedes_mapa", "seguridad_privada", "niveles_seguridad",      # las sedes, la seguridad
                        "habilidades_mas", "talentos", "mascotas_mas", "desgaste", "mercado_vivo", "negocios_vida", "especialidades_negocio",      # la vida
                        "mundo_abierto", "aperturas", "novatos", "banda_heridos",
-                       "ninera", "ropa_hijos", "prendas_hijos", "clientela", "llamar_encargado", "mercado_precios", "eventos_mercado", "distritos_mercado",
+                       "ninera", "ropa_hijos", "prendas_hijos", "clientela", "afluencia", "afluencia_negocios", "eventos_negocio", "llamar_encargado", "mercado_precios", "eventos_mercado", "distritos_mercado",
                        "negocios_mas", "tipos_negocio_mas", "tragaperras", "maquinas_tragaperras",
                        "banda_negocios", "banda_viva", "banda_tareas", "banda_romance", "banda_chofer", "salud_vida", "enfermedades", "movil_vivo", "fiestas_mas", "carnes", "oficios_jugados", "oficios_jugados_aj", "deportes", "metas_vida", "metas_aj", "alquileres", "familia_protagonista", "familia_prota_aj", "reglas", "robo_casas", "bajos_fondos", "heridas", "combate_mas", "vehiculos_mas", "negocios_vivos", "pesca_mas", "ciudad_mas", "vida_mas", "mundo_vida", "sonido_mas", "historia_mas", "adultos_ciudad", "cruces", "perfiles_casa",
                        "calle_ausencia",
@@ -1034,7 +1034,7 @@ def configurar_modulos(d):
     avisos_juego.configurar(d)                                 # los retos de la semana (1.8.5)
     from . import seguridad_privada
     seguridad_privada.configurar(d)                            # los escalones de la seguridad contratada (1.8.5)
-    from . import habilidades_mas, negocios_vida, mascotas_mas, desgaste, mercado_vivo, mercado_precios      # noqa: F401
+    from . import habilidades_mas, negocios_vida, mascotas_mas, desgaste, mercado_vivo, mercado_precios, afluencia      # noqa: F401
     habilidades_mas.configurar(d)                              # los talentos (1.8.5)
     negocios_vida.configurar(d)                                # las especialidades de los negocios (1.8.5)
     from . import mundo_abierto, novatos, calle_ausencia       # noqa: F401  (calle_ausencia apunta sus ajustes al cargarse)

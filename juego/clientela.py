@@ -20,7 +20,8 @@ Antes, un negocio tuyo era sobre todo lo que llegaba a medianoche, y los estante
 Cuatro opciones, en Opciones, Vida, reputación y consecuencias: «La clientela de tus negocios» (viva, sencilla sin los
 sonidos, o no, como antes), «El género que encargas» (con repartidor o al momento), «Llamadas de tu plantilla» (todas, solo
 las urgentes, o no) y «Cuando se acaba el género» (te llaman para preguntarte, tu encargado repone solo, o nadie repone).
-Solo jugando sin conexión, como los negocios. Subsistema p.sis.clientela; el estado en j.clientela (estado_evolucion.py).
+Cuánta gente entra en cada clase de negocio, lo que puede atender la plantilla y los eventos: afluencia.py, con la escala
+realista. Solo jugando sin conexión, como los negocios. Subsistema p.sis.clientela; el estado en j.clientela (estado_evolucion.py).
 Los números, las frases y las empresas de reparto, en los datos (evolucion.json, sección clientela) y en el editor.
 """
 import random
@@ -158,6 +159,8 @@ class Clientela(Subsistema):
     def abierto(self, l, hora):
         if self.cerrado_hoy(l):
             return False                                       # lo has mandado cerrar hoy (llamar_encargado.py)
+        if self.p.sis.afluencia.realista():
+            return self.p.sis.afluencia.abierto(l, hora) or self.p.sis.banda_negocios.abierto_noche(l)     # el horario de su clase (afluencia.py)
         _, horario, _, _ = self._empresa(l)
         cierra = AJ("cierra_ampliado") if horario == "ampliado" else AJ("cierra")
         return AJ("abre") <= hora < cierra or self.p.sis.banda_negocios.abierto_noche(l)     # con los tuyos de noche, no cierra (issue 140)
@@ -185,6 +188,8 @@ class Clientela(Subsistema):
         d = self.j.clientela.hoy.get(l.id)
         if not d or d.get("cerrado") is None:
             return 1.0
+        if self.p.sis.afluencia.realista():
+            return self.p.sis.afluencia.parte_abierta(l, int(d["cerrado"]))
         _, horario, _, _ = self._empresa(l)
         cierra = AJ("cierra_ampliado") if horario == "ampliado" else AJ("cierra")
         horas = max(1.0, cierra - AJ("abre"))
@@ -203,6 +208,8 @@ class Clientela(Subsistema):
         if d and d["v"] + d["p"] > 0:
             suelo = AJ("suelo_pct") / 100.0
             f = suelo + (1 - suelo) * d["v"] / float(d["v"] + d["p"])
+        if d and self.p.sis.afluencia.realista():
+            f *= self.p.sis.afluencia.factor(l, d)                # la gente atendida frente a un día corriente, con su margen
         if l.id in st.averias:
             f *= 1 - AJ("averia_resta") / 100.0
         if l.id in st.incendio:
@@ -253,6 +260,8 @@ class Clientela(Subsistema):
 
     def _demanda(self, l, hora):
         p = self.p
+        if p.sis.afluencia.realista():
+            return p.sis.afluencia.demanda(l, hora)
         precios, horario, rep, _ = self._empresa(l)
         cierra = AJ("cierra_ampliado") if horario == "ampliado" else AJ("cierra")
         horas = max(1, cierra - AJ("abre"))
@@ -286,6 +295,10 @@ class Clientela(Subsistema):
             if not secs:
                 continue
             g = e.setdefault("genero", {})
+            if p.sis.afluencia.realista():
+                p.sis.afluencia.hora(l, e, hora, secs)            # cada clase con su gente y su límite de atender (afluencia.py)
+                self._suceso(l, hora)
+                continue
             d = self._hoy(l)
             lam = self._demanda(l, hora)
             n = int(lam) + (1 if random.random() < lam - int(lam) else 0)
@@ -724,6 +737,8 @@ class Clientela(Subsistema):
             return
         hora = int(p.reloj // 60) % 24
         ritmo = max(0.3, self._demanda(l, hora) / max(0.1, AJ("clientes_dia") / 12.0))
+        if p.sis.afluencia.realista():
+            ritmo = min(ritmo, p.sis.afluencia.ritmo_max())
         st.t_sonido = random.uniform(0.5, 1.5) * AJ("sonido_cada") / ritmo
         nombre = random.choices(["campanilla_tienda", "escaner_caja", "murmullo", "caja", "cliente_contento", "cliente_enfadado"],
                                 weights=p.sis.negocios_vivos.pesos_sonido(l, [30, 25, 20, 15, 10, 0]))[0]      # cómo va el negocio se oye (negocios_vivos.py)
@@ -740,6 +755,10 @@ class Clientela(Subsistema):
                     partes.append(AJ.frase("frases_parte_cerrado", local=l.nombre, hora=int(d["cerrado"])))
                 if l is None or not d["c"]:
                     continue
+                if p.sis.afluencia.realista():
+                    partes.append(p.sis.afluencia.parte(l, d))      # con los que se fueron sin que los atendieran y los gastos
+                    p.sis.afluencia.cobrar_gastos(l, d)
+                    continue
                 t = AJ.frase("frases_parte", local=l.nombre, c=d["c"], v=d["v"])
                 if d["agot"]:
                     t += " " + AJ.frase("frases_parte_agotado", lista=", ".join(x.lower() for x in d["agot"]))
@@ -749,6 +768,8 @@ class Clientela(Subsistema):
                     t += " " + AJ.frase("frases_parte_elogios", e=d["e"])
                 partes.append(t)
         st.parte = partes
+        if p.sis.afluencia.realista():
+            p.sis.afluencia.pesos(st.hoy)                         # con cientos de clientes, cada queja pesa lo que pesaba
         p.sis.negocios_vivos.al_cerrar_dia(st.hoy)              # reseñas, inspecciones, críticos, la plantilla (negocios_vivos.py)
         st.hoy = {}
         st.incendio = []

@@ -128,7 +128,9 @@ class EstadoClientela(Estado):
               ("rival", "cl_rival", {}),             # {id del negocio: hasta qué día le quita clientes un rival}
               ("llamadas_hoy", "cl_llamadas_hoy", 0),
               ("ultima", "cl_ultima", None),         # el último minuto del juego en que se contaron los clientes
-              ("t_sonido", "cl_t_sonido", 0.0))      # segundos hasta el siguiente sonido de clientela, si estás dentro
+              ("t_sonido", "cl_t_sonido", 0.0),      # segundos hasta el siguiente sonido de clientela, si estás dentro
+              ("eventos", "cl_eventos", {}),         # {id del negocio: {"id", "dia", "c", "r", "v"}}: el evento preparado (afluencia.py)
+              ("eventos_hechos", "cl_eventos_hechos", {}))   # {id del negocio: {"id", "dia"}}: el último, para la espera hasta el siguiente
 
 
 class EstadoMercadoPrecios(Estado):

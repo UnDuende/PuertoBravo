@@ -23,7 +23,7 @@ def test_las_opciones_existen_con_sus_grados():
 
 
 def test_los_clientes_gastan_genero_aunque_atienda_el_encargado(robot):
-    p, l, e = _tienda(robot, llamadas_plantilla="no")
+    p, l, e = _tienda(robot, llamadas_plantilla="no", clientela_escala="antes")      # una unidad por venta (con la realista, test_225)
     antes = sum(e["genero"].values())
     random.seed(1)
     for h in range(9, 21):
@@ -34,7 +34,7 @@ def test_los_clientes_gastan_genero_aunque_atienda_el_encargado(robot):
 
 
 def test_lo_que_no_hay_no_se_vende_y_ese_dia_da_menos(robot):
-    p, l, e = _tienda(robot, llamadas_plantilla="no")
+    p, l, e = _tienda(robot, llamadas_plantilla="no", clientela_escala="antes")      # justo el suelo (con la realista, test_225)
     for k in e["genero"]:
         e["genero"][k] = 0
     random.seed(2)

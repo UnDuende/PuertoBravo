@@ -133,7 +133,8 @@ class NegociosVivos(Subsistema):
             nota = self.nota(l)
             if d.get("v", 0) + d.get("p", 0) > 0:
                 nota += (d["v"] / float(d["v"] + d["p"]) - 0.75) * AJ("nota_ventas")
-            nota += AJ("nota_elogio") * int(d.get("e", 0)) - AJ("nota_queja") * int(d.get("q", 0))
+            peso = float(d.get("peso", 1.0))                     # con la escala realista, cada queja pesa por cliente lo de antes (afluencia.py)
+            nota += (AJ("nota_elogio") * int(d.get("e", 0)) - AJ("nota_queja") * (int(d.get("q", 0)) + int(d.get("qr", 0)))) * peso
             plantilla = bool(e.get("encargado")) or int(e.get("emp", 0) or 0) > 0
             limpia = max(0.0, self.limpieza(l) - AJ("limpieza_dia_plantilla" if plantilla else "limpieza_dia"))
             st.limpieza[l.id] = limpia
