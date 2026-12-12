@@ -271,6 +271,22 @@ def test_las_tareas_de_entre_coches(robot):
     assert t.tareas_hechas >= 3
 
 
+def test_en_el_pedido_la_pieza_que_escasea_no_sale_siempre_la_primera(robot):
+    p = _partida(robot)
+    l = _ir(robot, p, "taller_chispas")
+    t = MT.Turno(p, l, rng=random.Random(6))
+    puestos = set()
+    for _ in range(40):
+        t.nueva_tarea("pedido")
+        ops = t.opciones_tarea()
+        menos = min(t.tarea["cuenta"].values())
+        buenas = [k for k, (pid, _texto, _ayuda) in enumerate(ops) if t.tarea["cuenta"][pid] == menos]
+        assert len(buenas) == 1
+        puestos.add(buenas[0])
+        t.tarea = None
+    assert len(puestos) > 1
+
+
 # ====================================================================== 2. contrato, mecánica y opción
 def test_el_contrato_de_los_talleres_cuenta_el_turno_y_paga_la_prima_al_banco(robot):
     p = _partida(robot)

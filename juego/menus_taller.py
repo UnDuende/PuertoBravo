@@ -862,7 +862,7 @@ class Turno:
                 cuenta = {pz["id"]: int(self.propio["piezas"].get(pz["id"], 0)) for pz in muestra}
             else:
                 cuenta = {pz["id"]: self.rng.randint(3, 9) for pz in muestra}
-                cuenta[muestra[0]["id"]] = self.rng.randint(0, 1)
+                cuenta[self.rng.choice(muestra)["id"]] = self.rng.randint(0, 1)      # la que escasea, en cualquier puesto de la lista
             t["cuenta"] = cuenta
             self.tarea = t
             return AJ.frase("frases_tarea_pedido", self.rng) + " " + tr("Intro para hacer el pedido.")
