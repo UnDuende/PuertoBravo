@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Where everything is</h2>
 <ul>
 <li><code>data\sonidos</code>: all the sound effects, spread over subfolders.</li>
-<li><code>data\sonidos\por_defecto</code>: the standard sounds, one file per sound. There are 843 files. If one is missing or you delete it, the game creates it again.</li>
+<li><code>data\sonidos\por_defecto</code>: the standard sounds, one file per sound. There are 851 files. If one is missing or you delete it, the game creates it again.</li>
 <li><code>data\radio</code>: the music of the radio stations, one file per station.</li>
 <li><code>data\radio\mi_musica</code>: your own station. Copy here the songs you want.</li>
 <li><code>data\musica</code>: the ambient music, with one folder per situation and several pieces in each.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Every recording comes at a different volume. So that this doesn't spoil the game's balance, when it loads a sound you have changed the game brings it to the same level the original had: it measures the loudest stretch of your file, compares it with the original sound's and raises or lowers it as needed, without letting it clip. That way some footsteps can't end up louder than a gunshot, or a beacon inaudible. You can turn this off in Options, Sound and music, Even out the volume of the changed sounds.</p>
 <p>If a particular sound still seems loud or soft to you, go to Options, Sound and music, Adjust the volume of each sound. They are all there, in the same groups as the list at the end of this document: Enter plays it and the left and right arrows lower or raise it, from 30 to 200 percent. Search for a sound finds it by a word of its name, without having to know which group it is in. The menu says how many sounds you have changed, in total and in each group, and lets you return a single one, a whole group or all of them to their standard volume. The setting is saved with your options and goes by the file name, so it isn't lost when you update the game.</p>
 <h3>Listening to any sound inside the game</h3>
-<p>In the main menu and the pause menu, Learn the sounds has the game's 843 sounds: first the group The most important, then Search for a sound and then all of them, in the same groups as the list at the end of this document and in the same order. Go into a group and press Enter on a sound: the game says what it is called and what it means, and plays it on its own, with the pack you have chosen. With Search for a sound you type a word, for example siren, and you get all the ones that have it in their name or in their explanation. It is useful to check how one of your recordings turned out without having to trigger the sound while playing.</p>
+<p>In the main menu and the pause menu, Learn the sounds has the game's 851 sounds: first the group The most important, then Search for a sound and then all of them, in the same groups as the list at the end of this document and in the same order. Go into a group and press Enter on a sound: the game says what it is called and what it means, and plays it on its own, with the pack you have chosen. With Search for a sound you type a word, for example siren, and you get all the ones that have it in their name or in their explanation. It is useful to check how one of your recordings turned out without having to trigger the sound while playing.</p>
 
 <h2>3. Sound packs</h2>
 <p>A pack is a folder with files named the same as the game's sounds. Packs go inside <code>data\sonidos</code>, each in its own subfolder, next to <code>por_defecto</code>, and you choose them inside the game in Options, Sound and music, Sound pack, with the left and right arrows. The change is heard at once and doesn't touch your files in <code>data\sonidos\por_defecto</code>: to go back, choose «default».</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>The volume of each sound in the pack is evened out to the original's, as explained above.</li>
 <li>The packs that come with the game bring exactly the same files as <code>por_defecto</code>, with the same names: not one more and not one less. Their recordings are public domain (CC0 licence) and come from kenney.nl, opengameart.org, freesound.org and bigsoundbank.com.</li>
 <li>The tones of the role-play channels (<code>chat_personaje</code>, <code>chat_fuera</code> and <code>chat_accion</code>) and the one for waiting for the server (<code>espera_servidor</code>) are the standard ones in every pack, on purpose: they are a code of tones and it helps if they always sound the same.</li>
-<li>The packs installed as standard are «Alternative», with 843 sounds, «Surround», with 843 sounds, «Realistic», with 843 sounds, «Retro», with 843 sounds. Each one brings all the game's sounds: they replace with public domain recordings everything that is not orientation, and keep the original for the orientation sounds: beacons, tones, traffic lights, radar, locators and the sounds of places. Each pack's <code>CREDITOS.txt</code> file says where each sound comes from and which ones are original.</li>
+<li>The packs installed as standard are «Alternative», with 851 sounds, «Surround», with 851 sounds, «Realistic», with 851 sounds, «Retro», with 851 sounds. Each one brings all the game's sounds: they replace with public domain recordings everything that is not orientation, and keep the original for the orientation sounds: beacons, tones, traffic lights, radar, locators and the sounds of places. Each pack's <code>CREDITOS.txt</code> file says where each sound comes from and which ones are original.</li>
 </ul>
 <h3>Normal and extended packs</h3>
 <p>When you choose a pack in Options, the game says what kind of pack it is. A normal pack brings game sounds with the same names. An extended pack also brings sounds the game only uses if the pack has them:</p>
@@ -148,11 +148,11 @@ li { margin-bottom: .3em; }
 <li>Tuning, jumps, parachute and diving: 27 sounds.</li>
 <li>Weapons, the shot of each one: 16 sounds.</li>
 <li>Combat, aim and wounds: 35 sounds.</li>
-<li>Police and emergency services: 37 sounds.</li>
+<li>Police and emergency services: 44 sounds.</li>
 <li>People on the street and animals: 22 sounds.</li>
 <li>Home, kitchen and food: 32 sounds.</li>
 <li>Stores, money and items: 14 sounds.</li>
-<li>Menus, phone and game alerts: 34 sounds.</li>
+<li>Menus, phone and game alerts: 35 sounds.</li>
 <li>Missions, work, reputation and mood: 21 sounds.</li>
 <li>Territories and gangs: 26 sounds.</li>
 <li>Online play and roleplay: 13 sounds.</li>
@@ -473,17 +473,22 @@ li { margin-bottom: .3em; }
 <li><code>dolor</code>: You have been hurt. You have taken damage. It lasts 0.30 seconds.</li>
 </ul>
 <h3>Police and emergency services</h3>
-<p>37 sounds. Wanted level alerts, sirens and the police helicopter.</p>
+<p>44 sounds. Wanted level alerts, sirens and the police helicopter.</p>
 <ul>
 <li><code>caza_pista</code>: A clue. A notebook page, a pencil writing and two rising notes: a neighbor has given you a clue about the person you&#x27;re after for a bounty, and the GPS zone narrows. It lasts 0.90 seconds.</li>
+<li><code>rescate_atrapado</code>: A man trapped under the rubble. A man&#x27;s voice, muffled by debris, calling for help and knocking on a stone: in a rescue, a trapped man who still has strength. It sounds from where he is. It lasts 2.40 seconds.</li>
+<li><code>rescate_atrapada</code>: A woman trapped under the rubble. A woman&#x27;s voice, muffled by debris, calling for help and knocking on a stone: in a rescue, a trapped woman who still has strength. It sounds from where she is. It lasts 2.40 seconds.</li>
 <li><code>sirena_ambulancia</code>: Ambulance siren. An ambulance: yours, or the one that comes after a shooting or a hit-and-run. It plays in a loop. It lasts 1.60 seconds.</li>
 <li><code>coche_quemar</code>: Burning the car. Gasoline gurgling out of the can, a match and the flare that ignites all at once: the car is burning and about to explode. Get away. It lasts 3.20 seconds.</li>
 <li><code>restos_ardiendo</code>: Burning wreckage. A deep crackle of plastic and rubber: the wreckage of a vehicle, or a business, burning. It burns you if you get close. It plays in a loop. It lasts 3.85 seconds.</li>
 <li><code>celda</code>: Cell door. You have been arrested and locked up: the cell door. It lasts 0.90 seconds.</li>
 <li><code>guardacostas</code>: Coast guard patrol boat. You&#x27;re carrying contraband by sea and they&#x27;ve spotted you: the patrol boat&#x27;s engine and its siren, from the direction it&#x27;s coming. Get away until you can&#x27;t hear it anymore. It plays in a loop. It lasts 2.32 seconds.</li>
+<li><code>quejido_debil</code>: Faint moan of a man. A man&#x27;s moan with almost no voice and shaky breathing: in a rescue, someone in critical condition who won&#x27;t last long. Get him out first. It lasts 2.30 seconds.</li>
+<li><code>quejido_debil_mujer</code>: Faint moan of a woman. A woman&#x27;s moan with almost no voice and shaky breathing: in a rescue, someone in critical condition who won&#x27;t last long. Get her out first. It lasts 2.30 seconds.</li>
 <li><code>multa</code>: Fine. You have been given a fine: the officer&#x27;s whistle. It lasts 0.76 seconds.</li>
 <li><code>fuego_apagado</code>: Fire out. The hiss of steam and a few drops: a fire has gone out. It lasts 1.60 seconds.</li>
 <li><code>sirena_bomberos</code>: Fire truck siren. A deep wail that rises and falls slowly, with its horn: the fire truck going to a fire, or yours. It plays in a loop. It lasts 2.94 seconds.</li>
+<li><code>fuga_gas</code>: Gas leak. The high hiss of a leaking pipe or gas cylinder: in a rescue, loose gas. Go to it and shut it off with Space before sparks fly. It lasts 1.50 seconds.</li>
 <li><code>esposas</code>: Handcuffs. You are arrested. It lasts 0.45 seconds.</li>
 <li><code>megafono</code>: Helicopter loudspeaker. The police helicopter speaks to you over the loudspeaker: a click and a metallic voice. What it says is read out next. It lasts 1.10 seconds.</li>
 <li><code>reserva_placa</code>: New reserve badge. The click of a case and three rising notes: with the jobs done you earn a new badge, which pays more. It lasts 1.60 seconds.</li>
@@ -496,6 +501,7 @@ li { margin-bottom: .3em; }
 <li><code>reserva_encargo</code>: Reserve job. The beep of an encrypted radio: as a special reserve officer, you get a job. At the top of the phone you accept or decline it. It lasts 1.10 seconds.</li>
 <li><code>control_policia</code>: Roadblock. Patrol cars parked across the street blocking it, engines idling and emergency lights on: it sounds from the roadblock. Turn off before you reach it or smash through at full speed. It plays in a loop. It lasts 2.88 seconds.</li>
 <li><code>pd_pelota_goma</code>: Rubber bullet. A dull, deep shot, without the bang of a bullet, and a soft thud: the police are firing rubber bullets at you to take you alive. It lasts 0.70 seconds.</li>
+<li><code>chispas_cable</code>: Sparks from a cable. Sharp crackles in bursts and the hum of current: in a rescue, a bare cable or an electrical panel. Cut it with Space; if the gas is still open, it explodes. It lasts 1.30 seconds.</li>
 <li><code>pinchos</code>: Spike strip. A patrol throws a spike strip into your lane: it sounds from where it landed. If you run over it, a tire blows out. It lasts 0.90 seconds.</li>
 <li><code>pd_taser</code>: Taser. A sharp crack and an electric crackle: an officer fires the taser at you from where they stand. If it hits you, you fall and can&#x27;t move for a few seconds. It lasts 1.30 seconds.</li>
 <li><code>sede_puerta</code>: The headquarters door. Two knocks on a thick door and the latch: you enter one of your gang&#x27;s headquarters. It lasts 1.10 seconds.</li>
@@ -503,6 +509,7 @@ li { margin-bottom: .3em; }
 <li><code>pd_cerco</code>: The police surround the heist location. Sirens cutting off, slamming doors, running boots and the radio: you&#x27;ve been surrounded during a heist. They&#x27;re not shooting: they want you to come out with your hands up. Lower, when their patience runs out and they come in for you. It lasts 3.00 seconds.</li>
 <li><code>camilla_recoger</code>: The stretcher folds away. The wheels, the legs folding and the thud as it locks in: you fold the stretcher away with X, with the injured person inside or already at the emergency room. It lasts 1.30 seconds.</li>
 <li><code>camilla_desplegar</code>: The stretcher unfolds. The latch, the aluminium legs coming down and the wheels: in the ambulance, you take out the stretcher with X; higher-pitched, the injured person is already on it. It lasts 1.30 seconds.</li>
+<li><code>estructura_cruje</code>: The structure creaks. Beams and floor slabs groaning under the weight, with the concrete cracking: in a rescue, the building is about to collapse. More and more often; when it falls, anyone still inside is lost. It lasts 2.40 seconds.</li>
 <li><code>taller_golpe</code>: The workshop bench. Two hammer blows on steel: you order weapons from your workshop bench, reinforce a door or expand a warehouse. It lasts 0.90 seconds.</li>
 <li><code>buscando</code>: They are looking for you. They are looking for you but can&#x27;t see you: keep it up for a few seconds and you will throw them off. Higher pitched, it is the helicopter that can&#x27;t see you. It lasts 0.12 seconds.</li>
 <li><code>rastro_objetivo</code>: Trail of what you&#x27;re after. Two short rising beeps. On duty as a police officer, they come from the car of the driver you&#x27;re following; as a bounty hunter, from where the person you&#x27;re after is hiding. The closer, the faster and higher. It lasts 0.26 seconds.</li>
@@ -594,7 +601,7 @@ li { margin-bottom: .3em; }
 <li><code>suministro_encargo</code>: Supply job. You accept a supply job or someone tells you who keeps the goods: a pen scratching in a notebook and the notebook snapping shut. It lasts 0.95 seconds.</li>
 </ul>
 <h3>Menus, phone and game alerts</h3>
-<p>34 sounds. Short interface sounds. They should be brief and discreet.</p>
+<p>35 sounds. Short interface sounds. They should be brief and discreet.</p>
 <ul>
 <li><code>nivel</code>: A skill goes up. You have improved in driving, shooting, stamina or fishing. It lasts 0.80 seconds.</li>
 <li><code>logro</code>: Achievement earned. You have earned one of the game&#x27;s achievements. It lasts 1.05 seconds.</li>
@@ -623,6 +630,7 @@ li { margin-bottom: .3em; }
 <li><code>agenda_aviso</code>: Planner alert. Three rising notes, like a phone alarm: it&#x27;s time for something in your planner, or it&#x27;s coming up soon. What it is is said next. It lasts 1.00 seconds.</li>
 <li><code>portatil_arranque</code>: The laptop boots up. The fan starting up and a short chord: the laptop was off and is switching on. It lasts 2.00 seconds.</li>
 <li><code>narrador_buenos_dias</code>: The narrator&#x27;s good morning. Three soft notes going up, like an early-morning theme: the narrator of events says good morning to you. It lasts 1.60 seconds.</li>
+<li><code>rotativa</code>: The press prints your exclusive. The printing press rollers picking up speed, the paper running and the sheet dropping: the evidence you gave your newsroom contact makes the front page today. It lasts 2.60 seconds.</li>
 <li><code>periodico_diario</code>: The Puerto Bravo Daily. The dull thud of the printing press and paper being opened: you buy today&#x27;s newspaper. It lasts 1.30 seconds.</li>
 <li><code>tertulia_sintonia</code>: The radio talk show. Four metallic notes that sound like they come over the radio: the evening talk show starts on the news station. It lasts 2.00 seconds.</li>
 <li><code>cronica_pluma</code>: The story is written. Quick strokes of a pen on paper: something that happened goes into the chronicle of Puerto Bravo. It lasts 0.90 seconds.</li>

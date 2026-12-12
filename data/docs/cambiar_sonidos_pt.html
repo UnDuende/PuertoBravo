@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Onde está tudo</h2>
 <ul>
 <li><code>data\sonidos</code>: todos os efeitos sonoros, espalhados em subpastas.</li>
-<li><code>data\sonidos\por_defecto</code>: os sons padrão, um arquivo por som. Existem arquivos 843. Se algum estiver faltando ou você o excluir, o jogo o criará novamente.</li>
+<li><code>data\sonidos\por_defecto</code>: os sons padrão, um arquivo por som. Existem arquivos 851. Se algum estiver faltando ou você o excluir, o jogo o criará novamente.</li>
 <li><code>data\radio</code>: a música das estações de rádio, um arquivo por estação.</li>
 <li><code>data\radio\mi_musica</code>: sua própria estação. Copie aqui as músicas que você deseja.</li>
 <li><code>data\musica</code>: a música ambiente, com uma pasta por situação e diversas peças em cada.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Cada gravação tem um volume diferente. Para que isso não prejudique o equilíbrio do jogo, ao carregar um som que você alterou o jogo o coloca no mesmo nível que o original tinha: mede o trecho mais alto do seu arquivo, compara-o com o som original e aumenta ou diminui conforme necessário, sem deixá-lo cortar. Dessa forma, alguns passos não podem ser mais altos que um tiro ou um sinal sonoro inaudível. Você pode desligar isso em Opções, Som e música, equilibrando o volume dos sons alterados.</p>
 <p>Se um som específico ainda parecer alto ou baixo para você, vá para Opções, Som e música, Ajuste o volume de cada som. Eles estão todos lá, nos mesmos grupos da lista no final deste documento: Enter reproduz e as setas esquerda e direita diminuem ou aumentam, de 30 a 200 por cento. A busca por um som o encontra por uma palavra de seu nome, sem precisar saber em qual grupo ele está. O menu diz quantos sons você alterou, no total e em cada grupo, e permite retornar um único, um grupo inteiro ou todos eles ao volume padrão. A configuração é salva com suas opções e atende pelo nome do arquivo, para que não seja perdida quando você atualizar o jogo.</p>
 <h3>Ouvir qualquer som dentro do jogo</h3>
-<p>No menu principal e no menu de pausa, Aprender os sons tem os sons 843 do jogo: primeiro o grupo O mais importante, depois Procurar um som e depois todos eles, nos mesmos grupos da lista no final deste documento e na mesma ordem. Entre em um grupo e pressione Enter em um som: o jogo diz como se chama e o que significa, e joga sozinho, com o pack que você escolheu. Com Procurar um som você digita uma palavra, por exemplo sirene, e obtém todas as que a possuem no nome ou na explicação. É útil verificar como ficou uma de suas gravações sem precisar acionar o som durante a reprodução.</p>
+<p>No menu principal e no menu de pausa, Aprender os sons tem os sons 851 do jogo: primeiro o grupo O mais importante, depois Procurar um som e depois todos eles, nos mesmos grupos da lista no final deste documento e na mesma ordem. Entre em um grupo e pressione Enter em um som: o jogo diz como se chama e o que significa, e joga sozinho, com o pack que você escolheu. Com Procurar um som você digita uma palavra, por exemplo sirene, e obtém todas as que a possuem no nome ou na explicação. É útil verificar como ficou uma de suas gravações sem precisar acionar o som durante a reprodução.</p>
 
 <h2>3. Pacotes de som</h2>
 <p>Um pacote é uma pasta com arquivos com o mesmo nome dos sons do jogo. Os pacotes vão dentro de <code>data\sonidos</code>, cada um em sua subpasta, ao lado de <code>por_defecto</code>, e você os escolhe dentro do jogo em Opções, Som e música, Pacote de sons, com as setas esquerda e direita. A mudança é ouvida imediatamente e não afeta seus arquivos em <code>data\sonidos\por_defecto</code>: para voltar, escolha «default».</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>O volume de cada som do pacote é igual ao original, conforme explicado acima.</li>
 <li>Os pacotes que acompanham o jogo trazem exatamente os mesmos arquivos do <code>por_defecto</code>, com os mesmos nomes: nem um a mais e nem um a menos. Suas gravações são de domínio público (licença CC0) e vêm de kenney.nl, opengameart.org, freesound.org e bigsoundbank.com.</li>
 <li>Os tons dos canais interpretação de personagem (<code>chat_personaje</code>, <code>chat_fuera</code> e <code>chat_accion</code>) e o de espera pelo servidor (<code>espera_servidor</code>) são os padrões em cada pack, propositalmente: são um código de tons e isso ajuda se eles soarem sempre iguais.</li>
-<li>Os pacotes instalados como padrão são «Alternativo», com sons 843, «Envolvente», com sons 843, «Realista», com sons 843, «Retrô», com sons 843. Cada um traz todos os sons do jogo: substituem por gravações de domínio público tudo o que não é orientação, e mantêm o original para os sons de orientação: balizas, tons, semáforos, radar, localizadores e sons de lugares. O arquivo <code>CREDITOS.txt</code> de cada pacote diz de onde vem cada som e quais são originais.</li>
+<li>Os pacotes instalados como padrão são «Alternativo», com sons 851, «Envolvente», com sons 851, «Realista», com sons 851, «Retrô», com sons 851. Cada um traz todos os sons do jogo: substituem por gravações de domínio público tudo o que não é orientação, e mantêm o original para os sons de orientação: balizas, tons, semáforos, radar, localizadores e sons de lugares. O arquivo <code>CREDITOS.txt</code> de cada pacote diz de onde vem cada som e quais são originais.</li>
 </ul>
 <h3>Pacotes normais e estendidos</h3>
 <p>Ao escolher um pacote em Opções, o jogo diz que tipo de pacote é. Um pacote normal traz sons do jogo com o mesmo nome. Um pacote estendido traz também sons que o jogo só usa se o pacote os tiver:</p>
@@ -148,11 +148,11 @@ li { margin-bottom: .3em; }
 <li>Tunagem, saltos, paraquedas e mergulho: 27 sons.</li>
 <li>Armas, o tiro de cada uma: 16 sons.</li>
 <li>Combate, mira e ferimentos: 35 sons.</li>
-<li>Polícia e serviços de emergência: 37 sons.</li>
+<li>Polícia e serviços de emergência: 44 sons.</li>
 <li>Pessoas na rua e animais: 22 sons.</li>
 <li>Casa, cozinha e comida: 32 sons.</li>
 <li>Lojas, dinheiro e itens: 14 sons.</li>
-<li>Menus, telefone e alertas de jogos: 34 sons.</li>
+<li>Menus, telefone e alertas de jogos: 35 sons.</li>
 <li>Missões, trabalho, reputação e humor: 21 sons.</li>
 <li>Territórios e gangues: 26 sons.</li>
 <li>Jogo on-line e interpretação de personagem: 13 sons.</li>
@@ -473,9 +473,10 @@ li { margin-bottom: .3em; }
 <li><code>dolor</code>: Você foi ferido. Você sofreu danos. Dura 0.30 segundos.</li>
 </ul>
 <h3>Polícia e serviços de emergência</h3>
-<p>37 sons. Alertas de nível de procurado, sirenes e helicóptero da polícia.</p>
+<p>44 sons. Alertas de nível de procurado, sirenes e helicóptero da polícia.</p>
 <ul>
 <li><code>taller_golpe</code>: A bancada da oficina. Duas marteladas sobre aço: você encomenda armas na bancada da sua oficina, reforça uma porta ou amplia um armazém. Dura 0.90 segundos.</li>
+<li><code>estructura_cruje</code>: A estrutura range. As vigas e a laje que gemem sob o peso, com o concreto rachando: num resgate, o prédio está prestes a cair. Cada vez mais seguido; quando cai, quem ainda estiver dentro se perde. Dura 2.40 segundos.</li>
 <li><code>camilla_recoger</code>: A maca é recolhida. As rodas, as pernas que se dobram e a batida ao encaixar: você recolhe a maca com a X, com o ferido dentro ou já no pronto-socorro. Dura 1.30 segundos.</li>
 <li><code>camilla_desplegar</code>: A maca se abre. A trava, as pernas de alumínio que descem e as rodas: na ambulância, você tira a maca com a X; mais agudo, o ferido já está em cima. Dura 1.30 segundos.</li>
 <li><code>manguera</code>: A mangueira. Água sob pressão: os bombeiros apagam um fogo, ou você, com a mangueira do seu caminhão de bombeiros. Ele toca em loop. Dura 2.88 segundos.</li>
@@ -491,8 +492,11 @@ li { margin-bottom: .3em; }
 <li><code>testigo_denuncia</code>: Denunciaram você. O estalo de um rádio e dois tons que descem: a testemunha chegou à polícia, ou ligou, e a busca aumenta. Dura 1.30 segundos.</li>
 <li><code>reserva_placa</code>: Distintivo novo da reserva. O clique de um estojo e três notas que sobem: com as missões cumpridas você ganha um distintivo novo, que paga mais. Dura 1.60 segundos.</li>
 <li><code>buscando</code>: Eles estão procurando por você. Eles estão procurando por você, mas não podem vê-lo: continue assim por alguns segundos e você os afastará. Mais agudo, é o helicóptero que não consegue ver você. Dura 0.12 segundos.</li>
+<li><code>chispas_cable</code>: Faíscas de um cabo. Estalos secos em rajadas e o zumbido da corrente: num resgate, um cabo desencapado ou um quadro elétrico. Corte com Espaço; se o gás ainda estiver aberto, explode. Dura 1.30 segundos.</li>
 <li><code>pinchos</code>: Faixa de pregos. Uma viatura joga uma faixa de pregos na sua faixa: soa de onde caiu. Se você passar por cima, um pneu estoura. Dura 0.90 segundos.</li>
 <li><code>fuego_apagado</code>: Fogo apagado. O chiado do vapor e umas gotas: um fogo se apagou. Dura 1.60 segundos.</li>
+<li><code>quejido_debil</code>: Gemido fraco de um homem. Um gemido de homem quase sem voz e uma respiração trêmula: num resgate, alguém muito grave que aguenta pouco. Tire-o primeiro. Dura 2.30 segundos.</li>
+<li><code>quejido_debil_mujer</code>: Gemido fraco de uma mulher. Um gemido de mulher quase sem voz e uma respiração trêmula: num resgate, alguém muito grave que aguenta pouco. Tire-a primeiro. Dura 2.30 segundos.</li>
 <li><code>helicoptero_policia</code>: Helicóptero da polícia. No ponto mais alto, nível de procurado, o helicóptero da polícia: você o ouve chegar e circular acima. Ele toca em loop. Dura 2.00 segundos.</li>
 <li><code>guardacostas</code>: Lancha patrulha da guarda costeira. Você leva contrabando por mar e foi visto: o motor da lancha patrulha e sua sirene, no lugar de onde ela vem. Afaste-se até deixar de ouvi-la. Ele toca em loop. Dura 2.32 segundos.</li>
 <li><code>taller_armas_listo</code>: Melhoria pronta. Dois sininhos de oficina: uma melhoria da sua oficina de armas está pronta. Dura 1.00 segundos.</li>
@@ -510,7 +514,10 @@ li { margin-bottom: .3em; }
 <li><code>sirena_bomberos</code>: Sirene de bombeiros. Um uivo grave que sobe e desce devagar, com a buzina: o caminhão de bombeiros que vai a um incêndio, ou o seu. Ele toca em loop. Dura 2.94 segundos.</li>
 <li><code>sirena</code>: Sirene de polícia. Uma viatura vindo atrás de você, ou a sua, se você dirige uma. Ele toca em loop. Dura 2.00 segundos.</li>
 <li><code>pd_taser</code>: Taser. Um estalo seco e um crepitar elétrico: um agente dispara o taser em você de onde está. Se acertar, você cai e não consegue se mexer por alguns segundos. Dura 1.30 segundos.</li>
+<li><code>rescate_atrapado</code>: Um homem preso sob os escombros. Uma voz de homem, abafada pelos entulhos, que pede ajuda e bate numa pedra: num resgate, um homem preso que ainda tem forças. Soa de onde ele está. Dura 2.40 segundos.</li>
+<li><code>rescate_atrapada</code>: Uma mulher presa sob os escombros. Uma voz de mulher, abafada pelos entulhos, que pede ajuda e bate numa pedra: num resgate, uma mulher presa que ainda tem forças. Soa de onde ela está. Dura 2.40 segundos.</li>
 <li><code>caza_pista</code>: Uma pista. A folha de uma caderneta, um lápis que anota e duas notas que sobem: um vizinho te deu uma pista de quem você procura por uma recompensa, e a zona do GPS se estreita. Dura 0.90 segundos.</li>
+<li><code>fuga_gas</code>: Vazamento de gás. O chiado agudo de um cano ou um botijão vazando: num resgate, gás solto. Vá até o lugar e feche com Espaço antes que saltem faíscas. Dura 1.50 segundos.</li>
 <li><code>testigo_alcanzado</code>: Você alcança a testemunha. Uma freada de solas na calçada e um ofegar assustado: você alcançou quem corria para te denunciar. Está ao seu lado: pressione Enter. Dura 1.20 segundos.</li>
 </ul>
 <h3>Pessoas na rua e animais</h3>
@@ -594,10 +601,11 @@ li { margin-bottom: .3em; }
 <li><code>campanilla_tienda</code>: Sininho da porta da loja. Trabalhando atrás do balcão, entra um cliente: dois toques de sininho. Dura 0.90 segundos.</li>
 </ul>
 <h3>Menus, telefone e alertas de jogos</h3>
-<p>34 sons. Sons de interface curtos. Devem ser breves e discretos.</p>
+<p>35 sons. Sons de interface curtos. Devem ser breves e discretos.</p>
 <ul>
 <li><code>cronica_pluma</code>: A crônica é escrita. Uns traços rápidos de pena sobre o papel: algo do que aconteceu entra na crônica de Puerto Bravo. Dura 0.90 segundos.</li>
 <li><code>buho</code>: A noite cai. São nove da noite: uma coruja. Dura 1.60 segundos.</li>
+<li><code>rotativa</code>: A rotativa imprime sua exclusiva. Os rolos da gráfica ganhando velocidade, o papel correndo e a folha caindo: as provas que você deu ao seu contato da redação saem hoje na primeira página. Dura 2.60 segundos.</li>
 <li><code>notificacion</code>: Alerta. Alerta geral: uma nova missão, um destino definido ou uma mensagem. O que é é dito logo em seguida. Dura 0.54 segundos.</li>
 <li><code>gallo</code>: Amanhecer. São sete da manhã: um galo canta. Dura 1.10 segundos.</li>
 <li><code>aprender_teclas</code>: Aprender as teclas. O clique de uma tecla e duas notas suaves que sobem: você entra no modo para aprender as teclas, com Ctrl F1, ou sai dele. Dura 0.55 segundos.</li>
