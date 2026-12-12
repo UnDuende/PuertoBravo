@@ -401,10 +401,10 @@ class PoliciaEquipo(Subsistema):
         n = int(a.get("vivos", 0))
         if not self.rango_mas() or n <= 0:
             return 0
-        return int(AJ("vivo_extra") * n)
+        return int(AJ("vivo_extra") * n * self.p.sis.estilos.factor("vivos_paga"))      # de patrulla y respuesta, más (estilos.py)
 
     def frase_vivos(self, euros):
-        return AJ.frase("frases_vivos", euros=euros)
+        return AJ.frase("frases_vivos", euros=euros) + self.p.sis.estilos.nota("vivos_paga")
 
     def informe_baja(self, a, s, exceso):
         """Un sospechoso abatido: el motivo queda en el informe, que se dice al cerrar el aviso y se guarda."""
@@ -485,6 +485,7 @@ class PoliciaEquipo(Subsistema):
             return False
         pct = AJ("denuncia_pct") * {"pocas": AJ("denuncia_pocas"), "muchas": AJ("denuncia_muchas")}.get(p.cfg["policia_denuncias"], 100.0) / 100.0
         exceso = bool(a.get("excesos") or a.get("motivos"))
+        pct *= p.sis.estilos.factor("denuncias")                 # de patrulla, más a la vista (estilos.py)
         if exceso:
             pct *= 2
         if random.random() * 100 >= pct:
@@ -548,6 +549,7 @@ class PoliciaEquipo(Subsistema):
         if d["exceso"] or random.random() * 100 < AJ("denuncia_prospera"):
             st.denuncias = dict(st.denuncias, prosperan=int(st.denuncias.get("prosperan", 0)) + 1)
             p.decir(texto, True)
+            p.sis.estilos.al_denuncia(True)                      # de patrulla, te frena el ascenso (estilos.py)
             if p.j.policia.get("alta"):
                 p.apercibir(AJ.frase("motivo_denuncia"))
             return

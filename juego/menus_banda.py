@@ -52,6 +52,7 @@ def opciones_banda(p, Menu, Opcion, refrescar):
         Opcion(candidatos_txt, lambda: menu_candidatos(p, Menu, Opcion, refrescar),
                ayuda=tr("Con fama, gente de la calle pide entrar en tu banda. Entran como novatos y piden menos que reclutar a alguien a ciegas. Se cansan de esperar en unos días.")),
         *p.sis.banda_encargos.opciones_banda(Opcion),             # mandar a los tuyos a un trabajo por su cuenta (banda_encargos.py)
+        *p.sis.estilos.opciones_banda(Opcion),                    # el estilo de tu banda: con código, territorio, contrabando o golpes (estilos.py)
         *_opciones_foro(p, Opcion, refrescar),                    # las tareas a varios a la vez y prestar un vehículo (1.8.3)
         Opcion(tr("Cómo funciona una banda grande: rangos, mando, tareas, sede y caja"), lambda: como_funciona(p, Menu, Opcion),
                ayuda=tr("Una explicación corta, con las cifras de tu partida.")),

@@ -16,6 +16,7 @@ from .estado_suenos_noche import EstadoSuenosNoche
 from .estado_funeraria import EstadoFuneraria
 from .estado_marli import EstadoMarli
 from .estado_vida_civica import EstadoEmergencias, EstadoInformante, EstadoJuicios
+from .estado_estilos import EstadoEstilos
 from .estado_policia_equipo import EstadoPoliciaEquipo
 from .estado_vida_honrada import EstadoCharlaPasajeros, EstadoLicitaciones, EstadoPlantillaOficina, EstadoPuestoMercado
 from .estado_evolucion import (EstadoApagones, EstadoBandaNegocios, EstadoBandaViva, EstadoBandaEncargos, EstadoProteccionVecinos, EstadoSaludVida, EstadoMovilVivo, EstadoFiestasMas, EstadoCarnes, EstadoOficiosJugados, EstadoDeportes, EstadoMetas, EstadoAlquiler, EstadoFamiliaProta, EstadoReglasMundo, EstadoRoboCasas, EstadoBajosFondos, EstadoHeridas, EstadoNegociosVivos, EstadoPescaMas, EstadoCiudadMas, EstadoVidaMas, EstadoMundoVida, EstadoSonidoMas, EstadoHistoriaMas, EstadoAdultosCiudad, EstadoClientela, EstadoNegociosMas, EstadoArsenal, EstadoAscensos, EstadoAvisos, EstadoIntereses, EstadoDesgaste, EstadoJoyas, EstadoMascotasMas, EstadoMercado, EstadoLlamarEncargado, EstadoMercadoPrecios,
@@ -101,6 +102,7 @@ class Jugador:
         self.emergencias = EstadoEmergencias()  # las guardias de emergencias y los barrios que te conocen (emergencias.py)
         self.juicios = EstadoJuicios()  # tu carrera en la sala: defensa, fiscal o juez (juicios_orales.py)
         self.informante = EstadoInformante()  # las pruebas que llevas a la redacción y los expedientes (informante.py)
+        self.estilos = EstadoEstilos()  # el estilo de tu banda, de tu vida honrada y de tu policía, y lo que lleva cada uno (estilos.py)
         self.ropa = tr("ropa de calle")
         self.calzado = tr("zapatillas de calle")
         self.vestuario = {}              # lo que tienes: {"prendas", "calzado", "complementos"} (vestuario.py)

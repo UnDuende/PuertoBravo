@@ -268,7 +268,7 @@ class RoboVehiculos:
         f = AJ("base_hora") * {"bajo": AJ("bajo_pct"), "alto": AJ("alto_pct")}.get(n, 100.0) / 100.0
         b = _barrio(mapa, x, y)
         if b is not None:
-            f *= BARRIOS.get(b["id"], 100.0) / 100.0
+            f *= BARRIOS.get(b["id"], 100.0) / 100.0 * self.sis.estilos.robo_barrio(mapa, b)      # un barrio reforzado o el tuyo de policía comunitario (estilos.py)
             if b["id"] in self.j.territorios:
                 f *= AJ("tuyo_pct") / 100.0
             else:

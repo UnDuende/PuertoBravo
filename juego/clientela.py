@@ -217,7 +217,7 @@ class Clientela(Subsistema):
         r = st.rival.get(l.id)
         if r and int(r) >= self.p.dia:
             f *= 1 - AJ("rival_resta") / 100.0
-        return max(0.0, f * self.p.sis.negocios_vivos.factor(l, r))      # la nota, el espionaje y la guerra de precios
+        return max(0.0, f * self.p.sis.negocios_vivos.factor(l, r) * self.p.sis.estilos.factor("negocios"))      # la nota, el espionaje y la guerra de precios; y tu estilo (estilos.py)
 
     def factor_taller(self, l, e, mecanicos):
         """Tus mecánicos contratados gastan piezas de tu estantería: sin piezas, arreglan menos (talleres.dia_talleres)."""

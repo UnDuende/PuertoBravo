@@ -165,7 +165,7 @@ class Informante(Subsistema):
 
     def al_oficio(self, o, buena, azar=random):
         """Una jornada bien hecha de periodista, fotógrafo, abogado o cartero puede traer algo (oficios_jugados.py)."""
-        if buena and self.activo() and o.get("id") in AJ.lista("oficios") and azar.uniform(0, 100) < AJ("oficio_pct"):
+        if buena and self.activo() and o.get("id") in AJ.lista("oficios") and azar.uniform(0, 100) < AJ("oficio_pct") + self.p.sis.estilos.suma("oficio_pruebas"):
             return self.dar_prueba("oficio", decir=False)
         return ""
 
@@ -180,7 +180,7 @@ class Informante(Subsistema):
         self.st.buscar_dia = p.dia
         p.son("sello_documentos", cat="interfaz", vol=0.5)
         p.pasar_horas(AJ("buscar_horas"))
-        if azar.uniform(0, 100) < AJ("buscar_pct"):
+        if azar.uniform(0, 100) < AJ("buscar_pct") + p.sis.estilos.suma("buscar_pruebas"):      # investigación y periodismo (estilos.py)
             t = self.dar_prueba("buscar", decir=False)
             if t:
                 p.son("fp_sobre", cat="interfaz", vol=0.6)
@@ -237,9 +237,12 @@ class Informante(Subsistema):
                 p.cambiar_ciudadania(AJ("prestigio_cae"))
             else:
                 texto.append(_rellenar(AJ.frase("frases_reputacion"), nombre=self.nombre_de(c), rep=int(e["rep"])))
-            p.sis.movil.notificar(" ".join(texto))
-            p.decir(" ".join(texto))
-            p.cambiar_ciudadania(AJ("prestigio_publicar"))
+            texto.append(p.sis.estilos.nota("prestigio_publicar").strip())
+            p.sis.movil.notificar(" ".join(x for x in texto if x))
+            p.decir(" ".join(x for x in texto if x))
+            p.cambiar_ciudadania(AJ("prestigio_publicar") * p.sis.estilos.factor("prestigio_publicar"))
+            if not e["caido"]:
+                p.sis.estilos.al_publicar(c)                         # el corrupto te amenaza o te quiere comprar (estilos.py)
             p.cm_suceso("verdad_publicada")                          # la calle lo cuenta (crimen_memoria.py)
             if grado(p) == "represalias" and not e["caido"] and random.uniform(0, 100) < AJ("represalia_pct"):
                 frases = [str(r) for r in c.get("represalias") or [] if str(r).strip()]

@@ -335,6 +335,9 @@ class Golpes:
              "veh": None, "veh_tuyo": False, "subido": False, "t_tirador": 0.0, "t0": self.t, "detenidos": [], "heridos": [], "fallos": {},
              "caja_dicho": set(), "heroe": None, "alarma_antes": None, "tarde": None, "nivel": 1, "botin": int(m.get("botin_bruto", 0))}
         g["nivel"] = next((int(p.get("nivel", 1)) for p in m["pasos"] if p["tipo"] == "policia"), 0)
+        if g["nivel"]:                                           # golpe y fuga: más botín, y la policía llega con más (estilos.py)
+            g["nivel"] = min(5, g["nivel"] + int(round(self.sis.estilos.suma("golpe_busqueda"))))
+        g["botin"] = int(round(g["botin"] * self.sis.estilos.factor("golpe_botin")))
         g["guardias"] = any(p["tipo"] == "eliminar" for p in m["pasos"])
         for bid, pid in (plan.get("papeles") or {}).items():
             par = pares.get(int(bid))
@@ -800,6 +803,7 @@ class Golpes:
                     self.decir(opina)
             if g["heridos"] and not callar:
                 self.decir(tr('{_lista_txt} cobra igual, pero no podrá trabajar hasta que se cure.').format(_lista_txt=(_lista_txt(g['heridos']))))
+            self.sis.estilos.al_golpe(True, fichas)              # el escondite enfría la búsqueda (estilos.py)
             return
         if m is not None and g["botin"]:
             m.setdefault("recompensa", {})["dinero"] = int(g["botin"])       # un reintento empieza con el botín entero
@@ -813,6 +817,7 @@ class Golpes:
             if not callar:
                 self.decir(AJ.frase("frases_se_va", nombre=f["n"]) + tr(' Quedáis {banda}.').format(banda=(self.j.banda)))
         self.j.stats["golpes_fallidos"] = self.j.stats.get("golpes_fallidos", 0) + 1
+        self.sis.estilos.al_golpe(False, fichas)                 # con golpe y fuga, la banda se puede desarmar (estilos.py)
 
     def golpe_estado_txt(self):
         """Para la tecla del objetivo: en qué fase va el golpe y quién hace qué."""

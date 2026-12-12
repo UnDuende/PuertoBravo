@@ -164,7 +164,7 @@ class Licitaciones(Subsistema):
         pts += {"soborno": AJ("soborno_puntos"), "espiar": AJ("espiar_puntos")}.get(oferta.get("juego"), 0.0)
         if self.st.abierta.get("pista"):
             pts += AJ("pista_puntos")
-        return pts
+        return pts + p.sis.estilos.suma("licitacion_puntos") + p.sis.estilos.amano((self.concurso() or {}).get("id"))      # tu estilo, y lo pagado por debajo de la mesa (estilos.py)
 
     def resolver(self, rng=random):
         p = self.p
@@ -279,7 +279,7 @@ class Licitaciones(Subsistema):
                 p.j.dinero = max(0, p.j.dinero - multa)
                 if l is not None and l.id in p.j.empresa:
                     e = p.hon_emp(l)
-                    e["rep"] = max(0.0, float(e["rep"]) - AJ("penal_rep"))
+                    e["rep"] = max(0.0, float(e["rep"]) - AJ("penal_rep") * p.sis.estilos.factor("plazo_penal"))
                 st.contrato = {}
                 st.perdidas += 1
                 p.son("multa", cat="interfaz")

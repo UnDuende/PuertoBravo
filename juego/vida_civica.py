@@ -83,6 +83,7 @@ class VidaCivica(Subsistema):
                 out.append(Opcion(s.juicios.resumen(), ayuda=tr("Las vistas orales, en los juzgados del Ayuntamiento.")))
             if s.informante.activo():
                 out.append(Opcion(s.informante.resumen(), s.informante.menu_movil, ayuda=tr("Intro abre los expedientes, las pruebas que llevas y la llamada a tu contacto.")))
+            out += s.estilos.opciones_honrada(Opcion)                # tu estilo de vida honrada (estilos.py)
             out.append(Opcion(tr("Volver"), lambda: app.cerrar(m)))
             return out
         m = Menu(app, tr("Vida cívica"), ops)

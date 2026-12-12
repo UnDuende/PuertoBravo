@@ -330,6 +330,8 @@ POR_DEFECTO = {
     "juicios_revision": True,      # revisiones de presos inocentes sin dinero (juicios_orales.py)
     "informante_prensa": "si",     # pruebas contra los corruptos a tu contacto de la redacción: si | represalias | no (informante.py)
     "informante_calle": True,      # la calle comenta lo que publicas (informante.py)
+    "estilos_juego": True,         # un estilo en cada camino: tu banda, la vida honrada y la policía (estilos.py)
+    "estilos_intensidad": "normales",  # cuánto se notan sus efectos: normales | suaves | marcados (estilos.py)
     "carnes": "realista",          # carnés y licencias: realista (moto y armas se sacan) | desde_cero (también el de coche) | no (carnes.py, issue 141)
     "fiestas_mas": True,           # lo que se vive en las fiestas: Navidad, enamorados, Todos los Santos... (fiestas_mas.py, issue 141)
     "enfermedades": "normales",    # enfermedades comunes: normales | suaves | no (salud.py, 1.8.6, issue 141)
@@ -880,6 +882,7 @@ OPCIONES = {
     "rescates_graves": ["normal", "facil", "dificil", "no"],      # los rescates graves (emergencias.py)
     "juicios_orales": ["normal", "facil", "dificil", "no"],       # los juicios orales (juicios_orales.py)
     "informante_prensa": ["si", "represalias", "no"],             # el informante del periódico (informante.py)
+    "estilos_intensidad": ["normales", "suaves", "marcados"],      # los estilos de juego (estilos.py)
 }
 
 

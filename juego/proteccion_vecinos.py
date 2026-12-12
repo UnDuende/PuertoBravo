@@ -94,11 +94,11 @@ class ProteccionVecinos(Subsistema):
         ayuda = float(n.get("ayuda", 0) or 0)
         if self.ayuda_activa() and ayuda > 0:
             lealtad = float(p.prot_lealtad(bid)["lealtad"])
-            if azar.random() * 100 < ayuda * (0.5 + lealtad / 100.0):
+            if azar.random() * 100 < ayuda * (0.5 + lealtad / 100.0) * p.sis.estilos.factor("ayuda_barrio"):      # con código, el barrio te ayuda más (estilos.py)
                 t = self._ayuda(barrio, azar)
                 if t:
                     st.ayudas = int(st.ayudas or 0) + 1
-                    avisos.append(t)
+                    avisos.append(t + p.sis.estilos.nota("ayuda_barrio"))
         return avisos
 
     def _ayuda(self, barrio, azar):
@@ -147,7 +147,7 @@ class ProteccionVecinos(Subsistema):
         if float(n.get("ayuda", 0) or 0) <= 0 or float(p.prot_lealtad(bid)["lealtad"]) < AJ("esconde_lealtad"):
             return
         st.escondido = ahora                                     # una vez cada tanto, salga o no
-        if self.azar.random() * 100 >= AJ("esconde_pct"):
+        if self.azar.random() * 100 >= AJ("esconde_pct") * p.sis.estilos.factor("esconde_barrio"):
             return
         self.esconder(b.get("nombre") or bid)
 
@@ -156,7 +156,7 @@ class ProteccionVecinos(Subsistema):
         p, j = self.p, self.j
         from .combate import UMBRAL
         p.son("puerta_entrar", cat="interfaz", vol=0.6)
-        texto = AJ.frase("frases_esconde", self.azar, barrio=barrio)
+        texto = AJ.frase("frases_esconde", self.azar, barrio=barrio) + p.sis.estilos.nota("esconde_barrio")
         j.proteccion_vecinos.ayudas = int(j.proteccion_vecinos.ayudas or 0) + 1
         if j.estrellas > 1:
             j.puntos_busqueda = float(UMBRAL[j.estrellas - 2])
