@@ -10,7 +10,7 @@ from .estado_votar import EstadoVotar
 from .estado_bano import EstadoBano
 from .estado_muelle import EstadoMuelle
 from .estado_esquiva import EstadoEsquiva
-from .estado_carretera import EstadoCarretera
+from .estado_carretera import EstadoCarretera, EstadoContrabando
 from .estado_contenido import EstadoContenido
 from .estado_suenos_noche import EstadoSuenosNoche
 from .estado_funeraria import EstadoFuneraria
@@ -82,6 +82,7 @@ class Jugador:
         self.mercado_precios = EstadoMercadoPrecios()  # el mercado de casas, negocios, armas y vehículos (mercado_precios.py)
         self.negocios_mas = EstadoNegociosMas()  # los negocios nuevos y los botes de las tragaperras (negocios_mas.py, 1.8.6)
         self.carretera = EstadoCarretera()  # el encargo de carga, las cuentas del camionero y el récord del parque de rampas (carretera.py)
+        self.contrabando = EstadoContrabando()  # la mercancía escondida en el tráiler, las deudas con las bandas y las trastiendas (contrabando_pesado.py)
         self.contenido = EstadoContenido()  # las liquidaciones, la escena privada y los negocios propios en línea (contenido_red.py)
         self.suenos_noche = EstadoSuenosNoche()  # qué has soñado y cuándo, y tu diario de sueños (suenos_noche.py)
         self.funeraria = EstadoFuneraria()  # el coche fúnebre, el sepulturero, el taller de ataúdes y tu funeraria (issue 168)

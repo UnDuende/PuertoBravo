@@ -1,6 +1,6 @@
 """Los menús de los sitios del issue 156: la central de cargas (encargos y tráileres) y el parque de rampas."""
 from .i18n import tr
-from . import carretera as C, contenido, ficha_vehiculo, parque_rampas
+from . import carretera as C, contenido, ficha_vehiculo, menus_contrabando, parque_rampas
 from .formato import euros
 from .menus import Menu, Opcion
 
@@ -59,6 +59,7 @@ def central(p, l):
         if mo is not None:
             out.append(Opcion(tr("Comprar un {nombre}: {e}").format(nombre=mo["nombre"], e=euros(C.AJT.entero("trailer_precio"))), comprar,
                               ayuda=ficha_vehiculo.ayuda_compra(p, mo)))
+        out += menus_contrabando.opciones_central(p, l, lambda: m.refrescar(False))      # la mercancía de las bandas, escondida en el tráiler
         out += [Opcion(tr("Cómo funcionan los encargos"), lambda: app.decir(C.AJT.frase("frases_explica"), True),
                        ayuda=tr("Cargar, llevar la carga por carretera y descargar.")),
                 Opcion(lambda: tr("Llevas {n} encargos entregados y {e} ganados, con {km} kilómetros de carretera").format(

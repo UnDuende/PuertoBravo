@@ -418,6 +418,9 @@ class Carretera(Subsistema):
         p.son("explosion", vol=0.4)
         p.decir(AJT.frase("frases_peligrosa"), True)
         p.multar(tr("un vertido de mercancía peligrosa"), AJT.entero("multa_vertido"), 0)
+        perdido = p.sis.contrabando.perder_alijo()               # lo escondido se pierde con la carga
+        if perdido:
+            p.decir(perdido)
 
     def _mirar_entrega(self, v):
         p, enc = self.p, self.encargo()
@@ -455,6 +458,7 @@ class Carretera(Subsistema):
         if p.gps and p.gps.get("nombre") == l.nombre:
             p.cancelar_gps()
         p.decir(texto, True)
+        p.sis.contrabando.al_entregar(l)                         # y lo que iba escondido entre la carga (contrabando_pesado.py)
 
     # ------------------------------------------------------------------ la central de cargas
     def ofertas(self, l):
@@ -567,6 +571,7 @@ class Carretera(Subsistema):
         p.j.dinero -= multa
         self.j.carretera.encargo = {}
         p.quitar_gps_auto(fin=True)
+        p.sis.contrabando.al_anular()
         return AJT.frase("frases_cancela", euros=euros(multa))
 
     def encargo_txt(self):
@@ -619,6 +624,7 @@ class Carretera(Subsistema):
         p.multar(tr("saltarte una báscula abierta"), AJT.entero("multa_bascula"), AJT.entero("puntos_bascula"))
         if self.peso_total() > AJT("peso_max"):
             p.multar(tr("circular con sobrepeso"), AJT.entero("multa_sobrepeso"), AJT.entero("puntos_sobrepeso"))
+        p.sis.contrabando.al_control(azar)                       # y puede mirar la caja (contrabando_pesado.py)
         return True
 
 

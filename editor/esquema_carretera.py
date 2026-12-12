@@ -1,11 +1,12 @@
 """Esquema del editor para las carreteras entre localidades, los tráileres y el parque de rampas (issues 156 y 166;
 data/datos/carreteras.json; juego/carretera.py, juego/carretera_viaje.py, juego/carretera_a_pie.py y juego/parque_rampas.py):
 los números y las frases, los tipos de tramo, las carreteras con sus tramos y paradas, los sucesos, las cargas, las rampas
-del parque, y lo que se encuentra a pie junto a la carretera.
+del parque, lo que se encuentra a pie junto a la carretera, y el contrabando: la mercancía que las bandas esconden en el
+tráiler o mueven por avión, los retenes y las trastiendas (juego/contrabando_pesado.py).
 Añade además a la ficha de los vehículos las marcas «tráiler» y «solo sin conexión», y deja ver la clase especial de un
 monumento (la central de cargas y el parque de rampas)."""
 from juego.i18n import tr
-from juego import carretera, carretera_a_pie, parque_rampas
+from juego import carretera, carretera_a_pie, contrabando_pesado, parque_rampas
 
 
 def c(k, e, t="texto", ayuda="", **kw):
@@ -204,11 +205,90 @@ _LISTAS_PIE = {
     "ambiente_noche": (tr("Ambiente de noche"), tr("El nombre de un sonido en bucle: de noche suena en lugar del ambiente del tramo.")),
 }
 _MOMENTOS = [("", tr("A cualquier hora")), ("dia", tr("Solo de día")), ("noche", tr("Solo de noche"))]
+_G_CES = tr("Esconder mercancía")
+_G_RET = tr("Los retenes")
+_G_PIL2 = tr("Si te pillan o huyes")
+_G_BAN = tr("La confianza de las bandas")
+_G_AVI = tr("Los cargamentos por avión")
+_G_TRA2 = tr("Las trastiendas")
+_NUM_CONTRABANDO = {
+    "ofertas": (tr("Mercancías que ofrecen las bandas en cada central al día"), _G_CES, "", 1, 20),
+    "esconder_minutos": (tr("Minutos que se tarda en esconderla"), _G_CES, "", 0, 600),
+    "reten_pct": (tr("Probabilidad de un retén en un viaje con algo escondido"), _G_RET, _PCT, 0, 100),
+    "blandos_reten_pct": (tr("Retenes con la opción blandos"), _G_RET, tr("Por ciento de la probabilidad de serie."), 0, 500),
+    "duros_reten_pct": (tr("Retenes con la opción duros"), _G_RET, tr("Por ciento de la probabilidad de serie."), 0, 500),
+    "blandos_duro_pct": (tr("Retenes difíciles con la opción blandos"), _G_RET, tr("Por ciento de lo que salen los que piden más o no aceptan dinero."), 0, 1000),
+    "duros_duro_pct": (tr("Retenes difíciles con la opción duros"), _G_RET, tr("Por ciento de lo que salen los que piden más o no aceptan dinero."), 0, 1000),
+    "sospecha_factor": (tr("Cuánto pesa la sospecha de la mercancía"), _G_RET, tr("Con 1, una mercancía con sospecha 50 hace los retenes difíciles un 50 por ciento más probables."), 0, 10),
+    "sospecha_pide_pct": (tr("Lo que pide el agente que nota algo raro"), _G_RET, tr("Por ciento del soborno de su retén."), 100, 2000),
+    "regateo_pct": (tr("Probabilidad de que acepte lo de siempre"), _G_RET, _PCT, 0, 100),
+    "registro_pct": (tr("Probabilidad de que lo encuentren si solo enseñas los papeles"), _G_RET, _PCT, 0, 100),
+    "registro_sospecha_pct": (tr("Probabilidad de que lo encuentren al abrir la caja"), _G_RET, _PCT, 0, 100),
+    "registro_control_pct": (tr("Probabilidad de que lo encuentre el control de la báscula"), _G_RET, _PCT, 0, 100),
+    "saltar_pct": (tr("Probabilidad de pasar al saltarte el retén"), _G_PIL2, _PCT, 0, 100),
+    "saltar_busqueda": (tr("Nivel de búsqueda al saltártelo"), _G_PIL2, "", 0, 5),
+    "saltar_dano": (tr("Daño del tráiler al saltártelo"), _G_PIL2, "", 0, 500),
+    "pillado_multa": (tr("Multa si encuentran la mercancía"), _G_PIL2, "", 0, 1000000),
+    "pillado_gravedad": (tr("Gravedad del antecedente"), _G_PIL2, tr("De 0 a 5. Por avión, uno más."), 0, 5),
+    "pillado_prestigio": (tr("Prestigio que pierdes entre los vecinos"), _G_PIL2, "", 0, 100),
+    "abandonar_horas": (tr("Horas andando al abandonar el tráiler"), _G_PIL2, "", 0, 48),
+    "abandonar_busqueda": (tr("Nivel de búsqueda al abandonarlo"), _G_PIL2, "", 0, 5),
+    "rep_entrega": (tr("Confianza que gana la banda al entregar"), _G_BAN, tr("De -100 a 100 es lo que va de enemigos a aliados."), 0, 100),
+    "rep_minima": (tr("Confianza por debajo de la que la banda no te da nada"), _G_BAN, "", -100, 100),
+    "rep_perdida": (tr("Confianza que pierde al perder su mercancía"), _G_BAN, "", 0, 100),
+    "rep_perdida_mil": (tr("Confianza que pierde además por cada mil euros perdidos"), _G_BAN, "", 0, 100),
+    "deuda_pct": (tr("Lo que te reclama de lo perdido"), _G_BAN, _PCT, 0, 100),
+    "rep_saldar": (tr("Confianza que recupera al pagarle la deuda"), _G_BAN, "", 0, 100),
+    "avion_rep": (tr("Confianza de la banda que hace falta para un avión"), _G_AVI, "", 0, 100),
+    "avion_entregas": (tr("Cargamentos en tráiler entregados que hacen falta"), _G_AVI, "", 0, 100),
+    "avion_ofertas": (tr("Cargamentos por avión que se ofrecen al día"), _G_AVI, "", 1, 20),
+    "avion_soborno": (tr("Lo normal para los agentes de la pista"), _G_AVI, "", 0, 1000000),
+    "avion_generoso": (tr("Lo generoso para los agentes de la pista"), _G_AVI, "", 0, 1000000),
+    "avion_riesgo_sin": (tr("Riesgo sin pagar a nadie"), _G_AVI, _PCT, 0, 100),
+    "avion_riesgo": (tr("Riesgo pagando lo normal"), _G_AVI, _PCT, 0, 100),
+    "avion_riesgo_generoso": (tr("Riesgo pagando generoso"), _G_AVI, _PCT, 0, 100),
+    "avion_nuevo_pct": (tr("Probabilidad de un agente que no conoces"), _G_AVI, tr("Pagando generoso, nunca. Por ciento, de 0 a 100."), 0, 100),
+    "avion_nuevo_pide": (tr("Lo que pide ese agente"), _G_AVI, "", 0, 1000000),
+    "avion_horas": (tr("Horas que dura el vuelo"), _G_AVI, "", 0, 48),
+    "avion_parte_pct": (tr("Las cajas que son tuyas"), _G_AVI, tr("Por ciento; el resto es de la banda."), 1, 100),
+    "avion_multa": (tr("Multa si te pillan en la pista"), _G_AVI, "", 0, 1000000),
+    "avion_busqueda": (tr("Nivel de búsqueda si te pillan"), _G_AVI, "", 0, 5),
+    "rep_vuelo": (tr("Confianza que gana la banda si el avión llega"), _G_AVI, "", 0, 100),
+    "rep_aborta": (tr("Confianza que pierde si haces volver el avión"), _G_AVI, "", 0, 100),
+    "trastienda_precio": (tr("Precio de una trastienda"), _G_TRA2, "", 0, 10000000),
+    "trastienda_tope": (tr("Cajas que caben en una trastienda"), _G_TRA2, "", 1, 1000),
+    "trastienda_lote": (tr("Cajas que se mueven de una vez"), _G_TRA2, "", 1, 100),
+    "trastienda_redada_base": (tr("Probabilidad de una inspección cada noche"), _G_TRA2, _PCT, 0, 100),
+    "trastienda_redada_caja": (tr("Probabilidad de más por cada caja"), _G_TRA2, _PCT, 0, 10),
+    "trastienda_multa": (tr("Multa si la encuentran"), _G_TRA2, "", 0, 1000000),
+}
+_FRASES_CONTRABANDO = {
+    "frases_esconder": (tr("Al esconder la mercancía"), "{banda}, {nombre}"), "frases_entrega": (tr("Al entregarla"), "{destino}, {banda}, {euros}"),
+    "frases_anula": (tr("Al anular el encargo con algo escondido"), "{banda}"), "frases_reten": (tr("Aparece un retén"), ""),
+    "frases_soborno_ok": (tr("El agente coge el soborno"), ""), "frases_regateo_no": (tr("El agente no acepta lo de siempre"), ""),
+    "frases_registro_bien": (tr("Abren la caja y no ven nada"), ""), "frases_registro_mal": (tr("Abren la caja y lo encuentran"), "{multa}"),
+    "frases_saltar_ok": (tr("Te saltas el retén"), ""), "frases_saltar_mal": (tr("No consigues saltártelo"), ""),
+    "frases_abandonar": (tr("Abandonas el tráiler"), "{horas}, {lugar}"), "frases_vuelta": (tr("Das la vuelta ante el retén"), ""),
+    "frases_control": (tr("El control de la báscula lo encuentra"), ""), "frases_perdida": (tr("La banda pierde su mercancía"), "{banda}, {valor}, {deuda}"),
+    "frases_saldar": (tr("Pagas la deuda"), "{banda}, {euros}"), "frases_no_se_fian": (tr("La banda no se fía"), "{banda}"),
+    "frases_avion_despega": (tr("Despega el avión"), ""), "frases_avion_nuevo": (tr("Un agente que no conoces en la pista"), "{euros}"),
+    "frases_avion_ok": (tr("El avión llega"), "{n}, {banda}"), "frases_avion_mal": (tr("Te pillan en la pista"), "{multa}"),
+    "frases_avion_aborta": (tr("Haces volver el avión"), "{banda}"), "frases_trastienda": (tr("Al levantar una trastienda"), "{lugar}"),
+    "frases_trastienda_redada": (tr("Una inspección encuentra la trastienda"), "{lugar}, {n}, {multa}"),
+    "frases_trastienda_vendida": (tr("Vendes un negocio con trastienda"), "{lugar}, {n}"), "frases_explica": (tr("Cómo funciona"), ""),
+}
+_MEDIOS = [("trailer", tr("Escondida en un tráiler")), ("avion", tr("En un avión de carga, desde tu almacén"))]
+_RETENES = [("barato", tr("Se arregla con un soborno pequeño")), ("sospecha", tr("El agente nota algo raro y pide más")),
+            ("honrado", tr("No acepta dinero: hay que decidir"))]
 
 _ENTEROS = ("trailer_precio", "ofertas", "cancelar_multa", "multa_sobrepeso", "puntos_sobrepeso", "multa_bascula", "puntos_bascula", "multa_vertido",
             "sobrepeso_pct", "bascula_abierta_pct", "control_pct", "empresa_pct", "radio_entrega", "carga_minutos", "tanda_segundos", "premio_salto",
             "premio_record", "entrada", "vel_parada", "dano_frontal", "cafe_precio", "comida_precio", "autonomia_km", "hallazgos_n", "multa",
-            "multa_pct", "lejos_max")
+            "multa_pct", "lejos_max", "esconder_minutos", "reten_pct", "regateo_pct", "registro_pct", "registro_sospecha_pct",
+            "registro_control_pct", "saltar_pct", "saltar_busqueda", "pillado_multa", "pillado_gravedad", "abandonar_busqueda", "deuda_pct",
+            "avion_entregas", "avion_ofertas", "avion_soborno", "avion_generoso", "avion_nuevo_pide", "avion_parte_pct", "avion_multa", "avion_busqueda",
+            "trastienda_precio", "trastienda_tope", "trastienda_lote", "trastienda_multa", "blandos_reten_pct", "duros_reten_pct", "blandos_duro_pct",
+            "duros_duro_pct", "sospecha_pide_pct")
 
 
 def _campos(aj, numeros, frases=None, listas=None):
@@ -309,6 +389,27 @@ ESQUEMAS = {
         c("ton_max", tr("Toneladas como mucho"), "entero", minimo=1, maximo=60, defecto=15),
         c("peso", tr("Cuánto sale"), "decimal", minimo=0, maximo=100, defecto=1),
         c("desc", tr("Descripción"), "largo", tr("Se dice con F1 en el encargo."))]},
+    "ajuste_contrabando_trailer": {"titulo": tr("El contrabando en los tráileres y por avión: números y frases"),
+                                   "resumen": lambda d: tr("Retén en un {n} por ciento de los viajes").format(n=d.get("reten_pct", 55)),
+                                   "campos": _campos(contrabando_pesado.AJ, _NUM_CONTRABANDO, _FRASES_CONTRABANDO)},
+    "alijo": {"titulo": tr("Mercancía de una banda"), "resumen": lambda d: f"{d.get('nombre', '?')} ({d.get('banda', '?')})", "campos": [
+        c("id", tr("Identificador"), req=True),
+        c("nombre", tr("Qué es"), req=True, ayuda=tr("Con su artículo o en plural: cajas de tabaco sin precinto.")),
+        c("banda", tr("La banda que la pone"), req=True, ayuda=tr("Su nombre, como se dice en el juego: Los Tiburones. Su confianza en ti sube al entregarla y baja si se pierde.")),
+        c("medio", tr("Cómo se mueve"), "opcion", ops=_MEDIOS, req=True, defecto="trailer"),
+        c("valor", tr("Lo que vale"), "entero", tr("El dinero de la banda: si se pierde, de aquí sale lo que te reclaman."), minimo=0, maximo=10000000, defecto=5000),
+        c("paga", tr("Lo que te pagan al entregarla"), "entero", tr("Solo en el tráiler: por avión, te quedas parte de las cajas."), minimo=0, maximo=10000000, defecto=1500),
+        c("cajas", tr("Cajas del cargamento"), "entero", tr("Solo por avión."), minimo=1, maximo=1000, defecto=20),
+        c("sospecha", tr("Lo que levanta sospechas"), "decimal", tr("De 0 a 100: cuanto más, más fácil un retén difícil."), minimo=0, maximo=100, defecto=10),
+        c("peso", tr("Cuánto sale"), "decimal", minimo=0, maximo=100, defecto=1),
+        c("desc", tr("Descripción"), "largo", tr("Se dice con F1."))]},
+    "reten": {"titulo": tr("Retén de la carretera"), "resumen": lambda d: f"{d.get('id', '?')} ({d.get('tipo', '?')})", "campos": [
+        c("id", tr("Identificador"), req=True),
+        c("tipo", tr("Cómo es el agente"), "opcion", ops=_RETENES, req=True, defecto="barato"),
+        c("texto", tr("Lo que se dice al llegar"), "largo", req=True),
+        c("soborno", tr("Lo que pide"), "entero", tr("Al que nota algo raro, se le multiplica. Al que no acepta dinero, no se le ofrece."), minimo=0, maximo=1000000, defecto=200),
+        c("sonido", tr("Sonido al llegar"), "texto", tr("El nombre de un sonido."), defecto="sirena"),
+        c("peso", tr("Cuánto sale"), "decimal", minimo=0, maximo=100, defecto=1)]},
     "rampa_parque": {"titulo": tr("Rampa del parque"), "resumen": lambda d: f"{d.get('nombre', '?')} ({d.get('velocidad', '?')})", "campos": [
         c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre"), req=True),
         c("mapa", tr("Localidad"), "ref", ref="mapa", defecto="parque_rampas"),
@@ -325,6 +426,9 @@ SECCIONES = [("ajuste_carretera", tr("Las carreteras: números y frases"), "ajus
              ("sucesos_carretera", tr("Las carreteras: sucesos"), "suceso_carretera"),
              ("ajuste_trailer", tr("Los tráileres y los encargos: números y frases"), "ajuste_trailer"),
              ("cargas_trailer", tr("Los tráileres: cargas"), "carga_trailer"),
+             ("ajuste_contrabando_trailer", tr("El contrabando: números y frases"), "ajuste_contrabando_trailer"),
+             ("alijos", tr("El contrabando: la mercancía de las bandas"), "alijo"),
+             ("retenes", tr("El contrabando: los retenes"), "reten"),
              ("ajuste_parque_rampas", tr("El parque de rampas: números y frases"), "ajuste_parque_rampas"),
              ("rampas_parque", tr("El parque de rampas: rampas"), "rampa_parque"),
              ("ajuste_carretera_pie", tr("A pie junto a la carretera: números y frases"), "ajuste_carretera_pie"),

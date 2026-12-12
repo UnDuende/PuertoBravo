@@ -246,10 +246,10 @@ SECCIONES_EVOLUCION = ("joyas_puestas", "arsenal_banda", "taller_modelos", "mode
 # El trato con tus inquilinos (inquilinos.json, 1.8.4, foro): los números y las frases, las formas de ser, los perfiles y
 # los sucesos al llamar a la puerta de una casa tuya alquilada (inquilinos_trato.py)
 SECCIONES_INQUILINOS = ("inquilinos_trato", "personalidades_inquilino", "perfiles_inquilino", "sucesos_inquilino")
-# Las carreteras entre localidades, los tráileres, el parque de rampas y lo que se encuentra a pie junto a la carretera
+# Las carreteras entre localidades, los tráileres y su contrabando, el parque de rampas y lo que se encuentra a pie junto a la carretera
 # (carreteras.json, issues 156 y 166)
 SECCIONES_CARRETERA = ("ajuste_carretera", "ajuste_trailer", "tramos_carretera", "carreteras", "sucesos_carretera", "cargas_trailer",
-                       "ajuste_parque_rampas", "rampas_parque", "ajuste_carretera_pie", "hallazgos_carretera")
+                       "ajuste_parque_rampas", "rampas_parque", "ajuste_carretera_pie", "hallazgos_carretera", "ajuste_contrabando_trailer", "alijos", "retenes")
 # Los sueños al dormir, las sustancias que quitan la voluntad y el tiempo real (suenos_noche.json; suenos_noche.py, voluntad.py y tiempo_real.py)
 SECCIONES_SUENOS_NOCHE = ("ajuste_suenos_noche", "suenos_noche", "ruidos_despertar", "giros_sueno", "ajuste_voluntad", "ajuste_tiempo_real")
 # Marli, la curandera de Fuentefría (marli.json; marli.py, marli_menus.py y marli_historia.py): los números y las frases, sus
@@ -1075,6 +1075,7 @@ def configurar_modulos(d):
     from . import familia_peligro                              # noqa: F401  (tu familia en peligro, issue 83: apunta sus ajustes al cargarse)
     from . import llevar_conocido, coche_pareja, suenos, dormir_calle, contactos_carcel      # noqa: F401  (la vida social del foro, 1.8.3: apuntan sus ajustes al cargarse)
     from . import foro_banda, proteccion_barrios, prestamo_vehiculos, tareas_grupo, antiguo_dueno, reserva_policia, duracion_dia      # noqa: F401  (tu banda y tu placa, 1.8.3: apuntan sus ajustes al cargarse)
+    from . import contrabando_pesado                           # noqa: F401  (el contrabando en los tráileres: apunta sus ajustes al cargarse)
     ajustes.configurar_todos(d)
     from . import acustica                                       # cómo suena el mundo: grupos, ecos, suelas, lluvia y locales
     acustica.configurar(d)
