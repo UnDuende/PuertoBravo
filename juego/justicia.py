@@ -350,6 +350,17 @@ class Justicia:
     def jus_causa(self):
         return self.jus().get("causa") if activo(self) else None
 
+    def jus_tras_rebobinar(self, actual, copia):
+        """Al reintentar una misión, el jugador vuelve a como estaba al empezarla o en el punto de control, pero lo de la
+        justicia no se deshace: la causa, la cárcel, la fuga y el sumario son los de ahora («actual»). Solo la fianza
+        pagada después de la copia se da por devuelta, porque el dinero ya vuelve con la copia: si no, se cobraría dos
+        veces al acabar el juicio."""
+        self.j.justicia = actual
+        c = actual.get("causa") if isinstance(actual, dict) else None
+        if c and c.get("pagada"):
+            antes = ((copia.get("justicia") or {}).get("causa") or {}) if isinstance(copia, dict) else {}
+            c["pagada"] = min(int(c["pagada"]), int(antes.get("pagada", 0) or 0)) if antes.get("id") == c.get("id") else 0
+
     def jus_buscado(self):
         """¿Te busca la justicia aunque no te busque una patrulla? Fugad[o|a] o en rebeldía: no hay multa que lo arregle."""
         d = self.jus()

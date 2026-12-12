@@ -12,7 +12,7 @@ from . import destinos as D
 from .entidades import Objeto, Persona
 from .menus import Dialogo, Menu, Opcion
 from . import registro, reparto
-from . import contenido, epocas
+from . import calle, contenido, epocas
 
 
 KARMA_MAX = 100                  # «karma» de una recompensa: cuánto cambia tu prestigio entre los vecinos, de -100 a 100
@@ -233,7 +233,8 @@ class Misiones:
             self.sis.contenido.instancia_abrir("historia", str(m.get("id")))
         self.mision = {"def": m, "paso": -1, "veh": None, "enemigos": [], "objeto": None, "limite": None,
                        "copia": copy.deepcopy(self.j.a_dict()), "reloj": self.reloj, "dia": self.dia,
-                       "generado": False, "recogido": False, "restos": None, "avisos": set(), "quedan": None, "repeticion": bool(repeticion)}
+                       "generado": False, "recogido": False, "restos": None, "avisos": set(), "quedan": None, "repeticion": bool(repeticion),
+                       "ventaja": bool(reintento and getattr(self, "ventaja_al_volver", False))}
         self.app.son("notificacion")
         if repeticion and m.get("id") in self.saltadas:           # te la saltaste sin cobrar: al hacerla de verdad, la recompensa (foro 1121)
             aviso = tr(" Te la saltaste: si la acabas, cobras la recompensa que quedó pendiente; la historia no cambia.")
@@ -635,9 +636,13 @@ class Misiones:
             ms["pendiente"] = False
             # la policía puede tardar en llegar: lo que diga el paso, y en un golpe preparado, lo que la entretenga el vigilante
             espera = self.golpe_retraso_policia(p.get("nivel", 2)) if getattr(self, "golpe", None) else self._num_paso(p, "retraso")
+            ventaja = self._ventaja_policia(ms)
+            espera = max(espera, ventaja)
             if espera > 0 and self.j.estrellas == 0 and not self.cfg["sin_policia"]:
                 ms["policia_en"] = self.t + espera
-                if not getattr(self, "golpe", None):
+                if ventaja:
+                    self.decir(random.choice(calle.LISTAS["frases_ventaja_mision"]).replace("{segundos}", str(int(round(espera)))))
+                elif not getattr(self, "golpe", None):
                     self.decir(tr('La policía tardará unos {int} segundos en llegar.').format(int=(int(round(espera)))))
             else:
                 ms["policia_en"] = None
@@ -1842,9 +1847,17 @@ class Misiones:
         stats = dict(j.stats)
         garajes, barcos, barco_actual = j.garajes, j.barcos, j.barco_actual
         antecedentes = j.antecedentes                            # una detención es una detención: lo que consta en tu ficha no se borra al reintentar
+        # la búsqueda y los helicópteros sin pagar son los de ahora, no los de la copia: si te buscaban al llegar al punto
+        # de control, eso ya lo ha resuelto la detención, la caída o el reintento, y no vuelve
+        policia = j.puntos_busqueda, j.estrellas, j.cargos_helicoptero
+        justicia, deposito = j.justicia, (j.golpes_oficios or {}).get("policia_golpes")      # la causa y el depósito de la policía, también
         j.de_dict(copy.deepcopy(copia))
         j.stats.update({k: stats[k] for k in ("muertes", "detenciones", "tiempo", "antecedentes") if k in stats})
         j.antecedentes = antecedentes
+        j.puntos_busqueda, j.estrellas, j.cargos_helicoptero = policia
+        self.jus_tras_rebobinar(justicia, copia)
+        if deposito is not None:                                 # tu vehículo requisado en un golpe sigue en el depósito
+            j.golpes_oficios["policia_golpes"] = deposito
         j.garajes, j.barcos, j.barco_actual = garajes, barcos, barco_actual
         for pid in [k for k, fichas in garajes.items() if fichas and k not in j.propiedades]:
             casa_perdida = self.lug(pid)
@@ -1857,6 +1870,29 @@ class Misiones:
                     self.ficha_a_la_calle(ficha, casa_perdida)
             garajes.pop(pid, None)
 
+    def _ventaja_policia(self, ms):
+        """Los segundos de ventaja antes de que el tramo de despistar a la policía te busque, al reintentar una misión en la
+        que te detuvieron o caíste (opción «ventaja_mision», segundos en los datos de la calle). Una vez por reintento; en
+        un golpe preparado con la banda no, porque allí la llegada de la policía la lleva el golpe."""
+        if not ms.pop("ventaja", False) or not self.cfg["ventaja_mision"] or getattr(self, "golpe", None):
+            return 0.0
+        return float(calle.aj("ventaja_mision"))
+
+    def _en_la_carcel_al_volver(self, m):
+        """Con El juicio y la cárcel, el juez te ha mandado a Monteferro: la misión no se reintenta desde dentro."""
+        if not self.jus_preso():
+            return False
+        self.app.son("error")
+        self.decir(tr("Estás en prisión: {titulo} queda pendiente. Cuando salgas, puedes volver a intentarla desde el mismo lugar.").format(titulo=m["titulo"]), True)
+        return True
+
+    def _sin_persecucion_al_volver(self):
+        """Al reintentar una misión fallida, o volver a su punto de control, nadie te busca: ni la persecución de antes,
+        ni una llamada a la policía que iba de camino, ni el golpe de antes. Si el paso al que vuelves es huir de la
+        policía, es el propio paso el que la trae, con el nivel que dicen sus datos."""
+        self._cuentas_saldadas()
+        self.pd_olvidar()
+
     def fallar_mision(self, motivo):
         if self.sis.suenos_noche.interceptar("mision_fallida", motivo):
             return
@@ -1868,6 +1904,8 @@ class Misiones:
         reloj, dia = ms["reloj"], ms["dia"]
         control = ms.get("control")
         repeticion = bool(ms.get("repeticion"))
+        ventaja = bool(getattr(self, "ventaja_al_volver", False))      # te han detenido o has caído: al volver, ventaja
+        self.ventaja_al_volver = False
         self._limpiar_mision()
         self.sv_mision_fin(False)
         self.app.son("mision_fallo")
@@ -1899,30 +1937,36 @@ class Misiones:
 
         def desde_control():
             self.app.cerrar(menu)
+            if self._en_la_carcel_al_volver(m):
+                return
             lleva = self.preparar_traslado(control["mapa"])      # antes de rebobinar: el vehículo que llevas va contigo
             self._rebobinar_jugador(control["copia"])
             self.reloj, self.dia = control["reloj"], control["dia"]
-            self._fin_persecucion()
+            self._sin_persecucion_al_volver()
             self.llevarte_a(control["mapa"], control["x"], control["y"], lleva)      # si no puede ir, el tuyo se queda donde estaba
             if self.trabajo:
                 self.terminar_trabajo("")
             self.cancelar_gps()
             self.mision = {"def": m, "paso": control["paso"] - 1, "veh": None, "enemigos": [], "objeto": None, "limite": None, "repeticion": repeticion,
                            "copia": copia, "reloj": reloj, "dia": dia, "generado": False, "recogido": False, "restos": None,
-                           "avisos": set(), "quedan": None, "control": control, "reanudando": True}
+                           "avisos": set(), "quedan": None, "control": control, "reanudando": True, "ventaja": ventaja}
             self.app.son("notificacion")
             self.decir(tr('Vuelves al último punto de control de {titulo}.').format(titulo=(m['titulo'])), True)
             self._siguiente_paso()
 
         def reintentar():
             self.app.cerrar(menu)
+            if self._en_la_carcel_al_volver(m):
+                return
             l = self.lugares[m["lugar"]]
             lleva = self.preparar_traslado(l.mapa)               # antes de rebobinar: el vehículo que llevas va contigo
             self._rebobinar_jugador(copia)
             self.reloj, self.dia = reloj, dia
-            self._fin_persecucion()
+            self._sin_persecucion_al_volver()
             self.llevarte_a(l.mapa, l.x, l.y, lleva)             # y queda aparcado a tu lado
+            self.ventaja_al_volver = ventaja                     # la recoge la misión que empieza ahora
             self.iniciar_mision(m, True, repeticion)
+            self.ventaja_al_volver = False
             self.decir(self.vehiculos_tras_reintento_txt())
 
         def abandonar():

@@ -373,6 +373,7 @@ POR_DEFECTO = {
     "bomberos_acuden": True,       # los restos de un vehículo que revienta arden un rato y acude un camión de bomberos a apagarlos
     "bomberos_manguera": True,     # de bombero, o en un camión de bomberos, el fuego al que acudes sigue hasta que lo apagas tú con la manguera (1.8.3)
     "helicoptero_policia": False,  # con el nivel de búsqueda más alto, un helicóptero te localiza desde el aire
+    "ventaja_mision": True,        # tras ser detenido o caer, al volver a un tramo de despistar a la policía, unos segundos antes de que te busquen
     "controles_pinchos": True,     # con mucha búsqueda, la policía corta la calle por delante con un control y tira bandas de pinchos (persecucion.py)
     "perros_policia": True,        # a pie y con búsqueda alta, la policía suelta un perro que te persigue
     "unidades_especiales": True,   # con el nivel más alto: furgones blindados, lanchas en el mar y controles en las salidas de la localidad

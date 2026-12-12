@@ -681,6 +681,8 @@ ESQUEMAS = {
         c("rendicion_horas", tr("Horas de calabozo de más por cada nivel a partir del 2"), "entero", tr("La detención corriente son 8 horas."), minimo=1, maximo=48, defecto=8, grupo=tr("Ambulancias y rendición")),
         c("rendicion_nivel_armas", tr("Nivel desde el que se pierden todas las armas y el chaleco"), "entero", tr("Por debajo se pierden solo las de fuego, como en cualquier detención."), minimo=3, maximo=6, defecto=5, grupo=tr("Ambulancias y rendición")),
         c("frases_rendicion", tr("Lo que dice el agente que viene a esposarte"), "textos", tr("Una por línea. Lo que cambie según el protagonista sea él o ella va entre corchetes: quiet[o|a]."), grupo=tr("Ambulancias y rendición")),
+        c("ventaja_mision", tr("Segundos de ventaja al volver a una misión tras ser detenido o caer"), "entero", tr("Si el tramo al que vuelves es despistar a la policía, tarda esto en volver a buscarte. Con la opción de Opciones apagada, o a cero, la busca enseguida."), minimo=0, maximo=300, defecto=20, grupo=tr("Ambulancias y rendición")),
+        c("frases_ventaja_mision", tr("Lo que se dice al darte esa ventaja"), "textos", tr("Una por línea. {segundos} son los segundos de ventaja."), grupo=tr("Ambulancias y rendición")),
         c("helicoptero_nivel", tr("Nivel de búsqueda con el que sale el helicóptero"), "entero", minimo=1, maximo=5, defecto=5, grupo=tr("Helicóptero")),
         c("helicoptero_llega", tr("Segundos que tarda en llegar"), "entero", minimo=1, maximo=600, defecto=20, grupo=tr("Helicóptero")),
         c("helicoptero_salud", tr("Lo que aguanta"), "entero", tr("Un coche patrulla aguanta 150."), minimo=1, maximo=5000, defecto=260, grupo=tr("Helicóptero")),
