@@ -529,11 +529,15 @@ class Justicia:
         rebaja, absol = a["rebaja"], a["absolucion"]
         if c.get("abogado") == "confianza":
             rebaja, absol = AJ("confianza_rebaja"), AJ("confianza_absolucion")
+        elif c.get("abogado") == "banda":                        # el abogado de la banda (tratos_hampa.py)
+            rebaja, absol = self.sis.tratos_hampa.defensa()
         return rebaja, absol
 
     def jus_abogado_nombre(self, c):
         if c.get("abogado") == "confianza":
             return tr("tu abogado de confianza")
+        if c.get("abogado") == "banda":
+            return self.sis.tratos_hampa.abogado_nombre()
         a = abogado_def(c.get("abogado")) or abogado_def("oficio") or ABOGADOS[0]
         return a["nombre"]
 
@@ -583,6 +587,8 @@ class Justicia:
             if not self.hon_abogado():
                 return False
             c["abogado"] = "confianza"
+        elif ident == "banda":                                   # dice él mismo cómo te saca (tratos_hampa.py)
+            return self.sis.tratos_hampa.abogado_en_causa(c)
         else:
             a = abogado_def(ident)
             if a is None or (a["precio"] and not self.jus_cobrar(a["precio"])):

@@ -326,6 +326,16 @@ class EstadoBajosFondos(Estado):
               ("infiltrado", "bf_infiltrado", {}))   # {"id", "desde"}: quién de tu banda trabaja para la policía
 
 
+class EstadoTratosHampa(Estado):
+    """j.tratos_hampa (tratos_hampa.py): tu infiltrado en la comisaría, el abogado de la banda, lo tuyo con el dueño del casino y
+    el último golpe contra la policía."""
+    CAMPOS = (("topo", "th_topo", {}),              # {"n", "g", "desde", "usos", "sospecha", "turno", "investiga"}: quien te avisa desde dentro
+              ("topo_fin", "th_topo_fin", -999),     # el día en que perdiste al último, para la espera hasta el siguiente
+              ("abogado", "th_abogado", {}),         # {"n", "g", "contratado", "usos", "debe", "hasta"}
+              ("casino", "th_casino", {}),           # {"n", "g", "favores", "favor_dia", "favor", "deuda", "deuda_hasta", "veto"}
+              ("golpe", "th_golpe", -999))           # el día del último asalto al almacén de pruebas
+
+
 class EstadoNegociosMas(Estado):
     """j.negocios_mas (negocios_mas.py y tragaperras.py, 1.8.6): lo de cada negocio nuevo tuyo y los botes de las máquinas."""
     CAMPOS = (("negocios", "nm_negocios", {}),       # {id del negocio: {"flota": n, "programa": id, "produce": bool}}

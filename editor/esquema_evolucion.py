@@ -4,7 +4,7 @@ modelos (taller_modelos.py: números, modelos y mejoras), los que esperan un asc
 banco (banco_intereses.py)."""
 from juego.i18n import tr
 from juego import (apagones, arsenal_banda, salud, movil_vivo, fiestas_mas, carnes, oficios_jugados, deportes, metas, alquileres, familia_prota, reglas as reglas_mundo, vigia, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, ciudad_mas, vida_mas, mundo_vida, sonido_mas, historia_mas, adultos_ciudad, cruces, banda_chofer, banda_negocios, banda_romance, banda_tareas, banda_viva, clientela, negocios_mas, tragaperras, ascensos, avisos_juego, banco_intereses, banda_heridos, desgaste, habilidades_mas, joyas_puestas, mascotas_mas, mercado_vivo,
-                   mundo_abierto, negocios_vida, ninera, novatos, ropa_hijos, sedes_banda, seguridad_privada, taller_modelos, calle_ausencia, llamar_encargado, mercado_precios, afluencia)
+                   mundo_abierto, negocios_vida, ninera, novatos, ropa_hijos, sedes_banda, seguridad_privada, taller_modelos, calle_ausencia, llamar_encargado, mercado_precios, afluencia, tratos_hampa)
 
 
 def c(k, e, t="texto", ayuda="", **kw):
@@ -152,6 +152,50 @@ _NUMEROS["clientela"] = {
     "famoso_prestigio": (tr("Prestigio por un cliente famoso"), "", 0, 100), "ladron_prestigio": (tr("Prestigio por dejar ir al ladrón, o que pierdes por el susto"), "", 0, 100),
     "susto_fama": (tr("Fama en la calle por darle un susto"), "", 0, 100),
     "taller_piezas_mecanico": (tr("Piezas que gasta cada mecánico tuyo al día"), "", 0, 50)}
+_NUMEROS["tratos_hampa"] = {
+    "topo_precio": (tr("Lo que cuesta comprar a alguien de la comisaría"), "", 0, 10000000), "topo_sueldo": (tr("Lo que se le paga cada día"), "", 0, 100000),
+    "topo_retraso": (tr("Segundos que tarda de más la primera patrulla cuando avisa"), "", 0, 120),
+    "topo_aviso_pct": (tr("Probabilidad de que avise antes de una redada"), _PCT, 0, 100),
+    "topo_espera_dias": (tr("Días hasta poder comprar a otro tras perderlo"), "", 0, 365),
+    "sospecha_persecucion": (tr("Sospecha que suma avisar de una persecución"), "", 0, 100), "sospecha_redada": (tr("Sospecha que suma avisar de una redada"), "", 0, 100),
+    "sospecha_pregunta": (tr("Sospecha que suma preguntarle por un infiltrado"), "", 0, 100), "sospecha_golpe": (tr("Sospecha que suma pasarte el plano del almacén"), "", 0, 100),
+    "sospecha_baja": (tr("Sospecha que baja cada día"), "", 0, 100), "sospecha_turno": (tr("Sospecha con la que lo cambian de turno"), "", 1, 100),
+    "turno_dias": (tr("Días que no puede ayudarte al cambiarlo de turno"), "", 1, 60),
+    "sospecha_investiga": (tr("Sospecha con la que asuntos internos lo investiga"), "", 1, 100), "investiga_dias": (tr("Días que dura la investigación"), "", 1, 60),
+    "descubierto_pct": (tr("Probabilidad cada día de investigación de que lo descubran"), _PCT, 0, 100),
+    "delata_busqueda": (tr("Búsqueda de la policía cuando te delata"), "", 0, 5), "delata_puntos": (tr("Lo que pesa en tu causa lo que cuenta"), "", 0, 20),
+    "retirar_precio": (tr("Lo que cuesta retirarlo mientras lo investigan"), "", 0, 10000000),
+    "desconfiada_pct": (tr("Sospecha con una policía desconfiada, por ciento"), "", 1, 1000), "confiada_pct": (tr("Sospecha con una policía confiada, por ciento"), "", 1, 1000),
+    "abogado_precio": (tr("Minuta del abogado de la banda la primera vez"), "", 0, 10000000), "abogado_subida": (tr("Lo que sube su minuta cada vez"), "", 0, 10000000),
+    "abogado_plazo": (tr("Días para pagarle la minuta"), "", 1, 365), "abogado_horas": (tr("Horas en comisaría cuando viene"), "", 0, 24),
+    "abogado_multa_pct": (tr("Lo que rebaja la multa en comisaría, por ciento"), _PCT, 0, 100),
+    "abogado_libre_pct": (tr("Probabilidad de que te saque sin fianza ante el juez de guardia"), _PCT, 0, 100),
+    "abogado_fianza_pct": (tr("Si no, lo que rebaja la fianza, por ciento"), _PCT, 0, 100),
+    "abogado_rebaja": (tr("Lo que rebaja la pena en el juicio, por ciento"), _PCT, 0, 100), "abogado_absolucion": (tr("Lo que suma a la absolución, por ciento"), _PCT, 0, 100),
+    "exigente_precio_pct": (tr("Su minuta con el abogado exigente, por ciento"), "", 1, 1000), "exigente_plazo": (tr("Días para pagar con el abogado exigente"), "", 1, 365),
+    "lavar_comision": (tr("Comisión del dueño del casino por lavar, por ciento"), _PCT, 0, 100),
+    "lavar_minimo": (tr("Lo menos que lava de una vez"), "", 0, 10000000), "prestamo_interes": (tr("Interés de su préstamo, por ciento"), "", 0, 1000),
+    "prestamo_plazo": (tr("Días para devolver el préstamo"), "", 1, 365),
+    "favor_min": (tr("Días hasta que te cobra el favor, como poco"), "", 0, 365), "favor_max": (tr("Y como mucho"), "", 0, 365),
+    "favor_plazo": (tr("Días para responder a lo que te pide"), "", 1, 60), "favor_horas": (tr("Horas que lleva el trabajo"), "", 0, 24),
+    "favor_busqueda": (tr("Búsqueda de la policía que puede traer el trabajo"), "", 0, 5),
+    "favor_busqueda_pct": (tr("Probabilidad de que el trabajo traiga a la policía"), _PCT, 0, 100),
+    "favor_animo": (tr("Ánimo que pierdes con el trabajo"), "", 0, 100), "favor_fama": (tr("Fama en la calle que ganas con el trabajo"), "", 0, 10),
+    "entregar_lealtad": (tr("Lealtad que pierden los tuyos si entregas a uno"), "", 0, 100),
+    "traicion_pct": (tr("Probabilidad de que te venda aunque cumplas"), _PCT, 0, 100),
+    "traicionero_pct": (tr("Y con el dueño traicionero"), _PCT, 0, 100), "traicion_busqueda": (tr("Búsqueda de la policía cuando te vende"), "", 0, 5),
+    "traicion_puntos": (tr("Lo que pesa en tu causa su chivatazo"), "", 0, 20),
+    "venganza_salud": (tr("Salud que te quitan sus hombres si te niegas"), "", 0, 100), "venganza_euros": (tr("Deuda que te suma si te niegas"), "", 0, 10000000),
+    "cobro_salud": (tr("Salud que te quitan al cobrar una deuda vencida"), "", 0, 100), "veto_dias": (tr("Días que no te recibe tras negarte"), "", 0, 365),
+    "golpe_espera": (tr("Días entre un asalto al almacén de pruebas y el siguiente"), "", 0, 365), "golpe_horas": (tr("Horas que lleva un golpe"), "", 0, 24),
+    "golpe_sigilo_pct": (tr("Probabilidad de que salga bien de noche y sin ruido"), _PCT, 0, 100),
+    "golpe_fuerza_pct": (tr("Probabilidad de que salga bien por la fuerza"), _PCT, 0, 100),
+    "golpe_por_miembro": (tr("Lo que suma cada uno de tu banda, por ciento"), "", 0, 100), "golpe_miembros_max": (tr("Los de tu banda que cuentan, como mucho"), "", 1, 50),
+    "golpe_topo_pct": (tr("Lo que suma el plano de tu infiltrado, por ciento"), "", 0, 100),
+    "golpe_fuerza_busqueda": (tr("Búsqueda de la policía tras entrar por la fuerza"), "", 0, 5),
+    "golpe_fallo_busqueda": (tr("Búsqueda de la policía si sale mal"), "", 0, 5), "golpe_puntos": (tr("Lo que pesa en tu causa un golpe que sale mal"), "", 0, 20),
+    "furgon_pct": (tr("Probabilidad de que salga bien la emboscada al furgón"), _PCT, 0, 100),
+    "furgon_busqueda": (tr("Búsqueda de la policía tras la emboscada al furgón"), "", 0, 5)}
 _NUMEROS["afluencia"] = {
     "nivel2_pct": (tr("Gente que entra con el nivel 2, por ciento del nivel 1"), "", 1, 2000), "nivel3_pct": (tr("Con el nivel 3"), "", 1, 2000),
     "nivel4_pct": (tr("Con el nivel 4 o más"), "", 1, 2000),
@@ -498,6 +542,10 @@ _NUMEROS["mundo_abierto"] = {"fuera_dias_max": (tr("Días que cuentan mientras n
 _NUMEROS["novatos"] = {"fragmentos": (tr("Trozos de la ayuda que se le pasan a la IA"), "", 1, 30), "respuestas_sin_ia": (tr("Líneas que se dicen sin IA"), "", 1, 10),
                        "minimo": (tr("Palabras de la pregunta que tienen que salir, como poco"), "", 1, 10)}
 _LISTAS = {
+    "duenos_casino": tr("Quién manda en cada casino, uno por línea, como lugar=Nombre|h o |m: casino=Octavio Belmonte|h. Donde no se dice, alguien de la calle."),
+    "lavar_cantidades": tr("Lo que se puede lavar de una vez con el dueño del casino, en euros, una cantidad por línea."),
+    "prestamo_cantidades": tr("Lo que te puede prestar el dueño del casino, en euros, una cantidad por línea."),
+    "trabajos_favor": tr("Los trabajos que te pide el dueño del casino para devolverle un favor, uno por línea, como se dicen tras «Necesito que»."),
     "nombres_mercancia": tr("Cómo se dice cada mercancía del sótano, una por línea y en este orden: tabaco, teléfonos, relojes y tarjetas."),
     "repartidores": tr("Las empresas de reparto que traen el género a tus negocios, una por línea."),
     "ranuras": tr("Los sitios del cuerpo, uno por línea, como id=cómo se dice: mano_derecha=en la mano derecha."),
@@ -531,7 +579,7 @@ _NUMEROS["calle_ausencia"] = {"horas_min": (tr("Horas que tienen que pasar para 
                               "acecho_espera": (tr("Segundos que te da al salir antes de atacar"), "", 0, 30)}
 _MODULOS = {"calle_ausencia": calle_ausencia, "joyas_puestas": joyas_puestas, "arsenal_banda": arsenal_banda, "taller_modelos": taller_modelos, "ascensos_banda": ascensos, "intereses_banco": banco_intereses,
             "avisos_juego": avisos_juego, "apagones": apagones, "sedes_mapa": sedes_banda, "seguridad_privada": seguridad_privada,
-            "habilidades_mas": habilidades_mas, "mascotas_mas": mascotas_mas, "desgaste": desgaste, "mercado_vivo": mercado_vivo, "negocios_vida": negocios_vida, "mundo_abierto": mundo_abierto, "novatos": novatos, "banda_heridos": banda_heridos, "ninera": ninera, "ropa_hijos": ropa_hijos, "clientela": clientela, "afluencia": afluencia, "negocios_mas": negocios_mas, "tragaperras": tragaperras, "banda_negocios": banda_negocios,
+            "habilidades_mas": habilidades_mas, "mascotas_mas": mascotas_mas, "desgaste": desgaste, "mercado_vivo": mercado_vivo, "negocios_vida": negocios_vida, "mundo_abierto": mundo_abierto, "novatos": novatos, "banda_heridos": banda_heridos, "ninera": ninera, "ropa_hijos": ropa_hijos, "clientela": clientela, "afluencia": afluencia, "tratos_hampa": tratos_hampa, "negocios_mas": negocios_mas, "tragaperras": tragaperras, "banda_negocios": banda_negocios,
             "llamar_encargado": llamar_encargado, "mercado_precios": mercado_precios, "banda_viva": banda_viva, "banda_tareas": banda_tareas, "banda_romance": banda_romance, "banda_chofer": banda_chofer, "salud_vida": salud, "movil_vivo": movil_vivo, "fiestas_mas": fiestas_mas, "carnes": carnes, "oficios_jugados_aj": oficios_jugados, "deportes": deportes, "metas_aj": metas, "alquileres": alquileres, "familia_prota_aj": familia_prota, "robo_casas": robo_casas, "bajos_fondos": bajos_fondos, "heridas": heridas, "combate_mas": combate_mas, "vehiculos_mas": vehiculos_mas, "negocios_vivos": negocios_vivos, "pesca_mas": pesca_mas, "ciudad_mas": ciudad_mas, "vida_mas": vida_mas, "mundo_vida": mundo_vida, "sonido_mas": sonido_mas, "historia_mas": historia_mas, "adultos_ciudad": adultos_ciudad, "cruces": cruces}
 _TITULOS = {"calle_ausencia": tr("La calle mientras pasan horas sin ti: quién se va y quién te espera"),
             "joyas_puestas": tr("Las joyas que llevas puestas y tu elegancia"), "arsenal_banda": tr("El armero de tu banda"),
@@ -547,6 +595,7 @@ _TITULOS = {"calle_ausencia": tr("La calle mientras pasan horas sin ti: quién s
             "ninera": tr("La niñera y la guardería"), "ropa_hijos": tr("La ropa de tus hijos: números y frases"),
             "clientela": tr("La clientela de tus negocios, los repartidores y las llamadas de tu plantilla"),
             "afluencia": tr("Cuánta gente entra en tus negocios y sus eventos: números y frases"),
+            "tratos_hampa": tr("Tratos sucios: el infiltrado en la comisaría, el abogado de la banda, el casino y los golpes a la policía"),
             "llamar_encargado": tr("Llamar a tus encargados desde el móvil: quejas, llamadas y cantidades"),
             "mercado_precios": tr("El mercado de casas, negocios, armas y vehículos: números y frases"),
             "negocios_mas": tr("Los negocios nuevos: números y frases"), "tragaperras": tr("Las tragaperras: números"),
@@ -852,6 +901,7 @@ SECCIONES = [("joyas_puestas", _TITULOS["joyas_puestas"], "ajuste_joyas_puestas"
              ("prendas_hijos", tr("La ropa de tus hijos: las prendas"), "prenda_hijo"),
              ("clientela", _TITULOS["clientela"], "ajuste_clientela"),
              ("afluencia", _TITULOS["afluencia"], "ajuste_afluencia"),
+             ("tratos_hampa", _TITULOS["tratos_hampa"], "ajuste_tratos_hampa"),
              ("afluencia_negocios", tr("Cuánta gente entra en tus negocios: cada clase"), "tipo_afluencia"),
              ("eventos_negocio", tr("Los eventos que se organizan en tus negocios"), "evento_negocio"),
              ("llamar_encargado", _TITULOS["llamar_encargado"], "ajuste_llamar_encargado"),

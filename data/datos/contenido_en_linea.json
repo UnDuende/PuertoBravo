@@ -1257,6 +1257,16 @@
    "version": "1.8.7",
    "entrada": "En la cabaña de Marli, con la opción Historias con temas delicados",
    "prueba": "pruebas/test_227_historia_desaparecidos.py"
+  },
+  {
+   "id": "tratos_hampa",
+   "nombre": "Los tratos sucios: el infiltrado en la comisaría, el abogado de la banda, el dueño del casino y los golpes a la policía",
+   "modulo": "tratos_hampa",
+   "motivo": "cambian cuándo sale la policía, las redadas, las pruebas y los juicios, y en un servidor la policía y la justicia son de todos. Se juegan en tu partida, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.7",
+   "entrada": "En el móvil, Tratos sucios; y en el casino, la cita con quien lo manda",
+   "prueba": "pruebas/test_232_infiltrado_abogado_casino.py"
   }
  ]
 }

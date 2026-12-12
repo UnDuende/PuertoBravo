@@ -1384,6 +1384,8 @@ class Combate:
             j.cargos_helicoptero = 0
         caos_euros, caos_txt = caos.al_detener(self)           # los destrozos que te reclama la aseguradora (caos.py, 1.8.4)
         multa += caos_euros
+        horas, multa, abogado_txt = self.sis.tratos_hampa.abogado_detencion(horas, multa, juez)      # el abogado de la banda (tratos_hampa.py)
+        caos_txt += abogado_txt
         c = self._reaparecer("comisaria")
         j.agachado = False
         self.pasar_horas(horas)

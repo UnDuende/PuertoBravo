@@ -7,6 +7,7 @@ from . import banda_chofer, banda_negocios, banda_romance, banda_viva, alquilere
 from . import carretera, parque_rampas, piloto_vehiculos, palmares, torre      # carreteras, tráileres, piloto en todo, parque de rampas, palmarés y la radio con la torre
 from . import llamar_encargado      # llamar a tus encargados desde el móvil
 from . import afluencia      # cuánta gente entra en tus negocios y los eventos
+from . import tratos_hampa      # el infiltrado en la comisaría, el abogado de la banda, el casino y los golpes a la policía
 from . import coche_funebre, sepulturero, carpinteria_ataudes, funeraria_propia, funeraria_comun      # noqa: F401  el trabajo en la funeraria (issue 168)
 from . import mercado_precios       # el mercado de casas, negocios, armas y vehículos (issue 171)
 from . import alcaldia_red      # la alcaldía de un servidor en línea (issue 171)
@@ -811,6 +812,7 @@ def opciones(app, abrir=True, construir=False):
             si_no("sucesos", tr("Sucesos callejeros al azar"), tr("Atracos, pandilleros y maletines perdidos que aparecen de vez en cuando por la calle.")),
             *robo_casas.opciones(si_no),                 # robar en casas con sigilo y de oído (issue 143)
             *bajos_fondos.opciones(si_no),               # cara nueva, condena por otro, recursos, cárcel e infiltrados (issue 143)
+            *tratos_hampa.opciones(lista_p, si_no),      # el infiltrado en la comisaría, el abogado de la banda, el casino y los golpes a la policía
             dep.marcar(Opcion(tr("Qué sucesos callejeros salen"), lambda: menu_sucesos(app),
                               ayuda=tr("Cada suceso, del juego y de tus mods, con sí o no: por ejemplo, los maletines sí y los atracos no. Algunas localidades solo admiten unos cuantos.")),
                        None, tr("Qué sucesos callejeros salen"), "sucesos"),

@@ -877,7 +877,7 @@ class Imperio:
         costes = (dj["coste"] if dj else 0) + (seg["coste"] if seg else 0)
         caja = max(0, int(base * (1 + extra)))
         euros = int(base * extra) - costes                       # lo de más (o de menos) sobre lo que da el negocio cada medianoche
-        if _prob(AJ_DIS("redada_prob") * (1 - seguridad / 200.0)):
+        if _prob(AJ_DIS("redada_prob") * (1 - seguridad / 200.0)) and not self.sis.tratos_hampa.avisa_redada(l.nombre, avisos):      # tu infiltrado avisa (tratos_hampa.py)
             multa = AJ_DIS.entero("redada_multa")
             self.imp_multa(multa)
             euros, caja = -costes, 0
@@ -917,7 +917,7 @@ class Imperio:
         # el almacén de contrabando: si guardas mucho, redada
         for l in self.imp_tuyos("contrabando"):
             cajas = int(con["cajas"])
-            if cajas and _prob(AJ_CON("redada_base") + cajas * AJ_CON("redada_caja") + float(con["calor"]) * AJ_CON("redada_calor")):
+            if cajas and _prob(AJ_CON("redada_base") + cajas * AJ_CON("redada_caja") + float(con["calor"]) * AJ_CON("redada_calor")) and not self.sis.tratos_hampa.avisa_redada(l.nombre, avisos):
                 multa = AJ_CON.entero("redada_multa")
                 con["cajas"], con["valor"], con["calor"] = 0, 0.0, 0.0
                 self.imp_multa(multa)
@@ -929,7 +929,7 @@ class Imperio:
         for l in self.imp_tuyos("taller_armas"):
             if self.imp_precintado(l):
                 continue
-            if (int(arm["armas"]) or int(arm["material"])) and _prob(self.arm_riesgo()):
+            if (int(arm["armas"]) or int(arm["material"])) and _prob(self.arm_riesgo()) and not self.sis.tratos_hampa.avisa_redada(l.nombre, avisos):
                 n = int(arm["armas"])
                 multa = AJ_ARM.entero("redada_multa")
                 arm["armas"], arm["material"], arm["calor"] = 0, 0, 0.0

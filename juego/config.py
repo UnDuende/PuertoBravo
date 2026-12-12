@@ -220,6 +220,10 @@ POR_DEFECTO = {
     "sociedad_carcel": True,       # negocios del patio y motines (bajos_fondos.py)
     "infiltrados": True,           # infiltrados de la policía en tu banda (bajos_fondos.py)
     "sotano_mercancia": True,      # mover mercancía en el sótano de los bajos fondos, una escena privada en un servidor (bajos_fondos.py)
+    "infiltrado_comisaria": "normal",   # tu infiltrado en la comisaría: normal | desconfiada | confiada | no (tratos_hampa.py)
+    "abogado_banda": "normal",     # el abogado de la banda: normal | exigente | no (tratos_hampa.py)
+    "tratos_casino": "normal",     # tratos con el dueño del casino: normal | traicionero | no (tratos_hampa.py)
+    "golpes_policia": True,        # asaltar el almacén de pruebas y emboscar el furgón de las pruebas (tratos_hampa.py)
     "heridas_zonas": True,         # dónde te dan: cabeza, pecho, brazo, pierna (heridas.py, issue 143)
     "hemorragia": "normal",        # hemorragias y shock: normal | suave | no (heridas.py)
     "silenciador_gasta": True,     # el silenciador se gasta (heridas.py)
@@ -803,6 +807,9 @@ OPCIONES = {
     "llamadas_plantilla": ["todas", "urgentes", "no"],
     "clientela_repone": ["pregunta", "solo", "nadie"],
     "clientela_escala": ["realista", "antes"],
+    "infiltrado_comisaria": ["normal", "desconfiada", "confiada", "no"],
+    "abogado_banda": ["normal", "exigente", "no"],
+    "tratos_casino": ["normal", "traicionero", "no"],
     "ninera": ["suave", "normal", "no"],
     "bolsa_ritmo": ["normal", "tranquila", "loca"],
     "mercado_precios": ["consulta", "vivo", "no"],

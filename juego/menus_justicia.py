@@ -98,6 +98,9 @@ def _ops_abogado(p, c, al_elegir):
     if p.hon_abogado():
         ops.append((tr("Llamar a tu abogado de confianza, que ya le pagas cada semana"), tr("Te defiende sin pagar más: rebaja la pena un {r} por ciento.").format(r=int(AJ("confianza_rebaja"))),
                     lambda: (p.jus_contratar("confianza"), al_elegir())))
+    banda = p.sis.tratos_hampa.opcion_guardia(p, c, al_elegir)      # el abogado de la banda (tratos_hampa.py)
+    if banda:
+        ops.append(banda)
     oficio = None
     for a in J.ABOGADOS:
         if not a["precio"]:
