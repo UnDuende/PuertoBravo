@@ -26952,5 +26952,8 @@
   "Con si, quien tiene las heridas encendidas puede buscar pelea con una banda de la calle (en el móvil, en Territorios): vienen a por él en tandas, sin barrio en juego. La empieza su juego y el servidor la apunta, y es el servidor quien da por buena la victoria y paga el premio de los datos. Con las heridas en común, quien está cerca la oye empezar y acabar. Con no, solo sin conexión. Lo nota quien juega con la versión 1.8.7 o posterior.": "При значении «да» тот, у кого включены ранения, может затеять драку с уличной бандой (в телефоне, в разделе Территории): бандиты нападают волнами, без квартала на кону. Драку начинает его игра, а сервер её записывает, и именно сервер засчитывает победу и выплачивает награду из данных. При ранениях в общем режиме те, кто рядом, слышат её начало и конец. При значении «нет» только без подключения. Работает у тех, кто играет на версии 1.8.7 или новее.",
   "Valores: si o no.": "Значения: si («да») или no («нет»).",
   "tiene que ser si o no": "должно быть si («да») или no («нет»)",
-  "Para las marcas de género de este papel, [rol:o|a], y, si protagoniza la escena, para las de siempre, [o|a]. Sin valor, el del personaje o la persona de los que sale, o en masculino.": "Для пометок пола этой роли, [rol:ый|ая], а если она в центре сцены — и для обычных, [ый|ая]. Без значения: пол персонажа или человека, от которого она происходит, или мужской род."
+  "Para las marcas de género de este papel, [rol:o|a], y, si protagoniza la escena, para las de siempre, [o|a]. Sin valor, el del personaje o la persona de los que sale, o en masculino.": "Для пометок пола этой роли, [rol:ый|ая], а если она в центре сцены — и для обычных, [ый|ая]. Без значения: пол персонажа или человека, от которого она происходит, или мужской род.",
+  "Ermita de la Cumbre": "Часовня на вершине",
+  "Mesón de la Trucha": "Трактир «Форель»",
+  "Poza del Río Frío": "Заводь реки Фрио"
 }
