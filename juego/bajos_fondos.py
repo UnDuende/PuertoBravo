@@ -327,6 +327,8 @@ class BajosFondos(Subsistema):
                 return
             if p.dia - int(inf.get("desde", p.dia)) >= AJ.entero("infiltrado_dias"):
                 st.infiltrado = {}
+                if p.sis.tratos_hampa.avisa_redada(tr("tu banda")):      # tu infiltrado en la comisaría avisa a tiempo (tratos_hampa.py)
+                    return p.banda_echar(f.get("id"), callar=True)
                 self.j.estrellas = max(0, min(5, int(self.j.estrellas or 0) + AJ.entero("redada_busqueda")))
                 if justicia.activo(p):
                     p.jus_apuntar(tr("lo que contó un infiltrado en tu banda"), 3)

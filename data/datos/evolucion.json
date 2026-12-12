@@ -1726,6 +1726,216 @@
       ]
     }
   ],
+  "tratos_hampa": [
+    {
+      "id": "general",
+      "topo_precio": 3000,
+      "topo_sueldo": 120,
+      "topo_retraso": 12,
+      "topo_aviso_pct": 85,
+      "topo_espera_dias": 10,
+      "sospecha_persecucion": 6,
+      "sospecha_redada": 14,
+      "sospecha_pregunta": 18,
+      "sospecha_golpe": 25,
+      "sospecha_baja": 3,
+      "sospecha_turno": 45,
+      "turno_dias": 4,
+      "sospecha_investiga": 70,
+      "investiga_dias": 6,
+      "descubierto_pct": 20,
+      "delata_busqueda": 3,
+      "delata_puntos": 4,
+      "retirar_precio": 2500,
+      "desconfiada_pct": 160,
+      "confiada_pct": 60,
+      "abogado_precio": 800,
+      "abogado_subida": 600,
+      "abogado_plazo": 7,
+      "abogado_horas": 2,
+      "abogado_multa_pct": 50,
+      "abogado_libre_pct": 75,
+      "abogado_fianza_pct": 60,
+      "abogado_rebaja": 45,
+      "abogado_absolucion": 20,
+      "exigente_precio_pct": 150,
+      "exigente_plazo": 4,
+      "lavar_comision": 8,
+      "lavar_minimo": 5000,
+      "prestamo_interes": 30,
+      "prestamo_plazo": 10,
+      "favor_min": 3,
+      "favor_max": 7,
+      "favor_plazo": 3,
+      "favor_horas": 4,
+      "favor_busqueda": 2,
+      "favor_busqueda_pct": 50,
+      "favor_animo": 8,
+      "favor_fama": 2,
+      "entregar_lealtad": 15,
+      "traicion_pct": 12,
+      "traicionero_pct": 35,
+      "traicion_busqueda": 3,
+      "traicion_puntos": 3,
+      "venganza_salud": 30,
+      "venganza_euros": 3000,
+      "cobro_salud": 20,
+      "veto_dias": 15,
+      "golpe_espera": 7,
+      "golpe_horas": 2,
+      "golpe_sigilo_pct": 40,
+      "golpe_fuerza_pct": 55,
+      "golpe_por_miembro": 6,
+      "golpe_miembros_max": 5,
+      "golpe_topo_pct": 25,
+      "golpe_fuerza_busqueda": 3,
+      "golpe_fallo_busqueda": 4,
+      "golpe_puntos": 6,
+      "furgon_pct": 45,
+      "furgon_busqueda": 4,
+      "duenos_casino": [
+        "casino=Octavio Belmonte|h"
+      ],
+      "lavar_cantidades": [
+        "5000",
+        "15000",
+        "40000"
+      ],
+      "prestamo_cantidades": [
+        "5000",
+        "15000",
+        "40000"
+      ],
+      "frases_topo_captar": [
+        "Un café en un bar lejos del centro. {n}, con años de servicio y más deudas que sueldo, coge el sobre: «Te aviso de lo que oiga. Pero no me quemes».",
+        "{n} lleva doce años en la comisaría y ninguno ascendiendo. Cuenta los billetes debajo de la mesa: «Desde hoy tienes un amigo dentro»."
+      ],
+      "frases_topo_espera": [
+        "Después de lo de tu último contacto, nadie de dentro quiere ni oír tu nombre. Vuelve a intentarlo el {dia}."
+      ],
+      "frases_topo_persecucion": [
+        "Te vibra el móvil. {n}: «Retraso la salida de la patrulla. Tienes unos segundos, aprovéchalos».",
+        "Un mensaje de {n}: «He mandado a los de la zona al otro lado. Corre».",
+        "{n} te escribe desde dentro: «Les he dado mal la dirección. No te quedes ahí»."
+      ],
+      "frases_topo_redada": [
+        "Tu contacto en comisaría, {n}, te avisa la noche antes: redada en {lugar}. Cuando llega la policía, no encuentra nada.",
+        "«Mañana entran en {lugar}», te dice {n} por teléfono. Vacías todo a tiempo y la redada se queda en nada."
+      ],
+      "frases_topo_infiltrado": [
+        "{n} baja la voz: «En tu gente hay uno que habla con nosotros: {nombre}». Lo que hagas con eso, es cosa tuya."
+      ],
+      "frases_topo_sin_infiltrado": [
+        "{n} lo ha mirado: «Nadie de los tuyos habla con nosotros. De momento»."
+      ],
+      "frases_topo_turno": [
+        "{n} te escribe: «Me han cambiado de turno. Hacen preguntas. Unos días no puedo hacer nada»."
+      ],
+      "frases_topo_investiga": [
+        "{n} te llama con la voz rota: «Asuntos internos me investiga. Si me cogen, no sé lo que voy a decir». Decide en el móvil, en Tratos sucios: retirarlo ya o arriesgarte."
+      ],
+      "frases_topo_cerrada": [
+        "{n} respira por fin: asuntos internos cierra la investigación sin encontrar nada. Pero ahora lo miran de lado."
+      ],
+      "frases_topo_delata": [
+        "Han descubierto a {n}. Para salvarse, cuenta a asuntos internos todo lo que sabe de ti. La policía te busca."
+      ],
+      "frases_topo_retirar": [
+        "{n} recoge sus cosas, pide la baja y se va de la ciudad con lo que le has dado. Nadie le preguntará nada."
+      ],
+      "frases_topo_dejar": [
+        "Le dices a {n} que se acabó. Se queda callado un momento y cuelga. Mejor así."
+      ],
+      "frases_topo_sin_sueldo": [
+        "Esta vez no hay sobre para {n}. Deja de contestar a tus mensajes: has perdido a tu contacto en la comisaría."
+      ],
+      "frases_abogado_contratar": [
+        "{abogado} acepta llevar los asuntos de la banda: «Llámame si te detienen. Y paga a tiempo»."
+      ],
+      "frases_abogado_comisaria": [
+        "Al poco llega {abogado} a la comisaría, con su maletín y prisa. Sales en {horas} horas y la multa se queda en {multa} euros. Su minuta, {minuta}: págala antes del {dia}, en el móvil, en Tratos sucios."
+      ],
+      "frases_abogado_guardia_libre": [
+        "{abogado} habla un momento a solas con el juez. Sales en libertad esa misma mañana, sin fianza. El juicio: el {dia} a las {hora}, en {juzgado}. Su minuta, {minuta}: págala antes del {plazo}."
+      ],
+      "frases_abogado_guardia_fianza": [
+        "{abogado} discute la fianza y la deja en {fianza}. Su minuta, {minuta}: págala antes del {plazo}."
+      ],
+      "frases_abogado_moroso": [
+        "{abogado} no te coge el teléfono. Le debes {euros} desde el {dia}, y hasta que no se los pagues no mueve un dedo por ti."
+      ],
+      "frases_abogado_pagar": [
+        "Transfieres {euros} a {abogado}. «Así me gusta. Ya sabes dónde estoy»."
+      ],
+      "frases_abogado_despedir": [
+        "Le dices a {abogado} que la banda ya no necesita sus servicios. Se encoge de hombros: «Volverás»."
+      ],
+      "frases_casino_entrada": [
+        "Un guardia te lleva por una puerta sin cartel hasta el despacho de arriba. Moqueta gruesa, el ruido de la sala amortiguado y {quien}, que no se levanta: «Siéntate. Aquí todo tiene un precio, y lo cobro yo»."
+      ],
+      "frases_casino_veto": [
+        "El guardia ni te deja pasar: «No quiere verte hasta el {dia}»."
+      ],
+      "frases_casino_lavar": [
+        "{quien} manda que te cambien {euros} en fichas y te los devuelvan como premio, con su papel. Se queda {comision}. «Esto es un favor, y los favores se devuelven»."
+      ],
+      "frases_casino_prestamo": [
+        "{quien} desliza un maletín por la mesa: {euros}. «Me devuelves {deuda} antes del {dia}. Y me deberás un favor»."
+      ],
+      "frases_casino_devolver": [
+        "Dejas {euros} sobre la mesa de {quien}. Los cuenta despacio. «Estamos en paz. Con el dinero»."
+      ],
+      "frases_casino_cobradores": [
+        "Dos hombres de {quien} te esperan en el portal. Te vacían la cartera y la cuenta, {euros}, y te dejan un recuerdo en las costillas."
+      ],
+      "frases_casino_favor": [
+        "Te llama {quien}: «Ha llegado la hora de devolverme el favor. Necesito que {trabajo}. Tienes hasta el {dia}». Decide en el móvil, en Tratos sucios."
+      ],
+      "trabajos_favor": [
+        "le des un susto al dueño de un bar que no quiere pagar",
+        "quemes el coche de un periodista que hace demasiadas preguntas",
+        "saques del puerto un contenedor que no existe",
+        "hagas desaparecer los libros de cuentas de un socio",
+        "convenzas a una testigo de que no vio nada"
+      ],
+      "frases_casino_trabajo": [
+        "Haces lo que te pide. No es algo de lo que vayas a hablar nunca. A {quien} le basta: el favor está pagado."
+      ],
+      "frases_casino_entregar": [
+        "Le das a {quien} el nombre de {nombre}. Esa noche no vuelve a casa. Los demás de la banda se miran y no dicen nada."
+      ],
+      "frases_casino_negarte": [
+        "Le dices a {quien} que no. Al otro lado del teléfono hay un silencio largo: «Muy bien. Tú sabrás»."
+      ],
+      "frases_venganza_chivatazo": [
+        "{quien} se cobra la negativa: una llamada anónima a la policía con tu nombre y lo que has hecho."
+      ],
+      "frases_venganza_matones": [
+        "{quien} se cobra la negativa: te esperan a la salida y te dan una paliza que no olvidarás."
+      ],
+      "frases_venganza_deuda": [
+        "{quien} se cobra la negativa: ahora le debes {euros} más, y sus hombres saben dónde vives."
+      ],
+      "frases_casino_traicion": [
+        "Te la ha jugado: {quien} ha vendido tu nombre a la policía para quedar bien con ella. Te buscan."
+      ],
+      "frases_golpe_sigilo_ok": [
+        "Entráis de madrugada por la puerta de los garajes. En el almacén, cajas con números; las tuyas acaban en una bolsa y luego en el fuego. Nadie se entera hasta el cambio de turno."
+      ],
+      "frases_golpe_fuerza_ok": [
+        "Entráis a cara tapada, con gritos y armas. Mientras los tuyos cubren el pasillo, vacías los estantes de tus pruebas. Al salir, las sirenas ya suenan."
+      ],
+      "frases_golpe_mal": [
+        "Salta una alarma antes de llegar al almacén. Salís corriendo con las manos vacías y toda la comisaría detrás."
+      ],
+      "frases_furgon_ok": [
+        "Cortáis el paso al furgón en una calle estrecha. Abrís las puertas de atrás y os lleváis las cajas de tu causa. Hay disparos y sirenas por todas partes."
+      ],
+      "frases_furgon_mal": [
+        "El furgón da marcha atrás y pide refuerzos antes de que lleguéis. Las pruebas siguen camino del juzgado, y ahora hay una más."
+      ]
+    }
+  ],
   "afluencia_negocios": [
     {
       "id": "tienda",
