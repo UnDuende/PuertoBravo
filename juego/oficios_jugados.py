@@ -217,13 +217,14 @@ class OficiosJugados(Subsistema):
             elif hasattr(p, "cambiar_ciudadania"):
                 p.cambiar_ciudadania(AJ("prestigio_bien"))
         p.j.stats["jornadas_oficio"] = p.j.stats.get("jornadas_oficio", 0) + 1
+        prueba = p.sis.informante.al_oficio(o, buena)            # a veces, algo para tu contacto de la redacción (informante.py)
         texto = AJ.frase("frases_fin", oficio=self.nombre_de(o), bien=cuenta["bien"], regular=cuenta["regular"], mal=cuenta["mal"], euros=euros(n))
         nueva = min(AJ.entero("categorias"), 1 + reg["bien"] // max(1, AJ.entero("categoria_jornadas")))
         if nueva > reg["categoria"]:
             reg["categoria"] = nueva
             p.son("nivel", cat="interfaz")
             texto += " " + AJ.frase("frases_sube", oficio=self.nombre_de(o), n=nueva)
-        p.app.decir(texto, True)
+        p.app.decir(texto + ((" " + prueba) if prueba else ""), True)
 
 
 def aplicar_efectos(p, ef):

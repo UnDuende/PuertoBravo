@@ -324,6 +324,12 @@ POR_DEFECTO = {
     "deportes": True,              # deportes que juegas tú: fútbol, surf y caballo (deportes.py, issue 141)
     "trabajos_turbios": True,      # trabajos turbios: carterismo, pirateo, estafas, secuestros... (oficios_jugados.py, issue 143)
     "oficios_jugados": True,       # oficios que se juegan: enfermero, médico, abogado, periodista... (oficios_jugados.py, issue 141)
+    "rescates_graves": "normal",   # guardias de emergencias graves que se juegan de oído: normal | facil | dificil | no (emergencias.py)
+    "rescates_reconocen": True,    # el barrio donde sacaste a alguien te reconoce, confía y te avisa (emergencias.py)
+    "juicios_orales": "normal",    # vistas orales como defensa, fiscal o juez: normal | facil | dificil | no (juicios_orales.py)
+    "juicios_revision": True,      # revisiones de presos inocentes sin dinero (juicios_orales.py)
+    "informante_prensa": "si",     # pruebas contra los corruptos a tu contacto de la redacción: si | represalias | no (informante.py)
+    "informante_calle": True,      # la calle comenta lo que publicas (informante.py)
     "carnes": "realista",          # carnés y licencias: realista (moto y armas se sacan) | desde_cero (también el de coche) | no (carnes.py, issue 141)
     "fiestas_mas": True,           # lo que se vive en las fiestas: Navidad, enamorados, Todos los Santos... (fiestas_mas.py, issue 141)
     "enfermedades": "normales",    # enfermedades comunes: normales | suaves | no (salud.py, 1.8.6, issue 141)
@@ -871,6 +877,9 @@ OPCIONES = {
     "plantilla_oficina": ["normal", "suave", "dura", "no"],      # la gente de la Oficina de Empleo (plantilla_oficina.py)
     "licitaciones": ["normal", "limpias", "duras", "no"],        # los concursos de tu empresa (licitaciones.py)
     "charla_pasajeros": ["normal", "pocas", "muchas", "no"],     # lo que se oye trabajando (charla_pasajeros.py)
+    "rescates_graves": ["normal", "facil", "dificil", "no"],      # los rescates graves (emergencias.py)
+    "juicios_orales": ["normal", "facil", "dificil", "no"],       # los juicios orales (juicios_orales.py)
+    "informante_prensa": ["si", "represalias", "no"],             # el informante del periódico (informante.py)
 }
 
 

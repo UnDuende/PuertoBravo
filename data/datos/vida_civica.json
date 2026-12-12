@@ -1,0 +1,1565 @@
+{
+ "nota": "La vida cívica (propuesta de un jugador): los rescates graves que se juegan de oído (emergencias.py), los juicios orales como defensa, fiscal o juez (juicios_orales.py) y el informante del periódico (informante.py). Las cosas son del mundo del juego: sus leyes, sus tribunales y sus penas.",
+ "ajuste_emergencias": [
+  {
+   "id": "general",
+   "facil": 1.5,
+   "dificil": 0.7,
+   "aguante_1": 150,
+   "aguante_2": 90,
+   "aguante_3": 50,
+   "vol_1": 0.9,
+   "vol_2": 0.55,
+   "vol_3": 0.22,
+   "vol_fila": 0.55,
+   "vol_lado": 0.8,
+   "cada_1": 2.2,
+   "cada_2": 3,
+   "cada_3": 4.2,
+   "sacar_seg": 6,
+   "fondo_seg": 4,
+   "cerrar_seg": 5,
+   "cortar_seg": 4,
+   "gas_dano": 5,
+   "chispas_dano": 8,
+   "colapso_dano": 25,
+   "explosion_dano": 30,
+   "crujido_max": 9,
+   "crujido_min": 2,
+   "poco_pct": 25,
+   "prestigio_salvado": 1.5,
+   "prestigio_grave": 1.5,
+   "paga_salvado": 120,
+   "animo_perdido": 5,
+   "horas": 3,
+   "confianza_salvado": 12,
+   "confianza_saludo": 10,
+   "confianza_aviso": 20,
+   "confianza_max": 100,
+   "olvido_dia": 0.5,
+   "saludo_pct": 20,
+   "aviso_pct": 25,
+   "recuerdos_max": 12,
+   "frases_intro": [
+    "Aviso grave en {barrio}: {nombre}. Te pones el casco y entras."
+   ],
+   "frases_hoy": [
+    "Hoy ya has hecho una guardia de emergencias. Descansa: mañana habrá otra."
+   ],
+   "frases_sin_escenarios": [
+    "Esta noche la guardia está tranquila: no hay ningún aviso grave."
+   ],
+   "frases_nadie": [
+    "Aquí no hay nadie. Escucha: las voces suenan desde donde están."
+   ],
+   "frases_ocupado": [
+    "Sigue, que ya casi estás."
+   ],
+   "frases_empiezas_sacar": [
+    "Llegas hasta {quien} y te lo echas encima. Hacia la salida."
+   ],
+   "frases_salvado": [
+    "Sacas a {quien}. Fuera esperan los sanitarios."
+   ],
+   "frases_perdido": [
+    "Ya no se oye a {quien}."
+   ],
+   "frases_empiezas_gas": [
+    "Buscas la llave del gas a tientas."
+   ],
+   "frases_gas_cerrado": [
+    "Cierras la llave del gas. El pitido del detector se apaga."
+   ],
+   "frases_empiezas_chispas": [
+    "Buscas el cable con la manta ignífuga."
+   ],
+   "frases_chispas_cortadas": [
+    "Arrancas el cable de la caja. Se acabaron las chispas."
+   ],
+   "frases_gas_dano": [
+    "Aquí huele a gas. Toses y te lloran los ojos."
+   ],
+   "frases_chispas_dano": [
+    "Una chispa te salta al brazo. Quema."
+   ],
+   "frases_explosion": [
+    "¡El gas explota! Una llamarada barre ese lado."
+   ],
+   "frases_poco": [
+    "¡El techo cruje cada vez más! Queda muy poco."
+   ],
+   "frases_colapso": [
+    "Todo se viene abajo. Te arrastran fuera a tiempo, pero quien seguía dentro se queda allí."
+   ],
+   "frases_salida": [
+    "Estás en la salida. Escape, si quieres salir ya del todo."
+   ],
+   "frases_borde": [
+    "Por ahí no se puede pasar."
+   ],
+   "frases_fin": [
+    "Fuera, en la calle. Has sacado a {salvados} de {total}."
+   ],
+   "frases_fin_todos": [
+    "No queda nadie dentro. Los compañeros te dan una palmada en la espalda."
+   ],
+   "frases_fin_perdidos": [
+    "No pudiste sacar a {lista}. Eso te lo llevas a casa."
+   ],
+   "frases_paga": [
+    "La guardia te deja {euros}."
+   ],
+   "frases_saludo": [
+    "Alguien de {barrio} te para por la calle: «Tú eres quien sacó a mi madre de los escombros. Lo que necesites, aquí estamos.»",
+    "En {barrio} te reconocen: «¡Eh, es [el bombero|la bombera] del derrumbe!». Te invitan a un café que no aceptan que pagues."
+   ],
+   "gravedad_1": [
+    "grita fuerte"
+   ],
+   "gravedad_2": [
+    "se queja y pide ayuda"
+   ],
+   "gravedad_3": [
+    "casi no se oye"
+   ],
+   "cerca_0": [
+    "aquí mismo"
+   ],
+   "cerca_1": [
+    "cerca"
+   ],
+   "cerca_2": [
+    "al fondo"
+   ]
+  }
+ ],
+ "emergencias": [
+  {
+   "id": "derrumbe_viviendas",
+   "nombre": "el derrumbe de un bloque de viviendas",
+   "clase": "derrumbe",
+   "lugares": [
+    "bomberos"
+   ],
+   "tipos": [],
+   "peso": 10,
+   "intro": "Media fachada en el suelo y polvo que no deja ver. Entre los cascotes se oye a gente pidiendo ayuda.",
+   "aviso": "sirena_bomberos",
+   "fondo_son": "go_escombro",
+   "crujido": "crujido_entibado",
+   "colapso": "derrumbe",
+   "segundos": 85,
+   "explota": 55,
+   "victimas": [
+    {
+     "quien": "una mujer mayor con la pierna atrapada",
+     "lado": -1,
+     "fondo": 0,
+     "gravedad": 1,
+     "sonido": "grito_mujer",
+     "al_sacar": "Levantas la viga lo justo y sacas a la mujer mayor. Se agarra a tu cuello sin dejar de dar las gracias."
+    },
+    {
+     "quien": "un hombre bajo una mesa",
+     "lado": 1,
+     "fondo": 1,
+     "gravedad": 2,
+     "sonido": "grito_hombre"
+    },
+    {
+     "quien": "un bebé en su cuna",
+     "lado": 0,
+     "fondo": 1,
+     "gravedad": 2,
+     "sonido": "bebe_llanto",
+     "al_sacar": "Sacas al bebé envuelto en tu chaqueta. Fuera, su madre echa a correr hacia ti."
+    },
+    {
+     "quien": "un chico joven que casi no respira",
+     "lado": 1,
+     "fondo": 2,
+     "gravedad": 3,
+     "sonido": "dolor_npc",
+     "al_sacar": "Al fondo, bajo una puerta caída, encuentras al chico. Casi no respira, pero respira."
+    }
+   ],
+   "peligros": [
+    {
+     "tipo": "gas",
+     "lado": 0,
+     "fondo": 2,
+     "sonido": "alarma_grisu",
+     "texto": "Aquí huele a gas: la tubería de la cocina está rota.",
+     "al_quitar": "Cierras la llave general del gas. El detector deja de pitar."
+    },
+    {
+     "tipo": "chispas",
+     "lado": -1,
+     "fondo": 1,
+     "sonido": "pd_taser",
+     "texto": "Un cable pelado cuelga del techo y suelta chispas: te da un calambre."
+    }
+   ]
+  },
+  {
+   "id": "incendio_fabrica",
+   "nombre": "el incendio de una fábrica de muebles",
+   "clase": "incendio",
+   "lugares": [
+    "bomberos"
+   ],
+   "tipos": [],
+   "peso": 10,
+   "intro": "Humo negro, el crepitar de la madera y el calor en la cara. Hay gente atrapada en las naves.",
+   "aviso": "sirena_bomberos",
+   "fondo_son": "fuego",
+   "crujido": "fuego_propaga",
+   "colapso": "derrumbe",
+   "segundos": 75,
+   "explota": 45,
+   "frase_poco": "¡El fuego llega al techo de la nave! Hay que salir ya.",
+   "frase_colapso": "La cubierta de la nave se desploma entre llamas. Los compañeros tiran de ti hacia fuera.",
+   "victimas": [
+    {
+     "quien": "una operaria que golpea una puerta",
+     "lado": -1,
+     "fondo": 1,
+     "gravedad": 1,
+     "sonido": "grito_mujer"
+    },
+    {
+     "quien": "un carretillero con la pierna rota",
+     "lado": 1,
+     "fondo": 0,
+     "gravedad": 2,
+     "sonido": "dolor_npc"
+    },
+    {
+     "quien": "la vigilante de noche, desmayada por el humo",
+     "lado": -1,
+     "fondo": 2,
+     "gravedad": 3,
+     "sonido": "dolor_mujer",
+     "al_sacar": "Encuentras a la vigilante en el suelo, junto a su silla. La cargas a hombros."
+    },
+    {
+     "quien": "el encargado, que tose sin parar",
+     "lado": 1,
+     "fondo": 2,
+     "gravedad": 2,
+     "sonido": "tos"
+    }
+   ],
+   "peligros": [
+    {
+     "tipo": "gas",
+     "lado": 1,
+     "fondo": 1,
+     "sonido": "alarma_grisu",
+     "texto": "Una bombona de gas de la carretilla pierde: te mareas.",
+     "al_quitar": "Cierras la válvula de la bombona."
+    },
+    {
+     "tipo": "chispas",
+     "lado": 0,
+     "fondo": 1,
+     "sonido": "pd_taser",
+     "texto": "El cuadro eléctrico de la nave escupe chispas.",
+     "al_quitar": "Bajas el diferencial general. El cuadro se calla."
+    }
+   ]
+  },
+  {
+   "id": "choque_multiple",
+   "nombre": "un choque de varios coches en la carretera de la costa",
+   "clase": "choque",
+   "lugares": [],
+   "tipos": [
+    "hospital"
+   ],
+   "peso": 10,
+   "intro": "Seis coches empotrados unos contra otros con la niebla. Huele a gasolina y alguien grita dentro de los coches.",
+   "aviso": "sirena_ambulancia",
+   "fondo_son": "restos_ardiendo",
+   "crujido": "golpe_chapa",
+   "colapso": "explosion",
+   "segundos": 80,
+   "explota": 50,
+   "frase_poco": "¡El coche del fondo empieza a arder de verdad! Queda muy poco.",
+   "frase_colapso": "El fuego alcanza los depósitos y una bola de llamas se traga los coches. Te apartan a tiempo.",
+   "victimas": [
+    {
+     "quien": "la conductora de un utilitario",
+     "lado": -1,
+     "fondo": 0,
+     "gravedad": 1,
+     "sonido": "grito_mujer"
+    },
+    {
+     "quien": "un repartidor atrapado en su furgoneta",
+     "lado": 1,
+     "fondo": 1,
+     "gravedad": 2,
+     "sonido": "grito_hombre"
+    },
+    {
+     "quien": "una niña en la sillita de atrás",
+     "lado": 0,
+     "fondo": 1,
+     "gravedad": 2,
+     "sonido": "bebe_llanto",
+     "al_sacar": "Cortas el cinturón de la sillita y sacas a la niña. No suelta tu manga."
+    },
+    {
+     "quien": "un motorista tirado en la cuneta",
+     "lado": -1,
+     "fondo": 2,
+     "gravedad": 3,
+     "sonido": "dolor_npc",
+     "al_sacar": "El motorista está en la cuneta, al fondo, sin casco. Lo inmovilizas y lo sacas en la camilla."
+    }
+   ],
+   "peligros": [
+    {
+     "tipo": "gas",
+     "lado": 1,
+     "fondo": 2,
+     "sonido": "humo_motor",
+     "texto": "Un depósito roto pierde gasolina: los vapores te marean.",
+     "al_quitar": "Tapas la fuga del depósito con la manta y la espuma."
+    },
+    {
+     "tipo": "chispas",
+     "lado": 0,
+     "fondo": 2,
+     "sonido": "pd_taser",
+     "texto": "La batería de un coche hace chispas contra la chapa.",
+     "al_quitar": "Desconectas la batería. Se acabaron las chispas."
+    }
+   ]
+  },
+  {
+   "id": "derrumbe_aparcamiento",
+   "nombre": "el derrumbe de un aparcamiento subterráneo",
+   "clase": "derrumbe",
+   "lugares": [
+    "bomberos"
+   ],
+   "tipos": [
+    "hospital"
+   ],
+   "peso": 6,
+   "intro": "Se ha caído una planta del aparcamiento. Abajo, a oscuras, entre coches aplastados, hay gente.",
+   "aviso": "sirena_bomberos",
+   "fondo_son": "go_escombro",
+   "crujido": "crujido_entibado",
+   "colapso": "derrumbe",
+   "segundos": 70,
+   "explota": 0,
+   "victimas": [
+    {
+     "quien": "un guarda de seguridad",
+     "lado": 0,
+     "fondo": 0,
+     "gravedad": 1,
+     "sonido": "grito_hombre"
+    },
+    {
+     "quien": "una mujer dentro de su coche",
+     "lado": 1,
+     "fondo": 1,
+     "gravedad": 2,
+     "sonido": "grito_mujer"
+    },
+    {
+     "quien": "un hombre mayor bajo una columna",
+     "lado": -1,
+     "fondo": 2,
+     "gravedad": 3,
+     "sonido": "dolor_npc"
+    }
+   ],
+   "peligros": [
+    {
+     "tipo": "chispas",
+     "lado": 0,
+     "fondo": 1,
+     "sonido": "pd_taser",
+     "texto": "Un fluorescente roto cuelga de los cables y chisporrotea."
+    }
+   ]
+  },
+  {
+   "id": "riada_casas",
+   "nombre": "las casas del barrio bajo, tras la catástrofe",
+   "clase": "catastrofe",
+   "catastrofe": true,
+   "lugares": [],
+   "tipos": [],
+   "peso": 10,
+   "intro": "El agua y el barro han reventado las plantas bajas. Las paredes están empapadas y crujen.",
+   "aviso": "sirena_lejana",
+   "fondo_son": "lluvia",
+   "crujido": "crujido_entibado",
+   "colapso": "derrumbe",
+   "segundos": 90,
+   "explota": 60,
+   "victimas": [
+    {
+     "quien": "un vecino subido a un armario",
+     "lado": -1,
+     "fondo": 0,
+     "gravedad": 1,
+     "sonido": "grito_hombre"
+    },
+    {
+     "quien": "una madre con su hijo en brazos",
+     "lado": 1,
+     "fondo": 1,
+     "gravedad": 1,
+     "sonido": "grito_mujer"
+    },
+    {
+     "quien": "un anciano que no puede levantarse",
+     "lado": 0,
+     "fondo": 2,
+     "gravedad": 3,
+     "sonido": "dolor_npc"
+    },
+    {
+     "quien": "una mujer atrapada en el sótano",
+     "lado": 1,
+     "fondo": 2,
+     "gravedad": 2,
+     "sonido": "dolor_mujer"
+    }
+   ],
+   "peligros": [
+    {
+     "tipo": "gas",
+     "lado": -1,
+     "fondo": 1,
+     "sonido": "alarma_grisu",
+     "texto": "La caldera de la escalera pierde gas."
+    },
+    {
+     "tipo": "chispas",
+     "lado": 1,
+     "fondo": 0,
+     "sonido": "pd_taser",
+     "texto": "El agua ha llegado a los enchufes: saltan chispas al pasar."
+    }
+   ]
+  },
+  {
+   "id": "temporal_tejado",
+   "nombre": "un edificio con el tejado arrancado, tras la catástrofe",
+   "clase": "catastrofe",
+   "catastrofe": true,
+   "lugares": [],
+   "tipos": [],
+   "peso": 10,
+   "intro": "El tejado ha caído sobre el último piso. Entras por la escalera, que se mueve a cada paso.",
+   "aviso": "sirena_lejana",
+   "fondo_son": "lluvia_chapa",
+   "crujido": "crujido_entibado",
+   "colapso": "derrumbe",
+   "segundos": 80,
+   "explota": 0,
+   "victimas": [
+    {
+     "quien": "una estudiante en el rellano",
+     "lado": 0,
+     "fondo": 0,
+     "gravedad": 1,
+     "sonido": "grito_mujer"
+    },
+    {
+     "quien": "un hombre con un brazo atrapado",
+     "lado": -1,
+     "fondo": 1,
+     "gravedad": 2,
+     "sonido": "grito_hombre"
+    },
+    {
+     "quien": "una abuela en su butaca, al fondo",
+     "lado": 1,
+     "fondo": 2,
+     "gravedad": 3,
+     "sonido": "dolor_mujer"
+    }
+   ],
+   "peligros": [
+    {
+     "tipo": "chispas",
+     "lado": 0,
+     "fondo": 1,
+     "sonido": "pd_taser",
+     "texto": "Los cables de la antena, en el suelo, sueltan chispas con la lluvia."
+    }
+   ]
+  }
+ ],
+ "avisos_vecinos": [
+  {
+   "id": "fotos_concejal",
+   "texto": "Un vecino de {barrio} te escribe: «Por lo que hiciste por nosotros, te debo esto. No digas de dónde sale.»",
+   "efecto": "prueba"
+  },
+  {
+   "id": "papeles_obra",
+   "texto": "La portera de {barrio} te deja un sobre: «Usted es de fiar. Esto lo encontró mi marido en la obra.»",
+   "efecto": "prueba"
+  },
+  {
+   "id": "tarta",
+   "texto": "En {barrio} te han hecho una tarta: te la dejan en la puerta con una nota de agradecimiento.",
+   "efecto": "animo",
+   "valor": 6
+  },
+  {
+   "id": "colecta",
+   "texto": "Los vecinos de {barrio} han hecho una colecta para ti. No aceptan un no por respuesta.",
+   "efecto": "dinero",
+   "valor": 150
+  },
+  {
+   "id": "consejo_calle",
+   "texto": "Una vecina de {barrio} te llama: «Esta semana hay gente rara rondando los portales. Tenga cuidado si pasa por aquí de noche.»",
+   "efecto": "nada"
+  },
+  {
+   "id": "consejo_trabajo",
+   "texto": "Un vecino de {barrio} te avisa: «En el puerto buscan gente para descargar mañana temprano, y pagan bien.»",
+   "efecto": "nada"
+  }
+ ],
+ "ajuste_juicios_orales": [
+  {
+   "id": "general",
+   "facil": 0.7,
+   "dificil": 1.3,
+   "fallo_resta": 1,
+   "fallos_max": 3,
+   "argumentos_max": 2,
+   "sin_base": -1,
+   "casos_dia": 3,
+   "horas": 5,
+   "categoria_pct": 10,
+   "perder_pct": 40,
+   "prestigio_inocente": 4,
+   "prestigio_revision": 10,
+   "prestigio_culpable": 1,
+   "prestigio_pena": 1,
+   "prestigio_error": 3,
+   "animo_gana": 5,
+   "animo_peso": 4,
+   "peso_dias": 4,
+   "peso_revision_dias": 8,
+   "revision_peso": 25,
+   "revision_extra": 15,
+   "revision_max": 70,
+   "vistos_max": 4,
+   "frases_entrada": [
+    "Entras en la sala. Bancos de madera, el escudo de Puerto Bravo en la pared y un ventilador que no gira."
+   ],
+   "frases_rol_defensa": [
+    "Hoy defiendes a {acusado}, acusad[o|a] de {cargo}."
+   ],
+   "frases_rol_fiscal": [
+    "Hoy acusas, en nombre de la fiscalía, a {acusado}, por {cargo}."
+   ],
+   "frases_rol_juez": [
+    "Hoy presides la sala. Se juzga a {acusado} por {cargo}."
+   ],
+   "frases_revision": [
+    "Es una revisión: {acusado} lleva {anos} años en prisión y jura que no lo hizo. No tiene dinero para pagarte."
+   ],
+   "frases_hoy": [
+    "Hoy ya has trabajado en una vista. Vuelve mañana."
+   ],
+   "frases_sin_casos": [
+    "Hoy no hay vistas para ti en este juzgado."
+   ],
+   "frases_requisito_titulo": [
+    "Para trabajar de {rol} hace falta uno de estos estudios: {lista}."
+   ],
+   "frases_requisito_experiencia": [
+    "Para trabajar de {rol} hace falta más experiencia: {n} juicios ganados o jornadas bien hechas de abogado. Llevas {tienes}."
+   ],
+   "frases_contradiccion": [
+    "«¡Señoría!», dices. {texto}"
+   ],
+   "frases_contradiccion_otra": [
+    "Lo señalas, pero eso no ayuda a tu parte: {texto}"
+   ],
+   "frases_ya_dicha": [
+    "Eso ya lo has señalado."
+   ],
+   "frases_no_contradice": [
+    "«Eso no se contradice, letrad[o|a]», dice el juez. La sala murmura."
+   ],
+   "frases_sin_fallos": [
+    "La sala ya no te escucha: has señalado demasiadas cosas que no eran."
+   ],
+   "frases_mismo": [
+    "Tienes que elegir dos cosas distintas."
+   ],
+   "frases_argumento_sin_base": [
+    "Sin nada que lo sostenga, la sala no se lo cree."
+   ],
+   "frases_retirar": [
+    "Te levantas: «Señoría, a la vista de lo que ha salido aquí, la fiscalía retira la acusación»."
+   ],
+   "frases_absuelto": [
+    "El juez golpea el mazo: {acusado}, absuelt[o|a]. Puede irse a casa."
+   ],
+   "frases_condenado": [
+    "El juez golpea el mazo: {acusado}, condenad[o|a] a una pena {pena}."
+   ],
+   "frases_justo": [
+    "Se ha hecho justicia."
+   ],
+   "frases_injusto_inocente": [
+    "Al salir lo sabes: {acusado} no lo hizo, y va a pagar por ello."
+   ],
+   "frases_culpable_libre": [
+    "Has ganado. Al salir, tu cliente no te mira a los ojos."
+   ],
+   "frases_revision_gana": [
+    "{acusado} sale por la puerta de los juzgados después de {anos} años. Llora, te abraza y no sabe qué decir."
+   ],
+   "frases_revision_pierde": [
+    "{acusado} vuelve a la furgoneta con la cabeza baja. Te cuesta dormir."
+   ],
+   "frases_peso": [
+    "Sigues pensando en {quien}. Hoy te cuesta concentrarte."
+   ],
+   "frases_agradece": [
+    "Te llama {acusado}: «Solo quería darte las gracias. Hoy he desayunado en una terraza, mirando el mar.»"
+   ],
+   "frases_paga": [
+    "Cobras {euros} por la vista."
+   ],
+   "frases_mas_revisiones": [
+    "Se corre la voz en la cárcel: más presos sin dinero piden que lleves su caso."
+   ],
+   "lugares": [
+    "ayuntamiento"
+   ],
+   "pena_leve": [
+    "leve"
+   ],
+   "pena_media": [
+    "media"
+   ],
+   "pena_grave": [
+    "grave"
+   ]
+  }
+ ],
+ "roles_juicio": [
+  {
+   "id": "defensa",
+   "nombre": "abogado defensor",
+   "nombre_f": "abogada defensora",
+   "requisito_titulos": [
+    "grado_derecho"
+   ],
+   "experiencia": 0,
+   "paga": 180,
+   "desc": "Defiendes a quien se sienta en el banquillo. Ganas si no se le condena, sea culpable o no."
+  },
+  {
+   "id": "fiscal",
+   "nombre": "fiscal",
+   "nombre_f": "fiscal",
+   "requisito_titulos": [
+    "grado_derecho"
+   ],
+   "experiencia": 4,
+   "paga": 230,
+   "desc": "Acusas en nombre de todos. Lo justo es condenar a quien lo hizo y retirar la acusación si no fue."
+  },
+  {
+   "id": "juez",
+   "nombre": "juez",
+   "nombre_f": "jueza",
+   "requisito_titulos": [
+    "grado_derecho"
+   ],
+   "experiencia": 10,
+   "paga": 320,
+   "desc": "Escuchas a las dos partes y dictas sentencia: absolver o condenar, y con qué pena."
+  }
+ ],
+ "juicios_orales": [
+  {
+   "id": "almacen_puerto",
+   "titulo": "El robo del almacén del puerto",
+   "acusado": "Tomás Ibarra, estibador",
+   "cargo": "robar de noche en un almacén del puerto",
+   "culpable": false,
+   "pena_justa": "media",
+   "dificultad": 3,
+   "roles": [
+    "defensa",
+    "fiscal",
+    "juez"
+   ],
+   "resumen": "Una noche desaparecieron del almacén cuatro cajas de herramientas. El vigilante dice que vio a Tomás salir con una al hombro. Tomás dice que esa noche estaba en casa con su hija enferma.",
+   "declaraciones": [
+    {
+     "id": "vigilante",
+     "quien": "el vigilante nocturno, Ramón Sáez",
+     "texto": "«Lo vi clarísimo, a las dos de la madrugada, bajo la farola de la puerta: era Tomás, con una caja al hombro.»"
+    },
+    {
+     "id": "capataz",
+     "quien": "la capataz, Elvira Montes",
+     "texto": "«Tomás carga y descarga esas cajas todos los días con las manos desnudas. Es de los que menos faltan.»"
+    },
+    {
+     "id": "acusado",
+     "quien": "Tomás Ibarra",
+     "texto": "«Esa noche mi hija tenía fiebre. Estuve en casa con ella. La vecina de abajo subió a las dos a traernos un termómetro.»"
+    },
+    {
+     "id": "vecina",
+     "quien": "la vecina, Carmen Ruiz",
+     "texto": "«Subí a casa de Tomás pasadas las dos, sí. Él me abrió en pijama, con la niña en brazos.»"
+    }
+   ],
+   "pruebas": [
+    {
+     "id": "farola",
+     "nombre": "un informe del Ayuntamiento",
+     "texto": "La farola de la puerta del almacén lleva fundida desde el mes pasado: hay tres avisos de los vecinos sin atender."
+    },
+    {
+     "id": "huellas",
+     "nombre": "las huellas de las cajas",
+     "texto": "En las cajas que quedaban hay huellas de Tomás."
+    }
+   ],
+   "contradicciones": [
+    {
+     "id": "farola",
+     "a": "vigilante",
+     "b": "farola",
+     "texto": "El vigilante dice que lo vio bajo la farola, pero la farola lleva un mes fundida: a esas horas allí no se ve nada.",
+     "favorece": "defensa",
+     "puntos": 2
+    },
+    {
+     "id": "huellas",
+     "a": "huellas",
+     "b": "capataz",
+     "texto": "Las huellas no prueban nada: Tomás toca esas cajas todos los días porque es su trabajo.",
+     "favorece": "defensa",
+     "puntos": 1
+    },
+    {
+     "id": "coartada",
+     "a": "vigilante",
+     "b": "vecina",
+     "texto": "A la misma hora en que el vigilante dice verle en el puerto, la vecina le abría la puerta de su casa, en pijama.",
+     "favorece": "defensa",
+     "puntos": 2
+    }
+   ],
+   "argumentos": [
+    {
+     "rol": "defensa",
+     "texto": "Nadie pudo reconocer a nadie bajo una farola apagada",
+     "puntos": 2,
+     "r": "El juez toma nota y mira al vigilante por encima de las gafas.",
+     "requiere": "farola"
+    },
+    {
+     "rol": "defensa",
+     "texto": "Mi cliente estaba en su casa, y hay quien lo vio",
+     "puntos": 2,
+     "r": "La vecina asiente desde el público.",
+     "requiere": "coartada"
+    },
+    {
+     "rol": "defensa",
+     "texto": "Tomás es un buen padre: no haría algo así",
+     "puntos": 0,
+     "r": "Puede ser, pero eso no es una prueba."
+    },
+    {
+     "rol": "fiscal",
+     "texto": "Sus huellas están en las cajas",
+     "puntos": 1,
+     "r": "La defensa ya ha explicado por qué."
+    },
+    {
+     "rol": "fiscal",
+     "texto": "El vigilante no tiene ningún motivo para mentir",
+     "puntos": 1,
+     "r": "Pero sí pudo equivocarse."
+    },
+    {
+     "rol": "fiscal",
+     "texto": "Un estibador conoce el almacén mejor que nadie",
+     "puntos": 0,
+     "r": "Igual que todos sus compañeros."
+    }
+   ],
+   "fin_absuelto": "Tomás sale de la sala y llama a su hija desde el pasillo.",
+   "fin_condenado": "Tomás mira al público buscando a su vecina, que llora."
+  },
+  {
+   "id": "revision_lavanderia",
+   "titulo": "Revisión: el incendio de la lavandería",
+   "acusado": "Rosa Villalba, limpiadora",
+   "cargo": "quemar la lavandería en la que trabajaba",
+   "culpable": false,
+   "revision": true,
+   "anos": 6,
+   "dificultad": 4,
+   "roles": [
+    "defensa"
+   ],
+   "corrupto": "lledo",
+   "resumen": "Hace seis años ardió la lavandería del puerto y condenaron a Rosa, que la cerraba cada noche. La defendió un abogado de oficio que leyó el caso en el pasillo. Ella siempre ha dicho que no fue.",
+   "agradece": "Te llama Rosa Villalba: «He vuelto a ver a mi madre. Seis años... Gracias por creerme cuando nadie lo hacía.»",
+   "declaraciones": [
+    {
+     "id": "dueno",
+     "quien": "el dueño de la lavandería, Fermín Ortuño",
+     "texto": "«Rosa salió a las diez, como siempre, y a los pocos minutos empezó el fuego. Fue ella: estaba enfadada porque le debía dos pagas.»"
+    },
+    {
+     "id": "rosa",
+     "quien": "Rosa Villalba",
+     "texto": "«Cerré a las diez y me fui a casa andando. Me enteré del fuego por la mañana, cuando vinieron a buscarme.»"
+    },
+    {
+     "id": "bombero",
+     "quien": "el bombero que lo apagó, Andrés Pinto",
+     "texto": "«El aviso entró a las tres y diez de la madrugada. El fuego empezó en una secadora vieja; el cable estaba quemado por dentro.»"
+    }
+   ],
+   "pruebas": [
+    {
+     "id": "seguro",
+     "nombre": "la póliza del seguro",
+     "texto": "El dueño cobró de la Mutua del Puerto tres veces lo que valía el local. La póliza se amplió un mes antes del incendio y la firmó la directora en persona."
+    },
+    {
+     "id": "parte",
+     "nombre": "el parte de bomberos",
+     "texto": "Origen del fuego: cortocircuito en la secadora número tres. Hora del aviso: 3:10."
+    }
+   ],
+   "contradicciones": [
+    {
+     "id": "hora",
+     "a": "dueno",
+     "b": "parte",
+     "texto": "El dueño dice que el fuego empezó a los pocos minutos de irse Rosa, a las diez. Pero el aviso entró a las tres y diez de la madrugada: cinco horas después.",
+     "favorece": "defensa",
+     "puntos": 2
+    },
+    {
+     "id": "causa",
+     "a": "dueno",
+     "b": "bombero",
+     "texto": "El dueño dice que fue ella, pero el bombero explica que empezó en una secadora con el cable quemado: un cortocircuito.",
+     "favorece": "defensa",
+     "puntos": 2
+    },
+    {
+     "id": "motivo",
+     "a": "dueno",
+     "b": "seguro",
+     "texto": "Quien acusaba a Rosa cobró el triple de lo que valía el local, con una póliza ampliada un mes antes y firmada por la directora de la mutua.",
+     "favorece": "defensa",
+     "puntos": 1,
+     "prueba": true
+    }
+   ],
+   "argumentos": [
+    {
+     "rol": "defensa",
+     "texto": "El fuego empezó cinco horas después de que Rosa se fuera",
+     "puntos": 2,
+     "r": "Un murmullo recorre la sala.",
+     "requiere": "hora"
+    },
+    {
+     "rol": "defensa",
+     "texto": "Fue un cortocircuito, y lo dice quien lo apagó",
+     "puntos": 2,
+     "r": "El fiscal hojea el parte que nadie leyó hace seis años.",
+     "requiere": "causa"
+    },
+    {
+     "rol": "defensa",
+     "texto": "Quien la acusó es quien salió ganando",
+     "puntos": 1,
+     "r": "El dueño se revuelve en su asiento.",
+     "requiere": "motivo"
+    },
+    {
+     "rol": "defensa",
+     "texto": "Rosa es pobre: por eso la condenaron",
+     "puntos": 0,
+     "r": "Es triste, y probablemente cierto, pero no es un argumento jurídico."
+    }
+   ],
+   "fin_absuelto": "Se anula la condena. Rosa no se mueve de la silla hasta que su madre le toca el hombro.",
+   "fin_condenado": "La revisión se rechaza. Rosa ni siquiera llora: ya lo esperaba."
+  },
+  {
+   "id": "revision_gasolinera",
+   "titulo": "Revisión: el atraco de la gasolinera",
+   "acusado": "Joaquín Morell, pescador",
+   "cargo": "atracar la gasolinera de la carretera de Monteferro",
+   "culpable": false,
+   "revision": true,
+   "anos": 9,
+   "dificultad": 4,
+   "roles": [
+    "defensa"
+   ],
+   "corrupto": "prieto",
+   "resumen": "Hace nueve años atracaron la gasolinera de la carretera de Monteferro. A Joaquín lo reconoció el empleado y nada más. No tenía dinero para un abogado ni para un recurso.",
+   "agradece": "Te llama Joaquín Morell desde el puerto: «He vuelto a salir con la barca. Te debo la vida, y una caja de lo que pesque.»",
+   "declaraciones": [
+    {
+     "id": "empleado",
+     "quien": "el empleado de la gasolinera, Luis Barrera",
+     "texto": "«Era un hombre muy alto, de casi dos metros, con barba. En comisaría me enseñaron una foto y dije que era él.»"
+    },
+    {
+     "id": "agente",
+     "quien": "la agente que llevó el caso",
+     "texto": "«Hicimos una rueda de reconocimiento con varios hombres, como manda la ley, y el testigo lo señaló sin dudar.»"
+    },
+    {
+     "id": "joaquin",
+     "quien": "Joaquín Morell",
+     "texto": "«Yo esa noche estaba en la mar. Nunca he llevado barba: me pica.»"
+    }
+   ],
+   "pruebas": [
+    {
+     "id": "ficha",
+     "nombre": "la ficha de la prisión",
+     "texto": "Joaquín Morell: un metro sesenta y dos. Sin barba en ninguna foto."
+    },
+    {
+     "id": "cofradia",
+     "nombre": "el libro de la cofradía de pescadores",
+     "texto": "La noche del atraco, la barca de Joaquín salió a las nueve y volvió a las seis de la mañana."
+    }
+   ],
+   "contradicciones": [
+    {
+     "id": "altura",
+     "a": "empleado",
+     "b": "ficha",
+     "texto": "El empleado habla de un hombre de casi dos metros con barba. Joaquín mide un metro sesenta y dos y nunca ha llevado barba.",
+     "favorece": "defensa",
+     "puntos": 2
+    },
+    {
+     "id": "rueda",
+     "a": "empleado",
+     "b": "agente",
+     "texto": "La agente dice que hubo una rueda de reconocimiento; el empleado, que solo le enseñaron una foto. Alguien de comisaría lo arregló.",
+     "favorece": "defensa",
+     "puntos": 2,
+     "prueba": true
+    },
+    {
+     "id": "mar",
+     "a": "empleado",
+     "b": "cofradia",
+     "texto": "A la hora del atraco, la barca de Joaquín estaba en la mar: lo apuntó la cofradía.",
+     "favorece": "defensa",
+     "puntos": 1
+    }
+   ],
+   "argumentos": [
+    {
+     "rol": "defensa",
+     "texto": "El hombre que vio el testigo no se parece en nada a Joaquín",
+     "puntos": 2,
+     "r": "El juez pide la ficha y la lee dos veces.",
+     "requiere": "altura"
+    },
+    {
+     "rol": "defensa",
+     "texto": "No hubo rueda: le enseñaron una sola foto",
+     "puntos": 2,
+     "r": "La agente baja la vista.",
+     "requiere": "rueda"
+    },
+    {
+     "rol": "defensa",
+     "texto": "Estaba en la mar, y está apuntado",
+     "puntos": 1,
+     "r": "El patrón mayor de la cofradía asiente desde el público.",
+     "requiere": "mar"
+    },
+    {
+     "rol": "defensa",
+     "texto": "Nueve años es mucho tiempo: dejadle salir",
+     "puntos": 0,
+     "r": "La sala calla. No es así como funciona."
+    }
+   ],
+   "fin_absuelto": "Se anula la condena y se abre una investigación sobre cómo se hizo el reconocimiento.",
+   "fin_condenado": "Se rechaza la revisión. Joaquín vuelve a Monteferro."
+  },
+  {
+   "id": "estafa_jubilados",
+   "titulo": "La estafa de los seguros falsos",
+   "acusado": "Marcos Peral, comercial",
+   "cargo": "vender seguros que no existían a personas mayores",
+   "culpable": true,
+   "pena_justa": "media",
+   "dificultad": 3,
+   "roles": [
+    "defensa",
+    "fiscal",
+    "juez"
+   ],
+   "resumen": "Una docena de jubilados de Puerto Bravo pagaron un seguro de hogar que no existía. Todos describen a un comercial muy amable. Marcos dice que no ha visto a esa gente en su vida.",
+   "declaraciones": [
+    {
+     "id": "marcos",
+     "quien": "Marcos Peral",
+     "texto": "«No conozco a la señora Benítez. No he estado nunca en su barrio. Yo vendo enciclopedias.»"
+    },
+    {
+     "id": "benitez",
+     "quien": "la señora Benítez, jubilada",
+     "texto": "«Vino a casa tres veces. Muy educado. Me dijo que si no firmaba ese día, perdía la oferta.»"
+    },
+    {
+     "id": "socio",
+     "quien": "su antiguo socio, Ignacio Pons",
+     "texto": "«Marcos me contó que había encontrado una mina con los mayores. Yo me fui de la empresa por eso.»"
+    }
+   ],
+   "pruebas": [
+    {
+     "id": "llamadas",
+     "nombre": "el registro de llamadas",
+     "texto": "El móvil de Marcos llamó a la señora Benítez catorce veces en un mes."
+    },
+    {
+     "id": "cuenta",
+     "nombre": "la cuenta del banco",
+     "texto": "Los pagos de los jubilados acababan en una cuenta a nombre de la madre de Marcos."
+    }
+   ],
+   "contradicciones": [
+    {
+     "id": "llamadas",
+     "a": "marcos",
+     "b": "llamadas",
+     "texto": "Marcos dice que no conoce a la señora Benítez, pero su móvil la llamó catorce veces en un mes.",
+     "favorece": "acusacion",
+     "puntos": 2
+    },
+    {
+     "id": "cuenta",
+     "a": "marcos",
+     "b": "cuenta",
+     "texto": "Dice que vende enciclopedias, pero el dinero de los seguros acababa en la cuenta de su madre.",
+     "favorece": "acusacion",
+     "puntos": 2
+    },
+    {
+     "id": "socio",
+     "a": "socio",
+     "b": "marcos",
+     "texto": "Su socio se fue porque él mismo le contó lo de los mayores; él dice que no ha estado nunca en el barrio.",
+     "favorece": "acusacion",
+     "puntos": 1
+    }
+   ],
+   "argumentos": [
+    {
+     "rol": "fiscal",
+     "texto": "Dice no conocerla, pero la llamó catorce veces",
+     "puntos": 2,
+     "r": "Marcos se afloja la corbata.",
+     "requiere": "llamadas"
+    },
+    {
+     "rol": "fiscal",
+     "texto": "El dinero acababa en la cuenta de su familia",
+     "puntos": 2,
+     "r": "Su abogado pide un vaso de agua.",
+     "requiere": "cuenta"
+    },
+    {
+     "rol": "fiscal",
+     "texto": "Tiene cara de estafador",
+     "puntos": -1,
+     "r": "El juez te llama la atención: eso sobra."
+    },
+    {
+     "rol": "defensa",
+     "texto": "Nadie le vio firmar ningún papel",
+     "puntos": 1,
+     "r": "Es verdad, pero hay más pruebas que eso."
+    },
+    {
+     "rol": "defensa",
+     "texto": "La señora Benítez es mayor y puede confundirse",
+     "puntos": 0,
+     "r": "La señora Benítez se levanta indignada."
+    },
+    {
+     "rol": "defensa",
+     "texto": "Su socio le guarda rencor",
+     "puntos": 1,
+     "r": "Puede ser, pero las llamadas siguen ahí."
+    }
+   ],
+   "fin_absuelto": "Los jubilados salen de la sala sin decir nada.",
+   "fin_condenado": "Los jubilados del público aplauden. La señora Benítez se seca los ojos."
+  },
+  {
+   "id": "atropello_rotonda",
+   "titulo": "El atropello de la rotonda",
+   "acusado": "Lidia Campos, repartidora",
+   "cargo": "atropellar a un ciclista por ir demasiado deprisa",
+   "culpable": true,
+   "pena_justa": "leve",
+   "dificultad": 3,
+   "roles": [
+    "defensa",
+    "fiscal",
+    "juez"
+   ],
+   "resumen": "En la rotonda del paseo, la furgoneta de Lidia atropelló a un ciclista, que se rompió la cadera. Ella dice que frenó a tiempo y que el ciclista se saltó el ceda el paso.",
+   "declaraciones": [
+    {
+     "id": "lidia",
+     "quien": "Lidia Campos",
+     "texto": "«Iba despacio, a treinta como mucho, y frené en cuanto le vi. Se me echó encima.»"
+    },
+    {
+     "id": "ciclista",
+     "quien": "el ciclista, Pablo Rey",
+     "texto": "«Yo entraba en la rotonda con prioridad. La furgoneta venía lanzada.»"
+    },
+    {
+     "id": "testigo",
+     "quien": "una testigo en la parada del autobús",
+     "texto": "«El de la bici no miró. Entró sin parar en el ceda el paso.»"
+    }
+   ],
+   "pruebas": [
+    {
+     "id": "frenada",
+     "nombre": "las marcas en el asfalto",
+     "texto": "No hay marcas de frenada antes del punto del golpe. La furgoneta paró ocho metros más allá."
+    },
+    {
+     "id": "tacografo",
+     "nombre": "el registro de velocidad de la furgoneta",
+     "texto": "Sesenta y dos kilómetros por hora al entrar en la rotonda. El límite es treinta."
+    }
+   ],
+   "contradicciones": [
+    {
+     "id": "velocidad",
+     "a": "lidia",
+     "b": "tacografo",
+     "texto": "Lidia dice que iba a treinta como mucho; el registro de la furgoneta marca sesenta y dos.",
+     "favorece": "acusacion",
+     "puntos": 2
+    },
+    {
+     "id": "frenada",
+     "a": "lidia",
+     "b": "frenada",
+     "texto": "Dice que frenó en cuanto le vio, pero no hay ni una marca de frenada antes del golpe.",
+     "favorece": "acusacion",
+     "puntos": 2
+    },
+    {
+     "id": "prioridad",
+     "a": "ciclista",
+     "b": "testigo",
+     "texto": "El ciclista dice que tenía prioridad, pero la testigo le vio entrar sin parar en el ceda el paso.",
+     "favorece": "defensa",
+     "puntos": 1
+    }
+   ],
+   "argumentos": [
+    {
+     "rol": "fiscal",
+     "texto": "Iba al doble de la velocidad permitida",
+     "puntos": 2,
+     "r": "Lidia baja la cabeza.",
+     "requiere": "velocidad"
+    },
+    {
+     "rol": "fiscal",
+     "texto": "Ni siquiera llegó a frenar",
+     "puntos": 2,
+     "r": "El juez apunta algo.",
+     "requiere": "frenada"
+    },
+    {
+     "rol": "defensa",
+     "texto": "El ciclista no respetó el ceda el paso",
+     "puntos": 2,
+     "r": "La sala murmura: la culpa podría ser compartida.",
+     "requiere": "prioridad"
+    },
+    {
+     "rol": "defensa",
+     "texto": "Lidia trabaja doce horas al día y la empresa le exige prisa",
+     "puntos": 1,
+     "r": "El juez lo tendrá en cuenta, quizá, para la pena."
+    },
+    {
+     "rol": "fiscal",
+     "texto": "Los repartidores conducen todos como locos",
+     "puntos": -1,
+     "r": "El juez te para: aquí se juzga a una persona, no a un oficio."
+    }
+   ],
+   "fin_absuelto": "El ciclista sale de la sala en su silla de ruedas, despacio.",
+   "fin_condenado": "Lidia pide perdón al ciclista al salir. Él tarda en contestar, pero contesta."
+  },
+  {
+   "id": "agresion_obra",
+   "titulo": "La pelea de la obra",
+   "acusado": "Samuel Ortega, albañil",
+   "cargo": "pegar a su capataz en una obra",
+   "culpable": false,
+   "pena_justa": "media",
+   "dificultad": 3,
+   "roles": [
+    "defensa",
+    "fiscal",
+    "juez"
+   ],
+   "corrupto": "sotomayor",
+   "resumen": "En una obra de Construcciones Sotomayor, el capataz denunció que Samuel le dio un puñetazo. Samuel había denunciado una semana antes que los andamios no tenían anclajes.",
+   "declaraciones": [
+    {
+     "id": "capataz",
+     "quien": "el capataz, Rufino Gallardo",
+     "texto": "«Me dio un puñetazo en la cara sin decir nada. Me partió el labio. Lo vio toda la cuadrilla.»"
+    },
+    {
+     "id": "samuel",
+     "quien": "Samuel Ortega",
+     "texto": "«No le toqué. Le dije que no subía a un andamio sin anclajes, y al día siguiente estaba despedido y denunciado.»"
+    },
+    {
+     "id": "companera",
+     "quien": "una compañera de la cuadrilla, Noelia Paz",
+     "texto": "«Esa mañana yo estaba al lado. Discutieron a gritos, nada más. Rufino se fue con la cara como la traía.»"
+    }
+   ],
+   "pruebas": [
+    {
+     "id": "parte",
+     "nombre": "el parte médico",
+     "texto": "El capataz fue al médico tres días después de la supuesta pelea. Sin herida en el labio; un pequeño moratón en el brazo."
+    },
+    {
+     "id": "denuncia",
+     "nombre": "la denuncia de Samuel a la inspección",
+     "texto": "Una semana antes, Samuel denunció que los andamios de la obra no tenían anclajes. La inspección no llegó a ir."
+    }
+   ],
+   "contradicciones": [
+    {
+     "id": "labio",
+     "a": "capataz",
+     "b": "parte",
+     "texto": "El capataz dice que le partió el labio, pero fue al médico tres días después y el parte no habla de ninguna herida en la cara.",
+     "favorece": "defensa",
+     "puntos": 2,
+     "prueba": true
+    },
+    {
+     "id": "cuadrilla",
+     "a": "capataz",
+     "b": "companera",
+     "texto": "Dice que lo vio toda la cuadrilla, y quien estaba al lado solo vio una discusión.",
+     "favorece": "defensa",
+     "puntos": 2
+    },
+    {
+     "id": "motivo",
+     "a": "samuel",
+     "b": "denuncia",
+     "texto": "A Samuel lo denuncian justo una semana después de que él denunciara los andamios.",
+     "favorece": "defensa",
+     "puntos": 1
+    }
+   ],
+   "argumentos": [
+    {
+     "rol": "defensa",
+     "texto": "No hay herida en el labio: el parte lo desmiente",
+     "puntos": 2,
+     "r": "El capataz se toca la boca sin darse cuenta.",
+     "requiere": "labio"
+    },
+    {
+     "rol": "defensa",
+     "texto": "Quien estaba al lado no vio ningún golpe",
+     "puntos": 2,
+     "r": "Noelia sostiene la mirada del capataz.",
+     "requiere": "cuadrilla"
+    },
+    {
+     "rol": "defensa",
+     "texto": "Es una venganza por denunciar los andamios",
+     "puntos": 1,
+     "r": "El abogado de la empresa protesta.",
+     "requiere": "motivo"
+    },
+    {
+     "rol": "fiscal",
+     "texto": "El capataz tiene un moratón: algo pasó",
+     "puntos": 1,
+     "r": "Un moratón en el brazo no es un labio partido."
+    },
+    {
+     "rol": "fiscal",
+     "texto": "Samuel tiene mal carácter, lo dice la empresa",
+     "puntos": 0,
+     "r": "La empresa no es un testigo."
+    }
+   ],
+   "fin_absuelto": "Samuel sale y le da un abrazo a Noelia. «Ahora a ver quién arregla esos andamios.»",
+   "fin_condenado": "Samuel recoge su casco del banco y se va sin mirar a nadie."
+  }
+ ],
+ "ajuste_informante": [
+  {
+   "id": "general",
+   "prestigio_publicar": 3,
+   "prestigio_cae": 8,
+   "buscar_pct": 45,
+   "buscar_horas": 3,
+   "oficio_pct": 35,
+   "represalia_pct": 30,
+   "represalia_animo": 8,
+   "calle_pct": 20,
+   "max_pruebas": 12,
+   "contacto": [
+    "Inés Robles"
+   ],
+   "lugares": [
+    "periodico"
+   ],
+   "lugares_buscar": [
+    "periodico",
+    "ayuntamiento"
+   ],
+   "oficios": [
+    "periodista",
+    "fotografo",
+    "abogado",
+    "cartero"
+   ],
+   "frases_conocer": [
+    "En la redacción te presentan a {contacto}, de la sección de investigación: «Si alguna vez tienes algo contra alguien que se lo merezca, tráemelo. Una prueba sola no sirve; varias, sí.»"
+   ],
+   "frases_prueba": [
+    "Consigues algo contra {nombre}: {texto} Llévaselo a {contacto}, a la redacción."
+   ],
+   "frases_entregar": [
+    "Le das a {contacto} lo que llevas. Lo lee despacio y lo guarda en una carpeta: «{nombre}: con esto, {n} de {total}.»"
+   ],
+   "frases_publicar": [
+    "{contacto} cierra la carpeta: «Esto ya se sostiene. Mañana, en portada.»"
+   ],
+   "frases_sin_pruebas": [
+    "{contacto} levanta la vista: «¿Me traes algo? No llevas nada encima.»"
+   ],
+   "frases_publicado": [
+    "El Diario abre hoy con tu exclusiva: {titular}"
+   ],
+   "frases_reputacion": [
+    "La reputación de {nombre} se hunde: le queda {rep} de 100."
+   ],
+   "frases_represalia": [
+    "Esta noche alguien deja un mensaje en tu móvil: «Sabemos quién habla con la prensa.»"
+   ],
+   "frases_calle": [
+    "Al pasar, alguien te señala: «Esa persona es la que saca la verdad en el periódico.»",
+    "Un vendedor de la esquina te guiña un ojo: «Lo de {nombre} lo destapaste tú, ¿eh? Ya era hora de que alguien hablara.»"
+   ],
+   "frases_buscar_nada": [
+    "Pasas horas entre papeles y no encuentras nada que sirva."
+   ],
+   "frases_buscar_hoy": [
+    "Hoy ya has buscado. Los archivos cierran."
+   ],
+   "frases_sin_corruptos": [
+    "Ahora mismo no hay nadie a quien investigar."
+   ],
+   "frases_llevas_muchas": [
+    "No puedes con más papeles: lleva lo que tienes a la redacción."
+   ],
+   "frases_llamar": [
+    "{contacto} contesta en voz baja: «{estado}»"
+   ]
+  }
+ ],
+ "corruptos_prensa": [
+  {
+   "id": "valls",
+   "nombre": "Ernesto Valls",
+   "cargo": "concejal de urbanismo",
+   "genero": "h",
+   "reputacion": 100,
+   "baja": 35,
+   "pruebas_publicar": 2,
+   "pruebas": [
+    {
+     "texto": "unas fotos de Valls cenando con el dueño de una constructora la noche antes de darle una obra.",
+     "fuente": "vecinos"
+    },
+    {
+     "texto": "tres licencias firmadas el mismo día, a la misma empresa, sin pasar por el pleno.",
+     "fuente": "buscar"
+    },
+    {
+     "texto": "una factura de un viaje de Valls pagado por una empresa que trabaja para el Ayuntamiento.",
+     "fuente": "cualquiera"
+    },
+    {
+     "texto": "la grabación de un pleno en el que Valls cambia el voto de un solar en el último minuto.",
+     "fuente": "oficio"
+    }
+   ],
+   "titulares": [
+    "Exclusiva: el concejal Ernesto Valls cenaba con los constructores la víspera de darles las obras.",
+    "Las licencias de Valls: tres permisos en un día para la misma empresa y sin pleno.",
+    "Valls viajó a cuenta de una contratista del Ayuntamiento. La oposición pide su dimisión."
+   ],
+   "cae": "Ernesto Valls dimite como concejal. La jueza de guardia le cita a declarar la semana que viene.",
+   "represalias": [
+    "Te llega una multa del Ayuntamiento por algo que no has hecho. Firmada en urbanismo."
+   ]
+  },
+  {
+   "id": "sotomayor",
+   "nombre": "Julián Sotomayor",
+   "cargo": "dueño de Construcciones Sotomayor",
+   "genero": "h",
+   "reputacion": 100,
+   "baja": 30,
+   "pruebas_publicar": 2,
+   "pruebas": [
+    {
+     "texto": "el parte médico de un capataz que mintió en un juicio para echar a un albañil que denunció los andamios.",
+     "fuente": "juicio"
+    },
+    {
+     "texto": "nóminas de obreros que cobran la mitad en negro.",
+     "fuente": "vecinos"
+    },
+    {
+     "texto": "un informe de seguridad tirado a la basura: andamios sin anclajes en tres obras.",
+     "fuente": "buscar"
+    },
+    {
+     "texto": "fotos de una obra abierta de noche, sin permiso ni seguridad.",
+     "fuente": "oficio"
+    }
+   ],
+   "titulares": [
+    "Construcciones Sotomayor denuncia en falso a un obrero que avisó de andamios peligrosos.",
+    "Media plantilla en negro y obras sin seguridad: así trabaja Sotomayor.",
+    "La inspección entra en todas las obras de Sotomayor tras las revelaciones de este diario."
+   ],
+   "cae": "Paralizan todas las obras de Julián Sotomayor y lo detienen en su despacho del puerto.",
+   "represalias": [
+    "Una furgoneta te sigue un buen rato al salir de casa. Al final se va.",
+    "Te llaman sin número: «Deja de meterte en las obras de otros.»"
+   ]
+  },
+  {
+   "id": "prieto",
+   "nombre": "Dolores Prieto",
+   "cargo": "comisaria de la Comisaría del Puerto",
+   "genero": "m",
+   "reputacion": 100,
+   "baja": 30,
+   "pruebas_publicar": 2,
+   "pruebas": [
+    {
+     "texto": "un testigo al que, en comisaría, le enseñaron una sola foto en lugar de hacer una rueda de reconocimiento.",
+     "fuente": "juicio"
+    },
+    {
+     "texto": "un cuaderno con pagos semanales de los bares del puerto a la comisaría.",
+     "fuente": "vecinos"
+    },
+    {
+     "texto": "atestados copiados palabra por palabra en casos distintos.",
+     "fuente": "buscar"
+    },
+    {
+     "texto": "la declaración de un agente que ya no aguanta lo que ve.",
+     "fuente": "cualquiera"
+    }
+   ],
+   "titulares": [
+    "Reconocimientos amañados: en la Comisaría del Puerto se enseñaba una foto y se cerraba el caso.",
+    "Los bares del puerto pagaban cada semana para que la comisaría mirara hacia otro lado.",
+    "Un agente de la Comisaría del Puerto rompe su silencio: «Lo sabíamos todos.»"
+   ],
+   "cae": "Apartan a Dolores Prieto de la comisaría y se revisan todos sus casos.",
+   "represalias": [
+    "Una patrulla te para sin motivo y te registra delante de todo el mundo."
+   ]
+  },
+  {
+   "id": "lledo",
+   "nombre": "Amparo Lledó",
+   "cargo": "directora de la Mutua del Puerto",
+   "genero": "m",
+   "reputacion": 100,
+   "baja": 35,
+   "pruebas_publicar": 2,
+   "pruebas": [
+    {
+     "texto": "una póliza ampliada un mes antes de un incendio, firmada por la directora en persona.",
+     "fuente": "juicio"
+    },
+    {
+     "texto": "cartas de clientes a los que no se pagó un siniestro por una letra pequeña que nadie vio.",
+     "fuente": "vecinos"
+    },
+    {
+     "texto": "transferencias de la mutua a una sociedad de un cuñado de la directora.",
+     "fuente": "buscar"
+    }
+   ],
+   "titulares": [
+    "La Mutua del Puerto amplió el seguro de una lavandería un mes antes de que ardiera.",
+    "Los clientes de la Mutua del Puerto pagan y, cuando hay un siniestro, no cobran.",
+    "El dinero de la Mutua del Puerto acababa en la sociedad de un familiar de su directora."
+   ],
+   "cae": "Amparo Lledó deja la dirección de la Mutua del Puerto. Los clientes hacen cola para reclamar.",
+   "represalias": [
+    "Tu seguro te manda una carta: te suben la cuota sin explicación."
+   ]
+  }
+ ]
+}

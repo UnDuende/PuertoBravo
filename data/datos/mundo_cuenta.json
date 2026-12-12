@@ -327,6 +327,37 @@
       ]
     },
     {
+      "id": "rescate_grave",
+      "seccion": "sucesos",
+      "fuente": "registro",
+      "tipo": "rescate_grave",
+      "minimo": 1,
+      "frases": [
+        "Rescate in extremis en {barrio}: los equipos de emergencia sacan con vida a varias personas tras {que}.",
+        "Vecinos de {barrio} aplauden a los rescatadores tras {que}."
+      ]
+    },
+    {
+      "id": "exclusiva_prensa",
+      "seccion": "portada",
+      "fuente": "registro",
+      "tipo": "exclusiva_prensa",
+      "minimo": 1,
+      "frases": [
+        "{que}"
+      ]
+    },
+    {
+      "id": "juicio_revision",
+      "seccion": "sociedad",
+      "fuente": "registro",
+      "tipo": "juicio_revision",
+      "minimo": 1,
+      "frases": [
+        "Libre tras años en prisión por algo que no hizo: los juzgados anulan la condena de {que}."
+      ]
+    },
+    {
       "id": "vigila_azar",
       "seccion": "sucesos",
       "fuente": "azar",
