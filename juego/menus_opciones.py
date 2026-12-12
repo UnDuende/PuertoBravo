@@ -6,6 +6,7 @@ from . import esquiva, muelle_gente, packs, contratos
 from . import banda_chofer, banda_negocios, banda_romance, banda_viva, alquileres, carnes, clientela, deportes, familia_prota, reglas, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, ciudad_mas, vida_mas, mundo_vida, sonido_mas, historia_mas, adultos_ciudad, cruces, fiestas_mas, metas, oficios_jugados, salud, movil_vivo, negocios_mas, noqueo, tragaperras, calle_ausencia      # las opciones de la 1.8.6
 from . import carretera, parque_rampas, piloto_vehiculos, palmares, torre      # carreteras, tráileres, piloto en todo, parque de rampas, palmarés y la radio con la torre
 from . import llamar_encargado      # llamar a tus encargados desde el móvil
+from . import afluencia      # cuánta gente entra en tus negocios y los eventos
 from . import coche_funebre, sepulturero, carpinteria_ataudes, funeraria_propia, funeraria_comun      # noqa: F401  el trabajo en la funeraria (issue 168)
 from . import mercado_precios       # el mercado de casas, negocios, armas y vehículos (issue 171)
 from . import alcaldia_red      # la alcaldía de un servidor en línea (issue 171)
@@ -1136,6 +1137,7 @@ def opciones(app, abrir=True, construir=False):
             *negocios_vida.opciones(si_no),      # plantilla, especialidad, barrio y cómo te ven (1.8.5)
             negocios_mas.opcion(si_no),         # los negocios nuevos (1.8.6, issue 135)
             *clientela.opciones(lista_p, depende=D("clientela_negocios", cuando=lambda c: c["clientela_negocios"] != "no")),      # clientes, repartidores y llamadas (1.8.6, issue 134)
+            *afluencia.opciones(lista_p, si_no, D),      # cuánta gente entra en tus negocios y los eventos
             *llamar_encargado.opciones(si_no),           # llamar a tus encargados desde el móvil
             *funeraria_comun.opciones(si_no, lista_p),   # el coche fúnebre, el sepulturero, el taller de ataúdes y tu funeraria
             *historia_mas.opciones(si_no),               # origen, relaciones, heredero, casos e historias (1.8.6, issue 145)

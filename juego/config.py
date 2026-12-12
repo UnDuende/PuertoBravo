@@ -327,6 +327,8 @@ POR_DEFECTO = {
     "reparto_negocios": "repartidor",   # el género que encargas: repartidor | al_momento
     "llamadas_plantilla": "todas",      # llamadas de tu plantilla: todas | urgentes | no
     "clientela_repone": "pregunta",     # cuando se acaba el género: pregunta | solo (repone tu encargado) | nadie
+    "clientela_escala": "realista",     # cuánta gente entra en tus negocios: realista (cada clase la suya) | antes (afluencia.py)
+    "eventos_negocios": True,           # organizar eventos en tus negocios: conciertos, rebajas, el partido... (afluencia.py)
     "llamar_encargados": True,     # llamar a tus encargados desde el móvil y mandarles cosas (llamar_encargado.py)
     "averias_locales": True,       # averías en tus casas y negocios (desgaste.py)
     "mercado_vivo": True,          # vender mucho de lo mismo baja su precio, y la bolsa nota tus compras (mercado_vivo.py)
@@ -790,6 +792,7 @@ OPCIONES = {
     "reparto_negocios": ["repartidor", "al_momento"],
     "llamadas_plantilla": ["todas", "urgentes", "no"],
     "clientela_repone": ["pregunta", "solo", "nadie"],
+    "clientela_escala": ["realista", "antes"],
     "ninera": ["suave", "normal", "no"],
     "bolsa_ritmo": ["normal", "tranquila", "loca"],
     "mercado_precios": ["consulta", "vivo", "no"],

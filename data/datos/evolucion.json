@@ -1659,6 +1659,357 @@
       ]
     }
   ],
+  "afluencia": [
+    {
+      "id": "general",
+      "nivel2_pct": 150,
+      "nivel3_pct": 220,
+      "nivel4_pct": 320,
+      "personas_base": 1,
+      "encargado_personas": 1,
+      "queja_espera_pct": 20,
+      "nota_pct": 10,
+      "afluencia_max": 5,
+      "ampliado_horas": 2,
+      "sonido_ritmo_max": 4,
+      "evento_exito_pct": 80,
+      "frases_parte": [
+        "En {local}: {c} clientes y {v} ventas."
+      ],
+      "frases_parte_fuera": [
+        "{r} se fueron sin que nadie los atendiera: faltaba gente trabajando."
+      ],
+      "frases_parte_quejas_espera": [
+        "{q} se quejaron de la espera."
+      ],
+      "frases_parte_gastos": [
+        "Tanta gente también gasta: {euros} en limpieza, seguridad y mantenimiento."
+      ],
+      "frases_organizas": [
+        "Organizas {evento} en {local} para dentro de {dias} días. Se pegan carteles por el barrio y se anuncia en El Muelle."
+      ],
+      "frases_organizas_manana": [
+        "Organizas {evento} en {local} para mañana. Se pegan carteles por el barrio y se anuncia en El Muelle."
+      ],
+      "frases_evento_hoy": [
+        "Hoy es {evento} en {local}. Que no falte género ni gente para atender."
+      ],
+      "frases_evento_empieza": [
+        "Empieza {evento}: {local} se llena de gente."
+      ],
+      "frases_evento_bien": [
+        "{evento} en {local}: {c} personas y {v} ventas en una sola noche. Se habla de ello por toda la ciudad."
+      ],
+      "frases_evento_mal": [
+        "{evento} en {local}: vinieron {c} personas, pero {r} se quedaron fuera sin que nadie las atendiera. Hacía falta más gente trabajando."
+      ],
+      "frases_muelle_bien": [
+        "«Lo de anoche en {local} fue increíble. ¡Hay que repetir!»",
+        "«{evento} en {local}: lleno hasta la bandera y un ambiente de diez.»",
+        "«No me lo esperaba de {local}. Volveremos seguro.»"
+      ],
+      "frases_muelle_mal": [
+        "«Dos horas de cola en {local} para nada. No vuelvo.»",
+        "«{evento} en {local}: más gente que sitio y nadie que atendiera.»"
+      ],
+      "frases_muelle_anuncio": [
+        "«Pronto en {local}: {evento}. ¡No os lo perdáis!»"
+      ],
+      "frases_muelle": [
+        "En El Muelle: {texto}"
+      ],
+      "frases_espera": [
+        "En {local} aún es pronto para otro evento: faltan {dias} días."
+      ],
+      "frases_ya_hay": [
+        "Ya hay uno preparado en {local}: {evento}."
+      ]
+    }
+  ],
+  "afluencia_negocios": [
+    {
+      "id": "tienda",
+      "nombre": "tienda de barrio",
+      "encaja": [
+        "tienda",
+        "supermercado",
+        "barrio",
+        "panaderia"
+      ],
+      "clientes_dia": 45,
+      "abre": 9,
+      "cierra": 21,
+      "pico_desde": 12,
+      "pico_hasta": 14,
+      "pico2_desde": 18,
+      "pico2_hasta": 20,
+      "pico_pct": 50,
+      "entre_semana_pct": 95,
+      "viernes_pct": 105,
+      "sabado_pct": 120,
+      "domingo_pct": 70,
+      "por_persona": 14,
+      "compra_pct": 85,
+      "ventas_por_unidad": 8,
+      "margen_pct": 40,
+      "gasto_cliente": 0.3,
+      "fiesta_pct": 20,
+      "lluvia_pct": -15
+    },
+    {
+      "id": "ropa",
+      "nombre": "tienda de ropa",
+      "encaja": [
+        "ropa"
+      ],
+      "clientes_dia": 30,
+      "abre": 10,
+      "cierra": 21,
+      "pico_desde": 17,
+      "pico_hasta": 20,
+      "pico2_desde": 0,
+      "pico2_hasta": 0,
+      "pico_pct": 60,
+      "entre_semana_pct": 85,
+      "viernes_pct": 110,
+      "sabado_pct": 150,
+      "domingo_pct": 60,
+      "por_persona": 8,
+      "compra_pct": 45,
+      "ventas_por_unidad": 3,
+      "margen_pct": 40,
+      "gasto_cliente": 0.5,
+      "fiesta_pct": 30,
+      "lluvia_pct": -20
+    },
+    {
+      "id": "bar",
+      "nombre": "bar",
+      "encaja": [
+        "bar",
+        "taberna",
+        "pub"
+      ],
+      "clientes_dia": 60,
+      "abre": 8,
+      "cierra": 25,
+      "pico_desde": 13,
+      "pico_hasta": 15,
+      "pico2_desde": 20,
+      "pico2_hasta": 23,
+      "pico_pct": 60,
+      "entre_semana_pct": 85,
+      "viernes_pct": 125,
+      "sabado_pct": 145,
+      "domingo_pct": 100,
+      "por_persona": 16,
+      "compra_pct": 85,
+      "ventas_por_unidad": 20,
+      "margen_pct": 30,
+      "gasto_cliente": 0.4,
+      "fiesta_pct": 50,
+      "lluvia_pct": -10
+    },
+    {
+      "id": "club",
+      "nombre": "discoteca o club",
+      "encaja": [
+        "discoteca",
+        "club"
+      ],
+      "clientes_dia": 45,
+      "abre": 22,
+      "cierra": 30,
+      "pico_desde": 24,
+      "pico_hasta": 27,
+      "pico2_desde": 0,
+      "pico2_hasta": 0,
+      "pico_pct": 80,
+      "entre_semana_pct": 45,
+      "viernes_pct": 160,
+      "sabado_pct": 200,
+      "domingo_pct": 80,
+      "por_persona": 20,
+      "compra_pct": 85,
+      "ventas_por_unidad": 30,
+      "margen_pct": 20,
+      "gasto_cliente": 1,
+      "fiesta_pct": 60,
+      "lluvia_pct": -10
+    },
+    {
+      "id": "taller",
+      "nombre": "taller",
+      "encaja": [
+        "taller"
+      ],
+      "clientes_dia": 8,
+      "abre": 8,
+      "cierra": 20,
+      "pico_desde": 9,
+      "pico_hasta": 11,
+      "pico2_desde": 0,
+      "pico2_hasta": 0,
+      "pico_pct": 40,
+      "entre_semana_pct": 105,
+      "viernes_pct": 105,
+      "sabado_pct": 70,
+      "domingo_pct": 30,
+      "por_persona": 1.5,
+      "compra_pct": 90,
+      "ventas_por_unidad": 2,
+      "margen_pct": 45,
+      "gasto_cliente": 2,
+      "fiesta_pct": 0,
+      "lluvia_pct": 15
+    },
+    {
+      "id": "restaurante",
+      "nombre": "restaurante",
+      "encaja": [
+        "restaurante"
+      ],
+      "clientes_dia": 40,
+      "abre": 10,
+      "cierra": 24,
+      "pico_desde": 13,
+      "pico_hasta": 15,
+      "pico2_desde": 21,
+      "pico2_hasta": 23,
+      "pico_pct": 100,
+      "entre_semana_pct": 85,
+      "viernes_pct": 120,
+      "sabado_pct": 140,
+      "domingo_pct": 110,
+      "por_persona": 10,
+      "compra_pct": 95,
+      "ventas_por_unidad": 10,
+      "margen_pct": 40,
+      "gasto_cliente": 1,
+      "fiesta_pct": 40,
+      "lluvia_pct": -10
+    },
+    {
+      "id": "general",
+      "nombre": "negocio",
+      "encaja": [],
+      "clientes_dia": 40,
+      "abre": 9,
+      "cierra": 21,
+      "pico_desde": 12,
+      "pico_hasta": 14,
+      "pico2_desde": 18,
+      "pico2_hasta": 20,
+      "pico_pct": 50,
+      "entre_semana_pct": 95,
+      "viernes_pct": 105,
+      "sabado_pct": 120,
+      "domingo_pct": 85,
+      "por_persona": 12,
+      "compra_pct": 75,
+      "ventas_por_unidad": 8,
+      "margen_pct": 40,
+      "gasto_cliente": 0.5,
+      "fiesta_pct": 30,
+      "lluvia_pct": -20
+    }
+  ],
+  "eventos_negocio": [
+    {
+      "id": "concierto",
+      "nombre": "un concierto en directo",
+      "tipos": [
+        "club",
+        "bar"
+      ],
+      "precio": 3000,
+      "dias": 2,
+      "demanda_pct": 200,
+      "espera_dias": 7,
+      "nota": 0.6,
+      "prestigio": 2,
+      "sonido": "concierto_rock",
+      "desc": "Un grupo de la ciudad toca en tu local: cartel, equipo de sonido y bebida de sobra para la noche, todo pagado."
+    },
+    {
+      "id": "pinchadiscos",
+      "nombre": "una noche con un pinchadiscos invitado",
+      "tipos": [
+        "club"
+      ],
+      "precio": 1200,
+      "dias": 1,
+      "demanda_pct": 100,
+      "espera_dias": 4,
+      "nota": 0.3,
+      "prestigio": 1,
+      "sonido": "concierto_pop",
+      "desc": "Alguien conocido pincha toda la noche. Más gente y más joven."
+    },
+    {
+      "id": "partido",
+      "nombre": "el partido en pantalla grande",
+      "tipos": [
+        "bar",
+        "restaurante"
+      ],
+      "precio": 400,
+      "dias": 1,
+      "demanda_pct": 80,
+      "espera_dias": 3,
+      "nota": 0.2,
+      "prestigio": 0,
+      "sonido": "multitud",
+      "desc": "Pantalla grande, raciones y el barrio entero gritando los goles."
+    },
+    {
+      "id": "degustacion",
+      "nombre": "una noche de degustación",
+      "tipos": [
+        "restaurante"
+      ],
+      "precio": 800,
+      "dias": 2,
+      "demanda_pct": 90,
+      "espera_dias": 5,
+      "nota": 0.4,
+      "prestigio": 1,
+      "sonido": "aplausos",
+      "desc": "Un menú especial a buen precio para que la ciudad pruebe tu cocina."
+    },
+    {
+      "id": "rebajas",
+      "nombre": "unas rebajas con anuncios en el barrio",
+      "tipos": [
+        "tienda",
+        "ropa",
+        "general"
+      ],
+      "precio": 500,
+      "dias": 1,
+      "demanda_pct": 70,
+      "espera_dias": 7,
+      "nota": 0.2,
+      "prestigio": 0,
+      "sonido": "multitud",
+      "desc": "Carteles, cuñas en la radio y precios rebajados un día: el género extra va incluido."
+    },
+    {
+      "id": "revision",
+      "nombre": "una revisión gratis para quien pase",
+      "tipos": [
+        "taller"
+      ],
+      "precio": 400,
+      "dias": 1,
+      "demanda_pct": 60,
+      "espera_dias": 7,
+      "nota": 0.3,
+      "prestigio": 1,
+      "sonido": "",
+      "desc": "Niveles, luces y ruedas gratis: muchos se quedan para el arreglo."
+    }
+  ],
   "llamar_encargado": [
     {
       "id": "general",

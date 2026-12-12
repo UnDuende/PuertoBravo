@@ -229,6 +229,7 @@ class LlamarEncargado(Subsistema):
                              ayuda=tr("Lo hace la plantilla y tú no pierdes tus horas. Un local limpio pasa las inspecciones y gusta más.")),
                       Opcion(tr("Que espíen a la competencia: {euros}").format(euros=euros(negocios_vivos.AJ.entero("espiar_precio"))), lambda: self.espiar(l, enc, menu()), callado=True,
                              ayuda=tr("Unos días de ventaja: viene algo más de gente."))]
+        lista += p.sis.afluencia.opciones_lugar(l)                 # organizar un evento: un concierto, unas rebajas... (afluencia.py)
         lista.append(Opcion(tr("Preguntar cómo va"), lambda: self.p.app.decir(self.como_va(l, enc), True),
                             ayuda=tr("El género que queda en cada sección, las ventas de hoy, la nota y lo que tiene pendiente.")))
         if cl.avisos_de(l):
@@ -331,6 +332,8 @@ class LlamarEncargado(Subsistema):
             t = tr("Hoy llevamos {c} clientes y {v} ventas").format(c=d["c"], v=d["v"])
             if d.get("p"):
                 t += tr(", y {n} se han ido sin lo suyo").format(n=d["p"])
+            if d.get("r"):
+                t += tr(", y {n} se han ido sin que nadie les atendiera").format(n=d["r"])
             partes.append(t)
         elif cl.activa():
             partes.append(tr("Hoy todavía no ha entrado nadie"))

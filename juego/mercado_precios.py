@@ -23,7 +23,7 @@ eventos_mercado y lo que vale cada distrito en distritos_mercado, con su formula
 """
 import time
 
-from . import alquiler, clientela, cotizacion, contenido, epocas, fiestas, honrado, menus_mercado
+from . import afluencia, alquiler, clientela, cotizacion, contenido, epocas, fiestas, honrado, menus_mercado
 from . import mundo as M
 from .i18n import tr
 from .ajustes import Ajustes
@@ -445,7 +445,7 @@ class MercadoPrecios(Subsistema):
         g = min(90.0, AJ("genero_pct")) / 100.0
         ventas = bruto / max(0.1, 1 - g)
         genero = ventas - bruto
-        clientes = max(1, int(round(clientela.AJ("clientes_dia") * clientela.AJ("compra_pct") / 100.0 * max(0.1, f))))
+        clientes = (None if self.en_red() else afluencia.clientes_estimados(self.p, l, f)) or max(1, int(round(clientela.AJ("clientes_dia") * clientela.AJ("compra_pct") / 100.0 * max(0.1, f))))
         sueldo = int(base * honrado.AJ("encargado_sueldo") / 100.0)
         imp = 0
         if not self.en_red() and self.p.hon_impuestos():
