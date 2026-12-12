@@ -17,6 +17,7 @@ from . import agente_servicio, clasificaciones, menus_contenido, reserva_policia
 from . import opciones_propias      # las opciones de juego propias de cada partida
 from . import suenos_noche, tiempo_real, voluntad      # los sueños al dormir, el tiempo real y las sustancias que quitan la voluntad
 from . import marli      # Marli, la curandera de Fuentefría, y su historia
+from . import vida_honrada      # la Oficina de Empleo, las licitaciones, lo que se oye trabajando y el puesto del mercado
 from .config import OPCIONES
 from .menus import Menu, Opcion
 
@@ -1154,6 +1155,7 @@ def opciones(app, abrir=True, construir=False):
             *banco_intereses.opciones(lista_p, si_no),      # los intereses del banco, con tope (1.8.5)
             *seguridad_privada.opciones(si_no),      # seguridad contratada y almacenes más grandes (1.8.5)
             *negocios_vida.opciones(si_no),      # plantilla, especialidad, barrio y cómo te ven (1.8.5)
+            *vida_honrada.opciones(lista_p, si_no, D),      # la Oficina de Empleo, las licitaciones, lo que se oye trabajando y el puesto del mercado
             negocios_mas.opcion(si_no),         # los negocios nuevos (1.8.6, issue 135)
             *clientela.opciones(lista_p, depende=D("clientela_negocios", cuando=lambda c: c["clientela_negocios"] != "no")),      # clientes, repartidores y llamadas (1.8.6, issue 134)
             *afluencia.opciones(lista_p, si_no, D),      # cuánta gente entra en tus negocios y los eventos

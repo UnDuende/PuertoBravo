@@ -3,6 +3,7 @@ from .i18n import tr
 from . import genero, reparto
 from .menus import EntradaTexto, Menu, Opcion
 from .trabajos import NOMBRE_TRABAJO
+from . import vida_honrada
 from .vida import HAB_NOMBRE, MAX_NIVEL, MAX_NOMBRE, PUNTOS, RANGOS, VENTAJAS, limpiar_nombre, personaje_propio
 
 DONDE = {"taxi": tr("un taxi"), "ambulancia": tr("una ambulancia"), "autobus": tr("un autobús"), "vigilante": tr("un coche patrulla"), "camion": tr("un camión"),
@@ -256,6 +257,7 @@ def empleo(p, l):
     ops.append(Opcion(lambda: tr("Contratos fijos: carrera con jefe, nómina y ascensos. ") + p.hon_contrato_txt(), lambda: mh.menu_empleos(p, l),
                       ayuda=tr("Opcional. Firmas con una empresa: te pide unos turnos cada periodo, te evalúa, te paga una nómina además de cada turno y te asciende si cumples. "
                             "Si faltas o lo haces mal, avisos y despido. Sin contrato, todo sigue como siempre.")))
+    ops += vida_honrada.opciones_lugar(p, l)                     # la bolsa de empleo para tus negocios (plantilla_oficina.py)
     _menu(p, l, ops, tr("Aquí están todos los trabajos honrados del juego"))
 
 
@@ -290,6 +292,7 @@ def ong(p, l):
                              p.hon_chavales,
                              ayuda=tr('Sin cobrar, para que no acaben en la calle. Baja tu fama en la calle unos {fama} puntos sin tocar tu prestigio ni tu empleo, y los vecinos lo ven con buenos ojos. '
                                       'Una vez al día. Sirve si la fama te ha subido sin buscarla: con mucho prestigio y algo de fama, el barrio empieza a sospechar que llevas una doble vida.').format(fama=HON.entero("chavales_fama"))))
+    ops += vida_honrada.opciones_lugar(p, l)                     # echar una mano en el banco de alimentos (puesto_mercado.py)
     _menu(p, l, ops)
 
 
