@@ -246,6 +246,7 @@ class PoliciaBandas:
         st["operaciones_bandas"] = st.get("operaciones_bandas", 0) + 1
         self._empezar_repetible({"id": "operacion_" + que, "titulo": titulo, "lugar": pasos[-1]["lugar"], "contador": "operaciones_bandas_" + que,
                                  "banda": n, "operacion_policial": True, "pasos": pasos, "recompensa": {}, "al_completar": hecho})
+        self.sis.policia_equipo.escuadron_operacion(que)        # con rango, el escuadrón te acompaña (policia_equipo.py)
 
     def _pb_paga(self, que, n):
         paga = AJ.entero("paga_" + que)

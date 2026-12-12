@@ -716,6 +716,8 @@ class Calle:
             self._romper_rendicion(tr("Te has movido: se acabó la rendición."))
             return
         r["t"] += dt
+        if self.sis.policia_equipo.rendicion(r):                 # el agente no llega hasta ti: al rato, otro te esposa
+            return
         if r["t"] > 50 and not self._agentes_cerca(90):
             self.rendido = None
             self.decir(tr("Nadie viene a detenerte. Bajas las manos."))

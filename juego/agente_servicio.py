@@ -24,6 +24,7 @@ from . import accesibilidad, disfraces
 from . import gente as G
 from .agente import AJ
 from .entidades import Persona
+from .policia_equipo import AJ as EQ
 from .subsistemas import Subsistema, registrar
 
 # Lo que da el armero en cada turno: identificadores de armas.json (no se traducen).
@@ -86,6 +87,10 @@ class PoliciaServicio(Subsistema):
         v = t.get("patrulla")
         return v if v is not None and not v.muerto and v in self.p.vehiculos else None
 
+    def patrulla(self):
+        """Tu coche patrulla, si estás de servicio y sigue entero."""
+        return self._patrulla()
+
     @staticmethod
     def activos(a):
         """Los sospechosos del aviso que aún hay que detener: ni caídos ni rendidos."""
@@ -121,6 +126,8 @@ class PoliciaServicio(Subsistema):
     def pedir_refuerzos(self):
         p = self.p
         motivo = self.refuerzos_motivo()
+        if motivo and self._esperan_unidad():                     # sin sospechosos a los que detener, pero con esposados lejos de la patrulla
+            return self.pedir_recogida()
         if motivo:
             p.app.son("error")
             p.decir(motivo, True)
@@ -241,19 +248,30 @@ class PoliciaServicio(Subsistema):
         r["agentes"], r["coches"], r["pendientes"] = [], [], []
 
     def opciones_emisora(self, Opcion, cerrar_y):
-        """Lo que añade la emisora al menú de Mayúsculas J, de servicio."""
+        """Lo que añade la emisora al menú de Mayúsculas J, de servicio: refuerzos, una unidad que recoja a los esposados y la cámara."""
         p = self.p
-        if not p.de_servicio() or not p.cfg["policia_refuerzos"]:
+        if not p.de_servicio():
             return []
         a = self._aviso()
         pedidos = self._ref(a)["pedidos"] if a else 0
+        ops = []
 
         def texto():
             motivo = self.refuerzos_motivo()
+            if motivo and self._esperan_unidad():
+                return tr("Emisora: pedir refuerzos. Vendrá una unidad a recoger a los esposados que esperan")
             return tr("Emisora: pedir refuerzos") + (". " + motivo if motivo else tr(". Quedan {n} peticiones en este aviso").format(n=AJ.entero("refuerzos_max") - pedidos))
-        return [Opcion(texto, cerrar_y(self.pedir_refuerzos),
-                       ayuda=tr("Llamas a la central para que mande otra patrulla. Llega a los pocos segundos y sus agentes detienen a los que huyen o se resisten. "
-                                "Sale cuando hay sospechosos a pie; hay un tope por aviso y cada petición rebaja un poco la paga del aviso."))]
+        if p.cfg["policia_refuerzos"]:
+            ops.append(Opcion(texto, cerrar_y(self.pedir_refuerzos),
+                              ayuda=tr("Llamas a la central para que mande otra patrulla. Llega a los pocos segundos y sus agentes detienen a los que huyen o se resisten. "
+                                       "Sale cuando hay sospechosos a pie; hay un tope por aviso y cada petición rebaja un poco la paga del aviso. Sin sospechosos a los que "
+                                       "detener, si tienes a alguien esposado lejos de tu patrulla, viene una unidad a recogerle.")))
+        if self._esperan_unidad():
+            ops.append(Opcion(lambda: tr("Emisora: pedir una unidad que recoja a {nombres}").format(nombres=", ".join(e["nombre"] for e in self._esperan_unidad())),
+                              cerrar_y(self.pedir_recogida),
+                              ayuda=tr("Para los esposados que no caben en tu patrulla o que esperan lejos de ella: llega una unidad en unos {s} segundos y se los lleva a comisaría. "
+                                       "Mientras, esperan donde están y no se escapan. El traslado se paga en parte.").format(s=EQ.entero("recogida_llegada"))))
+        return ops + p.sis.policia_equipo.opciones_emisora(Opcion, cerrar_y)
 
     # ------------------------------------------------------------------ aturdir a un sospechoso
     def al_aturdir(self, s):
@@ -327,14 +345,21 @@ class PoliciaServicio(Subsistema):
         self._subir(cerca, v)
         return True
 
-    def _subir(self, lista, v):
+    def _subir(self, lista, v, solo=False):
+        """Mete en la patrulla a los detenidos de la lista. Con «solo», es al subirte tú con ellos al lado: si no caben, se
+        dice una vez por cada uno, sin el sonido de error, que en cada fotograma tapaba el motor."""
         p = self.p
         plazas = AJ.entero("traslado_plazas")
         for e in lista:
             dentro = sum(1 for x in self.custodia() if x["bordo"])
             if dentro >= plazas:
-                p.app.son("error")
-                p.decir(AJ.frase("frases_lleno", plazas=plazas), True)
+                fuera = [x for x in lista if not x["bordo"] and not (solo and x.get("lleno"))]
+                for x in fuera:
+                    x["lleno"] = True
+                if fuera:
+                    if not solo:
+                        p.app.son("error")
+                    p.decir(" ".join(EQ.frase("frases_lleno_queda", nombre=x["nombre"], plazas=plazas) for x in fuera), True)
                 return
             s = e["p"]
             if s in p.personas:
@@ -410,15 +435,16 @@ class PoliciaServicio(Subsistema):
         for e in pie:
             s = e["p"]
             d = s.dist(x, y)
-            if d > AJ("abandono_metros") or s.muerto or s not in p.personas:
+            if s.muerto or s not in p.personas or (d > AJ("abandono_metros") and not e.get("unidad")):      # quien espera a la unidad, no
                 self._quitar(e)
                 self._escapa(e)
-            elif not j.veh and d > 1.8:
+            elif not j.veh and d > 1.8 and not e.get("unidad"):
                 p._andar_hacia(s, x, y, min(6.0, 2.0 + d), dt)    # esposado, te sigue
+        self._recogida_paso()
         if v is not None and j.veh is v:                         # te subes con él al lado: lo metes atrás
-            junto = [e for e in self.custodia() if not e["bordo"] and e["p"].dist(v.x, v.y) < AJ("custodia_metros")]
+            junto = [e for e in self.custodia() if not e["bordo"] and not e.get("unidad") and e["p"].dist(v.x, v.y) < AJ("custodia_metros")]
             if junto:
-                self._subir(junto, v)
+                self._subir(junto, v, solo=True)
         coms = self._comisarias()
         if not coms:
             return
@@ -444,6 +470,50 @@ class PoliciaServicio(Subsistema):
                 p.gps_a_lugar(l, auto=True, callar=True)
                 p.decir(AJ.frase("frases_traslado_gps", lugar=l.nombre) + " " + p.situar(l.x, l.y, tr("Está")) + ".")
 
+    # ------------------------------------------------------------------ una unidad recoge a los esposados que esperan
+    def _esperan_unidad(self):
+        """Los esposados a tu cargo que no van en la patrulla y aún no tienen una unidad en camino."""
+        if not self.p.de_servicio():
+            return []
+        return [e for e in self.custodia() if not e["bordo"] and not e.get("unidad")]
+
+    def pedir_recogida(self):
+        """Por la emisora: una unidad viene a por los esposados que no caben o que esperan lejos de tu patrulla."""
+        p = self.p
+        esperan = self._esperan_unidad()
+        if not esperan:
+            p.app.son("error")
+            p.decir(EQ.frase("frases_recogida_no"), True)
+            return False
+        llega = EQ("recogida_llegada")
+        for e in esperan:
+            e["unidad"] = p.t + llega
+            e["resta"] = max(e["resta"], llega + 15.0)
+        p.son("emisora", cat="interfaz")
+        p.decir(EQ.frase("frases_recogida_pedida", nombres=", ".join(e["nombre"] for e in esperan), segundos=EQ.entero("recogida_llegada")), True)
+        return True
+
+    def _recogida_paso(self):
+        p = self.p
+        llegan = [e for e in self.custodia() if not e["bordo"] and e.get("unidad") and e["unidad"] <= p.t]
+        if not llegan:
+            return
+        t = self._t()
+        s = llegan[0]["p"]
+        p.son("sirena", xy=(s.x, s.y), ref=14, maxd=260, vol=0.5)
+        p.son("puerta_coche", xy=(s.x, s.y))
+        for e in llegan:
+            self._quitar(e)
+        n = len(llegan)
+        pol = p.j.policia
+        pol["traslados"] = int(pol.get("traslados", 0)) + n
+        p.j.stats["traslados_policia"] = int(p.j.stats.get("traslados_policia", 0)) + n
+        extra = int(AJ("traslado_extra") * n * (1.0 + AJ("rango_extra") / 100.0 * p.rango_policia()) * EQ("recogida_paga") / 100.0)
+        p.decir(EQ.frase("frases_recogida_llega", nombres=", ".join(e["nombre"] for e in llegan)))
+        if extra > 0 and t is not None:
+            t["ganado"] += extra
+            p.dar_dinero(extra, tr("Traslado de detenidos"))
+
     def _escapa(self, e):
         p = self.p
         pol = p.j.policia
@@ -461,6 +531,8 @@ class PoliciaServicio(Subsistema):
             self._mover_refuerzos(a, dt)
             self._vigilar_aturdidos(a)
         self._actualizar_custodia(dt)
+        if self.p.de_servicio():
+            self.p.sis.policia_equipo.actualizar(dt)            # quien patrulla contigo, la cámara y las denuncias
 
     # ------------------------------------------------------------------ la taquilla: uniforme y dotación
     def _uniforme(self):
@@ -554,6 +626,7 @@ class PoliciaServicio(Subsistema):
     def fin_turno(self, t):
         """Al acabar el turno: los detenidos que llevabas se los lleva una unidad, sin extra, y se devuelve la dotación."""
         p = self.p
+        p.sis.policia_equipo.fin_turno()
         c = t.get("custodia") or []
         if c:
             for e in list(c):

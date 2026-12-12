@@ -575,6 +575,10 @@ POR_DEFECTO = {
     "policia_refuerzos": True,     # de servicio, pedir refuerzos por la emisora (agente_servicio.py)
     "policia_traslado": "unidad",  # los detenidos: unidad (se los lleva una unidad) | tu (los llevas tú a comisaría)
     "policia_taquilla": True,      # la taquilla de la comisaría: uniforme y dotación del turno
+    "policia_companero": "no",     # patrullar con compañero: no | al_azar | companero | companera (policia_equipo.py)
+    "policia_rango": True,         # lo que da el rango: patrulla fija, equipo, escuadrón, detenidos vivos e informe (policia_equipo.py)
+    "policia_camara": False,       # la cámara corporal y las denuncias (policia_equipo.py)
+    "policia_denuncias": "normal", # con la cámara: cada cuánto te denuncian: pocas | normal | muchas
     "policia_bandas": True,        # de agente, operaciones contra las bandas: infiltrarte, redadas y cabecillas (1.8.4, foro, policia_bandas.py)
     "policia_sobornos": "normal",  # de agente, sobornos de las bandas y el compañero corrupto: normal | pocos | muchos | nunca
     "policia_represalias": "normal",  # de agente, represalias contra ti y los tuyos: normal | pocas | muchas | nunca
@@ -655,6 +659,8 @@ OPCIONES = {
     "policia_caducan": ["nunca", "lento", "normal", "rapido"],
     "policia_rigor": ["normal", "estricto", "tolerante"],
     "policia_traslado": ["unidad", "tu"],
+    "policia_companero": ["no", "al_azar", "companero", "companera"],
+    "policia_denuncias": ["pocas", "normal", "muchas"],
     "policia_sobornos": ["normal", "pocos", "muchos", "nunca"],
     "policia_represalias": ["normal", "pocas", "muchas", "nunca"],
     "robo_vehiculos": ["moderado", "bajo", "alto", "no"],
