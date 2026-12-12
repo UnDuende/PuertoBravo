@@ -5,7 +5,7 @@ from .i18n import tr
 import math
 from .combate import ayuda_arma, ficha_corta
 from .menus import Menu, Opcion
-from . import menus_clasificaciones
+from . import menus_clasificaciones, vida_honrada
 
 
 GRUPOS_MOVIL = ("ahora", "moverse", "tu", "gente", "calle", "ciudad", "final")
@@ -291,6 +291,7 @@ def movil(p, aparato="movil", enchufe=None):
                  *p.sis.bajos_fondos.opciones_movil(Opcion),            # la clínica clandestina, condenas por otro e infiltrados (bajos_fondos.py, issue 143)
                  *p.sis.suenos_noche.opciones_movil(Opcion),            # tu diario de sueños (suenos_noche.py)
                  *p.sis.marli.opciones_movil(Opcion),                   # Marli, la curandera (marli.py)
+                 *vida_honrada.opciones_movil(p, Opcion),               # tu gente de la oficina, licitaciones, lo que oyes y tu puesto (vida_honrada.py)
                  *p.sis.robo_casas.opciones_movil(Opcion),              # robar en una casa (robo_casas.py, issue 143)              # lo que te piden los tuyos (banda_viva.py, issue 139)          # las sisas de los tuyos en tus negocios (banda_negocios.py, issue 140)
                  Opcion(tr("Misiones disponibles"), misiones, ayuda=tr("Las misiones que puedes hacer ahora, con dónde empieza cada una. Intro marca el sitio en el GPS.")),
                  Opcion(tr("Diario: lo que ha pasado y repetir misiones"), diario,

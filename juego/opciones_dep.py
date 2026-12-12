@@ -285,6 +285,7 @@ FOTO = ("dificultad", "velocidad_juego", "tiempo_extra", "reflejos_solos", "punt
         "agente_especial", "encargos_especiales", "reserva_cubre", "avisos_suben", "duracion_dia", "duracion_dia_minutos", "reloj_sistema", "viajes_reales",
         "suenos_noche", "suenos_modo", "suenos_mundo", "suenos_pesadillas", "suenos_sin_logica", "suenos_cortes", "suenos_ruidos", "suenos_huella", "suenos_diario",
         "suenos_eroticos", "suenos_humedos", "drogas_voluntad", "marli", "marli_protecciones", "marli_llamadas", "marli_rumores", "marli_coqueteo", "historias_delicadas",
+        "plantilla_oficina", "licitaciones", "charla_pasajeros", "puesto_mercado",
         "consecuencias", "impuestos_facturas", "antecedentes", "justicia_carcel", "horarios", "cuerpo_cambia", "aspecto_personal",
         "varios_protagonistas", "pareja_familiar", "noche_casa_pareja", "vida_en_persona", "citas_interactivas", "separacion_divorcio", "contrato_boda", "juicio_divorcio", "mudanza_pareja", "mudanza_normas", "mudanza_gastos", "red_social_movil",
         "trabajos_mundo", "vida_talleres", "taller_formas", "taller_domicilio", "taller_chapuzas", "taller_orden", "taller_desgaste", "taller_pista", "mercado_negro", "ceder_negocios", "coches_a_la_vista", "espectaculos", "vida_estadio",

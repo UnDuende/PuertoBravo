@@ -121,7 +121,7 @@ class Negocios(Subsistema):
         f *= self.nivel_barrio(p.sis.apagones._barrio_de(l))[1]
         faltan = self.j.negocios_vida.faltan.get(l.id, 0)
         f *= max(0.0, 1 - faltan * AJ("falta_resta") / 100.0)
-        return f
+        return f * p.sis.plantilla_oficina.factor(l)            # la gente que manda la Oficina de Empleo (plantilla_oficina.py)
 
     # ------------------------------------------------------------------ cada día
     def _al_dia(self, dia):

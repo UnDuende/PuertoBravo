@@ -1872,6 +1872,8 @@ from . import esquema_reparto  # noqa: E402  (issue 175: el reparto y el protago
 esquema_reparto.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_marli  # noqa: E402  (Marli, la curandera de Fuentefría, sus protecciones y su historia)
 esquema_marli.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_vida_honrada  # noqa: E402  (la Oficina de Empleo y tus negocios, las licitaciones, lo que se oye trabajando y el puesto del mercado)
+esquema_vida_honrada.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_ambito  # noqa: E402  (issues 173, 174 y 176: dónde vale cada entrada, los tipos de lugar de los mods, el karma y el objeto de un suceso; al final, con todas las secciones)
 esquema_ambito.aplicar(ESQUEMAS, SECCIONES, TIPOS_LUGAR)
 from . import esquema_categorias_lugar  # noqa: E402  (issues 188 y 189: los grupos de la lista de lugares, y el grupo de un lugar y de un tipo de un mod)
