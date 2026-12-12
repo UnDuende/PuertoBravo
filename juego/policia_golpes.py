@@ -662,7 +662,7 @@ class PoliciaGolpes:
         if j.veh:
             self.salir_vehiculo(forzado=True)
         presos, delatores = self._pd_banda_presa()
-        self._cuentas_saldadas()
+        self._cuentas_saldadas(cogido=True)
         if self.trabajo:
             self.terminar_trabajo(None)
         conserva = self.truco_conserva()                          # con el truco, no te quitan nada (trucos.py)

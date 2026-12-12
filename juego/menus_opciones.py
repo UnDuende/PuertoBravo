@@ -900,6 +900,9 @@ def opciones(app, abrir=True, construir=False):
                   "Te pierde si te pegas a una fachada unos segundos o entras en un edificio, y no te reconoce si cambias de vehículo sin que te vea. Se le puede derribar con un rifle o un explosivo, "
                   "pero entonces la policía tarda el doble en olvidarte y el helicóptero se paga al ser detenido. Hace el nivel 5 bastante más difícil: por eso viene apagado. "
                   "En un servidor con policía común no sale."), depende=CON_POLICIA),
+            si_no("ventaja_mision", tr("Ventaja al volver a una misión tras ser detenido o caer"),
+                  tr("Con sí, que es lo de serie, si te detienen o caes en una misión y al reintentarla vuelves al tramo de despistar a la policía, tienes unos segundos de ventaja antes de que te busquen, "
+                  "y el juego te lo dice. Al volver a un punto de control por otro motivo no hay ventaja. Con no, la policía te busca en cuanto empieza ese tramo. Los segundos se cambian en el editor de mods."), depende=CON_POLICIA),
             *policia_golpes.opciones(lista_p, si_no, D, depende=CON_POLICIA),      # la policía en los golpes (1.8.4, issue 90)
             *contratos.opciones(lista_p, depende=CON_POLICIA),                     # redadas sorpresa en agencias clandestinas
             *calle_ausencia.opciones(lista_p),      # al pasar horas dentro, quien te atacaba se va (1.8.6, foro)

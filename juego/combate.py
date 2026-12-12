@@ -1219,10 +1219,12 @@ class Combate:
             self.quitar_vehiculo(v)
         self.objetivo = None
 
-    def _cuentas_saldadas(self):
+    def _cuentas_saldadas(self, cogido=False):
         """Te detienen, caes o vuelves a una misión fallida: la persecución se acaba y lo que aún iba de camino a la
         policía (la llamada de quien vio un destrozo, el testigo que corría a denunciarte) ya no cuenta: si contara, al
-        salir de comisaría o del hospital, o al reintentar la misión, una llamada de antes te pondría otra vez en búsqueda."""
+        salir de comisaría o del hospital, o al reintentar la misión, una llamada de antes te pondría otra vez en búsqueda.
+        Con «cogido» (detenid[o|a] o caíd[o|a] en una misión), al reintentarla hay ventaja antes de que vuelvan a buscarte."""
+        self.ventaja_al_volver = bool(cogido and self.mision)
         self._fin_persecucion()
         caos.olvidar_llamadas(self)
         self._tm_soltar()
@@ -1239,7 +1241,7 @@ class Combate:
         self.son("mision_fallo", cat="interfaz")
         if j.veh:
             self.salir_vehiculo(forzado=True)
-        self._cuentas_saldadas()
+        self._cuentas_saldadas(cogido=True)
         if self.vs_al_morir():                                   # con la muerte permanente: el testamento y tu heredero (vida_sigue.py)
             self.transicion = False
             if self.trabajo:
@@ -1335,7 +1337,7 @@ class Combate:
         self.son("esposas", cat="interfaz")
         if j.veh:
             self.salir_vehiculo(forzado=True)
-        self._cuentas_saldadas()
+        self._cuentas_saldadas(cogido=True)
         if self.trabajo:
             self.terminar_trabajo(None)
         multa = min(j.dinero, max(self.precio("multa_minima", 100), j.dinero // 10))

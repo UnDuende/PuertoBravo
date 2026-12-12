@@ -1,13 +1,17 @@
 """Detenid[o|a] o caíd[o|a] en mitad de una misión (aviso en GitHub): al reintentarla desde el principio o desde el punto
 de control, nadie te busca. Ni el nivel de búsqueda que llevabas al llegar al punto de control, ni la llamada a la policía
-de alguien que vio un destrozo y que aún iba de camino. Si el paso al que vuelves es huir de la policía, es ese paso el que
-la trae, con el nivel de sus datos. Dejar la misión sigue como siempre."""
+de alguien que vio un destrozo y que aún iba de camino. Si el tramo al que vuelves es huir de la policía, es ese tramo el
+que la trae, con el nivel de sus datos y, tras la detención o la caída, con unos segundos de ventaja (opción
+«ventaja_mision»). Con El juicio y la cárcel, la causa no se deshace al reintentar, y desde la cárcel no se reintenta.
+Dejar la misión sigue como siempre."""
 import math
 
 import pygame
 import pytest
+from ayudas.menus import cambiar_opcion
 
-from juego import caos
+from juego import caos, config, menus_justicia as MJ
+from juego.opciones_dep import FOTO
 from juego.entidades import Persona
 from juego.menus import Dialogo, Menu
 
@@ -138,12 +142,110 @@ def test_dejar_la_mision_sigue_como_siempre(robot, datos_de_serie, como):
     assert robot.app.pila[-1] is p
 
 
-def test_si_el_paso_es_huir_de_la_policia_la_trae_el_paso_con_su_nivel(robot, datos_de_serie):
+# ---------------------------------------------------------------- la ventaja al volver al tramo de huir de la policía
+def _en_el_tramo_de_huir(robot, p, opcion):
+    """Tras elegir en el menú: si es desde el principio, vuelves a llegar al tramo de huir (llegar y acabar con uno)."""
+    p.cfg["invulnerable"] = True
+    ms = p.mision
+    if opcion == PRINCIPIO:
+        assert _hasta(robot, lambda: ms["paso"] == 1 and ms["enemigos"], 5)
+        for e in ms["enemigos"]:
+            e.salud, e.muerto = 0, True
+    assert _hasta(robot, lambda: ms["paso"] == 2, 5)
+    assert "Despista a la policía" in robot.dicho()
+
+
+@pytest.mark.parametrize("como,opcion", [("detenido", CONTROL), ("caido", CONTROL), ("detenido", PRINCIPIO)])
+def test_tras_la_detencion_o_la_caida_el_tramo_de_huir_da_unos_segundos_de_ventaja(robot, datos_de_serie, como, opcion):
     p = _empezar(robot)
     _en_busqueda_en_el_ultimo_tramo(robot, p, "policia")
-    menu = _detenido(robot, p)
-    _elegir(robot, menu, CONTROL)
-    assert p.mision["paso"] == 2 and "Despista a la policía" in robot.dicho()
-    assert _hasta(robot, lambda: p.j.estrellas > 0, 5)
+    menu = _detenido(robot, p) if como == "detenido" else _caido(robot, p)
+    _elegir(robot, menu, opcion)
+    _en_el_tramo_de_huir(robot, p, opcion)
+    assert "Tienes unos 20 segundos de ventaja antes de que la policía vuelva a buscarte" in robot.dicho()
+    for _ in range(15):                                          # quince segundos sin que nadie te busque
+        robot.frames(30)
+        assert p.j.estrellas == 0 and p.j.puntos_busqueda == 0
+    assert _hasta(robot, lambda: p.j.estrellas > 0, 10)          # y luego el tramo trae a la policía
     robot.frames(60)
-    assert p.j.estrellas == 2                                    # el nivel del paso, no el 4 que llevabas al llegar
+    assert p.j.estrellas == 2                                    # con el nivel del tramo, no el 4 que llevabas al llegar
+    assert robot.dicho().count("segundos de ventaja") == 1      # se dice una vez
+
+
+def test_sin_la_opcion_la_policia_vuelve_enseguida(robot, datos_de_serie):
+    p = _empezar(robot)
+    p.cfg["ventaja_mision"] = False
+    _en_busqueda_en_el_ultimo_tramo(robot, p, "policia")
+    _elegir(robot, _detenido(robot, p), CONTROL)
+    _en_el_tramo_de_huir(robot, p, CONTROL)
+    assert _hasta(robot, lambda: p.j.estrellas > 0, 5) and "segundos de ventaja" not in robot.dicho()
+
+
+def test_al_volver_al_punto_de_control_por_otro_motivo_no_hay_ventaja(robot, datos_de_serie):
+    p = _empezar(robot)
+    _en_busqueda_en_el_ultimo_tramo(robot, p, "policia")
+    p.fallar_mision("Prueba.")                                   # ni detenid[o|a] ni caíd[o|a]
+    _elegir(robot, robot.app.pila[-1], CONTROL)
+    _en_el_tramo_de_huir(robot, p, CONTROL)
+    assert _hasta(robot, lambda: p.j.estrellas > 0, 5) and "segundos de ventaja" not in robot.dicho()
+    robot.frames(60)
+    assert p.j.estrellas == 2
+
+
+def test_la_opcion_esta_en_opciones_con_su_ayuda(robot):
+    assert config.POR_DEFECTO["ventaja_mision"] is True and "ventaja_mision" in FOTO
+    r = cambiar_opcion(robot, "ventaja_mision")
+    assert r.texto_antes.startswith("Ventaja al volver a una misión tras ser detenido o caer") and r.antes is True and r.despues is False
+    assert "unos segundos de ventaja" in r.ayuda
+
+
+# ---------------------------------------------------------------- con El juicio y la cárcel
+def _al_juzgado(robot, pagar):
+    """La noche en el calabozo y el juez de guardia: abogado de oficio, y pagar la fianza o no. Devuelve lo que queda arriba."""
+    for _ in range(300):
+        cima = robot.app.pila[-1]
+        if isinstance(cima, (Dialogo, MJ.Escena)):
+            robot.tecla(pygame.K_RETURN)
+            robot.frames(1)
+        elif isinstance(cima, Menu) and str(cima.titulo).startswith("¿Quién te va a defender"):
+            robot.tecla(pygame.K_ESCAPE)
+        elif isinstance(cima, Menu) and str(cima.titulo).startswith("Fianza:"):
+            _elegir(robot, cima, "Pagar la fianza" if pagar else "No pagar")
+        else:
+            return cima
+    return robot.app.pila[-1]
+
+
+def _detenido_con_juicio(robot, p):
+    p.cfg["justicia_carcel"] = True
+    _en_busqueda_en_el_ultimo_tramo(robot, p, "ir")
+    p.t_policia = 1e9
+    q = Persona("policia", *p.mundo.punto_libre(p.pos()[0] + 10, p.pos()[1]), "Policía")
+    q.arma, q.hostil, q.estado = "pistola", True, "ataca"
+    p.personas.append(q)
+    robot.tecla(pygame.K_h, pygame.KMOD_SHIFT)
+    assert _hasta(robot, lambda: p.jus_causa() is not None)
+
+
+@pytest.mark.parametrize("opcion", [PRINCIPIO, CONTROL])
+def test_con_el_juicio_la_causa_no_se_deshace_al_reintentar(robot, datos_de_serie, opcion):
+    p = _empezar(robot)
+    _detenido_con_juicio(robot, p)
+    menu = _al_juzgado(robot, pagar=True)
+    c = p.jus_causa()
+    assert c["situacion"] == "libertad" and c["pagada"] > 0
+    assert isinstance(menu, Menu) and "Te han detenido" in str(menu.titulo)
+    _elegir(robot, menu, opcion)
+    assert p.mision and p.jus_causa() is c and c["situacion"] == "libertad"    # la causa y el juicio siguen ahí
+    assert c["pagada"] == 0 and p.j.dinero == 5000               # la fianza vuelve con el dinero de la copia, y no otra vez en el juicio
+
+
+def test_desde_la_carcel_no_se_reintenta(robot, datos_de_serie):
+    p = _empezar(robot)
+    _detenido_con_juicio(robot, p)
+    _al_juzgado(robot, pagar=False)
+    assert p.jus_preso()
+    menu = next(s for s in robot.app.pila if isinstance(s, Menu) and "Misión fallida" in str(s.titulo))
+    opcion = next(o for o in menu.opciones if _texto(o).startswith(CONTROL))
+    opcion.accion()
+    assert p.mision is None and p.jus_preso() and "Estás en prisión: Prueba queda pendiente" in robot.dicho()
