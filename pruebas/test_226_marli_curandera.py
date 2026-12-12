@@ -12,10 +12,17 @@ from juego import config, contenido, familia_vida, joyeria, marli as MR, marli_m
 from juego.entidades import Jugador, Persona
 from juego.i18n import tr
 from juego.menus import Menu
-from ayudas import partida, elegir, texto, al_juego
+from ayudas import partida, elegir as _elegir, texto, al_juego
 from ayudas.menus import opciones_del_menu, secciones_del_menu, cambiar_opcion
 
 OPCIONES = ("marli", "marli_protecciones", "marli_llamadas", "marli_rumores", "marli_coqueteo", "historias_delicadas")
+
+
+def elegir(robot, *a, **kw):
+    """Elige como ayudas.elegir y deja pasar lo que diga Marli con su voz grabada (una escena encima del menú)."""
+    m = _elegir(robot, *a, **kw)
+    robot.saltar_dialogos()
+    return m
 
 
 def _sonidos(p):
@@ -50,6 +57,8 @@ def _entrar(robot, p):
     robot.frames(2)
     m = next((x for x in reversed(robot.app.pila) if isinstance(x, Menu) and "Marli" in str(x.titulo)), None)
     assert m is not None, robot.dicho()[-400:]
+    robot.saltar_dialogos()                       # lo que dice Marli al llegar, con su voz grabada, encima del menú
+    assert robot.app.pila[-1] is m
     return m
 
 
@@ -114,7 +123,7 @@ def test_los_datos_traen_todos_los_numeros_las_frases_y_las_siete_protecciones()
 
 # ====================================================================== la cabaña
 def test_la_cabana_se_abre_con_intro_suena_y_la_primera_vez_se_presenta(robot):
-    p = _p(robot)
+    p = _p(robot, voces_grabadas=False)                 # lo dice el lector, en la presentación del menú (con voces, test_227)
     oidos = _sonidos(p)
     m = _entrar(robot, p)
     st = p.j.marli

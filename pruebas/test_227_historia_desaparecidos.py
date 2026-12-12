@@ -152,6 +152,7 @@ def test_el_aviso_deja_la_historia_para_otro_momento_y_se_retoma_en_la_cabana(ro
     assert p.mision is None and p.j.marli.historia.get("saltada")
     assert "mrl1" not in [x["id"] for x in p.misiones_disponibles()]
     _a_la_cabana(robot, p)                                        # sin la historia, Intro abre la cabaña
+    robot.saltar_dialogos()                                       # el saludo de Marli, con su voz grabada
     cab = robot.app.pila[-1]
     assert isinstance(cab, Menu) and "Marli" in str(cab.titulo)
     cab.i = next(k for k, o in enumerate(cab.opciones) if texto(o).startswith("Decirle que quieres ayudar"))
@@ -272,3 +273,29 @@ def test_la_turba_segun_tu_vida(robot):
     bajo = MH.turba_exito(p, hablar)
     p.j.ciudadania = 80
     assert MH.turba_exito(p, hablar) == bajo + 40
+
+
+# ====================================================================== las voces grabadas
+def test_cada_frase_de_la_historia_y_de_marli_tiene_su_voz_en_espanol_y_en_ingles(robot):
+    import os
+    from juego import voces
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    p = _p(robot)
+    for m in (x for x in p.datos["misiones"] if x["id"] in MISIONES):
+        for k, paso in enumerate(m["pasos"]):
+            if paso["tipo"] != "dialogo":
+                continue
+            for n, _ in enumerate(paso["lineas"]):
+                for cod in ("es", "en"):
+                    ruta = os.path.join(raiz, "data", "voces", f"historia_principal_{cod}", voces.nombre(m["id"], k, n) + ".ogg")
+                    assert os.path.isfile(ruta), ruta
+    for clave in ("frases_saludo_tormenta", "frases_llamada_cafe", "frases_primera"):
+        for k, _ in enumerate(MR.AJ.lista(clave)):
+            for cod in ("es", "en"):
+                assert os.path.isfile(os.path.join(raiz, "data", "voces", f"marli_{cod}", voces.nombre("mrl_" + clave[7:], k, 0) + ".ogg")), (clave, k, cod)
+    # y el juego las encuentra: la del saludo con tormenta suena al llegar
+    p.cfg["voces_grabadas"] = True
+    voces.refrescar()
+    texto_ = MR.AJ.lista("frases_saludo_tormenta")[0]
+    assert MR.voz(p, "saludo_tormenta", 0, 0, texto_) is not None
+    assert voces.de_dialogo("mrl1", 1, next(x for x in p.datos["misiones"] if x["id"] == "mrl1")["pasos"][1]["lineas"], p.j)
