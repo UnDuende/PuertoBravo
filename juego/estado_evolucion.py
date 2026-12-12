@@ -168,6 +168,24 @@ class EstadoBandaViva(Estado):
               ("chofer", "bv_chofer", {}))           # {"id", "hasta"}: quien conduce por ti hoy
 
 
+class EstadoBandaEncargos(Estado):
+    """j.banda_encargos (banda_encargos.py): los tuyos que están fuera de encargo, su experiencia y el reparto de estos días."""
+    CAMPOS = (("fuera", "bec_fuera", []),            # [{"id", "enc", "arg", "sale", "vuelve", "antes", "prob"}]: minutos absolutos del juego
+              ("exp", "bec_exp", {}),                # {id del miembro: experiencia en encargos}
+              ("historial", "bec_historial", []),    # [{"id", "dia"}]: quién ha salido estos días
+              ("desplazados", "bec_desplazados", {}),   # {id del miembro: días seguidos sintiéndose desplazado}
+              ("hechos", "bec_hechos", 0))           # los que han salido bien desde siempre
+
+
+class EstadoProteccionVecinos(Estado):
+    """j.proteccion_vecinos (proteccion_vecinos.py): la prensa y la ayuda de los barrios según lo que cobras de protección."""
+    CAMPOS = (("prensa", "pvc_prensa", {}),          # {barrio: hasta qué día venden menos sus negocios}
+              ("avisado", "pvc_avisado", -1),        # hasta qué minuto absoluto del juego vale el aviso de un operativo
+              ("chivatazo", "pvc_chivatazo", {}),    # {banda: hasta qué día vale el chivatazo para robarles}
+              ("escondido", "pvc_escondido", -1),    # el último minuto absoluto en que un barrio pudo esconderte
+              ("ayudas", "pvc_ayudas", 0))           # las veces que te han ayudado
+
+
 class EstadoSaludVida(Estado):
     """j.salud_vida (salud.py, 1.8.6, issue 141): las enfermedades, el seguro médico, las muletas y las cicatrices."""
     CAMPOS = (("enferma", "sv_enferma", {}),          # {"id", "hasta", "desde"}: lo que tienes ahora

@@ -201,7 +201,7 @@ SECCIONES_SOCIAL_FORO = ("llevar_conocido", "coche_pareja", "suenos_gente", "sue
 # el antiguo dueño de los locales, la reserva de la policía, los avisos que suben y la duración del día (foro_banda.py)
 SECCIONES_FORO_BANDA = ("proteccion_barrios", "niveles_proteccion", "prestamo_vehiculos", "clases_prestamo", "localidades_prestamo", "tareas_grupo",
                         "antiguo_dueno", "caracteres_dueno", "reserva_policia", "encargos_especiales", "avisos_progreso", "duracion_dia",
-                        "robo_vehiculos", "barrios_robo", "aparcamientos_vigilados", "policia_bandas")      # 1.8.4: te roban el vehículo y, de agente, las bandas (robo_vehiculos.py, policia_bandas.py)
+                        "robo_vehiculos", "barrios_robo", "aparcamientos_vigilados", "policia_bandas", "proteccion_vecinos", "banda_encargos", "encargos_banda")      # 1.8.4: te roban el vehículo y, de agente, las bandas (robo_vehiculos.py, policia_bandas.py)
 # La joyería, el oro y las piedras preciosas (joyeria.json, 1.8.4, foro): los números y las frases, los materiales que salen
 # de la mina y las piezas que se compran, se encargan y se hacen en el taller (joyeria.py)
 SECCIONES_JOYERIA = ("joyeria", "materiales_joyeria", "piezas_joyeria")

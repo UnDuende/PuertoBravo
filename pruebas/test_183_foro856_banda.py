@@ -582,7 +582,7 @@ def test_datos_y_mods():
     with open(os.path.join(rutas.DATOS, "foro_banda.json"), encoding="utf-8") as f:
         datos = json.load(f)
     assert set(datos) == set(M.SECCIONES_FORO_BANDA) == set(foro_banda.SECCIONES)
-    assert [n["id"] for n in datos["niveles_proteccion"]] == ["baja", "normal", "alta", "abusiva"]
+    assert [n["id"] for n in datos["niveles_proteccion"]] == ["nada", "voluntaria", "baja", "normal", "alta", "abusiva"]
     # un mod cambia los niveles y los minutos del día
     d = M.cargar_datos()
     d["niveles_proteccion"] = [{"id": "barata", "nombre": "barata", "pct": 30}]
