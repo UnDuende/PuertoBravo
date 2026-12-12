@@ -19,7 +19,7 @@ import random
 
 import pygame
 
-from . import carretera as C, carretera_a_pie as PIE, combustible, mundo as M, tiempo_real, ventanillas as VE
+from . import carretera as C, carretera_a_pie as PIE, combustible, menus_contrabando, mundo as M, tiempo_real, ventanillas as VE
 from .carretera import AJ
 from .formato import euros
 from .i18n import tr
@@ -77,6 +77,7 @@ class Viaje:
         self.motor = self.rodar = self.ruido = None
         self.aire = self.ambiente = None
         self.amb_de = None
+        self.km_reten = p.sis.contrabando.km_reten(self.total, self.azar)      # con algo escondido, un retén (contrabando_pesado.py)
 
     # ------------------------------------------------------------------ lo que se dice
     def decir(self, texto, interrumpir=False):
@@ -384,6 +385,9 @@ class Viaje:
         if self.tramo_i != self.ruta["tramos"].index(self.tramo()):
             self._tramo_nuevo()
         self._paradas()
+        if self.en_parada is None and not self.hecho and self.km_reten is not None and self.km >= self.km_reten:
+            self.km_reten = None
+            menus_contrabando.reten(self.p, self, self.azar)
         if self.en_parada is not None or self.hecho:
             return
         if self.arcen and self.auto and self.carril == 0 and self.vel <= AJ("arcen_vel"):
@@ -755,6 +759,16 @@ class Viaje:
                        + " " + tr('Vas hacia el {v} por {describir}.').format(v=M.NOMBRE_DIR[d], describir=mapa.describir(x, y)))
         p.sis.carretera.control_al_llegar()
 
+    def parar_aqui(self):
+        """Se acaba el viaje donde estás, sin llegar (al abandonar el vehículo en un retén): el tiempo pasado cuenta."""
+        if self.hecho:
+            return
+        self.hecho = True
+        self._callar()
+        self.app.cerrar(self)
+        self.p.pasar_horas(self.t_mundo / 3600.0)
+        self.p.j.carretera.km = float(self.p.j.carretera.km) + self.km
+
     def dar_la_vuelta(self):
         """Vuelves a la localidad de la que saliste, al principio de la carretera."""
         if self.hecho:
@@ -789,6 +803,8 @@ def menu_del_viaje(viaje):
                   ayuda=tr("Cambias de sentido y vuelves al principio de la carretera. El tiempo que llevas se pierde dos veces."))]
     if p.sis.carretera.encargo():
         ops.insert(2, Opcion(lambda: p.sis.carretera.encargo_txt(), ayuda=tr("Lo que llevas en el tráiler.")))
+    if p.sis.contrabando.alijo():
+        ops.insert(3, Opcion(lambda: p.sis.contrabando.alijo_txt(), ayuda=tr("Lo que llevas escondido entre la carga.")))
     m = Menu(app, tr("Viaje por {carretera}").format(carretera=viaje.ruta["nombre"]), ops)
     app.abrir(m)
 

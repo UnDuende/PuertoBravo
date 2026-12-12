@@ -4,7 +4,7 @@ Sale de juego/menus_juego.py (issue 102, 1.8.5). menus_juego lo vuelve a importa
 from .i18n import tr
 from . import esquiva, muelle_gente, packs, contratos
 from . import banda_chofer, banda_negocios, banda_romance, banda_viva, alquileres, carnes, clientela, deportes, familia_prota, reglas, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, ciudad_mas, vida_mas, mundo_vida, sonido_mas, historia_mas, adultos_ciudad, cruces, fiestas_mas, metas, oficios_jugados, salud, movil_vivo, negocios_mas, noqueo, tragaperras, calle_ausencia      # las opciones de la 1.8.6
-from . import carretera, parque_rampas, piloto_vehiculos, palmares, torre      # carreteras, tráileres, piloto en todo, parque de rampas, palmarés y la radio con la torre
+from . import carretera, contrabando_pesado, parque_rampas, piloto_vehiculos, palmares, torre      # carreteras, tráileres y su contrabando, piloto en todo, parque de rampas, palmarés y la radio con la torre
 from . import llamar_encargado      # llamar a tus encargados desde el móvil
 from . import afluencia      # cuánta gente entra en tus negocios y los eventos
 from . import coche_funebre, sepulturero, carpinteria_ataudes, funeraria_propia, funeraria_comun      # noqa: F401  el trabajo en la funeraria (issue 168)
@@ -811,6 +811,7 @@ def opciones(app, abrir=True, construir=False):
             si_no("sucesos", tr("Sucesos callejeros al azar"), tr("Atracos, pandilleros y maletines perdidos que aparecen de vez en cuando por la calle.")),
             *robo_casas.opciones(si_no),                 # robar en casas con sigilo y de oído (issue 143)
             *bajos_fondos.opciones(si_no),               # cara nueva, condena por otro, recursos, cárcel e infiltrados (issue 143)
+            *contrabando_pesado.opciones(si_no, lista_p, D),      # la mercancía escondida en los tráileres, los retenes, el avión y las trastiendas
             dep.marcar(Opcion(tr("Qué sucesos callejeros salen"), lambda: menu_sucesos(app),
                               ayuda=tr("Cada suceso, del juego y de tus mods, con sí o no: por ejemplo, los maletines sí y los atracos no. Algunas localidades solo admiten unos cuantos.")),
                        None, tr("Qué sucesos callejeros salen"), "sucesos"),

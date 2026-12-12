@@ -285,6 +285,11 @@ POR_DEFECTO = {
     "trailers": True,              # tráileres y encargos de carga en las centrales de cargas
     "trailer_peso": "realista",    # lo que carga el tráiler se nota en los frenos y las cuestas: realista | suave | no
     "basculas": True,              # las básculas abiertas multan el sobrepeso, y los controles a quien se las salta
+    "contrabando_trailer": True,   # las bandas esconden su mercancía en tu tráiler cargado (contrabando_pesado.py)
+    "retenes": "normal",           # los retenes de la carretera con algo escondido: normal | blandos | duros | sin
+    "contrabando_avion": True,     # cargamentos por avión desde tu almacén, sobornando a los agentes de la pista
+    "trastiendas": True,           # trastiendas ocultas en tus negocios para guardar cajas del almacén
+    "banda_confianza": True,       # si pierdes la mercancía de una banda, se fía menos de ti y te reclama una parte
     "carretera_bajarse": True,     # en la carretera, apartarse al arcén y bajarse a explorar a pie (carretera_a_pie.py)
     "carretera_bajarse_multa": True,   # si te alejas mucho y tardas, una patrulla multa el vehículo mal parado
     "carretera_ventanillas": True, # las ventanillas se bajan también en la carretera, y entonces se oye más de fuera
@@ -830,6 +835,7 @@ OPCIONES = {
     "carretera_largo": ["normal", "larga", "muy_larga"],
     "carretera_trafico": ["normal", "poco", "mucho", "sin"],
     "trailer_peso": ["realista", "suave", "no"],
+    "retenes": ["normal", "blandos", "duros", "sin"],
     "contenido_en_linea": ["todo", "basico", "a_medida"],
     "suenos_noche": ["normal", "pocas", "muchas", "cada_noche", "no"],      # los sueños al dormir (suenos_noche.py)
     "suenos_modo": ["jugar", "solo", "preguntar"],

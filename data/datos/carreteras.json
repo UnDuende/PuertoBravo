@@ -1370,5 +1370,274 @@
       "largo": 40,
       "pista": "Por la Recta de la meta hacia el oeste. Solo para valientes."
     }
+  ],
+  "ajuste_contrabando_trailer": [
+    {
+      "id": "general",
+      "ofertas": 3,
+      "esconder_minutos": 20,
+      "reten_pct": 55,
+      "blandos_reten_pct": 60,
+      "duros_reten_pct": 140,
+      "blandos_duro_pct": 30,
+      "duros_duro_pct": 250,
+      "sospecha_factor": 1.0,
+      "sospecha_pide_pct": 250,
+      "regateo_pct": 40,
+      "registro_pct": 35,
+      "registro_sospecha_pct": 70,
+      "registro_control_pct": 30,
+      "saltar_pct": 45,
+      "saltar_busqueda": 3,
+      "saltar_dano": 20,
+      "pillado_multa": 3000,
+      "pillado_gravedad": 2,
+      "pillado_prestigio": 3,
+      "abandonar_horas": 3,
+      "abandonar_busqueda": 1,
+      "rep_entrega": 5,
+      "rep_minima": -30,
+      "rep_perdida": 8,
+      "rep_perdida_mil": 2,
+      "deuda_pct": 50,
+      "rep_saldar": 6,
+      "avion_rep": 30,
+      "avion_entregas": 3,
+      "avion_ofertas": 2,
+      "avion_soborno": 1500,
+      "avion_generoso": 3500,
+      "avion_riesgo_sin": 60,
+      "avion_riesgo": 20,
+      "avion_riesgo_generoso": 6,
+      "avion_nuevo_pct": 25,
+      "avion_nuevo_pide": 2000,
+      "avion_horas": 3,
+      "avion_parte_pct": 60,
+      "avion_multa": 6000,
+      "avion_busqueda": 3,
+      "rep_vuelo": 8,
+      "rep_aborta": 2,
+      "trastienda_precio": 6000,
+      "trastienda_tope": 25,
+      "trastienda_lote": 5,
+      "trastienda_redada_base": 0.5,
+      "trastienda_redada_caja": 0.04,
+      "trastienda_multa": 2000,
+      "frases_esconder": [
+        "Dos de {banda} meten {nombre} entre los palés, detrás de la carga buena. En la central nadie ha visto nada."
+      ],
+      "frases_entrega": [
+        "Mientras descargan en {destino}, alguien de {banda} se lleva lo escondido sin que nadie lo note. Te pasan {euros} en un sobre."
+      ],
+      "frases_anula": [
+        "Sin encargo no hay viaje: los de {banda} sacan su mercancía del tráiler y se la llevan."
+      ],
+      "frases_reten": [
+        "Luces de un retén en la calzada, un poco más adelante. Un agente te hace señas para que pares en el arcén."
+      ],
+      "frases_soborno_ok": [
+        "El agente dobla los billetes dentro de los papeles y te hace un gesto: sigue."
+      ],
+      "frases_regateo_no": [
+        "El agente aparta el dinero: «¿Me tomas por tonto?». Ahora quiere abrir la caja."
+      ],
+      "frases_registro_bien": [
+        "Abren las puertas, alumbran los palés y los cuentan por encima. No ven nada: te dejan seguir."
+      ],
+      "frases_registro_mal": [
+        "Apartan dos palés y aparece lo escondido. Te requisan la mercancía y te multan con {multa}."
+      ],
+      "frases_saltar_ok": [
+        "Metes la marcha y aceleras contra la barrera. Saltan los conos y la sirena suena detrás de ti: has pasado, pero ahora te buscan."
+      ],
+      "frases_saltar_mal": [
+        "Aceleras, pero un coche patrulla se te cruza y te cierra el paso. Te bajan de la cabina, abren la caja y encuentran lo escondido."
+      ],
+      "frases_abandonar": [
+        "Echas el freno, sales por la puerta del otro lado y te pierdes campo a través. El tráiler se queda en el retén, con todo dentro. Tras {horas} horas andando llegas a {lugar}."
+      ],
+      "frases_vuelta": [
+        "Das media vuelta antes de llegar al retén. El agente te ve maniobrar y apunta algo en su libreta."
+      ],
+      "frases_control": [
+        "El agente del control quiere ver también la caja. Debajo de la carga aparece lo escondido: te lo requisan."
+      ],
+      "frases_perdida": [
+        "{banda} ha perdido {valor} con este cargamento, y era su dinero. Te reclaman {deuda} y ya no se fían de ti."
+      ],
+      "frases_saldar": [
+        "Pagas a {banda} los {euros} que les debías. Vuelven a hablar contigo."
+      ],
+      "frases_no_se_fian": [
+        "{banda} no te da nada: no se fían de ti."
+      ],
+      "frases_avion_despega": [
+        "El avión de carga despega de noche con las bodegas llenas. Ahora todo depende de quién esté de guardia en la pista."
+      ],
+      "frases_avion_nuevo": [
+        "Por la radio te avisan: en la pista hay un agente que no conoces. Ha visto la carga y pide {euros} para callarse."
+      ],
+      "frases_avion_ok": [
+        "El avión aterriza de madrugada y los agentes de la pista miran hacia otro lado. Tu gente lleva {n} cajas al almacén; el resto es de {banda}."
+      ],
+      "frases_avion_mal": [
+        "En la pista esperan coches patrulla: alguien ha hablado. Requisan el avión entero y te multan con {multa}."
+      ],
+      "frases_avion_aborta": [
+        "Das orden de que el avión vuelva por donde vino. No se pierde la mercancía, pero {banda} se queda con las ganas."
+      ],
+      "frases_trastienda": [
+        "Un carpintero de confianza levanta una pared falsa en {lugar}: detrás queda una trastienda que no sale en ningún plano."
+      ],
+      "frases_trastienda_redada": [
+        "Una inspección en {lugar} da con la pared falsa de la trastienda: se llevan {n} cajas y te multan con {multa}."
+      ],
+      "frases_trastienda_vendida": [
+        "{lugar} ya no es tuyo: tu gente saca las {n} cajas de la trastienda y las lleva al almacén."
+      ],
+      "frases_explica": [
+        "Con un encargo cargado en el tráiler, las bandas te ofrecen esconder su mercancía entre la carga. Si llega al destino, cobras al descargar. Por el camino puede haber retenes: unos se arreglan con poco dinero, en otros el agente pide más, y otros no aceptan nada. Si la mercancía se pierde, la banda pierde su dinero y la confianza en ti, y te reclama una parte."
+      ]
+    }
+  ],
+  "alijos": [
+    {
+      "id": "tabaco",
+      "nombre": "cajas de tabaco sin precinto",
+      "banda": "Los Tiburones",
+      "medio": "trailer",
+      "valor": 6000,
+      "paga": 1800,
+      "sospecha": 10,
+      "peso": 3,
+      "desc": "Lo de siempre: pesa poco y huele menos. Si te paran, cuesta verlo."
+    },
+    {
+      "id": "licor",
+      "nombre": "garrafas de licor sin papeles",
+      "banda": "Los Lagartos",
+      "medio": "trailer",
+      "valor": 5000,
+      "paga": 1500,
+      "sospecha": 15,
+      "peso": 3,
+      "desc": "Garrafas sin etiqueta, bien tapadas entre la carga."
+    },
+    {
+      "id": "piezas",
+      "nombre": "piezas de coches robados",
+      "banda": "Los Calaveras",
+      "medio": "trailer",
+      "valor": 9000,
+      "paga": 2600,
+      "sospecha": 25,
+      "peso": 2,
+      "desc": "Motores y cajas de cambio sin número. Pesan, y eso se nota en un registro."
+    },
+    {
+      "id": "medicinas",
+      "nombre": "medicinas falsificadas",
+      "banda": "Los Cuervos",
+      "medio": "trailer",
+      "valor": 12000,
+      "paga": 3500,
+      "sospecha": 30,
+      "peso": 2,
+      "desc": "Cajas que parecen de farmacia. Valen mucho y hay quien las busca."
+    },
+    {
+      "id": "armas_desmontadas",
+      "nombre": "cajas de armas desmontadas",
+      "banda": "Los Barrenos",
+      "medio": "trailer",
+      "valor": 20000,
+      "paga": 6000,
+      "sospecha": 45,
+      "peso": 1,
+      "desc": "Lo que más paga y lo que más preocupa: si lo encuentran, es un problema muy serio."
+    },
+    {
+      "id": "avion_tabaco",
+      "nombre": "un cargamento de tabaco y licor",
+      "banda": "Los Tiburones",
+      "medio": "avion",
+      "valor": 30000,
+      "cajas": 30,
+      "sospecha": 20,
+      "peso": 2,
+      "desc": "Un avión de carga lleno hasta arriba. Los Tiburones ponen la mercancía; tú, el avión y los sobornos."
+    },
+    {
+      "id": "avion_electronica",
+      "nombre": "electrónica sin factura",
+      "banda": "Los Cuervos",
+      "medio": "avion",
+      "valor": 40000,
+      "cajas": 25,
+      "sospecha": 25,
+      "peso": 1,
+      "desc": "Teléfonos, ordenadores y cámaras que no han pasado por ninguna aduana."
+    },
+    {
+      "id": "avion_piezas",
+      "nombre": "motores y piezas sin número",
+      "banda": "Los Calaveras",
+      "medio": "avion",
+      "valor": 35000,
+      "cajas": 28,
+      "sospecha": 30,
+      "peso": 1,
+      "desc": "Media flota de coches robados, en piezas, dentro de un avión."
+    }
+  ],
+  "retenes": [
+    {
+      "id": "joven_aburrido",
+      "tipo": "barato",
+      "soborno": 150,
+      "peso": 4,
+      "sonido": "sirena",
+      "texto": "Un agente joven y aburrido, con el talonario en la mano, mira los papeles sin ganas."
+    },
+    {
+      "id": "dos_charlando",
+      "tipo": "barato",
+      "soborno": 250,
+      "peso": 3,
+      "sonido": "sirena",
+      "texto": "Dos agentes charlan junto al coche patrulla. Uno se acerca sin prisa: «Papeles»."
+    },
+    {
+      "id": "nudillos",
+      "tipo": "sospecha",
+      "soborno": 300,
+      "peso": 3,
+      "sonido": "sirena",
+      "texto": "El agente golpea la caja con los nudillos y escucha. Algo no le cuadra: «Esto pesa más de lo que dice el albarán»."
+    },
+    {
+      "id": "perro",
+      "tipo": "sospecha",
+      "soborno": 400,
+      "peso": 2,
+      "sonido": "sirena",
+      "texto": "Un perro olisquea las ruedas del tráiler y se sienta junto a las puertas de la caja. La agente te mira despacio."
+    },
+    {
+      "id": "sargento",
+      "tipo": "honrado",
+      "soborno": 0,
+      "peso": 2,
+      "sonido": "sirena",
+      "texto": "Una sargento veterana, con fama de no aceptar ni un café, te pide que abras la caja."
+    },
+    {
+      "id": "control_grande",
+      "tipo": "honrado",
+      "soborno": 0,
+      "peso": 1,
+      "sonido": "sirena",
+      "texto": "Un retén grande, con varias patrullas y una cámara. Aquí nadie va a coger dinero delante de los demás."
+    }
   ]
 }

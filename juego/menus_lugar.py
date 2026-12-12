@@ -10,7 +10,7 @@ from .menus import Menu, Opcion
 from .suenos import regalado_a
 from . import oficios_jugados
 from . import tragaperras
-from . import menus_carretera
+from . import menus_carretera, menus_contrabando
 from . import venta_lugares
 
 
@@ -1136,6 +1136,7 @@ def _negocio(p, l):
             + __import__("juego.menus_imperio", fromlist=["x"]).opciones_discoteca(p, l, lambda: mm.refrescar(False))
             + __import__("juego.locales", fromlist=["x"]).opciones_negocio(p, l, lambda: mm.refrescar(False))
             + __import__("juego.menus_enlinea", fromlist=["x"]).opciones_propiedad(p, l)
+            + menus_contrabando.opciones_negocio(p, l, lambda: mm.refrescar(False))      # la trastienda oculta (contrabando_pesado.py)
             + p.sis.negocios_mas.opciones_negocio(l, lambda: mm.refrescar(False)))      # lo propio de los negocios nuevos (1.8.6)
         return
 
