@@ -14,6 +14,7 @@ from .estado_carretera import EstadoCarretera
 from .estado_contenido import EstadoContenido
 from .estado_suenos_noche import EstadoSuenosNoche
 from .estado_funeraria import EstadoFuneraria
+from .estado_marli import EstadoMarli
 from .estado_evolucion import (EstadoApagones, EstadoBandaNegocios, EstadoBandaViva, EstadoSaludVida, EstadoMovilVivo, EstadoFiestasMas, EstadoCarnes, EstadoOficiosJugados, EstadoDeportes, EstadoMetas, EstadoAlquiler, EstadoFamiliaProta, EstadoReglasMundo, EstadoRoboCasas, EstadoBajosFondos, EstadoHeridas, EstadoNegociosVivos, EstadoPescaMas, EstadoCiudadMas, EstadoVidaMas, EstadoMundoVida, EstadoSonidoMas, EstadoHistoriaMas, EstadoAdultosCiudad, EstadoClientela, EstadoNegociosMas, EstadoArsenal, EstadoAscensos, EstadoAvisos, EstadoIntereses, EstadoDesgaste, EstadoJoyas, EstadoMascotasMas, EstadoMercado, EstadoLlamarEncargado, EstadoMercadoPrecios,
                                EstadoMundoAbierto, EstadoNegocios, EstadoSedes, EstadoSeguridad, EstadoTalentos, EstadoTallerArmas)
 from .subsistemas import Estado
@@ -84,6 +85,7 @@ class Jugador:
         self.contenido = EstadoContenido()  # las liquidaciones, la escena privada y los negocios propios en línea (contenido_red.py)
         self.suenos_noche = EstadoSuenosNoche()  # qué has soñado y cuándo, y tu diario de sueños (suenos_noche.py)
         self.funeraria = EstadoFuneraria()  # el coche fúnebre, el sepulturero, el taller de ataúdes y tu funeraria (issue 168)
+        self.marli = EstadoMarli()  # Marli, la curandera de Fuentefría, sus protecciones y su historia (marli.py)
         self.ropa = tr("ropa de calle")
         self.calzado = tr("zapatillas de calle")
         self.vestuario = {}              # lo que tienes: {"prendas", "calzado", "complementos"} (vestuario.py)

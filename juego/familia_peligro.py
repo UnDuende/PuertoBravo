@@ -469,7 +469,7 @@ class FamiliaPeligro:
         if not objs or not fuentes or riesgo <= 0:
             return
         f = {"normal": 1.0, "pocas": AJ("pocas"), "a_menudo": AJ("a_menudo")}[nivel(self)]
-        prob = min(AJ("prob_max"), riesgo * AJ("escala") * f)
+        prob = min(AJ("prob_max"), riesgo * AJ("escala") * f) * self.sis.marli.hogar()      # El Guardián del Hogar de Marli
         if random.random() * 100 >= prob:
             return
         self.fp_empezar(random.choice(fuentes[:2]), random.choice(objs))

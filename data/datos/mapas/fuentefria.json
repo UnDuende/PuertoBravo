@@ -26,7 +26,9 @@
     {"id": "fuentefria_tren", "nombre": "Estación de tren de Fuentefría", "tipo": "tren", "bloque": [0, 0], "lado": "S", "pos": 45, "desc": "Un andén, una taquilla y el panel de salidas. De aquí salen los trenes a las demás localidades a las que se llega por tierra."},
     {"id": "fuentefria_aerodromo", "cajero": true, "nombre": "Aeródromo de Fuentefría", "tipo": "aeropuerto", "aerodromo": true, "bloque": [0, 1], "lado": "N", "pos": 45, "precio": 120, "desc": "A las afueras: una pista corta de tierra, una manga de viento y una caseta. Llegan y salen avionetas de línea, y se alquilan avionetas."},
     {"id": "ff_pista_escondida", "nombre": "Prado de la Hondonada", "tipo": "escondite", "bloque": [2, 1], "lado": "E", "pos": 36, "desc": "Un prado largo y llano al fondo del valle, escondido entre pinos. Una avioneta puede tomar tierra aquí sin que la vea nadie desde el pueblo."},
-    {"id": "ff_surtidor", "cajero": true, "nombre": "Gasolinera de Fuentefría", "tipo": "tienda", "vende": ["botiquin"], "surtidor": true, "bloque": [0, 0], "lado": "O", "pos": 36, "desc": "Surtidores bajo una marquesina y una tienda pequeña. Aquí se llena el depósito."}
+    {"id": "ff_surtidor", "cajero": true, "nombre": "Gasolinera de Fuentefría", "tipo": "tienda", "vende": ["botiquin"], "surtidor": true, "bloque": [0, 0], "lado": "O", "pos": 36, "desc": "Surtidores bajo una marquesina y una tienda pequeña. Aquí se llena el depósito."},
+    {"id": "ff_marli", "nombre": "Cabaña de Marli, en lo alto del monte", "tipo": "monumento", "solo_sin_conexion": true, "bloque": [2, 1], "xy": [62, 62], "sonido": "fuego", "desc": "Una cabaña de piedra y madera al final de la Senda de la Cumbre, con humo en la chimenea, campanillas en el alero y manojos de hierbas secándose en la ventana. Vive aquí Marli, la curandera."},
+    {"id": "ff_embotelladora", "nombre": "La vieja embotelladora del manantial", "tipo": "monumento", "solo_sin_conexion": true, "bloque": [0, 1], "xy": [62, 40], "desc": "Una nave de ladrillo junto a la ermita, con el rótulo borrado y el portón oxidado. Lleva cerrada desde hace años, dicen."}
   ],
   "tren_eje": "H",
   "tren_n": 0,

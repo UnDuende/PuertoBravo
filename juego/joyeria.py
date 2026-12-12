@@ -313,7 +313,7 @@ def hallazgo_mina(p, mina, vagonetas, rng=random):
     d = estado(p)
     halla = []
     for m in MATERIALES:
-        prob = _num(m.get("prob"), 0) * grado(p) / 100.0
+        prob = _num(m.get("prob"), 0) * grado(p) / 100.0 * p.sis.marli.suerte()      # Los Caminos Abiertos de Marli
         for _ in range(int(vagonetas)):
             if rng.random() >= prob:
                 continue

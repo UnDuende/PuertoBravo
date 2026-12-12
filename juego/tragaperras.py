@@ -190,6 +190,9 @@ class Jugada:
             sis.apuesta_bote(self.m["id"], coste)
 
     def _ganar(self, g):
+        sis = getattr(self.p, "sis", None)                       # la mesa con la que el servidor repite las tiradas no tiene subsistemas
+        if g > 0 and self.az is None and sis is not None:
+            g = int(round(g * sis.marli.suerte()))               # Los Caminos Abiertos de Marli, sin conexión (marli.py)
         if g > 0:
             mas = {"m": self.m["id"], "a": self.apuesta, "l": self.lineas, "gratis": int(self.de_gratis)}
             if self.az is not None:

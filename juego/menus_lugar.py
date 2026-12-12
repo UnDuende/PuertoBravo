@@ -109,6 +109,8 @@ def lugar(p, l):
         f = menus_joyeria.menu_lugar
     if f is None and menus_carretera.es_suyo(p, l):             # la central de cargas y el parque de rampas (issue 156)
         f = menus_carretera.menu_lugar
+    if f is None and p.sis.marli.es_suyo(l):                     # la cabaña de Marli, la curandera (marli_menus.py)
+        f = p.sis.marli.menu_lugar
     if f is None and not en_coche and p.alc_es_despacho(l):      # el ayuntamiento: el registro, tu despacho, y lo que ya había (alcaldia.py, 1.8.4, issue 87)
         from . import menus_alcaldia
         f = menus_alcaldia.menu_lugar

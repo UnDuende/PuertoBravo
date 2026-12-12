@@ -241,6 +241,12 @@ POR_DEFECTO = {
     "suenos_eroticos": "a_veces",  # con el contenido para adultos: a_veces | a_menudo | no (nunca explícitos)
     "suenos_humedos": True,        # algunos eróticos acaban en sueño húmedo
     "drogas_voluntad": "suave",    # sustancias que quitan la voluntad un rato: suave | completa | no (voluntad.py)
+    "marli": True,                 # Marli, la curandera de Fuentefría (marli.py)
+    "marli_protecciones": "normal",      # sus protecciones: normal | suaves | no
+    "marli_llamadas": True,        # te llama de noche, al café y en el aniversario
+    "marli_rumores": True,         # se habla de ella en las tabernas, por la calle y en El Muelle
+    "marli_coqueteo": True,        # coquetear con ella, si os atraéis
+    "historias_delicadas": True,   # «El secreto de los niños desaparecidos»: desapariciones y trata (marli_historia.py)
     "reloj_sistema": True,         # con el día de tiempo real, el reloj del juego va con la hora del ordenador (tiempo_real.py)
     "viajes_reales": False,        # con el día de tiempo real, los viajes duran lo de verdad (tiempo_real.py)
     "origen": True,        # historia_mas.py (1.8.6, issue 145)
@@ -825,6 +831,7 @@ OPCIONES = {
     "suenos_huella": ["nada", "animo"],
     "suenos_eroticos": ["a_veces", "a_menudo", "no"],
     "drogas_voluntad": ["suave", "completa", "no"],      # las sustancias que quitan la voluntad (voluntad.py)
+    "marli_protecciones": ["normal", "suaves", "no"],      # las protecciones de Marli (marli.py)
 }
 
 
