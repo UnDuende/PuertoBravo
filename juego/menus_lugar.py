@@ -133,6 +133,8 @@ def lugar(p, l):
         f = acrobacias.menu_edificio
     if f is None and not en_coche and __import__("juego.nochevieja", fromlist=["x"]).es_suyo(p, l):     # la plaza en Nochevieja (nochevieja.py, 1.8.4, foro)
         f = __import__("juego.nochevieja", fromlist=["x"]).menu_lugar
+    if f is None and not en_coche and p.sis.civica.es_suyo(l):        # el Parque de bomberos o los juzgados sin otro menú (vida_civica.py)
+        f = p.sis.civica.menu_lugar
     if f is None and p.vida_realista() and p.tiene_fuente(l):        # en un parque o una plaza hay una fuente (necesidades.py)
         _menu_lugar(p, l, [Opcion(l.desc or l.nombre, ayuda=tr("Cómo es este sitio. Intro lo vuelve a leer.")), Opcion(tr("Beber agua de la fuente"), lambda: app.decir(p.beber_en_fuente(), True),
                                                                 ayuda=tr("Gratis. Quita la sed, con la vida realista."))])
@@ -149,6 +151,7 @@ def lugar(p, l):
     if not en_coche and l.tipo not in ("salida", "muelle", "embarcadero", "estacion", "pesca", "tesoro", "helipuerto", "carrera", "taxi", "tranvia", "tren", "aeropuerto", "escondite"):
         p.entrar_interior(l)
     f(p, l)
+    p.sis.civica.tras_menu_lugar(l, en_coche)                    # rescates, juicios y la redacción, en el menú del sitio (vida_civica.py)
     if app.pila and app.pila[-1] is p:
         p.salir_interior(silencio=True)
     elif not en_coche and app.pila and isinstance(app.pila[-1], Menu):

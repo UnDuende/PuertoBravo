@@ -49,6 +49,7 @@ def test_la_sociedad(robot):
 
 def test_una_catastrofe_en_cuatro_fases(robot):
     p = robot.nueva_partida()
+    p.cfg["rescates_graves"] = "no"                  # el rescate de siempre; el que se juega de oído, en test_236_rescates_juicios.py
     mv = p.sis.mundo_vida
     MV.AJ.n["catastrofe_pct"] = 100
     try:

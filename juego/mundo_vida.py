@@ -149,6 +149,8 @@ class MundoVida(Subsistema):
         if not c or c.get("fase") != "rescate" or c.get("ayudado"):
             return tr("Ahora no hay rescate en el que ayudar.")
         c["ayudado"] = True
+        if p.sis.emergencias.catastrofe() is not None:          # con los rescates graves, se juega de oído (emergencias.py)
+            return ""
         if hasattr(p, "pasar_horas"):
             p.pasar_horas(4)
         if hasattr(p, "cambiar_ciudadania"):
