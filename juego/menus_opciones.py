@@ -15,6 +15,7 @@ from . import accesibilidad, alcaldia, apagones, arsenal_banda, ascensos, asiste
 from . import agente_servicio, clasificaciones, menus_contenido, reserva_policia
 from . import opciones_propias      # las opciones de juego propias de cada partida
 from . import suenos_noche, tiempo_real, voluntad      # los sueños al dormir, el tiempo real y las sustancias que quitan la voluntad
+from . import marli      # Marli, la curandera de Fuentefría, y su historia
 from .config import OPCIONES
 from .menus import Menu, Opcion
 
@@ -1156,6 +1157,7 @@ def opciones(app, abrir=True, construir=False):
             *vida_mas.opciones(si_no),                   # sueño, crédito, seguros, directo, crónicas, casa y aficiones (1.8.6, issue 144)
             *ciudad_mas.opciones(si_no),                 # cruceros, ferias, barrio de moda, mercadillo, aire e internet (1.8.6, issue 144)
             *suenos_noche.opciones(lista_p, si_no, D),   # los sueños al dormir
+            *marli.opciones(lista_p, si_no, D),          # Marli, sus protecciones y su historia
             *pesca_mas.opciones(si_no),                  # mareas, vedas, subasta, vivero y turistas (1.8.6, issue 144)
             *cruces.opciones(si_no),                     # los sistemas se cruzan (1.8.6, issues 147 y 148)
             *negocios_vivos.opciones(si_no),             # reseñas, limpieza, críticos, plantilla, traspaso y premios (1.8.6, issue 144)

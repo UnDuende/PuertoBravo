@@ -222,7 +222,7 @@ def _factor_mal(p, h):
     f = AJ("problema_tranquila") if modo == "tranquila" else AJ("problema_agitada") if modo == "agitada" else 1.0
     c = crianza(h)
     riesgo = 1.0 + max(0.0, 50.0 - c["valores"]) / 50.0 + max(0.0, 40.0 - _n(h.get("carino"), 50)) / 80.0
-    return f * riesgo
+    return f * riesgo * p.sis.marli.hogar()                  # El Guardián del Hogar de Marli
 
 
 def _elegir(p, h, candidatos):

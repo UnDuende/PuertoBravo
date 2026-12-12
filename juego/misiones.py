@@ -489,6 +489,8 @@ class Misiones:
             self._paso_decision(ms, p)
             return
         if tipo == "dar":
+            if p.get("marli") and self.sis.marli.paso(p, ms, self._seguir_si(ms)):     # una escena de la historia de Marli (marli_historia.py)
+                return
             if "arma" in p:
                 self.dar_arma(p["arma"], p.get("balas", 0))
             if "balas_arma" in p and p["balas_arma"] not in self.j.armas and p["balas_arma"] in self.armas_d:
@@ -1270,7 +1272,7 @@ class Misiones:
                 g["t_paso"] = 0.8
                 self.son("paso_npc", xy=(g["x"], g["y"]), ref=3, maxd=35, vol=1.0)
             cerca = min(cerca, math.hypot(g["x"] - x, g["y"] - y))
-        oido += self.vs_olor_sigilo(ms, cerca, oido) if guardias_sig else 0.0      # oliendo mal y sin perfume, te huelen antes (vida_sigue.py)
+        oido = (oido + (self.vs_olor_sigilo(ms, cerca, oido) if guardias_sig else 0.0)) * self.sis.marli.deteccion()      # oliendo mal, te huelen antes (vida_sigue.py); con el velo de Marli, te oyen más tarde
         ms["t_aviso"] = ms.get("t_aviso", 0.0) - dt
         ent = ms.get("sig_entrada")
         if ent is not None and not ms.get("sig_dentro") and l is not None and l.mapa == self.mundo.id and                 (math.hypot(ent[0] - x, ent[1] - y) <= 4 or math.hypot(l.x - x, l.y - y) <= 16):

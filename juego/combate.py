@@ -1067,7 +1067,7 @@ class Combate:
             if getattr(p, "inofensivo", False):
                 continue
             if not p.activo:
-                if d < 42:
+                if d < 42 * self.sis.marli.deteccion():         # con El Velo de las Sombras te notan más de cerca (marli.py)
                     p.activo = True
                 else:
                     continue
@@ -1077,7 +1077,7 @@ class Combate:
                 p.avisado, p.hostil = True, False                # buena gente: te ha visto y te deja pasar mientras no le toques
                 continue
             if p.tipo == "banda" and not p.avisado:
-                if d > 26 or not ventanillas.ve_banda(self, d):      # con las lunas tintadas y las ventanillas subidas, casi encima
+                if d > 26 * self.sis.marli.deteccion() or not ventanillas.ve_banda(self, d):      # con las lunas tintadas y las ventanillas subidas, casi encima
                     p.u += p.sentido * p.vel * dt
                     self._pos_perimetro(p)
                     continue
@@ -1142,7 +1142,7 @@ class Combate:
                 self.son(a["sonido"], xy=(p.x, p.y), ref=4)
                 if self.amen_esquivado(p):                       # te has agachado a tiempo: el golpe pasa por encima (amenazas.py)
                     continue
-                if random.random() < 0.7:
+                if random.random() < 0.7 * self.sis.marli.esquiva():      # El Instinto del Superviviente (marli.py)
                     self.danar_jugador(a["dano"] * 0.5, (p.x, p.y))
                 continue
             self.son(a["sonido"], xy=(p.x, p.y), ref=14, maxd=220, vol=0.9)
@@ -1155,7 +1155,7 @@ class Combate:
                 continue
             if self.sis.heridos.disparo_a_los_tuyos(p, a, d, alcance):      # a veces apunta a uno de los tuyos (banda_heridos.py, foro 1047)
                 continue
-            prob = getattr(p, "punteria", G.PUNTERIA) * (1.0 - 0.6 * d / alcance) * self.sis.heridas.supresion(p) * self.sis.combate_mas.punteria_policia(p)      # bajo tu fuego, o con un rehén, apunta peor
+            prob = getattr(p, "punteria", G.PUNTERIA) * (1.0 - 0.6 * d / alcance) * self.sis.heridas.supresion(p) * self.sis.combate_mas.punteria_policia(p) * self.sis.marli.esquiva()      # bajo tu fuego, o con un rehén, apunta peor; y El Instinto del Superviviente
             if j.agachado:
                 prob *= 0.45
             if j.veh:

@@ -1237,6 +1237,26 @@
    "version": "1.7.1",
    "entrada": "En el móvil, Golpes",
    "prueba": "pruebas/test_171_golpes.py"
+  },
+  {
+   "id": "marli",
+   "nombre": "Marli, la curandera de Fuentefría, y sus protecciones",
+   "modulo": "marli",
+   "motivo": "sus protecciones cambian lo que te ven, lo que te aciertan y tu suerte, y en un servidor eso lo arbitra el servidor para todos por igual. Su cabaña, sus consultas y sus protecciones se juegan en tu partida, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.7",
+   "entrada": "En la cabaña de Marli, en lo alto del monte de Fuentefría",
+   "prueba": "pruebas/test_226_marli_curandera.py"
+  },
+  {
+   "id": "desaparecidos",
+   "nombre": "La historia «El secreto de los niños desaparecidos»",
+   "modulo": "marli_historia",
+   "motivo": "es una historia para un solo protagonista, con decisiones que cambian a Marli y a Fuentefría, y en un servidor el mundo es de todos. Se juega en tu partida, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.7",
+   "entrada": "En la cabaña de Marli, con la opción Historias con temas delicados",
+   "prueba": "pruebas/test_227_historia_desaparecidos.py"
   }
  ]
 }

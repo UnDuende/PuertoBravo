@@ -549,6 +549,8 @@ class PoliciaGolpes:
     def morir(self):
         if self.sis.suenos_noche.interceptar("muerte"):         # soñando en el mundo: te despiertas (suenos_noche.py)
             return None
+        if self.sis.marli.salvar_de_la_muerte():                 # La Protección de Última Hora de Marli: una vez, muy mal herido (marli.py)
+            return None
         if not self.transicion:
             pd = self.pd_estado()
             if pd is not None and activo(self):

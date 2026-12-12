@@ -932,6 +932,8 @@ class VidaProtagonista:
             posts.append(tr("{autor}: {texto}").format(autor=self._vp_autor(rng), texto=t))
         for t in self.po_muro(rng):                              # y de la campaña, el pleno y los escándalos (politica.py)
             posts.append(tr("{autor}: {texto}").format(autor=self._vp_autor(rng), texto=t))
+        for t in self.sis.marli.muro(rng):                       # y de lo que se dice de Marli, la curandera (marli.py)
+            posts.append(tr("{autor}: {texto}").format(autor=self._vp_autor(rng), texto=t))
         gente = list(AJ.lista("publicaciones_gente"))
         rng.shuffle(gente)
         for t in gente[:3]:

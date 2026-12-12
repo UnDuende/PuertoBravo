@@ -1,0 +1,1378 @@
+{
+ "ajuste_marli": [
+  {
+   "id": "general",
+   "amistad_conocer": 10,
+   "amistad_visita": 3,
+   "amistad_charla": 2,
+   "amistad_consulta": 4,
+   "amistad_regalo_max": 8,
+   "consulta_precio": 80,
+   "interpretar_precio": 50,
+   "consejo_precio": 30,
+   "historia_amistad": 15,
+   "coqueteo_amistad": 35,
+   "coqueteo_romance": 6,
+   "romance_noche": 80,
+   "llamada_noche_pct": 10,
+   "cafe_dias": 7,
+   "cafe_animo": 30,
+   "rumor_calle_pct": 25,
+   "hierbas_minutos": 60,
+   "hierbas_hallazgos": 3,
+   "hierbas_raras_pct": 15,
+   "aprender_minutos": 120,
+   "preparar_minutos": 30,
+   "suaves_pct": 50,
+   "ultima_hora_salud": 8,
+   "vision_metros": 70,
+   "vision_cada": 6,
+   "premonicion_metros": 60,
+   "premonicion_cada": 20,
+   "aniversario_dias": 30,
+   "reconoce_pct": 20,
+   "amistad_final": 25,
+   "prestigio_final": 6,
+   "frases_primera": [
+    "La puerta se abre antes de que llames. Dentro huele a romero, a humo y a algo que hierve despacio.",
+    "Una mujer de pelo gris recogido te mira sin prisa, como quien ya sabía tu nombre. «Me llamo Marli. Siéntate, que el monte cansa.»",
+    "«Abajo dirán que soy bruja, o santa, según a quién preguntes. No soy ni lo uno ni lo otro. Escucho, y a veces acierto.»"
+   ],
+   "frases_saludo": [
+    "Marli levanta la vista del caldero. «Pasa. El café está hecho.»",
+    "«Has tardado», dice Marli, sin dejar de remover. «Pero has venido, que es lo que cuenta.»",
+    "Marli aparta un manojo de hierbas de la silla para que te sientes. «Cuéntame, o calla, que también se aprende.»"
+   ],
+   "frases_saludo_tormenta": [
+    "Antes de que digas nada, Marli abre la puerta con un candil en la mano. «Sabía que vendrías esta noche.»"
+   ],
+   "frases_saludo_madrugada": [
+    "Marli está despierta, sentada junto a la ventana. «A estas horas el monte suena raro. Escucha.»"
+   ],
+   "frases_despedida": [
+    "«Vete por la senda de las piedras blancas», dice Marli. «La otra engaña de noche.»",
+    "Marli te acompaña hasta la puerta. «Vuelve cuando el cuerpo te lo pida, no cuando te lo mande la cabeza.»"
+   ],
+   "frases_charla": [
+    "«Mi abuela curaba el mal de ojo con un plato de agua y tres gotas de aceite. Yo no sé si curaba algo, pero la gente salía más tranquila.»",
+    "«No me gusta el pueblo de abajo los domingos. Demasiada gente mirando quién va a misa y quién no.»",
+    "«El tejo del barranco tiene más años que la ermita. Hay cosas que se respetan aunque no sepas por qué.»",
+    "«Tengo un secreto por cada frasco de esa estantería. Algunos son míos y otros me los dejaron a guardar.»",
+    "«No cobro a quien no tiene. Pero a quien tiene y regatea, le subo el precio. Es mi forma de hacer justicia.»",
+    "«Dicen que hablo con los muertos. Lo que hago es escuchar a los vivos que no se atreven a hablar con nadie más.»"
+   ],
+   "frases_sin_dinero": [
+    "«Eso cuesta {euros}, y no los llevas. Vuelve cuando los tengas, que yo no me muevo de aquí.»"
+   ],
+   "frases_consulta_hecha": [
+    "«Hoy ya te he mirado por dentro. Mañana, si quieres, más. Lo de hoy, déjalo reposar.»"
+   ],
+   "frases_gratis": [
+    "«A ti ya no te cobro. Lo que hiciste por esos críos no se paga con dinero.»"
+   ],
+   "frases_lectura_nada": [
+    "Marli te coge la mano un rato largo. «Hoy no veo nada que no sepas ya. Eso también es una respuesta.»"
+   ],
+   "frases_sueno_sin": [
+    "«No me traes ningún sueño. Duerme, y apúntalos al despertar, que se van enseguida.»"
+   ],
+   "frases_sueno_intro": [
+    "Le cuentas a Marli lo que soñaste: {sueno}."
+   ],
+   "frases_proteccion_dada": [
+    "Marli mezcla en el mortero, murmura algo que no entiendes y te pasa el frasco. «{nombre}. No te fíes del todo. Nada protege del todo.»"
+   ],
+   "frases_proteccion_fin": [
+    "Se te pasa {nombre}. Lo notas como cuando se apaga una vela en otra habitación."
+   ],
+   "frases_espera": [
+    "«{nombre} no se repite tan pronto: el cuerpo tiene que descansar de ella. Vuelve dentro de {dias} días.»"
+   ],
+   "frases_falta_amistad": [
+    "«Eso no se lo doy a cualquiera. Todavía no te conozco lo bastante.»"
+   ],
+   "frases_faltan_ingredientes": [
+    "«Para eso me hace falta {faltan}. Tráemelo y hablamos.»"
+   ],
+   "frases_regalo_gusta": [
+    "Marli lo coge con cuidado y lo mira a la luz del fuego. «Esto sirve. Gracias.»"
+   ],
+   "frases_regalo_paga": [
+    "«Esto vale más de lo que crees. Toma {euros}, y no me lo discutas.»"
+   ],
+   "frases_hierbas_nada": [
+    "Recorres el monte una hora larga y vuelves con las manos vacías y las botas llenas de barro."
+   ],
+   "frases_hierbas": [
+    "Vuelves del monte con {lista}."
+   ],
+   "frases_aprender": [
+    "Marli te enseña, despacio, {nombre}. «Fíjate en el olor. Las manos se equivocan; la nariz, menos.»"
+   ],
+   "frases_preparar": [
+    "Preparas {nombre} siguiendo lo que te enseñó Marli. Huele a monte y a humo."
+   ],
+   "frases_coqueteo_bien": [
+    "Marli se ríe, por primera vez de verdad. «Tienes descaro. Me gusta la gente con descaro.»",
+    "Marli te sostiene la mirada más de lo necesario. «Cuidado, que las brujas también nos ruborizamos.»"
+   ],
+   "frases_coqueteo_pronto": [
+    "Marli arquea una ceja. «Vas muy deprisa para lo poco que nos conocemos.»"
+   ],
+   "frases_noche": [
+    "Esa noche no bajas al pueblo. El fuego se va apagando y lo demás queda entre Marli y tú, como quedan las cosas en el monte."
+   ],
+   "frases_llamada_noche": [
+    "Te llama Marli: «No podía dormir y me he acordado de ti. Nada grave. Ten cuidado mañana con el agua, ¿vale?»",
+    "Te llama Marli: «Se ha caído un frasco de la estantería sin que nadie lo tocara. Es una tontería. Pero llámame si pasa algo.»",
+    "Te llama Marli: «Hay luna llena y el monte no calla. Solo quería oír una voz conocida.»"
+   ],
+   "frases_llamada_cafe": [
+    "Te llama Marli: «Hace tiempo que no hablamos. Ven a visitarme. He preparado café para los dos.»"
+   ],
+   "frases_llamada_tu": [
+    "Marli contesta al tercer tono. «Sabía que eras tú. ¿Qué te pasa?»",
+    "Marli: «Estoy con las manos en la masa. Dime rápido, que se me quema el ungüento.»"
+   ],
+   "frases_premonicion": [
+    "Un escalofrío te recorre la nuca. Algo viene hacia ti."
+   ],
+   "frases_vision": [
+    "La Visión Oculta te deja oír a quien se esconde: {n} cerca."
+   ],
+   "frases_ultima_hora": [
+    "Todo se vuelve negro... y, sin saber cómo, vuelves a respirar. La Protección de Última Hora se ha roto contigo. Estás muy mal herid[o|a]: ve a un hospital cuanto antes."
+   ],
+   "frases_boda": [
+    "En la última fila de tu boda hay una mujer de pelo gris que no aplaude: sonríe. Es Marli. Te deja en la mano una ramita de romero atada con un hilo rojo."
+   ],
+   "frases_reconoce": [
+    "Un niño se te queda mirando en la calle y tira de la mano de su madre. «Es [él|ella], mamá. [El|La] de aquella noche.» La madre no dice nada: solo te da las gracias con los ojos."
+   ],
+   "frases_aniversario": [
+    "Te llama Marli: «Hoy hace un mes de aquella madrugada. He encendido una vela por los que volvieron y otra por los que aún no. Gracias.»"
+   ],
+   "frases_rumor_calle": [
+    "Al pasar oyes a dos vecinos: «{rumor}»"
+   ],
+   "frases_rumor_taberna": [
+    "Bajando la voz, te cuentan: «{rumor}»"
+   ],
+   "frases_rumor_nada": [
+    "Nadie te cuenta nada nuevo de la mujer del monte. Ya lo has oído todo."
+   ],
+   "frases_aclara_cierto": [
+    "Marli asiente. «Eso es verdad. No todo lo que se dice de mí es mentira.» {aclaracion}"
+   ],
+   "frases_aclara_falso": [
+    "Marli se ríe sin ganas. «Mentira.» {aclaracion}"
+   ],
+   "frases_aclara_medias": [
+    "Marli se encoge de hombros. «Algo hay, pero no como lo cuentan.» {aclaracion}"
+   ],
+   "frases_amanecer": [
+    "Al otro lado de la ventana algo suena tres veces, como un cascabel sin dueño. Marli ni se inmuta."
+   ],
+   "frases_alojada": [
+    "Marli sigue en tu casa mientras abajo se calman las cosas. Te ha dejado la cocina oliendo a romero."
+   ],
+   "frases_conocida_lejos": [
+    "Hay una mujer en el monte de Fuentefría a la que unos buscan a escondidas y otros llaman bruja. Su cabaña está al final de la Senda de la Cumbre."
+   ]
+  }
+ ],
+ "marli_protecciones": [
+  {
+   "id": "velo",
+   "nombre": "El Velo de las Sombras",
+   "amistad": 20,
+   "precio": 150,
+   "minutos": 120,
+   "espera_dias": 2,
+   "efecto": 0.6,
+   "ingredientes": [
+    {
+     "id": "romero_monte",
+     "cantidad": 2
+    },
+    {
+     "id": "plata",
+     "cantidad": 5
+    }
+   ],
+   "sonido": "sueno_entrar",
+   "desc": "Durante un rato te cuesta más que te vean: los enemigos y los vigilantes te notan más de cerca de lo normal. No te vuelve invisible: si te pones delante, te ven."
+  },
+  {
+   "id": "instinto",
+   "nombre": "El Instinto del Superviviente",
+   "amistad": 30,
+   "precio": 200,
+   "minutos": 120,
+   "espera_dias": 2,
+   "efecto": 0.75,
+   "ingredientes": [
+    {
+     "id": "arnica",
+     "cantidad": 2
+    },
+    {
+     "id": "monedas",
+     "cantidad": 1
+    }
+   ],
+   "sonido": "latido",
+   "desc": "Te apartas antes de los golpes y de los disparos: te aciertan menos. Te siguen pudiendo herir."
+  },
+  {
+   "id": "premonicion",
+   "nombre": "La Premonición",
+   "amistad": 35,
+   "precio": 180,
+   "minutos": 180,
+   "espera_dias": 3,
+   "efecto": 1,
+   "ingredientes": [
+    {
+     "id": "ruda",
+     "cantidad": 2
+    },
+    {
+     "id": "botella_antigua",
+     "cantidad": 1
+    }
+   ],
+   "sonido": "sueno_giro",
+   "desc": "Unos segundos antes de que alguien venga a por ti, un escalofrío y un sonido te avisan. No dice quién ni cuántos, y a veces se equivoca."
+  },
+  {
+   "id": "ultima_hora",
+   "nombre": "La Protección de Última Hora",
+   "amistad": 60,
+   "precio": 600,
+   "minutos": 4320,
+   "espera_dias": 7,
+   "efecto": 1,
+   "ingredientes": [
+    {
+     "id": "rubi",
+     "cantidad": 1
+    },
+    {
+     "id": "flor_de_niebla",
+     "cantidad": 1
+    },
+    {
+     "id": "oro",
+     "cantidad": 5
+    }
+   ],
+   "sonido": "sueno_cumplido",
+   "desc": "Una sola vez, un golpe que te mataría no te mata: te quedas con muy poca salud y tienes que ir a un hospital. Se rompe al usarse, o a los tres días."
+  },
+  {
+   "id": "caminos",
+   "nombre": "Los Caminos Abiertos",
+   "amistad": 40,
+   "precio": 250,
+   "minutos": 240,
+   "espera_dias": 3,
+   "efecto": 1.15,
+   "ingredientes": [
+    {
+     "id": "esmeralda",
+     "cantidad": 1
+    },
+    {
+     "id": "musgo_de_fuente",
+     "cantidad": 2
+    }
+   ],
+   "sonido": "campanilla",
+   "desc": "Un poco más de suerte en lo que depende de la suerte: lo que sale en la mina y los premios de las tragaperras sin conexión. Nada está garantizado."
+  },
+  {
+   "id": "vision",
+   "nombre": "La Visión Oculta",
+   "amistad": 50,
+   "precio": 300,
+   "minutos": 120,
+   "espera_dias": 4,
+   "efecto": 1,
+   "ingredientes": [
+    {
+     "id": "zafiro",
+     "cantidad": 1
+    },
+    {
+     "id": "valeriana",
+     "cantidad": 2
+    },
+    {
+     "id": "brujula",
+     "cantidad": 1
+    }
+   ],
+   "sonido": "detector_radar",
+   "desc": "Un sonido especial te descubre a ciertos enemigos escondidos cerca, aunque el radar no los diga todavía: los que acechan, los que aún no te han visto y los que esperan a que te acerques."
+  },
+  {
+   "id": "guardian",
+   "nombre": "El Guardián del Hogar",
+   "amistad": 45,
+   "precio": 300,
+   "minutos": 4320,
+   "espera_dias": 7,
+   "efecto": 0.5,
+   "ingredientes": [
+    {
+     "id": "romero_monte",
+     "cantidad": 3
+    },
+    {
+     "id": "monedas",
+     "cantidad": 2
+    }
+   ],
+   "sonido": "campanadas",
+   "desc": "Durante tres días pasan menos cosas malas en tu casa y a tu familia: menos robos en casa, menos peligro para los tuyos y menos líos de tus hijos. Menos no es ninguno."
+  }
+ ],
+ "marli_ingredientes": [
+  {
+   "id": "romero_monte",
+   "nombre": "romero del monte",
+   "clase": "hierba",
+   "ref": "",
+   "hallar": 40,
+   "raro": false,
+   "amistad": 1,
+   "paga": 0
+  },
+  {
+   "id": "arnica",
+   "nombre": "árnica",
+   "clase": "hierba",
+   "ref": "",
+   "hallar": 30,
+   "raro": false,
+   "amistad": 1,
+   "paga": 0
+  },
+  {
+   "id": "ruda",
+   "nombre": "ruda",
+   "clase": "hierba",
+   "ref": "",
+   "hallar": 25,
+   "raro": false,
+   "amistad": 1,
+   "paga": 0
+  },
+  {
+   "id": "valeriana",
+   "nombre": "valeriana",
+   "clase": "hierba",
+   "ref": "",
+   "hallar": 25,
+   "raro": false,
+   "amistad": 1,
+   "paga": 0
+  },
+  {
+   "id": "musgo_de_fuente",
+   "nombre": "musgo de fuente",
+   "clase": "hierba",
+   "ref": "",
+   "hallar": 20,
+   "raro": false,
+   "amistad": 1,
+   "paga": 0
+  },
+  {
+   "id": "flor_de_niebla",
+   "nombre": "flor de niebla",
+   "clase": "hierba",
+   "ref": "",
+   "hallar": 8,
+   "raro": true,
+   "amistad": 3,
+   "paga": 0
+  },
+  {
+   "id": "corteza_tejo",
+   "nombre": "corteza de tejo",
+   "clase": "hierba",
+   "ref": "",
+   "hallar": 6,
+   "raro": true,
+   "amistad": 3,
+   "paga": 0
+  },
+  {
+   "id": "plata",
+   "nombre": "plata",
+   "clase": "metal",
+   "ref": "plata",
+   "hallar": 0,
+   "raro": false,
+   "amistad": 2,
+   "paga": 0
+  },
+  {
+   "id": "oro",
+   "nombre": "oro",
+   "clase": "metal",
+   "ref": "oro",
+   "hallar": 0,
+   "raro": false,
+   "amistad": 3,
+   "paga": 0
+  },
+  {
+   "id": "diamante",
+   "nombre": "un diamante en bruto",
+   "clase": "piedra",
+   "ref": "diamante",
+   "hallar": 0,
+   "raro": false,
+   "amistad": 6,
+   "paga": 120
+  },
+  {
+   "id": "rubi",
+   "nombre": "un rubí",
+   "clase": "piedra",
+   "ref": "rubi",
+   "hallar": 0,
+   "raro": false,
+   "amistad": 5,
+   "paga": 90
+  },
+  {
+   "id": "esmeralda",
+   "nombre": "una esmeralda",
+   "clase": "piedra",
+   "ref": "esmeralda",
+   "hallar": 0,
+   "raro": false,
+   "amistad": 5,
+   "paga": 90
+  },
+  {
+   "id": "zafiro",
+   "nombre": "un zafiro",
+   "clase": "piedra",
+   "ref": "zafiro",
+   "hallar": 0,
+   "raro": false,
+   "amistad": 5,
+   "paga": 90
+  },
+  {
+   "id": "monedas",
+   "nombre": "unas monedas antiguas",
+   "clase": "antiguo",
+   "ref": "monedas",
+   "hallar": 0,
+   "raro": false,
+   "amistad": 4,
+   "paga": 40
+  },
+  {
+   "id": "botella_antigua",
+   "nombre": "una botella antigua",
+   "clase": "antiguo",
+   "ref": "botella_antigua",
+   "hallar": 0,
+   "raro": false,
+   "amistad": 3,
+   "paga": 30
+  },
+  {
+   "id": "brujula",
+   "nombre": "una brújula de latón",
+   "clase": "antiguo",
+   "ref": "brujula",
+   "hallar": 0,
+   "raro": false,
+   "amistad": 4,
+   "paga": 60
+  },
+  {
+   "id": "doblon",
+   "nombre": "un doblón de oro",
+   "clase": "antiguo",
+   "ref": "doblon",
+   "hallar": 0,
+   "raro": false,
+   "amistad": 6,
+   "paga": 120
+  },
+  {
+   "id": "campana_bronce",
+   "nombre": "una campana de bronce de barco",
+   "clase": "antiguo",
+   "ref": "campana_bronce",
+   "hallar": 0,
+   "raro": false,
+   "amistad": 8,
+   "paga": 250
+  },
+  {
+   "id": "caliz_plata",
+   "nombre": "un cáliz de plata",
+   "clase": "antiguo",
+   "ref": "caliz_plata",
+   "hallar": 0,
+   "raro": false,
+   "amistad": 6,
+   "paga": 180
+  }
+ ],
+ "marli_recetas": [
+  {
+   "id": "tisana_valeriana",
+   "nombre": "una tisana de valeriana",
+   "clase": "pocion",
+   "amistad": 20,
+   "efecto": "animo",
+   "valor": 8,
+   "minutos": 0,
+   "ingredientes": [
+    {
+     "id": "valeriana",
+     "cantidad": 1
+    }
+   ],
+   "solo_historia": false,
+   "desc": "Una taza que calma: sube un poco el ánimo. Se toma desde el móvil, en Marli, Tus preparados."
+  },
+  {
+   "id": "unguento_arnica",
+   "nombre": "un ungüento de árnica",
+   "clase": "pocion",
+   "amistad": 25,
+   "efecto": "salud",
+   "valor": 25,
+   "minutos": 0,
+   "ingredientes": [
+    {
+     "id": "arnica",
+     "cantidad": 2
+    }
+   ],
+   "solo_historia": false,
+   "desc": "Para golpes y moratones: te devuelve algo de salud. No cura una herida de bala: para eso, el hospital."
+  },
+  {
+   "id": "saber_plantas",
+   "nombre": "a reconocer las plantas raras",
+   "clase": "saber",
+   "amistad": 30,
+   "efecto": "identificar",
+   "valor": 0,
+   "minutos": 0,
+   "ingredientes": [],
+   "solo_historia": false,
+   "desc": "Desde entonces, al buscar hierbas por el monte, reconoces la flor de niebla y la corteza de tejo, que antes pisabas sin verlas."
+  },
+  {
+   "id": "amuleto_velo",
+   "nombre": "un amuleto de plata del velo",
+   "clase": "amuleto",
+   "amistad": 45,
+   "efecto": "velo",
+   "valor": 0,
+   "minutos": 60,
+   "ingredientes": [
+    {
+     "id": "plata",
+     "cantidad": 10
+    },
+    {
+     "id": "romero_monte",
+     "cantidad": 1
+    }
+   ],
+   "solo_historia": false,
+   "desc": "Lo haces tú: al ponértelo, una hora de El Velo de las Sombras, sin esperar a Marli. No cuenta para la espera de la suya."
+  },
+  {
+   "id": "elixir_instinto",
+   "nombre": "un elixir del superviviente",
+   "clase": "pocion",
+   "amistad": 55,
+   "efecto": "instinto",
+   "valor": 0,
+   "minutos": 45,
+   "ingredientes": [
+    {
+     "id": "arnica",
+     "cantidad": 1
+    },
+    {
+     "id": "corteza_tejo",
+     "cantidad": 1
+    }
+   ],
+   "solo_historia": false,
+   "desc": "Lo haces tú: al tomarlo, tres cuartos de hora de El Instinto del Superviviente."
+  },
+  {
+   "id": "amuleto_hogar",
+   "nombre": "un amuleto para la casa",
+   "clase": "amuleto",
+   "amistad": 60,
+   "efecto": "guardian",
+   "valor": 0,
+   "minutos": 1440,
+   "ingredientes": [
+    {
+     "id": "romero_monte",
+     "cantidad": 2
+    },
+    {
+     "id": "botella_antigua",
+     "cantidad": 1
+    }
+   ],
+   "solo_historia": false,
+   "desc": "Lo haces tú: colgado en la puerta, un día de El Guardián del Hogar."
+  },
+  {
+   "id": "amuleto_manantial",
+   "nombre": "el amuleto del manantial",
+   "clase": "amuleto",
+   "amistad": 0,
+   "efecto": "premonicion",
+   "valor": 0,
+   "minutos": 240,
+   "ingredientes": [
+    {
+     "id": "musgo_de_fuente",
+     "cantidad": 1
+    }
+   ],
+   "solo_historia": true,
+   "desc": "Solo para quien acabó «El secreto de los niños desaparecidos». Marli te enseña a hacerlo: al ponértelo, cuatro horas de La Premonición."
+  }
+ ],
+ "marli_lecturas": [
+  {
+   "id": "pareja",
+   "cuando": "pareja",
+   "tipo": "lectura",
+   "frases": [
+    "«Hay alguien que te espera, {pareja}. No le cuentes solo lo bueno: también quiere lo otro.»",
+    "«{pareja} te quiere más de lo que dice. Y tú, menos de lo que crees. Cuidado con eso.»"
+   ]
+  },
+  {
+   "id": "sin_pareja",
+   "cuando": "sin_pareja",
+   "tipo": "lectura",
+   "frases": [
+    "«Duermes con la puerta cerrada por dentro. No hablo de la casa.»"
+   ]
+  },
+  {
+   "id": "ex",
+   "cuando": "ex",
+   "tipo": "lectura",
+   "frases": [
+    "«Llevas a {ex} todavía en el bolsillo de atrás. No pesa, pero se nota al sentarte.»"
+   ]
+  },
+  {
+   "id": "hijos",
+   "cuando": "hijos",
+   "tipo": "lectura",
+   "frases": [
+    "«{hijo} te mira cuando no te das cuenta. Aprende más de eso que de lo que le dices.»"
+   ]
+  },
+  {
+   "id": "secuestro",
+   "cuando": "secuestro",
+   "tipo": "lectura",
+   "frases": [
+    "«Alguien de los tuyos está en peligro ahora mismo. No pierdas el tiempo aquí conmigo.»"
+   ]
+  },
+  {
+   "id": "banda",
+   "cuando": "banda",
+   "tipo": "lectura",
+   "frases": [
+    "«Mandas sobre gente que te seguiría al fuego. Pregúntate si tú harías lo mismo por ellos.»"
+   ]
+  },
+  {
+   "id": "policia",
+   "cuando": "policia",
+   "tipo": "lectura",
+   "frases": [
+    "«Llevas una placa y la llevas a solas. Hay compañeros tuyos que no se merecen la suya; tú lo sabes mejor que yo.»"
+   ]
+  },
+  {
+   "id": "buscado",
+   "cuando": "buscado",
+   "tipo": "lectura",
+   "frases": [
+    "«Te buscan, y no para darte un premio. Esta noche no duermas donde duermes siempre.»"
+   ]
+  },
+  {
+   "id": "enemigos",
+   "cuando": "enemigos",
+   "tipo": "lectura",
+   "frases": [
+    "«Tienes enemigos con nombre y apellido. El que más te odia no es el que más grita.»"
+   ]
+  },
+  {
+   "id": "decision",
+   "cuando": "decision",
+   "tipo": "lectura",
+   "frases": [
+    "«Hace un tiempo elegiste esto: {decision}. Aún te pesa, aunque digas que no.»"
+   ]
+  },
+  {
+   "id": "rico",
+   "cuando": "rico",
+   "tipo": "lectura",
+   "frases": [
+    "«Tienes más dinero del que necesitas y menos tiempo del que te gustaría. Eso no se compra en ninguna tienda.»"
+   ]
+  },
+  {
+   "id": "pobre",
+   "cuando": "pobre",
+   "tipo": "lectura",
+   "frases": [
+    "«Cuentas las monedas antes de dormir. No es vergüenza. Vergüenza es lo que hacen otros para no contarlas.»"
+   ]
+  },
+  {
+   "id": "animo_bajo",
+   "cuando": "animo_bajo",
+   "tipo": "lectura",
+   "frases": [
+    "«Estás más cansad[o|a] por dentro que por fuera. Eso no lo arregla ninguna hierba mía: lo arregla hablar con alguien.»"
+   ]
+  },
+  {
+   "id": "fama",
+   "cuando": "fama_alta",
+   "tipo": "lectura",
+   "frases": [
+    "«Abajo todos saben quién eres. Nadie sabe cómo eres. Ten cuidado con quién lo descubre.»"
+   ]
+  },
+  {
+   "id": "nada",
+   "cuando": "siempre",
+   "tipo": "lectura",
+   "frases": [
+    "«Tienes las manos de quien ha trabajado y los ojos de quien no se fía. Las dos cosas te han salvado más de una vez.»"
+   ]
+  },
+  {
+   "id": "c_pareja",
+   "cuando": "pareja",
+   "tipo": "consejo",
+   "frases": [
+    "«Llévale a {pareja} algo que no se compre. Un paseo de noche, por ejemplo.»"
+   ]
+  },
+  {
+   "id": "c_buscado",
+   "cuando": "buscado",
+   "tipo": "consejo",
+   "frases": [
+    "«Esconde la cara un par de días y no vayas por la carretera grande. Las sirenas se cansan antes que tú.»"
+   ]
+  },
+  {
+   "id": "c_animo",
+   "cuando": "animo_bajo",
+   "tipo": "consejo",
+   "frases": [
+    "«Duerme ocho horas seguidas, come caliente y llama a quien te quiera. Lo demás puede esperar.»"
+   ]
+  },
+  {
+   "id": "c_pobre",
+   "cuando": "pobre",
+   "tipo": "consejo",
+   "frases": [
+    "«Abajo, en la oficina de empleo, siempre hay algo. No es deshonra empezar por poco.»"
+   ]
+  },
+  {
+   "id": "c_banda",
+   "cuando": "banda",
+   "tipo": "consejo",
+   "frases": [
+    "«Paga a los tuyos antes de que te lo pidan. El que tiene que pedir empieza a mirar a otro lado.»"
+   ]
+  },
+  {
+   "id": "c_hijos",
+   "cuando": "hijos",
+   "tipo": "consejo",
+   "frases": [
+    "«Pasa una tarde entera con {hijo}, sin móvil. Te acordarás de esa tarde cuando seas viej[o|a].»"
+   ]
+  },
+  {
+   "id": "c_siempre",
+   "cuando": "siempre",
+   "tipo": "consejo",
+   "frases": [
+    "«No hagas hoy nada de lo que no puedas hablar mañana con la cabeza alta.»",
+    "«Si dudas entre dos caminos, coge el que tenga menos gente mirando.»"
+   ]
+  }
+ ],
+ "marli_suenos": [
+  {
+   "id": "agradable",
+   "tono": "agradable",
+   "sueno": "",
+   "frases": [
+    "«Un sueño así no se interpreta: se agradece. Algo en ti está más en paz de lo que crees.»"
+   ]
+  },
+  {
+   "id": "pesadilla",
+   "tono": "pesadilla",
+   "sueno": "",
+   "frases": [
+    "«Las pesadillas son la casa barriendo por la noche. Lo que te asusta en el sueño es lo que no miras de día.»",
+    "«Huías, ¿verdad? Siempre se huye de lo mismo. Pregúntate de qué, y ya tienes la mitad.»"
+   ]
+  },
+  {
+   "id": "raro",
+   "tono": "raro",
+   "sueno": "",
+   "frases": [
+    "«Esos sueños sin pies ni cabeza son el alma jugando. Déjala jugar, que de día no la dejas.»"
+   ]
+  },
+  {
+   "id": "erotico",
+   "tono": "erotico",
+   "sueno": "",
+   "frases": [
+    "Marli sonríe. «Ese no hace falta que me lo cuentes entero. Lo que quiere decir, ya lo sabes tú.»"
+   ]
+  },
+  {
+   "id": "ninos",
+   "tono": "",
+   "sueno": "mrl_ninos",
+   "frases": [
+    "Marli se queda muy quieta. «Ese no es tuyo. Ni mío. Es de ellos. Y mientras lo soñemos, todavía hay tiempo.»"
+   ]
+  }
+ ],
+ "marli_rumores": [
+  {
+   "id": "bruja",
+   "texto": "Dicen que la del monte habla con los muertos en la ermita, de noche.",
+   "verdad": "falso",
+   "donde": "todos",
+   "fase": "siempre",
+   "aclaracion": "«A la ermita subo a poner flores a mi madre. Si eso es hablar con los muertos, media comarca es bruja.»"
+  },
+  {
+   "id": "curo_nino",
+   "texto": "La curandera le quitó las fiebres al hijo de la panadera cuando el médico ya no sabía qué hacer.",
+   "verdad": "cierto",
+   "donde": "taberna",
+   "fase": "siempre",
+   "aclaracion": "«Le bajé la fiebre con paños y sauce, y no lo dejé solo en toda la noche. Eso lo hace cualquiera que no se duerma.»"
+  },
+  {
+   "id": "veneno",
+   "texto": "Cuentan que la mujer del monte vende venenos a quien paga bien.",
+   "verdad": "a_medias",
+   "donde": "todos",
+   "fase": "siempre",
+   "aclaracion": "«Todo lo que cura, en mucha cantidad, mata. Lo sé, y por eso no vendo a cualquiera. Nunca he vendido para matar.»"
+  },
+  {
+   "id": "rica",
+   "texto": "Dicen que la curandera tiene una fortuna enterrada bajo el tejo del barranco.",
+   "verdad": "falso",
+   "donde": "calle",
+   "fase": "siempre",
+   "aclaracion": "«Bajo el tejo hay raíces y un perro que se me murió hace años. Si alguien cava, que lo deje como estaba.»"
+  },
+  {
+   "id": "llego",
+   "texto": "La del monte no es de aquí: llegó hace veinte años, sola, en el último autobús de una noche de nieve.",
+   "verdad": "cierto",
+   "donde": "muelle",
+   "fase": "siempre",
+   "aclaracion": "«Veintidós años. Y no vine sola: vine con una maleta y con algo de lo que huía. Eso no te lo cuento hoy.»"
+  },
+  {
+   "id": "suenos",
+   "texto": "Hay quien jura que la curandera se mete en tus sueños si te mira mucho rato.",
+   "verdad": "a_medias",
+   "donde": "todos",
+   "fase": "siempre",
+   "aclaracion": "«No me meto en los sueños de nadie. A veces soñamos lo mismo. No me preguntes por qué, que tampoco lo sé.»"
+  },
+  {
+   "id": "acusada",
+   "texto": "Han encontrado ropa de los niños junto a la cabaña de la bruja. Ya lo decía yo.",
+   "verdad": "falso",
+   "donde": "todos",
+   "fase": "turba",
+   "aclaracion": "«Alguien la dejó allí para que la encontraran. Quien quiere esconder algo no lo deja en su puerta.»"
+  },
+  {
+   "id": "inocente",
+   "texto": "Al final la curandera no tenía nada que ver: los niños estaban en la vieja embotelladora del manantial.",
+   "verdad": "cierto",
+   "donde": "todos",
+   "fase": "despues",
+   "aclaracion": "«Ahora todos me saludan en la tienda. Hace un mes me escupían. Tengo buena memoria para las dos cosas.»"
+  }
+ ],
+ "marli_escenas": [
+  {
+   "id": "aviso_delicado",
+   "clase": "aviso",
+   "texto": "Antes de empezar: «El secreto de los niños desaparecidos» trata la desaparición de niños y la trata de personas: secuestros, trabajo forzado y gente poderosa que mira hacia otro lado. Se cuenta como una investigación y un rescate, sin violencia contra los niños en escena y sin nada explícito. Lo que importa es salvar a quien se pueda, acompañar a las familias y llevar a los culpables ante la justicia.",
+   "frase_saltar": "Dejas la historia para otro momento. Marli lo entiende: «No todo el mundo tiene que cargar con todo.» Puedes empezarla cuando quieras volviendo a su cabaña."
+  },
+  {
+   "id": "sueno_ninos",
+   "clase": "sueno",
+   "nombre": "Los niños del agua",
+   "tono": "pesadilla",
+   "resumen": "Unos niños pedían ayuda entre una nana, agua que corría y un golpe metálico que se repetía. Uno decía: «Por favor, dile a mi madre que todavía estoy aquí».",
+   "pasos": [
+    {
+     "texto": "Esa noche, en la cabaña de Marli, te quedas dormid[o|a] junto al fuego. Y sueñas.",
+     "sonido": "sueno_entrar",
+     "bucle": "amb_pesadilla",
+     "vol": 0.5
+    },
+    {
+     "texto": "Una cajita de música toca una nana muy lejos, desafinada, como si se le acabara la cuerda.",
+     "sonido": "nana_cajita",
+     "vol": 0.6
+    },
+    {
+     "texto": "Debajo, agua. Mucha agua corriendo por un sitio estrecho, a oscuras.",
+     "sonido": "lugar_rio",
+     "vol": 0.5
+    },
+    {
+     "texto": "Un golpe de metal. Otro. Otro. Siempre al mismo ritmo, como una máquina que nadie apaga.",
+     "sonido": "cadenas_grua",
+     "vol": 0.5
+    },
+    {
+     "texto": "Y alguien llora, lejos, bajito, como lloran los niños que ya no esperan que nadie venga.",
+     "sonido": "bebe_llanto",
+     "vol": 0.35
+    },
+    {
+     "texto": "Una voz pequeña, pegada a tu oído: «Por favor, dile a mi madre que todavía estoy aquí».",
+     "sonido": "susurro",
+     "vol": 0.6,
+     "final": "corte"
+    }
+   ]
+  },
+  {
+   "id": "turba",
+   "clase": "turba",
+   "clave": "mrl_turba",
+   "texto": "Por la senda suben treinta o cuarenta vecinos con linternas y palos. Delante, Fermín, el del aserradero, con una garrafa de gasolina. «¡Sal, bruja! ¡Devuélvenos a los críos!» Marli no se mueve de la puerta. Tú estás entre los dos.",
+   "sonido": "multitud",
+   "opciones": [
+    {
+     "texto": "Hablar con ellos",
+     "requiere": "ninguno",
+     "minimo": 0,
+     "exito_pct": 55,
+     "bonus": "prestigio",
+     "ayuda": "Les hablas de tú a tú. Sale mejor cuanto más te aprecian los vecinos (tu prestigio).",
+     "dice_bien": "Hablas despacio, mirando a la cara a cada uno. Les recuerdas a quién curó Marli, quién les subió leña el invierno pasado. Uno baja el palo. Luego otro. Fermín se queda solo con su garrafa, y se va.",
+     "dice_mal": "Hablas, pero nadie escucha. Una piedra rompe la ventana. Al final se van porque llega la Guardia del valle, no por lo que dices.",
+     "prestigio": 3,
+     "fama": 0,
+     "amistad": 6
+    },
+    {
+     "texto": "Llamar a la policía",
+     "requiere": "ninguno",
+     "minimo": 0,
+     "exito_pct": 70,
+     "bonus": "policia",
+     "ayuda": "Llamas al 112. Con placa, o con amigos en la comisaría, llegan antes.",
+     "dice_bien": "Dos patrullas suben con las sirenas puestas. Los agentes separan a la gente sin un golpe. Fermín se lleva una multa y una advertencia.",
+     "dice_mal": "La patrulla tarda. Cuando llega, ya han quemado el cobertizo de las hierbas. Marli mira el humo sin decir nada.",
+     "prestigio": 1,
+     "fama": 0,
+     "amistad": 4
+    },
+    {
+     "texto": "Traer a los tuyos",
+     "requiere": "banda",
+     "minimo": 3,
+     "exito_pct": 85,
+     "bonus": "fama",
+     "ayuda": "Solo si tienes banda. Los tuyos suben en dos coches y se plantan delante de la puerta. Asusta más que convence.",
+     "dice_bien": "Tus chicos se ponen delante de la cabaña sin decir nada. No hace falta. La turba se deshace en un minuto.",
+     "dice_mal": "Los tuyos llegan, pero alguien graba con el móvil. Mañana el vídeo estará en El Muelle: la bruja y su banda.",
+     "prestigio": -2,
+     "fama": 3,
+     "amistad": 3
+    },
+    {
+     "texto": "Llevártela a una casa tuya",
+     "requiere": "casa",
+     "minimo": 1,
+     "exito_pct": 100,
+     "bonus": "ninguno",
+     "ayuda": "Solo si tienes una casa. Marli se queda en ella unos días, hasta que se calmen las cosas.",
+     "dice_bien": "Sacas a Marli por la puerta de atrás, con una bolsa de hierbas y un gato que no sabías que tenía. Esta noche dormirá bajo tu techo.",
+     "dice_mal": "",
+     "prestigio": 0,
+     "fama": 0,
+     "amistad": 10,
+     "aloja": true
+    }
+   ]
+  },
+  {
+   "id": "pareja_pregunta",
+   "clase": "comentario",
+   "variantes": [
+    {
+     "cuando": "pareja",
+     "lineas": [
+      [
+       "Narrador",
+       "Esa noche, en casa, {pareja} te espera despiert[o|a]."
+      ],
+      [
+       "Narrador",
+       "«¿Quién es esa mujer del monte de la que habla todo el mundo?», te pregunta. Se lo cuentas todo: el sueño, la ropa, la turba."
+      ],
+      [
+       "Narrador",
+       "{pareja} se queda callad[o|a] un rato. «Si la habéis acusado de esto sin pruebas, mañana subo yo a llevarle comida.»"
+      ]
+     ]
+    },
+    {
+     "cuando": "siempre",
+     "lineas": [
+      [
+       "Narrador",
+       "Esa noche no puedes dormir. Llamas a tu madre solo para oír una voz que no te pregunte nada."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grabacion_nico",
+   "clase": "grabacion",
+   "clave": "mrl_grabacion",
+   "grabacion": {
+    "id": "mrl_nico",
+    "titulo": "El mensaje de voz de Nico",
+    "oficios": [],
+    "duracion": 26,
+    "fondo": "lugar_rio",
+    "eventos": [
+     {
+      "t": 2,
+      "capa": "fondo",
+      "sonido": "nana_cajita",
+      "pista": "una nana de cajita de música, la misma del sueño"
+     },
+     {
+      "t": 5,
+      "capa": "voces",
+      "sonido": "susurro",
+      "frase": "Mamá... estoy en un sitio con mucha agua...",
+      "baja": true,
+      "pista": "Nico dice que está en un sitio con mucha agua"
+     },
+     {
+      "t": 9,
+      "capa": "motor",
+      "sonido": "cadenas_grua",
+      "pista": "un golpe metálico regular, como una cadena de embotellar"
+     },
+     {
+      "t": 13,
+      "capa": "pasos",
+      "sonido": "pasos_nave",
+      "pan": 0.5
+     },
+     {
+      "t": 16,
+      "capa": "voces",
+      "sonido": "susurro",
+      "frase": "Dos más para el viernes. Que no los vea nadie del balneario.",
+      "baja": true,
+      "pista": "un hombre: «dos más para el viernes», y el balneario"
+     },
+     {
+      "t": 20,
+      "capa": "fondo",
+      "sonido": "campanadas",
+      "pista": "la campana de la ermita, muy cerca"
+     }
+    ],
+    "pregunta": "¿Dónde crees que está Nico?",
+    "respuestas": [
+     "En el balneario, en las piscinas de abajo",
+     "En la vieja embotelladora del manantial, junto a la ermita",
+     "En una casa de Monteferro"
+    ],
+    "correcta": 2
+   }
+  },
+  {
+   "id": "victimas",
+   "clase": "comentario",
+   "variantes": [
+    {
+     "cuando": "policia",
+     "lineas": [
+      [
+       "Narrador",
+       "En la lista de desaparecidos está Álvaro, el hijo pequeño de un sargento de tu comisaría. Tus compañeros te miran de otra manera desde que llevas el caso."
+      ]
+     ]
+    },
+    {
+     "cuando": "banda",
+     "lineas": [
+      [
+       "Narrador",
+       "Uno de tus chicos te para en la calle con la voz rota: la niña que buscáis es su sobrina. «Lo que haga falta, jef[e|a]. Lo que haga falta.»"
+      ]
+     ]
+    },
+    {
+     "cuando": "fama_alta",
+     "lineas": [
+      [
+       "Narrador",
+       "Una de las familias es la de Celia Robles, la dueña de la cooperativa. Te reconoce por la calle: «Usted es quien se lo ha tomado en serio. Gracias.»"
+      ]
+     ]
+    },
+    {
+     "cuando": "siempre",
+     "lineas": [
+      [
+       "Narrador",
+       "En la lista hay de todo: el hijo de un guardia, la hija de una empresaria, el nieto de un contrabandista al que nadie en el pueblo quería saludar. A todos los busca alguien."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "madrugada",
+   "clase": "madrugada",
+   "hora": 4,
+   "texto": "Esperas en la cabaña con Marli, sin dormir, hasta las cuatro. Fuera, el monte calla como si también esperase."
+  },
+  {
+   "id": "rescate",
+   "clase": "rescate",
+   "clave": "mrl_rescate",
+   "total": 9,
+   "minutos": 35,
+   "bien": 8,
+   "regular": 5,
+   "texto": "Dentro de la embotelladora huele a humedad y a lejía. Queda una hora para que amanezca y para que llegue el turno de los vigilantes. Cada minuto cuenta.",
+   "salas": [
+    {
+     "texto": "En la sala de las calderas, tres adultos encadenados a una tubería levantan la cabeza. No gritan: hace meses que aprendieron a no gritar.",
+     "sonido": "cadenas_grua",
+     "opciones": [
+      {
+       "texto": "Abrir los candados con calma, hablándoles bajo",
+       "ayuda": "Tardas más, pero nadie se asusta.",
+       "minutos": 12,
+       "salva": 3,
+       "riesgo": 0
+      },
+      {
+       "texto": "Romper las cadenas a golpes",
+       "ayuda": "Rápido, pero hace ruido.",
+       "minutos": 4,
+       "salva": 3,
+       "riesgo": 30
+      },
+      {
+       "texto": "Decirles que esperen, que vuelves",
+       "ayuda": "No pierdes tiempo ahora. Si no vuelves a tiempo, se quedan.",
+       "minutos": 1,
+       "salva": 0,
+       "riesgo": 0,
+       "esperan": 3
+      }
+     ]
+    },
+    {
+     "texto": "En el almacén de las botellas, detrás de unas cajas, cuatro niños acurrucados. El mayor se pone delante de los demás con un trozo de cristal en la mano.",
+     "sonido": "bebe_llanto",
+     "opciones": [
+      {
+       "texto": "Agacharte, dejar la linterna en el suelo y decirles tu nombre",
+       "ayuda": "Lo que más confianza da. Tarda.",
+       "minutos": 10,
+       "salva": 4,
+       "riesgo": 0
+      },
+      {
+       "texto": "Decirles que viene la policía a llevarlos a casa",
+       "ayuda": "A algunos la policía les da miedo: alguno puede esconderse.",
+       "minutos": 5,
+       "salva": 3,
+       "riesgo": 10
+      },
+      {
+       "texto": "Cogerlos en brazos y sacarlos a la fuerza",
+       "ayuda": "Rápido, pero gritan.",
+       "minutos": 3,
+       "salva": 4,
+       "riesgo": 40
+      }
+     ]
+    },
+    {
+     "texto": "En la oficina, una chica de unos catorce años con un cuaderno lleno de nombres y fechas. «Si me voy sin esto, nadie nos creerá.»",
+     "sonido": "susurro",
+     "opciones": [
+      {
+       "texto": "Llevarte a la chica y el cuaderno",
+       "ayuda": "La chica y la prueba. Cuesta un poco más.",
+       "minutos": 8,
+       "salva": 1,
+       "riesgo": 5,
+       "pruebas": 2
+      },
+      {
+       "texto": "Llevarte solo a la chica",
+       "ayuda": "Ella primero. El cuaderno se queda.",
+       "minutos": 4,
+       "salva": 1,
+       "riesgo": 0
+      },
+      {
+       "texto": "Fotografiar el cuaderno y salir",
+       "ayuda": "La prueba, a medias. Ella tiene que salir por su cuenta.",
+       "minutos": 3,
+       "salva": 0,
+       "riesgo": 0,
+       "pruebas": 1
+      }
+     ]
+    },
+    {
+     "texto": "En la salida de carga, un niño pequeño se te agarra a la pierna. «No te vayas. Mi hermano Leo todavía no ha vuelto.» El cielo empieza a clarear por la puerta.",
+     "sonido": "gallo",
+     "opciones": [
+      {
+       "texto": "Prometerle que seguirás buscando a Leo y salir con él",
+       "ayuda": "No puedes buscar más esta noche. Él sale contigo.",
+       "minutos": 2,
+       "salva": 1,
+       "riesgo": 0
+      },
+      {
+       "texto": "Volver a por los que dejaste esperando",
+       "ayuda": "Solo sirve si dejaste a alguien esperando y queda tiempo.",
+       "minutos": 8,
+       "salva": 0,
+       "riesgo": 20,
+       "recoge": true
+      }
+     ]
+    }
+   ],
+   "frase_tiempo": "Amanece. Se oyen coches en el camino: el turno de los vigilantes. Hay que salir ya, con quien vaya contigo.",
+   "frase_ruido": "Un ruido de más. Una linterna se enciende al fondo del pasillo y alguien grita. Uno de los que ibas a sacar se queda atrás, escondido, y no hay forma de volver a por él.",
+   "frase_fin": "Fuera, en el prado, cuentas: {salvados} de {total}. Detrás de ti, la embotelladora sigue sonando, golpe a golpe, como en el sueño."
+  },
+  {
+   "id": "soborno",
+   "clase": "soborno",
+   "clave": "mrl_soborno",
+   "dinero": 50000,
+   "texto": "Te llama un número que no conoces. Es don Aurelio Valcárcel, con la voz suave de quien no ha tenido que gritar nunca. «Cincuenta mil euros por olvidarse de lo que vio. O nada, y que su familia empiece a tener mala suerte. Usted elige.»",
+   "opciones": [
+    {
+     "texto": "Aceptar el dinero",
+     "ayuda": "Te pagan. Las pruebas pierden fuerza: tu palabra ya no vale lo mismo. No se puede deshacer.",
+     "pruebas": -3,
+     "dinero": 50000,
+     "dice": "Dices que sí. Al rato tienes el dinero. Y un nudo en el estómago que no se te va."
+    },
+    {
+     "texto": "Colgarle",
+     "ayuda": "No ganas nada y no pierdes nada. Él sabe que no te compra.",
+     "pruebas": 0,
+     "dinero": 0,
+     "dice": "Cuelgas sin decir nada. El teléfono vuelve a sonar dos veces. No lo coges."
+    },
+    {
+     "texto": "Dejarle hablar mientras grabas la llamada",
+     "ayuda": "Una prueba más contra él: una amenaza grabada.",
+     "pruebas": 2,
+     "dinero": 0,
+     "dice": "Le dejas hablar. Habla de más, como habla quien nunca ha perdido. Lo tienes todo grabado."
+    }
+   ]
+  },
+  {
+   "id": "juicio",
+   "clase": "juicio",
+   "clave": "mrl_juicio",
+   "condena": 8,
+   "parcial": 4,
+   "texto": "Tres semanas después, la sala de vistas del ayuntamiento está llena. En el banquillo, don Aurelio Valcárcel, dos concejales y un subinspector. Detrás, las familias.",
+   "pruebas": {
+    "grabacion": 2,
+    "rescate_bien": 3,
+    "rescate_regular": 2,
+    "cuaderno": 1,
+    "prensa": 1,
+    "testigo": 2
+   },
+   "frase_condena": "La jueza lee la sentencia: culpables de todo. Valcárcel no levanta la cabeza. En el pasillo, Rosario abraza a Nico y llora por fin.",
+   "frase_parcial": "Condenan a los concejales y al subinspector. A Valcárcel, solo por una parte: sus abogados han hecho bien su trabajo. Las familias salen con la cabeza alta y los puños cerrados.",
+   "frase_absuelto": "Faltan pruebas. Valcárcel sale por la puerta de atrás, absuelto. Pero en la calle ya nadie le saluda, y Asuntos Internos no ha cerrado la carpeta."
+  },
+  {
+   "id": "final",
+   "clase": "final",
+   "receta": "amuleto_manantial",
+   "dias": 30,
+   "texto": "Marli te enseña a hacer el amuleto del manantial y te dice que ya no te cobrará una consulta nunca más."
+  }
+ ]
+}
