@@ -1660,7 +1660,7 @@ class Conduccion:
         if a < -15 and lat < 20 and self.t > v.t_giro:
             v.t_giro = self.t + 3
             v.dir = (v.dir + 2) % 4
-        if j.veh and d < 4.6 and self.t > v.t_choque and not j.veh.modelo.get("vuela"):
+        if j.veh and d < 4.6 and self.t > v.t_choque and not j.veh.modelo.get("vuela") and not self.rendido:      # rendido, no te embiste
             v.t_choque = self.t + 2.5
             self.son("choque_leve")
             self.danar_vehiculo(j.veh, 7)

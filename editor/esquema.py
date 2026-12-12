@@ -1880,6 +1880,8 @@ from . import esquema_categorias_lugar  # noqa: E402  (issues 188 y 189: los gru
 esquema_categorias_lugar.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_ficha_mod  # noqa: E402  (issues 180 a 184: el identificador del mod, lo que necesita y con qué choca, dónde se ofrece una misión y el prefijo de lo nuevo)
 esquema_ficha_mod.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_policia_equipo  # noqa: E402  (la policía: rendirse, el compañero de patrulla, la unidad que recoge, el rango y la cámara corporal)
+esquema_policia_equipo.aplicar(ESQUEMAS, SECCIONES)
 
 # Pestañas del formulario de lugar: así cada página tiene pocas letras de acceso y ninguna se repite.
 for _cp in ESQUEMAS["lugar"]["campos"]:

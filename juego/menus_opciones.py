@@ -13,7 +13,7 @@ from . import mercado_precios       # el mercado de casas, negocios, armas y veh
 from . import alcaldia_red      # la alcaldía de un servidor en línea (issue 171)
 from . import arsenal_red, golpes_red      # el armero, el taller de armas y los golpes grandes de las bandas en línea (issue 171)
 from . import accesibilidad, alcaldia, apagones, arsenal_banda, ascensos, asistente, avisos_juego, banco_intereses, banda_heridos, bano, cafeina, caos, constructor, defensa, desarme, desgaste, epocas, gestor_mods, golpes_oficios, habilidades_mas, inquilinos_trato, joyas_puestas, mascotas_mas, menus_actualizar, menus_charla, menus_registro, menus_trucos, mercado_vivo, mision_al_entrar, mundo_abierto, musica, negocios_vida, ninera, nochevieja, novatos, pareja_se_entera, policia_golpes, portatil, ropa_hijos, sedes_banda, seguridad_privada, suplantacion, taller_modelos, venta_casa, ventanillas, votar, vozgen      # las opciones de la 1.8.5
-from . import agente_servicio, clasificaciones, menus_contenido, reserva_policia
+from . import agente_servicio, clasificaciones, menus_contenido, policia_equipo, reserva_policia
 from . import opciones_propias      # las opciones de juego propias de cada partida
 from . import suenos_noche, tiempo_real, voluntad      # los sueños al dormir, el tiempo real y las sustancias que quitan la voluntad
 from . import marli      # Marli, la curandera de Fuentefría, y su historia
@@ -954,6 +954,7 @@ def opciones(app, abrir=True, construir=False):
                        "Con sí, poco a poco, que es lo de serie, como está en los datos; con más despacio, la mitad de rápido; con no, todos los avisos son iguales, como antes. "
                        "Las cifras se cambian en el editor de mods."), depende="oficio_policia"),
             *agente_servicio.opciones(lista_p, si_no),          # refuerzos, traslado de los detenidos y la taquilla
+            *policia_equipo.opciones(lista_p, si_no),           # el compañero de patrulla, lo que da el rango y la cámara corporal
             si_no("policia_bandas", tr("De agente, operaciones contra las bandas"),
                   tr("Con sí, que es lo de serie, en cualquier comisaría tienes la unidad contra las bandas: con rango, te infiltras en una banda para sacar información, "
                      "entras en uno de sus puntos en una redada, que la debilita en su territorio, y, sabiendo bastante de ellos, detienes a su cabecilla: la banda queda "
@@ -1183,7 +1184,8 @@ def opciones(app, abrir=True, construir=False):
                   "(a los que puedes comprar o asustar, si te arriesgas), declararte culpable o inocente y la sentencia. Si no vas al juicio, te buscan. La condena se cumple en la "
                   "Prisión de Monteferro, donde el tiempo corre más deprisa y se vive: el patio, el comedor, el taller que paga, presos con nombre, bandas, peleas, visitas, "
                   "redención por buena conducta y la fuga. Al salir, los contactos de la cárcel y lo que pesa en las entrevistas de trabajo. Con no, que es lo de serie, la detención "
-                  "es la de siempre. En un servidor en línea no hay juicio ni cárcel: allí la detención la lleva el servidor.")),
+                  "es la de siempre. Para que te detengan en vez de dispararte, a cualquier nivel de búsqueda: para, sin moverte, pulsa Mayúsculas H con un agente "
+                  "cerca, y dejan de disparar y vienen a esposarte. En un servidor en línea no hay juicio ni cárcel: allí la detención la lleva el servidor.")),
             si_no("contactos_carcel", tr("Llamar a tus contactos de la cárcel"),
                   tr("Con sí, que es lo de serie, a los presos que te dejaron su contacto, además de pedirles un encargo o que entren en tu banda, les puedes llamar para charlar "
                      "(te cuentan su vida fuera, una vez al día; a veces te pillan de mal humor y la confianza baja) y quedar con ellos en la taberna o el bar más cercano: "

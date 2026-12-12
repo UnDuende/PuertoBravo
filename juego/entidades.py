@@ -15,6 +15,7 @@ from .estado_contenido import EstadoContenido
 from .estado_suenos_noche import EstadoSuenosNoche
 from .estado_funeraria import EstadoFuneraria
 from .estado_marli import EstadoMarli
+from .estado_policia_equipo import EstadoPoliciaEquipo
 from .estado_vida_honrada import EstadoCharlaPasajeros, EstadoLicitaciones, EstadoPlantillaOficina, EstadoPuestoMercado
 from .estado_evolucion import (EstadoApagones, EstadoBandaNegocios, EstadoBandaViva, EstadoBandaEncargos, EstadoProteccionVecinos, EstadoSaludVida, EstadoMovilVivo, EstadoFiestasMas, EstadoCarnes, EstadoOficiosJugados, EstadoDeportes, EstadoMetas, EstadoAlquiler, EstadoFamiliaProta, EstadoReglasMundo, EstadoRoboCasas, EstadoBajosFondos, EstadoHeridas, EstadoNegociosVivos, EstadoPescaMas, EstadoCiudadMas, EstadoVidaMas, EstadoMundoVida, EstadoSonidoMas, EstadoHistoriaMas, EstadoAdultosCiudad, EstadoClientela, EstadoNegociosMas, EstadoArsenal, EstadoAscensos, EstadoAvisos, EstadoIntereses, EstadoDesgaste, EstadoJoyas, EstadoMascotasMas, EstadoMercado, EstadoLlamarEncargado, EstadoMercadoPrecios,
                                EstadoMundoAbierto, EstadoNegocios, EstadoSedes, EstadoSeguridad, EstadoTalentos, EstadoTallerArmas, EstadoTratosHampa)
@@ -95,6 +96,7 @@ class Jugador:
         self.licitaciones = EstadoLicitaciones()  # los concursos grandes de tu empresa (licitaciones.py)
         self.charla_pasajeros = EstadoCharlaPasajeros()  # lo que oyes trabajando de taxista o de repartidor (charla_pasajeros.py)
         self.puesto_mercado = EstadoPuestoMercado()  # tu puesto en el mercado y tu equipo (puesto_mercado.py)
+        self.policia_equipo = EstadoPoliciaEquipo()  # de agente: quién patrulla contigo, la cámara corporal, informes y denuncias (policia_equipo.py)
         self.ropa = tr("ropa de calle")
         self.calzado = tr("zapatillas de calle")
         self.vestuario = {}              # lo que tienes: {"prendas", "calzado", "complementos"} (vestuario.py)
