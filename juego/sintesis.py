@@ -22,8 +22,9 @@ from .sintesis_social import _sonidos_trucos, _sonidos_acustica, _sonidos_ocio_m
 from .sintesis_ocio import _ocio  # noqa: F401
 from .sintesis_carretera import _sonidos_carretera  # noqa: F401
 from .sintesis_suenos import _sonidos_suenos  # noqa: F401
+from .sintesis_rescates import _sonidos_rescates  # noqa: F401
 
-VERSION_CACHE = 70
+VERSION_CACHE = 71
 
 
 def _noqueado():
@@ -1060,6 +1061,7 @@ def generar(semilla=7):
     S.update(_ocio())
     S.update(_sonidos_carretera())                              # las carreteras y los tráileres (issue 156)
     S.update(_sonidos_suenos())                                 # los sueños al dormir y las sustancias que quitan la voluntad
+    S.update(_sonidos_rescates())                               # los rescates graves y la rotativa del informante del periódico
     return S
 
 

@@ -68,7 +68,7 @@
     "Buscas la llave del gas a tientas."
    ],
    "frases_gas_cerrado": [
-    "Cierras la llave del gas. El pitido del detector se apaga."
+    "Cierras la llave del gas. El siseo se apaga."
    ],
    "frases_empiezas_chispas": [
     "Buscas el cable con la manta ignífuga."
@@ -146,7 +146,7 @@
    "intro": "Media fachada en el suelo y polvo que no deja ver. Entre los cascotes se oye a gente pidiendo ayuda.",
    "aviso": "sirena_bomberos",
    "fondo_son": "go_escombro",
-   "crujido": "crujido_entibado",
+   "crujido": "estructura_cruje",
    "colapso": "derrumbe",
    "segundos": 85,
    "explota": 55,
@@ -156,7 +156,7 @@
      "lado": -1,
      "fondo": 0,
      "gravedad": 1,
-     "sonido": "grito_mujer",
+     "sonido": "rescate_atrapada",
      "al_sacar": "Levantas la viga lo justo y sacas a la mujer mayor. Se agarra a tu cuello sin dejar de dar las gracias."
     },
     {
@@ -164,7 +164,7 @@
      "lado": 1,
      "fondo": 1,
      "gravedad": 2,
-     "sonido": "grito_hombre"
+     "sonido": "rescate_atrapado"
     },
     {
      "quien": "un bebé en su cuna",
@@ -179,7 +179,7 @@
      "lado": 1,
      "fondo": 2,
      "gravedad": 3,
-     "sonido": "dolor_npc",
+     "sonido": "quejido_debil",
      "al_sacar": "Al fondo, bajo una puerta caída, encuentras al chico. Casi no respira, pero respira."
     }
    ],
@@ -188,15 +188,15 @@
      "tipo": "gas",
      "lado": 0,
      "fondo": 2,
-     "sonido": "alarma_grisu",
+     "sonido": "fuga_gas",
      "texto": "Aquí huele a gas: la tubería de la cocina está rota.",
-     "al_quitar": "Cierras la llave general del gas. El detector deja de pitar."
+     "al_quitar": "Cierras la llave general del gas. El siseo se apaga."
     },
     {
      "tipo": "chispas",
      "lado": -1,
      "fondo": 1,
-     "sonido": "pd_taser",
+     "sonido": "chispas_cable",
      "texto": "Un cable pelado cuelga del techo y suelta chispas: te da un calambre."
     }
    ]
@@ -239,7 +239,7 @@
      "lado": -1,
      "fondo": 2,
      "gravedad": 3,
-     "sonido": "dolor_mujer",
+     "sonido": "quejido_debil_mujer",
      "al_sacar": "Encuentras a la vigilante en el suelo, junto a su silla. La cargas a hombros."
     },
     {
@@ -255,7 +255,7 @@
      "tipo": "gas",
      "lado": 1,
      "fondo": 1,
-     "sonido": "alarma_grisu",
+     "sonido": "fuga_gas",
      "texto": "Una bombona de gas de la carretilla pierde: te mareas.",
      "al_quitar": "Cierras la válvula de la bombona."
     },
@@ -263,7 +263,7 @@
      "tipo": "chispas",
      "lado": 0,
      "fondo": 1,
-     "sonido": "pd_taser",
+     "sonido": "chispas_cable",
      "texto": "El cuadro eléctrico de la nave escupe chispas.",
      "al_quitar": "Bajas el diferencial general. El cuadro se calla."
     }
@@ -300,7 +300,7 @@
      "lado": 1,
      "fondo": 1,
      "gravedad": 2,
-     "sonido": "grito_hombre"
+     "sonido": "rescate_atrapado"
     },
     {
      "quien": "una niña en la sillita de atrás",
@@ -315,7 +315,7 @@
      "lado": -1,
      "fondo": 2,
      "gravedad": 3,
-     "sonido": "dolor_npc",
+     "sonido": "quejido_debil",
      "al_sacar": "El motorista está en la cuneta, al fondo, sin casco. Lo inmovilizas y lo sacas en la camilla."
     }
    ],
@@ -324,7 +324,7 @@
      "tipo": "gas",
      "lado": 1,
      "fondo": 2,
-     "sonido": "humo_motor",
+     "sonido": "fuga_gas",
      "texto": "Un depósito roto pierde gasolina: los vapores te marean.",
      "al_quitar": "Tapas la fuga del depósito con la manta y la espuma."
     },
@@ -332,7 +332,7 @@
      "tipo": "chispas",
      "lado": 0,
      "fondo": 2,
-     "sonido": "pd_taser",
+     "sonido": "chispas_cable",
      "texto": "La batería de un coche hace chispas contra la chapa.",
      "al_quitar": "Desconectas la batería. Se acabaron las chispas."
     }
@@ -352,7 +352,7 @@
    "intro": "Se ha caído una planta del aparcamiento. Abajo, a oscuras, entre coches aplastados, hay gente.",
    "aviso": "sirena_bomberos",
    "fondo_son": "go_escombro",
-   "crujido": "crujido_entibado",
+   "crujido": "estructura_cruje",
    "colapso": "derrumbe",
    "segundos": 70,
    "explota": 0,
@@ -362,21 +362,21 @@
      "lado": 0,
      "fondo": 0,
      "gravedad": 1,
-     "sonido": "grito_hombre"
+     "sonido": "rescate_atrapado"
     },
     {
      "quien": "una mujer dentro de su coche",
      "lado": 1,
      "fondo": 1,
      "gravedad": 2,
-     "sonido": "grito_mujer"
+     "sonido": "rescate_atrapada"
     },
     {
      "quien": "un hombre mayor bajo una columna",
      "lado": -1,
      "fondo": 2,
      "gravedad": 3,
-     "sonido": "dolor_npc"
+     "sonido": "quejido_debil"
     }
    ],
    "peligros": [
@@ -384,7 +384,7 @@
      "tipo": "chispas",
      "lado": 0,
      "fondo": 1,
-     "sonido": "pd_taser",
+     "sonido": "chispas_cable",
      "texto": "Un fluorescente roto cuelga de los cables y chisporrotea."
     }
    ]
@@ -400,7 +400,7 @@
    "intro": "El agua y el barro han reventado las plantas bajas. Las paredes están empapadas y crujen.",
    "aviso": "sirena_lejana",
    "fondo_son": "lluvia",
-   "crujido": "crujido_entibado",
+   "crujido": "estructura_cruje",
    "colapso": "derrumbe",
    "segundos": 90,
    "explota": 60,
@@ -424,14 +424,14 @@
      "lado": 0,
      "fondo": 2,
      "gravedad": 3,
-     "sonido": "dolor_npc"
+     "sonido": "quejido_debil"
     },
     {
      "quien": "una mujer atrapada en el sótano",
      "lado": 1,
      "fondo": 2,
      "gravedad": 2,
-     "sonido": "dolor_mujer"
+     "sonido": "rescate_atrapada"
     }
    ],
    "peligros": [
@@ -439,14 +439,14 @@
      "tipo": "gas",
      "lado": -1,
      "fondo": 1,
-     "sonido": "alarma_grisu",
+     "sonido": "fuga_gas",
      "texto": "La caldera de la escalera pierde gas."
     },
     {
      "tipo": "chispas",
      "lado": 1,
      "fondo": 0,
-     "sonido": "pd_taser",
+     "sonido": "chispas_cable",
      "texto": "El agua ha llegado a los enchufes: saltan chispas al pasar."
     }
    ]
@@ -462,7 +462,7 @@
    "intro": "El tejado ha caído sobre el último piso. Entras por la escalera, que se mueve a cada paso.",
    "aviso": "sirena_lejana",
    "fondo_son": "lluvia_chapa",
-   "crujido": "crujido_entibado",
+   "crujido": "estructura_cruje",
    "colapso": "derrumbe",
    "segundos": 80,
    "explota": 0,
@@ -479,14 +479,14 @@
      "lado": -1,
      "fondo": 1,
      "gravedad": 2,
-     "sonido": "grito_hombre"
+     "sonido": "rescate_atrapado"
     },
     {
      "quien": "una abuela en su butaca, al fondo",
      "lado": 1,
      "fondo": 2,
      "gravedad": 3,
-     "sonido": "dolor_mujer"
+     "sonido": "quejido_debil_mujer"
     }
    ],
    "peligros": [
@@ -494,7 +494,7 @@
      "tipo": "chispas",
      "lado": 0,
      "fondo": 1,
-     "sonido": "pd_taser",
+     "sonido": "chispas_cable",
      "texto": "Los cables de la antena, en el suelo, sueltan chispas con la lluvia."
     }
    ]

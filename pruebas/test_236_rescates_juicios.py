@@ -193,7 +193,7 @@ def test_cada_persona_suena_desde_su_sitio_y_quien_esta_grave_casi_no_se_oye(rob
     assert vol_leve and vol_grave and max(vol_grave) < min(vol_leve)
     assert all(pan < 0 for n, pan, vol in oidos if n == leve["sonido"])          # la mujer mayor, a la izquierda
     assert all(pan > 0 for n, pan, vol in oidos if n == grave["sonido"])         # el chico, al fondo a la derecha
-    assert any(n == "alarma_grisu" for n, _, _ in oidos) and any(n == "pd_taser" for n, _, _ in oidos)
+    assert any(n == "fuga_gas" for n, _, _ in oidos) and any(n == "chispas_cable" for n, _, _ in oidos)
 
 
 def test_no_siempre_se_salva_a_todos_y_lo_perdido_pesa(robot):
@@ -216,7 +216,7 @@ def test_el_gas_se_cierra_y_si_no_explota_con_las_chispas(robot):
     assert p.j.salud < p.j.salud_max                              # pasar por el gas hace daño
     robot.tecla(pygame.K_SPACE)
     _esperar(robot, e, e.ocupado + 0.3)
-    assert not gas["activo"] and "detector deja de pitar" in robot.dicho()
+    assert not gas["activo"] and "El siseo se apaga" in robot.dicho()
     _esperar(robot, e, e.explota)
     assert not any(v["estado"] == "perdida" and v["g"] == 1 for v in e.victimas)    # sin gas, no hay explosión
     al_juego(robot)

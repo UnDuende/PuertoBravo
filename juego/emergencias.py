@@ -8,10 +8,10 @@ a un derrumbe, a una fábrica en llamas o a un choque de varios coches en la car
   el fondo; flecha abajo, hacia la salida. Cada persona atrapada suena desde donde está, a tu izquierda, a tu derecha o
   delante, más fuerte cuanto más cerca: quien grita fuerte está leve; quien casi no se oye es quien está peor y aguanta
   menos. Con Espacio o Intro a su lado la sacas: llevarla fuera tarda más cuanto más al fondo estaba.
-- Los peligros también suenan: una fuga de gas (el pitido del detector) se cierra con Espacio en su sitio; unas chispas de
-  un cable (el chasquido) se cortan igual. Si el gas sigue abierto cuando saltan las chispas, explota y se lleva a quien
+- Los peligros también suenan: una fuga de gas (el siseo de la tubería) se cierra con Espacio en su sitio; unas chispas de
+  un cable (el chisporroteo) se cortan igual. Si el gas sigue abierto cuando saltan las chispas, explota y se lleva a quien
   esté cerca. Pasar por ellos hace daño.
-- El techo cruje cada vez más a menudo, y cuando se acaba el tiempo todo se viene abajo: quien quede dentro se pierde. No
+- La estructura cruje cada vez más a menudo, y cuando se acaba el tiempo todo se viene abajo: quien quede dentro se pierde. No
   siempre se salva a todos: hay que elegir entre los dos que gritan cerca o ir al fondo por quien casi no se oye.
 
 Al salir: lo que te pagan (en la guardia), prestigio por cada persona y más por las graves, el ánimo que te quita perder a
@@ -64,7 +64,7 @@ AJ = Ajustes("ajuste_emergencias", {
     "frases_salvado": [tr("Sacas a {quien}. Fuera esperan los sanitarios.")],
     "frases_perdido": [tr("Ya no se oye a {quien}.")],
     "frases_empiezas_gas": [tr("Buscas la llave del gas a tientas.")],
-    "frases_gas_cerrado": [tr("Cierras la llave del gas. El pitido del detector se apaga.")],
+    "frases_gas_cerrado": [tr("Cierras la llave del gas. El siseo se apaga.")],
     "frases_empiezas_chispas": [tr("Buscas el cable con la manta ignífuga.")],
     "frases_chispas_cortadas": [tr("Arrancas el cable de la caja. Se acabaron las chispas.")],
     "frases_gas_dano": [tr("Aquí huele a gas. Toses y te lloran los ojos.")],
@@ -152,7 +152,7 @@ class EscenaRescate(Faena):
         for x in esc.get("peligros") or []:
             if isinstance(x, dict) and x.get("tipo") in PELIGROS:
                 lado, fondo = _casilla(x)
-                self.peligros.append({"tipo": x["tipo"], "lado": lado, "fondo": fondo, "sonido": str(x.get("sonido") or ("alarma_grisu" if x["tipo"] == "gas" else "pd_taser")),
+                self.peligros.append({"tipo": x["tipo"], "lado": lado, "fondo": fondo, "sonido": str(x.get("sonido") or ("fuga_gas" if x["tipo"] == "gas" else "chispas_cable")),
                                       "texto": str(x.get("texto") or ""), "al_quitar": str(x.get("al_quitar") or ""), "activo": True, "t_son": 1.0})
         self.ocupado = 0.0
         self.tarea = None
@@ -173,7 +173,7 @@ class EscenaRescate(Faena):
     def ayuda_txt(self):
         return (tr("Flecha izquierda y derecha te mueven de lado a lado; flecha arriba, hacia el fondo; flecha abajo, hacia la salida. Cada persona atrapada "
                    "suena desde donde está: quien grita fuerte está leve, quien casi no se oye está grave y aguanta menos. Espacio o Intro a su lado la saca, "
-                   "y llevarla fuera tarda más cuanto más al fondo estaba. El pitido del detector es una fuga de gas y el chasquido, unas chispas: Espacio en su "
+                   "y llevarla fuera tarda más cuanto más al fondo estaba. El siseo es una fuga de gas y el chisporroteo, unas chispas: Espacio en su "
                    "sitio cierra el gas o corta el cable; si el gas sigue abierto cuando saltan las chispas, explota. El techo cruje cada vez más: cuando cae, "
                    "quien siga dentro se pierde. ") + tr("Tabulador, cómo vas y qué oyes. N repite lo último. Escape, el menú para seguir o salir."))
 
@@ -204,7 +204,7 @@ class EscenaRescate(Faena):
         partes.append(tr("Oyes: {lista}.").format(lista="; ".join(oidas)) if oidas else tr("Ya no oyes a nadie dentro."))
         for x in self.peligros:
             if x["activo"]:
-                partes.append(tr("{que}: {donde}.").format(que=tr("El detector de gas pita") if x["tipo"] == "gas" else tr("Saltan chispas"), donde=self._donde(x)))
+                partes.append(tr("{que}: {donde}.").format(que=tr("Sisea una fuga de gas") if x["tipo"] == "gas" else tr("Saltan chispas"), donde=self._donde(x)))
         partes.append(tr("Has sacado a {n}.").format(n=len(self.salvados)))
         return " ".join(partes)
 
@@ -370,7 +370,7 @@ class EscenaRescate(Faena):
         r = max(0.0, self.queda / self.total)
         if self.t_cruje <= 0:
             self.t_cruje = AJ("crujido_min") + (AJ("crujido_max") - AJ("crujido_min")) * r
-            self.son(str(self.esc.get("crujido") or "crujido_entibado"), vol=0.4 + 0.4 * (1 - r), pan=self.rng.uniform(-0.6, 0.6))
+            self.son(str(self.esc.get("crujido") or "estructura_cruje"), vol=0.4 + 0.4 * (1 - r), pan=self.rng.uniform(-0.6, 0.6))
         if not self.avisado and r <= AJ("poco_pct") / 100.0:
             self.avisado = True
             self.decir(str(self.esc.get("frase_poco") or AJ.frase("frases_poco")), True)
