@@ -797,6 +797,13 @@ def dia(p):
         p.decir(AJ.frase("frases_seguro", quien=quien, euros=n))
 
 
+def olvidar_llamadas(p):
+    """Las llamadas a la policía que aún no habían llegado se pierden: te han detenido, has caído o vuelves a empezar
+    una misión. Lo que iban a denunciar ya no te pone en búsqueda cuando has salido de comisaría o del hospital."""
+    rt = _rt(p)
+    rt["pendientes"] = [ev for ev in rt["pendientes"] if ev.get("tipo") != "denuncia"]
+
+
 def al_detener(p):
     """Te detienen: lo que reclamaba la aseguradora se cobra con la multa. Devuelve (euros, frase)."""
     c = estado(p)

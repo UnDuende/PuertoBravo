@@ -1842,9 +1842,13 @@ class Misiones:
         stats = dict(j.stats)
         garajes, barcos, barco_actual = j.garajes, j.barcos, j.barco_actual
         antecedentes = j.antecedentes                            # una detención es una detención: lo que consta en tu ficha no se borra al reintentar
+        # la búsqueda y los helicópteros sin pagar son los de ahora, no los de la copia: si te buscaban al llegar al punto
+        # de control, eso ya lo ha resuelto la detención, la caída o el reintento, y no vuelve
+        policia = j.puntos_busqueda, j.estrellas, j.cargos_helicoptero
         j.de_dict(copy.deepcopy(copia))
         j.stats.update({k: stats[k] for k in ("muertes", "detenciones", "tiempo", "antecedentes") if k in stats})
         j.antecedentes = antecedentes
+        j.puntos_busqueda, j.estrellas, j.cargos_helicoptero = policia
         j.garajes, j.barcos, j.barco_actual = garajes, barcos, barco_actual
         for pid in [k for k, fichas in garajes.items() if fichas and k not in j.propiedades]:
             casa_perdida = self.lug(pid)
@@ -1856,6 +1860,13 @@ class Misiones:
                 else:                                            # sin sitio en ningún garaje: a la calle, a tu nombre, delante de esa casa
                     self.ficha_a_la_calle(ficha, casa_perdida)
             garajes.pop(pid, None)
+
+    def _sin_persecucion_al_volver(self):
+        """Al reintentar una misión fallida, o volver a su punto de control, nadie te busca: ni la persecución de antes,
+        ni una llamada a la policía que iba de camino, ni el golpe de antes. Si el paso al que vuelves es huir de la
+        policía, es el propio paso el que la trae, con el nivel que dicen sus datos."""
+        self._cuentas_saldadas()
+        self.pd_olvidar()
 
     def fallar_mision(self, motivo):
         if self.sis.suenos_noche.interceptar("mision_fallida", motivo):
@@ -1902,7 +1913,7 @@ class Misiones:
             lleva = self.preparar_traslado(control["mapa"])      # antes de rebobinar: el vehículo que llevas va contigo
             self._rebobinar_jugador(control["copia"])
             self.reloj, self.dia = control["reloj"], control["dia"]
-            self._fin_persecucion()
+            self._sin_persecucion_al_volver()
             self.llevarte_a(control["mapa"], control["x"], control["y"], lleva)      # si no puede ir, el tuyo se queda donde estaba
             if self.trabajo:
                 self.terminar_trabajo("")
@@ -1920,7 +1931,7 @@ class Misiones:
             lleva = self.preparar_traslado(l.mapa)               # antes de rebobinar: el vehículo que llevas va contigo
             self._rebobinar_jugador(copia)
             self.reloj, self.dia = reloj, dia
-            self._fin_persecucion()
+            self._sin_persecucion_al_volver()
             self.llevarte_a(l.mapa, l.x, l.y, lleva)             # y queda aparcado a tu lado
             self.iniciar_mision(m, True, repeticion)
             self.decir(self.vehiculos_tras_reintento_txt())

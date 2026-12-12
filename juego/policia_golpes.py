@@ -190,6 +190,11 @@ class PoliciaGolpes:
             self._pd = pd = None
         return pd
 
+    def pd_olvidar(self):
+        """Vuelves a una misión fallida: el golpe de antes (el cerco, si ya disparaban a matar) no sigue. Si la misión es
+        un golpe, empieza otro desde cero al jugarla."""
+        self._pd = None
+
     def pd_en_golpe(self):
         return self.pd_estado() is not None
 
@@ -657,7 +662,7 @@ class PoliciaGolpes:
         if j.veh:
             self.salir_vehiculo(forzado=True)
         presos, delatores = self._pd_banda_presa()
-        self._fin_persecucion()
+        self._cuentas_saldadas()
         if self.trabajo:
             self.terminar_trabajo(None)
         conserva = self.truco_conserva()                          # con el truco, no te quitan nada (trucos.py)
