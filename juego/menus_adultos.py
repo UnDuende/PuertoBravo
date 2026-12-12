@@ -219,8 +219,7 @@ def vida_social(p, directo=None):
             if j.pareja == pid:
                 app.decir(tr("Ya sois pareja."), True)
             elif j.pareja:
-                otra = p.persona_social(j.pareja)
-                app.decir(tr('Ya tienes pareja: {nombre}. Tendrías que romper antes.').format(nombre=(otra['nombre'])), True)
+                app.decir(tr('Ya tienes pareja: {nombre}. Tendrías que romper antes.').format(nombre=p.nombre_social(j.pareja)), True)
             elif p.hielo_ex(r):
                 app.decir(p.frase_hielo("pedir", pers), True)
             elif p.sis.esquiva.veto_decir(pid, "pareja"):        # la persona que no se deja conquistar pide más (esquiva.py)

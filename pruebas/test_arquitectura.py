@@ -62,7 +62,7 @@ MAX_LINEAS = 2000
 # Los archivos que ya pasaban de MAX_LINEAS, con las líneas que tenían: no pueden crecer. Al partirlos, se bajan.
 # No se suben para hacer sitio: un arreglo en uno de estos archivos se hace sacando antes algo a otro módulo.
 GRANDES = {
-    "juego/partida.py": 3107,
+    "juego/partida.py": 3106,
     "juego/enlinea.py": 2777,
     "juego/alcaldia.py": 2326,
     "juego/constructor.py": 2047,

@@ -419,8 +419,7 @@ class Salud(Subsistema):
                 p.decir((lista[1] if h.get("genero") == "m" and len(lista) > 1 else lista[0]).format(n=h.get("nombre", "")) if lista else "")
         if p.j.pareja and not st.pareja_mala and _estacion(p) == "invierno" and azar.random() * 100 < AJ("pareja_pct"):
             st.pareja_mala = p.dia + 3
-            pers = p.persona_social(p.j.pareja) if hasattr(p, "persona_social") else None
-            p.decir(AJ.frase("frases_pareja", n=(pers or {}).get("nombre", "")))
+            p.decir(AJ.frase("frases_pareja", n=p.nombre_social(p.j.pareja, tr("tu pareja"))))
         if st.pareja_mala and int(st.pareja_mala) <= p.dia:
             st.pareja_mala = 0
 
@@ -434,22 +433,21 @@ class Salud(Subsistema):
         p, st = self.p, self.st()
         if not st.pareja_mala or pid != p.j.pareja or int(st.cuidada) == p.dia:
             return []
-        pers = p.persona_social(pid) or {}
+        n = p.nombre_social(pid, tr("tu pareja"))
 
         def cuidar():
             st.cuidada = p.dia
             p.sumar_afinidad(pid, AJ.entero("cuidar_afinidad"))
             p.pasar_horas(1)
-            p.app.decir(AJ.frase("frases_cuidar", n=pers.get("nombre", "")), True)
-        return [Opcion(tr("Cuidar de {n}, que está mala").format(n=pers.get("nombre", "")), cuidar, ayuda=tr("Le haces compañía un rato. Os acerca."))]
+            p.app.decir(AJ.frase("frases_cuidar", n=n), True)
+        return [Opcion(tr("Cuidar de {n}, que está mala").format(n=n), cuidar, ayuda=tr("Le haces compañía un rato. Os acerca."))]
 
     def _contagiar(self, e, azar):
         p = self.p
         if e["id"] not in ("resfriado", "gripe") or not p.j.pareja or self.st().pareja_mala or azar.random() * 100 >= AJ("contagio_pct"):
             return
         self.st().pareja_mala = p.dia + 3
-        pers = p.persona_social(p.j.pareja) if hasattr(p, "persona_social") else None
-        p.decir(AJ.frase("frases_contagio", n=(pers or {}).get("nombre", "")))
+        p.decir(AJ.frase("frases_contagio", n=p.nombre_social(p.j.pareja, tr("tu pareja"))))
 
     def al_despertar(self):
         """La mañana después de pasarte con el alcohol: resaca."""

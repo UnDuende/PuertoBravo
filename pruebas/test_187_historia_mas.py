@@ -46,8 +46,8 @@ def test_una_historia_en_pasos(robot):
 def test_relaciones_y_heredero(robot):
     p = robot.nueva_partida()
     hm = p.sis.historia_mas
-    p.j.pareja = "Lucía"
-    assert any(n == "Lucía" for n, _, _ in hm.gente())
+    p.j.pareja = "lucia"                                           # su identificador: se dice su nombre
+    assert ("Lucía", "tu pareja") in [(n, q) for n, q, _ in hm.gente()]
     from juego import familia as F
     p.fam_nacer("Bebé", sexo="h")                                  # un bebé no puede tomar el testigo
     alba = p.fam_nacer("Alba", sexo="m", edad=p.fam_dias_para(F.ETAPAS[-1]["edad_desde"]) + 1)

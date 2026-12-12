@@ -39,6 +39,19 @@ NIVELES = (tr("despejad[o|a]"), tr("un poco tocad[o|a]"), tr("bastante afectad[o
 FASES = {"subida": tr("subiendo"), "pico": tr("en lo más fuerte"), "bajada": tr("bajando"), "bajon": tr("bajón")}
 
 
+def reparar_contacto(r):
+    """Una relación de una partida guardada con los datos de su contacto (quien te dio su número) mal guardados: un
+    texto, o un diccionario sin identificador. Los datos rotos se quitan, pero el nombre que se pueda leer se queda en la
+    relación, para que se la siga nombrando por su nombre y no por su identificador (Adultos.nombre_social)."""
+    c = r.get("contacto")
+    if c is None or (isinstance(c, dict) and c.get("id")):
+        return
+    nombre = c.get("nombre") if isinstance(c, dict) else c if isinstance(c, str) else ""
+    r.pop("contacto")
+    if isinstance(nombre, str) and nombre.strip() and not r.get("nombre"):
+        r["nombre"] = nombre.strip()[:60]
+
+
 class Adultos:
     # ------------------------------------------------------------ utilidades
     def modo_adulto(self):
@@ -141,6 +154,29 @@ class Adultos:
 
     def persona_social(self, ident):
         return next((p for p in self.dato_adulto("personas") if p["id"] == ident), None)
+
+    def nombre_social(self, ident, defecto=None):
+        """El nombre de una persona de tu vida social, por su identificador: la de los datos, quien te dio su número en
+        la calle o en Brava Cita (sus datos van en su relación), el nombre que salvó una partida antigua que perdió esos
+        datos, o el que se guardó con ella en una quedada o un paseo. Nunca el identificador («contacto_» y treinta y dos
+        letras y números): si no se sabe, `defecto` o «alguien»."""
+        j = self.j
+        if ident:
+            for x in self.datos.get("adultos", {}).get("personas", []) + self.datos.get("perfiles_esquiva", []):
+                if isinstance(x, dict) and x.get("id") == ident and x.get("nombre"):
+                    return str(x["nombre"])
+            r = j.relaciones.get(ident) if isinstance(j.relaciones, dict) else None
+            if isinstance(r, dict):
+                c = r.get("contacto")
+                if isinstance(c, dict) and c.get("nombre"):
+                    return str(c["nombre"])
+                if r.get("nombre"):
+                    return str(r["nombre"])
+            a = getattr(self, "acompanante", None)
+            for x in list(getattr(j, "quedadas", None) or []) + [a]:
+                if isinstance(x, dict) and ident in (x.get("con"), x.get("pid")) and x.get("nombre"):
+                    return str(x["nombre"])
+        return defecto if defecto is not None else tr("alguien")
 
     # ------------------------------------------------------ ánimo y reputación
     def animo_txt(self):
