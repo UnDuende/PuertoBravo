@@ -19,7 +19,8 @@ import pygame
 
 from . import clasificaciones as C
 from . import clasificaciones_red as R
-from . import registro
+from . import portapapeles, registro
+from . import VERSION
 from .i18n import tr, tr_servidor
 from .menus import Menu, Opcion
 
@@ -295,6 +296,8 @@ def ver(app, resp, cambiar=None, p=None):
                               ajuste=lambda d: elegido.__setitem__("ciudad", _ciclo(ciudades, elegido.get("ciudad"), d)),
                               ayuda=tr("Con las flechas eliges una ciudad o todas, e Intro la pide. Solo cambian las tablas que se reparten por ciudad: {t}.").format(
                                   t=", ".join(C.tabla(datos, x)["nombre"] for x in resp.get("por_ciudad") or []))))
+        out.append(Opcion(tr("Copiar el resumen al portapapeles"), lambda: copiar(app, texto_resumen(datos, resp), tr("El resumen")),
+                          ayuda=tr("Copia los tres primeros de cada tabla en texto, para pegarlos en un foro, un chat o una red social.")))
         if p is not None and getattr(p, "en_servidor", False) and not resp.get("local"):
             out += _tu_sitio(p, resp)
         return out
@@ -353,9 +356,63 @@ def ver_tabla(app, resp, ident, alrededor=False):
                               ayuda=tr("Lo que tiene trucos, va con reglas a medida o un juego modificado, o lo ha descalificado quien administra: se ve, pero no puntúa.")))
         out.append(Opcion(tr("Qué mide esta tabla"), lambda: app.decir(" ".join(x for x in (t.get("mide"), t.get("descripcion"), t.get("desempate")) if x), True),
                           ayuda=tr("Lo que cuenta, lo que no y cómo se desempata.")))
+        out.append(Opcion(tr("Copiar esta tabla al portapapeles"), lambda: copiar(app, texto_tabla(datos, resp, ident, alrededor), tr("La tabla")),
+                          ayuda=tr("Copia la tabla en texto, una fila por línea, con de dónde es, para pegarla en un foro, un chat o una red social.")))
+        if d.get("yo") is not None:
+            out.append(Opcion(tr("Copiar tu puesto al portapapeles"), lambda: copiar(app, texto_puesto(datos, resp, ident), tr("Tu puesto")),
+                              ayuda=tr("Copia en una frase tu puesto, tu puntuación y la tabla, para compartirlo.")))
         return out
     m = Menu(app, t["nombre"] + (tr(", a tu alrededor") if alrededor else ""), ops, intro=tr("Cada fila: puesto, nombre, puntuación y fecha. Intro abre la ficha"))
     app.abrir(m)
+
+
+def _origen_txt(resp):
+    """De dónde es la clasificación, para lo que se copia al portapapeles."""
+    if resp.get("local"):
+        return tr("clasificación local, sin verificar")
+    return tr("servidor {nombre}").format(nombre=tr_servidor(str(resp.get("nombre") or "")))
+
+
+def _pie_txt():
+    return tr("Puerto Bravo {version}").format(version=VERSION)
+
+
+def texto_tabla(datos, resp, ident, alrededor=False):
+    """Una tabla entera en texto plano, una fila por línea, lista para pegar en un foro o una red social."""
+    t = C.tabla(datos, ident)
+    d = (resp.get("datos") or {}).get(ident) or {}
+    filas = (d.get("alrededor") if alrededor else d.get("filas")) or []
+    lineas = [tr("{tabla} ({origen})").format(tabla=t["nombre"], origen=_origen_txt(resp))]
+    lineas += [C.fila_txt(t, r) for r in filas] or [tr("Todavía no aparece nadie en esta tabla.")]
+    lineas.append(_pie_txt())
+    return "\n".join(lineas)
+
+
+def texto_puesto(datos, resp, ident):
+    """Tu puesto en una tabla, en una frase."""
+    t = C.tabla(datos, ident)
+    yo = ((resp.get("datos") or {}).get(ident) or {}).get("yo")
+    if yo is None:
+        return ""
+    return tr("{fila}, en {tabla} ({origen}). {pie}").format(fila=C.fila_txt(t, yo), tabla=t["nombre"], origen=_origen_txt(resp), pie=_pie_txt())
+
+
+def texto_resumen(datos, resp):
+    """Los tres primeros de cada tabla, para compartir de un vistazo."""
+    lineas = [tr("Clasificaciones ({origen})").format(origen=_origen_txt(resp))]
+    lineas += [C.podio_txt(datos, resp, ident) for ident in resp.get("tablas") or []]
+    lineas.append(_pie_txt())
+    return "\n".join(lineas)
+
+
+def copiar(app, texto, que):
+    """Copia al portapapeles y lo dice; si Windows no deja, también lo dice."""
+    if texto and portapapeles.copiar(texto):
+        app.son("menu_ok")
+        app.decir(tr("{que}, copiado al portapapeles. Pégalo donde quieras con Control V.").format(que=que), True)
+    else:
+        app.son("error")
+        app.decir(tr("No se ha podido copiar al portapapeles."), True)
 
 
 def ver_aparte(app, t, filas):
