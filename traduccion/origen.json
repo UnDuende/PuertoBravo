@@ -10488,6 +10488,8 @@
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
+"editor/esquema.py",
+"editor/esquema.py",
 "editor/esquema.py"
 ],
 "Amenaza sobre un barrio tuyo": [
@@ -22698,6 +22700,9 @@
 "juego/menus_movil.py",
 "juego/menus_movil.py"
 ],
+"Clasificaciones ({origen})": [
+"juego/menus_clasificaciones.py"
+],
 "Clasificaciones de este servidor": [
 "juego/menus_enlinea.py"
 ],
@@ -28214,6 +28219,9 @@
 "Con sí, que es lo de serie, si te buscan en una localidad sin policía, o en el mar sin que te persigan lanchas, al cabo de unos segundos el juego dice que te has ido de su jurisdicción y la búsqueda se acaba: allí no hay nadie que te persiga. Así una misión que espera a que despistes a la policía, como el atraco a un banco, siempre termina. Con no, la búsqueda se pierde como en cualquier otro sitio, despistando, aunque nadie te persiga. Cada localidad dice en sus datos si tiene policía y cómo es. En un servidor con policía común lo lleva el servidor.": [
 "juego/menus_opciones.py"
 ],
+"Con sí, que es lo de serie, si te detienen o caes en una misión y al reintentarla vuelves al tramo de despistar a la policía, tienes unos segundos de ventaja antes de que te busquen, y el juego te lo dice. Al volver a un punto de control por otro motivo no hay ventaja. Con no, la policía te busca en cuanto empieza ese tramo. Los segundos se cambian en el editor de mods.": [
+"juego/menus_opciones.py"
+],
 "Con sí, que es lo de serie, si vas a pie y te buscan mucho, la policía suelta un perro: se le oye ladrar y acercarse. Si te alcanza te muerde, vas más despacio un rato y a veces te tira al suelo. Se le despista subiendo a un vehículo, entrando en un edificio, metiéndote en el agua o corriendo lejos hasta que se cansa; si llevas pienso, a veces se para a comérselo. Herirle es delito. En un servidor con policía común no sale.": [
 "juego/menus_opciones.py"
 ],
@@ -30094,6 +30102,9 @@
 "Copia de seguridad automática, cada tantas horas": [
 "servidor/opciones.py"
 ],
+"Copia en una frase tu puesto, tu puntuación y la tabla, para compartirlo.": [
+"juego/menus_clasificaciones.py"
+],
 "Copia hecha en ": [
 "panel_servidor/ventana.py"
 ],
@@ -30102,6 +30113,12 @@
 ],
 "Copia la información al portapapeles.": [
 "editor/accesibilidad/ayuda.py"
+],
+"Copia la tabla en texto, una fila por línea, con de dónde es, para pegarla en un foro, un chat o una red social.": [
+"juego/menus_clasificaciones.py"
+],
+"Copia los tres primeros de cada tabla en texto, para pegarlos en un foro, un chat o una red social.": [
+"juego/menus_clasificaciones.py"
 ],
 "Copia restaurada: %s.": [
 "panel_servidor/ventana.py"
@@ -30117,6 +30134,9 @@
 "editor/ventana.py",
 "editor/ventana.py"
 ],
+"Copiar el resumen al portapapeles": [
+"juego/menus_clasificaciones.py"
+],
 "Copiar en esta partida las opciones de otra partida guardada": [
 "juego/opciones_propias.py",
 "juego/opciones_propias.py"
@@ -30124,8 +30144,14 @@
 "Copiar en esta partida las opciones de otra. Elige la partida": [
 "juego/opciones_propias.py"
 ],
+"Copiar esta tabla al portapapeles": [
+"juego/menus_clasificaciones.py"
+],
 "Copiar mi identidad para guardarla": [
 "juego/menus_enlinea.py"
+],
+"Copiar tu puesto al portapapeles": [
+"juego/menus_clasificaciones.py"
 ],
 "Copias baratas que parecen buenas. Las casas de empeños las venden por la trastienda.": [
 "juego/tactica.py",
@@ -48824,6 +48850,9 @@
 "El resultado está en la clasificación.": [
 "juego/menus_estadio.py"
 ],
+"El resumen": [
+"juego/menus_clasificaciones.py"
+],
 "El resumen de tu vida": [
 "editor/esquema_mundo_cuenta.py"
 ],
@@ -61057,6 +61086,9 @@
 ],
 "Estás en modo pasivo: no puedes herir a nadie.": [
 "servidor/nucleo.py"
+],
+"Estás en prisión: {titulo} queda pendiente. Cuando salgas, puedes volver a intentarla desde el mismo lugar.": [
+"juego/misiones.py"
 ],
 "Estás en tu mejor forma. Ya no puedes mejorar más.": [
 "juego/menus_lugares.py"
@@ -81338,6 +81370,9 @@
 "La taberna está vacía. En la mesa del fondo hay una chapa de lámpara clavada en la pizarra con un cuchillo.": [
 "data/mods/rocaviva.json"
 ],
+"La tabla": [
+"juego/menus_clasificaciones.py"
+],
 "La tanda sale al momento, normal: ni limpia ni floja, y sin peligro de que arda. El minijuego se vuelve a poner en Opciones, Contenido para adultos.": [
 "juego/laboratorio.py"
 ],
@@ -92503,6 +92538,9 @@
 ],
 "Lo que se dice al dar": [
 "editor/esquema_defensa.py"
+],
+"Lo que se dice al darte esa ventaja": [
+"editor/esquema.py"
 ],
 "Lo que se dice al elegirla": [
 "editor/esquema_alcaldia.py"
@@ -108141,6 +108179,9 @@
 "No se ha podido comprobar tu identidad.": [
 "servidor/nucleo.py"
 ],
+"No se ha podido copiar al portapapeles.": [
+"juego/menus_clasificaciones.py"
+],
 "No se ha podido crear el certificado: %s: %s": [
 "servidor/nucleo.py"
 ],
@@ -123734,6 +123775,9 @@
 "Puerto Bravo no puede funcionar en este ordenador. Su procesador es demasiado antiguo: le faltan instrucciones que el motor de sonido del juego necesita. No es un fallo de la instalación ni se arregla volviendo a descargarlo. Hace falta un ordenador con un procesador fabricado, más o menos, de 2009 en adelante.": [
 "juego/procesador.py"
 ],
+"Puerto Bravo {version}": [
+"juego/menus_clasificaciones.py"
+],
 "Puerto Bravo, Villaseca y San Lucero quieren firmar juntos un acuerdo, y a alguien no le conviene que esos papeles lleguen.": [
 "data/datos/misiones_extra2.json"
 ],
@@ -135827,6 +135871,9 @@
 "Segundos de una tanda": [
 "editor/esquema_carretera.py"
 ],
+"Segundos de ventaja al volver a una misión tras ser detenido o caer": [
+"editor/esquema.py"
+],
 "Segundos de vigilancia": [
 "editor/esquema_foro_banda.py"
 ],
@@ -137414,6 +137461,9 @@
 ],
 "Si el seguimiento sale bien": [
 "editor/esquema_golpes_oficios.py"
+],
+"Si el tramo al que vuelves es despistar a la policía, tarda esto en volver a buscarte. Con la opción de Opciones apagada, o a cero, la busca enseguida.": [
+"editor/esquema.py"
 ],
 "Si el vecino se cansa": [
 "editor/esquema_golpes_oficios.py"
@@ -149151,6 +149201,10 @@
 "juego/defensa.py",
 "data/datos/vida.json"
 ],
+"Tienes unos {segundos} segundos de ventaja antes de que la policía vuelva a buscarte: aprovéchalos para alejarte.": [
+"juego/calle.py",
+"data/datos/vida.json"
+],
 "Tienes ya {n} barrios, y eso no pasa desapercibido.": [
 "juego/reconquista.py",
 "data/datos/vida.json"
@@ -149965,6 +150019,7 @@
 "editor/esquema.py"
 ],
 "Todavía no aparece nadie en esta tabla.": [
+"juego/menus_clasificaciones.py",
 "juego/menus_clasificaciones.py"
 ],
 "Todavía no ha aceptado nadie.": [
@@ -153373,6 +153428,9 @@
 "Tu publicación se comparte demasiado: la policía la ha visto y viene a hacerte unas preguntas.": [
 "juego/vida_protagonista.py",
 "data/datos/vida_protagonista.json"
+],
+"Tu puesto": [
+"juego/menus_clasificaciones.py"
 ],
 "Tu puesto con los que van justo delante y detrás de ti, sin recorrer la tabla entera.": [
 "juego/menus_clasificaciones.py"
@@ -161469,6 +161527,9 @@
 "Una por línea. {quien} es «Un hombre» o «Una mujer», y {quien_min}, lo mismo en minúscula. Detrás va la frase que dice.": [
 "editor/esquema.py"
 ],
+"Una por línea. {segundos} son los segundos de ventaja.": [
+"editor/esquema.py"
+],
 "Una por línea. {total} es lo que suma la cesta, ya con la palabra euros.": [
 "editor/esquema.py"
 ],
@@ -165739,6 +165800,9 @@
 "Venta del Camino": [
 "juego/carretera.py",
 "data/datos/carreteras.json"
+],
+"Ventaja al volver a una misión tras ser detenido o caer": [
+"juego/menus_opciones.py"
 ],
 "Ventaja de jugar en casa, por ciento": [
 "editor/esquema_estadio_universidad.py"
@@ -172617,6 +172681,9 @@
 ],
 "clasico=clásico": [
 "juego/vida_protagonista.py"
+],
+"clasificación local, sin verificar": [
+"juego/menus_clasificaciones.py"
 ],
 "clasificar": [
 "juego/menus_museo.py"
@@ -185451,6 +185518,9 @@
 "servidor/alcaldia.py",
 "servidor/alcaldia.py"
 ],
+"servidor {nombre}": [
+"juego/menus_clasificaciones.py"
+],
 "sesión golfa de madrugada": [
 "juego/negocios_mas.py",
 "data/datos/evolucion.json"
@@ -192086,6 +192156,9 @@
 "{favor}. {Grupo} te lo agradecen.": [
 "juego/grupos_ciudad.py",
 "data/datos/crimen_memoria.json"
+],
+"{fila}, en {tabla} ({origen}). {pie}": [
+"juego/menus_clasificaciones.py"
 ],
 "{frase} {nombre} es tuyo: te pagará {precio} euros cada medianoche.": [
 "juego/guerra.py"
@@ -200750,6 +200823,9 @@
 "{que} {estado}, a {d}": [
 "juego/ferrocarril.py"
 ],
+"{que}, copiado al portapapeles. Pégalo donde quieras con Control V.": [
+"juego/menus_clasificaciones.py"
+],
 "{que}, junto a {nombre_via}": [
 "juego/mundo.py"
 ],
@@ -201302,6 +201378,9 @@
 ],
 "{s}: {euros}": [
 "juego/mundo_vida.py"
+],
+"{tabla} ({origen})": [
+"juego/menus_clasificaciones.py"
 ],
 "{tabla}: aparte, sin puntuar": [
 "juego/menus_clasificaciones.py"
