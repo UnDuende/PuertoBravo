@@ -1,0 +1,882 @@
+[
+ {
+  "es": "Ahora lo sabes: {n} se pierde por todo lo que tenga que ver con {cosa}.",
+  "donde": "data/datos/mente_vida.json"
+ },
+ {
+  "es": "Pon dinero en las arcas del ayuntamiento que elijas, sin sacarlo del tuyo: para pagar obras, servicios y lo que haga falta, gobiernes o no. Elige la cantidad con las flechas izquierda y derecha y el ayuntamiento con Intro.",
+  "donde": "data/datos/trucos.json"
+ },
+ {
+  "es": "La vida de cada día (1.8.4, foro): cómo se entera tu pareja de lo que haces a sus espaldas (juego/pareja_se_entera.py), el café, el té y las bebidas energéticas contra el sueño (juego/cafeina.py) y vender una casa tuya (juego/venta_casa.py). Los porcentajes van de 0 a 100. En las frases de la pareja, {n} es tu pareja y {quien} la persona con la que estuviste (si no se sabe su nombre, «alguien»); [o|a] cambia si eres hombre o mujer. Qué tiene cafeína lo dice cada bebida o producto en vida.json, con su campo «cafeina» (un café, 1). Desde la 1.8.5 (foro 976), las ventanillas del vehículo (juego/ventanillas.py) y desarmar con los puños (juego/desarme.py). Y desde la 1.8.5 (issue 114), votar y ser miembro de mesa en las elecciones (juego/votar.py) e ir al baño (juego/bano.py), y lo que publican los tuyos en El Muelle (juego/muelle_gente.py, foro 979).",
+  "donde": "data/datos/vida_cotidiana.json"
+ },
+ {
+  "es": "Con el ritmo muy suave, por cuánto se multiplica",
+  "donde": "editor/esquema.py"
+ },
+ {
+  "es": "Con el ritmo suave, por cuánto se multiplica lo que suben el hambre, la sed y el sueño",
+  "donde": "editor/esquema.py"
+ },
+ {
+  "es": "De 0 a 1: 0,6 es un sesenta por ciento.",
+  "donde": "editor/esquema.py"
+ },
+ {
+  "es": "Lo de serie, 48, es el día normal.",
+  "donde": "editor/esquema.py"
+ },
+ {
+  "es": "Minutos reales del día de referencia: con un día más corto, el cuerpo también va más despacio",
+  "donde": "editor/esquema.py"
+ },
+ {
+  "es": "Comentas algo bonito",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Comentas algo borde",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Comentas algo borde a tu pareja",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Con un conocido de la calle: Me gusta",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Con un conocido: comentario bonito",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Con un conocido: comentario borde",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "De {a} a {b} euros en los locales",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "El día en la mesa",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Euros de dieta por la mesa",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Ganas a las que avisa",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Ganas a las que dice que necesitas un baño ya",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Ganas desde las que sale Ir al baño en el menú de los sitios",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Haces trampa",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Hora a la que abren los colegios electorales",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Hora a la que cierran",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Hora a la que se constituyen las mesas",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Horas de juego, con el ritmo realista, hasta no poder más",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Horas que dura la formación",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Horas que pasas en la mesa",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Ir",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Ir al baño: números, sitios y frases",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "La formación",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "La mesa electoral",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "La trampa en la mesa",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Las ganas",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Le das a Me gusta",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Lo menos que cuesta el servicio de un local",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Lo mismo con tu pareja",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Lo más que cuesta",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Lo necesitas ya",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Lo que acerca un Me gusta",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Lo que acerca un comentario bonito",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Lo que acerca un comentario borde (negativo, aleja)",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Lo que baja el candidato si te pillan",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Lo que cambia la relación",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Lo que publica alguien con quien te llevas bien",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Lo que publica tu pareja",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Lo que publica un conocido de la calle",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Lo que publican",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Lo que publican los tuyos en El Muelle",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Lo que publican los tuyos en El Muelle: números y frases",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Lo que sube en el recuento el candidato al que apuntas votos de más",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Lo que suben las ganas por cada cien de sed que quitas bebiendo",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Lo que suma tu voto en la encuesta del candidato",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Minutos que se tarda",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Multa si no te presentas",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "No te presentaste",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "No te toca",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "No tienes ganas",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Por cuánto se multiplica durmiendo",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Por cuánto se multiplica sin la formación",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Prestigio por hacerlo limpio",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Prestigio por votar",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Probabilidad de que te pillen",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Probabilidad de que te toque ser miembro de mesa",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Probabilidad de que tu pareja publique hoy",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Publicaciones de los tuyos cada día",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Te pillan haciendo trampa",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Te toca la mesa",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Te toca la mesa el {n} por ciento de las veces",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Tienes ganas",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Tipos de lugar donde el baño es gratis",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Tipos de lugar donde el servicio se paga",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Un tipo de lugar por línea.",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Un tipo de lugar por línea. Tus casas y tus negocios siempre son gratis.",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Vas al baño",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Vas al baño de un local",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Votar",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Votar y ser miembro de mesa: números y frases",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Votas en la urna",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Votas por correo",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Ya has dicho algo ahí",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Ya has votado",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "{n} publicaciones al día",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Ánimo que se gana al ir con muchas ganas",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Ánimo que se pierde si se te escapa",
+  "donde": "editor/esquema_vida_185.py"
+ },
+ {
+  "es": "Editor de mods de {NOMBRE}, versión {VERSION}.\n\nHecho por {AUTOR}.\nCopyright {ANIO}, {AUTOR}. Licencia Creative Commons Reconocimiento-NoComercial: se puede repartir gratis, diciendo de dónde sale, pero no vender.\n\nCrea lugares, misiones, armas, vehículos, carreras, localidades enteras y todo el contenido del juego sin escribir código.\n\nCtrl+H explica el control en el que estás. F5 comprueba el mod. F9 lo prueba en el juego.",
+  "donde": "editor/ventana.py"
+ },
+ {
+  "es": "El número de la versión anunciada no es válido.",
+  "donde": "juego/actualizador.py"
+ },
+ {
+  "es": "El número de la versión que se iba a instalar no es válido. No se ha cambiado nada.",
+  "donde": "juego/actualizador.py"
+ },
+ {
+  "es": "No encuentro la carpeta de datos del panel del servidor en línea para pedirle que se cierre. Ciérralo tú y vuelve a intentarlo.",
+  "donde": "juego/actualizador.py"
+ },
+ {
+  "es": "No encuentro la carpeta de datos del servidor en línea para pedirle que se cierre. Ciérralo tú y vuelve a intentarlo.",
+  "donde": "juego/actualizador.py"
+ },
+ {
+  "es": "No se ha cambiado nada: sigues con la versión que tenías.",
+  "donde": "juego/actualizador.py"
+ },
+ {
+  "es": "Vive en ella un inquilino que paga cada medianoche, un poco distinto cada día. A veces hay desperfectos que pagas tú, y alguna vez se retrasa un día. Hace falta el garaje vacío, que no viva aquí tu pareja y tener otra casa libre. Se recupera cuando quieras, devolviendo la fianza: {entero} días de renta. Amueblada se alquila por más: cuanto más valen los muebles, más paga, hasta un tope. Mientras está alquilada, la luz y el agua las paga quien vive en ella; la contribución sigue siendo tuya.",
+  "donde": "juego/alquiler.py"
+ },
+ {
+  "es": "Aviso: el archivo de traducción de tu idioma está dañado y no se ha podido leer, así que el juego sigue en español. Vuelve a instalar el juego o el componente de tu idioma.",
+  "donde": "juego/app.py"
+ },
+ {
+  "es": " Necesitas un baño ya.",
+  "donde": "juego/bano.py"
+ },
+ {
+  "es": " Tienes ganas de ir al baño.",
+  "donde": "juego/bano.py"
+ },
+ {
+  "es": "Ahora no tienes ganas.",
+  "donde": "juego/bano.py"
+ },
+ {
+  "es": "Con la vida realista, las ganas de ir al baño suben poco a poco, y más deprisa después de beber, al mismo ritmo que el hambre y la sed. El juego avisa cuando tienes ganas y cuando tienes muchas. Con ganas, «Ir al baño» sale en el menú de los sitios con servicio: en casa, en el baño, y en el hotel, el hospital, las estaciones y los sitios públicos, gratis; en los bares, restaurantes y locales, de dos a cinco euros. Con sí, sin apuros, que es lo de serie, solo los avisos: nunca se te escapa. Con realista, si llegas al límite se te escapa: te quedas sucio, de mal humor, y la gente lo nota hasta que te duchas. Con no, nada de esto.",
+  "donde": "juego/bano.py"
+ },
+ {
+  "es": "Gratis, cuando tengas ganas. Con la opción Ir al baño, en Vida realista.",
+  "donde": "juego/bano.py"
+ },
+ {
+  "es": "Ir al baño",
+  "donde": "juego/bano.py"
+ },
+ {
+  "es": "Ir al baño: {euros} euros",
+  "donde": "juego/bano.py"
+ },
+ {
+  "es": "Necesitas un baño ya. Busca un bar o vuelve a casa.",
+  "donde": "juego/bano.py"
+ },
+ {
+  "es": "No llegas a tiempo. Se te escapa. Te hace falta una ducha y ropa limpia, y la gente lo nota.",
+  "donde": "juego/bano.py"
+ },
+ {
+  "es": "Pagas {euros} euros del servicio y vas al baño. Mucho mejor.",
+  "donde": "juego/bano.py"
+ },
+ {
+  "es": "Tienes ganas de ir al baño.",
+  "donde": "juego/bano.py"
+ },
+ {
+  "es": "Unos minutos. En los bares y los locales el servicio cuesta algo; en casa, en el hotel y en los sitios públicos, nada.",
+  "donde": "juego/bano.py"
+ },
+ {
+  "es": "Usar el váter",
+  "donde": "juego/bano.py"
+ },
+ {
+  "es": "Vas al baño. Mucho mejor.",
+  "donde": "juego/bano.py"
+ },
+ {
+  "es": "sí, sin apuros",
+  "donde": "juego/bano.py"
+ },
+ {
+  "es": "El voto en la urna",
+  "donde": "juego/catalogo_sonidos.py"
+ },
+ {
+  "es": "Has ido al baño: el pulsador, el agua que baja y la cisterna que se vuelve a llenar.",
+  "donde": "juego/catalogo_sonidos.py"
+ },
+ {
+  "es": "Has votado en las elecciones: el sobre que roza la ranura y cae dentro de la urna.",
+  "donde": "juego/catalogo_sonidos.py"
+ },
+ {
+  "es": "La cisterna",
+  "donde": "juego/catalogo_sonidos.py"
+ },
+ {
+  "es": "Alcance corto: {n} metros",
+  "donde": "juego/combate.py"
+ },
+ {
+  "es": "Alcance largo: {n} metros",
+  "donde": "juego/combate.py"
+ },
+ {
+  "es": "Alcance medio: {n} metros",
+  "donde": "juego/combate.py"
+ },
+ {
+  "es": "Cadencia {ritmo}: un disparo cada segundo",
+  "donde": "juego/combate.py"
+ },
+ {
+  "es": "Cadencia {ritmo}: un disparo cada {n} segundos",
+  "donde": "juego/combate.py"
+ },
+ {
+  "es": "Cadencia {ritmo}: un golpe cada segundo",
+  "donde": "juego/combate.py"
+ },
+ {
+  "es": "Cadencia {ritmo}: un golpe cada {n} segundos",
+  "donde": "juego/combate.py"
+ },
+ {
+  "es": "Cadencia {ritmo}: un lanzamiento cada segundo",
+  "donde": "juego/combate.py"
+ },
+ {
+  "es": "Cadencia {ritmo}: un lanzamiento cada {n} segundos",
+  "donde": "juego/combate.py"
+ },
+ {
+  "es": "Cadencia {ritmo}: unos {n} disparos por segundo",
+  "donde": "juego/combate.py"
+ },
+ {
+  "es": "Cadencia {ritmo}: unos {n} golpes por segundo",
+  "donde": "juego/combate.py"
+ },
+ {
+  "es": "Cadencia {ritmo}: unos {n} lanzamientos por segundo",
+  "donde": "juego/combate.py"
+ },
+ {
+  "es": "Con lo que llevas encima, un soborno costaría {soborno} euros, y no los tienes.",
+  "donde": "juego/combate.py"
+ },
+ {
+  "es": "Daño alto: {n} puntos {golpe}; un peatón aguanta 50 y tú, 100",
+  "donde": "juego/combate.py"
+ },
+ {
+  "es": "Daño bajo: {n} puntos {golpe}; un peatón aguanta 50 y tú, 100",
+  "donde": "juego/combate.py"
+ },
+ {
+  "es": "Daño medio: {n} puntos {golpe}; un peatón aguanta 50 y tú, 100",
+  "donde": "juego/combate.py"
+ },
+ {
+  "es": "Daño muy alto: {n} puntos {golpe}; un peatón aguanta 50 y tú, 100",
+  "donde": "juego/combate.py"
+ },
+ {
+  "es": "No llevas {soborno} euros para el soborno.",
+  "donde": "juego/combate.py"
+ },
+ {
+  "es": "Precisión baja: acierta {n} de cada cien, y menos cuanto más lejos",
+  "donde": "juego/combate.py"
+ },
+ {
+  "es": "Precisión buena: acierta {n} de cada cien, y menos cuanto más lejos",
+  "donde": "juego/combate.py"
+ },
+ {
+  "es": "Precisión muy buena: acierta {n} de cada cien, y menos cuanto más lejos",
+  "donde": "juego/combate.py"
+ },
+ {
+  "es": "Precisión regular: acierta {n} de cada cien, y menos cuanto más lejos",
+  "donde": "juego/combate.py"
+ },
+ {
+  "es": "Aviso: el archivo de tus opciones está dañado y no se ha podido leer. Esta vez se usan las opciones de serie.",
+  "donde": "juego/config.py"
+ },
+ {
+  "es": "Aviso: el archivo de tus opciones está dañado y no se ha podido leer. Esta vez se usan las opciones de serie. El archivo dañado se ha guardado aparte, en la carpeta data, con el nombre {nombre}.",
+  "donde": "juego/config.py"
+ },
+ {
+  "es": ". Está de baja, herido: le queda 1 día",
+  "donde": "juego/golpes.py"
+ },
+ {
+  "es": ". Está de baja, herido: le quedan {dias} días",
+  "donde": "juego/golpes.py"
+ },
+ {
+  "es": ". Está detenido: le queda 1 día",
+  "donde": "juego/golpes.py"
+ },
+ {
+  "es": ". Está detenido: le quedan {dias} días",
+  "donde": "juego/golpes.py"
+ },
+ {
+  "es": "El archivo con tus claves de IA está dañado o es de otro usuario u otro ordenador, y no se puede leer. Vuelve a escribir la clave.",
+  "donde": "juego/ia.py"
+ },
+ {
+  "es": "Con la policía detrás, el registro no admite tu candidatura. Espera a que se olvide de ti.",
+  "donde": "juego/justicia.py"
+ },
+ {
+  "es": "Desde la cárcel no se puede presentar una candidatura.",
+  "donde": "juego/justicia.py"
+ },
+ {
+  "es": "Tienes una causa pendiente en los juzgados, con juicio el día {d}: hasta que acabe, el registro no admite tu candidatura.",
+  "donde": "juego/justicia.py"
+ },
+ {
+  "es": "Ya tienes un laboratorio montado en esta casa.",
+  "donde": "juego/laboratorio.py"
+ },
+ {
+  "es": " Atención: en este sistema el juego no puede protegerla. Se guarda en tu ordenador de forma legible para quien tenga el archivo y el código del juego. Solo se usa para hablar con los personajes. Puedes pegarla con Control V.",
+  "donde": "juego/menus_charla.py"
+ },
+ {
+  "es": " Se guarda en tu ordenador protegida con tu cuenta de Windows, y solo se usa para hablar con los personajes. Puedes pegarla con Control V.",
+  "donde": "juego/menus_charla.py"
+ },
+ {
+  "es": "Clave de {v}: el archivo de claves está dañado y no se puede leer. Vuelve a escribirla",
+  "donde": "juego/menus_charla.py"
+ },
+ {
+  "es": "Clave de {v}: guardada sin proteger, legible en el archivo",
+  "donde": "juego/menus_charla.py"
+ },
+ {
+  "es": "Clave guardada en la carpeta de configuración, pero sin proteger: quien tenga ese archivo y el código del juego puede leerla.",
+  "donde": "juego/menus_charla.py"
+ },
+ {
+  "es": "Clave guardada en la carpeta de configuración, protegida con tu cuenta de Windows: solo tu usuario de este ordenador puede leerla.",
+  "donde": "juego/menus_charla.py"
+ },
+ {
+  "es": "Conectando con el servidor. El juego prueba varias veces, con y sin cifrado, y con una dirección que no contesta puede tardar hasta unos cuarenta segundos. El tono flojo quiere decir que sigue intentándolo. Cualquier tecla dice cuánto llevas. Escape cancela y vuelve a la lista de servidores.",
+  "donde": "juego/menus_enlinea.py"
+ },
+ {
+  "es": "Conectando con {v}. Puede tardar un poco. Escape cancela.",
+  "donde": "juego/menus_enlinea.py"
+ },
+ {
+  "es": "Conexión con {v} cancelada.",
+  "donde": "juego/menus_enlinea.py"
+ },
+ {
+  "es": "Sigo intentando conectar con {v}. Llevas {n} segundos. Escape cancela.",
+  "donde": "juego/menus_enlinea.py"
+ },
+ {
+  "es": "Copyright {ANIO}, {AUTOR}. Licencia Creative Commons Reconocimiento-NoComercial: puedes usarlo, cambiarlo y repartirlo gratis, diciendo de dónde sale, pero no venderlo",
+  "donde": "juego/menus_juego.py"
+ },
+ {
+  "es": "El texto completo está en el archivo LICENSE, en la carpeta del juego y en la página del proyecto. Lo que es de terceros, con su licencia, está en LICENCIAS.md.",
+  "donde": "juego/menus_juego.py"
+ },
+ {
+  "es": "Con lo que has decidido en la historia, este sitio ya no se abrirá para ti.",
+  "donde": "juego/menus_lugar.py"
+ },
+ {
+  "es": "Se abre al completar la misión «{titulo}», que se coge en {lugar}.",
+  "donde": "juego/menus_lugar.py"
+ },
+ {
+  "es": "Se abre al completar la misión «{titulo}».",
+  "donde": "juego/menus_lugar.py"
+ },
+ {
+  "es": "Lo deprisa que suben el hambre, la sed, el sueño, la suciedad y las ganas de ir al baño. Con suave, que es lo de serie, más despacio, y con un día del juego más corto de lo normal no suben más deprisa en tiempo real: realista, pero sin agobiar. Con muy suave, más despacio todavía. Con realista, al ritmo del reloj del juego, como antes: con un día corto, se nota mucho. Dormir repara igual con cualquiera: siete horas.",
+  "donde": "juego/menus_opciones.py"
+ },
+ {
+  "es": "Ritmo del hambre, la sed y el sueño",
+  "donde": "juego/menus_opciones.py"
+ },
+ {
+  "es": "muy suave",
+  "donde": "juego/menus_opciones.py"
+ },
+ {
+  "es": "realista, al reloj del juego",
+  "donde": "juego/menus_opciones.py"
+ },
+ {
+  "es": "Esa ranura está dañada y no se puede leer. El archivo se queda donde está, por si se puede rescatar.",
+  "donde": "juego/menus_partidas.py"
+ },
+ {
+  "es": "Esa ranura está dañada y no se puede leer. El archivo se queda donde está. Su copia anterior sí se puede cargar: está al final de esta lista.",
+  "donde": "juego/menus_partidas.py"
+ },
+ {
+  "es": "{nombre}: dañada, no se puede leer",
+  "donde": "juego/menus_partidas.py"
+ },
+ {
+  "es": "{nombre}: dañada, no se puede leer. Su copia anterior está al final de Cargar partida",
+  "donde": "juego/menus_partidas.py"
+ },
+ {
+  "es": "Ese ya está preparado. Llévalo a la nave de exportación.",
+  "donde": "juego/menus_taller.py"
+ },
+ {
+  "es": "Ese ya está repintado y con papeles a tu nombre.",
+  "donde": "juego/menus_taller.py"
+ },
+ {
+  "es": "Con la alcaldía apagada en Opciones no hay arcas.",
+  "donde": "juego/menus_trucos.py"
+ },
+ {
+  "es": "Con las flechas izquierda y derecha, de mil a quinientos mil.",
+  "donde": "juego/menus_trucos.py"
+ },
+ {
+  "es": "Cuánto: {n} euros",
+  "donde": "juego/menus_trucos.py"
+ },
+ {
+  "es": "Fondos del ayuntamiento",
+  "donde": "juego/menus_trucos.py"
+ },
+ {
+  "es": "Las arcas de {loc} reciben {n} euros: ahora tienen {a}.",
+  "donde": "juego/menus_trucos.py"
+ },
+ {
+  "es": "No hay ayuntamientos en esta partida",
+  "donde": "juego/menus_trucos.py"
+ },
+ {
+  "es": "{loc}: {a} euros en las arcas",
+  "donde": "juego/menus_trucos.py"
+ },
+ {
+  "es": "Algo más de confianza.",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "Comentar algo bonito",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "Comentar algo borde",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "Con sí, que es lo de serie, tu pareja, la gente con la que te llevas bien y tus conocidos de la calle también publican en El Muelle, unas cuantas cosas al día. En El Muelle, Lo que publican los tuyos, con Intro en una publicación le das a Me gusta, comentas algo bonito, que acerca, o algo borde, que aleja; con tu pareja, más. Una vez por publicación. Con no, solo publica la gente de la ciudad, como antes.",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "Hoy no ha publicado nadie de los tuyos",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "Intro: darle a «Me gusta» o comentar. Una vez por publicación.",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "La relación se resiente; con tu pareja, más.",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "Le comentas algo bonito a {n}. Te contesta con un corazón.",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "Le comentas algo borde a {n} delante de todo el mundo. Te escribe por privado: «¿A qué ha venido eso?»",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "Le comentas algo borde a {n}. No te contesta.",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "Le das a «Me gusta» a lo de {n}.",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "Lo que publican los tuyos",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "Publican tu pareja, la gente con la que te llevas bien y tus conocidos de la calle.",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "Tu gente publica en El Muelle",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "Tu pareja, la gente con la que te llevas bien y tus conocidos también publican. Darles a «Me gusta» o comentar cambia la relación.",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "Un poco más de confianza.",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "Ya has dicho algo en esa publicación.",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "{n}: Buenos días.",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "{n}: Café, sol y una buena canción. Así sí.",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "{n}: Domingo de mercado. Lo mejor de la semana.",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "{n}: Foto de {barrio} al atardecer. Esta ciudad tiene algo.",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "{n}: Hay gente que te alegra el día sin hacer nada. Lo sabes.",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "{n}: Hoy en {barrio} han abierto un sitio nuevo. Ya os contaré.",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "{n}: Hoy me acuerdo de ti a cada rato. ¿Cenamos juntos?",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "{n}: Lo que hay que aguantar en el trabajo... Mejor no digo nada.",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "{n}: Menudo tráfico en {ciudad} esta mañana.",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "{n}: Paseo por {barrio} esta tarde. Hace un día precioso.",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "{n}: Por fin libre. ¿Alguien se apunta a algo esta noche?",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "{n}: Quien encuentre unas llaves con un llavero de ancla, que me avise.",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "{n}: Recomiéndame una serie, que me aburro.",
+  "donde": "juego/muelle_gente.py"
+ },
+ {
+  "es": "{nombre} no se ha cargado: en la sección lugares hay un lugar sin id.",
+  "donde": "juego/mundo.py"
+ },
+ {
+  "es": "{nombre} no se ha cargado: en la sección {seccion} hay algo que no es una ficha entre llaves.",
+  "donde": "juego/mundo.py"
+ },
+ {
+  "es": "{nombre} no se ha cargado: la sección capitulos tendría que ser un objeto, entre llaves.",
+  "donde": "juego/mundo.py"
+ },
+ {
+  "es": "{nombre} no se ha cargado: la sección {seccion} tendría que ser una lista, entre corchetes.",
+  "donde": "juego/mundo.py"
+ },
+ {
+  "es": "{nombre} no se ha cargado: no tiene forma de mod, porque no empieza por un objeto entre llaves con sus secciones.",
+  "donde": "juego/mundo.py"
+ },
+ {
+  "es": " Re Pág y Av Pág repasan los mensajes, como fuera.",
+  "donde": "juego/sistemas.py"
+ },
+ {
+  "es": "Estás dentro de tu casa. Flechas izquierda y derecha para ir de una habitación a otra, Intro para usar la habitación en la que estás y Escape para salir. Sin salir, la M abre el móvil, Mayúsculas M el portátil, la V dice cómo estás y la T la hora. Re Pág y Av Pág repasan los mensajes, como fuera.",
+  "donde": "juego/sistemas.py"
+ },
+ {
+  "es": "Aquí no hay a dónde llevar al cliente: lleva el taxi a la ciudad para trabajar.",
+  "donde": "juego/trabajos.py"
+ },
+ {
+  "es": "Aquí no hay calles con clientes: lleva el vehículo a la ciudad para trabajar.",
+  "donde": "juego/trabajos.py"
+ },
+ {
+  "es": "Aquí no hay calles con clientes: se acaba el servicio.",
+  "donde": "juego/trabajos.py"
+ },
+ {
+  "es": "Eso ya lo has publicado hoy. Mañana podrás volver a hacerlo.",
+  "donde": "juego/vida_protagonista.py"
+ },
+ {
+  "es": "{n} disfruta de verdad con {cosa}.",
+  "donde": "juego/vida_sigue.py"
+ },
+ {
+  "es": "Antes de la jornada electoral, desde aquí. El día de las elecciones se vota en persona, en el ayuntamiento, de {a} a {c}.",
+  "donde": "juego/votar.py"
+ },
+ {
+  "es": "Apuntar votos de más a {n}",
+  "donde": "juego/votar.py"
+ }
+]
