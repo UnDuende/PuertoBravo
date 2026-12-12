@@ -1397,6 +1397,31 @@ r("voluntad_vuelve", [sfx("breath", kind="in", dur=0.6, seed=250, gain=1.0),
                       nota("glass_pad", "C5 E5 G5", 0.9, at=0.9, vel=0.5, gain=0.5), sfx("breath", kind="out", dur=0.6, seed=251, at=1.2, gain=0.5)],
   fx=[rev(0.2, 0.5)], dur=1.8)
 
+# ================================================================== los rescates graves y la rotativa del informante
+# La voz bajo los escombros llega apagada (muffle) y golpea una piedra; el quejido grave es el gemido largo, casi sin aire.
+r("rescate_atrapado", [sfx("scream", voice="male", fear=0.3, dur=0.55, vowel="a", seed=261), sfx("scream", voice="male", fear=0.45, dur=0.6, vowel="a", seed=262, at=1.25),
+                       sfx("knock", count=2, surface="wood", force=0.5, seed=263, at=0.8, gain=0.6),
+                       drum("rainstick", dur=1.0, density=60, seed=264, at=1.3, gain=0.25, fx=[lp(2500)])], fx=[muf(0.85)], dur=2.4)
+r("rescate_atrapada", [sfx("scream", voice="female", fear=0.3, dur=0.55, vowel="a", seed=265), sfx("scream", voice="female", fear=0.45, dur=0.6, vowel="a", seed=266, at=1.25),
+                       sfx("knock", count=2, surface="wood", force=0.5, seed=267, at=0.8, gain=0.6),
+                       drum("rainstick", dur=1.0, density=60, seed=268, at=1.3, gain=0.25, fx=[lp(2500)])], fx=[muf(0.85)], dur=2.4)
+r("quejido_debil", [sfx("grunt", voice="male", kind="death", seed=269, fx=[lp(1400), trem(5.0, 0.35)]),
+                    sfx("breath", kind="out", dur=0.6, seed=270, at=1.4, gain=0.5, fx=[trem(11.0, 0.5)])], dur=2.3)
+r("quejido_debil_mujer", [sfx("grunt", voice="female", kind="death", seed=271, fx=[lp(2600), trem(6.5, 0.3)]),
+                          sfx("breath", kind="in", dur=0.5, seed=272, at=1.5, gain=0.45, fx=[trem(9.0, 0.5)])], dur=2.3)
+r("fuga_gas", [sfx("noise", dur=1.5, color="white", gain=0.8, fx=[hp(2500), trem(17.0, 0.15), fade(0.08, 0.15)]),
+               sfx("tone", freq=5200, dur=1.5, wave="sine", gain=0.06, fx=[fade(0.1, 0.2)]),
+               sfx("noise", dur=1.5, color="pink", gain=0.25, fx=[bp(1200, 0.8), fade(0.08, 0.15)])], dur=1.5)
+r("chispas_cable", [sfx("forcefield", dur=1.3, seed=273, gain=0.35, fx=[fade(0.02, 0.2)]),
+                    sfx("zap", dur=0.18, freq=50, at=0.05), sfx("zap", dur=0.1, freq=60, at=0.5, gain=0.7), sfx("zap", dur=0.22, freq=50, at=0.85),
+                    sfx("click", tone=6000, at=0.08, gain=0.5), sfx("click", tone=5000, at=0.55, gain=0.4), sfx("click", tone=7000, at=0.9, gain=0.5)], dur=1.3)
+r("estructura_cruje", [sfx("creak", dur=2.2, pitch=0.22, seed=274), sfx("creak", dur=1.4, pitch=0.4, seed=275, at=0.6, gain=0.5),
+                       sfx("thunder", dur=2.4, gain=0.4, fx=[lp(200)]), sfx("hit", dur=0.25, tone=70, crunch=0.8, at=1.55, gain=0.4),
+                       drum("rainstick", dur=0.8, density=90, seed=276, at=1.6, gain=0.3, fx=[lp(3000)])], dur=2.4)
+_rot = [0.0, 0.32, 0.6, 0.84, 1.05, 1.23, 1.39, 1.53, 1.66, 1.78, 1.9, 2.02]          # los rodillos cogen velocidad
+r("rotativa", [drum("kick", tune=58, decay=0.12, at=t, gain=0.8) for t in _rot] + [sfx("click", tone=3500, at=t + 0.06, gain=0.35) for t in _rot]
+  + [sfx("noise", dur=2.0, color="pink", at=0.2, gain=0.25, fx=[bp(3500, 0.7), fade(1.2, 0.1)]), sfx("paper", action="turn", seed=277, at=2.2)], dur=2.6)
+
 # ================================================================== colas recortadas
 # El eco y la reverberación alargan algunos sonidos mucho más que el original del juego: se cortan donde la cola baja
 # de este nivel (dB), para que duren lo que deben y no se pisen al repetirse.

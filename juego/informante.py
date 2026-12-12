@@ -229,7 +229,7 @@ class Informante(Subsistema):
             e["pub"] = int(e["pub"]) + 1
             e["rep"] = max(0.0, num(e["rep"], 100) - num(c.get("baja"), 35))
             st.publicadas += 1
-            p.son("notificacion", cat="interfaz", vol=0.6)
+            p.son("rotativa", cat="interfaz", vol=0.6)
             texto = [_rellenar(AJ.frase("frases_publicado"), titular=x.get("t", ""))]
             if e["rep"] <= 0:
                 e["caido"] = True
