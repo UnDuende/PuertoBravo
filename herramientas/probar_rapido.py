@@ -292,6 +292,15 @@ def clasificar(res, completo):
         res.fallidas.append((nombre, f"no terminó bien (código {res.codigo})", cola))
 
 
+CIERRE_INESTABLE = (3221225477, -1073741819)      # 0xC0000005 al salir, sin signo y con signo
+
+
+def cierre_inestable(res):
+    """¿Pasaron todas sus pruebas y solo falló el cierre del proceso, con un acceso indebido a memoria?"""
+    return (res.codigo in CIERRE_INESTABLE and not res.colgada and res.pasadas > 0
+            and len(res.fallidas) == 1 and "se cerró con el código" in res.fallidas[0][1])
+
+
 def ejecutar(trabajo, ident, carpeta, extra, k_expr, tb):
     _, archivo, sueltos, trozo = trabajo
     res = Resultado(archivo, trozo)
@@ -388,6 +397,11 @@ def main(argv=None):
             except queue.Empty:
                 return
             r = ejecutar(t, ident, carpeta, extra, args.k, args.tb)
+            if cierre_inestable(r):
+                # todas sus pruebas pasaron y el proceso se cayó justo al cerrarse (un acceso indebido a memoria al salir,
+                # de las librerías de sonido o de ventanas, que pasa a ratos en Windows con mucha carga): se repite una vez
+                # y, si vuelve a caerse, cuenta como fallo, como siempre
+                r = ejecutar(t, ident, carpeta, extra, args.k, args.tb)
             with cerrojo:
                 resultados.append(r)
                 hechos[0] += 1
