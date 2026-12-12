@@ -206,7 +206,7 @@ class TratosHampa(Subsistema):
             return
         g = self.grado("topo")
         f = AJ("desconfiada_pct") / 100.0 if g == "desconfiada" else AJ("confiada_pct") / 100.0 if g == "confiada" else 1.0
-        t["sospecha"] = round(min(100.0, float(t.get("sospecha", 0)) + AJ(k) * f), 1)
+        t["sospecha"] = round(min(100.0, float(t.get("sospecha", 0)) + AJ(k) * f * self.p.sis.estilos.factor("topo_sospecha")), 1)      # de anticorrupción, tu unidad mira más (estilos.py)
         t["usos"] = int(t.get("usos", 0)) + 1
 
     def captar_topo(self, azar=_AZAR):
@@ -687,7 +687,7 @@ class TratosHampa(Subsistema):
         pct = AJ("golpe_fuerza_pct" if modo == "fuerza" else "golpe_sigilo_pct") + AJ("golpe_por_miembro") * self._miembros()
         if self.topo_util():
             pct += AJ("golpe_topo_pct")
-        return max(0.0, min(95.0, pct))
+        return max(0.0, min(95.0, pct + self.p.sis.estilos.suma("golpe_policia")))      # golpe y fuga (estilos.py)
 
     def asaltar(self, modo, azar=_AZAR):
         p, st = self.p, self.st()
@@ -730,7 +730,7 @@ class TratosHampa(Subsistema):
         if motivo:
             return motivo
         c = self._causa()
-        pct = max(0.0, min(95.0, AJ("furgon_pct") + AJ("golpe_por_miembro") * self._miembros()))
+        pct = max(0.0, min(95.0, AJ("furgon_pct") + AJ("golpe_por_miembro") * self._miembros() + p.sis.estilos.suma("golpe_policia")))
         p.pasar_horas(AJ("golpe_horas"))
         p.son("furgon_traslado", cat="interfaz", vol=0.6)
         self._stat("furgones")

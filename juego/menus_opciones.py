@@ -18,7 +18,7 @@ from . import opciones_propias      # las opciones de juego propias de cada part
 from . import suenos_noche, tiempo_real, voluntad      # los sueños al dormir, el tiempo real y las sustancias que quitan la voluntad
 from . import marli      # Marli, la curandera de Fuentefría, y su historia
 from . import vida_honrada      # la Oficina de Empleo, las licitaciones, lo que se oye trabajando y el puesto del mercado
-from . import vida_civica      # los rescates graves, los juicios orales y el informante del periódico
+from . import vida_civica, estilos      # los rescates graves, los juicios orales y el informante del periódico; los estilos de juego
 from .config import OPCIONES
 from .menus import Menu, Opcion
 
@@ -1268,6 +1268,7 @@ def opciones(app, abrir=True, construir=False):
             *carnes.opciones(lista_p),                   # el carné de moto, el de coche y la licencia de armas (issue 141)
             *oficios_jugados.opciones(si_no),            # enfermero, médico, abogado, periodista... jugados (issue 141)
             *vida_civica.opciones(lista_p, si_no, D),    # rescates graves, juicios orales e informante del periódico
+            *estilos.opciones(lista_p, si_no, D),        # los estilos de juego: tu banda, la vida honrada y la policía
             *deportes.opciones(si_no),                   # fútbol, surf y caballo (issue 141)
             *metas.opciones(lista_p),                    # metas de vida y resumen (issue 141)
             *alquileres.opciones(si_no),                 # coche, bici, scooter y moto de agua de alquiler (issue 141)

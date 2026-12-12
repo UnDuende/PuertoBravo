@@ -332,7 +332,7 @@ class JuiciosOrales(Subsistema):
     # ------------------------------------------------------------------ la carrera
     def experiencia(self):
         """Juicios ganados más las jornadas bien hechas de abogado en la comisaría (oficios_jugados.py)."""
-        n = int(self.st.ganados)
+        n = int(int(self.st.ganados) * self.p.sis.estilos.factor("juicio_experiencia"))      # con la ley como estilo, cuenta más (estilos.py)
         o = oficios_jugados.oficio("abogado")
         if o is not None:
             n += int(self.p.sis.oficios.registro(o).get("bien", 0))
@@ -344,6 +344,8 @@ class JuiciosOrales(Subsistema):
 
     def motivo(self, r):
         p = self.p
+        if p.sis.estilos.motivo_juicio():                        # inhabilitado por un soborno que salió a la luz (estilos.py)
+            return p.sis.estilos.motivo_juicio()
         titulos = [t for t in (r.get("requisito_titulos") or []) if t]
         if titulos and not set(p.hon_titulos()) & set(titulos):
             return AJ.frase("frases_requisito_titulo", rol=self.nombre_rol(r), lista=", ".join(p.hon_titulo_nombre(t) for t in titulos[:4]))
@@ -435,6 +437,7 @@ class JuiciosOrales(Subsistema):
         v = Vista(self, caso, rol)
         self.ultima = v
         v.abrir()
+        self.p.sis.estilos.al_empezar_vista(v)                   # con la ley como estilo, a veces alguien quiere que pierdas (estilos.py)
         return v
 
     # ------------------------------------------------------------------ el final
@@ -497,9 +500,11 @@ class JuiciosOrales(Subsistema):
                 p.dar_dinero(paga, tr("Una vista oral"))
                 texto.append(AJ.frase("frases_paga", euros=euros(paga)))
         p.pasar_horas(AJ("horas"))
-        p.app.decir(_may(" ".join(texto)), True)
         if prestigio:
-            p.cambiar_ciudadania(prestigio)
+            texto.append(p.sis.estilos.nota("juicio_prestigio").strip())
+        p.app.decir(_may(" ".join(x for x in texto if x)), True)
+        if prestigio:
+            p.cambiar_ciudadania(prestigio * p.sis.estilos.factor("juicio_prestigio"))      # la ley como estilo: se gana y se pierde más (estilos.py)
         if animo:
             p.cambiar_animo(animo)
         return ganado
@@ -507,7 +512,7 @@ class JuiciosOrales(Subsistema):
     def paga(self, rol, ganado):
         r = next((x for x in self.roles() if x["id"] == rol), {})
         base = num(r.get("paga"), 0) * (1 + AJ("categoria_pct") / 100.0 * (self.categoria() - 1))
-        return int(base if ganado else base * AJ("perder_pct") / 100.0)
+        return int((base if ganado else base * AJ("perder_pct") / 100.0) * self.p.sis.estilos.factor("juicio_paga"))
 
     def _pesar(self, quien, dias):
         self.st.peso = max(int(self.st.peso), int(dias))

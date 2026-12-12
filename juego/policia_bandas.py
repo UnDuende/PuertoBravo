@@ -266,13 +266,13 @@ class PoliciaBandas:
         if l is None:
             return False
         pasos = [{"tipo": "ir", "lugar": l.id, "texto": _frase("frases_infiltrar", rng, lugar=l.nombre, banda=n)}]
-        if rng.random() * 100 < AJ("descubierto_pct") and AJ.entero("descubierto_n") > 0:
+        if rng.random() * 100 < AJ("descubierto_pct") * self.sis.estilos.factor("descubierto") and AJ.entero("descubierto_n") > 0:
             pasos.append({"tipo": "eliminar", "lugar": l.id, "ya": True, "texto": _frase("frases_descubierto", rng, banda=n),
                           "enemigos": self._pb_enemigos(n, AJ.entero("descubierto_n"), rng=rng)})
 
         def hecho():
             b = self.pb_banda(n)
-            b["intel"] = min(100.0, float(b["intel"]) + AJ("infiltrar_intel"))
+            b["intel"] = min(100.0, float(b["intel"]) + AJ("infiltrar_intel") * self.sis.estilos.factor("intel"))      # tu especialidad (estilos.py)
             self.decir(_frase("frases_infiltrar_ok", banda=n, intel=int(b["intel"])))
             self._pb_paga("infiltrar", n)
         self._pb_empezar(n, "infiltrar", tr("Infiltrarte en {banda}").format(banda=n), pasos, hecho)
@@ -296,7 +296,7 @@ class PoliciaBandas:
 
         def hecho():
             b = self.pb_banda(n)
-            b["presion"] = min(100.0, float(b["presion"]) + AJ("redada_presion"))
+            b["presion"] = min(100.0, float(b["presion"]) + AJ("redada_presion") * self.sis.estilos.factor("redada_presion"))
             self.cambiar_rep_banda(n, -AJ("redada_rep"), hablar=False)
             self._pb_debilitar(n, AJ("redada_fuerza"))
             self.decir(_frase("frases_redada_ok", banda=n, lugar=l.nombre, presion=int(b["presion"])))
@@ -422,7 +422,7 @@ class PoliciaBandas:
         c = d["corrupto"]
         if not c:
             return ""
-        prob = AJ("corrupto_pruebas_ok") if c.get("estado") == "pruebas" else AJ("corrupto_denuncia_ok")
+        prob = (AJ("corrupto_pruebas_ok") if c.get("estado") == "pruebas" else AJ("corrupto_denuncia_ok")) + self.sis.estilos.suma("corrupto_denuncia")
         if rng.random() * 100 < prob:
             d["corrupto"] = None
             paga = AJ.entero("corrupto_paga")
@@ -579,7 +579,7 @@ class PoliciaBandas:
             self.pb_represalia("ascenso", n, rng)
         d["rango"] = r
         f = _factor(nivel_sobornos(self))
-        if f > 0 and not d["soborno"] and r >= AJ.entero("soborno_rango") and self.pb_bandas() and rng.random() * 100 < AJ("soborno_pct") * f:
+        if f > 0 and not d["soborno"] and r >= AJ.entero("soborno_rango") and self.pb_bandas() and rng.random() * 100 < AJ("soborno_pct") * f * self.sis.estilos.factor("sobornos_policia"):
             cands = [n for n in self.pb_bandas() if not self.pb_desarticulada(n)]
             if cands:
                 n = max(cands, key=lambda x: (float(self.pb_banda(x)["presion"]), rng.random()))
@@ -588,7 +588,7 @@ class PoliciaBandas:
                 self.son("movil", cat="interfaz", vol=0.6)
                 self.decir(_frase("frases_soborno", rng, banda=n, euros=euros))
         c = d["corrupto"]
-        if f > 0 and not c and r >= AJ.entero("corrupto_rango") and rng.random() * 100 < AJ("corrupto_pct") * f:
+        if f > 0 and not c and r >= AJ.entero("corrupto_rango") and rng.random() * 100 < AJ("corrupto_pct") * f * self.sis.estilos.factor("corrupto_policia"):
             cands = [n for n in self.pb_bandas() if not self.pb_desarticulada(n)]
             if cands:
                 d["corrupto"] = {"nombre": rng.choice(AJ.lista("companeros") or [tr("un compañero")]), "banda": rng.choice(cands), "estado": "sospecha"}

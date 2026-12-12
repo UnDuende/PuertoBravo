@@ -177,7 +177,8 @@ class ProteccionBarrios:
             return 1.0
         cerrados = int((self.prot()["barrios"].get(bid) or {}).get("cerrados", 0) or 0)
         return (self.prot_pct(bid) / 100.0 * max(0.0, 1.0 - cerrados * AJ("cierre_pct") / 100.0)
-                * self.sis.proteccion_vecinos.factor(bid))      # con la prensa hablando de lo que cobras, se vende menos
+                * self.sis.proteccion_vecinos.factor(bid)       # con la prensa hablando de lo que cobras, se vende menos
+                * self.sis.estilos.factor("proteccion_dinero"))  # y lo que cambia el estilo de tu banda (estilos.py)
 
     def prot_tributo(self, bid):
         """Lo que te paga ese barrio cada medianoche."""
@@ -263,8 +264,9 @@ class ProteccionBarrios:
             if azar.random() * 100 < n["denuncia"] * k:
                 avisos.append(self._prot_denuncia(bid, barrio, azar))
             avisos += self.sis.proteccion_vecinos.al_dia_barrio(bid, barrio, n, k, azar)      # la prensa, o la ayuda de los vecinos
+            avisos += self.sis.estilos.al_dia_barrio(bid, barrio, st, azar)                  # el código y los comerciantes hartos (estilos.py)
             # otra banda se alía con los vecinos
-            if lealtad < AJ("alianza_lealtad") and azar.random() * 100 < n["alianza"] * k:
+            if lealtad < AJ("alianza_lealtad") and azar.random() * 100 < n["alianza"] * k * self.sis.estilos.factor("alianza_barrio"):
                 t = self._prot_alianza(bid, barrio, azar)
                 if t:
                     avisos.append(t)

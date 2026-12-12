@@ -117,11 +117,11 @@ class PuestoMercado(Subsistema):
         if st.banco >= AJ("umbral_clientes"):
             f += AJ("clientes_pct") / 100.0
             partes.append(AJ.frase("frases_clientes", quien=self.quien("banco")))
-        venta = int(AJ.entre("venta_min", "venta_max", rng) * f)
+        venta = int(AJ.entre("venta_min", "venta_max", rng) * f * p.sis.estilos.factor("venta_puesto"))      # tu estilo de vida honrada (estilos.py)
         st.ventas += venta
         st.dias += 1
         p.dar_dinero(venta)
-        texto = " ".join([AJ.frase("frases_trabajas", horas=horas, lugar=l.nombre, euros=euros(venta))] + partes)
+        texto = " ".join([AJ.frase("frases_trabajas", horas=horas, lugar=l.nombre, euros=euros(venta))] + partes) + p.sis.estilos.nota("venta_puesto")
         if self.puede_equipo() and st.dia_candidatos < 0:
             texto += " " + AJ.frase("frases_jovenes", quien=self.quien("banco"))
             st.dia_candidatos = -2                               # ya avisado; los candidatos salen al pedirlos
@@ -142,7 +142,8 @@ class PuestoMercado(Subsistema):
         horas = AJ.entero("ayudar_horas")
         st.ayudas[quien] = p.dia
         p.pasar_horas(horas)
-        setattr(st, quien, min(100.0, float(getattr(st, quien)) + AJ("confianza_ayuda")))
+        setattr(st, quien, min(100.0, float(getattr(st, quien)) + AJ("confianza_ayuda") * p.sis.estilos.factor("confianza_ayuda")))
+        p.sis.estilos.al_ayudar()                                # la comunidad lo ve (estilos.py)
         if quien == "banco":
             p.cambiar_ciudadania(AJ("prestigio_banco"))
         p.son("jornada", cat="interfaz")

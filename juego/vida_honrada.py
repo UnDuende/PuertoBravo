@@ -79,6 +79,7 @@ def opciones_movil(p, Opcion_):
             out = []
             for x in partes:
                 out += x.opciones_movil()
+            out += p.sis.estilos.opciones_honrada(Opcion)        # tu estilo de vida honrada (estilos.py)
             return out + [Opcion(tr("Volver"), lambda: app.cerrar(m), ayuda=tr("Vuelve al móvil."))]
         m = Menu(app, tr("Vida honrada"), ops)
         app.abrir(m)

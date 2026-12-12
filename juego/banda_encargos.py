@@ -285,6 +285,7 @@ class BandaEncargos(Subsistema):
             st.exp[sid] = self.exp(f) + int(e["exp"])
             st.hechos = int(st.hechos or 0) + 1
             n = azar.randint(*sorted((int(e["euros_min"]), int(e["euros_max"]))))
+            n = int(round(n * p.sis.estilos.factor("encargo_" + e["id"])))      # lo que cambia el estilo de tu banda (estilos.py)
             p.bp()["caja"] += n
             if not e["fachada"] and hasattr(p, "hon_negro"):
                 p.hon_negro(n)                                   # dinero negro, salvo el de un trabajo de fachada
@@ -298,7 +299,7 @@ class BandaEncargos(Subsistema):
             p.bp_merito(f, AJ.entero("merito"))
             p.son("banda_caja", cat="interfaz", vol=0.6)
             clave = "frases_exito_rival" if e["rival"] and arg else "frases_exito_fachada" if e["fachada"] else "frases_exito"
-            return AJ.frase(clave, azar, euros=euros(n), **kw)
+            return AJ.frase(clave, azar, euros=euros(n), **kw) + p.sis.estilos.nota("encargo_" + e["id"]) + p.sis.estilos.al_encargo(e, True)
         st.exp[sid] = self.exp(f) + AJ.entero("exp_fallo")      # también se aprende de lo que sale mal
         k = self.riesgo() * (1.0 + falta / max(1.0, (e["dificultad"] - 1) * AJ("exp_por_dificultad")))
         if int(self.j.proteccion_vecinos.avisado or -1) >= _minuto(p):

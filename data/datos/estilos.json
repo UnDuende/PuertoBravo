@@ -1,0 +1,718 @@
+{
+  "ajuste_estilos": [
+    {
+      "id": "general",
+      "suaves_pct": 50,
+      "marcados_pct": 150,
+      "cambio_dias": 7,
+      "banda_cambio_euros": 2000,
+      "banda_cambio_lealtad": 8,
+      "policia_rango": 1,
+      "codigo_pct_max": 45,
+      "codigo_paciencia": 4,
+      "codigo_impaciencia": 2,
+      "codigo_roto_lealtad": 10,
+      "codigo_roto_barrio": 10,
+      "codigo_roto_dias": 5,
+      "codigo_roto_fama": 3,
+      "hartazgo_max": 6,
+      "hartazgo_caro": 40,
+      "hartazgo_sin_cargo": 1,
+      "hartazgo_baja": 1,
+      "cargo_lealtad": 1,
+      "hartazgo_busqueda": 1,
+      "perdido_lealtad": 6,
+      "red_precio": 1500,
+      "red_dias": 7,
+      "red_reten_pct": 50,
+      "delata_pct": 6,
+      "delata_red_pct": 30,
+      "delata_cajas_pct": 50,
+      "escondite_dia": 150,
+      "escondite_lealtad": 3,
+      "fallo_lealtad": 8,
+      "desarma_pct": 35,
+      "desarma_max": 2,
+      "amano_pct": 30,
+      "amano_precio_pct": 8,
+      "amano_puntos": 25,
+      "luz_pct": 8,
+      "luz_dias": 30,
+      "luz_empresa_prestigio": 20,
+      "luz_periodista_prestigio": 25,
+      "luz_juicio_prestigio": 30,
+      "inhabilitado_dias": 30,
+      "rechazo_prestigio": 2,
+      "comunidad_dias": 3,
+      "comunidad_enfria": 6,
+      "comunidad_ayuda": 10,
+      "comunidad_minimo": 25,
+      "comunidad_esconde": 40,
+      "esconde_pct": 30,
+      "esconde_cada": 90,
+      "peticion_pct": 35,
+      "peticion_horas": 2,
+      "peticion_prestigio": 1,
+      "amenaza_pct": 35,
+      "amenaza_animo": 6,
+      "soborno_prensa_pct": 30,
+      "soborno_prensa_euros": 3000,
+      "soborno_prensa_rep": 30,
+      "soborno_juicio_pct": 25,
+      "soborno_juicio_euros": 2500,
+      "merito_vivo": 0.5,
+      "denuncia_merito": 2,
+      "denuncia_ciudadania": 2,
+      "revisar_horas": 3,
+      "revisar_prueba_pct": 45,
+      "revisar_intel": 15,
+      "revisar_merito": 0.5,
+      "trabas_pct": 40,
+      "trabas_dias": 3,
+      "trabas_animo": 5,
+      "poderoso_rep": 60,
+      "topo_sospecha": 10,
+      "jefe_refuerzos": 3,
+      "jefe_patrullas": 2,
+      "jefe_robo_pct": 50,
+      "jefe_sube": 6,
+      "jefe_sube_banda": 4,
+      "jefe_baja": 10,
+      "jefe_inicial": 30,
+      "jefe_umbral": 55,
+      "jefe_presion_dias": 3,
+      "jefe_paga": 120,
+      "jefe_presion_banda": 6,
+      "jefe_tranquilo": 15,
+      "fuente_dias": 3,
+      "fuente_robo_pct": 60,
+      "nombre_banda": [
+        "tu banda"
+      ],
+      "nombre_honrada": [
+        "la vida honrada"
+      ],
+      "nombre_policia": [
+        "la policía"
+      ],
+      "frases_elegir": [
+        "Desde hoy, el estilo de {camino} es: {nombre}. {ventajas}"
+      ],
+      "frases_cambiar_banda": [
+        "Cambias el estilo de la banda a {nombre}. Cuesta {euros} reorganizarlo todo, y a los tuyos no les gusta: pierden confianza."
+      ],
+      "frases_dejar": [
+        "Dejas el estilo de {camino}: vuelves a hacer las cosas como siempre."
+      ],
+      "frases_espera": [
+        "Acabas de cambiar de estilo. Hasta el día {dia} no se puede volver a cambiar."
+      ],
+      "frases_aviso_banda": [
+        "Ya tienes banda. Puedes darle un estilo: con código, control territorial, contrabando o golpes. En el móvil, Territorios, Tu banda, Tu estilo de banda."
+      ],
+      "frases_impaciencia": [
+        "Los tuyos se impacientan: con el código no se gana lo que se ganaba, y hace días que no les das un trabajo grande contra otra banda."
+      ],
+      "frases_rival_hecho": [
+        "Un golpe a otra banda: los tuyos recuerdan por qué tienen código."
+      ],
+      "frases_codigo_roto": [
+        "Se ha roto el código: {motivo}. Los tuyos te miran distinto, y el barrio deja de protegerte unos días."
+      ],
+      "motivo_civil": [
+        "has atacado a gente de la calle"
+      ],
+      "motivo_cobro": [
+        "cobras a los puestos pequeños de {barrio}"
+      ],
+      "frases_codigo_vuelve": [
+        "El barrio vuelve a fiarse de ti: tu banda tiene código otra vez."
+      ],
+      "frases_hartazgo_cierra": [
+        "Los comerciantes de {barrio} están hartos de pagar sin que nadie los proteja: uno baja la persiana para siempre."
+      ],
+      "frases_hartazgo_policia": [
+        "Un comerciante de {barrio}, harto, ha hablado con la policía. Ya saben quién cobra allí."
+      ],
+      "frases_hartazgo_prensa": [
+        "Los comerciantes de {barrio} cuentan en el periódico lo que pagan y lo poco que se les protege."
+      ],
+      "frases_hartazgo_periodista": [
+        "La denuncia de los comerciantes de {barrio} llega a tu mesa de la redacción: es contra tu banda. La guardas en un cajón, y te pesa."
+      ],
+      "frases_cargamento_perdido": [
+        "Se ha perdido un cargamento: los tuyos, que viven de las rutas, pierden confianza en ti."
+      ],
+      "frases_red_pagada": [
+        "Pagas la red: sobornos, rutas alternas y gente de confianza, hasta el día {dia}. Menos retenes y nadie se va de la lengua."
+      ],
+      "frases_delata": [
+        "Un contacto de las rutas se ha ido de la lengua: la policía se lleva {n} cajas de tu almacén y los tuyos desconfían."
+      ],
+      "frases_sin_escondite": [
+        "No llega para el escondite: los tuyos duermen donde pueden y se les acaba la paciencia."
+      ],
+      "frases_escondite_enfria": [
+        "Tras el golpe os metéis en el escondite y dejáis pasar unas horas: la búsqueda baja."
+      ],
+      "frases_desarma": [
+        "El golpe ha salido mal y la banda se desarma: {lista} se van."
+      ],
+      "frases_amano_oferta": [
+        "Alguien de la mesa del concurso {concurso} te llama: por {euros} tu oferta saldría mejor parada. Lo decides en el móvil, en Tu estilo."
+      ],
+      "frases_amano_si": [
+        "Pagas {euros} por debajo de la mesa. Tu oferta para {concurso} tiene padrino."
+      ],
+      "frases_amano_no": [
+        "Cuelgas. Tu empresa gana lo que gana limpiamente."
+      ],
+      "frases_luz_empresa": [
+        "Ha salido a la luz: pagaste para amañar un concurso. Tu nombre de empresario queda por los suelos."
+      ],
+      "frases_peticion": [
+        "Dos personas te piden ayuda hoy y no llegas a las dos: {a}, o {b}. Lo decides en el móvil, en Tu estilo."
+      ],
+      "peticiones": [
+        "una vecina mayor que no puede subir la compra",
+        "el comedor social, que necesita manos para repartir",
+        "un chaval al que le cuesta el colegio",
+        "una familia a la que van a desahuciar y no sabe qué papeles mover",
+        "el club del barrio, que se queda sin entrenador",
+        "un señor que se ha quedado solo y necesita compañía"
+      ],
+      "frases_ayudas": [
+        "Echas una mano a {quien}. La gente lo ve, y lo cuenta."
+      ],
+      "frases_sin_ayuda": [
+        "Nadie se ha ocupado de {quien}. En el barrio se nota."
+      ],
+      "frases_comunidad_fria": [
+        "Hace días que nadie te ve echar una mano: la comunidad deja de contar contigo."
+      ],
+      "frases_comunidad_vuelve": [
+        "La comunidad vuelve a contar contigo."
+      ],
+      "frases_comunidad_esconde": [
+        "Una vecina a la que ayudaste te abre la puerta y la cierra detrás de ti: la policía pasa de largo. Eres de los que ayudan."
+      ],
+      "frases_amenaza": [
+        "Una llamada de número oculto: «Deja de meter la nariz donde no te llaman». Es por lo de {nombre}."
+      ],
+      "frases_soborno_prensa": [
+        "Alguien de parte de {nombre} te ofrece {euros} por olvidar lo que llevas. Lo decides en el móvil, en Tu estilo."
+      ],
+      "frases_soborno_prensa_si": [
+        "Aceptas el dinero de {nombre}. El expediente se queda en un cajón."
+      ],
+      "frases_soborno_prensa_no": [
+        "Le dices que no. Lo de {nombre} sale igual, y la redacción lo sabe."
+      ],
+      "frases_luz_periodista": [
+        "Ha salido a la luz que aceptaste dinero de {nombre} para callar. Nadie se fía ya de lo que destapas."
+      ],
+      "frases_soborno_juicio": [
+        "Antes de entrar, alguien te deja un sobre con {euros}: quieren que pierdas este caso. ¿Qué haces?"
+      ],
+      "frases_soborno_juicio_si": [
+        "Te guardas el sobre. En la sala no te esfuerzas: el caso se pierde."
+      ],
+      "frases_soborno_juicio_no": [
+        "Devuelves el sobre sin abrirlo y entras en la sala con la cabeza alta."
+      ],
+      "frases_luz_juicio": [
+        "Ha salido a la luz que perdiste un juicio a cambio de dinero. Te inhabilitan para la sala hasta el día {dia}, y queda en tus antecedentes."
+      ],
+      "frases_inhabilitado": [
+        "Estás inhabilitad[o|a] para trabajar en la sala hasta el día {dia}."
+      ],
+      "frases_denuncia_patrulla": [
+        "Otra denuncia que prospera: en la calle eres la cara de la policía, y te pasa factura en el ascenso."
+      ],
+      "frases_revisar_prueba": [
+        "Entre informes y grabaciones encuentras algo contra {nombre}."
+      ],
+      "frases_revisar_intel": [
+        "En los audios de las escuchas aparece gente de {banda}: sabes un poco más de cómo se mueven."
+      ],
+      "frases_revisar_nada": [
+        "Horas de informes y grabaciones, y nada que sirva."
+      ],
+      "frases_revisar_hoy": [
+        "Hoy ya has revisado informes y audios."
+      ],
+      "frases_trabas": [
+        "Has tocado a alguien con poder: te cambian de despacho, te pierden los expedientes y alguien te dice que tengas cuidado."
+      ],
+      "frases_topo_cerca": [
+        "Entre los audios hay una voz que conoces: la de tu propio contacto en la comisaría. Tu unidad tira del hilo."
+      ],
+      "frases_refuerzo": [
+        "Mandas refuerzos a {barrio}."
+      ],
+      "frases_quitar_refuerzo": [
+        "Retiras los refuerzos de {barrio}."
+      ],
+      "frases_refuerzos_max": [
+        "No tienes más agentes para reforzar: quita antes los de otro barrio."
+      ],
+      "frases_paga_mando": [
+        "El complemento de mando: {euros}."
+      ],
+      "frases_presion": [
+        "Te llaman de arriba: la delincuencia sube en tu zona y quieren resultados."
+      ],
+      "frases_desmotiva": [
+        "La plantilla protesta: patrullan calles tranquilas mientras otras arden. Hoy no hay complemento de mando."
+      ],
+      "frases_mando_quitado": [
+        "Los superiores pierden la paciencia: te quitan el mando de la zona."
+      ],
+      "frases_fuente_perdida": [
+        "Hace días que no pasas por {barrio}: los vecinos ya no te cuentan nada."
+      ],
+      "frases_fuente_vuelve": [
+        "Vuelves a {barrio} y la gente te saluda: te vuelven a contar lo que pasa."
+      ]
+    }
+  ],
+  "estilos": [
+    {
+      "id": "codigo",
+      "camino": "banda",
+      "nombre": "Con código",
+      "sonido": "fama",
+      "desc": "Una banda con normas: no se toca a la gente de la calle, no se cobra a los puestos pequeños y nadie se mete con las familias. Se roba a las bandas rivales, se asaltan los furgones de la recaudación sucia y se cobra a quien ya está en el juego sucio.",
+      "ventajas": "El barrio te protege: te avisa de los operativos, te pasa chivatazos y te esconde de la policía mucho más a menudo. Robar a otras bandas y asaltar furgones rinde más.",
+      "costes": "Se gana menos: la protección da menos y cobrar deudas a la gente corriente apenas compensa. Los tuyos se impacientan si pasan días sin un trabajo grande contra otra banda.",
+      "consecuencia": "Si atacas a alguien de la calle o cobras a los puestos pequeños (más que contratos voluntarios), el código se rompe: los tuyos pierden confianza, tus barrios te quieren menos, pierdes fama y durante unos días el barrio deja de protegerte.",
+      "cruces": "Con el trabajo comunitario en la vida honrada, el barrio te protege por los dos lados: los vecinos de tus barrios y la gente a la que ayudas.",
+      "efectos": [
+        {
+          "clave": "ayuda_barrio",
+          "valor": 1.8,
+          "ventaja": true,
+          "frase": "Te ayudan porque tu banda tiene código."
+        },
+        {
+          "clave": "esconde_barrio",
+          "valor": 1.7,
+          "ventaja": true,
+          "frase": "El barrio te esconde: tu banda tiene código."
+        },
+        {
+          "clave": "encargo_rival",
+          "valor": 1.35,
+          "ventaja": true,
+          "frase": "Robar a otra banda es lo vuestro: el código lo permite."
+        },
+        {
+          "clave": "encargo_furgon",
+          "valor": 1.2,
+          "ventaja": true,
+          "frase": "Era dinero sucio: el código lo permite."
+        },
+        {
+          "clave": "proteccion_dinero",
+          "valor": 0.85,
+          "ventaja": false
+        },
+        {
+          "clave": "encargo_deuda",
+          "valor": 0.7,
+          "ventaja": false,
+          "frase": "Con código, apretar a la gente corriente apenas deja nada."
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "camino": "banda",
+      "nombre": "Control territorial",
+      "sonido": "banda_caja",
+      "desc": "La protección como un negocio: se cobra de forma organizada, con alguien de los tuyos a cargo de cada zona, y se protege de verdad el territorio.",
+      "ventajas": "Cada barrio paga más, cobrar deudas rinde más y es más difícil que otra banda se alíe con tus vecinos. Donde alguien de los tuyos cobra, vigila o defiende, el barrio te es cada día un poco más leal.",
+      "costes": "Hay que cuidar el territorio: un barrio sin nadie de los tuyos a cargo, o con la protección por encima de lo normal, va hartando a los comerciantes.",
+      "consecuencia": "Cuando los comerciantes se hartan, uno cierra, otro habla con la policía (te buscan y queda en tus antecedentes) o lo cuentan en la prensa y el barrio vende menos unos días.",
+      "cruces": "Si además investigas para el periódico, la denuncia de los comerciantes llega a tu propia mesa: la guardas en un cajón, pero te pesa y pierdes prestigio.",
+      "efectos": [
+        {
+          "clave": "proteccion_dinero",
+          "valor": 1.25,
+          "ventaja": true
+        },
+        {
+          "clave": "alianza_barrio",
+          "valor": 0.5,
+          "ventaja": true
+        },
+        {
+          "clave": "encargo_deuda",
+          "valor": 1.2,
+          "ventaja": true,
+          "frase": "Cobrar es lo vuestro: hay quien se encarga de cada zona."
+        }
+      ]
+    },
+    {
+      "id": "contrabando",
+      "camino": "banda",
+      "nombre": "Contrabando y logística",
+      "sonido": "carga_cajas",
+      "desc": "Menos peleas y más rutas: la banda vive de mover mercancía por la carretera, el mar y el aire.",
+      "ventajas": "Te pagan más por la mercancía escondida en el tráiler y por las cajas de tu almacén, salen menos retenes, los vuelos son más seguros, aduanas mira menos los coches que exportas y los recados y los almacenes rinden más.",
+      "costes": "Robar a otras bandas y los golpes rinden menos: no es lo vuestro. La red de sobornos, rutas alternas y gente de confianza se paga aparte.",
+      "consecuencia": "Si pierdes un cargamento (un retén que te revisa, un control, un vuelo que sale mal), los tuyos pierden confianza; y un contacto de las rutas puede irse de la lengua: la policía se lleva cajas de tu almacén. Con la red pagada, salen menos retenes y es más difícil que nadie hable.",
+      "cruces": "",
+      "efectos": [
+        {
+          "clave": "contrabando_paga",
+          "valor": 1.3,
+          "ventaja": true,
+          "frase": "La red paga bien: tu banda vive de las rutas."
+        },
+        {
+          "clave": "contrabando_venta",
+          "valor": 1.2,
+          "ventaja": true,
+          "frase": "Tus compradores de siempre pagan mejor: tu banda vive de las rutas."
+        },
+        {
+          "clave": "reten",
+          "valor": 0.75,
+          "ventaja": true
+        },
+        {
+          "clave": "riesgo_avion",
+          "valor": 0.75,
+          "ventaja": true
+        },
+        {
+          "clave": "inspeccion",
+          "valor": 0.8,
+          "ventaja": true
+        },
+        {
+          "clave": "encargo_recado",
+          "valor": 1.3,
+          "ventaja": true
+        },
+        {
+          "clave": "encargo_almacen",
+          "valor": 1.2,
+          "ventaja": true
+        },
+        {
+          "clave": "encargo_rival",
+          "valor": 0.8,
+          "ventaja": false
+        },
+        {
+          "clave": "golpe_botin",
+          "valor": 0.85,
+          "ventaja": false
+        }
+      ]
+    },
+    {
+      "id": "golpe",
+      "camino": "banda",
+      "nombre": "Golpe y fuga",
+      "sonido": "alarma",
+      "desc": "Una banda pequeña y rápida: pocos, bien elegidos, y golpes grandes.",
+      "ventajas": "Más botín en los golpes preparados, más dinero en los furgones de recaudación y los almacenes, y más posibilidades en los golpes contra la policía (el almacén de pruebas y el furgón).",
+      "costes": "Cada golpe trae a la policía con un nivel más de búsqueda, la protección de los barrios rinde algo menos y el escondite de la banda se paga cada noche.",
+      "consecuencia": "Si un golpe sale mal, los tuyos pierden mucha confianza y la banda se puede desarmar: los menos leales se van. Sin el escondite pagado, se impacientan; pagado, tras un golpe bien hecho os escondéis y la búsqueda baja un nivel.",
+      "cruces": "",
+      "efectos": [
+        {
+          "clave": "golpe_botin",
+          "valor": 1.35,
+          "ventaja": true,
+          "frase": "El botín es grande: tu banda vive de los golpes."
+        },
+        {
+          "clave": "golpe_busqueda",
+          "valor": 1,
+          "ventaja": false
+        },
+        {
+          "clave": "golpe_policia",
+          "valor": 15,
+          "ventaja": true
+        },
+        {
+          "clave": "encargo_furgon",
+          "valor": 1.3,
+          "ventaja": true
+        },
+        {
+          "clave": "encargo_almacen",
+          "valor": 1.15,
+          "ventaja": true
+        },
+        {
+          "clave": "proteccion_dinero",
+          "valor": 0.9,
+          "ventaja": false
+        }
+      ]
+    },
+    {
+      "id": "empresario",
+      "camino": "honrada",
+      "nombre": "Comerciante y empresario",
+      "nombre_f": "Comerciante y empresaria",
+      "sonido": "caja",
+      "desc": "Tu empresa por delante: negocios bien llevados, plazos cumplidos y sueldos al día.",
+      "ventajas": "Tus negocios dan algo más cada noche, vendes algo más en el puesto del mercado y tus ofertas en los concursos puntúan más.",
+      "costes": "Un plazo roto en un contrato te cuesta más nombre de empresa. Y la tentación: a veces alguien de la mesa de un concurso te ofrece amañarlo.",
+      "consecuencia": "Si pagas por amañar un concurso, puede salir a la luz durante un mes: pierdes mucho prestigio, tus negocios pierden nombre y queda en tus antecedentes.",
+      "cruces": "Lo que oyes de taxista o de repartidor sigue sirviendo en los concursos, y una banda con contrabando puede esconder cajas en tus negocios.",
+      "efectos": [
+        {
+          "clave": "negocios",
+          "valor": 1.08,
+          "ventaja": true
+        },
+        {
+          "clave": "licitacion_puntos",
+          "valor": 10,
+          "ventaja": true
+        },
+        {
+          "clave": "venta_puesto",
+          "valor": 1.1,
+          "ventaja": true,
+          "frase": "Se nota que sabes vender."
+        },
+        {
+          "clave": "plazo_penal",
+          "valor": 1.5,
+          "ventaja": false
+        }
+      ]
+    },
+    {
+      "id": "comunitario",
+      "camino": "honrada",
+      "nombre": "Trabajo comunitario y servicios",
+      "sonido": "pareja",
+      "desc": "Echar una mano: el puesto del mercado, el banco de alimentos, las emergencias y la gente que lo necesita.",
+      "ventajas": "Ganas más confianza al ayudar en el mercado y en los rescates, los vecinos te avisan más a menudo, oyes más trabajando y, si te busca la policía, la gente a la que ayudaste te esconde.",
+      "costes": "Se gana menos dinero en el puesto. Y hay que elegir a quién ayudar: a veces dos personas te piden ayuda a la vez y solo llegas a una.",
+      "consecuencia": "Si pasan días sin que eches una mano, la comunidad se enfría; por debajo de cierto punto deja de contar contigo y pierdes las ventajas hasta que vuelvas a ayudar. Si no respondes a quien te pide ayuda, también se nota.",
+      "cruces": "Con una banda con código, el barrio te protege por los dos lados. Si eres policía comunitario, los vecinos de tu barrio tardan el doble en olvidarte.",
+      "efectos": [
+        {
+          "clave": "confianza_ayuda",
+          "valor": 1.5,
+          "ventaja": true
+        },
+        {
+          "clave": "confianza_barrio",
+          "valor": 1.5,
+          "ventaja": true
+        },
+        {
+          "clave": "avisos_vecinos",
+          "valor": 1.5,
+          "ventaja": true
+        },
+        {
+          "clave": "charla",
+          "valor": 1.3,
+          "ventaja": true
+        },
+        {
+          "clave": "venta_puesto",
+          "valor": 0.85,
+          "ventaja": false,
+          "frase": "Vendes algo menos: el puesto es para ayudar, no para hacerse rico."
+        }
+      ]
+    },
+    {
+      "id": "investigador",
+      "camino": "honrada",
+      "nombre": "Investigación y periodismo",
+      "sonido": "fp_sobre",
+      "desc": "Sacar la verdad: pruebas contra los corruptos, poco a poco, para tu contacto de la redacción del periódico.",
+      "ventajas": "Encuentras más pruebas en el archivo y en tus jornadas de oficio, y cada portada te da más prestigio.",
+      "costes": "Los corruptos te buscan: tras cada portada te amenazan más a menudo (el ánimo se resiente) y a veces intentan comprarte.",
+      "consecuencia": "Si aceptas el dinero de un corrupto, su expediente vuelve a cero; y si sale a la luz durante el mes siguiente, pierdes mucho prestigio: nadie se fía ya de lo que destapas.",
+      "cruces": "Si tu banda vive del control territorial, las denuncias de sus comerciantes llegan a tu mesa. De policía en anticorrupción, lo que revisas en la comisaría también llega a la redacción.",
+      "efectos": [
+        {
+          "clave": "buscar_pruebas",
+          "valor": 20,
+          "ventaja": true
+        },
+        {
+          "clave": "oficio_pruebas",
+          "valor": 15,
+          "ventaja": true
+        },
+        {
+          "clave": "prestigio_publicar",
+          "valor": 1.5,
+          "ventaja": true,
+          "frase": "La calle lo sabe: eres quien saca la verdad."
+        },
+        {
+          "clave": "represalia",
+          "valor": 1.5,
+          "ventaja": false
+        }
+      ]
+    },
+    {
+      "id": "legal",
+      "camino": "honrada",
+      "nombre": "La ley: juez, abogado o fiscal",
+      "sonido": "mazo_juez",
+      "desc": "Tu carrera en la sala: defender, acusar o juzgar, y sacar de la cárcel a quien no lo hizo.",
+      "ventajas": "Cobras más por cada vista, cada juicio ganado cuenta más para llegar a fiscal o a juez, y lo que haces bien en la sala te da más prestigio.",
+      "costes": "Lo que haces mal en la sala también pesa más: condenar a un inocente o soltar a un culpable te quita más prestigio. Y la tentación: a veces, antes de entrar, alguien te ofrece dinero para que pierdas.",
+      "consecuencia": "Aceptar un soborno para perder un caso puede salir a la luz durante un mes: te inhabilitan para la sala unos días, pierdes mucho prestigio y queda en tus antecedentes.",
+      "cruces": "Las contradicciones que destapas en la sala siguen dando pruebas a tu contacto de la redacción.",
+      "efectos": [
+        {
+          "clave": "juicio_paga",
+          "valor": 1.25,
+          "ventaja": true
+        },
+        {
+          "clave": "juicio_experiencia",
+          "valor": 1.5,
+          "ventaja": true
+        },
+        {
+          "clave": "juicio_prestigio",
+          "valor": 1.5,
+          "ventaja": true,
+          "frase": "En la sala ya te conocen: lo que haces pesa más."
+        }
+      ]
+    },
+    {
+      "id": "patrulla",
+      "camino": "policia",
+      "nombre": "Patrulla y respuesta",
+      "sonido": "sirena",
+      "rango_min": 1,
+      "desc": "En la calle, en los avisos: llegar el primero y traer a los detenidos vivos.",
+      "ventajas": "Cada detenido que traes vivo se paga más y cuenta para ascender: subes de rango más deprisa.",
+      "costes": "Más a la vista: más denuncias y chantajes tras los avisos (con la cámara corporal), y las bandas te ofrecen más sobornos.",
+      "consecuencia": "Cada denuncia que prospera te frena el ascenso y te quita aprecio en la calle.",
+      "cruces": "",
+      "efectos": [
+        {
+          "clave": "vivos_paga",
+          "valor": 1.6,
+          "ventaja": true,
+          "frase": "Traerlos vivos cuenta para tu ascenso."
+        },
+        {
+          "clave": "denuncias",
+          "valor": 1.5,
+          "ventaja": false
+        },
+        {
+          "clave": "sobornos_policia",
+          "valor": 1.5,
+          "ventaja": false
+        }
+      ]
+    },
+    {
+      "id": "investigacion",
+      "camino": "policia",
+      "nombre": "Investigación y anticorrupción",
+      "sonido": "sello_documentos",
+      "rango_min": 1,
+      "desc": "Informes, audios y expedientes: desmantelar redes sin disparar, también dentro de la policía.",
+      "ventajas": "En la comisaría revisas informes y audios: pruebas contra los corruptos para la redacción, información de las bandas y méritos para ascender. Sacas más información al infiltrarte, descubres antes a los compañeros corruptos y tus denuncias contra ellos prosperan más.",
+      "costes": "Si tocas a alguien con poder, te ponen trabas desde dentro: amenazas, expedientes que se pierden y el ascenso frenado.",
+      "consecuencia": "Las trabas llegan al revisar algo contra un corrupto poderoso. Y si tienes comprado a alguien en la comisaría, tu propia unidad tira del hilo: sospechan antes de tu infiltrado.",
+      "cruces": "Las pruebas que encuentras van a tu contacto del periódico. Con un infiltrado tuyo en la comisaría, tu unidad lo descubre antes.",
+      "efectos": [
+        {
+          "clave": "intel",
+          "valor": 1.5,
+          "ventaja": true
+        },
+        {
+          "clave": "corrupto_policia",
+          "valor": 2.0,
+          "ventaja": true
+        },
+        {
+          "clave": "corrupto_denuncia",
+          "valor": 25,
+          "ventaja": true
+        },
+        {
+          "clave": "topo_sospecha",
+          "valor": 1.5,
+          "ventaja": false
+        }
+      ]
+    },
+    {
+      "id": "jefe",
+      "camino": "policia",
+      "nombre": "Jefe de zona o comisario",
+      "nombre_f": "Jefa de zona o comisaria",
+      "sonido": "ascenso",
+      "rango_min": 4,
+      "desc": "Mandar: repartir a los agentes por los barrios de la ciudad y responder de la delincuencia.",
+      "ventajas": "En los barrios que refuerzas pasan más patrullas, se roban menos coches y baja la delincuencia; cada redada aprieta más a las bandas, y cobras un complemento de mando cada noche.",
+      "costes": "Donde no refuerzas, la delincuencia sube, y más donde manda una banda. Los agentes no llegan para todo.",
+      "consecuencia": "Si la delincuencia media pasa de la raya, los superiores presionan y baja tu aprecio; si sigue unos días, te quitan el mando. Reforzar calles tranquilas mientras otras arden desmotiva a la plantilla: ese día no hay complemento.",
+      "cruces": "Reforzar un barrio que tiene una banda la aprieta en la unidad contra las bandas.",
+      "efectos": [
+        {
+          "clave": "redada_presion",
+          "valor": 1.3,
+          "ventaja": true
+        }
+      ]
+    },
+    {
+      "id": "proximidad",
+      "camino": "policia",
+      "nombre": "Policía comunitario",
+      "nombre_f": "Policía comunitaria",
+      "sonido": "murmullo",
+      "rango_min": 1,
+      "desc": "El barrio como compañero: conocer a los vecinos, a los comerciantes y a la gente del mercado. Tu barrio es donde eliges serlo.",
+      "ventajas": "La gente te cuenta cosas: sacas más información al infiltrarte en una banda y te descubren menos, en tu barrio se roban menos coches y cada aviso resuelto te da más aprecio de los vecinos.",
+      "costes": "Menos reconocimiento: cada aviso cuenta menos para ascender.",
+      "consecuencia": "Si pasan días sin que pases por tu barrio, los vecinos dejan de contarte cosas y pierdes las ventajas hasta que vuelvas.",
+      "cruces": "Si los vecinos de tu barrio te conocen por un rescate, o haces trabajo comunitario en la vida honrada, tardan el doble en olvidarte.",
+      "efectos": [
+        {
+          "clave": "intel",
+          "valor": 1.3,
+          "ventaja": true
+        },
+        {
+          "clave": "descubierto",
+          "valor": 0.5,
+          "ventaja": true
+        },
+        {
+          "clave": "ciudadania_aviso",
+          "valor": 2.0,
+          "ventaja": true
+        },
+        {
+          "clave": "ascenso",
+          "valor": 0.8,
+          "ventaja": false
+        }
+      ]
+    }
+  ]
+}

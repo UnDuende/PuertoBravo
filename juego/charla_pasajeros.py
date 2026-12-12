@@ -41,7 +41,7 @@ def nivel(p):
 
 
 def _prob(p, k):
-    return min(100.0, AJ(k) * {"pocas": AJ("pocas_mult"), "muchas": AJ("muchas_mult")}.get(nivel(p), 1.0))
+    return min(100.0, AJ(k) * {"pocas": AJ("pocas_mult"), "muchas": AJ("muchas_mult")}.get(nivel(p), 1.0) * p.sis.estilos.factor("charla"))
 
 
 @registrar

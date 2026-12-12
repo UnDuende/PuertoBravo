@@ -487,6 +487,7 @@ class Emergencias(Subsistema):
             p.cm_suceso("rescate_heroico", n=n)                  # la calle lo cuenta (crimen_memoria.py)
             p.pe_apuntar("rescate_grave", que=e.titulo)          # y el periódico de mañana (periodico.py)
             self._confianza(e.barrio, AJ("confianza_salvado") * n)
+            p.sis.estilos.al_ayudar()                            # la comunidad lo ve (estilos.py)
         if e.perdidos and AJ("animo_perdido") > 0:
             p.cambiar_animo(-AJ("animo_perdido") * len(e.perdidos))
         if e.al_acabar:
@@ -500,7 +501,7 @@ class Emergencias(Subsistema):
         if not b or not b.get("id"):
             return
         r = self.st.barrios.setdefault(self._clave(b), {"nombre": b.get("nombre", ""), "confianza": 0.0, "saludo": -1, "aviso": -1})
-        r["confianza"] = max(0.0, min(AJ("confianza_max"), num(r.get("confianza"), 0) + n))
+        r["confianza"] = max(0.0, min(AJ("confianza_max"), num(r.get("confianza"), 0) + n * self.p.sis.estilos.factor("confianza_barrio")))
 
     def confianza_aqui(self):
         b = self.p.cm_barrio()
@@ -536,7 +537,7 @@ class Emergencias(Subsistema):
         for r in self.st.barrios.values():
             r["confianza"] = max(0.0, num(r.get("confianza"), 0) - AJ("olvido_dia"))
         candidatos = [r for r in self.st.barrios.values() if num(r.get("confianza"), 0) >= AJ("confianza_aviso") and r.get("aviso") != dia]
-        if not candidatos or random.uniform(0, 100) >= AJ("aviso_pct"):
+        if not candidatos or random.uniform(0, 100) >= AJ("aviso_pct") * p.sis.estilos.factor("avisos_vecinos"):
             return
         self.aviso_vecino(random.choice(candidatos))
 

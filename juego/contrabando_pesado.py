@@ -156,8 +156,9 @@ class ContrabandoPesado(Subsistema):
         """Un cargamento perdido: era también el dinero de la banda. Pierde la confianza en ti y te reclama una parte."""
         st = self.st
         st.perdidos = int(st.perdidos) + 1
+        tuyos = self.p.sis.estilos.al_cargamento_perdido()      # con el contrabando como estilo, los tuyos pierden confianza (estilos.py)
         if _cfg(self.p, "banda_confianza", True) is not True:
-            return ""
+            return tuyos.strip()
         menos = AJ("rep_perdida") + AJ("rep_perdida_mil") * valor / 1000.0
         self.p.cambiar_rep_banda(banda, -menos)
         deuda = int(round(valor * AJ("deuda_pct") / 100.0))
@@ -165,7 +166,7 @@ class ContrabandoPesado(Subsistema):
             st.deudas = dict(st.deudas or {})
             st.deudas[banda] = self.deuda(banda) + deuda
         self.p.son("mision_fallo", cat="interfaz")
-        return AJ.frase("frases_perdida", banda=banda, valor=euros(valor), deuda=euros(deuda))
+        return AJ.frase("frases_perdida", banda=banda, valor=euros(valor), deuda=euros(deuda)) + tuyos
 
     def saldar(self, banda):
         n = self.deuda(banda)
@@ -246,13 +247,13 @@ class ContrabandoPesado(Subsistema):
         p, st = self.p, self.st
         st.alijo = {}
         st.entregas = int(st.entregas) + 1
-        paga = int(a["paga"])
+        paga = int(round(int(a["paga"]) * p.sis.estilos.factor("contrabando_paga")))      # con el contrabando como estilo, más (estilos.py)
         p.hon_negro(paga)
         p.j.dinero += paga
         p.j.stats["dinero_ganado"] = p.j.stats.get("dinero_ganado", 0) + paga
         p.son("dinero", cat="interfaz")
         p.cambiar_rep_banda(a["banda"], AJ("rep_entrega"))
-        p.decir(AJ.frase("frases_entrega", destino=l.nombre, banda=a["banda"], euros=euros(paga)))
+        p.decir(AJ.frase("frases_entrega", destino=l.nombre, banda=a["banda"], euros=euros(paga)) + p.sis.estilos.nota("contrabando_paga"))
 
     def al_anular(self):
         """carretera.cancelar: sin encargo, la banda se lleva lo suyo, sin pérdidas."""
@@ -292,6 +293,7 @@ class ContrabandoPesado(Subsistema):
         if not self.alijo() or not C.es_trailer(self.j.veh) or not self.activo("contrabando_trailer") or self.rigor() == "sin" or not retenes(self.p.datos):
             return None
         pct = AJ("reten_pct") * {"blandos": AJ("blandos_reten_pct"), "duros": AJ("duros_reten_pct")}.get(self.rigor(), 100.0) / 100.0
+        pct *= self.p.sis.estilos.factor_reten()                 # el contrabando como estilo, y la red pagada (estilos.py)
         if azar.random() * 100 >= pct:
             return None
         return total * azar.uniform(0.25, 0.8)
@@ -399,7 +401,7 @@ class ContrabandoPesado(Subsistema):
         return {"normal": AJ.entero("avion_soborno"), "generoso": AJ.entero("avion_generoso")}.get(pago, 0)
 
     def riesgo_pista(self, pago):
-        return {"normal": AJ("avion_riesgo"), "generoso": AJ("avion_riesgo_generoso")}.get(pago, AJ("avion_riesgo_sin"))
+        return {"normal": AJ("avion_riesgo"), "generoso": AJ("avion_riesgo_generoso")}.get(pago, AJ("avion_riesgo_sin")) * self.p.sis.estilos.factor("riesgo_avion")
 
     def despegar(self, o, pago, azar=_AZAR):
         """Paga a los agentes de la pista y despega. Devuelve (estado, texto): «nuevo» si hay un agente que no conoces y

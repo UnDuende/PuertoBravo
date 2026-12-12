@@ -401,7 +401,7 @@ class Imperio:
         pct = AJ_EXP("inspeccion_base") + n * AJ_EXP("inspeccion_coche") + float(e.get("calor", 0.0)) * AJ_EXP("inspeccion_calor")
         if soborno:
             pct *= 1.0 - AJ_EXP("soborno_quita") / 100.0
-        return max(0.0, min(95.0, pct))
+        return max(0.0, min(95.0, pct * self.sis.estilos.factor("inspeccion")))
 
     def exp_valor_carga(self):
         e = self.exp()
@@ -529,7 +529,7 @@ class Imperio:
         k = min(int(n), int(c["cajas"]))
         if k <= 0:
             return 0, tr("No tienes cajas que vender.")
-        euros = int(k * float(c.get("valor", 0.0)) * self.con_mercado() / 100.0)
+        euros = int(k * float(c.get("valor", 0.0)) * self.con_mercado() / 100.0 * self.sis.estilos.factor("contrabando_venta"))
         c["cajas"] = int(c["cajas"]) - k
         if c["cajas"] <= 0:
             c["valor"] = 0.0
@@ -537,7 +537,7 @@ class Imperio:
         self.j.dinero += euros
         self.j.stats["dinero_ganado"] += euros
         self.son("dinero", cat="interfaz")
-        return euros, AJ_CON.frase("frases_venta", n=k, euros=euros) + " " + tr('Te quedan {n}.').format(n=c["cajas"])
+        return euros, AJ_CON.frase("frases_venta", n=k, euros=euros) + " " + tr('Te quedan {n}.').format(n=c["cajas"]) + self.sis.estilos.nota("contrabando_venta")
 
     # el viaje de vuelta: guardacostas en el mar, radar en el aire, controles en la carretera
     def _con_paso_carga(self):

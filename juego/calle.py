@@ -535,7 +535,7 @@ class Calle:
         if not self.patrullas_activas() or self.j.estrellas or self.transicion:
             return
         quiero = int(aj("patrullas_noche" if self.es_noche() else "patrullas")) + self.mc_patrullas()      # el verano, las fiestas y las noticias (mundo_cuenta.py)
-        quiero = PM.con_densidad(self.mundo, max(0, quiero + self.po_patrullas()))      # lo que ha decidido el ayuntamiento (politica.py) y la policía de aquí
+        quiero = PM.con_densidad(self.mundo, max(0, quiero + self.po_patrullas() + self.sis.estilos.patrullas_aqui()))      # y los barrios que refuerzas de comisario (estilos.py)      # lo que ha decidido el ayuntamiento (politica.py) y la policía de aquí
         if sum(1 for v in self.vehiculos if getattr(v, "ronda", False) and not v.muerto) >= quiero:
             return
         self._crear_patrulla(*self.pos(), ronda=True)

@@ -601,6 +601,8 @@ class Combate:
                 self.delito(3 if atropello else 4, tr("atropello") if atropello else tr("homicidio"))
                 caos.peaton_muere(self, p, atropello)            # la fama y la conciencia (caos.py)
                 self.decir(tr("Has atropellado a un peatón.") if atropello else tr('{nombre} cae al suelo.').format(nombre=(p.nombre)))
+                if not atropello:
+                    self.sis.estilos.al_civil()                  # con código, se rompe (estilos.py)
                 opina = self.sis.banda_viva.al_matar()           # a los tuyos que lo ven, les parece bien o mal (issue 139)
                 if opina:
                     self.decir(opina)
@@ -656,6 +658,8 @@ class Combate:
                 self.cm_suceso("agresion", p.x, p.y, victima=p)  # rumores y familia (crimen_memoria.py)
                 if not (self.es_agresor(p) and not getattr(p, "provocado", False)):      # 1.8.4, foro: devolverle el golpe a quien te ha pegado primero es defensa propia
                     self.delito(2, tr("agresión"))
+                    if not atropello:
+                        self.sis.estilos.al_civil()              # con código, se rompe (estilos.py)
             else:
                 self.rv_herido(p, atropello)                     # si sale vivo, puede volver como tu rival (rivales.py)
                 if not p.hostil:
