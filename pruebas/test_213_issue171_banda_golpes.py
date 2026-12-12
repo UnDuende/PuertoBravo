@@ -33,6 +33,12 @@ def ultimo(c, que="arsenal"):
             return m
 
 
+def hasta(c, cumple, que="arsenal", espera=10):
+    """El primer mensaje de esos que cumple lo que se espera: en una máquina lenta, el último que ha llegado aún puede ser
+    el de antes del cambio."""
+    return c.leer("cn", filtro=lambda x: x.get("que") == que and cumple(x), espera=espera)
+
+
 def arsenal(c, op, **mas):
     c.enviar(dict(mas, t="cn", que="arsenal", op=op))
 
@@ -122,7 +128,7 @@ def test_el_taller_fabrica_el_armero_lo_ven_todos_se_da_y_sigue_al_volver_y_al_r
         assert [x["nombre"] for x in v["llevan"]] == ["Beto"]
         # cae: su juego lo dice y el arma vuelve al armero, sin sus balas
         arsenal(beto, "devolver", por="muerte")
-        v = ultimo(jefe)
+        v = hasta(jefe, lambda x: x.get("armas") == {"pistola": 1})
         assert v["armas"] == {"pistola": 1} and v["llevan"] == [] and v["balas"] == {}
         ultimo(beto)
         assert all(m.get("que") != "arsenal_quita" for m in beto.cola)          # su juego ya se la ha quitado: no hace falta decírselo
