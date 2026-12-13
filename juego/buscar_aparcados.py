@@ -1,5 +1,6 @@
 """El móvil consulta las plazas de los modelos que buscan los receptadores, sin poblar el mapa."""
 import math
+from types import SimpleNamespace
 
 from . import desguace
 from .i18n import tr
@@ -79,36 +80,46 @@ def _cerrar_menus(p):
         p.app.cerrar(p.app.pila[-1])
 
 
+def _no_se_puede(p, texto):
+    p.app.son("error")
+    p.app.decir(texto, True)
+
+
 def _marcar_otra(p, modelo):
     opcion = _otra_localidad(p, modelo["id"])
     if opcion is None:
-        p.app.decir(tr("No he encontrado ningún {modelo} aparcado disponible.").format(modelo=modelo["nombre"]), True)
+        _no_se_puede(p, tr("No hay aparcado ningún vehículo del modelo {modelo} que puedas llevarte, ni aquí ni en otra localidad.").format(modelo=modelo["nombre"]))
         return
     mapa, medio, estacion = opcion
+    datos = dict(modelo=modelo["nombre"], localidad=mapa.nombre)
     if estacion is not None:
         _cerrar_menus(p)
         p.fijar_gps(estacion.x, estacion.y, estacion.nombre, radio=6)
-        aviso = tr("Toma el tren.") if medio == "tren" else tr("No hay tren desde aquí. Toma el autobús.")
-        p.decir(tr("Según las plazas de hoy, hay un {modelo} en {localidad}. GPS marcado a {estacion}. {aviso}").format(
-            modelo=modelo["nombre"], localidad=mapa.nombre, estacion=estacion.nombre, aviso=aviso), True)
-    else:
-        if medio == "mar":
-            aviso = tr("Se llega por mar. El GPS no marca la ruta.")
-        elif medio == "aire":
-            aviso = tr("No hay conexión por tierra. El GPS no marca una ruta aérea.")
+        if medio == "tren":
+            texto = tr("Según las plazas de hoy, en {localidad} hay aparcado un vehículo del modelo {modelo}. GPS marcado a {estacion}: toma el tren.")
         else:
-            aviso = tr("No encuentro una ruta por tierra en transporte público desde aquí. El GPS no marca la ruta.")
-        p.app.decir(tr("Según las plazas de hoy, hay un {modelo} en {localidad}. {aviso}").format(
-            modelo=modelo["nombre"], localidad=mapa.nombre, aviso=aviso), True)
+            texto = tr("Según las plazas de hoy, en {localidad} hay aparcado un vehículo del modelo {modelo}. No hay tren desde aquí: GPS marcado a {estacion}, toma el autobús.")
+        p.decir(texto.format(estacion=estacion.nombre, **datos), True)
+        return
+    if medio == "mar":
+        texto = tr("Según las plazas de hoy, en {localidad} hay aparcado un vehículo del modelo {modelo}. Se llega por mar, y el GPS no marca esa ruta.")
+    elif medio == "aire":
+        texto = tr("Según las plazas de hoy, en {localidad} hay aparcado un vehículo del modelo {modelo}. No se llega por tierra, y el GPS no marca una ruta aérea.")
+    else:
+        texto = tr("Según las plazas de hoy, en {localidad} hay aparcado un vehículo del modelo {modelo}, pero desde aquí no encuentro cómo llegar en transporte público, y el GPS no marca la ruta.")
+    p.app.decir(texto.format(**datos), True)
 
 
 def marcar(p, receptor, modelo):
-    if p.mision:
-        p.app.son("error")
-        p.app.decir(tr("No puedes buscar coches para los receptadores durante una misión."), True)
+    """Intro sobre un modelo de Receptadores: el GPS al más cercano aparcado, o a la estación si está en otra localidad."""
+    if getattr(p, "en_servidor", False) or not p.cfg["localizador_receptadores"]:
+        _no_se_puede(p, tr("El localizador de los receptadores no está disponible."))
         return
-    if not p.prima_receptador(_Ficha(modelo), receptor):
-        p.app.decir(tr("Ese receptador ya no paga una prima por ese modelo."), True)
+    if p.mision:
+        _no_se_puede(p, tr("No puedes buscar vehículos para los receptadores durante una misión."))
+        return
+    if not p.prima_receptador(SimpleNamespace(modelo=modelo), receptor):
+        _no_se_puede(p, tr("Ese receptador ya no paga una prima por ese modelo."))
         return
     punto = mas_cercano(plazas(p, p.mundo, modelo["id"]), p.pos())
     if punto is None:
@@ -116,9 +127,4 @@ def marcar(p, receptor, modelo):
     nombre = modelo["nombre"]
     _cerrar_menus(p)
     p.fijar_gps(*punto, nombre)
-    p.decir(tr("GPS marcado: {sitio}.").format(sitio=p.situar(*punto, nombre)), True)
-
-
-class _Ficha:
-    def __init__(self, modelo):
-        self.modelo = modelo
+    p.decir(tr("GPS marcado al más cercano: {sitio}.").format(sitio=p.situar(*punto, nombre)), True)

@@ -1029,6 +1029,7 @@ def menu_receptadores(p):
 
     def ops():
         lista = []
+        localizador = p.cfg["localizador_receptadores"] and not getattr(p, "en_servidor", False)
         for l, mo, pr in p.receptadores_hoy():
             vendido = f"{p.dia}:{l.id}:{mo['id']}" in p.tac()["vendidos"]
             hasta = int(desguace.valor(_Ficha(mo)) * desguace.AJ("robado_pct") / 100.0 * (1 + pr / 100.0))
@@ -1036,8 +1037,10 @@ def menu_receptadores(p):
             if vendido:
                 texto = tr("{lugar}: {modelo}, ya le has vendido uno hoy").format(lugar=p.nombre_lugar(l), modelo=mo["nombre"])
             sabido = p.ms_sabido_txt("desguace:" + l.id)          # lo que has oído de su semana (mercado_semana.py)
-            buscar = None if vendido else lambda l=l, mo=mo: buscar_aparcados.marcar(p, l, mo)
-            ayuda_buscar = "" if vendido else " " + tr("Intro busca el más cercano. No se puede buscar durante una misión.")
+            localizar = localizador and not vendido
+            buscar = (lambda l=l, mo=mo: buscar_aparcados.marcar(p, l, mo)) if localizar else None
+            ayuda_buscar = " " + tr("Intro marca en el GPS el más cercano que esté aparcado, o la estación si está en otra localidad. "
+                                    "No se puede buscar durante una misión.") if localizar else ""
             lista.append(Opcion(texto + (". " + sabido if sabido else ""), buscar,
                                 ayuda=tr("Lo que paga por uno robado y en buen estado. Llévalo montado en él al desguace y véndelo allí. Uno por modelo y día. "
                                          "Cada receptador tiene su semana: lo que oigas por la calle te dirá qué días paga más.") + ayuda_buscar))
