@@ -1593,6 +1593,12 @@ def opciones(app, abrir=True, construir=False):
                        "aprende; y por los rumores de la calle, la peluquería, el taxi o El Muelle te enteras de qué días paga más. Lo que has oído sale en el móvil, en Mercado "
                        "negro. Con fijos, los precios cambian cada día como antes, sin forma. Necesita el mercado negro. En un servidor en línea no hay mercado negro."),
                     depende="mercado_negro"),
+            si_no("localizador_receptadores", tr("Localizador de los coches que buscan los receptadores"),
+                  tr("Con sí, que es lo de serie, en el móvil, en Mercado negro, Receptadores, Intro sobre un modelo por el que pagan una prima marca en el GPS el más "
+                     "cercano que esté aparcado y libre en tu localidad. Si solo lo hay en otra, el GPS te lleva a la estación de tren, o a la de autobuses si no hay tren, y "
+                     "te dice la localidad; si allí se llega por mar o por aire, solo te la dice. No se puede durante una misión. Con no, la lista solo informa y tienes que "
+                     "buscarlos tú por la calle. Necesita el mercado negro. En un servidor en línea no hay mercado negro."),
+                  depende="mercado_negro"),
             si_no("ceder_negocios", tr("Poder ceder tus negocios y devolverlos a como estaban"),
                   tr("Con sí, que es lo de serie, en el menú de cada negocio tuyo (comprado, tomado o del crimen) aparece Ceder el negocio: renuncias a él sin desmantelarlo, "
                   "con su gente en sus puestos y tus mejoras, y vuelve a su dueño de antes, a la banda de antes o a quienes lo llevan. Dejas de cobrarlo y de pagar impuestos por él; "

@@ -539,6 +539,7 @@ POR_DEFECTO = {
     "familia_peligro": "normal",   # tu vida delictiva pone en peligro a tu pareja y a tus hijos: amenazas y secuestros: normal, a_menudo, pocas o nunca (familia_peligro.py, issue 83)
     "secuestro_hijos": False,      # con «Tu familia en peligro», también pueden ir a por tus hijos (niños o adolescentes, nunca bebés); de serie, no (familia_peligro.py)
     "precios_receptador": "semana",  # los receptadores pagan según su semana (semana) o como antes (fijos) (mercado_semana.py)
+    "localizador_receptadores": True,  # en el móvil, Intro sobre un modelo de Receptadores lo busca aparcado y lo marca en el GPS (buscar_aparcados.py)
     "vigilancia_fondo": "normal",  # cuánto se fija la policía en ti aunque no te busque: no, suave, normal o fuerte (vigilancia.py)
     "grupos_ciudad": True,         # pescadores, moteros, estudiantes... cada grupo con su opinión de ti (grupos_ciudad.py)
     # el poder en la ciudad (1.8.3, poder.py y politica.py)
