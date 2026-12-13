@@ -281,6 +281,7 @@ def tren(p, l):
         intro += tr('. La vía cruza {nombre} por {tren_donde}: cada minuto y medio, más o menos, pasa un tren, y se le oye venir').format(nombre=(p.mundo.nombre), tren_donde=(p.mundo.tren_donde()))
     from . import ferrocarril                                    # conducir el tren: de maquinista, mercancías o uno vacío del depósito
     ops = (ops or [Opcion(tr("De esta estación no sale ningún tren"), ayuda=tr("Desde esta localidad no se llega por tierra a ninguna otra estación de tren."))]) + ferrocarril.opciones_estacion(p, l)
+    ops += p.sis.alquileres.opciones_lugar(l)
     m = _menu(p, l, ops, intro=intro)
 
 
