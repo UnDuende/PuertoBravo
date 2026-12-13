@@ -19,7 +19,7 @@ from .estado_vida_civica import EstadoEmergencias, EstadoInformante, EstadoJuici
 from .estado_estilos import EstadoEstilos
 from .estado_policia_equipo import EstadoPoliciaEquipo
 from .estado_vida_honrada import EstadoCharlaPasajeros, EstadoLicitaciones, EstadoPlantillaOficina, EstadoPuestoMercado
-from .estado_evolucion import (EstadoApagones, EstadoBandaNegocios, EstadoBandaViva, EstadoBandaEncargos, EstadoProteccionVecinos, EstadoSaludVida, EstadoMovilVivo, EstadoFiestasMas, EstadoCarnes, EstadoOficiosJugados, EstadoDeportes, EstadoMetas, EstadoAlquiler, EstadoFamiliaProta, EstadoReglasMundo, EstadoRoboCasas, EstadoBajosFondos, EstadoHeridas, EstadoNegociosVivos, EstadoPescaMas, EstadoCiudadMas, EstadoVidaMas, EstadoMundoVida, EstadoSonidoMas, EstadoHistoriaMas, EstadoAdultosCiudad, EstadoClientela, EstadoNegociosMas, EstadoArsenal, EstadoAscensos, EstadoAvisos, EstadoIntereses, EstadoDesgaste, EstadoJoyas, EstadoMascotasMas, EstadoMercado, EstadoLlamarEncargado, EstadoMercadoPrecios,
+from .estado_evolucion import (EstadoApagones, EstadoBandaNegocios, EstadoBandaViva, EstadoBandaEncargos, EstadoProteccionVecinos, EstadoSaludVida, EstadoMovilVivo, EstadoFiestasMas, EstadoCarnes, EstadoOficiosJugados, EstadoDeportes, EstadoMetas, EstadoAlquiler, EstadoFamiliaProta, EstadoReglasMundo, EstadoRoboCasas, EstadoBajosFondos, EstadoHeridas, EstadoNegociosVivos, EstadoPescaMas, EstadoCiudadMas, EstadoVidaMas, EstadoMundoVida, EstadoSonidoMas, EstadoHistoriaMas, EstadoAdultosCiudad, EstadoClientela, EstadoProduccionLegal, EstadoNegociosMas, EstadoArsenal, EstadoAscensos, EstadoAvisos, EstadoIntereses, EstadoDesgaste, EstadoJoyas, EstadoMascotasMas, EstadoMercado, EstadoLlamarEncargado, EstadoMercadoPrecios,
                                EstadoMundoAbierto, EstadoNegocios, EstadoSedes, EstadoSeguridad, EstadoTalentos, EstadoTallerArmas, EstadoTratosHampa)
 from .subsistemas import Estado
 
@@ -86,6 +86,7 @@ class Jugador:
         self.clientela = EstadoClientela()  # clientes, ventas, repartos y avisos de tus negocios (clientela.py, 1.8.6)
         self.llamar_encargado = EstadoLlamarEncargado()  # las llamadas a tus encargados desde el móvil (llamar_encargado.py)
         self.mercado_precios = EstadoMercadoPrecios()  # el mercado de casas, negocios, armas y vehículos (mercado_precios.py)
+        self.produccion_legal = EstadoProduccionLegal()  # la mercadería producida en tus plantas (produccion_legal.py)
         self.negocios_mas = EstadoNegociosMas()  # los negocios nuevos y los botes de las tragaperras (negocios_mas.py, 1.8.6)
         self.carretera = EstadoCarretera()  # el encargo de carga, las cuentas del camionero y el récord del parque de rampas (carretera.py)
         self.contrabando = EstadoContrabando()  # la mercancía escondida en el tráiler, las deudas con las bandas y las trastiendas (contrabando_pesado.py)
