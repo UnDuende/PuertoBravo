@@ -691,6 +691,7 @@ def banco(p, l):
         ops.insert(13, Opcion(lambda: tr("Créditos, hipotecas y obligaciones. ") + mh.banco_txt(p), lambda: mh.menu_banco(p, l),
                              ayuda=tr("Pedir un crédito personal, ver tus cuotas y liquidarlas, y consultar lo que te van a cobrar de facturas e impuestos. "
                                    "Lo que te prestan depende de tu prestigio, de tus ingresos estables y de tus antecedentes.")))
+        ops.extend(p.sis.vida_mas.opciones_seguros())        # la sucursal tiene su propio menú
     _menu(p, l, ops)
 
 
