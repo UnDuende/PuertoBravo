@@ -185,6 +185,27 @@ class VidaMas(Subsistema):
             return True
         return False
 
+    def opciones_seguros(self):
+        """Contratar o dar de baja los seguros desde la sucursal, nunca desde un cajero ni en red."""
+        p = self.p
+        if getattr(p, "en_servidor", False) or not self.si("seguros"):
+            return []
+        st = self.st()
+
+        def alternar(k):
+            if k in st.seguros:
+                st.seguros.remove(k)
+                return p.app.decir(tr("Das de baja el seguro."), True)
+            st.seguros.append(k)
+            p.app.decir(tr("Contratas el seguro. La cuota se cobra cada semana."), True)
+
+        clases = (("coche", tr("de coche"), tr("Si te roban el coche, te pagan.")),
+                  ("vida", tr("de vida"), tr("Si caes, el hospital no te cobra.")),
+                  ("hogar", tr("de hogar"), tr("Las averías de tus casas y negocios, gratis.")))
+        return [Opcion(lambda k=k, nombre=nombre: tr("Seguro {n}: {e}, {euros} a la semana").format(
+                           n=nombre, e=tr("contratado") if k in st.seguros else tr("no"), euros=euros(AJ.entero("seguro_" + k))),
+                       lambda k=k: alternar(k), ayuda=ayuda) for k, nombre, ayuda in clases]
+
     # ------------------------------------------------------------------ emitir en directo
     def alternar_directo(self):
         p, st = self.p, self.st()
@@ -320,18 +341,7 @@ class VidaMas(Subsistema):
                                       ayuda=tr("Se devuelve en cuotas semanales desde tu cuenta, con intereses. Si no pagas, recargos y lista de morosos.")))
                 if st.deuda:
                     out.append(Opcion(lambda: tr("Tu crédito: debes {euros}").format(euros=euros(st.deuda)), ayuda=tr("La cuota se cobra cada semana.")))
-            if self.si("seguros"):
-                for k, nombre in (("coche", tr("de coche")), ("vida", tr("de vida")), ("hogar", tr("de hogar"))):
-                    def alternar(k=k):
-                        if k in st.seguros:
-                            st.seguros.remove(k)
-                            return tr("Das de baja el seguro.")
-                        st.seguros.append(k)
-                        return tr("Contratas el seguro. La cuota se cobra cada semana.")
-                    out.append(Opcion(lambda k=k, nombre=nombre: tr("Seguro {n}: {e}, {euros} a la semana").format(n=nombre, e=tr("contratado") if k in st.seguros else tr("no"),
-                                                                                                                  euros=euros(AJ.entero("seguro_" + k))),
-                                      decir(alternar), ayuda={"coche": tr("Si te roban el coche, te pagan."), "vida": tr("Si caes, el hospital no te cobra."),
-                                                              "hogar": tr("Las averías de tus casas y negocios, gratis.")}[k]))
+            out.extend(self.opciones_seguros())
         if tipo == "hospital" and self.si("cronicas"):
             out.append(Opcion(tr("Hacerte un chequeo: {euros}").format(euros=euros(AJ.entero("chequeo_precio"))), decir(self.chequeo),
                               ayuda=tr("Te miran de arriba abajo. A veces encuentran algo que hay que tratar.")))
