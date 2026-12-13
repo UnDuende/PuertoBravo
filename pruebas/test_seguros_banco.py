@@ -11,7 +11,7 @@ class SegurosBanco(TestCase):
     def setUp(self):
         self.app = Mock(cfg={'menu_posicion': False, 'detalle_voz': 'poco'})
         self.p = D(app=self.app, cfg={'credito': False, 'seguros': True}, en_servidor=False, hon=lambda: {'embargo': 0}, hon_cobro_txt=lambda: 'Sin pagos pendientes',
-                   j=D(creditos=[], dinero=250, banco=1000, banda=0, vida_mas=D(seguros=[])))
+                   j=D(creditos=[], dinero=250, banco=1000, banda=0, vida_mas=D(seguros=[], deuda=0, cronica='')))
         self.vida = vida_mas.VidaMas(self.p)
         otros = {k: D(opciones_lugar=lambda _: []) for k in ('bano', 'votar', 'esquiva', 'joyas', 'seguridad', 'negocios', 'desgaste', 'mascotas', 'sedes')}
         self.p.sis = D(vida_mas=self.vida, golpes_red=D(opciones_local=lambda *_: []), **otros)
@@ -34,7 +34,19 @@ class SegurosBanco(TestCase):
             'Seguro de hogar: no, 15 euros a la semana'])
         self.assertTrue(any(o.texto.startswith('Saldo de tu cuenta:') for o in menu.opciones))
         self.assertTrue(any(o.texto.startswith('Retirar otra cantidad') for o in menu.opciones))
-        self.assertTrue(any(o.texto.startswith('Créditos, hipotecas y obligaciones') for o in menu.opciones))
+        textos = [o.texto for o in menu.opciones]
+        creditos = next(i for i, t in enumerate(textos) if t.startswith('Créditos, hipotecas y obligaciones'))
+        self.assertTrue(textos[creditos + 1].startswith('Seguro de coche'))
+        self.assertLess(creditos + 3, textos.index('Atracar el banco'))
+
+    def test_con_antecedentes_anuncia_la_cuota_que_se_cobra(self):
+        self.p.hon_antecedentes = lambda: ['robo']
+        self.p.dia = 7
+        menu = self.abrir_banco()
+        self.assertIn('Seguro de coche: no, 37 euros a la semana', [o.texto for o in menu.opciones])
+        self.p.j.vida_mas.seguros.append('coche')
+        self.vida._cobrar_semana()
+        self.assertEqual(self.p.j.banco, 1000 - 37)
 
     def test_intro_contrata_y_da_de_baja_con_la_accion_original(self):
         menu = self.abrir_banco()
@@ -44,10 +56,19 @@ class SegurosBanco(TestCase):
         self.assertTrue(self.vida.seguro('hogar'))
         self.assertIn('contratado', menu.opciones[menu.i].texto)
         self.assertIn('cuota se cobra cada semana', self.app.decir.call_args.args[0])
+        self.assertEqual(self.app.son.call_args.args[0], 'caja')
         self.assertEqual((self.p.j.dinero, self.p.j.banco), (250, 1000))
         menu.tecla(accion)
         self.assertFalse(self.vida.seguro('hogar'))
         self.assertIn(': no,', menu.opciones[menu.i].texto)
+        self.assertEqual(self.app.son.call_args.args[0], 'menu_atras')
+
+    def test_sin_creditos_los_seguros_se_cobran_igual(self):
+        self.p.cfg['credito'] = False
+        self.p.dia = 14
+        self.p.j.vida_mas.seguros.append('vida')
+        self.vida._al_dia()
+        self.assertEqual(self.p.j.banco, 1000 - 20)
 
     def test_activar_por_omision_y_respetar_el_no_del_jugador(self):
         self.p.cfg.pop('seguros')
