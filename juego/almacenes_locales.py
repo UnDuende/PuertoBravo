@@ -143,6 +143,34 @@ def quitar(p, mid, numero):
     return True
 
 
+def mensajeria_propia(p, mid):
+    """Tu empresa de mensajería en esta localidad, si la tienes: un negocio tuyo con vehículo de paquetería."""
+    mapa = (getattr(p, "mapas", None) or {}).get(mid)
+    for l in (getattr(mapa, "lugares", None) or {}).values():
+        if l.tipo == "negocio" and l.id in (getattr(p.j, "propiedades", None) or []):
+            modelo = (getattr(p, "modelos", None) or {}).get(l.get("vehiculo") or "")
+            if modelo and modelo.get("trabajo") == "paqueteria":
+                return l
+    return None
+
+
+def nombre_reparto(p, mid, vehiculo):
+    """Quién trae el género del almacén: tu vehículo, tu mensajería si la tienes, o un reparto contratado."""
+    if vehiculo is not None:
+        return tr("Tu reparto")
+    l = mensajeria_propia(p, mid)
+    return l.nombre if l is not None else tr("Reparto contratado")
+
+
+def anotar_flete_mensajeria(p, mid, porte, vehiculo):
+    """Con mensajería propia, el flete que paga el local se anota una vez como ingreso de ella; se liquida por la noche."""
+    if vehiculo is not None or mensajeria_propia(p, mid) is None:
+        return
+    fletes = getattr(p.j.clientela, "mensajeria_fletes", None)
+    if fletes is not None:
+        fletes[mid] = int(fletes.get(mid, 0)) + int(porte)
+
+
 def cotizar(p, local, estado, sid, n):
     from . import dependiente
     st = p.j.clientela
@@ -200,5 +228,6 @@ def enviar(p, lid, sid, n, oferta):
     st.gastos[lid] = dia, gastado + precio
     ahora = p.dia * 1440 + int(p.reloj % 1440)
     st.repartos.append({"local": local.id, "llenar": {}, "sumar": {sid: n}, "llega": ahora + AJ.entero("reparto_minutos"),
-                       "empresa": tr("Tu reparto") if veh is not None else tr("Reparto contratado"), "vehiculo": veh, "origen": local.mapa})
+                       "empresa": nombre_reparto(p, local.mapa, veh), "vehiculo": veh, "origen": local.mapa})
+    anotar_flete_mensajeria(p, local.mapa, precio, veh)
     return ""
