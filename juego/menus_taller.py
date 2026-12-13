@@ -1849,8 +1849,9 @@ def menu_restaurar(p, l):
                           Opcion(tr("{coche} restaurado: quedártelo").format(coche=mo["nombre"]), (lambda r=r: (quedar_restaurado(p, l, r), m.refrescar(False))), callado=True,
                                  ayuda=tr("Queda aparcado en la puerta, y es tuyo."))]
                 if concesionarios(p):
-                    lista.append(Opcion(tr("{coche} restaurado: llevarlo a tu concesionario").format(coche=mo["nombre"]), (lambda r=r: (al_concesionario(p, l, r), m.refrescar(False))), callado=True,
-                                        ayuda=tr("Pasa a la exposición de tu concesionario, como si lo hubieras comprado: lo vendes allí con tu margen.")))
+                    manual, delegado = tr("{coche} restaurado: llevarlo a la exposición para venderlo yo"), tr("{coche} restaurado: que lo venda el encargado")
+                    lista.extend(Opcion(t.format(coche=mo["nombre"]), lambda r=r, enc=enc: (al_concesionario(p, l, r, enc), m.refrescar(False)), callado=True,
+                                        ayuda=tr("No cobras hasta que se venda. El margen del concesionario fija el precio de lista.")) for enc, t in enumerate((manual, delegado)))
         for mo in chatarras_hoy(p):
             lista.append(Opcion(tr("Comprar en el desguace un {coche} para restaurar: {euros}").format(coche=mo["nombre"], euros=euros(precio_chatarra(mo))), comprar(mo), callado=True,
                                 ayuda=tr("Llega hecho polvo. Restaurado vale {euros}. Hay que hacerle la carrocería, el motor, la pintura (con cabina) y el interior.").format(euros=euros(precio_restaurado(mo)))))
@@ -1900,21 +1901,17 @@ def concesionarios(p):
     return list(dict.fromkeys(out))
 
 
-def al_concesionario(p, l, r):
+def al_concesionario(p, l, r, encargado=False):
     from . import locales
-    con = concesionarios(p)
-    if not con:
-        return None
-    c = con[0]
-    e = locales.estado(p, c) if locales.es_tomado(p, c) else locales.estado_comprado(p, c)
-    if len(e.setdefault("coches", [])) >= locales.AJC.entero("exposicion_max"):
-        p.app.son("error")
-        return p.decir(tr("La exposición de {c} está llena.").format(c=c.nombre), True)
+    if p.en_servidor or r.get("fases") or not any(x is r for x in p.tal_mio(l)["restauraciones"]) or not (con := concesionarios(p)):
+        return
+    c, mo = con[0], p.modelos.get(r["modelo"]) or {"nombre": r["modelo"]}
+    if not locales.recibir_restaurado(p, c, {"modelo": r["modelo"], "coste": int(precio_chatarra(mo) * AJ("concesionario_pct") / 100.0), "robado": False, "dano": 0}, encargado):
+        return
     _quitar_restauracion(p, l, r)
-    mo = p.modelos.get(r["modelo"]) or {"nombre": r["modelo"]}
-    e["coches"].append({"modelo": r["modelo"], "coste": int(precio_chatarra(mo) * AJ("concesionario_pct") / 100.0), "robado": False, "dano": 0})
     p.j.stats["coches_restaurados"] = p.j.stats.get("coches_restaurados", 0) + 1
-    p.decir(tr("El {coche} restaurado ya está en la exposición de {c}.").format(coche=mo["nombre"], c=c.nombre), True)
+    aviso = tr("El {coche} quedó en la exposición de {c}, a cargo del encargado. No cobras hasta que se venda.") if encargado else tr("El {coche} restaurado ya está en la exposición de {c}.")
+    p.decir(aviso.format(coche=mo["nombre"], c=c.nombre), True)
 
 
 # ============================================================================ la grúa: coches averiados en la carretera

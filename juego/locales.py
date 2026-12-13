@@ -491,6 +491,7 @@ def dia(p, rng=random):
         else:
             j.dinero += propio
             j.stats["dinero_ganado"] += propio
+    vender_coches_encargados(p, rng)
     if tributo + propio:
         p.son("dinero", cat="interfaz", vol=0.6)
         p.decir(_frase(AJ, "frases_noche", rng, euros=tributo + propio) + (tr(" Lo de los que llevas tú, en el banco.") if propio and j.cobro_negocios == "banco" else ""))
@@ -921,6 +922,79 @@ def precio_coche(p, coche, e):
     return max(1, int(round(precio)))
 
 
+def plantilla_exposicion(p, l, e):
+    """Plantilla del concesionario, no las opciones globales del jugador."""
+    return p.j.empresa.get(l.id, e) if e.get("modo") == "comprado" else e
+
+
+def vender_coches_encargados(p, rng=random):
+    """Una tanda por día y local; cada comprador cuenta como una oportunidad compartida."""
+    if p.en_servidor:
+        return
+    j = p.j
+    for lid, e in list(j.locales.items()):
+        if not e.get("coches") or e.get("venta_encargado_dia") == p.dia or getattr(p, "_exposicion_en_persona", None) == lid:
+            continue
+        if e.get("modo") != "propio" and not (e.get("modo") == "comprado" and lid in j.propiedades):
+            continue
+        l = p.lug(lid)
+        if l is None or not (clase_de(p, l) or {}).get("concesionario"):
+            continue
+        plantilla = plantilla_exposicion(p, l, e)
+        if not plantilla.get("encargado"):
+            continue
+        intentos = 2 * max(0, int(plantilla.get("emp", 0)))
+        if not intentos or not any(c.get("venta_encargado") is True and not c.get("robado") for c in e["coches"]):
+            continue
+        e["venta_encargado_dia"] = p.dia
+        posibles = compradores(p)
+        if not posibles:
+            continue
+        pesos = [max(0.01, _n(c, "peso", 1)) for c in posibles]
+        for _ in range(intentos):
+            candidatos = [(i, precio_coche(p, c, e)) for i, c in enumerate(e["coches"])
+                          if c.get("venta_encargado") is True and not c.get("robado") and c.get("modelo") in p.modelos]
+            if not candidatos:
+                break
+            comprador = rng.choices(posibles, weights=pesos)[0]
+            presupuesto = rng.randint(*sorted((int(_n(comprador, "presupuesto_min", 8000)), int(_n(comprador, "presupuesto_max", 40000)))))
+            elegible = next(((i, precio) for i, precio in candidatos if precio <= presupuesto), None)
+            if elegible is None:
+                continue
+            i, precio = elegible
+            coche = e["coches"].pop(i)
+            pago_exposicion(p, l, e, coche, precio)
+
+
+def pago_exposicion(p, l, e, coche, precio):
+    """El precio de venta no pasa por el tope de la caja de la renta diaria."""
+    j = p.j
+    modo = j.cobro_negocios
+    if modo == "banco":
+        j.banco += precio
+        destino = tr("en el banco")
+    elif modo == "recoger":
+        e["caja_exposicion"] = int(e.get("caja_exposicion", 0)) + precio
+        destino = tr("en la caja de la exposición, para recoger")
+    else:
+        j.dinero += precio
+        destino = tr("en tu bolsillo")
+    j.stats["dinero_ganado"] = j.stats.get("dinero_ganado", 0) + precio
+    j.stats["coches_vendidos_propios"] = j.stats.get("coches_vendidos_propios", 0) + 1
+    nombre = p.modelos[coche["modelo"]]["nombre"]
+    p.decir(tr("El encargado de {local} vendió el {coche} por {euros} euros. El dinero está {destino}.").format(
+        local=l.nombre, coche=nombre, euros=precio, destino=destino))
+
+
+def retirar_caja_exposicion(p, e):
+    n = int(e.get("caja_exposicion", 0))
+    if n <= 0:
+        return
+    e["caja_exposicion"] = 0
+    p.j.dinero += n
+    p.decir(tr("Recoges {euros} euros en efectivo de la exposición.").format(euros=n), True)
+
+
 def coche_txt(p, coche, e):
     mo = p.modelos.get(coche["modelo"]) or {"nombre": coche["modelo"]}
     return tr("{coche}, a la venta por {euros} euros").format(coche=mo["nombre"], euros=precio_coche(p, coche, e)) + (tr(", robado") if coche.get("robado") else "") + (
@@ -1137,6 +1211,7 @@ def jornada_concesionario(p, l, e):
         return p.decir(AJC.frase("frases_sin_coches"), True)
     t = TurnoCoches(p, l, e)
     e["en_persona"] = p.dia
+    p._exposicion_en_persona = l.id
     inicio = AJC.frase("frases_inicio", t.rng, lugar=l.nombre) + " " + t.nuevo()
 
     def hacer(f, *a):
@@ -1156,7 +1231,10 @@ def jornada_concesionario(p, l, e):
         t.cerrado = True
         if m in app.pila:
             app.cerrar(m)
-        p.pasar_horas(AJC("horas"))
+        try:
+            p.pasar_horas(AJC("horas"))
+        finally:
+            p._exposicion_en_persona = None
         p.dar_dinero(t.euros) if t.euros else None
         e["visto"] = p.dia
         p.j.stats["coches_vendidos_propios"] = p.j.stats.get("coches_vendidos_propios", 0) + t.ventas
@@ -1202,7 +1280,10 @@ def menu_concesionario(p, l):
     m = Menu(app, lambda: tr("Tu exposición: {n} de {tope} coches").format(n=len(e.get("coches") or []), tope=AJC.entero("exposicion_max")), lambda: [
         Opcion(tr("Atender hoy la exposición en persona"), lambda: (app.cerrar(m), en_persona(p, l)), callado=True,
                ayuda=tr("Llegan clientes de uno en uno con su presupuesto: les enseñas coches, les dejas probarlos, regateáis y cierras ventas. Una vez al día.")),
-        Opcion(lambda: tr("Coches expuestos: ") + ("; ".join(coche_txt(p, c, e) for c in e.get("coches") or []) or tr("ninguno")), ayuda=tr("Lo que tienes a la venta.")),
+        Opcion(lambda: tr("Coches expuestos: ") + ("; ".join(
+            coche_txt(p, c, e) + (tr(", a cargo del encargado") if c.get("venta_encargado") is True else "") for c in e.get("coches") or []) or tr("ninguno")), ayuda=tr("Lo que tienes a la venta.")),
+        *([Opcion(tr("Recoger caja de la exposición: {euros} euros").format(euros=e["caja_exposicion"]),
+                  lambda: (retirar_caja_exposicion(p, e), m.refrescar(False)))] if e.get("caja_exposicion", 0) else []),
         Opcion(tr("Comprar coches para la exposición"), comprar, ayuda=tr("De los modelos de este concesionario, a precio de mayorista.")),
         Opcion(tr("Meter en la exposición el coche robado que has traído"), lambda: (traer_robado(p, l), m.refrescar(False)), callado=True,
                ayuda=tr("Aparca un coche robado en la puerta y mételo aquí: no te cuesta nada, se vende más barato, y al venderlo pueden descubrir que era robado.")),
@@ -1399,3 +1480,21 @@ def propiedades_txt(p):
     """Una línea por local tomado, para el móvil."""
     return [tr("{local}: tomado, {modo}, {euros} euros al día").format(local=p.nombre_lugar(l), modo=tr("te paga tributo") if e["modo"] == "tributo" else tr("lo llevas tú"),
                                                                        euros=ingreso(p, l, e)) for l, e in tomados(p)]
+
+
+def recibir_restaurado(p, c, co, encargado):
+    """Admite un restaurado en la exposición, sin cobro."""
+    e = estado(p, c) if es_tomado(p, c) else estado_comprado(p, c)
+    if encargado and not plantilla_exposicion(p, c, e).get("encargado"):
+        p.app.son("error")
+        p.decir(tr("En {c} no tienes encargado. El coche sigue en el taller.").format(c=c.nombre), True)
+        return False
+    coches = e.setdefault("coches", [])
+    if len(coches) >= AJC.entero("exposicion_max"):
+        p.app.son("error")
+        p.decir(tr("La exposición de {c} está llena.").format(c=c.nombre), True)
+        return False
+    if encargado:
+        co["venta_encargado"] = True
+    coches.append(co)
+    return True
