@@ -388,7 +388,7 @@ class Extras3:
     def cobro_txt(self):
         return COBROS[self.j.cobro_negocios if self.j.cobro_negocios in COBROS else "mano"][0]
 
-    def repartir_ingresos_negocios(self, total):
+    def repartir_ingresos_negocios(self, total, ingresos=None):
         """A medianoche: lo que han dado tus negocios, cobrado como hayas elegido."""
         j = self.j
         if total <= 0:
@@ -401,6 +401,16 @@ class Extras3:
             if total <= 0:
                 return
         modo = j.cobro_negocios
+        if ingresos and not self.en_servidor and modo != "recoger":
+            from .gestion_locales import reserva_al_liquidar
+            pendiente = embargado
+            total = 0
+            for lid, n in ingresos.items():
+                quita = min(pendiente, n)
+                pendiente -= quita
+                total += reserva_al_liquidar(self, lid, n - quita)
+        if total <= 0:
+            return
         if modo != "recoger":                                    # en un servidor con los negocios en privado, se justifica (contenido.py)
             contenido.ingreso(self, "negocios", total)
         if modo == "banco":
@@ -414,7 +424,11 @@ class Extras3:
                 tope = max(int(l.get("ingresos", 0)), self.ingreso_negocio(l)) * DIAS_CAJA
                 quita = min(embargado, self.ingreso_negocio(l))  # lo embargado no llega a la caja
                 embargado -= quita
-                j.cajas[l.id] = min(tope, int(j.cajas.get(l.id, 0)) + self.ingreso_negocio(l) - quita)
+                n = self.ingreso_negocio(l) - quita
+                if not self.en_servidor:
+                    from .gestion_locales import reserva_al_liquidar
+                    n = reserva_al_liquidar(self, l.id, n)
+                j.cajas[l.id] = min(tope, int(j.cajas.get(l.id, 0)) + n)
                 llenas += j.cajas[l.id] >= tope
             en_caja = sum(int(v) for v in j.cajas.values())
             self.decir(tr('Tus negocios han hecho {total} euros de caja. Te esperan {en_caja} euros por recoger.').format(total=(total), en_caja=(en_caja))
