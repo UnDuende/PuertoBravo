@@ -369,6 +369,7 @@ def aeropuerto(p, l):
                           ayuda=tr("Te lo dejan en la pista y lo pilotas tú. Más lento que la avioneta, pero se detiene en el aire y aterriza en menos sitio.")))
     from . import vuelo_pantalla
     ops += vuelo_pantalla.opciones_campo(p, l)
+    ops += p.sis.alquileres.opciones_lugar(l)
     m = _menu(p, l, ops, intro=tr("Avionetas de línea a las ciudades, a los otros pueblos y helicópteros a las islas, y avionetas de alquiler") if pequeno
               else tr("Aviones de pasajeros a las otras ciudades, avionetas de línea a los pueblos, helicópteros a las islas, y avionetas y helicópteros de alquiler"))
 

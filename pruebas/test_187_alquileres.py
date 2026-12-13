@@ -32,13 +32,14 @@ def test_bici_y_scooter_en_la_plaza(robot):
     assert p.sis.alquileres.opciones_lugar(p.lugares["plaza_mayor"]) == []
 
 
+@pytest.mark.parametrize("lugar", ["puerto_bravo_tren", "puerto_bravo_aeropuerto"])
 @pytest.mark.parametrize(("activo", "vida", "visible"), [
     (True, None, True), (False, None, False), (True, "no", False), (True, "privado", True),
 ])
-def test_alquilar_un_coche_desde_el_menu_de_la_estacion(robot, activo, vida, visible):
+def test_alquilar_un_coche_desde_la_puerta(robot, lugar, activo, vida, visible):
     p = robot.nueva_partida()
     p.cfg["alquileres"] = activo
-    l = p.lugares["puerto_bravo_tren"]
+    l = p.lugares[lugar]
     p.j.x, p.j.y = l.x, l.y
     p.en_servidor = vida is not None
     if p.en_servidor:
@@ -48,8 +49,13 @@ def test_alquilar_un_coche_desde_el_menu_de_la_estacion(robot, activo, vida, vis
         menu = robot.app.pila[-1]
         assert menu.titulo.startswith(l.nombre)
         textos = [o.texto for o in menu.opciones]
-        assert any(t.startswith("Tren a ") for t in textos)
-        assert "Trabajar de maquinista: próximas salidas" in textos
+        if l.tipo == "tren":
+            assert any(t.startswith("Tren a ") for t in textos)
+            assert "Trabajar de maquinista: próximas salidas" in textos
+        else:
+            assert any(t.startswith("Vuelo a ") for t in textos)
+            assert any(t.startswith("Alquilar una avioneta:") for t in textos)
+            assert any(t.startswith("Alquilar un helicóptero:") for t in textos)
         opcion = "Alquilar un coche de alquiler:"
         assert sum(t.startswith(opcion) for t in textos) == int(visible)
         if visible and not p.en_servidor:
