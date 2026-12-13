@@ -186,6 +186,34 @@ def pedir_excepcion(p, local, estado, sid, ahora, oferta):
     return ""
 
 
+def pagar_limpieza(p, local, e, dia, coste):
+    """Al cierre se gasta lo que quede tras el género del día liquidado."""
+    if p.en_servidor:
+        return "politica"
+    st = p.j.clientela
+    datos = st.politicas.get(local.id) or {}
+    if "tope_diario" not in datos:
+        return "limpieza_tope_sin_configurar"
+    plantilla = e if e.get("modo") == "propio" else p.j.empresa.get(local.id, {})
+    if not plantilla.get("encargado"):
+        return "limpieza_encargado"
+    dia_anterior, gastado = st.gastos.get(local.id, (-1, 0))
+    if dia_anterior > dia:
+        return "limpieza_tope"
+    gastado = gastado if dia_anterior == dia else 0
+    reserva = int(st.reservas.get(local.id, 0))
+    comun = int(st.fondo_comun)
+    motivo = motivo_no_pedir(coste, reserva + comun, gastado, int(datos["tope_diario"]))
+    if motivo:
+        return "limpieza_" + motivo
+    de_local = min(reserva, coste)
+    if coste:
+        st.reservas[local.id] = reserva - de_local
+        st.fondo_comun = comun - (coste - de_local)
+        st.gastos[local.id] = (dia, gastado + coste)
+    return ""
+
+
 def revisar(p, local, estado, ahora):
     """Contabiliza el pedido una vez y solo si existe saldo en la reserva del local."""
     st = p.j.clientela
@@ -218,7 +246,12 @@ def aportar(p, origen, cantidad):
 
 
 def motivo_txt(motivo):
-    return {"almacen": tr("el almacén de la localidad no tiene ese género: cotiza su llenado"),
+    return {"limpieza_tope": tr("limpieza aplazada: el género tiene prioridad y no alcanza el tope diario"),
+            "limpieza_caja": tr("limpieza aplazada: no alcanzan la reserva y la caja común"),
+            "limpieza_encargado": tr("limpieza aplazada: no hay encargado activo"),
+            "limpieza_tope_sin_configurar": tr("limpieza aplazada: configura el tope diario del local"),
+            "limpieza_coste": tr("limpieza aplazada: precio no válido"),
+            "almacen": tr("el almacén de la localidad no tiene ese género: cotiza su llenado"),
             "almacen_parcial": tr("se envió solo lo que tenía el almacén: revisa su llenado"),
             "caja": tr("no alcanzan la reserva del local y la caja común"), "tope": tr("se alcanzó el tope diario"),
             "plantilla": tr("no hay quien atienda"), "coste": tr("precio no válido"),
