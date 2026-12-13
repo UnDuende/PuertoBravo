@@ -3999,6 +3999,9 @@
 ": como mucho a {lim} hasta la siguiente.": [
 "juego/ferrocarril.py"
 ],
+": con almacén": [
+"juego/menus_almacenes_locales.py"
+],
 ": con este aparato hace falta una pista, la de un aeropuerto o un aeródromo.": [
 "juego/vuelo.py"
 ],
@@ -4067,6 +4070,9 @@
 ],
 ": sigue en segundo plano. Te aviso cuando termine.": [
 "juego/menus_actualizar.py"
+],
+": sin almacén": [
+"juego/menus_almacenes_locales.py"
 ],
 ": sin hacer": [
 "juego/menus_lugar.py"
@@ -5233,6 +5239,9 @@
 "Abarata los abogados": [
 "editor/esquema_estadio_universidad.py"
 ],
+"Abastecer el almacén": [
+"juego/menus_almacenes_locales.py"
+],
 "Abate a un enemigo": [
 "editor/esquema_vida_protagonista.py"
 ],
@@ -5660,6 +5669,9 @@
 "Abrir la culata": [
 "data/datos/talleres.json"
 ],
+"Abrir la decisión original": [
+"juego/decisiones_pendientes.py"
+],
 "Abrir la persiana": [
 "data/datos/misiones_honrada.json"
 ],
@@ -5680,6 +5692,9 @@
 ],
 "Abrir tu agencia de detective: licencia de {e}": [
 "juego/grabaciones.py"
+],
+"Abrir un almacén aquí": [
+"juego/menus_almacenes_locales.py"
 ],
 "Abrir un negocio no puede costar un año": [
 "data/datos/alcaldia.json"
@@ -10446,11 +10461,18 @@
 "Allí, con un arma de fuego en la mano, Intro y Asaltar el almacén.": [
 "juego/tactica.py"
 ],
+"Almacenes por localidad": [
+"juego/menus_almacenes_locales.py",
+"juego/menus_gestion_locales.py"
+],
 "Almacén Nueve": [
 "data/mods/new_calder.json"
 ],
 "Almacén Siete": [
 "data/datos/ciudad.json"
+],
+"Almacén cerrado.": [
+"juego/menus_almacenes_locales.py"
 ],
 "Almacén de contrabando, negocio del crimen": [
 "editor/esquema_imperio.py"
@@ -10473,6 +10495,12 @@
 ],
 "Almacén de redes": [
 "data/datos/mapas/cala_brava.json"
+],
+"Almacén de {localidad}": [
+"juego/menus_almacenes_locales.py"
+],
+"Almacén de {localidad}: quedan {n} unidades de {seccion}, por debajo del mínimo de {minimo}. No se ha comprado nada.": [
+"juego/almacenes_locales.py"
 ],
 "Almacén del Bodeguero": [
 "data/mods/costa_dorada.json"
@@ -12709,6 +12737,9 @@
 "Aquí sale todo lo que tiene día y hora: quedadas, misas, partidos, funciones, juicios, libros que devolver, cobros y tus recordatorios.": [
 "juego/agenda.py"
 ],
+"Aquí salen los asuntos, las crisis y los plenos de la alcaldía que gobiernas y los pedidos de género de tus locales que esperan respuesta.": [
+"juego/decisiones_pendientes.py"
+],
 "Aquí se apunta quién coge, devuelve, encarga o compra.": [
 "juego/arsenal_red.py"
 ],
@@ -13442,6 +13473,12 @@
 "Asiente, así que entiende. Adelante": [
 "data/datos/evolucion.json"
 ],
+"Asigna al reparto de este almacén una pickup o furgoneta tuya que esté en esta localidad. Con ella, el flete es más barato.": [
+"juego/menus_almacenes_locales.py"
+],
+"Asignas o quitas tus pickups y furgonetas de esta localidad.": [
+"juego/menus_almacenes_locales.py"
+],
 "Asignatura": [
 "editor/esquema_estadio_universidad.py"
 ],
@@ -13526,6 +13563,9 @@
 ],
 "Asuntos al día, de serie": [
 "editor/esquema_alcaldia.py"
+],
+"Asuntos de la alcaldía y avisos de género por plazo. Intro abre la lista. Aquí no se cobra ni se decide nada.": [
+"juego/decisiones_pendientes.py"
 ],
 "Asuntos internos abre expediente: has usado más fuerza de la debida.": [
 "juego/agente.py",
@@ -14171,6 +14211,9 @@
 "Autor": [
 "editor/esquema.py",
 "editor/esquema_estadio_universidad.py"
+],
+"Autorizar solo este pedido: {seccion}": [
+"juego/menus_gestion_locales.py"
 ],
 "Autos Platino": [
 "data/datos/ciudad.json"
@@ -18388,6 +18431,9 @@
 "Cada medianoche deja dinero en la caja de la banda. Al barrio no le gusta, y pueden detenerle por extorsión.": [
 "juego/menus_banda.py"
 ],
+"Cada medianoche la planta fabrica {seccion} para tus tiendas de {localidad}: a sus estantes, hasta lo que cabe, y lo que sobra al almacén de la localidad. La materia prima cuesta el {pct} por ciento de comprarlo hecho y se paga con la caja de la planta y la caja común. Lo que no cabe o no se puede pagar no se produce. Se lleva en el móvil, en Gestión de stock de tus negocios.": [
+"juego/produccion_legal.py"
+],
 "Cada medianoche se completa la plantilla de tus negocios hasta lo que admite su nivel. Los sueldos son los de siempre.": [
 "data/datos/trucos.json"
 ],
@@ -18396,6 +18442,9 @@
 ],
 "Cada medianoche va a tu cuenta del banco, donde además da intereses. Para gastarlo, lo sacas en un banco.": [
 "juego/extras3.py"
+],
+"Cada medianoche, antes de pagarte, el local se queda lo que le falte para tener esto en su caja.": [
+"juego/menus_gestion_locales.py"
 ],
 "Cada medianoche, después de las deudas, el dinero que llevas paga la siguiente mejora que se pueda hacer en tus negocios, hasta tenerlos todos al máximo.": [
 "data/datos/trucos.json"
@@ -18995,6 +19044,12 @@
 "Caja Rural de la Costa": [
 "data/mods/costa_dorada.json"
 ],
+"Caja común de los negocios": [
+"juego/menus_gestion_locales.py"
+],
+"Caja común de los negocios: {euros}": [
+"juego/menus_gestion_locales.py"
+],
 "Caja de Ahorros de San Lucero": [
 "data/datos/mapas/san_lucero.json"
 ],
@@ -19035,6 +19090,9 @@
 ],
 "Caja de {cosa}": [
 "juego/dependiente.py"
+],
+"Caja del local: {euros}.": [
+"juego/menus_gestion_locales.py"
 ],
 "Caja registradora": [
 "juego/catalogo_sonidos.py"
@@ -19145,6 +19203,12 @@
 "data/datos/misiones.json",
 "data/datos/misiones_extra2.json",
 "data/datos/misiones_extra2.json"
+],
+"Calcula lo que cuesta llenar todo el espacio libre, repartido entre las secciones. No cobra hasta confirmar.": [
+"juego/menus_almacenes_locales.py"
+],
+"Calcula una compra conjunta para llenar todos tus almacenes con la caja común. No cobra hasta confirmar.": [
+"juego/menus_almacenes_locales.py"
 ],
 "Caldereta de cordero de la sierra": [
 "data/mods/rocaviva.json"
@@ -19764,6 +19828,9 @@
 "Cambiar la batería": [
 "data/datos/talleres.json"
 ],
+"Cambiar la capacidad": [
+"juego/menus_almacenes_locales.py"
+],
 "Cambiar la rueda pinchada con la de repuesto: llevas {get}": [
 "juego/menus_extra.py"
 ],
@@ -19971,8 +20038,29 @@
 "Cambiáis de régimen ante notario": [
 "editor/esquema_mejoras.py"
 ],
+"Cambió el género o su precio. Revisa la venta de nuevo.": [
+"juego/almacenes_locales.py"
+],
+"Cambió el plan. Vuelve a revisar el lote; no se ha cobrado nada.": [
+"juego/menus_almacenes_locales.py"
+],
+"Cambió el precio. Revisa el pedido de nuevo.": [
+"juego/almacenes_locales.py"
+],
+"Cambió el saldo, el catálogo o el espacio. Vuelve a cotizar. No se compró nada.": [
+"juego/almacenes_locales.py"
+],
+"Cambió el stock, el espacio o el vehículo. Revisa el traslado de nuevo.": [
+"juego/almacenes_locales.py"
+],
 "Cambió en la {v}.": [
 "juego/paridad.py"
+],
+"Cambió la decisión o el saldo. Vuelve a revisarlo. No se ha cobrado nada.": [
+"juego/menus_alcaldia.py"
+],
+"Cambió lo que hay en la caja. Revísalo otra vez.": [
+"juego/menus_gestion_locales.py"
 ],
 "Camello detenido": [
 "editor/esquema.py"
@@ -20491,6 +20579,15 @@
 ],
 "Capacidad": [
 "editor/esquema_contenido.py"
+],
+"Capacidad del almacén, en unidades. Hasta {n}": [
+"juego/menus_almacenes_locales.py"
+],
+"Capacidad guardada.": [
+"juego/menus_almacenes_locales.py"
+],
+"Capacidad que se propone al abrir un almacén": [
+"editor/esquema_almacenes.py"
 ],
 "Capacidades que necesita en línea": [
 "editor/esquema_contenido.py"
@@ -22290,6 +22387,9 @@
 "juego/menus.py",
 "editor/accesibilidad/dialogos.py"
 ],
+"Cerrar el almacén": [
+"juego/menus_almacenes_locales.py"
+],
 "Cerrar el diario y volver a Puerto Bravo, al presente": [
 "data/mods/new_calder.json"
 ],
@@ -23649,6 +23749,9 @@
 ],
 "Cobra en la Discoteca Erasmus, en la Marisquería La Marina y en el Bingo La Suerte, por ese orden.": [
 "data/datos/misiones_extra2.json"
+],
+"Cobra lo que dice cada local y pone en camino los viajes.": [
+"juego/menus_almacenes_locales.py"
 ],
 "Cobra protección en {barrio}": [
 "juego/banda_propia.py"
@@ -25205,6 +25308,9 @@
 "Compra o alquila una parcela en una inmobiliaria o en la oficina de urbanismo de cada localidad, también en el campo, la costa y la montaña, dibuja el plano de oído casilla a casilla o elige uno hecho, pide el permiso de obra y construye: con una constructora, con obreros a jornal o con tus manos, en jornadas al compás. Los materiales se compran en el almacén, te los lleva su camión o los cargas en una furgoneta, o se roban de noche de otra obra. Sin permiso es más barato, pero el inspector puede multarte, precintarla y mandar derribarla. Al terminar, el edificio es tuyo y está en el mapa: vives en él, alquilas sus pisos, abres tu negocio o lo usas para tu banda; tiene facturas, averías, incendios y seguro; se reforma, se amplía y se vende. Con normal, que es lo de serie, las averías, los robos en la obra, los incendios y los impagos según los datos; con sencillo, la mitad; con exigente, la mitad más; con no, no hay nada de esto y lo que ya construiste sigue siendo tuyo. ": [
 "juego/constructor.py"
 ],
+"Compra todo lo de esta revisión con la caja común. Si algo ha cambiado, no compra nada.": [
+"juego/menus_almacenes_locales.py"
+],
 "Compra un décimo. Por soñar no cobran.": [
 "juego/respuestas_datos2.py"
 ],
@@ -25319,6 +25425,9 @@
 ],
 "Comprar entrada y ver el partido: {partido}, a las {hora}. {euros} la entrada": [
 "juego/menus_estadio.py"
+],
+"Comprar género para el almacén": [
+"juego/menus_almacenes_locales.py"
 ],
 "Comprar helados": [
 "data/datos/suenos_noche.json"
@@ -25515,6 +25624,9 @@
 ],
 "Compras fichas con efectivo, juegas poco y cobras como premio. Se pierde un {entero} por ciento por el camino, y aquí no se blanquean más de {entero2} euros al día": [
 "juego/menus_capo.py"
+],
+"Compras género para el almacén con la caja común.": [
+"juego/menus_almacenes_locales.py"
 ],
 "Compras la entrada y eliges con quién vas. Si falta un rato, esperas en la sala.": [
 "juego/espectaculos.py"
@@ -26676,6 +26788,9 @@
 ],
 "Con elecciones, cuando no gobierna nadie se convocan solas: quien puede se presenta en el ayuntamiento, se vota durante las horas de abajo y gana quien más votos saca (si empatan, quien se presentó antes). Con nombramiento, solo quien administra pone a alguien, con la orden alcaldia nombrar; también puede convocar elecciones cuando quiera.": [
 "servidor/opciones.py"
+],
+"Con ella paga el encargado lo que no cubre la caja de cada local. Intro para meter o sacar dinero.": [
+"juego/menus_gestion_locales.py"
 ],
 "Con ella puedes hacer vuelos comerciales de pasaje y de carga desde los helipuertos, los aeropuertos y los aeródromos.": [
 "data/datos/vida.json"
@@ -28426,6 +28541,9 @@
 "Con sí, al empezar el turno te toca alguien de compañero o de compañera de patrulla: va contigo en el coche y a pie te sigue. Si corres detrás de alguien que huye, o tienes a alguien esposado, y la patrulla se queda a más de {m} metros, va a por ella y te la trae para subir al detenido. Puedes elegir que sea un hombre, una mujer o lo que toque; con patrulla fija, por el rango, es siempre la misma persona. Con no, que es lo de serie, patrullas sin compañía. Las cifras y los nombres se cambian en el editor de mods. Solo jugando en solitario.": [
 "juego/policia_equipo.py"
 ],
+"Con sí, al guardar, el encargado repone solo con esta política, en lugar de lo que dice Opciones en Cuando se acaba el género. Con no, el local sigue como dice Opciones.": [
+"juego/menus_gestion_locales.py"
+],
 "Con sí, al llegar a la puerta de un lugar se dice cuál es y, si allí empieza una misión, que puedes empezarla con Intro. Con no, no se dice nada al llegar.": [
 "juego/menus_opciones.py"
 ],
@@ -28654,6 +28772,9 @@
 "Con sí, que es lo de serie, antes de cambiar la tarea a los marcados te pregunta si estás seguro y te dice cuántos son. Con no, se hace al momento.": [
 "juego/menus_opciones.py"
 ],
+"Con sí, que es lo de serie, antes de una decisión, una crisis o una negociación del pleno que saca dinero de las arcas, el juego te dice lo que cuesta, lo que hay y lo que quedaría, y pide que lo confirmes. Con no, se paga en cuanto eliges.": [
+"juego/decisiones_pendientes.py"
+],
 "Con sí, que es lo de serie, aunque falles, a quien le tiras agacha la cabeza y apunta peor un par de segundos. Con no, no.": [
 "juego/heridas.py"
 ],
@@ -28804,6 +28925,9 @@
 "Con sí, que es lo de serie, el barrio donde sacaste a alguien te reconoce: por la calle te paran para darte las gracias, y los vecinos confían en ti y te avisan de cosas (un regalo, un consejo o una prueba para tu contacto de la redacción). Se olvida poco a poco. Con no, nada de esto.": [
 "juego/emergencias.py"
 ],
+"Con sí, que es lo de serie, el móvil tiene «Decisiones pendientes»: los asuntos, las crisis y los plenos de la alcaldía y los pedidos de género de tus locales, ordenados por lo que antes vence, para abrir cada uno desde ahí. Con no, no sale, y cada cosa se ve en su sitio.": [
+"juego/decisiones_pendientes.py"
+],
 "Con sí, que es lo de serie, el piloto del GPS, que se pone con la Y, lleva también los barcos, las lanchas, los helicópteros y las avionetas: marca un destino en el GPS y el barco navega solo hasta él rodeando la tierra, o el aparato, ya en el aire, vuela hasta él y se para encima. Despegar y aterrizar, con la F, siguen siendo cosa tuya. Las flechas o el Espacio te devuelven el mando al momento, y la Y se lo vuelve a dar. Si delante hay poca agua, el barco está muy dañado, se queda sin combustible o no hay camino, se para y lo dice, y sigue solo cuando puede. En un servidor en línea, si la posición del barco cambia sin que la mueva él, o al volver tras un corte, sigue desde un punto seguro de la ruta o se quita diciéndolo. Con no, el piloto del GPS solo conduce en tierra.": [
 "juego/piloto_vehiculos.py"
 ],
@@ -28909,6 +29033,9 @@
 "Con sí, que es lo de serie, en el móvil sale Llamar a tus encargados: llamas al encargado de un negocio tuyo, o a quien de tu banda lo lleve, y le mandas cosas sin ir al local: pedir género eligiendo la sección y cuánto, normal o urgente, pagado por ti o por la caja; cambiar precios y horario; cerrar hoy o volver a abrir; mandar limpiar o espiar a la competencia; preguntar cómo va y atender sus avisos. De madrugada o si llamas demasiado se queja, y alguien poco leal puede quedarse parte del género. Con no, todo eso se hace yendo al local.": [
 "juego/llamar_encargado.py"
 ],
+"Con sí, que es lo de serie, en el móvil tienes Gestión de stock de tus negocios: cada local con mostrador puede tener su política de reposición (cuándo pedir, hasta cuánto, lo más que gasta el encargado en un día y la reserva que se queda en su caja), una caja común para todos y un almacén en cada localidad, con su género, sus mínimos de aviso y tus furgonetas para repartir. El encargado paga con la caja del local y la caja común, nunca con tu dinero. Mientras no actives la política de un local, todo sigue como antes. Con no, nada de esto: lo que haya en la caja común y en los almacenes se queda guardado para cuando vuelvas a ponerlo en sí. Solo sin conexión y con la clientela de tus negocios.": [
+"juego/gestion_locales.py"
+],
 "Con sí, que es lo de serie, en el móvil ves a cada persona importante en cinco ejes (confianza, cariño, respeto, miedo y deuda), tu árbol de familia y, con hijos, puedes pasar el testigo y seguir con tu heredero. Con no, no sale.": [
 "juego/historia_mas.py"
 ],
@@ -28926,6 +29053,9 @@
 ],
 "Con sí, que es lo de serie, en el móvil, en La alcaldía, puedes poner un alcalde títere chantajeándolo con un secreto suyo, o sacar adelante una moción de censura con los concejales que compras o que te deben un favor. Gobiernas desde la sombra, por el móvil; si un periodista o una jueza tiran del hilo, cae tu títere y la causa es para ti. Con no, solo se llega por las urnas.": [
 "juego/alcaldia.py"
+],
+"Con sí, que es lo de serie, en el móvil, en Mercado negro, Receptadores, Intro sobre un modelo por el que pagan una prima marca en el GPS el más cercano que esté aparcado y libre en tu localidad. Si solo lo hay en otra, el GPS te lleva a la estación de tren, o a la de autobuses si no hay tren, y te dice la localidad; si allí se llega por mar o por aire, solo te la dice. No se puede durante una misión. Con no, la lista solo informa y tienes que buscarlos tú por la calle. Necesita el mercado negro. En un servidor en línea no hay mercado negro.": [
+"juego/menus_opciones.py"
 ],
 "Con sí, que es lo de serie, en el móvil, en Robar en una casa, buscas una vivienda, la vigilas para saber cuándo está vacía, si hay perro, alarma o cámara, y entras a oscuras por la puerta, una ventana o la terraza. Dentro, habitación a habitación, todo hace ruido: el perro ladra, la alarma pita, los vecinos llaman a la policía y los dueños pueden volver. Lo que te llevas lo compra el perista. Con no, no sale.": [
 "juego/robo_casas.py"
@@ -28971,6 +29101,9 @@
 ],
 "Con sí, que es lo de serie, en la ficha de cada uno de tu banda sale Que te lleve en coche: viene a por ti y conduce él, con lo que sabe. Con Mayúsculas J le dices adónde ir, que siga a un coche, que pierda a la policía, que vaya despacio o deprisa, o que pare; tú disparas desde el asiento de al lado con Q y Control. Conduciendo contigo mejora, y se queda hasta medianoche. Con no, el chófer es el de siempre, desde el móvil.": [
 "juego/banda_chofer.py"
+],
+"Con sí, que es lo de serie, en la gestión de stock de cada local puedes poner por debajo de cuánta limpieza la hace el encargado al cierre, pagada como el género: de la caja del local y de la caja común, dentro del tope diario, y después del género. Si ese día ya se limpió, en persona o por teléfono, no se repite. Con no, solo se limpia cuando lo haces o lo mandas tú. Va con las reseñas y la limpieza de tus negocios.": [
+"juego/gestion_locales.py"
 ],
 "Con sí, que es lo de serie, en la notaría puedes llevarte el baúl de la herencia a una de tus casas, y desde casa devolverlo. En casa se abre igual: lees el diario y, al cerrarlo, vuelves a tu casa; miras lo que hay dentro y sacas tus cosas. Si entran ladrones en esa casa, pueden llevarse algo de lo guardado, nunca el diario ni los recuerdos de la herencia. Con no, el baúl está siempre en la notaría, y si lo tenías en casa vuelve allí con todo. Solo jugando en solitario.": [
 "juego/epocas.py"
@@ -29049,6 +29182,9 @@
 ],
 "Con sí, que es lo de serie, las motos que llegan en la 1.8.3 (la deportiva Rayo Negro, la custom Bisonte, la trail Lince, el ciclomotor Hormiga de reparto y la eléctrica Voltio) circulan en el tráfico y aparecen aparcadas por los barrios. Con no, solo se compran en las tiendas de motos y no salen por la calle.": [
 "juego/menus_opciones.py"
+],
+"Con sí, que es lo de serie, las plantas tuyas que producen (una embotelladora, una cooperativa...) fabrican cada noche género para tus tiendas de la misma localidad: va a sus estantes y lo que no cabe, al almacén. Se paga la materia prima, más barata que comprarlo hecho, con la caja de la planta y la caja común; lo que no cabe o no se puede pagar no se produce. Con no, no producen: dan lo de siempre.": [
+"juego/gestion_locales.py"
 ],
 "Con sí, que es lo de serie, lo que dan tus negocios cada medianoche sube o baja con la gente que hay por la calle: el verano y las fiestas la llenan, una gota fría o un temporal la vacían. Con no, dan siempre lo mismo, como antes. En un servidor en línea no cuenta.": [
 "juego/apagones.py"
@@ -29172,6 +29308,9 @@
 ],
 "Con sí, que es lo de serie, si tienes un almacén de contrabando, en tus negocios puedes levantar una trastienda oculta, detrás de una pared falsa, y guardar allí cajas del almacén. Las redadas del almacén no las encuentran, aunque alguna inspección puede dar con ella. Con no, no hay trastiendas.": [
 "juego/contrabando_pesado.py"
+],
+"Con sí, que es lo de serie, si tienes una empresa de mensajería en una localidad con almacén, ella lleva el género a tus locales cuando no va una furgoneta tuya: el flete se paga una vez, de la caja del local o de la caja común, y a medianoche entra como lo que da tu mensajería, con sus impuestos. Con no, lo lleva un reparto contratado y el flete se va.": [
+"juego/gestion_locales.py"
 ],
 "Con sí, que es lo de serie, si vas a pie y te buscan mucho, la policía suelta un perro: se le oye ladrar y acercarse. Si te alcanza te muerde, vas más despacio un rato y a veces te tira al suelo. Se le despista subiendo a un vehículo, entrando en un edificio, metiéndote en el agua o corriendo lejos hasta que se cansa; si llevas pienso, a veces se para a comérselo. Herirle es delito. En un servidor con policía común no sale.": [
 "juego/menus_opciones.py"
@@ -30354,11 +30493,21 @@
 "Configuración: %s": [
 "servidor/__main__.py"
 ],
+"Configurar todos los locales": [
+"juego/menus_gestion_locales.py"
+],
 "Confirmación": [
 "editor/accesibilidad/dialogos.py"
 ],
 "Confirmar antes de cambiar la tarea a varios": [
 "juego/menus_opciones.py"
+],
+"Confirmar compra completa": [
+"juego/menus_almacenes_locales.py"
+],
+"Confirmar este lote": [
+"juego/menus_almacenes_locales.py",
+"juego/menus_almacenes_locales.py"
 ],
 "Confirmar: quitarles la tarea a los {k} marcados": [
 "juego/tareas_grupo.py"
@@ -31685,6 +31834,12 @@
 "Cotilleos, pistas de lo que pasa hoy y lo que se dice de lo que has hecho.": [
 "juego/menus_vida_prot.py"
 ],
+"Cotizar llenado de este almacén": [
+"juego/menus_almacenes_locales.py"
+],
+"Cotizar llenado de todos mis almacenes": [
+"juego/menus_almacenes_locales.py"
+],
 "Coto de caza": [
 "editor/esquema_ocio.py"
 ],
@@ -31768,6 +31923,9 @@
 ],
 "Crisis de estrés": [
 "editor/esquema_mente_vida.py"
+],
+"Crisis en {loc}: {asunto}": [
+"juego/decisiones_pendientes.py"
 ],
 "Crisis en {loc}: {texto} Decide en el móvil, en La alcaldía, o en el despacho.": [
 "juego/alcaldia.py",
@@ -32341,6 +32499,9 @@
 ],
 "Cuando una llamada llega a la policía": [
 "editor/esquema_caos.py"
+],
+"Cuando una sección baja hasta aquí, el encargado pide.": [
+"juego/menus_gestion_locales.py"
 ],
 "Cuando uno levanta la mano, el otro se toca la gorra y se calla. Al acabar, se reparten las cajas en el aparcamiento.": [
 "data/datos/misiones_historias.json"
@@ -33202,6 +33363,9 @@
 "Cuándo pasa": [
 "editor/esquema_evolucion.py"
 ],
+"Cuándo pedir tiene que ser menos que hasta cuánto, y eso no puede pasar de {n}, lo que cabe en cada sección.": [
+"juego/menus_gestion_locales.py"
+],
 "Cuándo puede presentarse la policía a la puerta de un local clandestino con encargos propios, como El Purgatorio, para detener a quien lo lleva. Cuando ocurre, al entrar sale arriba del menú la urgencia para salir haciendo de señuelo y llevarte a las patrullas lejos hasta que escape. Con nunca, no hay redadas sorpresa al entrar, aunque el encargo sigue saliendo en su tablón. Cámbialo con las flechas izquierda y derecha.": [
 "juego/contratos.py"
 ],
@@ -33316,6 +33480,15 @@
 ],
 "Cuántas unidades": [
 "juego/menus_constructor.py"
+],
+"Cuántas unidades compras. Caben {n}": [
+"juego/menus_almacenes_locales.py"
+],
+"Cuántas unidades envías. Hasta {n}": [
+"juego/menus_almacenes_locales.py"
+],
+"Cuántas unidades vendes. Hay {n}": [
+"juego/menus_almacenes_locales.py"
 ],
 "Cuántas veces denuncia a la policía el antiguo dueño cuando le amenazas o le asustas: normal, que es lo de serie, pocas veces, a menudo o nunca. Una denuncia es una multa y búsqueda.": [
 "juego/menus_opciones.py"
@@ -33788,6 +33961,18 @@
 ],
 "Cuántos estáis en la partida, contándote a ti. Debajo está cada uno de tus amigos.": [
 "juego/menus_online.py"
+],
+"Cuántos euros metes desde el banco": [
+"juego/menus_gestion_locales.py"
+],
+"Cuántos euros metes desde lo que llevas": [
+"juego/menus_gestion_locales.py"
+],
+"Cuántos euros sacas al banco": [
+"juego/menus_gestion_locales.py"
+],
+"Cuántos euros sacas en efectivo": [
+"juego/menus_gestion_locales.py"
 ],
 "Cuántos guardaespaldas te acompañan, sin pagarles. Se cambia con las flechas izquierda y derecha.": [
 "data/datos/trucos.json"
@@ -34513,6 +34698,9 @@
 ],
 "Cómo se dice lo que falta": [
 "editor/esquema_evolucion.py"
+],
+"Cómo se dice lo que produce": [
+"editor/esquema_almacenes.py"
 ],
 "Cómo se dice que suben los precios": [
 "editor/esquema.py"
@@ -37450,6 +37638,16 @@
 "Decisiones de los puestos con responsabilidad": [
 "editor/esquema_honrado.py"
 ],
+"Decisiones pendientes": [
+"juego/decisiones_pendientes.py",
+"juego/menus_movil.py"
+],
+"Decisiones pendientes en el móvil": [
+"juego/decisiones_pendientes.py"
+],
+"Decisiones pendientes. Vencen hoy: {hoy}. Pueden esperar: {resto}.": [
+"juego/decisiones_pendientes.py"
+],
 "Decisión de un puesto con responsabilidad": [
 "editor/esquema_honrado.py"
 ],
@@ -37622,6 +37820,9 @@
 ],
 "Deja de ser un bebé": [
 "editor/esquema_familia.py"
+],
+"Deja de usarlo para repartir. Si está de reparto, espera a que vuelva.": [
+"juego/menus_almacenes_locales.py"
 ],
 "Deja de venir cuando te detienen. Lo que le debes, se lo sigues debiendo.": [
 "juego/tratos_hampa.py"
@@ -42372,6 +42573,7 @@
 "editor/esquema_agenda_ayudas.py",
 "editor/esquema_alcaldia.py",
 "editor/esquema_aliento_motos.py",
+"editor/esquema_almacenes.py",
 "editor/esquema_banda_propia.py",
 "editor/esquema_caos.py",
 "editor/esquema_carretera.py",
@@ -45047,6 +45249,9 @@
 "El almacén está precintado por la policía. Vuelve dentro de {dias}.": [
 "juego/imperio.py"
 ],
+"El almacén está vacío.": [
+"juego/menus_almacenes_locales.py"
+],
 "El almacén más grande de los muelles. Fergus Kinnane tiene aquí su despacho, entre cajas que dicen maquinaria y huelen a whisky.": [
 "data/mods/new_calder.json"
 ],
@@ -45327,6 +45532,12 @@
 ],
 "El asunto sigue pendiente: lo tienes aquí y en el móvil.": [
 "juego/plantilla_oficina.py"
+],
+"El asunto ya no está pendiente.": [
+"juego/decisiones_pendientes.py",
+"juego/decisiones_pendientes.py",
+"juego/menus_alcaldia.py",
+"juego/menus_alcaldia.py"
 ],
 "El ataúd da un golpe seco contra el fondo. Alguien de la familia ahoga un grito.": [
 "data/datos/evolucion.json"
@@ -47440,6 +47651,9 @@
 "juego/justicia.py",
 "data/datos/justicia.json"
 ],
+"El encargado ha limpiado {local} al cierre por {euros}, de la caja del local y la caja común.": [
+"juego/negocios_vivos.py"
+],
 "El encargado le pide que no vuelva a esa zona. Te vas a casa tranquil[o|a] y sin sustos.": [
 "data/datos/evolucion.json"
 ],
@@ -48348,6 +48562,9 @@
 "El identificador de la cooperativa. Sin valor, en todas.": [
 "editor/esquema_trabajos_mundo.py"
 ],
+"El identificador de la sección de los mostradores que fabrica: bebidas, por ejemplo. Va a las tiendas tuyas de su localidad que la venden.": [
+"editor/esquema_almacenes.py"
+],
 "El identificador de otra banda de la cárcel.": [
 "editor/esquema_justicia.py"
 ],
@@ -48473,6 +48690,9 @@
 ],
 "El identificador del metal o la piedra de la joyería, o del objeto de valor de la mochila.": [
 "editor/esquema_marli.py"
+],
+"El identificador del negocio (un lugar de tipo negocio, de los datos o de un mod). Si no está en el mundo, no produce.": [
+"editor/esquema_almacenes.py"
 ],
 "El identificador del objeto: casco_moto.": [
 "editor/esquema_aliento_motos.py"
@@ -48991,6 +49211,9 @@
 ],
 "El localizador de los coches robados": [
 "juego/vehiculos_mas.py"
+],
+"El localizador de los receptadores no está disponible.": [
+"juego/buscar_aparcados.py"
 ],
 "El localizador lo sitúa: el GPS te lleva allí, sin empezar la misión.": [
 "juego/robo_vehiculos.py"
@@ -50985,6 +51208,12 @@
 "El reparto de estos días: {lista}": [
 "juego/banda_encargos.py"
 ],
+"El reparto de {empresa} llega a {local}, que ya no es tuyo: el género se queda allí.": [
+"juego/clientela.py"
+],
+"El reparto de {empresa} para {local} vuelve al almacén: el local ya no es tuyo.": [
+"juego/clientela.py"
+],
 "El reparto lo hacía yo de pequeño. Primero la farmacia, luego la sastrería y al final el hotel del muelle. El boticario es el que más pide.": [
 "data/mods/new_calder.json"
 ],
@@ -52035,6 +52264,9 @@
 ],
 "El tope de tu banda": [
 "juego/sedes_banda.py"
+],
+"El tope diario no deja pedirlo. Lee el precio y de qué caja sale antes de decidir. No sube el tope.": [
+"juego/menus_gestion_locales.py"
 ],
 "El toque doble: estás apuntando bien, o el barrido de la fuerza pasa por el punto justo. Pulsa Intro.": [
 "juego/catalogo_sonidos.py"
@@ -54336,6 +54568,9 @@
 "En el almacén no hay nada que colocar ahora.": [
 "juego/dependiente.py"
 ],
+"En el almacén no hay nada que venda este local.": [
+"juego/menus_almacenes_locales.py"
+],
 "En el almacén: {ataudes}; y {flores} ramos de flores.": [
 "juego/funeraria_propia.py",
 "data/datos/evolucion.json"
@@ -55285,8 +55520,12 @@
 "servidor/opciones.py",
 "servidor/opciones.py"
 ],
+"En euros, por viaje: lo paga el local que recibe, o se reparte entre los de una ruta.": [
+"editor/esquema_almacenes.py"
+],
 "En euros.": [
 "editor/esquema_alcaldia.py",
+"editor/esquema_almacenes.py",
 "editor/esquema_crimen_memoria.py",
 "editor/esquema_crimen_memoria.py",
 "editor/esquema_crimen_memoria.py",
@@ -55390,6 +55629,9 @@
 ],
 "En guerra: {get} se lo disputa a {get2}.": [
 "juego/extras3.py"
+],
+"En género, fletes y limpieza, todo junto.": [
+"juego/menus_gestion_locales.py"
 ],
 "En hora punta se tarda más en coche que a pie.": [
 "juego/respuestas_datos1.py"
@@ -56399,6 +56641,9 @@
 "En mi sitio. Desde aquí veo las dos esquinas.": [
 "juego/golpes.py",
 "data/datos/vida.json"
+],
+"En minutos del juego.": [
+"editor/esquema_almacenes.py"
 ],
 "En minúscula y con su artículo: los pescadores.": [
 "editor/esquema_crimen_memoria.py"
@@ -57498,6 +57743,10 @@
 "En una visita": [
 "editor/esquema_inquilinos.py"
 ],
+"En unidades de género.": [
+"editor/esquema_almacenes.py",
+"editor/esquema_almacenes.py"
+],
 "En unidades de la mira.": [
 "editor/esquema_ocio.py"
 ],
@@ -57750,12 +57999,18 @@
 "juego/persecucion.py",
 "data/datos/vida.json"
 ],
+"En {localidad} no se ha hecho nada: {motivo}.": [
+"juego/menus_almacenes_locales.py"
+],
 "En {local} aún es pronto para otro evento: faltan {dias} días.": [
 "juego/afluencia.py",
 "data/datos/evolucion.json"
 ],
 "En {local} falta dinero en la caja: {euros}. Alguien de la plantilla tiene la mano larga.": [
 "juego/negocios_vivos.py"
+],
+"En {local} no cabe más {seccion}.": [
+"juego/menus_almacenes_locales.py"
 ],
 "En {local} no hay encargado a quien llamar. Pónselo en el propio local, o que lo lleve alguien de tu banda.": [
 "juego/llamar_encargado.py"
@@ -59348,11 +59603,17 @@
 "Enviar a tu gente a defender {nombre}: unas {int} de cada 10 posibilidades": [
 "juego/reconquista.py"
 ],
+"Enviar a un negocio": [
+"juego/menus_almacenes_locales.py"
+],
 "Enviar gente": [
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py",
 "editor/esquema.py"
+],
+"Enviar género a un local": [
+"juego/menus_almacenes_locales.py"
 ],
 "Enviarle 50 euros": [
 "juego/menus_online.py"
@@ -60227,6 +60488,9 @@
 "juego/menus.py",
 "juego/menus_enlinea.py"
 ],
+"Esa cantidad no vale: de 0 a {n}.": [
+"juego/menus_gestion_locales.py"
+],
 "Esa cantidad, como mucho, en por ciento de lo que tienes": [
 "editor/esquema_mejoras.py"
 ],
@@ -60749,6 +61013,12 @@
 "Escribe solo la cantidad, en euros.": [
 "juego/proteccion_barrios.py"
 ],
+"Escribe un mínimo de cero a la capacidad del almacén.": [
+"juego/menus_almacenes_locales.py"
+],
+"Escribe un porcentaje entre 0 y 100. Cero apaga la limpieza automática.": [
+"juego/menus_gestion_locales.py"
+],
 "Escribe un texto con todas las frases de las misiones y el nombre de archivo de cada grabación.": [
 "editor/ventana.py"
 ],
@@ -61178,6 +61448,10 @@
 "Ese negocio no le sirve para su sueño.": [
 "juego/suenos.py"
 ],
+"Ese negocio ya no es tuyo.": [
+"juego/menus_gestion_locales.py",
+"juego/menus_gestion_locales.py"
+],
 "Ese negocio ya no es tuyo: no hay nada que pedir.": [
 "juego/clientela.py"
 ],
@@ -61241,6 +61515,9 @@
 "juego/pareja_se_entera.py",
 "data/datos/vida_cotidiana.json"
 ],
+"Ese receptador ya no paga una prima por ese modelo.": [
+"juego/buscar_aparcados.py"
+],
 "Ese servidor no lo dice sin entrar: es de una versión anterior, o no contesta. Se sabrá al entrar.": [
 "juego/menus_contenido.py"
 ],
@@ -61263,8 +61540,14 @@
 "Ese vehículo es de una misión: no te lo puedes quedar, ni guardarlo, venderlo o mejorarlo.": [
 "juego/misvehiculos.py"
 ],
+"Ese vehículo está de reparto: espera a que vuelva.": [
+"juego/menus_almacenes_locales.py"
+],
 "Ese vehículo está lleno de enemigos.": [
 "juego/conduccion.py"
+],
+"Ese vehículo no está disponible.": [
+"juego/menus_almacenes_locales.py"
 ],
 "Ese vehículo no puede ser tuyo.": [
 "juego/menus_trucos.py"
@@ -64858,6 +65141,9 @@
 "Faltan {d} para el muelle de {dest}. Velocidad, {v} nudos; límite, {l}. Telégrafo: {m}. Rumbo: {r}.": [
 "juego/faenas.py"
 ],
+"Faltan {euros} en la caja común. No se comprará nada.": [
+"juego/menus_almacenes_locales.py"
+],
 "Faltan {euros} en la caja: salen de tu sueldo.": [
 "juego/dependiente.py"
 ],
@@ -66315,6 +66601,9 @@
 "Flechas: mover el cursor. Tabulador: lugares cercanos al cursor. N: descripción. D: distancia desde tu posición. Inicio: volver a donde estás. Intro: marcar en el GPS. Escape: salir.": [
 "juego/pantallas.py"
 ],
+"Flete de un reparto desde el almacén": [
+"editor/esquema_almacenes.py"
+],
 "Flexiones y carreras de muro a muro. Despeja la cabeza.": [
 "juego/menus_justicia.py"
 ],
@@ -67721,6 +68010,9 @@
 "GPS hacia {nombre}. Si se mueve, vuelve a marcarlo.": [
 "juego/online.py"
 ],
+"GPS marcado al más cercano: {sitio}.": [
+"juego/buscar_aparcados.py"
+],
 "GPS, baliza, anuncios y sonidos de orientación.": [
 "juego/menus_opciones.py"
 ],
@@ -68047,6 +68339,12 @@
 "Gasto {a} por segundo, aviso al {b}": [
 "editor/esquema_aliento_motos.py"
 ],
+"Gasto único: {c} de las arcas. Hay {s}; quedarían {r}.": [
+"juego/menus_alcaldia.py"
+],
+"Gasto único: {c} de las arcas. Hay {s}; quedarían {r}. Las arcas quedarían en deuda.": [
+"juego/menus_alcaldia.py"
+],
 "Gastos de envío": [
 "editor/esquema_evolucion.py"
 ],
@@ -68345,6 +68643,20 @@
 ],
 "Gente, móvil y menús": [
 "juego/mando.py"
+],
+"Gestión de stock de tus negocios": [
+"juego/menus_gestion_locales.py",
+"juego/menus_gestion_locales.py"
+],
+"Gestión de stock y almacenes de tus negocios": [
+"juego/gestion_locales.py"
+],
+"Gestión de stock y almacenes: números": [
+"editor/esquema_almacenes.py",
+"editor/esquema_almacenes.py"
+],
+"Gestión de stock: plantas que producen": [
+"editor/esquema_almacenes.py"
 ],
 "Gestión hotelera": [
 "data/datos/estadio_universidad.json",
@@ -69552,6 +69864,9 @@
 "editor/esquema_ocio_mesa.py",
 "editor/esquema_ocio_mesa.py"
 ],
+"Guardar la política": [
+"juego/menus_gestion_locales.py"
+],
 "Guardar lo que llevas encima: {_cuantos}": [
 "juego/menus_cocina.py"
 ],
@@ -69841,6 +70156,12 @@
 "editor/esquema_vida_civica.py",
 "editor/esquema_vida_protagonista.py",
 "editor/esquema_vida_protagonista.py"
+],
+"Género en camino a {local}.": [
+"juego/menus_almacenes_locales.py"
+],
+"Género guardado en el almacén. La caja común tiene {euros}.": [
+"juego/menus_almacenes_locales.py"
 ],
 "Género ilegal en una discoteca": [
 "juego/imperio.py"
@@ -70556,6 +70877,9 @@
 ],
 "Hace falta {n} de mano, y tienes {h}. Trabaja turnos en el taller.": [
 "juego/menus_joyeria.py"
+],
+"Hace lo que dice el título de este menú.": [
+"juego/menus_almacenes_locales.py"
 ],
 "Hace lo que hace.": [
 "juego/respuestas_datos1.py"
@@ -72093,6 +72417,9 @@
 "juego/talleres.py",
 "data/datos/talleres.json"
 ],
+"Hay que ir a {lugar}.": [
+"juego/decisiones_pendientes.py"
+],
 "Hay que llevar una copia del expediente a la periodista de Puerto Bravo antes de que Belmonte cierre las carreteras. Y las ha cerrado hace una hora.": [
 "data/datos/misiones_extra2.json"
 ],
@@ -72355,6 +72682,9 @@
 "juego/poder.py",
 "data/datos/poder.json"
 ],
+"Hay {euros}.": [
+"juego/menus_gestion_locales.py"
+],
 "Hay {len} misiones nuevas disponibles, algunas en otras localidades. Míralas en el móvil con M.": [
 "juego/misiones.py"
 ],
@@ -72552,6 +72882,9 @@
 ],
 "Hecho. En la próxima conversación se vuelve a preguntar a cada servicio.": [
 "juego/menus_charla.py"
+],
+"Hecho. La caja común tiene {euros}.": [
+"juego/menus_gestion_locales.py"
 ],
 "Hecho. Salgo ya.": [
 "juego/misvehiculos.py",
@@ -75426,6 +75759,7 @@
 "editor/esquema_alcaldia.py",
 "editor/esquema_alcaldia.py",
 "editor/esquema_aliento_motos.py",
+"editor/esquema_almacenes.py",
 "editor/esquema_banda_propia.py",
 "editor/esquema_banda_propia.py",
 "editor/esquema_banda_propia.py",
@@ -76622,11 +76956,17 @@
 "Intro abre Tu familia: el embarazo o la adopción, y cada hijo con lo que necesita y lo que podéis hacer juntos.": [
 "juego/menus_familia.py"
 ],
+"Intro abre el almacén de esta localidad: abrirlo, comprar, vender, mandar género a tus locales y sus vehículos.": [
+"juego/menus_almacenes_locales.py"
+],
 "Intro abre el barrio: guardia fija, refuerzos, invertir y marcarlo en el GPS. La lealtad y la defensa van de 0 a 100. La amenaza se puede consultar siempre; con informantes, o con el barrio de tu parte, sabrás además quién viene y cuándo.": [
 "juego/reconquista.py"
 ],
 "Intro abre el bloque. Dentro, cada función dice con qué tecla va, y F1 la explica.": [
 "juego/menus_ajustes.py"
+],
+"Intro abre el local: su género, su política, su caja y su limpieza.": [
+"juego/menus_gestion_locales.py"
 ],
 "Intro abre ese año de la crónica.": [
 "juego/menus_mundo_cuenta.py"
@@ -76695,11 +77035,20 @@
 "Intro añade cada cosa al pedido. Al final, Hacer el pedido": [
 "juego/domicilio.py"
 ],
+"Intro calcula un pedido hasta la cantidad de la política, del almacén si lo hay o del proveedor. Se lee el precio y se confirma.": [
+"juego/menus_gestion_locales.py"
+],
 "Intro cambia a la siguiente que tengas: normal, perforante, expansiva o subsónica.": [
 "juego/heridas.py"
 ],
 "Intro cambia dónde está cada una": [
 "juego/portatil.py"
+],
+"Intro cambia el mínimo. Si el almacén baja de ahí, se avisa con un sonido; no se compra nada.": [
+"juego/menus_almacenes_locales.py"
+],
+"Intro cambia el umbral. Si la limpieza baja de ahí, el encargado limpia al cierre y lo paga como el género: de la caja del local y la caja común, dentro del tope diario y después del género. Si ese día ya se limpió, no se repite.": [
+"juego/menus_gestion_locales.py"
 ],
 "Intro cambia entre baja, normal y alta. Con la baja ahorras, pero se te van enfriando; con la alta, cada día te son algo más leales. Si un día no te llega para pagar, el menos leal se va y los demás se enfadan. Alguien muy poco leal puede traicionarte.": [
 "juego/sistemas.py"
@@ -76773,6 +77122,9 @@
 "Intro elige quién lleva la puerta, con lo que cobra cada noche, o te quedas sin nadie.": [
 "juego/menus_imperio.py"
 ],
+"Intro elige qué le mandas.": [
+"juego/menus_almacenes_locales.py"
+],
 "Intro en uno te da el encargo de robarlo": [
 "juego/menus_imperio.py"
 ],
@@ -76841,6 +77193,9 @@
 ],
 "Intro le invita, o deja de invitarle si ya viene. Tu pareja viene si no está dolida contigo; quien va contigo y tus hijos pequeños, siempre; tus amistades y tus conocidos, si no tienen otros planes. Quien dice que sí te espera en la plaza esa noche, y si no vas, se lo toma mal.": [
 "juego/nochevieja.py"
+],
+"Intro lee lo que se compraría para este almacén, sección por sección.": [
+"juego/menus_almacenes_locales.py"
 ],
 "Intro llega antes.": [
 "editor/esquema_trabajos_mundo.py"
@@ -76928,6 +77283,9 @@
 "Intro marca en el GPS el lugar donde empieza": [
 "juego/menus_movil.py"
 ],
+"Intro marca en el GPS el más cercano que esté aparcado, o la estación si está en otra localidad. No se puede buscar durante una misión.": [
+"juego/tactica.py"
+],
 "Intro marca en el GPS el sitio de la misión.": [
 "juego/menus_enlinea.py"
 ],
@@ -76969,6 +77327,9 @@
 ],
 "Intro para cambiarlo. Un abogado mejor rebaja la pena y ayuda a que te absuelvan.": [
 "juego/menus_justicia.py"
+],
+"Intro para cambiarlo; se guarda con Guardar la política.": [
+"juego/menus_gestion_locales.py"
 ],
 "Intro para coger una del armero o devolver la que llevas. Si caes o te detienen, vuelve sola al armero.": [
 "juego/arsenal_red.py"
@@ -77110,6 +77471,12 @@
 ],
 "Intro pasa antes.": [
 "editor/esquema_trabajos_mundo.py"
+],
+"Intro pide cuántas unidades; luego se lee el flete y se confirma.": [
+"juego/menus_almacenes_locales.py"
+],
+"Intro pide cuántas unidades; luego se lee el precio y se confirma.": [
+"juego/menus_almacenes_locales.py"
 ],
 "Intro pone o quita cada joya. Escape, atrás": [
 "juego/joyas_puestas.py"
@@ -79377,6 +79744,9 @@
 "La alcaldía: asuntos del día": [
 "juego/alcaldia.py"
 ],
+"La alcaldía: confirmar los gastos de las arcas": [
+"juego/decisiones_pendientes.py"
+],
 "La alcaldía: corrupción": [
 "editor/esquema_alcaldia.py"
 ],
@@ -80182,6 +80552,9 @@
 ],
 "La cantidad rápida pequeña, por ciento de lo que cabe en una sección": [
 "editor/esquema_evolucion.py"
+],
+"La capacidad no puede ser menor que lo que ya hay dentro ni mayor que {n} unidades.": [
+"juego/menus_almacenes_locales.py"
 ],
 "La cara": [
 "data/datos/vida_protagonista.json"
@@ -90324,6 +90697,9 @@
 "Limpiar la lápida": [
 "juego/menus_museo.py"
 ],
+"Limpiar por debajo de este porcentaje. Cero la apaga": [
+"juego/menus_gestion_locales.py"
+],
 "Limpiar tus armas: {n}": [
 "juego/desgaste.py"
 ],
@@ -90336,6 +90712,21 @@
 "Limpias y engrasas {armas}. Como nuevas.": [
 "juego/desgaste.py",
 "data/datos/evolucion.json"
+],
+"Limpieza automática apagada. Ahora está en {n} de 100": [
+"juego/menus_gestion_locales.py"
+],
+"Limpieza automática cambiada en {n} locales.": [
+"juego/menus_gestion_locales.py"
+],
+"Limpieza automática de todos los locales": [
+"juego/menus_gestion_locales.py"
+],
+"Limpieza automática de tus negocios": [
+"juego/gestion_locales.py"
+],
+"Limpieza automática por debajo de {umbral} de 100. Ahora está en {n}": [
+"juego/menus_gestion_locales.py"
 ],
 "Limpieza de calles y playas": [
 "data/datos/alcaldia.json"
@@ -90362,6 +90753,9 @@
 ],
 "Limpieza pagada: no se puede en un servidor": [
 "juego/limpieza.py"
+],
+"Limpieza para todos los locales: por debajo de este porcentaje; cero la apaga": [
+"juego/menus_gestion_locales.py"
 ],
 "Limpieza por debajo de la que está sucio": [
 "editor/esquema_evolucion.py"
@@ -91534,6 +91928,12 @@
 ],
 "Llena los estantes. Sin género no hay qué vender.": [
 "juego/locales.py"
+],
+"Llenado registrado. Solo se cobró de la caja común.": [
+"juego/menus_almacenes_locales.py"
+],
+"Llenado: {n} almacenes, {unidades} unidades; total {coste} de la caja común, que tiene {saldo}.": [
+"juego/menus_almacenes_locales.py"
 ],
 "Llenan el depósito de agua del camión.": [
 "juego/vehiculos_calle.py",
@@ -93461,6 +93861,9 @@
 "Lo más que baja por la oferta": [
 "editor/esquema_evolucion.py"
 ],
+"Lo más que cabe en un almacén": [
+"editor/esquema_almacenes.py"
+],
 "Lo más que cambia un precio de un día para otro, por ciento": [
 "editor/esquema_evolucion.py"
 ],
@@ -93485,11 +93888,17 @@
 "Lo más que el servidor reconoce de cada fuente de dinero de lo privado sale de los datos del juego: lo que da como mucho en una hora del juego. Con 100 se reconoce eso; con 50, la mitad; con 200, el doble.": [
 "servidor/opciones.py"
 ],
+"Lo más que gasta el encargado en un día, en euros": [
+"juego/menus_gestion_locales.py"
+],
 "Lo más que paga el servidor por ganar una pelea con una banda de la calle, en euros. El premio sale de los datos del juego (de serie no hay premio); esto es su tope. Con 0, nunca se paga nada.": [
 "servidor/opciones.py"
 ],
 "Lo más que paga el servidor por la nómina de un periodo, en euros, diga lo que diga el mundo del juego o un mod.": [
 "servidor/opciones.py"
+],
+"Lo más que produce cada medianoche.": [
+"editor/esquema_almacenes.py"
 ],
 "Lo más que puede cobrar un jugador por hora en la lonja, en euros. Lo que pase de ahí no se pierde: lo cobra en la hora siguiente. Los depósitos que vuelven no cuentan. Con 0, sin tope.": [
 "servidor/opciones.py"
@@ -94359,6 +94768,9 @@
 ],
 "Lo que cuesta la llamada al concurso": [
 "editor/esquema_vida_protagonista.py"
+],
+"Lo que cuesta la materia prima": [
+"editor/esquema_almacenes.py"
 ],
 "Lo que cuesta la solicitud de adopción": [
 "editor/esquema_familia.py"
@@ -96222,6 +96634,9 @@
 "editor/esquema_marli.py",
 "editor/esquema_suenos_noche.py"
 ],
+"Lo que quedaba en la caja de {local}, que ya no es tuyo, pasa a tu cuenta del banco: {euros}.": [
+"juego/gestion_locales.py"
+],
 "Lo que quedaba en las cajas, {resto} euros, te llega {v}.": [
 "juego/extras3.py"
 ],
@@ -97431,6 +97846,12 @@
 "Lo que tarda en volver en sí quien has dejado KO. Con normal, que es lo de serie, entre medio minuto y un minuto; con corto, la mitad; con largo, el doble, para dar tiempo a que llegue la policía. Cámbialo con las flechas izquierda y derecha.": [
 "juego/noqueo.py"
 ],
+"Lo que tarda un reparto contratado en un lote": [
+"editor/esquema_almacenes.py"
+],
+"Lo que tarda un reparto mandado a mano o por la política": [
+"editor/esquema_almacenes.py"
+],
 "Lo que tarda, en minutos": [
 "editor/esquema_noqueo.py"
 ],
@@ -97649,6 +98070,9 @@
 ],
 "Lo que te pagan al entregarla": [
 "editor/esquema_carretera.py"
+],
+"Lo que te pagan al vender género del almacén": [
+"editor/esquema_almacenes.py"
 ],
 "Lo que te pagan por apagar un fuego de servicio": [
 "editor/esquema_vehiculos_calle.py"
@@ -98331,6 +98755,9 @@
 "Localidad «{nombre}»: no tiene policía, pero tiene sitios cuyo atraco pone a la policía a buscarte: {sitios}. Allí nadie te persigue y la búsqueda se pierde enseguida, porque te has ido de su jurisdicción. Si no es lo que quieres, ponle policía o un perfil de policía pequeño, por ejemplo con un nivel de búsqueda más alto de 2.": [
 "juego/policia_mapa.py"
 ],
+"Localidad: {localidad}.": [
+"juego/menus_almacenes_locales.py"
+],
 "Localidades y mapas": [
 "editor/esquema.py"
 ],
@@ -98339,6 +98766,9 @@
 ],
 "Localizador GPS": [
 "data/datos/vida.json"
+],
+"Localizador de los coches que buscan los receptadores": [
+"juego/menus_opciones.py"
 ],
 "Loco: la espera más corta": [
 "editor/esquema_mundo_cuenta.py"
@@ -99414,9 +99844,6 @@
 "Los espetos, los mejores de la costa.": [
 "data/datos/golpes_oficios.json"
 ],
-"Los estantes están llenos: no hace falta encargar nada.": [
-"juego/locales.py"
-],
 "Los estibadores de Kinnane están en huelga, y el Consorcio ha traído hombres de fuera para descargar sus barcos.": [
 "data/mods/new_calder.json"
 ],
@@ -99710,6 +100137,12 @@
 ],
 "Los llevas a una sala tranquila, te sientas y lo dices claro, sin rodeos ni palabras técnicas": [
 "data/datos/evolucion.json"
+],
+"Los locales a los que va género.": [
+"juego/menus_gestion_locales.py"
+],
+"Los locales con poco género o con algo que no se pudo hacer, y por qué.": [
+"juego/menus_gestion_locales.py"
 ],
 "Los locales se oyen a {get} metros": [
 "editor/esquema_acustica.py"
@@ -101744,6 +102177,9 @@
 "juego/estilos.py",
 "data/datos/estilos.json"
 ],
+"Mandas tú lo que quieras a un local de aquí. Se paga solo el flete, con su caja y la caja común.": [
+"juego/menus_almacenes_locales.py"
+],
 "Mandato: {n}, {q} más": [
 "juego/menus_alcaldia_red.py"
 ],
@@ -102101,6 +102537,9 @@
 ],
 "Marcar en el GPS": [
 "juego/menus_online.py"
+],
+"Marcar en el GPS como desvío": [
+"juego/decisiones_pendientes.py"
 ],
 "Marcar en el GPS dónde está": [
 "juego/menus_vida_prot.py",
@@ -103983,6 +104422,12 @@
 "juego/vuelo.py",
 "data/datos/vida.json"
 ],
+"Meter dinero de lo que llevas": [
+"juego/menus_gestion_locales.py"
+],
+"Meter dinero desde el banco": [
+"juego/menus_gestion_locales.py"
+],
 "Meter el rodamiento nuevo": [
 "data/datos/talleres.json"
 ],
@@ -105064,6 +105509,9 @@
 "Metros que se aleja al escaparse, como poco": [
 "editor/esquema_vida_protagonista.py"
 ],
+"Metros que se recorren en un minuto de ruta": [
+"editor/esquema_almacenes.py"
+],
 "Metros que sube o baja cada pulsación": [
 "editor/esquema_vuelo.py"
 ],
@@ -105731,6 +106179,9 @@
 "Minutos de margen antes y después de la hora": [
 "editor/esquema_esquiva.py"
 ],
+"Minutos de más por cada parada de una ruta": [
+"editor/esquema_almacenes.py"
+],
 "Minutos de reloj que el local queda en alerta, y que cada uno tiene que esperar para otro golpe grande, desde que empieza uno, salga bien o mal.": [
 "servidor/opciones.py"
 ],
@@ -105820,6 +106271,9 @@
 ],
 "Minutos hasta la emboscada, como poco": [
 "editor/esquema_foro_banda.py"
+],
+"Minutos hasta la primera parada de una ruta": [
+"editor/esquema_almacenes.py"
 ],
 "Minutos hasta que amanece": [
 "editor/esquema_marli.py"
@@ -107018,6 +107472,9 @@
 ],
 "Mostrar interés: todavía es pronto": [
 "editor/esquema.py"
+],
+"Mostrar lo pospuesto": [
+"juego/decisiones_pendientes.py"
 ],
 "Mostrar también las opciones que ahora no tienen efecto": [
 "juego/menus_opciones.py"
@@ -108539,6 +108996,16 @@
 "Méritos que se pierden con una denuncia que prospera o al perder el mando": [
 "editor/esquema_estilos.py"
 ],
+"Mínimo de aviso de {seccion}; cero lo apaga": [
+"juego/menus_almacenes_locales.py"
+],
+"Mínimo de aviso guardado. No se compra nada solo.": [
+"juego/menus_almacenes_locales.py"
+],
+"Mínimos de aviso del almacén": [
+"juego/menus_almacenes_locales.py",
+"juego/menus_almacenes_locales.py"
+],
 "Mírale bien. Esto puede ser importante.": [
 "data/datos/mente_vida.json"
 ],
@@ -109518,6 +109985,9 @@
 "Necesita ventana": [
 "editor/esquema_constructor.py"
 ],
+"Necesitan atención": [
+"juego/menus_gestion_locales.py"
+],
 "Necesitan reiniciar el servidor: {lista}.": [
 "juego/ajustes_servidor.py"
 ],
@@ -109724,8 +110194,14 @@
 "Negocio que da ingresos": [
 "editor/esquema.py"
 ],
+"Negocio que produce": [
+"editor/esquema_almacenes.py"
+],
 "Negocio: da dinero cada día, con empleados": [
 "editor/esquema_constructor.py"
+],
+"Negocios": [
+"juego/menus_gestion_locales.py"
 ],
 "Negocios cerrados, como mucho, en un barrio": [
 "editor/esquema_foro_banda.py"
@@ -110438,6 +110914,9 @@
 "juego/negocios_vivos.py",
 "editor/esquema_esquiva.py"
 ],
+"No abre el despacho ni toma la decisión. Puedes volver a tu objetivo con Mayúsculas O.": [
+"juego/decisiones_pendientes.py"
+],
 "No abre ninguna puerta. De lejos, la gente de la calle te toma por agente: se aparta y, si ve algo, a veces no te denuncia. Un agente de verdad que se te acerque, o la puerta de una comisaría, te cala: es un delito, suplantar a un agente, y te lo quitan.": [
 "juego/disfraces.py"
 ],
@@ -110469,6 +110948,12 @@
 ],
 "No ahorra tiempo.": [
 "juego/mecanico_mas.py"
+],
+"No alcanza la caja común.": [
+"juego/almacenes_locales.py"
+],
+"No alcanza la caja común. No se compró nada.": [
+"juego/almacenes_locales.py"
 ],
 "No aparecer": [
 "juego/menus_clasificaciones.py"
@@ -110714,6 +111199,9 @@
 "No encuentro cómo llegar a {n}.": [
 "juego/marcadores.py"
 ],
+"No encuentro el despacho de esta localidad.": [
+"juego/decisiones_pendientes.py"
+],
 "No encuentro la carpeta de datos del panel del servidor en línea para pedirle que se cierre. Ciérralo tú y vuelve a intentarlo.": [
 "juego/actualizador.py"
 ],
@@ -110885,6 +111373,10 @@
 "No existe la carpeta de datos «%s»: ahí no hay ningún servidor que parar.": [
 "servidor/__main__.py"
 ],
+"No falta nada en tus locales con política activa.": [
+"juego/menus_almacenes_locales.py",
+"juego/menus_almacenes_locales.py"
+],
 "No fuiste": [
 "editor/esquema_esquiva.py"
 ],
@@ -110992,6 +111484,9 @@
 ],
 "No hace falta saberse las fórmulas.": [
 "juego/menus_iglesia.py"
+],
+"No hace nada y vuelve atrás.": [
+"juego/menus_almacenes_locales.py"
 ],
 "No hace ruido": [
 "juego/combate.py"
@@ -111119,6 +111614,9 @@
 "No hay amarre disponible.": [
 "juego/menus_lugares.py"
 ],
+"No hay aparcado ningún vehículo del modelo {modelo} que puedas llevarte, ni aquí ni en otra localidad.": [
+"juego/buscar_aparcados.py"
+],
 "No hay archivo de configuración: uso los valores de serie. Con --ejemplo se escribe uno.": [
 "servidor/__main__.py"
 ],
@@ -111161,6 +111659,9 @@
 "No hay de qué.": [
 "juego/respuestas_datos2.py"
 ],
+"No hay decisiones a la vista.": [
+"juego/decisiones_pendientes.py"
+],
 "No hay destino marcado. Pulsa L para elegir un lugar o M para abrir el móvil.": [
 "juego/partida.py"
 ],
@@ -111185,6 +111686,10 @@
 "No hay enemigos cerca.": [
 "juego/combate.py"
 ],
+"No hay espacio libre ni secciones para abastecer.": [
+"juego/almacenes_locales.py",
+"juego/menus_almacenes_locales.py"
+],
 "No hay fichas en la vuelta.": [
 "juego/parchis.py"
 ],
@@ -111193,6 +111698,9 @@
 ],
 "No hay gente de la calle en la localidad.": [
 "juego/trucos.py"
+],
+"No hay género que pedir: los estantes están llenos o ya viene en camino.": [
+"juego/locales.py"
 ],
 "No hay herida en el labio: el parte lo desmiente": [
 "data/datos/vida_civica.json"
@@ -111388,6 +111896,9 @@
 ],
 "No hay nadie.": [
 "servidor/nucleo.py"
+],
+"No hay negocios en esta lista.": [
+"juego/menus_gestion_locales.py"
 ],
 "No hay ni rastro de él.": [
 "juego/robo_vehiculos.py"
@@ -111648,6 +112159,9 @@
 ],
 "No hay sucesos: arranca el servidor.": [
 "panel_servidor/ventana.py"
+],
+"No hay tanto.": [
+"juego/menus_gestion_locales.py"
 ],
 "No hay tareas pendientes.": [
 "juego/dependiente.py"
@@ -112330,6 +112844,9 @@
 "No pica nada. Volvéis sin pescado, pero con la tarde bien pasada.": [
 "data/datos/vida_protagonista.json"
 ],
+"No pide nada ahora ni cambia cómo cobras tus negocios.": [
+"juego/menus_gestion_locales.py"
+],
 "No pienses en nada más esta noche.": [
 "data/datos/mente_vida.json"
 ],
@@ -112374,6 +112891,9 @@
 "No puede pasar a buscarte": [
 "editor/esquema.py"
 ],
+"No puede quedar por debajo de lo que hay dentro y de camino.": [
+"juego/menus_almacenes_locales.py"
+],
 "No puede tener más de {n} letras.": [
 "juego/ajustes_servidor.py"
 ],
@@ -112386,6 +112906,9 @@
 ],
 "No puedes buscar más esta noche. Él sale contigo.": [
 "data/datos/marli.json"
+],
+"No puedes buscar vehículos para los receptadores durante una misión.": [
+"juego/buscar_aparcados.py"
 ],
 "No puedes cambiar de carril: viene alguien por ahí.": [
 "juego/carretera.py",
@@ -112476,6 +112999,15 @@
 "No queda combustible.": [
 "juego/vuelo_pantalla.py"
 ],
+"No queda ese género en el almacén.": [
+"juego/almacenes_locales.py"
+],
+"No queda espacio en el almacén.": [
+"juego/menus_almacenes_locales.py"
+],
+"No queda espacio para ese género en el almacén.": [
+"juego/almacenes_locales.py"
+],
 "No queda nada sin visitar": [
 "editor/esquema_accesibilidad.py"
 ],
@@ -112514,6 +113046,9 @@
 "No queda nitro. Se recarga en un taller.": [
 "juego/tuneo.py",
 "data/datos/vida.json"
+],
+"No queda tanto de ese género en el almacén.": [
+"juego/almacenes_locales.py"
 ],
 "No quedan más perfiles por hoy.": [
 "juego/menus_vida_prot.py"
@@ -112961,6 +113496,9 @@
 ],
 "No se puede deshacer. Vuelves a ir por libre: sin gente, sin barrios y sin sede. Las bandas enemigas tardan unos días en olvidarte.": [
 "juego/menus_banda.py"
+],
+"No se puede enviar: mira el género del almacén, lo que cabe en el local, sus cajas y su tope diario.": [
+"juego/menus_almacenes_locales.py"
 ],
 "No se puede escribir en registro.txt: %s: %s": [
 "servidor/nucleo.py"
@@ -113674,6 +114212,9 @@
 "No tienes negocios": [
 "juego/menus_honrado.py"
 ],
+"No tienes negocios con mostrador.": [
+"juego/menus_almacenes_locales.py"
+],
 "No tienes negocios. Cuando tengas alguno, lo das de alta aquí.": [
 "juego/plantilla_oficina.py"
 ],
@@ -113806,6 +114347,9 @@
 "No tienes perro. Puedes adoptar uno en una protectora de animales.": [
 "juego/extras3.py",
 "juego/menus_extra.py"
+],
+"No tienes pickups ni furgonetas en esta localidad.": [
+"juego/menus_almacenes_locales.py"
 ],
 "No tienes piedras en bruto. Salen a veces en la mina de Monteferro, al acabar un turno entero.": [
 "juego/menus_joyeria.py"
@@ -114068,7 +114612,9 @@
 "juego/menus_enlinea.py"
 ],
 "No, volver": [
+"juego/menus_alcaldia.py",
 "juego/menus_alcaldia_red.py",
+"juego/menus_almacenes_locales.py",
 "juego/menus_trucos.py",
 "juego/menus_vida_prot.py",
 "juego/recuperado.py"
@@ -115260,6 +115806,9 @@
 "Nunca más de 100: la velocidad solo baja.": [
 "editor/esquema_accesibilidad.py"
 ],
+"Nunca más de lo que cabe en la sección.": [
+"juego/menus_gestion_locales.py"
+],
 "Nunca se chupa la herida ni se calla un pinchazo. Pierdes el tiempo en que se podía actuar.": [
 "data/datos/evolucion.json"
 ],
@@ -115683,6 +116232,15 @@
 ],
 "Octavio Salcedo te espera en el Hotel Miramar de Puerto Bravo con una oferta.": [
 "data/mods/rocaviva.json"
+],
+"Oculta en esta lista por ahora. El plazo sigue siendo el mismo.": [
+"juego/decisiones_pendientes.py"
+],
+"Ocultar lo pospuesto": [
+"juego/decisiones_pendientes.py"
+],
+"Ocupación: {n} de {tope} unidades.": [
+"juego/menus_almacenes_locales.py"
 ],
 "Ocupar tu puesto en la mesa electoral": [
 "juego/votar.py"
@@ -119642,6 +120200,15 @@
 "Pasa al volumen.": [
 "juego/asistente.py"
 ],
+"Pasa dinero de la caja común a tu cuenta.": [
+"juego/menus_gestion_locales.py"
+],
+"Pasa dinero de tu bolsillo a la caja común.": [
+"juego/menus_gestion_locales.py"
+],
+"Pasa dinero de tu cuenta a la caja común.": [
+"juego/menus_gestion_locales.py"
+],
 "Pasa el camión de la basura, vaciando contenedores.": [
 "data/datos/suenos_noche.json"
 ],
@@ -119732,6 +120299,9 @@
 ],
 "Pasadas, orden de busca.": [
 "editor/esquema_justicia.py"
+],
+"Pasado a la caja común, que tiene {euros}.": [
+"juego/menus_gestion_locales.py"
 ],
 "Pasado el cupo, hay que volver al día siguiente o ir a otro desguace.": [
 "editor/esquema.py"
@@ -119842,6 +120412,9 @@
 ],
 "Pasar el testigo a {n}": [
 "juego/historia_mas.py"
+],
+"Pasar la caja del local a la caja común": [
+"juego/menus_gestion_locales.py"
 ],
 "Pasar la noche con otra persona en la casa que compartes con tu pareja": [
 "juego/menus_opciones.py"
@@ -120551,6 +121124,12 @@
 "juego/domicilio.py",
 "data/datos/vida.json"
 ],
+"Pedido excepcional hecho. El tope diario no cambia.": [
+"juego/menus_gestion_locales.py"
+],
+"Pedido hecho.": [
+"juego/menus_gestion_locales.py"
+],
 "Pedido hecho: {cosa}. Llega en unas {h} horas a tu portal.": [
 "juego/ciudad_mas.py"
 ],
@@ -120597,6 +121176,9 @@
 ],
 "Pedir a un compañero que te ayude": [
 "juego/menus_museo.py"
+],
+"Pedir al quedar estas unidades por sección": [
+"juego/menus_gestion_locales.py"
 ],
 "Pedir algo en la lonja": [
 "juego/menus_social.py"
@@ -122785,6 +123367,9 @@
 "Planta del plano": [
 "editor/esquema_constructor.py"
 ],
+"Planta que produce": [
+"editor/esquema_almacenes.py"
+],
 "Plantan cara": [
 "editor/esquema_limpieza.py"
 ],
@@ -123168,6 +123753,12 @@
 "data/mods/rocaviva.json",
 "data/mods/rocaviva.json"
 ],
+"Política guardada en {n} locales.": [
+"juego/menus_gestion_locales.py"
+],
+"Política guardada.": [
+"juego/menus_gestion_locales.py"
+],
 "Política municipal": [
 "juego/menus_poder.py"
 ],
@@ -123181,6 +123772,15 @@
 "Política municipal: números y frases": [
 "editor/esquema_poder.py",
 "editor/esquema_poder.py"
+],
+"Política nueva: lo más que gasta el encargado en un día": [
+"editor/esquema_almacenes.py"
+],
+"Política nueva: pedir al quedar estas unidades": [
+"editor/esquema_almacenes.py"
+],
+"Política nueva: reserva que el local se queda en su caja": [
+"editor/esquema_almacenes.py"
 ],
 "Pon dinero en las arcas del ayuntamiento que elijas, sin sacarlo del tuyo: para pagar obras, servicios y lo que haga falta, gobiernes o no. Elige la cantidad con las flechas izquierda y derecha y el ayuntamiento con Intro.": [
 "data/datos/trucos.json"
@@ -123199,6 +123799,12 @@
 ],
 "Pone en la partida que juegas las opciones de juego generales, y dice cuáles cambia. Se guardan con ella al guardarla.": [
 "juego/opciones_propias.py"
+],
+"Pone en todos tus locales por debajo de cuánta limpieza la hace el encargado al cierre. No toca el género ni las cajas.": [
+"juego/menus_gestion_locales.py"
+],
+"Pone la misma política a todos tus negocios con mostrador. Luego puedes ajustar cada uno.": [
+"juego/menus_gestion_locales.py"
 ],
 "Pone la protección {k}": [
 "editor/esquema_marli.py"
@@ -123672,6 +124278,12 @@
 "Por ciento de lo normal.": [
 "editor/esquema_crimen_memoria.py"
 ],
+"Por ciento de lo que costaría comprar ese género hecho, de 1 a 100.": [
+"editor/esquema_almacenes.py"
+],
+"Por ciento de lo que cuesta comprarlo, de 1 a 100.": [
+"editor/esquema_almacenes.py"
+],
 "Por ciento de lo que cuesta la honrada.": [
 "editor/esquema_alcaldia.py"
 ],
@@ -123873,6 +124485,7 @@
 "editor/esquema_vida_cotidiana.py"
 ],
 "Por ciento, de 0 a 100.": [
+"editor/esquema_almacenes.py",
 "editor/esquema_caos.py",
 "editor/esquema_carretera.py",
 "editor/esquema_esquiva.py",
@@ -124010,6 +124623,9 @@
 ],
 "Por debajo de 1, sube menos; por encima, más.": [
 "editor/esquema_mente_vida.py"
+],
+"Por debajo de cuántas unidades de cada sección se avisa, con su sonido.": [
+"juego/menus_almacenes_locales.py"
 ],
 "Por debajo de esta afinidad, tu pareja te deja": [
 "editor/esquema_familia_peligro.py"
@@ -124462,6 +125078,9 @@
 "Por lo robado el prestamista paga mucho menos: sabe de dónde viene.": [
 "juego/mochila.py"
 ],
+"Por local, qué se acaba y qué viene de camino; la política con la que repone el encargado, la caja común, la limpieza automática y los almacenes de cada localidad. Mientras no actives la política de un local, repone como dice Opciones.": [
+"juego/menus_gestion_locales.py"
+],
 "Por los demás modelos sin valor, este por ciento de su precio": [
 "editor/esquema.py"
 ],
@@ -124747,6 +125366,9 @@
 ],
 "Posición: metros al norte": [
 "editor/esquema.py"
+],
+"Posponer en esta lista": [
+"juego/decisiones_pendientes.py"
 ],
 "Postre de la casa": [
 "data/datos/vida.json"
@@ -128195,6 +128817,9 @@
 "editor/esquema_evolucion.py",
 "editor/esquema_evolucion.py"
 ],
+"Producción de tus plantas": [
+"juego/gestion_locales.py"
+],
 "Producción: el material que gasta": [
 "editor/esquema_evolucion.py"
 ],
@@ -131039,6 +131664,9 @@
 "Quitar el tapón del cárter": [
 "data/datos/talleres.json"
 ],
+"Quitar el vehículo número {n}": [
+"juego/menus_almacenes_locales.py"
+],
 "Quitar esta vida de la partida": [
 "juego/menus_vida_prot.py"
 ],
@@ -132491,6 +133119,9 @@
 "Rebaja de más si te temen": [
 "editor/esquema_familia_peligro.py"
 ],
+"Rebaja del flete con un vehículo tuyo": [
+"editor/esquema_almacenes.py"
+],
 "Rebaja del robo por entregarte, por ciento": [
 "editor/esquema_policia_golpes.py"
 ],
@@ -133445,6 +134076,9 @@
 "Recuperas diez de salud y, con la vida realista, se te quita casi toda la sed.": [
 "juego/menus_lugar.py"
 ],
+"Recuperas dinero de lo guardado: te pagan una parte de lo que costó, a la caja común.": [
+"juego/menus_almacenes_locales.py"
+],
 "Recuperas el aliento": [
 "editor/esquema_aliento_motos.py"
 ],
@@ -134356,6 +134990,9 @@
 "Reparto": [
 "editor/esquema_reparto.py"
 ],
+"Reparto contratado": [
+"juego/almacenes_locales.py"
+],
 "Reparto de la cooperativa": [
 "data/mods/valdeolmos.json"
 ],
@@ -134371,6 +135008,9 @@
 ],
 "Reparto de pizzas: propina por completar el reparto": [
 "data/datos/vida.json"
+],
+"Reparto de {quien}: llega en {n} minutos.": [
+"juego/menus_gestion_locales.py"
 ],
 "Reparto en equipo con amigos: paga de más por cada participante": [
 "data/datos/vida.json"
@@ -134509,6 +135149,12 @@
 "Reponer género": [
 "juego/catalogo_sonidos.py"
 ],
+"Reponer hasta estas unidades por sección": [
+"juego/menus_gestion_locales.py"
+],
+"Reponer lo que falta": [
+"juego/menus_almacenes_locales.py"
+],
 "Reponer, colocar un pedido o mirar lo que caduca.": [
 "editor/esquema_locales.py"
 ],
@@ -134523,6 +135169,18 @@
 ],
 "Repones un estante o colocas un pedido: cajas de cartón que se dejan en el estante y latas que tintinean.": [
 "juego/catalogo_sonidos.py"
+],
+"Reposición con esta política: {estado}": [
+"juego/menus_gestion_locales.py"
+],
+"Reposición de {n} localidades; total {euros}.": [
+"juego/menus_almacenes_locales.py"
+],
+"Reposición en camino en {lista}.": [
+"juego/menus_almacenes_locales.py"
+],
+"Reposición en camino. No se ha comprado nada para el almacén.": [
+"juego/menus_almacenes_locales.py"
 ],
 "Repostar": [
 "juego/catalogo_sonidos.py"
@@ -134635,6 +135293,9 @@
 ],
 "Reserva mesa allí mismo y el club gana más que con el billete. El encargado te felicita.": [
 "data/datos/evolucion.json"
+],
+"Reserva que el local se queda en su caja, en euros": [
+"juego/menus_gestion_locales.py"
 ],
 "Reseña de {quien}: {texto}": [
 "juego/sitios_abandonados.py",
@@ -136399,8 +137060,14 @@
 "Sacar dinero": [
 "juego/menus_enlinea.py"
 ],
+"Sacar dinero al banco": [
+"juego/menus_gestion_locales.py"
+],
 "Sacar dinero de la caja de las fiestas": [
 "data/datos/alcaldia.json"
+],
+"Sacar dinero en efectivo": [
+"juego/menus_gestion_locales.py"
 ],
 "Sacar el amortiguador reventado": [
 "data/datos/talleres.json"
@@ -136934,7 +137601,7 @@
 "Sale de la corriente nadando de lado y llegas a él enseguida. Lo sacas agotado pero bien.": [
 "data/datos/evolucion.json"
 ],
-"Sale de las arcas y gusta a ese grupo.": [
+"Sale de las arcas y gusta a ese grupo. Antes de pagar, se dice lo que cuesta y lo que quedaría en las arcas.": [
 "juego/menus_alcaldia.py"
 ],
 "Sale de lo que llevas encima y le llega al momento, esté donde esté. Si no lo llevas, no se envía.": [
@@ -139536,6 +140203,9 @@
 "Se hace al momento y no se puede deshacer. Lo que tengas en marcha en ese negocio, dicho en el título, se cancela a la vez.": [
 "juego/menus_mejoras.py"
 ],
+"Se hace cada localidad que no ha cambiado y se puede pagar; de las demás se dice por qué no.": [
+"juego/menus_almacenes_locales.py"
+],
 "Se hace con maquinilla": [
 "editor/esquema_vida_protagonista.py"
 ],
@@ -140163,6 +140833,9 @@
 "Se paga con la caja del local y, si no llega, con tu dinero, el que llevas encima o el del banco. Si no llega por ningún lado, te dice cuánto hay.": [
 "juego/clientela.py"
 ],
+"Se paga de las arcas y se hace lo que has elegido. Si mientras tanto ha cambiado el saldo o la decisión, no se cobra nada. Esta pregunta se quita en Opciones, La alcaldía.": [
+"juego/menus_alcaldia.py"
+],
 "Se paga del bolsillo y, si no llega, del banco. Esperas el juicio en libertad y te la devuelven al acabar, si te presentas. Tienes {n} entre los dos.": [
 "juego/menus_justicia.py"
 ],
@@ -140460,6 +141133,9 @@
 ],
 "Se recorren en este orden. Sin ninguno, en las tiendas de este tipo no se vende comida para casa.": [
 "editor/esquema.py"
+],
+"Se recorta a lo que cabe en una sección.": [
+"editor/esquema_almacenes.py"
 ],
 "Se recuerda a los comercios que refuercen sus alarmas tras los últimos atracos.": [
 "juego/sistemas.py"
@@ -141027,6 +141703,9 @@
 "Sección": [
 "editor/esquema_locales.py",
 "editor/esquema_mundo_cuenta.py"
+],
+"Sección que produce": [
+"editor/esquema_almacenes.py"
 ],
 "Secreto": [
 "editor/esquema_poder.py"
@@ -142580,6 +143259,21 @@
 "Según las opciones": [
 "editor/esquema_familia.py"
 ],
+"Según las plazas de hoy, en {localidad} hay aparcado un vehículo del modelo {modelo}, pero desde aquí no encuentro cómo llegar en transporte público, y el GPS no marca la ruta.": [
+"juego/buscar_aparcados.py"
+],
+"Según las plazas de hoy, en {localidad} hay aparcado un vehículo del modelo {modelo}. GPS marcado a {estacion}: toma el tren.": [
+"juego/buscar_aparcados.py"
+],
+"Según las plazas de hoy, en {localidad} hay aparcado un vehículo del modelo {modelo}. No hay tren desde aquí: GPS marcado a {estacion}, toma el autobús.": [
+"juego/buscar_aparcados.py"
+],
+"Según las plazas de hoy, en {localidad} hay aparcado un vehículo del modelo {modelo}. No se llega por tierra, y el GPS no marca una ruta aérea.": [
+"juego/buscar_aparcados.py"
+],
+"Según las plazas de hoy, en {localidad} hay aparcado un vehículo del modelo {modelo}. Se llega por mar, y el GPS no marca esa ruta.": [
+"juego/buscar_aparcados.py"
+],
 "Según lo que hace": [
 "editor/esquema_servidor_social.py",
 "editor/esquema_servidor_social.py",
@@ -143790,6 +144484,9 @@
 "Si no hay ninguna más cerca, se aleja de ti.": [
 "editor/esquema_crimen_memoria.py"
 ],
+"Si no intervienes, se vota con los apoyos que ya tienes.": [
+"juego/decisiones_pendientes.py"
+],
 "Si no le apetece, te dirá que no igualmente, y no habrá sumado nada.": [
 "juego/noches.py"
 ],
@@ -144329,6 +145026,15 @@
 ],
 "Si vas lejos, mejor en autobús que conduciendo. Te ahorras el susto.": [
 "juego/respuestas_datos1.py"
+],
+"Si vence: no se hace ningún pedido y el local sigue con el género que tenga.": [
+"juego/decisiones_pendientes.py"
+],
+"Si vence: {texto}.": [
+"juego/decisiones_pendientes.py"
+],
+"Si vence: {texto}. {efecto}.": [
+"juego/decisiones_pendientes.py"
 ],
 "Si ves los fallos en la visita": [
 "editor/esquema_alcaldia.py"
@@ -145001,6 +145707,9 @@
 ],
 "Sin gustos en su ficha: cuánto pesa que le encante": [
 "editor/esquema_noches.py"
+],
+"Sin género en el almacén para {local}: {genero}. No se pide al proveedor; llena el almacén.": [
+"juego/menus_almacenes_locales.py"
 ],
 "Sin hablar mucho, sin hacer mucho. Basta con estar así de cerca.": [
 "data/datos/noches.json"
@@ -146229,6 +146938,9 @@
 "Solo informa.": [
 "juego/taller_red.py"
 ],
+"Solo informa. Flechas para seguir leyendo.": [
+"juego/menus_almacenes_locales.py"
+],
 "Solo informa. Intro lo vuelve a leer.": [
 "juego/emergencias.py",
 "juego/faenas.py",
@@ -146243,6 +146955,9 @@
 ],
 "Solo la del fondo. Sin marcar ninguno, lo que sale buceando.": [
 "editor/esquema_limpieza.py"
+],
+"Solo la oculta mientras usas esta pantalla. No cambia el plazo ni los avisos del juego.": [
+"juego/decisiones_pendientes.py"
 ],
 "Solo la pasa por encima un aparato cuyo techo sea cien metros mayor.": [
 "editor/esquema_vuelo.py"
@@ -146395,6 +147110,9 @@
 "Solo se cede un negocio. Una casa se vende.": [
 "servidor/nucleo.py"
 ],
+"Solo se cierra vacío y sin nada de camino: vende o manda antes lo que tenga.": [
+"juego/menus_almacenes_locales.py"
+],
 "Solo se describe": [
 "editor/esquema_constructor.py",
 "editor/esquema_constructor.py"
@@ -146440,6 +147158,9 @@
 ],
 "Solo se usa si eliges actualizar desde una dirección personalizada. Intro para escribirla.": [
 "juego/menus_actualizar.py"
+],
+"Solo se usa si ninguna tienda tuya lo vende: «las bebidas», por ejemplo.": [
+"editor/esquema_almacenes.py"
 ],
 "Solo si": [
 "editor/esquema_marli.py",
@@ -146561,6 +147282,9 @@
 ],
 "Solo uno: el que se usa al darle un puesto.": [
 "editor/esquema_familia_vida.py"
+],
+"Solo vacío y sin nada de camino.": [
+"juego/menus_almacenes_locales.py"
 ],
 "Solo vale en las que mide el servidor.": [
 "editor/esquema_clasificaciones.py"
@@ -148738,6 +149462,9 @@
 "Surtidores y una tiendita. Repostas gratis tú, y los demás pagan.": [
 "data/datos/constructor.json"
 ],
+"Surtir todos los locales": [
+"juego/menus_almacenes_locales.py"
+],
 "Sus amigos andan en malos pasos; busca algo honrado.": [
 "juego/puesto_mercado.py",
 "data/datos/vida_honrada.json"
@@ -148978,6 +149705,12 @@
 ],
 "Sí, con mi nombre": [
 "juego/menus_clasificaciones.py"
+],
+"Sí, confirmar": [
+"juego/menus_almacenes_locales.py"
+],
+"Sí, confirmar el gasto": [
+"juego/menus_alcaldia.py"
 ],
 "Sí, cruzar el piquete y trabajar para la compañía": [
 "juego/menus_trabajos_mundo.py"
@@ -149559,6 +150292,9 @@
 ],
 "También la que hace falta para que tu pareja lo saque.": [
 "editor/esquema_familia.py"
+],
+"También lo más lejos que se desvía un vehículo para completar.": [
+"editor/esquema_almacenes.py"
 ],
 "También lo que tarda el primero desde que llegas a ese nivel.": [
 "editor/esquema_policia.py"
@@ -152470,6 +153206,9 @@
 "Te llevas del armero {arma}, con {b} balas.": [
 "juego/arsenal_banda.py"
 ],
+"Te llevas dinero de la caja común en el bolsillo.": [
+"juego/menus_gestion_locales.py"
+],
 "Te llevas el baúl de la herencia a casa": [
 "editor/esquema_epocas.py"
 ],
@@ -152866,6 +153605,9 @@
 ],
 "Te pagan al momento y el vehículo desaparece. Dan más cuanto más vale y mejor está, y por las carreras que ha ganado, y menos si es robado o si ya les has vendido otros del mismo modelo. De uno tuyo, comprado o mejorado en un taller, te devuelven además parte de lo que pagaste en mejoras. Un autobús, un barco o una aeronave se pagan como chatarra; un vehículo oficial o uno alquilado no se compran. Cada desguace compra unos pocos al día.": [
 "juego/menus_lugar.py"
+],
+"Te pagan el {pct} por ciento de lo que cuesta comprarlo. Intro pide cuántas unidades y se confirma.": [
+"juego/menus_almacenes_locales.py"
 ],
 "Te pagan más por la mercancía escondida en el tráiler y por las cajas de tu almacén, salen menos retenes, los vuelos son más seguros, aduanas mira menos los coches que exportas y los recados y los almacenes rinden más.": [
 "data/datos/estilos.json"
@@ -155275,6 +156017,9 @@
 "Tienen a {n}: {quien}. Piden {euros} euros. Quedan {horas}.": [
 "juego/familia_peligro.py"
 ],
+"Tienen repartos en camino": [
+"juego/menus_gestion_locales.py"
+],
 "Tienen un trabajo difícil. Yo no lo querría.": [
 "juego/respuestas_datos1.py"
 ],
@@ -156585,6 +157330,9 @@
 "Todo lo que falta hasta acabar: {m}, {e}": [
 "juego/menus_constructor.py"
 ],
+"Todo lo que hay en la caja de este local, reserva incluida, pasa a la caja común.": [
+"juego/menus_gestion_locales.py"
+],
 "Todo lo que llevas dentro, de una vez.": [
 "juego/menus_iglesia.py"
 ],
@@ -156731,6 +157479,9 @@
 "Todos los hijos que están hoy contigo, y tu pareja si quiere venir. Los planes que valen para todas sus edades.": [
 "juego/familia_vida.py"
 ],
+"Todos los locales": [
+"juego/menus_gestion_locales.py"
+],
 "Todos los lugares": [
 "juego/categorias_lugar.py",
 "data/datos/vida.json"
@@ -156743,6 +157494,9 @@
 ],
 "Todos los lugares de la localidad, y de otras.": [
 "juego/social_foro.py"
+],
+"Todos los negocios con mostrador": [
+"juego/menus_gestion_locales.py"
 ],
 "Todos los servicios a la calle y pagar las reparaciones": [
 "juego/alcaldia.py",
@@ -156822,6 +157576,12 @@
 "Todos te miran: te toca decir unas palabras por {n}.": [
 "juego/funeraria.py",
 "data/datos/foro_183.json"
+],
+"Todos tus locales con mostrador.": [
+"juego/menus_gestion_locales.py"
+],
+"Todos tus locales ya tienen ese ajuste de limpieza.": [
+"juego/menus_gestion_locales.py"
 ],
 "Todos tus vehículos llevan ya todas las mejoras al máximo.": [
 "juego/trucos.py"
@@ -159543,6 +160303,9 @@
 "Tu mejor medalla en cada reto de las escuelas.": [
 "juego/menus_lugar.py"
 ],
+"Tu mensajería hace los repartos de tus almacenes": [
+"juego/gestion_locales.py"
+],
 "Tu mitad. Y un consejo: esto no se hace dos veces en la misma plaza el mismo día.": [
 "data/datos/misiones_historias.json"
 ],
@@ -159931,6 +160694,9 @@
 "Tu primera ronda de cobros en San Lucero. Hay que dejar claro quién manda ahora.": [
 "data/datos/misiones_extra2.json"
 ],
+"Tu producción: hasta {n} unidades de {seccion} cada noche": [
+"juego/produccion_legal.py"
+],
 "Tu programa": [
 "juego/menus_alcaldia.py"
 ],
@@ -160019,6 +160785,9 @@
 ],
 "Tu recurso: esperando respuesta": [
 "juego/bajos_fondos.py"
+],
+"Tu reparto": [
+"juego/almacenes_locales.py"
 ],
 "Tu resistencia": [
 "editor/esquema_mente_vida.py"
@@ -160571,6 +161340,10 @@
 ],
 "Tus juegos, de oído. Media hora que sube el ánimo.": [
 "juego/menus_vida_prot.py"
+],
+"Tus locales de aquí no venden nada que se pueda guardar.": [
+"juego/menus_almacenes_locales.py",
+"juego/menus_almacenes_locales.py"
 ],
 "Tus locales te dejan {euros} euros esta noche.": [
 "juego/locales.py",
@@ -161247,6 +162020,9 @@
 ],
 "Un almacén de redes abandonado, con un muelle de carga que da a un callejón. Huele a salitre y a gasoil. Perfecto para guardar lo que llega de noche por mar o por aire.": [
 "data/datos/ciudad.json"
+],
+"Un almacén por localidad: género guardado, vehículos y repartos a tus locales.": [
+"juego/menus_gestion_locales.py"
 ],
 "Un almacén portuario sin letrero. Dentro, Irina, a la que todos llaman La Rusa, vende hierro del bueno a mejor precio que nadie.": [
 "data/datos/ciudad.json"
@@ -163313,6 +164089,12 @@
 ],
 "Un logro se consigue solo, en cuanto haces lo que dice, y el juego te lo anuncia con un sonido.": [
 "juego/menus_extra.py"
+],
+"Un lote revisable con la reposición de todas las localidades, solo desde tus almacenes. Lo que el almacén no cubre queda sin pedir y se dice en la revisión. No cobra hasta confirmar.": [
+"juego/menus_almacenes_locales.py"
+],
+"Un lote revisable de esta localidad, solo desde tu almacén, para los locales con política activa. Lo que el almacén no tiene queda sin pedir y se dice. No cobra hasta confirmar.": [
+"juego/menus_almacenes_locales.py"
 ],
 "Un lugar de cualquier localidad. Sin lugar que exista, no hace encargos.": [
 "editor/esquema_tactica.py"
@@ -169408,6 +170190,12 @@
 "Unidades por casilla": [
 "editor/esquema_constructor.py"
 ],
+"Unidades por encima del mínimo que un lote aprovecha para completar": [
+"editor/esquema_almacenes.py"
+],
+"Unidades por noche": [
+"editor/esquema_almacenes.py"
+],
 "Unidades que cocina al día alguien en tu laboratorio, como poco": [
 "editor/esquema.py"
 ],
@@ -169635,6 +170423,9 @@
 ],
 "Uno por cada tantos de la banda": [
 "editor/esquema_banda_propia.py"
+],
+"Uno por localidad con negocios tuyos. Eliges cuántas unidades caben; abrirlo no cuesta nada y no trae género.": [
+"juego/menus_almacenes_locales.py"
 ],
 "Uno por línea, además de los lugares sueltos.": [
 "editor/esquema_ocio_mesa.py"
@@ -171960,6 +172751,9 @@
 "Vehículo al {int} por ciento.": [
 "juego/combate.py"
 ],
+"Vehículo asignado al reparto.": [
+"juego/menus_almacenes_locales.py"
+],
 "Vehículo de carga": [
 "editor/esquema_constructor.py"
 ],
@@ -171984,11 +172778,17 @@
 "Vehículo del trabajo, no es tuyo. Vas en él": [
 "juego/misvehiculos.py"
 ],
+"Vehículo quitado del reparto.": [
+"juego/menus_almacenes_locales.py"
+],
 "Vehículo reparado al 100 por ciento.": [
 "juego/menus_lugar.py"
 ],
 "Vehículo siempre aparcado en la puerta": [
 "editor/esquema.py"
+],
+"Vehículo {n}": [
+"juego/menus_almacenes_locales.py"
 ],
 "Vehículos": [
 "juego/teclado.py",
@@ -172012,6 +172812,10 @@
 ],
 "Vehículos de la banda para la huida": [
 "editor/esquema_golpes.py"
+],
+"Vehículos de reparto": [
+"juego/menus_almacenes_locales.py",
+"juego/menus_almacenes_locales.py"
 ],
 "Vehículos de segunda mano a la venta": [
 "editor/esquema_trucos.py"
@@ -172423,6 +173227,15 @@
 "Ven, ven, acércate.": [
 "data/datos/gente.json"
 ],
+"Vence a medianoche, al acabar {cuando}": [
+"juego/decisiones_pendientes.py"
+],
+"Vence hoy a medianoche": [
+"juego/decisiones_pendientes.py"
+],
+"Vence {cuando}": [
+"juego/decisiones_pendientes.py"
+],
 "Vende Gull Point. Vende el Jardín de Limones, el casino y el paseo, para que no le toquen su barrio. Le está vendiendo a Pell la mitad de la familia.": [
 "data/mods/new_calder.json"
 ],
@@ -172484,6 +173297,10 @@
 ],
 "Vender en corto 100 acciones: dejas {garantia} euros de garantía": [
 "juego/menus_extra.py"
+],
+"Vender género del almacén": [
+"juego/menus_almacenes_locales.py",
+"juego/menus_almacenes_locales.py"
 ],
 "Vender la carne y las pieles: {n} piezas por {v}": [
 "juego/ocio.py"
@@ -172674,6 +173491,9 @@
 "Vendido el {coche} por {euros} euros.": [
 "juego/locales.py",
 "data/datos/vida.json"
+],
+"Vendido. La caja común tiene {euros}.": [
+"juego/menus_almacenes_locales.py"
 ],
 "Vendimia": [
 "data/mods/valdeolmos.json"
@@ -173013,6 +173833,9 @@
 ],
 "Viaje acelerado.": [
 "juego/carretera_viaje.py"
+],
+"Viaje de {quien}, flete {euros}.": [
+"juego/menus_almacenes_locales.py"
 ],
 "Viaje en taxi: bajada de bandera, a la que se suma la distancia": [
 "data/datos/vida.json"
@@ -173969,6 +174792,8 @@
 "juego/convivencia.py",
 "juego/convivencia.py",
 "juego/convivencia.py",
+"juego/decisiones_pendientes.py",
+"juego/decisiones_pendientes.py",
 "juego/detenidos.py",
 "juego/detenidos.py",
 "juego/detenidos.py",
@@ -174333,6 +175158,12 @@
 ],
 "Volúmenes, música de ambiente y packs de sonidos.": [
 "juego/menus_opciones.py"
+],
+"Votación en {loc}: {ordenanza}.": [
+"juego/decisiones_pendientes.py"
+],
+"Votación en {loc}: {ordenanza}. En tu despacho.": [
+"juego/decisiones_pendientes.py"
 ],
 "Votar": [
 "editor/esquema_vida_185.py"
@@ -174775,6 +175606,9 @@
 ],
 "Vuelve a mirar más adelante.": [
 "juego/espectaculos.py"
+],
+"Vuelve a poner en la lista, o a quitar, lo que has pospuesto. Lo pospuesto sigue con su plazo y se olvida al salir de esta lista.": [
+"juego/decisiones_pendientes.py"
 ],
 "Vuelve a tu joyero. Sigue siendo tuya.": [
 "juego/joyas_puestas.py"
@@ -176327,6 +177161,9 @@
 "juego/alcaldia.py",
 "juego/alcaldia.py"
 ],
+"Ya hay un reparto en camino. Revisa el pedido.": [
+"juego/clientela.py"
+],
 "Ya hay un suceso en marcha. Termínalo antes con temporada parar.": [
 "servidor/social.py"
 ],
@@ -176665,6 +177502,9 @@
 ],
 "Ya no tienes informantes.": [
 "juego/reconquista.py"
+],
+"Ya no tienes locales en esta localidad.": [
+"juego/menus_almacenes_locales.py"
 ],
 "Ya no tienes nada que curar.": [
 "juego/vehiculos_calle.py"
@@ -178121,6 +178961,9 @@
 "activa o desactiva la baliza sonora del GPS": [
 "juego/ayuda.py"
 ],
+"activa primero la política de ese local": [
+"juego/gestion_locales.py"
+],
 "activada": [
 "juego/partida.py"
 ],
@@ -179554,6 +180397,9 @@
 "cambiar las flores": [
 "data/datos/evolucion.json"
 ],
+"cambió el pedido, revísalo de nuevo": [
+"juego/gestion_locales.py"
+],
 "camina por la ciudad muda. Cada rato te cambia de sitio.": [
 "data/datos/suenos_noche.json"
 ],
@@ -180216,6 +181062,9 @@
 "con algún sobresalto": [
 "juego/coche_funebre.py",
 "data/datos/evolucion.json"
+],
+"con almacén en la localidad, el género sale de allí: no hay pedidos excepcionales al proveedor": [
+"juego/gestion_locales.py"
 ],
 "con bastante sobrepeso": [
 "juego/vida_protagonista.py"
@@ -182294,6 +183143,9 @@
 "juego/sistemas.py",
 "data/datos/constructor.json"
 ],
+"el almacén de la localidad no tiene ese género: llénalo": [
+"juego/gestion_locales.py"
+],
 "el almacén de piezas": [
 "juego/sistemas.py"
 ],
@@ -183193,6 +184045,9 @@
 ],
 "el local": [
 "juego/sistemas.py"
+],
+"el local no vende ese género": [
+"juego/gestion_locales.py"
 ],
 "el locutorio": [
 "juego/menus_justicia.py"
@@ -185578,6 +186433,9 @@
 ],
 "gusta a {g}": [
 "juego/menus_alcaldia.py"
+],
+"género sin tienda que lo venda": [
+"juego/almacenes_locales.py"
 ],
 "h, hombre; m, mujer. Uno por línea.": [
 "editor/esquema_vida_protagonista.py"
@@ -188331,6 +189189,8 @@
 ],
 "las bebidas": [
 "juego/compra.py",
+"data/datos/almacenes.json",
+"data/datos/almacenes.json",
 "data/datos/vida.json"
 ],
 "las bombas del pozo": [
@@ -188812,6 +189672,18 @@
 ],
 "limpias, los rivales no hacen trampas": [
 "juego/vida_honrada.py"
+],
+"limpieza aplazada: el género va primero y no queda tope diario": [
+"juego/gestion_locales.py"
+],
+"limpieza aplazada: no alcanzan la caja del local y la caja común": [
+"juego/gestion_locales.py"
+],
+"limpieza aplazada: no hay quien la haga": [
+"juego/gestion_locales.py"
+],
+"limpieza aplazada: precio no válido": [
+"juego/gestion_locales.py"
 ],
 "limón": [
 "juego/tragaperras.py"
@@ -190520,6 +191392,7 @@
 "juego/menus_enlinea.py",
 "juego/menus_extra.py",
 "juego/menus_extra.py",
+"juego/menus_gestion_locales.py",
 "juego/menus_justicia.py",
 "juego/menus_online.py",
 "juego/menus_opciones.py",
@@ -190586,6 +191459,9 @@
 "servidor/opciones.py",
 "servidor/opciones.py",
 "servidor/opciones.py"
+],
+"no alcanzan la caja del local y la caja común": [
+"juego/gestion_locales.py"
 ],
 "no aparecer": [
 "juego/clasificaciones.py"
@@ -190655,6 +191531,9 @@
 "no ha contestado": [
 "panel_servidor/ventana.py"
 ],
+"no hace falta más género": [
+"juego/gestion_locales.py"
+],
 "no hace falta: ya sabe todas las órdenes": [
 "juego/menus_opciones.py"
 ],
@@ -190671,6 +191550,9 @@
 ],
 "no hay otra": [
 "juego/procesador.py"
+],
+"no hay quien atienda": [
+"juego/gestion_locales.py"
 ],
 "no hay una escalera que suba de {a} a {b}: una casilla de escalera en las dos plantas, una encima de otra": [
 "juego/constructor.py"
@@ -191975,6 +192857,9 @@
 "precintado {n} días": [
 "juego/menus_taller.py"
 ],
+"precio no válido": [
+"juego/gestion_locales.py"
+],
 "precios justos": [
 "data/datos/evolucion.json"
 ],
@@ -193071,6 +193956,9 @@
 "se acaba": [
 "juego/menus_familia.py"
 ],
+"se alcanzó el tope diario": [
+"juego/gestion_locales.py"
+],
 "se apaga": [
 "juego/movil_vivo.py"
 ],
@@ -193096,6 +193984,9 @@
 "se encoge de hombros": [
 "juego/gente.py",
 "data/datos/gente.json"
+],
+"se envió solo lo que tenía el almacén: llénalo": [
+"juego/gestion_locales.py"
 ],
 "se fía de ti": [
 "juego/menus_justicia.py"
@@ -193867,6 +194758,10 @@
 "su familia lo pide": [
 "juego/menus_contrato.py"
 ],
+"su género": [
+"juego/produccion_legal.py",
+"juego/produccion_legal.py"
+],
 "su historia: {m} misiones hechas, sus decisiones y sus contactos": [
 "juego/vida_protagonista.py"
 ],
@@ -194098,6 +194993,7 @@
 "juego/menus_enlinea.py",
 "juego/menus_extra.py",
 "juego/menus_extra.py",
+"juego/menus_gestion_locales.py",
 "juego/menus_justicia.py",
 "juego/menus_online.py",
 "juego/menus_opciones.py",
@@ -196104,6 +197000,7 @@
 "data/datos/vida.json"
 ],
 "un local": [
+"juego/clientela.py",
 "juego/golpes.py"
 ],
 "un lote de tablones": [
@@ -197982,6 +198879,9 @@
 ],
 "ya habéis salido hoy": [
 "juego/familia_vida.py"
+],
+"ya hay un reparto en camino": [
+"juego/gestion_locales.py"
 ],
 "ya la has valorado": [
 "juego/menus_social.py"
@@ -201069,6 +201969,12 @@
 "{llegada} Son las {hora_txt}. Estás en {lugar}.": [
 "juego/menus_lugares.py"
 ],
+"{localidad}: sin compra.": [
+"juego/menus_almacenes_locales.py"
+],
+"{localidad}: {n} unidades, {euros}.": [
+"juego/menus_almacenes_locales.py"
+],
 "{local} blanquea {euros} euros.": [
 "juego/locales.py"
 ],
@@ -201102,12 +202008,18 @@
 "juego/negocios_mas.py",
 "data/datos/evolucion.json"
 ],
+"{local} paga {euros}: {de_local} de su caja y {de_comun} de la caja común.": [
+"juego/menus_almacenes_locales.py"
+],
 "{local} pasa por su caja {euros} euros de tu dinero sin justificar.": [
 "data/datos/vida.json"
 ],
 "{local} pierde esta noche {euros}: lo que se saca no llega para pagar lo que cuesta hacerlo.": [
 "juego/negocios_mas.py",
 "data/datos/evolucion.json"
+],
+"{local} queda fuera: {motivo}.": [
+"juego/menus_almacenes_locales.py"
 ],
 "{local} sigue precintada por la policía: hoy no viene nadie.": [
 "juego/funeraria_propia.py",
@@ -201149,6 +202061,9 @@
 "{local}, tuyo": [
 "juego/locales.py"
 ],
+"{local}, {localidad}: {bajo} secciones con poco género, {repartos} repartos de camino.": [
+"juego/menus_gestion_locales.py"
+],
 "{local}. Marchando: {cosas}. Tardamos unos {minutos} minutos, que hoy hay faena.": [
 "juego/domicilio.py",
 "data/datos/vida.json"
@@ -201174,8 +202089,17 @@
 "juego/negocios_mas.py",
 "data/datos/evolucion.json"
 ],
+"{local}: {aviso}": [
+"juego/decisiones_pendientes.py"
+],
 "{local}: {e}. {r}": [
 "juego/negocios_vivos.py"
+],
+"{local}: {genero}; llega en unos {minutos} minutos y aprovecha la ruta para completar.": [
+"juego/menus_almacenes_locales.py"
+],
+"{local}: {genero}; llega en unos {minutos} minutos.": [
+"juego/menus_almacenes_locales.py"
 ],
 "{local}: {texto}": [
 "juego/clientela.py",
@@ -201192,6 +202116,12 @@
 ],
 "{loc}: manda {n}. Piden {pr} de prestigio, {f} firmas (llevas {t}) y {eu} euros de fianza.": [
 "juego/menus_alcaldia.py"
+],
+"{loc}: {asunto}": [
+"juego/decisiones_pendientes.py"
+],
+"{loc}: {asunto} En tu despacho.": [
+"juego/decisiones_pendientes.py"
 ],
 "{loc}: {a} euros en las arcas": [
 "juego/menus_trucos.py"
@@ -201372,6 +202302,9 @@
 ],
 "{mejora}: nivel {n}, el máximo": [
 "juego/astillero.py"
+],
+"{mensajeria} factura {euros} por los repartos desde tus almacenes: va con lo que dan tus negocios.": [
+"juego/gestion_locales.py"
 ],
 "{mercancia}, {euros} euros el {unidad}": [
 "juego/tactica.py"
@@ -203800,6 +204733,9 @@
 "{n} de {p}": [
 "juego/mesa_reglas.py"
 ],
+"{n} de {seccion}": [
+"juego/menus_almacenes_locales.py"
+],
 "{n} de {total}": [
 "juego/marli_historia.py"
 ],
@@ -204535,6 +205471,9 @@
 ],
 "{n} lo piensa un momento: «Ahora me pilla fatal. Lo siento.»": [
 "data/datos/social_foro.json"
+],
+"{n} locales, {viajes} viajes, {unidades} unidades del almacén y {faltan} que el almacén no tiene; total {euros}.": [
+"juego/menus_almacenes_locales.py"
 ],
 "{n} lotes: {e}": [
 "juego/arsenal_red.py"
@@ -206941,6 +207880,9 @@
 "{n} tuerce el gesto: «Interesante».": [
 "data/datos/ocio_mesa.json"
 ],
+"{n} unidades de camino a tus locales.": [
+"juego/menus_almacenes_locales.py"
+],
 "{n} unidades de {seccion}. ¿Cómo lo pides?": [
 "juego/llamar_encargado.py"
 ],
@@ -208483,6 +209425,15 @@
 "{pieza}: {euros}.": [
 "juego/funeraria_propia.py"
 ],
+"{planta} no produce esta noche: no hay dinero para la materia prima en su caja ni en la caja común.": [
+"juego/produccion_legal.py"
+],
+"{planta} no produce esta noche: no hay sitio para {seccion} en tus tiendas ni en el almacén de la localidad.": [
+"juego/produccion_legal.py"
+],
+"{planta} produce {n} unidades de {seccion} por {euros} de materia prima: {estantes} a los estantes de tus tiendas y {almacen} al almacén.": [
+"juego/produccion_legal.py"
+],
 "{plan} con {n}": [
 "juego/familia_vida.py"
 ],
@@ -209201,6 +210152,9 @@
 "juego/ayuda_teclas.py",
 "juego/emergencias.py"
 ],
+"{que}: {n}": [
+"juego/menus_gestion_locales.py"
+],
 "{que}: {n} menos": [
 "juego/estilos_menus.py"
 ],
@@ -209680,11 +210634,32 @@
 "juego/choques_mods.py",
 "editor/comprobar_ambito.py"
 ],
+"{seccion}: diez unidades cuestan {euros}": [
+"juego/menus_almacenes_locales.py"
+],
 "{seccion}: quedan {n} de {tope}": [
 "juego/llamar_encargado.py"
 ],
+"{seccion}: {n} de {tope} en el estante, {vienen} de camino": [
+"juego/menus_gestion_locales.py"
+],
+"{seccion}: {n} en el almacén, caben {caben}": [
+"juego/menus_almacenes_locales.py"
+],
 "{seccion}: {n} titulares": [
 "juego/menus_mundo_cuenta.py"
+],
+"{seccion}: {n} unidades": [
+"juego/menus_almacenes_locales.py"
+],
+"{seccion}: {n} unidades, aviso por debajo de {minimo}": [
+"juego/menus_almacenes_locales.py"
+],
+"{seccion}: {n} unidades, {euros}.": [
+"juego/menus_almacenes_locales.py"
+],
+"{seccion}: {n} unidades.": [
+"juego/menus_almacenes_locales.py"
 ],
 "{sec} te deja un asunto en el móvil, en La alcaldía: {texto}": [
 "juego/alcaldia.py",
@@ -209782,6 +210757,9 @@
 ],
 "{tecla}{cambiada}: {que}.": [
 "juego/aprender_teclas.py"
+],
+"{texto} Atención: {motivo}.": [
+"juego/menus_gestion_locales.py"
 ],
 "{texto} El GPS vuelve a {nombre}.": [
 "juego/partida.py"
@@ -210183,6 +211161,18 @@
 "{vehiculo}, el vehículo que usaste, con tus restos dentro.": [
 "juego/pruebas_crimen.py",
 "data/datos/crimen_memoria.json"
+],
+"{vehiculo}: carga {n}": [
+"juego/menus_almacenes_locales.py"
+],
+"{vehiculo}: de reparto, vuelve en {n} minutos.": [
+"juego/menus_almacenes_locales.py"
+],
+"{vehiculo}: disponible, carga {n}.": [
+"juego/menus_almacenes_locales.py"
+],
+"{vehiculo}: no está disponible.": [
+"juego/menus_almacenes_locales.py"
 ],
 "{veh} no tiene dónde guardarse: {n} lo deja en el desguace y te da {euros} euros por él.": [
 "juego/prestamo_vehiculos.py",
@@ -214132,8 +215122,14 @@
 "¿Anular tu encargo?": [
 "juego/menus_social.py"
 ],
+"¿Apagar la limpieza automática en los {n} locales? Cambian {cambios}.": [
+"juego/menus_gestion_locales.py"
+],
 "¿Así quieres que te recuerden?": [
 "data/datos/mente_vida.json"
+],
+"¿Autorizar solo este pedido? {local}, {n} unidades de {seccion} por {euros}: {de_local} de su caja y {de_comun} de la caja común. Pasa del tope diario en {exceso}.": [
+"juego/menus_gestion_locales.py"
 ],
 "¿Bajas el alquiler de {r} a {n} euros al día?": [
 "juego/inquilinos_trato.py"
@@ -214147,8 +215143,14 @@
 "¿Borrar «{resumen}»?": [
 "editor/formulario.py"
 ],
+"¿Cerrar el almacén de {localidad}?": [
+"juego/menus_almacenes_locales.py"
+],
 "¿Cerrarán antes los bares?": [
 "data/datos/alcaldia.json"
+],
+"¿Comprar {n} unidades de {seccion} por {euros} de la caja común?": [
+"juego/menus_almacenes_locales.py"
 ],
 "¿Con quién haces {obra}?": [
 "juego/menus_alcaldia.py"
@@ -214485,6 +215487,9 @@
 "¿Les quitas la tarea a {k}?": [
 "juego/tareas_grupo.py"
 ],
+"¿Limpiar al cierre los {n} locales que bajen de {umbral} de 100? Cambian {cambios}. Ahora no se cobra nada.": [
+"juego/menus_gestion_locales.py"
+],
 "¿Llamas a la grúa de siempre?": [
 "juego/taller_red.py"
 ],
@@ -214496,6 +215501,9 @@
 ],
 "¿Los tres, y calientes? Yo tardo el doble. Mañana, si quieres, el tobillo me sigue doliendo.": [
 "data/datos/misiones_extra3.json"
+],
+"¿Mandar {n} unidades de {seccion} a {local} con {medio}? Flete: {euros}; {de_local} de la caja del local y {de_comun} de la caja común.": [
+"juego/menus_almacenes_locales.py"
 ],
 "¿Me compro un coche o ahorro?": [
 "juego/banda_viva.py"
@@ -214514,6 +215522,9 @@
 ],
 "¿Me podéis mirar el coche mañana por la mañana?": [
 "data/datos/talleres.json"
+],
+"¿Meter {euros} en la caja común?": [
+"juego/menus_gestion_locales.py"
 ],
 "¿Mi bisabuel[o|a]? En casa nunca se habló de eso. Como mucho, que alguien se fue a hacer las Américas y no escribió.": [
 "data/mods/new_calder.json"
@@ -214558,6 +215569,12 @@
 ],
 "¿Para qué sirve un estudio de mercado?": [
 "data/datos/estadio_universidad.json"
+],
+"¿Pasar {euros} de la caja del local a la caja común?": [
+"juego/menus_gestion_locales.py"
+],
+"¿Pedir {n} unidades de {seccion} por {euros}? {de_local} de la caja del local y {de_comun} de la caja común.": [
+"juego/menus_gestion_locales.py"
 ],
 "¿Pelear? Cuando quieras y donde quieras.": [
 "juego/respuestas_datos2.py"
@@ -214919,6 +215936,9 @@
 "¿Sabes por qué no pongo el taxímetro hasta que el cliente se sienta? Porque el primer minuto es para saludar. Eso no se cobra.": [
 "data/datos/museos.json"
 ],
+"¿Sacar {euros} de la caja común?": [
+"juego/menus_gestion_locales.py"
+],
 "¿Sales del servidor? Tu personaje queda guardado": [
 "juego/menus_enlinea.py"
 ],
@@ -215036,6 +216056,9 @@
 ],
 "¿Vas a buscar a Leo? Es mi hermano. Tiene una cicatriz en la ceja, aquí.": [
 "data/datos/misiones_marli.json"
+],
+"¿Vender {n} unidades de {seccion} por {euros}? El dinero va a la caja común.": [
+"juego/menus_almacenes_locales.py"
 ],
 "¿Vender {n}? No se puede deshacer.": [
 "juego/menus_constructor.py"
