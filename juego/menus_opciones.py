@@ -11,6 +11,7 @@ from . import tratos_hampa      # el infiltrado en la comisaría, el abogado de 
 from . import coche_funebre, sepulturero, carpinteria_ataudes, funeraria_propia, funeraria_comun      # noqa: F401  el trabajo en la funeraria (issue 168)
 from . import mercado_precios       # el mercado de casas, negocios, armas y vehículos (issue 171)
 from . import alcaldia_red      # la alcaldía de un servidor en línea (issue 171)
+from . import decisiones_pendientes
 from . import arsenal_red, golpes_red      # el armero, el taller de armas y los golpes grandes de las bandas en línea (issue 171)
 from . import accesibilidad, alcaldia, apagones, arsenal_banda, ascensos, asistente, avisos_juego, banco_intereses, banda_heridos, bano, cafeina, caos, constructor, defensa, desarme, desgaste, epocas, gestor_mods, golpes_oficios, habilidades_mas, inquilinos_trato, joyas_puestas, mascotas_mas, menus_actualizar, menus_charla, menus_registro, menus_trucos, mercado_vivo, mision_al_entrar, mundo_abierto, musica, negocios_vida, ninera, nochevieja, novatos, pareja_se_entera, policia_golpes, portatil, ropa_hijos, sedes_banda, seguridad_privada, suplantacion, taller_modelos, venta_casa, ventanillas, votar, vozgen      # las opciones de la 1.8.5
 from . import agente_servicio, clasificaciones, menus_contenido, policia_equipo, reserva_policia
@@ -1679,7 +1680,7 @@ def opciones(app, abrir=True, construir=False):
         seccion(tr("Golpes, oficios y encargos"), golpes_oficios.opciones(lista_p, si_no, D),
                 tr("Preparar el golpe escuchando, disfraces y uniformes, duelos a navaja, el detective privado, los sitios abandonados, el fraude al seguro, "
                    "los recados de los vecinos, los rituales del oficio, las asignaturas sueltas y las carreras ilegales.")),
-        seccion(tr("La alcaldía: ser alcalde o alcaldesa"), alcaldia.opciones(lista_p, si_no, D),
+        seccion(tr("La alcaldía: ser alcalde o alcaldesa"), alcaldia.opciones(lista_p, si_no, D) + [decisiones_pendientes.opcion_confirmar(si_no, D)],
                 tr("Presentarte a las elecciones de cualquier localidad y gobernarla: la campaña, el despacho, el presupuesto, el pleno, las obras, las crisis, "
                    "la corrupción y tomar el ayuntamiento sin elecciones. Cuánto cuesta la campaña, cada cuánto hay crisis y asuntos, y el riesgo de la corrupción.")),
         seccion(tr("Las épocas: viajar en el tiempo"), epocas.opciones(lista_p, si_no, D),
@@ -1688,7 +1689,7 @@ def opciones(app, abrir=True, construir=False):
         seccion(tr("Modo constructor: construir lo tuyo"), constructor.opciones(lista_p, si_no, D),
                 tr("Comprar o alquilar una parcela, dibujar el plano de oído, el permiso de obra y el inspector, construir con una constructora, con obreros o con tus manos, "
                    "y usar lo construido: vivir, alquilar pisos, abrir un negocio o esconder a tu banda. Cuánto viene el inspector, lo que tardan las obras y los precios.")),
-        seccion(tr("El móvil y el portátil"), portatil.opciones(lista_p, si_no, D),
+        seccion(tr("El móvil y el portátil"), portatil.opciones(lista_p, si_no, D) + [decisiones_pendientes.opcion_movil(si_no)],
                 tr("Qué aplicaciones van en el móvil y cuáles en el ordenador portátil al empezar, la batería del portátil y si te lo pueden robar.")),
         seccion(tr("Juegos de mesa, karaoke y torneos"), [
             si_no("mesa_brisca", tr("Brisca"),

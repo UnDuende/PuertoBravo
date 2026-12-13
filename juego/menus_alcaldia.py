@@ -3,6 +3,7 @@ candidaturas y tu despacho), y en el móvil, La alcaldía: tu candidatura y la c
 llegan al móvil, las crisis y la valoración; con un títere, todo) y tomar un ayuntamiento sin elecciones."""
 from .i18n import tr
 
+from .formato import euros
 from .menus import Menu, Opcion
 from . import alcaldia as AL, menus_alcaldia_red, poder as PO
 
@@ -300,16 +301,23 @@ def _efecto_txt(op):
 
 
 def efecto_municipal_txt(p, mid, op):
+    """Lo que trae una opción, con lo que de verdad sale de las arcas (los servicios abaratan: alcaldia.alc_impacto_arcas)."""
     return _efecto_txt(dict(op, arcas=p.alc_impacto_arcas(mid, op)))
 
 
 def _confirmar_arcas(p, mid, coste, hacer, vigente):
+    """Antes de sacar dinero de las arcas: lo que cuesta, lo que hay y lo que quedaría, y Sí o No. vigente() dice si la
+    decisión y el saldo siguen como estaban al preguntar. Con la opción alcaldia_confirmar_gasto en no, se hace sin preguntar."""
+    if not AL._cfg(p, "alcaldia_confirmar_gasto", True):
+        return hacer()
     app = p.app
     saldo = int(p.alc_l(mid).get('arcas') or 0)
     confirmado = False
-    texto = tr('Gasto único: {c} euros de las arcas. Hay {s}; quedarían {r}.').format(c=coste, s=saldo, r=saldo - coste)
     if saldo < coste:
-        texto += ' ' + tr('Las arcas quedarían en deuda.')
+        texto = tr('Gasto único: {c} de las arcas. Hay {s}; quedarían {r}. Las arcas quedarían en deuda.')
+    else:
+        texto = tr('Gasto único: {c} de las arcas. Hay {s}; quedarían {r}.')
+    texto = texto.format(c=euros(coste), s=euros(saldo), r=euros(saldo - coste))
 
     def si():
         nonlocal confirmado
@@ -321,7 +329,10 @@ def _confirmar_arcas(p, mid, coste, hacer, vigente):
             return _decir(p, tr('Cambió la decisión o el saldo. Vuelve a revisarlo. No se ha cobrado nada.'), True)
         hacer()
 
-    menu = Menu(app, texto, [Opcion(tr('No, volver'), lambda: app.cerrar(menu)), Opcion(tr('Sí, confirmar el gasto'), si)])
+    menu = Menu(app, texto, [Opcion(tr('No, volver'), lambda: app.cerrar(menu)),
+                             Opcion(tr('Sí, confirmar el gasto'), si,
+                                    ayuda=tr('Se paga de las arcas y se hace lo que has elegido. Si mientras tanto ha cambiado el saldo o la decisión, no se cobra nada. '
+                                             'Esta pregunta se quita en Opciones, La alcaldía.'))])
     app.abrir(menu)
 
 
@@ -435,15 +446,13 @@ def menu_pleno(p, mid):
         coste = AL.AJ.entero('negociar_euros')
 
         def oferta(g):
-            def pactar():
-                app.cerrar(mm)
-                _decir(p, p.alc_negociar(mid, g))
+            pactar = _hecho(p, None, lambda: p.alc_negociar(mid, g), mr[0])
             _confirmar_arcas(p, mid, coste, pactar, lambda: pleno is not None and p.alc_pleno(mid) is pleno
                              and p.alc_gobiernas(mid) and AL.gobierno(p) and AL.AJ.entero('negociar_euros') == coste)
 
         mm = Menu(app, tr('¿Para quién es la partida que ofreces?'),
                   [Opcion(PO.may(AL.grupo_def(g)['nombre']), lambda g=g: oferta(g),
-                          ayuda=tr('Revisa el costo y lo que quedaría en las arcas antes de confirmar.')) for g in pesos]
+                          ayuda=tr('Sale de las arcas y gusta a ese grupo. Antes de pagar, se dice lo que cuesta y lo que quedaría en las arcas.')) for g in pesos]
                   + [Opcion(tr('Volver'), lambda: app.cerrar(mm))])
         app.abrir(mm)
 

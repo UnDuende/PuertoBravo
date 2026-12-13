@@ -5,7 +5,7 @@ from .i18n import tr
 import math
 from .combate import ayuda_arma, ficha_corta
 from .menus import Menu, Opcion
-from . import menus_clasificaciones, vida_honrada
+from . import decisiones_pendientes, menus_clasificaciones, vida_honrada
 
 
 GRUPOS_MOVIL = ("ahora", "moverse", "tu", "gente", "calle", "ciudad", "final")
@@ -266,8 +266,6 @@ def movil(p, aparato="movil", enchufe=None):
                 lista.append(Opcion(_ep.otras_epocas_txt(p, otras), ayuda=tr("Las misiones de otra época se ven cuando estás en ella. Se cambia en Opciones, Las épocas.")))
             return lista
         app.abrir(Menu(app, tr('Diario. {len} misiones hechas').format(len=(len(p.completadas))), ops_d, intro=tr("Arriba, por dónde vas. Debajo, lo que has hecho, de lo último a lo primero. Intro repite una misión")))
-
-    from . import decisiones_pendientes
 
     def ops():
         lista = [Opcion(tr("Objetivo actual"), lambda: app.decir(p.objetivo_txt(), True), ayuda=tr("Dice qué tienes que hacer ahora en la misión o el trabajo en curso, o qué misión te espera si no tienes ninguna.")),

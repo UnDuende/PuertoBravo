@@ -67,7 +67,7 @@ class Decisiones(TestCase):
         filas = dp.reunir(self.p)
         self.assertEqual([f.clave[0] for f in filas], ['genero', 'asunto', 'crisis', 'asunto', 'pleno'])
         self.assertEqual(sum(dp._hoy(self.p, f) for f in filas), 3)
-        self.assertEqual(dp._plazo(self.p, filas[0]), 'Vence hoy a las 14:10')
+        self.assertEqual(dp._plazo(self.p, filas[0]), 'Vence hoy a las 2 y 10 de la tarde')
         self.assertIn('No concederlo', filas[1].ayuda)
 
     def test_teclas_f1_entrar_volver_al_mismo_aviso(self):
@@ -136,6 +136,28 @@ class Decisiones(TestCase):
             confirmar()
             confirmar()
             self.p.alc_negociar.assert_called_once_with('puerto_bravo', 'comerciantes')
+
+    def test_negociar_refresca_el_pleno_y_suena_error_sin_resultado(self):
+        def pactar(mid, grupo):
+            self.m['arcas'] -= 3000
+            self.pleno['votos'] += 3
+            return 'Pactado'
+        self.p.alc_negociar = Mock(side_effect=pactar)
+        self.p.po_favores = lambda: []
+        with patch.object(alcaldia, 'loc_def', return_value={'grupos': {'comerciantes': 28}}):
+            menus_alcaldia.menu_pleno(self.p, 'puerto_bravo')
+            pleno = self.app.pila[-1]
+            next(o for o in pleno.opciones if o.texto.startswith('Negociar')).accion()
+            self.app.tecla(pygame.K_RETURN)
+            self.app.pila[-1].opciones[1].accion()
+            self.assertIs(self.app.pila[-1], pleno)
+            self.assertIn('Votos que has movido: 3', pleno.opciones[0].texto)
+            self.p.alc_negociar = Mock(return_value='')
+            self.app.son.reset_mock()
+            next(o for o in pleno.opciones if o.texto.startswith('Negociar')).accion()
+            self.app.tecla(pygame.K_RETURN)
+            self.app.pila[-1].opciones[1].accion()
+            self.app.son.assert_any_call('error')
 
     def test_abre_el_aviso_original_sin_encargar(self):
         self.assertTrue(self.cl.abrir_aviso(self.s))

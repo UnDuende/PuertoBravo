@@ -550,6 +550,8 @@ POR_DEFECTO = {
     "alcaldia_asuntos": "normal",  # los asuntos del despacho: normal, muchos o pocos (alcaldia.py)
     "alcaldia_corrupcion": "normal",  # lo deprisa que avanza una investigación por corrupción: normal, alto o bajo (alcaldia.py)
     "alcaldia_sin_elecciones": True,  # tomar el ayuntamiento con un títere o una moción de censura (alcaldia.py)
+    "alcaldia_confirmar_gasto": True,  # confirmar lo que sale de las arcas antes de decidir (menus_alcaldia._confirmar_arcas)
+    "movil_decisiones": True,      # «Decisiones pendientes» en el móvil (decisiones_pendientes.py)
     "confesion_misa": "esperar",   # si falta poco para la misa, el sacerdote te pide que vuelvas al terminar (esperar) o te confiesa igual (libre) (1.8.3, issue 82)
     "mesa_brisca": True,           # los juegos de mesa (1.8.3, ocio_mesa.py): cada uno se juega o no en los bares, los casinos y en casa
     "mesa_tute": True,
