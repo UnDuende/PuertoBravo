@@ -102,7 +102,7 @@ def cotizar(p, mid, dia):
             traslados.setdefault(lid,{})[sid]=n
         for lid,g in traslados.items():
             porte=alm.AJ.entero('porte');coste[lid]+=porte
-            viajeros.append((None,tr('Reparto contratado'),porte,[(lid,25,g)]))
+            viajeros.append((None,alm.nombre_reparto(p,mid,None),porte,[(lid,25,g)]))
         # Solo aprovecha el último tramo de rutas propias ya necesarias, después de reservar todo lo urgente.
         caps = {k: capacidad for k, _, capacidad in flota}
         opcionales = {(lid,sid):n for lid,g in cercanos.items() for sid,n in g.items()}
@@ -185,6 +185,9 @@ def _aplicar(p, mid, ahora, oferta):
     st.repartos.extend(viajes)
     for lid,(n,propia,comun,reserva,gasto) in oferta['pagos'].items():
         st.reservas[lid]=reserva-propia;st.fondo_comun-=comun;st.gastos[lid]=(ahora//1440,gasto+n)
+    for veh, _, porte, _ in oferta["viajes"]:
+        if veh is None:
+            alm.anotar_flete_mensajeria(p, mid, porte, None)
     avisar_minimos(p)
 
 

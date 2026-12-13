@@ -125,11 +125,12 @@ def pedir(p, local, estado, sid, ahora, oferta, manual=False):
         estimado = previsto(p, local, sid, n)
         necesidad = max(0, politica(p, local.id).objetivo - estimado) if manual else faltan_para_pedir(n, estimado, politica(p, local.id))
         st.repartos.append({"local": local.id, "llenar": {}, "sumar": {sid: n_dep}, "llega": ahora + almacen.AJ.entero("reparto_minutos"),
-                            "empresa": tr("Tu reparto") if vehiculo is not None else tr("Reparto contratado"), "vehiculo": vehiculo, "origen": local.mapa})
+                            "empresa": almacen.nombre_reparto(p, local.mapa, vehiculo), "vehiculo": vehiculo, "origen": local.mapa})
         caja = int(st.reservas.get(local.id, 0))
         de_local = min(caja, flete)
         st.reservas[local.id] = caja - de_local
         st.fondo_comun -= flete - de_local
+        almacen.anotar_flete_mensajeria(p, local.mapa, flete, vehiculo)
         st.gastos[local.id] = (dia, (gastado if dia_anterior == dia else 0) + flete)
         return "" if n_dep >= necesidad else "almacen_parcial"
     caja = int(st.reservas.get(local.id, 0))

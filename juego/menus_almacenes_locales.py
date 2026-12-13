@@ -112,7 +112,7 @@ def menu(p, mid):
                     if o is None:
                         return app.decir(tr("No se puede enviar: revisa el stock, el espacio, las cajas y el tope diario del local."), True)
                     coste, veh, reserva, comun, *_ = o
-                    medio = tr("reparto propio") if veh else tr("reparto contratado")
+                    medio = almacen.nombre_reparto(p, mid, veh)
                     texto = tr("¿Mandar {n} unidades a {l} con {medio}? Flete: {euros} euros, {reserva} de la reserva del local y {comun} de la caja común.").format(
                         n=n, l=local.nombre, euros=coste, medio=medio, reserva=reserva, comun=comun)
                     confirmar(app, texto, lambda: informar(almacen.enviar(p, local.id, sid, n, o), tr("Género en camino.")))

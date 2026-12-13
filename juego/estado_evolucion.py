@@ -135,6 +135,7 @@ class EstadoClientela(Estado):
               ("fondo_comun", "cl_fondo_comun", 0),
               ("almacenes", "cl_almacenes", {}),
               ("vehiculos_reparto", "cl_vehiculos_reparto", {}),
+              ("mensajeria_fletes", "cl_mensajeria_fletes", {}),   # {localidad: fletes cobrados a tus locales, a liquidar por la noche}
               ("t_sonido", "cl_t_sonido", 0.0),      # segundos hasta el siguiente sonido de clientela, si estás dentro
               ("eventos", "cl_eventos", {}),         # {id del negocio: {"id", "dia", "c", "r", "v"}}: el evento preparado (afluencia.py)
               ("eventos_hechos", "cl_eventos_hechos", {}))   # {id del negocio: {"id", "dia"}}: el último, para la espera hasta el siguiente

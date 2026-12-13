@@ -757,6 +757,20 @@ class Clientela(Subsistema):
         p.son(nombre, cat="ambiente", vol=0.35)
 
     # ------------------------------------------------------------------ cada día
+    def _fletes_mensajeria_dia(self):
+        """Lo que tu mensajería ha cobrado hoy a tus locales por los fletes: entra en el banco una sola vez, por la noche."""
+        p, st = self.p, self.j.clientela
+        fletes = getattr(st, "mensajeria_fletes", None)
+        if not fletes:
+            return ""
+        total = sum(int(n) for n in fletes.values())
+        fletes.clear()
+        if total <= 0:
+            return ""
+        p.j.banco += total
+        p.j.stats["dinero_ganado"] = p.j.stats.get("dinero_ganado", 0) + total
+        return tr("Tu mensajería ingresa {euros} euros en tu cuenta del banco por los fletes del día.").format(euros=euros(total))
+
     def _al_dia(self, dia):
         p, st = self.p, self.j.clientela
         partes = []
@@ -779,6 +793,9 @@ class Clientela(Subsistema):
                 if d["e"]:
                     t += " " + AJ.frase("frases_parte_elogios", e=d["e"])
                 partes.append(t)
+        t_fletes = self._fletes_mensajeria_dia()
+        if t_fletes:
+            partes.append(t_fletes)
         st.parte = partes
         if p.sis.afluencia.realista():
             p.sis.afluencia.pesos(st.hoy)                         # con cientos de clientes, cada queja pesa lo que pesaba
