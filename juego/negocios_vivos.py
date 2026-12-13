@@ -25,7 +25,7 @@ from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
 from .menus import Menu, Opcion
 from .formato import euros
-from . import clientela, cruces
+from . import clientela, cruces, gestion_locales
 
 AJ = Ajustes("negocios_vivos", {
     "nota_inicial": 3.0, "nota_ventas": 0.6, "nota_queja": 0.08, "nota_elogio": 0.08, "nota_sucio": 0.15, "nota_factor": 0.06,
@@ -138,6 +138,8 @@ class NegociosVivos(Subsistema):
             plantilla = bool(e.get("encargado")) or int(e.get("emp", 0) or 0) > 0
             limpia = max(0.0, self.limpieza(l) - AJ("limpieza_dia_plantilla" if plantilla else "limpieza_dia"))
             st.limpieza[l.id] = limpia
+            self.limpiar_por_encargado(l, e, p.dia - 1)
+            limpia = self.limpieza(l)
             if limpia < AJ("sucio"):
                 nota -= AJ("nota_sucio")
             if azar.random() * 100 < AJ("inspeccion_pct"):
@@ -199,14 +201,38 @@ class NegociosVivos(Subsistema):
             self._aviso(AJ.frase("frases_premio", local=l.nombre, euros=euros(AJ.entero("premio_dinero"))))
 
     # ------------------------------------------------------------------ lo que se hace en el local
+    def limpiar_por_encargado(self, l, e, dia):
+        p = self.p
+        st = p.j.clientela
+        umbral = st.limpieza_umbral.get(l.id, 0)
+        ultima = st.limpieza_ultima.get(l.id)
+        if p.en_servidor or not 0 < umbral <= 100 or getattr(p, "_limpieza_manual", None) == l.id or self.limpieza(l) >= umbral or (ultima is not None and dia <= ultima):
+            st.limpieza_avisos.pop(l.id, None)
+            return
+        coste = AJ.entero("limpiar_precio")
+        error = gestion_locales.pagar_limpieza(p, l, e, dia, coste)
+        if error:
+            st.limpieza_avisos[l.id] = error
+            return
+        self.st().limpieza[l.id] = 100.0
+        st.limpieza_ultima[l.id] = dia
+        st.limpieza_avisos.pop(l.id, None)
+        self._aviso(tr("El encargado limpió {local} por {euros} euros de las cajas del negocio.").format(local=l.nombre, euros=coste))
+
     def limpiar(self, l, a_distancia=False):
         """Limpiar a fondo: en persona te lleva unas horas; mandado por teléfono (llamar_encargado.py), lo hace tu plantilla."""
         p = self.p
         if not p.pagar(AJ.entero("limpiar_precio")):
             return ""
-        if hasattr(p, "pasar_horas") and not a_distancia:
-            p.pasar_horas(AJ("limpiar_horas"))
+        p._limpieza_manual = l.id
+        try:
+            if hasattr(p, "pasar_horas") and not a_distancia:
+                p.pasar_horas(AJ("limpiar_horas"))
+        finally:
+            p._limpieza_manual = None
         self.st().limpieza[l.id] = 100.0
+        p.j.clientela.limpieza_ultima[l.id] = p.dia
+        p.j.clientela.limpieza_avisos.pop(l.id, None)
         p.son("agua_limpia", vol=0.6)
         return AJ.frase("frases_limpio", local=l.nombre)
 

@@ -19,7 +19,8 @@ def abrir(p):
             filas = []
             for l, e in sorted(p.sis.clientela.negocios(), key=lambda x: (x[0].mapa, x[0].nombre)):
                 pedidos = p.sis.clientela.en_camino(l)
-                motivo = gestion.motivo_txt(st.incidencias.get(l.id))
+                motivo = "; ".join(filter(None, (gestion.motivo_txt(st.incidencias.get(l.id)),
+                                                   gestion.motivo_txt(getattr(st, "limpieza_avisos", {}).get(l.id)))))
                 minimo = (gestion.politica(p, l.id).minimo if gestion.politica(p, l.id) else 0)
                 bajo = sum(int((e.get("genero") or {}).get(s["id"], 0)) <= minimo for s, _ in gestion.secciones(p, l, e))
                 if filtro == "atencion" and not (motivo or bajo) or filtro == "reparto" and not pedidos:
@@ -36,9 +37,60 @@ def abrir(p):
         Opcion(tr("Todos los negocios con mostrador"), lambda: lista("todos")),
         Opcion(tr("Caja común de los negocios"), lambda: fondo(p)),
         Opcion(tr("Almacenes por localidad"), lambda: menus_almacenes_locales.abrir(p)),
+        *([Opcion(tr("Configurar limpieza para todos los locales"), lambda: limpieza_todos(p),
+                   ayuda=tr("Cambia solo el porcentaje de limpieza; no toca el pedido automático, el tope ni las cajas."))]
+          if locales_limpieza(p) else []),
         Opcion(tr("Configurar todos los locales"), lambda: detalle(p, [l.id for l, _ in p.sis.clientela.negocios()], tr("Todos los locales")),
                ayuda=tr("Aplica los mismos límites a todos tus negocios con mostrador. Luego puedes ajustar cada uno.")),
     ]))
+
+
+def locales_limpieza(p):
+    vivos = getattr(p.sis, "negocios_vivos", None)
+    if p.en_servidor or vivos is None or not vivos.activo():
+        return {}
+    return {l.id: l.nombre for l, _ in p.sis.clientela.negocios()}
+
+
+def poner_limpieza(st, lid, umbral):
+    if umbral:
+        st.limpieza_umbral[lid] = umbral
+    else:
+        st.limpieza_umbral.pop(lid, None)
+    st.limpieza_avisos.pop(lid, None)
+
+
+def limpieza_todos(p):
+    app, st = p.app, p.j.clientela
+
+    def preparar(t):
+        t = str(t).strip()
+        if not t.isdecimal() or not 0 <= int(t) <= 100:
+            return app.decir(tr("Escribe un porcentaje entre 0 y 100. Cero apaga la limpieza automática."), True)
+        n = int(t)
+        lista = locales_limpieza(p)
+        if not lista:
+            return app.decir(tr("No tienes locales con limpieza configurable."), True)
+        def estado():
+            return {lid: st.limpieza_umbral.get(lid, 0) for lid in locales_limpieza(p)}
+        anterior = estado()
+        cambios = {lid for lid, viejo in anterior.items() if viejo != n}
+        if not cambios:
+            return app.decir(tr("Todos esos locales ya tienen ese ajuste de limpieza."), True)
+        sin_tope = sum("tope_diario" not in (st.politicas.get(lid) or {}) for lid in cambios) if n else 0
+        modo = tr("apagada") if not n else tr("por debajo de {n} de 100").format(n=n)
+        texto = tr("¿Aplicar limpieza {modo} a {n} locales? Cambiarán {cambios}. No se cobrará nada ahora.").format(
+            modo=modo,n=len(lista),cambios=len(cambios))
+        if sin_tope:
+            texto += " " + tr("En {n} locales falta configurar el tope de gasto; allí no se limpiará hasta que lo pongas.").format(n=sin_tope)
+        def aplicar():
+            if estado() != anterior:
+                return app.decir(tr("Cambió la lista o un ajuste de limpieza. Vuelve a revisar; no se aplicó ningún cambio."), True)
+            for lid in cambios:
+                poner_limpieza(st, lid, n)
+            app.decir(tr("Ajuste aplicado a {n} locales. Puedes cambiarlo después en cada local.").format(n=len(cambios)), True)
+        menus_almacenes_locales.confirmar(app, texto, aplicar)
+    app.abrir(EntradaTexto(app, tr("Limpieza para todos los locales: por debajo de este porcentaje; cero apaga"), preparar, maximo=3))
 
 
 def detalle(p, ids, nombre):
@@ -123,6 +175,16 @@ def detalle(p, ids, nombre):
             app.decir(tr("Reserva traspasada a la caja común."), True)
         menus_almacenes_locales.confirmar(app, tr("¿Traspasar {n} euros de la reserva del local a la caja común?").format(n=n), hacer)
 
+    def cambia_limpieza(lid):
+        def poner(t):
+            t = str(t).strip()
+            if not t.isdecimal() or not 0 <= int(t) <= 100:
+                return app.decir(tr("Escribe un porcentaje entre 0 y 100. Cero apaga la limpieza automática."), True)
+            n = int(t)
+            poner_limpieza(st, lid, n)
+            m.refrescar()
+        app.abrir(EntradaTexto(app, tr("Limpiar por debajo de este porcentaje. Cero para apagar"), poner, maximo=3))
+
     def ops():
         lista = []
         if len(ids) == 1:
@@ -143,6 +205,14 @@ def detalle(p, ids, nombre):
                                             ayuda=tr("Lee el precio y cuánto sale de cada caja antes de decidir. No sube el tope diario.")))
                 for r in sorted(p.sis.clientela.en_camino(local), key=lambda r: r["llega"]):
                     lista.append(Opcion(tr("Reparto en {n} minutos: {quien}").format(n=max(0, r["llega"] - ahora), quien=r["empresa"])))
+            vivos = getattr(p.sis, "negocios_vivos", None)
+            if local and vivos is not None and vivos.activo():
+                from .negocios_vivos import AJ as AJ_VIVOS
+                umbral = st.limpieza_umbral.get(lid, 0)
+                modo = tr("por debajo de {n} de 100").format(n=umbral) if umbral else tr("apagada")
+                lista.append(Opcion(tr("Limpieza automática: {modo}. Limpieza: {n} de 100").format(modo=modo, n=int(vivos.limpieza(local))),
+                                    lambda lid=lid: cambia_limpieza(lid),
+                                    ayuda=tr("Intro cambia el umbral. Si la limpieza cae por debajo, el encargado puede limpiar al cierre por {euros} euros. Comparte el tope diario con el género, que va primero. Cambiar el ajuste no cobra nada.").format(euros=AJ_VIVOS.entero("limpiar_precio"))))
             lista.append(Opcion(saldo(lid)))
             if st.reservas.get(lid, 0) > 0:
                 lista.append(Opcion(tr("Traspasar la reserva a la caja común"), lambda lid=lid: recuperar_reserva(lid)))
