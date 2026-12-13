@@ -145,3 +145,4 @@ def test_el_instalador_no_pisa_los_mods_de_serie_que_has_cambiado_o_desactivado(
     huellas = json.loads(_leer(programa, "data/" + A.REGISTRO_MODS))
     assert huellas["tal_cual.json"] == A._huella(str(programa / "data" / "mods" / "tal_cual.json"))
     assert huellas.get("cambiado.json") != A._huella(str(programa / "data" / "mods" / "cambiado.json"))
+    assert not os.path.exists(os.path.join(os.path.dirname(str(nueva)), A.REGISTRO_MODS))   # y no se queda en la carpeta de trabajo

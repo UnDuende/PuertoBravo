@@ -815,6 +815,7 @@ def escribir_instalador(nueva, programa=None, pid=None, version="", conservar_mu
         'if exist "%APP%\\data\\voces_serie" rmdir /s /q "%APP%\\data\\voces_serie"',     # las voces van ahora en data\voces
         # lo que trae de serie la versión nueva en data\mods, para saber en la próxima si has cambiado alguno (B7b)
         f'if exist "{registro_mods}" copy /y "{registro_mods}" "%APP%\\data\\{REGISTRO_MODS}" >nul',
+        f'if exist "%APP%\\data\\{REGISTRO_MODS}" if exist "{registro_mods}" del /f /q "{registro_mods}"',   # ya está en data: no queda en la carpeta de trabajo
         'rmdir /s /q "%NUEVA%"',
         'rmdir /s /q "%COPIA%"',
         apunta("TERMINADA bien %date% %time%"),
