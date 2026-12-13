@@ -148,6 +148,12 @@ class EstadoLlamarEncargado(Estado):
               ("nombres", "le_nombres", {}))         # {id del negocio: {"n": nombre, "g": "h" | "m"}}: el encargado que contrataste
 
 
+class EstadoProduccionLegal(Estado):
+    """j.produccion_legal (produccion_legal.py): la mercadería acumulada en cada planta tuya."""
+    CAMPOS = (("stock", "pl_stock", {}), ("depositos", "pl_depositos", {}),
+              ("dias", "pl_dias", {}))   # unidades en planta, depósitos por localidad y última fecha de producción
+
+
 class EstadoBandaNegocios(Estado):
     """j.banda_negocios (banda_negocios.py, 1.8.6): los turnos de los tuyos en tus negocios y las sisas que esperan."""
     CAMPOS = (("ultima", "bn_ultima", None),         # el último minuto del juego en que se miraron los turnos

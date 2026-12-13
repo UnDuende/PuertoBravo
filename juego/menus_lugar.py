@@ -171,6 +171,8 @@ def lugar(p, l):
         locales.opciones_lugar(p, l, app.pila[-1])               # trabajar de dependiente, y tomar un local o llevarlo (issue 55)
         from . import tactica
         tactica.opciones_lugar(p, l, app.pila[-1])               # el encargo de suministro: entregar, comprar, asaltar o producir (tactica.py)
+        from . import produccion_legal
+        produccion_legal.opciones_lugar(p, l, app.pila[-1])     # tu producción y el depósito de la localidad
         from . import menus_vida_prot
         menus_vida_prot.opciones_lugar(p, l, app.pila[-1])       # la peluquería, la barbería, los tatuajes y el láser (issue 60)
         menus_mejoras.opciones_lugar(p, l, app.pila[-1])         # ceder un negocio tuyo (issue 74) y el divorcio en los juzgados (1.8.2)

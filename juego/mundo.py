@@ -540,6 +540,12 @@ def cargar_datos(con_mods=True, traducir=True):
         v = tal.get(clave, [])
         d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
     try:
+        pro = _leer_json(os.path.join(rutas.DATOS, "produccion_legal.json"))
+    except (OSError, ValueError):
+        pro = {}                                               # unos datos antiguos, sin el archivo: ninguna planta produce
+    fichas = pro.get("produccion_legal", []) if isinstance(pro, dict) else []
+    d["produccion_legal"] = [x for x in fichas if isinstance(x, dict)] if isinstance(fichas, list) else []
+    try:
         tac = _leer_json(os.path.join(rutas.DATOS, "tactica.json"))
     except (OSError, ValueError):
         tac = {}                                               # unos datos antiguos, sin el archivo: el mercado negro vale lo de serie
@@ -866,6 +872,7 @@ def cargar_datos(con_mods=True, traducir=True):
         secciones_mod = ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO + SECCIONES_TRABAJOS_MUNDO + SECCIONES_MUSEOS + SECCIONES_JUSTICIA + SECCIONES_TALLERES + SECCIONES_TACTICA + SECCIONES_BANDA_PROPIA + SECCIONES_VEHICULOS_CALLE + SECCIONES_VIDA_PROT + SECCIONES_MEJORAS + SECCIONES_TRUCOS + SECCIONES_FORO_183 + SECCIONES_ALIENTO_MOTOS + SECCIONES_SERVIDOR_SOCIAL + SECCIONES_MENTE_VIDA + SECCIONES_ACCESIBILIDAD + SECCIONES_FORO_183C + SECCIONES_AGENDA_AYUDAS + SECCIONES_FAMILIA + SECCIONES_OCIO_MESA + SECCIONES_CRIMEN_MEMORIA + SECCIONES_MUNDO_CUENTA + SECCIONES_PODER + SECCIONES_GOLPES_OFICIOS + SECCIONES_MUDANZA + SECCIONES_FAMILIA_PELIGRO + SECCIONES_FAMILIA_VIDA + SECCIONES_SOCIAL_FORO + SECCIONES_FORO_BANDA + SECCIONES_JOYERIA + SECCIONES_CONSTRUCTOR + SECCIONES_ALCALDIA +SECCIONES_PORTATIL + SECCIONES_CAOS + SECCIONES_POLICIA_GOLPES + SECCIONES_VIDA_COTIDIANA + SECCIONES_INQUILINOS + SECCIONES_EVOLUCION + SECCIONES_CARRETERA + SECCIONES_CONTENIDO_EN_LINEA
         secciones_mod += SECCIONES_CLASIFICACIONES
         secciones_mod += SECCIONES_SUENOS_NOCHE + SECCIONES_MARLI + SECCIONES_VIDA_HONRADA + SECCIONES_VIDA_CIVICA + SECCIONES_ESTILOS
+        secciones_mod += ("produccion_legal",)                 # las plantas que producen: los mods las declaran igual
         nombres = sorted(os.listdir(rutas.MODS))
         choques = choques_mods.Choques()                         # de dónde viene cada entrada, para avisar de lo que se pisa (issues 180 y 182)
         choques.juego(d)
@@ -1014,6 +1021,7 @@ def restaurar_configuracion():
 
 def configurar_modulos(d):
     """Pone al día con estos datos los ajustes y las tablas de cada parte del juego."""
+    from . import produccion_legal
     from . import calle, combustible, gente, golpes, guerra, misvehiculos, realismo, sistemas, vuelo
     combustible.configurar(d)
     sistemas.configurar(d)
@@ -1124,6 +1132,7 @@ def configurar_modulos(d):
     museos.configurar(d)                                       # los museos, sus salas y piezas, los grupos, las exposiciones y los recuerdos del padre
     justicia.configurar(d)                                     # los cargos, los abogados, los jueces, los juzgados, los presos y la fuga
     talleres.configurar(d)                                     # los talleres, las averías, las herramientas, las piezas y los clientes (issue 72)
+    produccion_legal.configurar(d)                             # tus plantas: qué producen de verdad (produccion_legal.py)
     tactica.configurar(d)                                      # lo que se ve en los coches, las mercancías, los contactos y los barrios (1.8.1)
     banda_propia.configurar(d)                                 # los rangos y las sedes de tu banda (issue 73)
     vida_protagonista.configurar(d)                            # cortes, tatuajes, estudios, la tele, la consola, la red, las citas y los trabajos a dos (issue 60)
