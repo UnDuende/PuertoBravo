@@ -32,7 +32,7 @@ from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
 from .menus import Menu, Opcion
 from .formato import euros
-from . import dependiente, locales
+from . import dependiente, gestion_locales, locales
 from .encuentros import dia_semana
 
 AJ = Ajustes("clientela", {
@@ -252,6 +252,7 @@ class Clientela(Subsistema):
             if st.ultima < ahora - 2 * 1440:
                 continue                                       # mucho tiempo de golpe: solo los dos últimos días
             hora = (st.ultima // 60) % 24
+            self._repartos(st.ultima)
             self._hora(hora)
         self._repartos(ahora)
         self._caducar(ahora)
@@ -294,6 +295,7 @@ class Clientela(Subsistema):
             secs = [s for s, _ in dependiente.catalogo(p, l, mo) if e.get("vendes") is None or s["id"] in e["vendes"]]
             if not secs:
                 continue
+            gestion_locales.revisar(p, l, e, st.ultima)
             g = e.setdefault("genero", {})
             if p.sis.afluencia.realista():
                 p.sis.afluencia.hora(l, e, hora, secs)            # cada clase con su gente y su límite de atender (afluencia.py)
@@ -330,7 +332,7 @@ class Clientela(Subsistema):
         p = self.p
         repone = _cfg(p, "clientela_repone", "pregunta")
         _, _, _, plantilla = self._empresa(l)
-        if not plantilla or repone == "nadie" or self._viene(l, s["id"]):
+        if gestion_locales.gestionado(p, l.id) or not plantilla or repone == "nadie" or self._viene(l, s["id"]):
             return
         if repone == "solo":
             coste = self._coste_seccion(l, s)
@@ -390,6 +392,8 @@ class Clientela(Subsistema):
         def pedir(urgente):
             def f():
                 p.app.cerrar(m)
+                if any(not locales.se_puede_pedir(p, l, sid) for sid in llenar):
+                    return p.app.decir(tr("Ya hay un reparto en camino. Revisa el pedido."), True)
                 total = urgente_coste if urgente else coste
                 if not p.pagar_sin_fiar(total):
                     return
@@ -405,11 +409,11 @@ class Clientela(Subsistema):
         p.app.abrir(m)
         return True
 
-    def _pedir(self, l, llenar, urgente=False, callado=False, coste=0, sumar=None):
+    def _pedir(self, l, llenar, urgente=False, callado=False, coste=0, sumar=None, ahora=None):
         """Un pedido al repartidor: «llenar» deja cada sección en esas unidades; «sumar» añade esas unidades a lo que haya."""
         p, st = self.p, self.j.clientela
         a, b = (AJ.entero("urgente_min"), AJ.entero("urgente_max")) if urgente else (AJ.entero("reparto_min"), AJ.entero("reparto_max"))
-        llega = _minuto(p) + random.randint(min(a, b), max(a, b))
+        llega = (_minuto(p) if ahora is None else ahora) + random.randint(min(a, b), max(a, b))
         empresa = random.choice(AJ.lista("repartidores") or [tr("una empresa de reparto")])
         st.repartos.append({"local": l.id, "llenar": dict(llenar), "llega": llega, "empresa": empresa, **({"sumar": dict(sumar)} if sumar else {})})
         if callado:
@@ -432,9 +436,17 @@ class Clientela(Subsistema):
         for r in [r for r in st.repartos if r["llega"] <= ahora]:
             st.repartos.remove(r)
             l = p.lugares.get(r["local"])
+            existente = locales.estado(p, l) if l else None
+            recibe = l is not None and (l.id in p.j.propiedades or (existente or {}).get("modo") == "propio")
+            if not recibe and r.get("sumar"):
+                deposito = st.almacenes.get(r.get("origen"))
+                if deposito:
+                    for sid, n in r["sumar"].items():
+                        deposito["stock"][sid] = deposito["stock"].get(sid, 0) + n
+                continue
             if l is None:
                 continue
-            e = locales.estado(p, l) or locales.estado_comprado(p, l)
+            e = existente or locales.estado_comprado(p, l)
             g = e.setdefault("genero", {})
             for k, v in r["llenar"].items():
                 g[k] = max(int(g.get(k, 0)), int(v))
@@ -770,6 +782,9 @@ class Clientela(Subsistema):
         st.parte = partes
         if p.sis.afluencia.realista():
             p.sis.afluencia.pesos(st.hoy)                         # con cientos de clientes, cada queja pesa lo que pesaba
+        if not p.en_servidor:
+            from . import lotes_almacenes
+            lotes_almacenes.avisar_minimos(p)
         p.sis.negocios_vivos.al_cerrar_dia(st.hoy)              # reseñas, inspecciones, críticos, la plantilla (negocios_vivos.py)
         st.hoy = {}
         st.incendio = []
