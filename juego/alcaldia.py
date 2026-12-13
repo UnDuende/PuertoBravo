@@ -1628,13 +1628,13 @@ class Alcaldia:
         return tr("Reparada {obra}, por {c} euros. Ahora sí funciona.").format(obra=o["nombre"], c=coste)
 
     # ------------------------------------------------------------------ asuntos y crisis
-    def _alc_aplicar(self, mid, op):
-        """Lo que trae una decisión de un asunto o una crisis."""
-        l = self.alc_l(mid)
+    def alc_impacto_arcas(self, mid, op):
         arcas = _num(op.get("arcas"), 0)
-        if arcas < 0 and op.get("servicio") and self.alc_nivel_partida(mid, op["servicio"]) > 0:
-            arcas *= 1 - AJ("servicio_ahorro") / 100.0
-        l["arcas"] = int(l.get("arcas") or 0) + int(arcas)
+        return int(arcas * (1 - AJ("servicio_ahorro") / 100.0)) if arcas < 0 and op.get("servicio") and self.alc_nivel_partida(mid, op["servicio"]) > 0 else int(arcas)
+
+    def _alc_aplicar(self, mid, op):
+        l = self.alc_l(mid)
+        l["arcas"] = int(l.get("arcas") or 0) + self.alc_impacto_arcas(mid, op)
         self._alc_tocar(mid, op.get("grupos"), _num(op.get("aprobacion"), 0))
         if _num(op.get("prestigio"), 0):
             self.cambiar_ciudadania(_num(op.get("prestigio"), 0))

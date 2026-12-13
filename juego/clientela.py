@@ -575,9 +575,13 @@ class Clientela(Subsistema):
             self.p.sis.movil.resuelta(self.nombre, a["uid"], estado or tr("Ya está decidido."))
 
     def abrir_peticion(self, ref, al_resolver=None):
-        """Desde la notificación del móvil: lo que se puede hacer con ese aviso. False si ya no espera respuesta."""
+        """Desde una notificación del móvil; devuelve False si ya no espera respuesta."""
         a = next((x for x in self.j.clientela.avisos if x.get("uid") == str(ref)), None)
-        if a is None:
+        return self.abrir_aviso(a, al_resolver)
+
+    def abrir_aviso(self, a, al_resolver=None):
+        """El menú original de un aviso, desde notificaciones o desde decisiones pendientes."""
+        if a is None or not any(x is a for x in self.j.clientela.avisos) or a["hasta"] <= _minuto(self.p):
             return False
         app = self.p.app
 
