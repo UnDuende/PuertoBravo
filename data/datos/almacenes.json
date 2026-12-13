@@ -1,0 +1,25 @@
+{
+  "ajuste_almacenes": [
+    {
+      "id": "general",
+      "porte": 20,
+      "rebaja_propia": 25,
+      "reparto_minutos": 60,
+      "contratado_minutos": 25,
+      "capacidad_tope": 1000,
+      "capacidad_serie": 100,
+      "minimo_serie": 2,
+      "tope_diario_serie": 400,
+      "reserva_serie": 150,
+      "venta_pct": 50,
+      "cercano_margen": 2,
+      "ruta_salida": 15,
+      "ruta_parada": 3,
+      "ruta_metros": 150
+    }
+  ],
+  "produccion_legal": [
+    {"id": "oc_embotelladora", "seccion": "bebidas", "nombre": "las bebidas", "ritmo": 24, "coste_pct": 60},
+    {"id": "vo_cooperativa", "seccion": "bebidas", "nombre": "las bebidas", "ritmo": 12, "coste_pct": 60}
+  ]
+}

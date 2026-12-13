@@ -2637,8 +2637,6 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         self.dia_museos()                                        # la exposición sin ti y la investigación del golpe (museos.py)
         self.dia_justicia()                                      # la conducta y la redención dentro, y los contactos de la cárcel fuera (justicia.py)
         self.dia_talleres()                                      # tus talleres: los mecánicos, la fama y el calor del desguace clandestino (talleres.py)
-        from . import produccion_legal
-        produccion_legal.dia(self)     # tus plantas producen mercadería de verdad (produccion_legal.py)
         self.dia_banda_propia()                                  # tu banda: tareas, mando, candidatos, sede y la calma tras disolverla (banda_propia.py)
         self.dia_funeraria()                                     # los tuyos que cayeron y nadie despidió (funeraria.py, 1.8.3)
         self.dia_ceder()                                         # desde cuándo es tuyo cada negocio, para la marca al cederlo (ceder.py)

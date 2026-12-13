@@ -1,163 +1,125 @@
-"""Piloto local: producción nocturna, depósito de la localidad y venta directa.
+"""La producción de tus plantas: una embotelladora, una cooperativa... que fabrican cada noche género para tus tiendas.
 
-El depósito del piloto es un inventario, no un edificio ni una empresa de reparto. La partida de serie no tiene el
-almacén de la rama privada. No se usa el reparto de proveedor: fija un nivel de estante, no transporta cantidades.
+Cada planta de los datos (almacenes.json, sección produccion_legal) dice qué sección produce, cuántas unidades por noche y
+lo que cuesta la materia prima, por ciento de lo que costaría comprar ese género hecho. Si la planta es tuya, cada
+medianoche produce para tus tiendas de su localidad que venden esa sección: primero a sus estantes, hasta lo que cabe, y lo
+que sobra al almacén de la localidad, si lo tienes. Lo que no cabe en ningún sitio, o no se puede pagar, no se produce: no
+hay un depósito aparte ni producción gratis encima de lo que la planta ya da cada día. Se paga con la caja de la planta y,
+si no llega, con la caja común (gestion_locales.py).
+
+Subsistema p.sis.produccion; el último día que produjo cada planta, en j.almacenes. Con la opción «Producción de tus
+plantas» en no, o sin la gestión de stock, no producen. Solo sin conexión.
 """
-from . import dependiente, locales
+from . import almacenes_locales as alm
+from .formato import euros
 from .i18n import tr
-from .menus import Menu, Opcion
+from .menus import Opcion
+from .subsistemas import Subsistema, registrar
 
 PRODUCCION = {}
 
 
 def configurar(datos):
-    """Carga solo las fichas de negocios presentes en el mundo activo."""
-    lugares = {l['id'] for m in datos['mapas'] for l in m.get('lugares', []) if l.get('tipo') == 'negocio'}
+    """Las plantas de los datos y los mods que están en el mundo activo."""
+    lugares = {l["id"] for m in datos.get("mapas", []) for l in m.get("lugares", []) if l.get("tipo") == "negocio"}
     PRODUCCION.clear()
-    for ficha in datos.get('produccion_legal', []):
-        if (ficha.get('id') in lugares and isinstance(ficha.get('seccion'), str) and ficha['seccion']
-                and all(type(ficha.get(k)) is int and ficha[k] > 0 for k in ('ritmo', 'tope', 'precio', 'tope_deposito'))):
-            PRODUCCION[ficha['id']] = ficha.copy()
+    for ficha in datos.get("produccion_legal", []):
+        try:
+            ritmo, coste = int(ficha.get("ritmo", 0)), float(ficha.get("coste_pct", 0))
+        except (TypeError, ValueError):
+            continue
+        if ficha.get("id") in lugares and isinstance(ficha.get("seccion"), str) and ficha["seccion"] and ritmo > 0 and 0 < coste <= 100:
+            PRODUCCION[ficha["id"]] = {**ficha, "ritmo": ritmo, "coste_pct": coste}
 
 
-def planta(p, l):
-    if not p.en_servidor and l is not None and l.id in p.j.propiedades:
+@registrar
+class Produccion(Subsistema):
+    nombre = "produccion"
+
+    def conectar(self, eventos):
+        eventos.escuchar("dia_nuevo", self._al_dia)
+
+    def activa(self):
+        return alm.activo(self.p) and bool(alm.cfg(self.p, "produccion_legal", True))
+
+    def planta(self, l):
+        """La ficha de la planta si es tuya y produce; None si no."""
+        if l is None or not self.activa() or l.id not in self.p.j.propiedades:
+            return None
         return PRODUCCION.get(l.id)
-    return None
 
+    def _destinos(self, l, sid):
+        """Dónde cabe lo producido: [(local, estado, unidades)] en los estantes, y lo libre del almacén."""
+        p = self.p
+        estantes = []
+        for local, estado in alm.locales_en(p, l.mapa):
+            if any(s["id"] == sid for s, _ in alm.secciones(p, local, estado)) and not alm.con_llenado(p, local, sid):
+                n = alm.hueco(p, local, estado, sid)
+                if n > 0:
+                    estantes.append((local, estado, n))
+        almacen = alm.libre(p, l.mapa) if sid in alm.catalogo(p, l.mapa) else 0
+        return estantes, almacen
 
-def dia(p):
-    """Produce una vez por medianoche, hasta el tope; no fabrica en red ni en un negocio ajeno."""
-    if p.en_servidor:
-        return
-    estado = p.j.produccion_legal
-    hechas = []
-    for lid in sorted(PRODUCCION):
-        l = p.lugares.get(lid)
-        ficha = planta(p, l)
-        if ficha is None or estado.dias.get(lid) == p.dia:
-            continue
-        estado.dias[lid] = p.dia
-        antes = estado.stock.get(lid, 0)
-        unidades = max(0, min(ficha['ritmo'], ficha['tope'] - antes))
-        if unidades:
-            estado.stock[lid] = antes + unidades
-            hechas.append(tr('{n} de {seccion} en {planta}').format(n=unidades, seccion=ficha['seccion'], planta=l.nombre))
-    if hechas:
-        p.decir(tr('Tu producción de hoy: {lista}.').format(lista=', '.join(hechas)))
+    def producir(self, l, ficha, dia):
+        """Produce lo de esta noche en una planta. Devuelve (unidades producidas, la frase que lo dice)."""
+        p = self.p
+        sid = ficha["seccion"]
+        gen = alm.catalogo(p, l.mapa).get(sid)
+        nombre = gen[0] if gen else ficha.get("nombre") or tr("su género")
+        estantes, almacen = self._destinos(l, sid)
+        cabe = sum(n for _, _, n in estantes) + almacen
+        if not gen or cabe <= 0:
+            return 0, tr("{planta} no produce esta noche: no hay sitio para {seccion} en tus tiendas ni en el almacén de la localidad.").format(
+                planta=l.nombre, seccion=nombre)
+        unidad = gen[1] * ficha["coste_pct"] / 100.0
+        dinero = alm.caja_local(p, l.id) + int(p.j.almacenes.caja)
+        n = min(int(ficha["ritmo"]), cabe, int(dinero // unidad) if unidad > 0 else cabe)
+        if n <= 0:
+            return 0, tr("{planta} no produce esta noche: no hay dinero para la materia prima en su caja ni en la caja común.").format(planta=l.nombre)
+        coste = int(round(n * unidad))
+        alm.cobrar(p, l.id, coste, dia)
+        queda, a_estantes = n, 0
+        for local, estado, hueco in estantes:
+            mete = min(queda, hueco)
+            genero = estado.setdefault("genero", {})
+            genero[sid] = int(genero.get(sid, 0)) + mete
+            queda -= mete
+            a_estantes += mete
+        a_almacen = alm.guardar(p, l.mapa, sid, queda) if queda else 0
+        return n, tr("{planta} produce {n} unidades de {seccion} por {euros} de materia prima: {estantes} a los estantes de tus tiendas y {almacen} al almacén.").format(
+            planta=l.nombre, n=n, seccion=nombre, euros=euros(coste), estantes=a_estantes, almacen=a_almacen)
 
-
-def _deposito(p, l):
-    return p.j.produccion_legal.depositos.get(l.mapa, {})
-
-
-def depositar(p, l, n):
-    """Mueve unidades de la planta al depósito; el sobrante se queda en la planta."""
-    ficha = planta(p, l)
-    if ficha is None or n <= 0:
-        return 0
-    seccion = ficha['seccion']
-    e = p.j.produccion_legal
-    antes = _deposito(p, l).get(seccion, 0)
-    mueve = min(n, e.stock.get(l.id, 0), max(0, ficha['tope_deposito'] - antes))
-    if mueve:
-        e.stock[l.id] -= mueve
-        e.depositos.setdefault(l.mapa, {})[seccion] = antes + mueve
-    return mueve
-
-
-def surtir(p, l):
-    """Retira del depósito solo el género que cabe en los mostradores propios de esa localidad."""
-    ficha = planta(p, l)
-    if ficha is None:
-        return 0
-    seccion = ficha['seccion']
-    deposito = _deposito(p, l)
-    movidas = 0
-    tope = dependiente.AJ.entero('genero_tope')
-    cl = p.sis.clientela
-    for local, estado in cl.negocios():
-        if not deposito.get(seccion, 0):
-            break
-        if local.mapa != l.mapa or (estado.get('vendes') is not None and seccion not in estado['vendes']):
-            continue
-        mostrador = locales.mostrador_local(p, local)
-        if not mostrador or not any(s['id'] == seccion for s, _ in dependiente.catalogo(p, local, mostrador)):
-            continue
-        if any(seccion in (r.get('llenar') or {}) or seccion in (r.get('sumar') or {}) for r in cl.en_camino(local)):
-            continue                                              # no mezclar un pedido externo ya en camino con el piloto
-        genero = estado.setdefault('genero', {})
-        antes = genero.get(seccion, 0)
-        mueve = min(max(0, tope - antes), deposito[seccion])
-        if mueve:
-            genero[seccion] = antes + mueve
-            deposito[seccion] -= mueve
-            movidas += mueve
-    return movidas
-
-
-def _vender(p, l):
-    ficha = planta(p, l)
-    e = p.j.produccion_legal
-    n = e.stock.get(l.id, 0)
-    if ficha is None or n <= 0:
-        p.app.son('menu_borde')
-        return p.decir(tr('No queda producción sin vender.'), True)
-    total = n * ficha['precio']
-    app = p.app
-    confirmado = False
-
-    def si():
-        nonlocal confirmado
-        if confirmado:
+    def _al_dia(self, dia):
+        p, st = self.p, self.j.almacenes
+        if not self.activa():
             return
-        confirmado = True
-        app.cerrar(menu)
-        if planta(p, l) != ficha or e.stock.get(l.id, 0) != n:
-            return p.decir(tr('Cambió la producción. Abre la venta otra vez.'), True)
-        e.stock[l.id] = 0
-        p.dar_dinero(total, tr('Venta de la producción de {planta}').format(planta=l.nombre))
+        frases = []
+        for lid in sorted(PRODUCCION):
+            l = p.lugares.get(lid)
+            ficha = self.planta(l)
+            antes = st.produccion.get(lid) if isinstance(st.produccion.get(lid), dict) else {}
+            if ficha is None or antes.get("dia") == dia:
+                continue
+            n, frase = self.producir(l, ficha, dia)
+            st.produccion[lid] = {"dia": dia, "ok": n > 0}
+            if n > 0 or antes.get("ok", True):
+                frases.append(frase)                             # que no produce se dice una vez, no cada noche
+        if frases:
+            p.son("suministro_entrega", cat="interfaz", vol=0.6)
+            for t in frases:
+                p.decir(t)
 
-    menu = Menu(app, tr('¿Vender las {n} unidades por {euros} euros?').format(n=n, euros=total),
-                [Opcion(tr('No, de momento'), lambda: app.cerrar(menu)), Opcion(tr('Sí, vender'), si)])
-    app.abrir(menu)
-
-
-def opciones_lugar(p, l, menu):
-    if not isinstance(menu, Menu) or menu is p:
-        return
-    ficha = planta(p, l)
-    if ficha is None:
-        return
-
-    def existencias():
-        p.decir(tr('En la planta: {n} de {seccion}. En el depósito de la localidad: {d}.').format(
-            n=p.j.produccion_legal.stock.get(l.id, 0), seccion=ficha['seccion'], d=_deposito(p, l).get(ficha['seccion'], 0)), True)
-
-    def mover(accion):
-        n = accion()
-        p.son('carga_cajas', cat='interfaz', vol=0.7) if n else p.app.son('menu_borde')
-        p.decir(tr('Unidades movidas: {n}.').format(n=n), True)
-        existencias()
-
-    def guardar():
-        app = p.app
-
-        def elegir(n):
-            app.cerrar(submenu)
-            mover(lambda: depositar(p, l, n))
-
-        submenu = Menu(app, tr('¿Cuánto quieres guardar en el depósito?'),
-                       [Opcion(tr('Guardar hasta {n} unidades').format(n=n), lambda n=n: elegir(n)) for n in (1, 5, 10)]
-                       + [Opcion(tr('Guardar todo lo que quepa'), lambda: elegir(p.j.produccion_legal.stock.get(l.id, 0)))])
-        app.abrir(submenu)
-
-    extra = [Opcion(tr('Consultar existencias de la planta y el depósito'), existencias),
-             Opcion(tr('Guardar producción en el depósito local'), guardar,
-                    ayuda=tr('Mueve género propio al depósito. Lo que no cabe se queda en la planta.')),
-             Opcion(tr('Surtir tus locales desde el depósito'), lambda: mover(lambda: surtir(p, l)),
-                    ayuda=tr('En este piloto, el traslado es inmediato. No compra género ni contrata flete.')),
-             Opcion(tr('Vender la producción que queda en la planta'), lambda: _vender(p, l),
-                    ayuda=tr('Vende al por mayor lo que queda en esta planta, sin tocar el depósito.'))]
-    for o in extra:
-        menu.opciones.insert(max(0, len(menu.opciones) - 1), o)
+    def opciones_lugar(self, l):
+        """En el menú de la planta: qué produce y cómo, para leerlo con F1."""
+        ficha = self.planta(l)
+        if ficha is None:
+            return []
+        p = self.p
+        gen = alm.catalogo(p, l.mapa).get(ficha["seccion"])
+        nombre = gen[0] if gen else ficha.get("nombre") or tr("su género")
+        texto = tr("Tu producción: hasta {n} unidades de {seccion} cada noche").format(n=ficha["ritmo"], seccion=nombre)
+        ayuda = tr("Cada medianoche la planta fabrica {seccion} para tus tiendas de {localidad}: a sus estantes, hasta lo que cabe, y lo que sobra al almacén "
+                   "de la localidad. La materia prima cuesta el {pct} por ciento de comprarlo hecho y se paga con la caja de la planta y la caja común. "
+                   "Lo que no cabe o no se puede pagar no se produce. Se lleva en el móvil, en Gestión de stock de tus negocios.").format(
+            seccion=nombre, localidad=alm.nombre_localidad(p, l.mapa), pct=int(ficha["coste_pct"]))
+        return [Opcion(texto, lambda: p.app.decir(ayuda, True), ayuda=ayuda)]

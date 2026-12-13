@@ -5,7 +5,7 @@ from .i18n import tr
 import math
 from .combate import ayuda_arma, ficha_corta
 from .menus import Menu, Opcion
-from . import menus_clasificaciones, vida_honrada
+from . import menus_clasificaciones, menus_gestion_locales, vida_honrada
 
 
 GRUPOS_MOVIL = ("ahora", "moverse", "tu", "gente", "calle", "ciudad", "final")
@@ -267,15 +267,13 @@ def movil(p, aparato="movil", enchufe=None):
             return lista
         app.abrir(Menu(app, tr('Diario. {len} misiones hechas').format(len=(len(p.completadas))), ops_d, intro=tr("Arriba, por dónde vas. Debajo, lo que has hecho, de lo último a lo primero. Intro repite una misión")))
 
-    from . import menus_gestion_locales
-
     def ops():
         lista = [Opcion(tr("Objetivo actual"), lambda: app.decir(p.objetivo_txt(), True), ayuda=tr("Dice qué tienes que hacer ahora en la misión o el trabajo en curso, o qué misión te espera si no tienes ninguna.")),
                  Opcion(tr("Llamar al 112, emergencias"), lambda: (app.cerrar(menu), p.llamar_112()),
                         ayuda=tr("Si alguien te sigue o te está atacando, viene una patrulla o avisan a la más cercana. Si ya ha pasado, lo cuentas y toman nota. "
                               "Para que te curen, la ambulancia está en Servicios.")),
                  *p.sis.avisos.opciones_movil(Opcion),                  # qué puedo hacer ahora, el parte de la noche y buscar en lo dicho (avisos_juego.py, 1.8.5)
-                 *menus_gestion_locales.opciones_movil(p),
+                 *menus_gestion_locales.opciones_movil(p),              # la gestión de stock: políticas, caja común y almacenes (gestion_locales.py)
                  *p.sis.clientela.opciones_movil(Opcion),               # los avisos de tu plantilla y cómo fue ayer en tus negocios (clientela.py, 1.8.6)
                  *p.sis.llamar_encargado.opciones_movil(Opcion),        # llamar a tus encargados y mandarles cosas (llamar_encargado.py)
                  *p.sis.mercado_precios.opciones_movil(Opcion),         # el mercado: precios, lo que da cada cosa y seguirlos (mercado_precios.py)

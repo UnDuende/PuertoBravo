@@ -171,8 +171,6 @@ def lugar(p, l):
         locales.opciones_lugar(p, l, app.pila[-1])               # trabajar de dependiente, y tomar un local o llevarlo (issue 55)
         from . import tactica
         tactica.opciones_lugar(p, l, app.pila[-1])               # el encargo de suministro: entregar, comprar, asaltar o producir (tactica.py)
-        from . import produccion_legal
-        produccion_legal.opciones_lugar(p, l, app.pila[-1])     # tu producción y el depósito de la localidad
         from . import menus_vida_prot
         menus_vida_prot.opciones_lugar(p, l, app.pila[-1])       # la peluquería, la barbería, los tatuajes y el láser (issue 60)
         menus_mejoras.opciones_lugar(p, l, app.pila[-1])         # ceder un negocio tuyo (issue 74) y el divorcio en los juzgados (1.8.2)
@@ -1142,7 +1140,8 @@ def _negocio(p, l):
             + __import__("juego.locales", fromlist=["x"]).opciones_negocio(p, l, lambda: mm.refrescar(False))
             + __import__("juego.menus_enlinea", fromlist=["x"]).opciones_propiedad(p, l)
             + menus_contrabando.opciones_negocio(p, l, lambda: mm.refrescar(False))      # la trastienda oculta (contrabando_pesado.py)
-            + p.sis.negocios_mas.opciones_negocio(l, lambda: mm.refrescar(False)))      # lo propio de los negocios nuevos (1.8.6)
+            + p.sis.negocios_mas.opciones_negocio(l, lambda: mm.refrescar(False))      # lo propio de los negocios nuevos (1.8.6)
+            + p.sis.produccion.opciones_lugar(l))                # lo que produce si es una planta (produccion_legal.py)
         return
 
     suyo = regalado_a(p, l)

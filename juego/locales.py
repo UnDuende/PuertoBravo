@@ -449,7 +449,6 @@ def dia(p, rng=random):
     """A medianoche: lo que dan, lo que se pierde y lo que trama el dueño de antes."""
     if p.en_servidor or not getattr(p.j, "locales", None):
         return
-    from .gestion_locales import reserva_al_liquidar
     limpiar_regalados(p)                                         # lo regalado para un sueño ya no paga tributo (foro 1073)
     j = p.j
     tributo = propio = 0
@@ -473,7 +472,7 @@ def dia(p, rng=random):
         if e["modo"] == "tributo":
             tributo += n
         else:
-            propio += reserva_al_liquidar(p, l.id, n)
+            propio += p.sis.almacenes.reservar(l.id, n)             # la reserva de su política se queda en su caja (gestion_locales.py)
         if int(e.get("dano", 0)) > 0:
             e["dano"] = int(e["dano"]) - 1
         if e.get("tapadera") and e["modo"] == "propio":
@@ -740,7 +739,9 @@ def estado_comprado(p, l):
 
 
 def se_puede_pedir(p, l, sid):
+    """¿Se puede encargar esa sección? No si ya viene de camino un reparto con ella."""
     return not any(sid in (r.get("llenar") or {}) or sid in (r.get("sumar") or {}) for r in p.sis.clientela.en_camino(l))
+
 
 def secciones_genero(p, l, e=None):
     """Las secciones que vende tu local, con sus artículos: [(sección, artículos)]. Sin mostrador, ninguna."""

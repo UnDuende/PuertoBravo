@@ -1,6 +1,0 @@
-{
-  "produccion_legal": [
-    {"id": "oc_embotelladora", "seccion": "bebidas", "ritmo": 24, "tope": 72, "precio": 14, "tope_deposito": 96},
-    {"id": "vo_cooperativa", "seccion": "bebidas", "ritmo": 12, "tope": 48, "precio": 16, "tope_deposito": 96}
-  ]
-}

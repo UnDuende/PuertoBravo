@@ -128,17 +128,6 @@ class EstadoClientela(Estado):
               ("rival", "cl_rival", {}),             # {id del negocio: hasta qué día le quita clientes un rival}
               ("llamadas_hoy", "cl_llamadas_hoy", 0),
               ("ultima", "cl_ultima", None),         # el último minuto del juego en que se contaron los clientes
-              ("politicas", "cl_politicas", {}),
-              ("reservas", "cl_reservas", {}),
-              ("gastos", "cl_gastos", {}),
-              ("incidencias", "cl_incidencias", {}),
-              ("limpieza_umbral", "cl_limpieza_umbral", {}),
-              ("limpieza_ultima", "cl_limpieza_ultima", {}),
-              ("limpieza_avisos", "cl_limpieza_avisos", {}),
-              ("fondo_comun", "cl_fondo_comun", 0),
-              ("almacenes", "cl_almacenes", {}),
-              ("vehiculos_reparto", "cl_vehiculos_reparto", {}),
-              ("mensajeria_fletes", "cl_mensajeria_fletes", {}),   # {localidad: fletes cobrados a tus locales, a liquidar por la noche}
               ("t_sonido", "cl_t_sonido", 0.0),      # segundos hasta el siguiente sonido de clientela, si estás dentro
               ("eventos", "cl_eventos", {}),         # {id del negocio: {"id", "dia", "c", "r", "v"}}: el evento preparado (afluencia.py)
               ("eventos_hechos", "cl_eventos_hechos", {}))   # {id del negocio: {"id", "dia"}}: el último, para la espera hasta el siguiente
@@ -157,12 +146,6 @@ class EstadoLlamarEncargado(Estado):
     CAMPOS = (("dia", "le_dia", -1),                 # el día al que se refieren las llamadas
               ("llamadas", "le_llamadas", {}),       # {id del negocio: veces que le has llamado ese día}
               ("nombres", "le_nombres", {}))         # {id del negocio: {"n": nombre, "g": "h" | "m"}}: el encargado que contrataste
-
-
-class EstadoProduccionLegal(Estado):
-    """j.produccion_legal (produccion_legal.py): la mercadería acumulada en cada planta tuya."""
-    CAMPOS = (("stock", "pl_stock", {}), ("depositos", "pl_depositos", {}),
-              ("dias", "pl_dias", {}))   # unidades en planta, depósitos por localidad y última fecha de producción
 
 
 class EstadoBandaNegocios(Estado):

@@ -266,6 +266,9 @@ SECCIONES_VIDA_CIVICA = ("ajuste_emergencias", "emergencias", "avisos_vecinos", 
 # Los estilos de juego (estilos.json; estilos.py y estilos_menus.py): los números y las frases, y cada estilo de cada camino
 # (tu banda, la vida honrada y la policía) con sus textos y sus efectos
 SECCIONES_ESTILOS = ("ajuste_estilos", "estilos")
+# La gestión de stock de tus negocios (almacenes.json; almacenes_locales.py, gestion_locales.py, lotes_almacenes.py y
+# produccion_legal.py): los números de los almacenes, las políticas y los repartos, y las plantas que producen
+SECCIONES_ALMACENES = ("ajuste_almacenes", "produccion_legal")
 # Lo que se juega en línea de lo que hay sin conexión (contenido_en_linea.json, issues 154 y 155): los sistemas con su clase,
 # su oleada y su capacidad (contenido.py los lee para el móvil y la información del servidor), y lo que nunca se juega en línea
 SECCIONES_CONTENIDO_EN_LINEA = ("contenido_en_linea", "nunca_en_linea")
@@ -540,12 +543,6 @@ def cargar_datos(con_mods=True, traducir=True):
         v = tal.get(clave, [])
         d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
     try:
-        pro = _leer_json(os.path.join(rutas.DATOS, "produccion_legal.json"))
-    except (OSError, ValueError):
-        pro = {}                                               # unos datos antiguos, sin el archivo: ninguna planta produce
-    fichas = pro.get("produccion_legal", []) if isinstance(pro, dict) else []
-    d["produccion_legal"] = [x for x in fichas if isinstance(x, dict)] if isinstance(fichas, list) else []
-    try:
         tac = _leer_json(os.path.join(rutas.DATOS, "tactica.json"))
     except (OSError, ValueError):
         tac = {}                                               # unos datos antiguos, sin el archivo: el mercado negro vale lo de serie
@@ -814,6 +811,13 @@ def cargar_datos(con_mods=True, traducir=True):
     for clave in SECCIONES_ESTILOS:
         v = est.get(clave, [])
         d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
+    try:
+        stk = _leer_json(os.path.join(rutas.DATOS, "almacenes.json"))
+    except (OSError, ValueError):
+        stk = {}                                               # unos datos antiguos, sin el archivo: los números de serie y ninguna planta produce
+    for clave in SECCIONES_ALMACENES:
+        v = stk.get(clave, [])
+        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
     # Las joyerías solo se juegan sin conexión (en un servidor no hay joyería): fuera de la huella del mundo, que no cambia
     # para los jugadores de la 1.8.3, y de lo que se manda al servidor (1.8.4)
     _fuera = d["solo_sin_conexion"].setdefault("lugares", [])
@@ -871,8 +875,7 @@ def cargar_datos(con_mods=True, traducir=True):
         from . import cifrado
         secciones_mod = ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO + SECCIONES_TRABAJOS_MUNDO + SECCIONES_MUSEOS + SECCIONES_JUSTICIA + SECCIONES_TALLERES + SECCIONES_TACTICA + SECCIONES_BANDA_PROPIA + SECCIONES_VEHICULOS_CALLE + SECCIONES_VIDA_PROT + SECCIONES_MEJORAS + SECCIONES_TRUCOS + SECCIONES_FORO_183 + SECCIONES_ALIENTO_MOTOS + SECCIONES_SERVIDOR_SOCIAL + SECCIONES_MENTE_VIDA + SECCIONES_ACCESIBILIDAD + SECCIONES_FORO_183C + SECCIONES_AGENDA_AYUDAS + SECCIONES_FAMILIA + SECCIONES_OCIO_MESA + SECCIONES_CRIMEN_MEMORIA + SECCIONES_MUNDO_CUENTA + SECCIONES_PODER + SECCIONES_GOLPES_OFICIOS + SECCIONES_MUDANZA + SECCIONES_FAMILIA_PELIGRO + SECCIONES_FAMILIA_VIDA + SECCIONES_SOCIAL_FORO + SECCIONES_FORO_BANDA + SECCIONES_JOYERIA + SECCIONES_CONSTRUCTOR + SECCIONES_ALCALDIA +SECCIONES_PORTATIL + SECCIONES_CAOS + SECCIONES_POLICIA_GOLPES + SECCIONES_VIDA_COTIDIANA + SECCIONES_INQUILINOS + SECCIONES_EVOLUCION + SECCIONES_CARRETERA + SECCIONES_CONTENIDO_EN_LINEA
         secciones_mod += SECCIONES_CLASIFICACIONES
-        secciones_mod += SECCIONES_SUENOS_NOCHE + SECCIONES_MARLI + SECCIONES_VIDA_HONRADA + SECCIONES_VIDA_CIVICA + SECCIONES_ESTILOS
-        secciones_mod += ("produccion_legal",)                 # las plantas que producen: los mods las declaran igual
+        secciones_mod += SECCIONES_SUENOS_NOCHE + SECCIONES_MARLI + SECCIONES_VIDA_HONRADA + SECCIONES_VIDA_CIVICA + SECCIONES_ESTILOS + SECCIONES_ALMACENES
         nombres = sorted(os.listdir(rutas.MODS))
         choques = choques_mods.Choques()                         # de dónde viene cada entrada, para avisar de lo que se pisa (issues 180 y 182)
         choques.juego(d)
@@ -1021,7 +1024,6 @@ def restaurar_configuracion():
 
 def configurar_modulos(d):
     """Pone al día con estos datos los ajustes y las tablas de cada parte del juego."""
-    from . import produccion_legal
     from . import calle, combustible, gente, golpes, guerra, misvehiculos, realismo, sistemas, vuelo
     combustible.configurar(d)
     sistemas.configurar(d)
@@ -1091,13 +1093,14 @@ def configurar_modulos(d):
     vida_honrada.configurar(d)                                 # los rasgos, los concursos, las empresas, las charlas y los datos
     from . import mundo_abierto, novatos, calle_ausencia       # noqa: F401  (calle_ausencia apunta sus ajustes al cargarse)
     mundo_abierto.configurar(d)                                # lo que abre cada localidad (1.8.5)
-    from . import banda_heridos, ninera, ropa_hijos, carretera, carretera_a_pie, parque_rampas, suenos_noche, voluntad, tiempo_real, coche_funebre, sepulturero, carpinteria_ataudes, funeraria_propia, marli, vida_civica, estilos      # noqa: F401  (apuntan sus ajustes al cargarse; vida_civica, los de emergencias, juicios_orales e informante)
+    from . import banda_heridos, ninera, ropa_hijos, carretera, carretera_a_pie, parque_rampas, suenos_noche, voluntad, tiempo_real, coche_funebre, sepulturero, carpinteria_ataudes, funeraria_propia, marli, vida_civica, estilos, produccion_legal      # noqa: F401  (apuntan sus ajustes al cargarse; vida_civica, los de emergencias, juicios_orales e informante)
     from . import clientela, negocios_mas, tragaperras, banda_negocios, banda_viva, banda_tareas, banda_romance, banda_chofer, salud, movil_vivo, fiestas_mas, carnes, oficios_jugados, deportes, metas, alquileres, familia_prota, reglas, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, ciudad_mas, vida_mas, mundo_vida, sonido_mas, historia_mas      # noqa: F401  (adultos_ciudad y cruces llegan con oficios_jugados)  (1.8.6: issues 134, 135, 139, 140 y 141)
     salud.configurar(d)                                        # las enfermedades (1.8.6, issue 141)
     oficios_jugados.configurar(d)                              # los oficios que se juegan (1.8.6, issue 141)
     metas.configurar(d)                                        # las metas de vida (1.8.6, issue 141)
     familia_prota.configurar(d)                                # la familia del protagonista (1.8.6, issue 141)
     reglas.configurar(d)                                       # las reglas del mundo (1.8.6, issues 146 a 148)
+    produccion_legal.configurar(d)                             # las plantas que producen para tus tiendas (produccion_legal.py)
     robo_casas.configurar(d)                                   # las casas que se roban (1.8.6, issue 143)
     negocios_mas.configurar(d)                                 # los negocios nuevos (1.8.6, issue 135)
     tragaperras.configurar(d)                                  # las tragaperras de cada sitio (1.8.6, issue 135)
@@ -1132,7 +1135,6 @@ def configurar_modulos(d):
     museos.configurar(d)                                       # los museos, sus salas y piezas, los grupos, las exposiciones y los recuerdos del padre
     justicia.configurar(d)                                     # los cargos, los abogados, los jueces, los juzgados, los presos y la fuga
     talleres.configurar(d)                                     # los talleres, las averías, las herramientas, las piezas y los clientes (issue 72)
-    produccion_legal.configurar(d)                             # tus plantas: qué producen de verdad (produccion_legal.py)
     tactica.configurar(d)                                      # lo que se ve en los coches, las mercancías, los contactos y los barrios (1.8.1)
     banda_propia.configurar(d)                                 # los rangos y las sedes de tu banda (issue 73)
     vida_protagonista.configurar(d)                            # cortes, tatuajes, estudios, la tele, la consola, la red, las citas y los trabajos a dos (issue 60)

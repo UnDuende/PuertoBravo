@@ -389,8 +389,12 @@ class Extras3:
         return COBROS[self.j.cobro_negocios if self.j.cobro_negocios in COBROS else "mano"][0]
 
     def repartir_ingresos_negocios(self, total, ingresos=None):
-        """A medianoche: lo que han dado tus negocios, cobrado como hayas elegido."""
+        """A medianoche: lo que han dado tus negocios, cobrado como hayas elegido. «ingresos» dice lo de cada uno."""
         j = self.j
+        fletes = self.sis.almacenes.cobrar_fletes() if ingresos is not None and not self.en_servidor else {}
+        for lid, n in fletes.items():                            # los repartos que ha hecho tu mensajería (gestion_locales.py)
+            ingresos[lid] = ingresos.get(lid, 0) + n
+            total += n
         if total <= 0:
             return
         embargado = 0
@@ -401,14 +405,13 @@ class Extras3:
             if total <= 0:
                 return
         modo = j.cobro_negocios
-        if ingresos and not self.en_servidor and modo != "recoger":
-            from .gestion_locales import reserva_al_liquidar
+        if ingresos and not self.en_servidor and modo != "recoger":      # la reserva de cada negocio se queda en su caja (gestion_locales.py)
             pendiente = embargado
             total = 0
             for lid, n in ingresos.items():
                 quita = min(pendiente, n)
                 pendiente -= quita
-                total += reserva_al_liquidar(self, lid, n - quita)
+                total += self.sis.almacenes.reservar(lid, n - quita)
         if total <= 0:
             return
         if modo != "recoger":                                    # en un servidor con los negocios en privado, se justifica (contenido.py)
@@ -424,10 +427,7 @@ class Extras3:
                 tope = max(int(l.get("ingresos", 0)), self.ingreso_negocio(l)) * DIAS_CAJA
                 quita = min(embargado, self.ingreso_negocio(l))  # lo embargado no llega a la caja
                 embargado -= quita
-                n = self.ingreso_negocio(l) - quita
-                if not self.en_servidor:
-                    from .gestion_locales import reserva_al_liquidar
-                    n = reserva_al_liquidar(self, l.id, n)
+                n = self.ingreso_negocio(l) + fletes.get(l.id, 0) - quita
                 j.cajas[l.id] = min(tope, int(j.cajas.get(l.id, 0)) + n)
                 llenas += j.cajas[l.id] >= tope
             en_caja = sum(int(v) for v in j.cajas.values())
