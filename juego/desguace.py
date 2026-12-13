@@ -18,6 +18,7 @@ El desguace paga por lo que vale el vehículo y por cómo está, como siempre, p
 Los números y las frases están en los datos (vida.json, sección desguace).
 """
 from .i18n import tr
+import math
 import random
 
 from .ajustes import Ajustes
@@ -74,6 +75,16 @@ def modelo_de_plaza(p, plaza, ids, mapa_id):
     if sum(pesos) <= 0:
         pesos = [1.0] * len(ids)
     return rng.choices(ids, weights=pesos)[0]
+
+
+def plaza_tapada(plaza, posiciones):
+    return any(math.hypot(x - plaza["x"], y - plaza["y"]) < 5 for x, y in posiciones)
+
+
+def modelo_aparcado(p, mapa, plaza):
+    """Modelo que puede aparecer en una plaza de calle sin ocupar."""
+    ids = [i for i in mapa.barrio(plaza["x"], plaza["y"])["vehiculos"] if i in p.modelos and p.mt_en_calle(i)] or ["utilitario"]
+    return modelo_de_plaza(p, plaza, ids, mapa.id)
 
 
 def _datos(j):

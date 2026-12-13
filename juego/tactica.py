@@ -1025,7 +1025,7 @@ class _Ficha:
 
 def menu_receptadores(p):
     app = p.app
-    from . import desguace
+    from . import buscar_aparcados, desguace
 
     def ops():
         lista = []
@@ -1036,9 +1036,11 @@ def menu_receptadores(p):
             if vendido:
                 texto = tr("{lugar}: {modelo}, ya le has vendido uno hoy").format(lugar=p.nombre_lugar(l), modelo=mo["nombre"])
             sabido = p.ms_sabido_txt("desguace:" + l.id)          # lo que has oído de su semana (mercado_semana.py)
-            lista.append(Opcion(texto + (". " + sabido if sabido else ""),
+            buscar = None if vendido else lambda l=l, mo=mo: buscar_aparcados.marcar(p, l, mo)
+            ayuda_buscar = "" if vendido else " " + tr("Intro busca el más cercano. No se puede buscar durante una misión.")
+            lista.append(Opcion(texto + (". " + sabido if sabido else ""), buscar,
                                 ayuda=tr("Lo que paga por uno robado y en buen estado. Llévalo montado en él al desguace y véndelo allí. Uno por modelo y día. "
-                                         "Cada receptador tiene su semana: lo que oigas por la calle te dirá qué días paga más.")))
+                                         "Cada receptador tiene su semana: lo que oigas por la calle te dirá qué días paga más.") + ayuda_buscar))
         if not lista:
             lista.append(Opcion(tr("Hoy nadie busca nada"), ayuda=tr("Mañana habrá otros modelos.")))
         lista.append(Opcion(tr("Volver"), lambda: app.cerrar(m)))

@@ -2956,15 +2956,14 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
                 v.vel = v.vel_obj = random.uniform(9, 13)
                 self.vehiculos.append(v)
         # coches aparcados
-        mios = [v for v in self.vehiculos if getattr(v, "mio", False)]
+        mios = [(v.x, v.y) for v in self.vehiculos if getattr(v, "mio", False)]
         for pl in m.aparcados:
             if pl["id"] in self.plazas_activas or pl["id"] in self.plazas_usadas:
                 continue
             if abs(pl["x"] - x) < 130 and abs(pl["y"] - y) < 130:
-                if any(o.dist(pl["x"], pl["y"]) < 5 for o in mios):      # en esa plaza hay aparcado un vehículo tuyo
+                if desguace.plaza_tapada(pl, mios):                    # en esa plaza hay aparcado un vehículo tuyo
                     continue
-                ids = [i for i in m.barrio(pl["x"], pl["y"])["vehiculos"] if i in self.modelos and self.mt_en_calle(i)] or ["utilitario"]
-                mod = desguace.modelo_de_plaza(self, pl, ids, m.id)      # cada día, otro: los caros, menos (desguace.py)
+                mod = desguace.modelo_aparcado(self, m, pl)
                 if mod is None:                                          # hoy esta plaza amanece vacía
                     self.plazas_usadas.add(pl["id"])
                     continue
