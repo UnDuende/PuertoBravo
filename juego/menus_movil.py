@@ -5,7 +5,7 @@ from .i18n import tr
 import math
 from .combate import ayuda_arma, ficha_corta
 from .menus import Menu, Opcion
-from . import decisiones_pendientes, menus_clasificaciones, vida_honrada
+from . import decisiones_pendientes, menus_clasificaciones, menus_gestion_locales, vida_honrada
 
 
 GRUPOS_MOVIL = ("ahora", "moverse", "tu", "gente", "calle", "ciudad", "final")
@@ -274,6 +274,7 @@ def movil(p, aparato="movil", enchufe=None):
                               "Para que te curen, la ambulancia está en Servicios.")),
                  *decisiones_pendientes.opciones_movil(p),
                  *p.sis.avisos.opciones_movil(Opcion),                  # qué puedo hacer ahora, el parte de la noche y buscar en lo dicho (avisos_juego.py, 1.8.5)
+                 *menus_gestion_locales.opciones_movil(p),              # la gestión de stock: políticas, caja común y almacenes (gestion_locales.py)
                  *p.sis.clientela.opciones_movil(Opcion),               # los avisos de tu plantilla y cómo fue ayer en tus negocios (clientela.py, 1.8.6)
                  *p.sis.llamar_encargado.opciones_movil(Opcion),        # llamar a tus encargados y mandarles cosas (llamar_encargado.py)
                  *p.sis.mercado_precios.opciones_movil(Opcion),         # el mercado: precios, lo que da cada cosa y seguirlos (mercado_precios.py)

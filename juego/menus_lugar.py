@@ -1140,7 +1140,8 @@ def _negocio(p, l):
             + __import__("juego.locales", fromlist=["x"]).opciones_negocio(p, l, lambda: mm.refrescar(False))
             + __import__("juego.menus_enlinea", fromlist=["x"]).opciones_propiedad(p, l)
             + menus_contrabando.opciones_negocio(p, l, lambda: mm.refrescar(False))      # la trastienda oculta (contrabando_pesado.py)
-            + p.sis.negocios_mas.opciones_negocio(l, lambda: mm.refrescar(False)))      # lo propio de los negocios nuevos (1.8.6)
+            + p.sis.negocios_mas.opciones_negocio(l, lambda: mm.refrescar(False))      # lo propio de los negocios nuevos (1.8.6)
+            + p.sis.produccion.opciones_lugar(l))                # lo que produce si es una planta (produccion_legal.py)
         return
 
     suyo = regalado_a(p, l)

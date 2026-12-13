@@ -2616,12 +2616,12 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         self.eventos.emitir("dia_nuevo", dia=dia)
 
     def _cobrar_negocios(self):
-        total = 0
+        ingresos = {}
         for pid in self.j.propiedades:
             l = self.lugares.get(pid)
             if l and l.tipo == "negocio":
-                total += int(self.ingreso_negocio(l) * self.sis.apagones.factor_negocio(l) * self.sis.negocios.factor(l) * self.sis.desgaste.factor_negocio(l) * self.sis.clientela.factor(l) * self.sis.negocios_mas.factor(l))      # lo vendido y lo de cada negocio nuevo (1.8.6)
-        self.repartir_ingresos_negocios(total)
+                ingresos[l.id] = int(self.ingreso_negocio(l) * self.sis.apagones.factor_negocio(l) * self.sis.negocios.factor(l) * self.sis.desgaste.factor_negocio(l) * self.sis.clientela.factor(l) * self.sis.negocios_mas.factor(l))      # lo vendido y lo de cada negocio nuevo (1.8.6)
+        self.repartir_ingresos_negocios(sum(ingresos.values()), ingresos)
         self.cobrar_banco()
         self.ingresos_territorios()
         from . import locales

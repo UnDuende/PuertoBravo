@@ -156,6 +156,10 @@ class Clientela(Subsistema):
         plantilla = bool(x.get("encargado")) or int(x.get("emp", 0) or 0) > 0 or p.sis.banda_negocios.lleva(l)      # los tuyos también (issue 140)
         return x.get("precios", "normales"), x.get("horario", "normal"), float(x.get("rep", 50)), plantilla
 
+    def atendido(self, l):
+        """¿Hay quien atienda el negocio sin ti: encargado, empleados o los tuyos de la banda?"""
+        return self._empresa(l)[3]
+
     def abierto(self, l, hora):
         if self.cerrado_hoy(l):
             return False                                       # lo has mandado cerrar hoy (llamar_encargado.py)
@@ -252,6 +256,7 @@ class Clientela(Subsistema):
             if st.ultima < ahora - 2 * 1440:
                 continue                                       # mucho tiempo de golpe: solo los dos últimos días
             hora = (st.ultima // 60) % 24
+            self._repartos(st.ultima)
             self._hora(hora)
         self._repartos(ahora)
         self._caducar(ahora)
@@ -294,6 +299,7 @@ class Clientela(Subsistema):
             secs = [s for s, _ in dependiente.catalogo(p, l, mo) if e.get("vendes") is None or s["id"] in e["vendes"]]
             if not secs:
                 continue
+            p.sis.almacenes.revisar(l, e, st.ultima)        # la política de reposición del local, si la tiene (gestion_locales.py)
             g = e.setdefault("genero", {})
             if p.sis.afluencia.realista():
                 p.sis.afluencia.hora(l, e, hora, secs)            # cada clase con su gente y su límite de atender (afluencia.py)
@@ -330,7 +336,7 @@ class Clientela(Subsistema):
         p = self.p
         repone = _cfg(p, "clientela_repone", "pregunta")
         _, _, _, plantilla = self._empresa(l)
-        if not plantilla or repone == "nadie" or self._viene(l, s["id"]):
+        if p.sis.almacenes.gestionado(l.id) or not plantilla or repone == "nadie" or self._viene(l, s["id"]):
             return
         if repone == "solo":
             coste = self._coste_seccion(l, s)
@@ -376,9 +382,19 @@ class Clientela(Subsistema):
     def precio_urgente(self, coste):
         return int(round(coste * (1 + AJ("urgente_pct") / 100.0)))
 
-    def encargar_unidades(self, l, sid, n, urgente=False, coste=0):
-        """Un pedido de n unidades de una sección, ya pagado (el móvil, llamar_encargado.py): lo trae el repartidor."""
-        self._pedir(l, {}, urgente=urgente, coste=coste, sumar={sid: int(n)})
+    def encargar_unidades(self, l, sid, n, urgente=False, coste=0, callado=False, ahora=None):
+        """Un pedido de n unidades de una sección, ya pagado (el móvil, llamar_encargado.py, y la política de reposición de
+        gestion_locales.py, callado): lo trae el repartidor."""
+        self._pedir(l, {}, urgente=urgente, coste=coste, sumar={sid: int(n)}, callado=callado, ahora=ahora)
+
+    def reparto_almacen(self, l, sumar, llega, empresa, vehiculo, origen):
+        """Un reparto desde el almacén de la localidad (almacenes_locales.py): ya pagado, llega a esa hora."""
+        self.j.clientela.repartos.append({"local": l.id, "llenar": {}, "sumar": dict(sumar), "llega": int(llega), "empresa": empresa,
+                                          "vehiculo": vehiculo, "origen": origen})
+
+    def repartos(self):
+        """Todos los repartos de camino, a cualquier negocio tuyo."""
+        return list(self.j.clientela.repartos)
 
     def encargar(self, l, e, coste, llenar):
         """locales.encargar_genero: con repartidor, se elige normal o urgente y el género llega después. True si lo lleva."""
@@ -390,6 +406,8 @@ class Clientela(Subsistema):
         def pedir(urgente):
             def f():
                 p.app.cerrar(m)
+                if any(not locales.se_puede_pedir(p, l, sid) for sid in llenar):
+                    return p.app.decir(tr("Ya hay un reparto en camino. Revisa el pedido."), True)
                 total = urgente_coste if urgente else coste
                 if not p.pagar_sin_fiar(total):
                     return
@@ -405,11 +423,11 @@ class Clientela(Subsistema):
         p.app.abrir(m)
         return True
 
-    def _pedir(self, l, llenar, urgente=False, callado=False, coste=0, sumar=None):
+    def _pedir(self, l, llenar, urgente=False, callado=False, coste=0, sumar=None, ahora=None):
         """Un pedido al repartidor: «llenar» deja cada sección en esas unidades; «sumar» añade esas unidades a lo que haya."""
         p, st = self.p, self.j.clientela
         a, b = (AJ.entero("urgente_min"), AJ.entero("urgente_max")) if urgente else (AJ.entero("reparto_min"), AJ.entero("reparto_max"))
-        llega = _minuto(p) + random.randint(min(a, b), max(a, b))
+        llega = (_minuto(p) if ahora is None else ahora) + random.randint(min(a, b), max(a, b))
         empresa = random.choice(AJ.lista("repartidores") or [tr("una empresa de reparto")])
         st.repartos.append({"local": l.id, "llenar": dict(llenar), "llega": llega, "empresa": empresa, **({"sumar": dict(sumar)} if sumar else {})})
         if callado:
@@ -432,20 +450,38 @@ class Clientela(Subsistema):
         for r in [r for r in st.repartos if r["llega"] <= ahora]:
             st.repartos.remove(r)
             l = p.lugares.get(r["local"])
-            if l is None:
+            if l is None or not any(l is x for x, _ in self.negocios()):
+                self._reparto_perdido(r, l)
                 continue
             e = locales.estado(p, l) or locales.estado_comprado(p, l)
             g = e.setdefault("genero", {})
             for k, v in r["llenar"].items():
                 g[k] = max(int(g.get(k, 0)), int(v))
+            sobra = {}
             for k, v in (r.get("sumar") or {}).items():
-                g[k] = min(dependiente.AJ.entero("genero_tope"), int(g.get(k, 0)) + int(v))
+                tope = dependiente.AJ.entero("genero_tope")
+                entra = max(0, min(int(v), tope - int(g.get(k, 0))))
+                g[k] = int(g.get(k, 0)) + entra
+                if int(v) > entra:
+                    sobra[k] = int(v) - entra
+            if sobra and r.get("origen"):
+                p.sis.almacenes.devolver(r, sobra)                 # lo que no cabe en los estantes vuelve al almacén (almacenes_locales.py)
             if getattr(p, "_local", None) is l:
                 p.son("motor_furgoneta", cat="ambiente", vol=0.5)
                 p.son("carga_cajas", cat="ambiente", vol=0.6)
                 p.decir(AJ.frase("frases_reparto_llega", empresa=r["empresa"], local=l.nombre))
             else:
                 p.decir(AJ.frase("frases_reparto_lejos", empresa=r["empresa"], local=l.nombre))
+
+    def _reparto_perdido(self, r, l):
+        """Un reparto que llega a un local que ya no es tuyo: lo del almacén vuelve allí; lo del proveedor se queda en la puerta."""
+        p = self.p
+        nombre = l.nombre if l is not None else tr("un local")
+        p.son("notificacion", cat="interfaz", vol=0.6)
+        if r.get("origen") and p.sis.almacenes.devolver(r, r.get("sumar") or {}):
+            p.decir(tr("El reparto de {empresa} para {local} vuelve al almacén: el local ya no es tuyo.").format(empresa=r["empresa"], local=nombre))
+        else:
+            p.decir(tr("El reparto de {empresa} llega a {local}, que ya no es tuyo: el género se queda allí.").format(empresa=r["empresa"], local=nombre))
 
     # ------------------------------------------------------------------ las llamadas de tu plantilla
     def _quien(self, l):

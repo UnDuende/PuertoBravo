@@ -472,7 +472,7 @@ def dia(p, rng=random):
         if e["modo"] == "tributo":
             tributo += n
         else:
-            propio += n
+            propio += p.sis.almacenes.reservar(l.id, n)             # la reserva de su política se queda en su caja (gestion_locales.py)
         if int(e.get("dano", 0)) > 0:
             e["dano"] = int(e["dano"]) - 1
         if e.get("tapadera") and e["modo"] == "propio":
@@ -738,6 +738,11 @@ def estado_comprado(p, l):
     return e
 
 
+def se_puede_pedir(p, l, sid):
+    """¿Se puede encargar esa sección? No si ya viene de camino un reparto con ella."""
+    return not any(sid in (r.get("llenar") or {}) or sid in (r.get("sumar") or {}) for r in p.sis.clientela.en_camino(l))
+
+
 def secciones_genero(p, l, e=None):
     """Las secciones que vende tu local, con sus artículos: [(sección, artículos)]. Sin mostrador, ninguna."""
     mo = mostrador_local(p, l)
@@ -786,6 +791,8 @@ def coste_genero(p, l, e):
     tope = dependiente.AJ.entero("genero_tope")
     total = 0.0
     for s, arts in secciones_genero(p, l, e):
+        if not se_puede_pedir(p, l, s["id"]):
+            continue
         total += max(0, tope - int((e.get("genero") or {}).get(s["id"], 0))) * coste_unidad(arts, pct_genero(p, l, s))
     return int(round(total))
 
@@ -795,18 +802,18 @@ def encargar_genero(p, l):
     coste = coste_genero(p, l, e)
     if coste <= 0:
         p.app.son("menu_borde")
-        return p.decir(tr("Los estantes están llenos: no hace falta encargar nada."), True)
+        return p.decir(tr("No hay género que pedir: los estantes están llenos o ya viene en camino."), True)
     tope = dependiente.AJ.entero("genero_tope")
     mo = mostrador_local(p, l)
-    llenar = {s["id"]: tope for s, _ in dependiente.catalogo(p, l, mo) if e.get("vendes") is None or s["id"] in e["vendes"]}
+    llenar = {s["id"]: tope for s, _ in dependiente.catalogo(p, l, mo)
+              if (e.get("vendes") is None or s["id"] in e["vendes"]) and se_puede_pedir(p, l, s["id"])}
     if p.sis.clientela.encargar(l, e, coste, llenar):           # con repartidor, llega en unas horas (clientela.py, 1.8.6)
         return None
     if not p.pagar_sin_fiar(coste):
         return None
     g = e.setdefault("genero", {})
-    for s, _ in dependiente.catalogo(p, l, mo):
-        if e.get("vendes") is None or s["id"] in e["vendes"]:
-            g[s["id"]] = tope
+    for sid, n in llenar.items():
+        g[sid] = max(int(g.get(sid, 0)), n)
     p.son("reponer", cat="interfaz")
     p.decir(tr("Encargas género por {euros} euros: los estantes quedan llenos.").format(euros=coste), True)
 

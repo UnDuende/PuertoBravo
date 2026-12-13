@@ -138,6 +138,11 @@ class NegociosVivos(Subsistema):
             plantilla = bool(e.get("encargado")) or int(e.get("emp", 0) or 0) > 0
             limpia = max(0.0, self.limpieza(l) - AJ("limpieza_dia_plantilla" if plantilla else "limpieza_dia"))
             st.limpieza[l.id] = limpia
+            if p.sis.almacenes.limpiar_al_cierre(l, limpia, p.dia - 1, AJ.entero("limpiar_precio")):      # la limpieza automática (gestion_locales.py)
+                limpia = st.limpieza[l.id] = 100.0
+                p.son("agua_limpia", vol=0.4)
+                self._aviso(tr("El encargado ha limpiado {local} al cierre por {euros}, de la caja del local y la caja común.").format(
+                    local=l.nombre, euros=euros(AJ.entero("limpiar_precio"))))
             if limpia < AJ("sucio"):
                 nota -= AJ("nota_sucio")
             if azar.random() * 100 < AJ("inspeccion_pct"):
@@ -204,6 +209,7 @@ class NegociosVivos(Subsistema):
         p = self.p
         if not p.pagar(AJ.entero("limpiar_precio")):
             return ""
+        p.sis.almacenes.limpiado(l.id, p.dia)                   # hoy ya está limpio: la limpieza automática no la repite (gestion_locales.py)
         if hasattr(p, "pasar_horas") and not a_distancia:
             p.pasar_horas(AJ("limpiar_horas"))
         self.st().limpieza[l.id] = 100.0
