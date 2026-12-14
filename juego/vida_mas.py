@@ -9,8 +9,9 @@
   hogar (las averías de tus casas y negocios, gratis). Cada uno con su cuota semanal.
 - Emitir en directo: desde el móvil empiezas a emitir. Lo que te pasa atrae seguidores y donaciones; pero si cometes un
   delito en directo, la policía lo ve.
-- Chequeos y enfermedades crónicas: en el hospital te haces un chequeo. A veces descubren algo crónico (tensión alta,
-  asma, azúcar): con su medicación de la farmacia vas bien; sin ella, se nota cada día.
+- Chequeos y enfermedades crónicas: en el hospital te haces un chequeo, que encuentra lo crónico que tengas (tensión alta,
+  azúcar, asma, la espalda): con su medicación de la farmacia vas bien; sin ella, se nota cada día. De dónde salen, de lo
+  que vive tu personaje o al azar en el chequeo, está en enfermedades_cronicas.py.
 - Tu casa: invitar a alguien, dar una fiesta (los vecinos pueden quejarse de noche) y salir a la terraza a despejarte.
 - Aficiones: pintar, tocar la guitarra, la fotografía, la jardinería, la cocina... Cada rato que practicas, mejoras; con
   nivel, puedes vender lo que haces.
@@ -27,7 +28,7 @@ from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
 from .menus import Menu, Opcion
 from .formato import euros
-from . import cafeina, cruces
+from . import cafeina, cruces, enfermedades_cronicas as EC
 
 AJ = Ajustes("vida_mas", {
     "sueno_casa": 1.0, "sueno_hotel": 0.95, "sueno_coche": 0.5, "sueno_calle": 0.3, "sueno_carcel": 0.55, "sueno_animo": 6,
@@ -247,18 +248,12 @@ class VidaMas(Subsistema):
 
     # ------------------------------------------------------------------ chequeos y crónicas
     def chequeo(self, azar=_AZAR):
-        p, st = self.p, self.st()
+        p = self.p
         if not p.pagar(AJ.entero("chequeo_precio")):
             return ""
-        if st.cronica:
-            st.diagnosticada = True
-            return AJ.frase("frases_chequeo_cronica", enf=st.cronica)
-        if azar.random() * 100 < AJ("cronica_pct"):
-            st.cronica = azar.choice(AJ.lista("cronicas"))
-            st.diagnosticada = True
-            st.medicada = p.dia + 3
-            return AJ.frase("frases_chequeo_cronica", enf=st.cronica)
-        return AJ.frase("frases_chequeo_bien")
+        p.son("curar", cat="interfaz", vol=0.5)
+        return EC.chequeo(p, azar, lambda: AJ.frase("frases_chequeo_bien"), lambda enf: AJ.frase("frases_chequeo_cronica", enf=enf),
+                          AJ("cronica_pct"), AJ.lista("cronicas"))
 
     def medicacion(self):
         p, st = self.p, self.st()
@@ -272,7 +267,9 @@ class VidaMas(Subsistema):
         p, st = self.p, self.st()
         if p.dia % 7 == 0 and (self.si("credito") or self.si("seguros")):
             self._cobrar_semana()
-        if st.cronica and self.si("cronicas") and int(st.medicada) < p.dia:
+        if self.si("cronicas") and not getattr(p, "en_servidor", False):
+            EC.al_dia(p, azar)                                   # la crónica que empieza por sus causas, y sus síntomas
+        if self.si("cronicas") and EC.se_nota(p, st) and int(st.medicada) < p.dia:
             if hasattr(p, "cambiar_animo"):
                 p.cambiar_animo(-AJ("cronica_animo"))
             p.j.salud = max(1.0, float(p.j.salud) - AJ("cronica_salud"))
@@ -343,7 +340,7 @@ class VidaMas(Subsistema):
         # En el banco no se ofrece nada: la sucursal (menus_lugares.banco) ya tiene los créditos de menus_honrado y los seguros.
         if tipo == "hospital" and self.si("cronicas"):
             out.append(Opcion(tr("Hacerte un chequeo: {euros}").format(euros=euros(AJ.entero("chequeo_precio"))), decir(self.chequeo),
-                              ayuda=tr("Te miran de arriba abajo. A veces encuentran algo que hay que tratar.")))
+                              ayuda=tr("Te miran de arriba abajo y encuentran lo que tengas, aunque todavía no se note; si no tienes nada, sale bien.")))
         if tipo == "farmacia" and st.cronica and st.diagnosticada and self.si("cronicas"):
             out.append(Opcion(tr("Tu medicación de la semana: {euros}").format(euros=euros(AJ.entero("medicacion_precio"))), decir(self.medicacion),
                               ayuda=tr("Para {enf}. Sin ella, te encuentras mal cada día.").format(enf=st.cronica)))
@@ -383,7 +380,7 @@ class VidaMas(Subsistema):
         return out
 
 
-def opciones(si_no):
+def opciones(si_no, lista_p):
     return [si_no("sueno_calidad", tr("La calidad del sueño"),
                   tr("Con sí, que es lo de serie, no duermes igual en tu cama que en un coche, la calle o la cárcel; el ánimo y el café también cuentan, y se nota al "
                      "despertar. Con no, dormir es dormir.")),
@@ -398,6 +395,7 @@ def opciones(si_no):
             si_no("cronicas", tr("Chequeos y enfermedades crónicas"),
                   tr("Con sí, que es lo de serie, en el hospital te haces chequeos; si encuentran algo crónico, con su medicación de la farmacia vas bien y sin ella se "
                      "nota cada día. Con no, nada de esto.")),
+            EC.opcion(lista_p),
             si_no("tu_casa", tr("Tu casa: invitados, fiestas y terraza"),
                   tr("Con sí, que es lo de serie, en tus casas puedes invitar a alguien, dar fiestas (de noche los vecinos se quejan) y salir a la terraza. Con no, no.")),
             si_no("aficiones", tr("Aficiones"),

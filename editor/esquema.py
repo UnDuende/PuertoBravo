@@ -1865,6 +1865,8 @@ from . import esquema_esquiva  # noqa: E402  (1.8.5, foro 999 a 1001: la persona
 esquema_esquiva.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_evolucion  # noqa: E402  (1.8.5, foro 1012 y 1013: joyas puestas, armero de la banda, taller por modelos, ascensos e intereses)
 esquema_evolucion.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_prestigio_cronicas  # noqa: E402  (el prestigio que pasa de 100 y se olvida; las enfermedades crónicas y sus causas)
+esquema_prestigio_cronicas.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_inquilinos  # noqa: E402  (1.8.4, foro: el trato con tus inquilinos: confianza, favores, formas de ser, perfiles y sucesos al llamar)
 esquema_inquilinos.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_funeraria  # noqa: E402  (issue 168: el coche fúnebre, el sepulturero y sus tareas, el taller de ataúdes y tu propia funeraria)

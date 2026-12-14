@@ -11871,5 +11871,133 @@
         "Sale a la luz el fondo de sobornos de {asociacion}: la policía va a por las bandas que pagaban. Te buscan, te multan con {euros} y tu nombre sale en los periódicos."
       ]
     }
+  ],
+  "prestigio_vivo": [
+    {
+      "id": "general",
+      "escala": 50,
+      "gracia_dias": 3,
+      "olvido_dia": 1,
+      "olvido_sobre_pct": 2,
+      "lento": 0.5,
+      "normal": 1,
+      "rapido": 2,
+      "suelo": 20,
+      "referente": 150,
+      "frases_olvido": [
+        "Hace días que no haces nada por los vecinos, y se van olvidando de lo bueno que hiciste. Cualquier buena obra lo para."
+      ],
+      "frases_sobre": [
+        "Has pasado de 100 de prestigio: eres un ejemplo en el barrio. Las buenas obras siguen contando, aunque cada punto más cuesta más."
+      ]
+    }
+  ],
+  "cronicas_causas": [
+    {
+      "id": "general",
+      "riesgo_dia": 0.5,
+      "latencia_dias": 10,
+      "sintoma_cada": 3,
+      "aviso_nivel": 0.4,
+      "edad_desde": 45,
+      "edad_hasta": 80,
+      "peso_alto": 70,
+      "forma_baja": 20,
+      "estres_alto": 60,
+      "excesos_tope": 10,
+      "excesos_olvido_pct": 3,
+      "heridas_tope": 5,
+      "heridas_olvido_pct": 2,
+      "aire_desde": 50,
+      "frases_sintoma": [
+        "{sintoma} Algo no va bien: quizá deberías ir al médico."
+      ],
+      "frases_medico_cronica": [
+        "El médico te escucha con calma y lo ve claro: {enf}. Necesitas su medicación cada semana; la tienes en la farmacia."
+      ],
+      "frases_medico_sospecha": [
+        "El médico no te ve nada urgente, pero algo no le acaba de cuadrar. Te aconseja un chequeo completo en el hospital."
+      ],
+      "frases_sigue": [
+        "Sigues con {enf}. Con tu medicación de cada semana lo llevas bien; sin ella, se nota."
+      ],
+      "frases_aviso": [
+        "Estás bien, pero hay algo que vigilar: {consejo}"
+      ],
+      "frases_error": [
+        "Repasan tu historial: lo de {enf} de un chequeo anterior fue un error. No tienes nada crónico y ya no necesitas esa medicación."
+      ],
+      "consejo_edad": [
+        "los años no perdonan; un chequeo de vez en cuando."
+      ],
+      "consejo_peso": [
+        "te sobran unos kilos, y eso acaba en la tensión o el azúcar."
+      ],
+      "consejo_sedentario": [
+        "te mueves muy poco: andar, nadar o el gimnasio te vendrían bien."
+      ],
+      "consejo_estres": [
+        "vas muy estresado; descansa, o acabarás con la tensión alta."
+      ],
+      "consejo_alcohol": [
+        "te pasas a menudo con el alcohol."
+      ],
+      "consejo_drogas": [
+        "lo que tomas te está pasando factura."
+      ],
+      "consejo_heridas": [
+        "tantas heridas graves te van a dejar secuelas."
+      ],
+      "consejo_aire": [
+        "el aire de la ciudad está muy sucio y te carga los pulmones."
+      ]
+    }
+  ],
+  "enfermedades_cronicas": [
+    {
+      "id": "tension",
+      "nombre": "la tensión alta",
+      "sintoma": "Te late la cabeza y notas el pulso en las sienes.",
+      "factores": {
+        "edad": 1.0,
+        "peso": 0.8,
+        "estres": 1.0,
+        "alcohol": 0.8,
+        "sedentario": 0.5,
+        "drogas": 0.5
+      }
+    },
+    {
+      "id": "azucar",
+      "nombre": "el azúcar alto",
+      "sintoma": "Tienes sed a todas horas y te notas sin fuerzas.",
+      "factores": {
+        "edad": 0.8,
+        "peso": 1.2,
+        "sedentario": 0.8,
+        "alcohol": 0.4
+      }
+    },
+    {
+      "id": "asma",
+      "nombre": "asma",
+      "sintoma": "Te falta el aire al menor esfuerzo y te silba el pecho al respirar.",
+      "factores": {
+        "aire": 1.2,
+        "drogas": 0.6,
+        "edad": 0.2
+      }
+    },
+    {
+      "id": "espalda",
+      "nombre": "el dolor de espalda crónico",
+      "sintoma": "La espalda te da un latigazo al agacharte y no te deja en paz.",
+      "factores": {
+        "heridas": 1.2,
+        "peso": 0.5,
+        "edad": 0.4,
+        "sedentario": 0.3
+      }
+    }
   ]
 }

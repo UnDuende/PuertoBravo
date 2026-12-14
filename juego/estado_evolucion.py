@@ -299,6 +299,10 @@ class EstadoVidaMas(Estado):
               ("seguros", "vm_seguros", []),         # "coche", "vida", "hogar"
               ("directo", "vm_directo", False), ("seguidores", "vm_seguidores", 0), ("hoy_seguidores", "vm_hoy_seg", 0), ("hoy_donado", "vm_hoy_don", 0),
               ("cronica", "vm_cronica", ""), ("diagnosticada", "vm_diagnosticada", False), ("medicada", "vm_medicada", -1),
+              # la crónica y sus causas (enfermedades_cronicas.py): su id ("" o "azar" si la encontró un chequeo al azar), por qué
+              # empezó y qué día; las noches de pasarte con el alcohol y las heridas graves, que se van olvidando
+              ("cronica_id", "vm_cronica_id", ""), ("cronica_causa", "vm_cronica_causa", ""), ("cronica_dia", "vm_cronica_dia", -1),
+              ("excesos", "vm_excesos", 0.0), ("heridas", "vm_heridas", 0.0),
               ("aficiones", "vm_aficiones", {}))     # {afición: nivel}
 
 

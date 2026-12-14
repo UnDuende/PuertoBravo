@@ -26,7 +26,7 @@ from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
 from .menus import Opcion
 from .formato import euros
-from . import ocio, cruces
+from . import ocio, cruces, enfermedades_cronicas
 
 AJ = Ajustes("salud_vida", {
     "consulta": 40, "seguro_semana": 60, "seguro_hospital_pct": 50, "seguro_dentista_pct": 50, "dentista": 180,
@@ -277,6 +277,8 @@ class Salud(Subsistema):
         st.copas = int(st.copas) + 1
         if st.copas >= 4:
             st.resaca = True
+        if st.copas == 4:
+            enfermedades_cronicas.al_exceso(self.p)              # las noches de excesos pesan en lo crónico
 
     def al_escayolar(self):
         """En el hospital te escayolan una pierna: muletas unos días."""
@@ -287,6 +289,7 @@ class Salud(Subsistema):
 
     def al_caer(self, azar=_AZAR):
         """Despiertas en urgencias: de una herida grave a veces queda una cicatriz."""
+        enfermedades_cronicas.al_herida(self.p)                 # las heridas graves pesan en lo crónico
         if not self.activo() or azar.random() * 100 >= AJ("cicatriz_pct"):
             return ""
         sitios = [x for x in AJ.lista("cicatrices") if x not in self.st().cicatrices]
@@ -321,12 +324,18 @@ class Salud(Subsistema):
             return ""
         p.pasar_horas(1)
         e = self.actual()
+        cronica = self._cronica()                                # lo crónico lo mira igual que el chequeo (enfermedades_cronicas.py)
         if e is None:
-            return AJ.frase("frases_sano")
+            return cronica or AJ.frase("frases_sano")
         if e.get("dentista"):
-            return tr("El médico te mira la boca: eso es una muela. Te manda al dentista.")
+            return " ".join(x for x in (tr("El médico te mira la boca: eso es una muela. Te manda al dentista."), cronica) if x)
         st.receta = e["id"]
-        return AJ.frase("frases_receta", nombre=e["nombre"], remedio=e.get("remedio", ""))
+        return " ".join(x for x in (AJ.frase("frases_receta", nombre=e["nombre"], remedio=e.get("remedio", "")), cronica) if x)
+
+    def _cronica(self):
+        if self.p.en_servidor or not self.p.sis.vida_mas.si("cronicas"):
+            return ""
+        return enfermedades_cronicas.consulta(self.p)
 
     def dentista(self):
         p = self.p

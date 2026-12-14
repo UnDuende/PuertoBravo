@@ -13,7 +13,7 @@ no cuenta nada de lo que mueve dinero.
 from .i18n import tr, tr_servidor
 import random
 
-from . import gente as G
+from . import gente as G, prestigio_vivo
 from .ajustes import Ajustes
 
 NIVELES = ("apagado", "suave", "normal", "exigente")
@@ -1967,7 +1967,7 @@ class Honrado:
         j = self.j
         t = self.hon_tramo()
         nivel = self.hon_nivel()
-        partes = [tr('Cómo te ve la ciudad: {ciudadania_txt}. Prestigio, {int} de 100').format(ciudadania_txt=(self.ciudadania_txt()), int=(int(j.ciudadania)))]
+        partes = [tr('Cómo te ve la ciudad: {ciudadania_txt}. Prestigio, {cifra}').format(ciudadania_txt=self.ciudadania_txt(), cifra=prestigio_vivo.cifra(self))]
         paga = tr("cobras un veinte por ciento más en los trabajos honrados") if t == 3 else tr("cobras un diez por ciento más en los trabajos honrados") if t == 2 else ""
         if paga:
             partes.append(tr("Ganas: ") + paga + (tr(", el banco te da el doble de interés") if t == 3 else ""))
