@@ -3,10 +3,12 @@
 - Un coche de alquiler, en los aeropuertos y las estaciones de tren: te lo dejan en la calle de al lado.
 - Una bici o un scooter, en la plaza Mayor y en las pistas de la Playa Dorada. El scooter pide el carné de moto si la
   opción de carnés lo pide (carnes.py).
-- Una moto de agua, en los embarcaderos, como la lancha de alquiler: se devuelve sola al atracar.
+- Una moto de agua, en los embarcaderos: sales al mar con ella y, al atracar, queda amarrada en ese muelle; desde allí
+  vuelves a zarpar con ella cuantas veces quieras hasta medianoche.
 
 Se paga el día y una fianza. A medianoche la empresa recoge lo alquilado allí donde esté (si vas montado, en cuanto te
-bajes) y te devuelve la fianza; si lo has destrozado, la fianza se la quedan.
+bajes, y la moto de agua en el muelle donde la amarraste) y te devuelve la fianza; si lo has destrozado, la fianza se la
+quedan.
 
 Opción «Alquileres» (Opciones, Vida, reputación y consecuencias): sí o no. Subsistema p.sis.alquileres; el estado en
 j.alquiler (estado_evolucion.py).
@@ -23,10 +25,13 @@ AJ = Ajustes("alquileres", {"coche": 60, "bici": 8, "scooter": 25, "moto_agua": 
              {"frases_alquila": [tr("Alquilas {que} por {euros}, más {fianza} de fianza. Lo tienes {donde}.")],
               "frases_recogen": [tr("La empresa de alquiler ha recogido {que}. Te devuelven la fianza: {fianza}.")],
               "frases_destrozado": [tr("{que} ha acabado destrozado: la empresa se queda con la fianza.")],
-              "frases_ya": [tr("Ya tienes algo alquilado: {que}.")]},
+              "frases_ya": [tr("Ya tienes algo alquilado: {que}.")],
+              "frases_alquila_moto": [tr("Alquilas {que} por {euros}, más {fianza} de fianza. Sales al mar con ella; al atracar queda amarrada en el muelle, y a medianoche la recogen allí.")],
+              "frases_amarrada": [tr("{que} queda amarrada en {lugar}. Puedes volver a zarpar con ella hasta medianoche, cuando la recogen.")]},
              cero=("fianza",))
 
 TIERRA = {"coche": ("utilitario", tr("un coche de alquiler")), "bici": ("bici", tr("una bici de alquiler")), "scooter": ("scooter", tr("un scooter de alquiler"))}
+MOTO_AGUA = ("moto_agua", tr("la moto de agua de alquiler"), tr("Moto de agua de alquiler"))      # el modelo, cómo se dice y el nombre del vehículo
 LUGARES = {"aeropuerto": ("coche",), "tren": ("coche",)}
 LUGARES_ID = {"plaza_mayor": ("bici", "scooter"), "pistas_playa": ("bici", "scooter")}
 
@@ -69,14 +74,21 @@ class Alquileres(Subsistema):
                               ayuda=tr("Te lo dejan en la calle de al lado. A medianoche lo recogen y te devuelven la fianza, si no lo has destrozado.")))
         return ops
 
+    def _cobrar(self, que):
+        """El día y la fianza. False si ya tienes algo alquilado o no te llega."""
+        p, st = self.p, self.st()
+        if st.que:
+            p.app.decir(AJ.frase("frases_ya", que=st.nombre), True)
+            return False
+        return p.pagar(int(AJ.entero(que) * cruces.factor_alquiler(p)) + AJ.entero("fianza"))      # la huelga y los alquileres (cruces.py)
+
     def alquilar(self, que):
         p, st = self.p, self.st()
         if st.que:
             return p.app.decir(AJ.frase("frases_ya", que=st.nombre), True)
         if que == "scooter" and hasattr(p.sis, "carnes") and not p.sis.carnes.tiene("moto"):
             p.decir(tr("Para el scooter hace falta el carné de moto: si te para un agente, es un delito."))
-        precio = int(AJ.entero(que) * cruces.factor_alquiler(p)) + AJ.entero("fianza")      # la huelga y los alquileres (cruces.py)
-        if not p.pagar(precio):
+        if not self._cobrar(que):
             return None
         modelo, nombre = TIERRA[que]
         x, y, di = p.plaza_cercana()
@@ -87,17 +99,53 @@ class Alquileres(Subsistema):
         p.son("puerta_coche", cat="interfaz")
         return p.app.decir(AJ.frase("frases_alquila", que=nombre, euros=euros(AJ.entero(que)), fianza=euros(AJ.entero("fianza")), donde=p.situar(x, y, tr("Está"))), True)
 
-    def moto_agua(self, zarpar):
-        """En el embarcadero (menus_lugares.embarcadero): alquilar una moto de agua, como la lancha."""
-        p = self.p
+    def moto_agua(self, l, zarpar):
+        """En el embarcadero l (menus_lugares.embarcadero): alquilar una moto de agua o, si ya la tienes amarrada aquí, volver
+        a zarpar con ella. zarpar(modelo, nombre) sale al mar con ella."""
+        p, st = self.p, self.st()
+        if st.que == "moto_agua":
+            modelo, nombre, vehiculo = MOTO_AGUA
+            if st.en == l.id:
+                def otra_vez():
+                    st.en = ""
+                    zarpar(modelo, vehiculo)
+                    self._v = p.j.veh
+                return [Opcion(tr("Zarpar con {que}").format(que=nombre), otra_vez,
+                               ayuda=tr("Ya la tienes pagada hasta medianoche. Al atracar en cualquier muelle queda amarrada allí."))]
+            amarre = p.lug(st.en) if st.en else None
+            if amarre is not None:
+                return [Opcion(tr("{que} está amarrada en {lugar}").format(que=nombre.capitalize(), lugar=p.nombre_lugar(amarre)),
+                               ayuda=tr("Solo se zarpa con ella desde el muelle donde la dejaste. A medianoche la recogen allí y te devuelven la fianza."))]
+            return []
         if not self.activo():
             return []
 
-        def f():
-            if p.pagar(AJ.entero("moto_agua")):
-                zarpar("moto_agua", tr("Moto de agua de alquiler"))
-        return [Opcion(tr("Alquilar una moto de agua: {e}").format(e=euros(AJ.entero("moto_agua"))), f,
-                       ayuda=tr("Como la lancha de alquiler: se devuelve sola al atracar en cualquier muelle."))]
+        def alquilar():
+            if not self._cobrar("moto_agua"):
+                return
+            modelo, nombre, vehiculo = MOTO_AGUA
+            st.que, st.nombre, st.dia, st.en = "moto_agua", nombre, p.dia, ""
+            zarpar(modelo, vehiculo)
+            self._v = p.j.veh
+            p.decir(AJ.frase("frases_alquila_moto", que=tr("una moto de agua"), euros=euros(AJ.entero("moto_agua")), fianza=euros(AJ.entero("fianza"))))
+        return [Opcion(tr("Alquilar una moto de agua: {e} el día, más {f} de fianza").format(e=euros(AJ.entero("moto_agua")), f=euros(AJ.entero("fianza"))), alquilar,
+                       ayuda=tr("Sales al mar con ella. Al atracar queda amarrada en ese muelle y puedes volver a zarpar con ella. "
+                                "A medianoche la recogen allí y te devuelven la fianza, si no la has destrozado."))]
+
+    def al_atracar(self, v, dest):
+        """menus_lugares.muelle, al atracar con v en el embarcadero dest: si es la moto de agua alquilada, queda amarrada
+        allí. Devuelve la frase que se añade a la de atracar, o ""."""
+        p, st = self.p, self.st()
+        if st.que != "moto_agua" or v is None or st.en:
+            return ""
+        if v is not self._v and (self._v is not None or getattr(v, "nombre", "") != MOTO_AGUA[2]):      # tras cargar la partida en el mar, por su nombre
+            return ""
+        self._v = None
+        st.en = dest.id
+        if int(st.dia) < p.dia:                                  # ya ha pasado la medianoche: la recogen al bajarte
+            self._recoger()
+            return ""
+        return " " + AJ.frase("frases_amarrada", que=st.nombre.capitalize(), lugar=dest.nombre)
 
     def _recoger(self):
         p, st = self.p, self.st()
@@ -112,7 +160,7 @@ class Alquileres(Subsistema):
             p.j.banco += AJ.entero("fianza")
             p.decir(AJ.frase("frases_recogen", que=st.nombre, fianza=euros(AJ.entero("fianza"))))
         self._v = None
-        st.que, st.nombre, st.dia = "", "", -1
+        st.que, st.nombre, st.dia, st.en = "", "", -1, ""
 
     def _al_dia(self, dia):
         st = self.st()
@@ -128,4 +176,5 @@ class Alquileres(Subsistema):
 def opciones(si_no):
     return [si_no("alquileres", tr("Alquileres"),
                   tr("Con sí, que es lo de serie, alquilas un coche en los aeropuertos y las estaciones de tren, una bici o un scooter en la plaza Mayor y en las pistas de "
-                     "la Playa Dorada, y una moto de agua en los embarcaderos. Se paga el día y una fianza, y a medianoche lo recogen y te la devuelven. Con no, no salen."))]
+                     "la Playa Dorada, y una moto de agua en los embarcaderos, que al atracar queda amarrada en el muelle. Se paga el día y una fianza, y a medianoche lo "
+                     "recogen y te la devuelven. Con no, no salen."))]

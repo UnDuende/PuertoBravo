@@ -17,7 +17,7 @@ from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
-from .menus import Menu, Opcion
+from .menus import Menu, Opcion, SALIDAS
 from .formato import euros
 from . import portatil, adultos_ciudad, cruces
 
@@ -249,15 +249,41 @@ def aplicar_efectos(p, ef):
         pass
 
 
+def extras(p, l):
+    """Lo que ponen los subsistemas en el menú de un sitio: los oficios, los deportes, los alquileres, la familia..."""
+    if l is None or not hasattr(p, "sis"):
+        return []
+    return (p.sis.oficios.opciones_lugar(l) + p.sis.deportes.opciones_lugar(l) + p.sis.alquileres.opciones_lugar(l)
+            + p.sis.familia_prota.opciones_lugar(l) + p.sis.vehiculos_mas.opciones_lugar(l) + p.sis.negocios_vivos.opciones_lugar(l) + p.sis.afluencia.opciones_lugar(l) + p.sis.ciudad_mas.opciones_lugar(l) + p.sis.vida_mas.opciones_lugar(l) + p.sis.mundo_vida.opciones_lugar(l) + p.sis.adultos_ciudad.opciones_lugar(l) + p.sis.clasif.opciones_lugar(l) + p.sis.tratos_hampa.opciones_lugar(l) + p.sis.naturaleza.opciones_lugar(l))
+
+
 def con_lugar(p, l, ops):
-    """menus_lugar._menu_lugar: los oficios de este sitio, al final de su menú."""
-    extra = (p.sis.oficios.opciones_lugar(l) + p.sis.deportes.opciones_lugar(l) + p.sis.alquileres.opciones_lugar(l)
-             + p.sis.familia_prota.opciones_lugar(l) + p.sis.vehiculos_mas.opciones_lugar(l) + p.sis.negocios_vivos.opciones_lugar(l) + p.sis.afluencia.opciones_lugar(l) + p.sis.ciudad_mas.opciones_lugar(l) + p.sis.vida_mas.opciones_lugar(l) + p.sis.mundo_vida.opciones_lugar(l) + p.sis.adultos_ciudad.opciones_lugar(l) + p.sis.clasif.opciones_lugar(l) + p.sis.tratos_hampa.opciones_lugar(l) + p.sis.naturaleza.opciones_lugar(l)) if hasattr(p, "sis") else []      # y los deportes y alquileres
-    if not extra:
+    """Las opciones de un sitio con las de extras() delante de la de volver. Se rehacen cada vez que el menú se refresca
+    (al comprar el caballo deja de salir «Comprar un caballo»), y lo que el sitio ya tenía no se repite."""
+    if getattr(ops, "con_extras", None) is l:
         return ops
-    if callable(ops):
-        return lambda: ops() + extra
-    return list(ops) + extra
+
+    def todas():
+        base = list(ops() if callable(ops) else ops)
+        ya = {o.texto for o in base}
+        mas = [o for o in extras(p, l) if o.texto not in ya]
+        if not mas:
+            return base
+        if base and str(base[-1].texto or "").startswith(SALIDAS):
+            return base[:-1] + mas + base[-1:]
+        return base + mas
+    todas.con_extras = l
+    return todas
+
+
+def en_menu(p, l, m):
+    """Pone las opciones de extras() en el menú que ha abierto un sitio por su cuenta, sin pasar por menus_lugar._menu_lugar
+    ni menus_lugares._menu (menus_lugar.lugar lo llama con el menú que haya quedado arriba). Un menú que ya las tiene, o del
+    que no se puede salir, se queda como está."""
+    if not isinstance(m, Menu) or m is p or not m.escapable or getattr(m._fuente, "con_extras", None) is l:
+        return
+    m._fuente = con_lugar(p, l, m._fuente)
+    m.refrescar(False)
 
 
 def opciones_movil(p, Opcion_):

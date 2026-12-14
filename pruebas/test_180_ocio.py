@@ -414,7 +414,9 @@ def test_caballos_cuotas_y_carrera_en_directo(robot, monkeypatch):
     monkeypatch.setitem(AJ.n, "caballos_duracion", 4)
     from juego import menus_juego
     menus_juego.lugar(p, l)
-    assert "Cuatro carreras cada tarde" in robot.dicho()            # el hipódromo abre directamente sus carreras, con su descripción
+    assert "Cuatro carreras cada tarde" in robot.dicho()            # el hipódromo abre su menú, con su descripción
+    assert robot.app.pila[-1].opciones[0].texto == "Apostar a las carreras de caballos"
+    elegir(robot, "Apostar a las carreras de caballos")             # lo primero: Intro lleva a las carreras
     elegir(robot, "Carrera 1")
     assert any("se paga" in t for t in _textos(robot))
     elegir(robot, "Apostar")
@@ -430,6 +432,7 @@ def test_caballos_cuotas_y_carrera_en_directo(robot, monkeypatch):
     assert p.j.dinero == 480 + int(round(20 * cab["cuota"]))
     # la casa de apuestas de San Lucero: por la radio, y la misma carrera no se puede volver a apostar
     menus_juego.lugar(p, l)
+    elegir(robot, "Apostar a las carreras de caballos")
     assert any("Ya corrida" in x for x in _textos(robot))
     robot.app.cerrar(robot.app.pila[-1])
     assert robot.app.pila[-1] is p

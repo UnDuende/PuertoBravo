@@ -1,4 +1,8 @@
 """Issue 141 (1.8.6): deportes que juegas tú: fútbol con la liga del barrio, surf y tu caballo."""
+import pygame
+import pytest
+
+from ayudas.menus import elegir
 from juego import config, deportes as DP
 
 
@@ -27,6 +31,41 @@ def test_un_partido_de_futbol_y_la_liga(robot):
     assert p.j.stats["partidos_futbol"] == antes + 1 and "Final del partido" in robot.dicho()
     p.j.dinero = 1000
     assert "Te apuntas" in dp.apuntarse() and p.j.deportes.liga
+
+
+@pytest.mark.parametrize(("personaje", "deportes", "vida", "visible"), [
+    ("Dani", True, None, True),
+    ("Nerea", True, None, True),
+    ("Dani", False, None, False),
+    ("Dani", True, "no", False),
+    ("Dani", True, "privado", True),
+])
+def test_el_futbol_sale_al_entrar_en_la_alameda(robot, personaje, deportes, vida, visible):
+    p = robot.nueva_partida(personaje=personaje, genero="m" if personaje == "Nerea" else "h")
+    p.cfg["deportes"] = deportes
+    l = p.lugares["club_deportivo_pb"]
+    p.j.x, p.j.y = l.x, l.y
+    p.en_servidor = vida is not None
+    if p.en_servidor:
+        p.sv = {"info": {"contenido": {"sis": {"vida": vida}}}}
+    try:
+        robot.tecla(pygame.K_RETURN)
+        menu = robot.app.pila[-1]
+        assert menu.titulo.startswith(l.nombre)
+        textos = [o.texto for o in menu.opciones]
+        assert "Jugar al tenis" in textos
+        assert "Carreras deportivas: inscribirte" in textos
+        amistoso = "Jugar un partido de fútbol con amigos"
+        assert textos.count(amistoso) == int(visible)
+        assert any(t.startswith("Apuntarte a la liga del barrio:") for t in textos) is visible
+        if visible and not p.en_servidor:
+            elegir(robot, amistoso, tecla=pygame.K_F1)
+            assert "Jugada a jugada" in robot.dicho()
+            elegir(robot, amistoso)
+            assert "Chutar a puerta" in [o.texto for o in robot.app.pila[-1].opciones]
+    finally:
+        p.en_servidor = False
+        p.sv = None
 
 
 def test_surf_ola_a_ola(robot):

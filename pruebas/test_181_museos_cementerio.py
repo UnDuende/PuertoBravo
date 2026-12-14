@@ -9,7 +9,7 @@ import random
 import pygame
 import pytest
 
-from juego import catalogo_sonidos, menus_juego, menus_museo as MM, museos as MU, mundo as M, rutas, sintesis
+from juego import catalogo_sonidos, menus_juego, menus_museo as MM, museos as MU, mundo as M, oficios_jugados, rutas, sintesis
 from juego.entidades import Jugador
 from juego.menus import Dialogo, Menu
 from juego.menus_iglesia import Ceremonia
@@ -461,10 +461,14 @@ def test_en_un_servidor(robot):
 
 def test_con_la_opcion_apagada_son_monumentos(robot):
     p = _partida(robot, vida_museos=False)
-    _entrar(robot, p, _ir(robot, p, "museo"))
-    assert robot.app.pila[-1] is p and "esqueleto de ballena" in robot.dicho()
-    _entrar(robot, p, _ir(robot, p, "cementerio"))
-    assert robot.app.pila[-1] is p
+    for ident in ("museo", "cementerio"):
+        l = _ir(robot, p, ident)
+        m = _entrar(robot, p, l)
+        if m is not p:                                         # un monumento con algo que hacer (un oficio, un funeral...) tiene menú, pero sin lo del museo
+            otras = {o.texto for o in oficios_jugados.extras(p, l)} | {l.desc, "Volver"}
+            assert isinstance(m, Menu) and all(o.texto in otras for o in m.opciones), [o.texto for o in m.opciones]
+            robot.app.cerrar(m)
+        assert ident != "museo" or "esqueleto de ballena" in robot.dicho()
     from juego import config
     assert config.POR_DEFECTO["vida_museos"] is True
     assert cambiar_opcion(robot, "vida_museos").texto_antes.startswith("Los museos y el cementerio")
