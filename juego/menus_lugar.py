@@ -136,6 +136,8 @@ def lugar(p, l):
         f = __import__("juego.nochevieja", fromlist=["x"]).menu_lugar
     if f is None and not en_coche and p.sis.civica.es_suyo(l):        # el Parque de bomberos o los juzgados sin otro menú (vida_civica.py)
         f = p.sis.civica.menu_lugar
+    if f is None and not en_coche and p.sis.naturaleza.es_sitio(l):  # un sitio de naturaleza o una cuadra: pasear, observar, escuchar, montar (naturaleza.py)
+        f = _sitio_naturaleza
     if f is None and p.vida_realista() and p.tiene_fuente(l):        # en un parque o una plaza hay una fuente (necesidades.py)
         _menu_lugar(p, l, [Opcion(l.desc or l.nombre, ayuda=tr("Cómo es este sitio. Intro lo vuelve a leer.")), Opcion(tr("Beber agua de la fuente"), lambda: app.decir(p.beber_en_fuente(), True),
                                                                 ayuda=tr("Gratis. Quita la sed, con la vida realista."))])
@@ -267,6 +269,11 @@ def _menu_lugar(p, l, ops, intro=None):
     m = Menu(p.app, lambda: tr('{nombre}. Tienes {dinero} euros').format(nombre=(l.nombre), dinero=(p.j.dinero)), ops, intro=intro)
     p.app.abrir(m)
     return m
+
+
+def _sitio_naturaleza(p, l):
+    """Un camino, un prado, la ribera, la espesura, las dunas o una cuadra: lo que se hace lo ponen los subsistemas (naturaleza y deportes)."""
+    _menu_lugar(p, l, [Opcion(l.desc or l.nombre, ayuda=tr("Cómo es este sitio. Intro lo vuelve a leer."))])
 
 
 def _comprar_comida(p, c, factor=1.0):

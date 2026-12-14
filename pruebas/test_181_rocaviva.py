@@ -166,7 +166,7 @@ def test_solo_sin_conexion_y_la_huella_no_cambia(robot):
     d = M.cargar_datos(traducir=False)
     assert enlinea.huella_datos(d) == HUELLA
     fuera = M.solo_sin_conexion(d, "mapas")
-    assert fuera == {"rocaviva", "new_calder"} and "pb_salida_rocaviva" in M.solo_sin_conexion(d, "lugares")
+    assert fuera == {"rocaviva", "new_calder", "tierra_mansa"} and "pb_salida_rocaviva" in M.solo_sin_conexion(d, "lugares")
     out = enlinea.mundo_servidor()
     assert out["huella"] == HUELLA and "rocaviva" not in out["mapas"]
     assert not [l for l in out["mapas"]["puerto_bravo"]["lugares"] if l["id"] in ("pb_salida_rocaviva",)]

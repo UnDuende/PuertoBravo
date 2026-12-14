@@ -1,0 +1,158 @@
+{
+  "ajuste_naturaleza": [
+    {
+      "id": "general",
+      "paseo_horas": 1,
+      "paseo_animo": 6,
+      "observar_minutos": 45,
+      "escuchar_minutos": 20,
+      "escuchar_animo": 4,
+      "nuevo_animo": 3,
+      "prob_ver": 70,
+      "noche_desde": 21,
+      "noche_hasta": 6,
+      "sonido_cada": 40,
+      "sonido_vol": 0.45,
+      "sonido_cerca": 12,
+      "sonido_lejos": 45,
+      "sonidos_pocos": 0.5,
+      "sonidos_muchos": 1.8,
+      "ver_faciles": 1.4,
+      "ver_dificiles": 0.6,
+      "frases_nada": [
+        "Te quedas quiet[o|a] un buen rato. Se oye todo, pero hoy no se deja ver nada: otra vez será.",
+        "Esperas sin moverte hasta que se te duermen las piernas. Nada. El campo tiene sus horarios."
+      ],
+      "frases_nuevo": [
+        "Lo apuntas en tu cuaderno de campo: {animal}. Llevas {n} de {total}.",
+        "Primera vez que lo ves: {animal}. Al cuaderno de campo. Llevas {n} de {total}."
+      ],
+      "frases_otra_vez": [
+        "{animal}: ya lo tenías en el cuaderno. Lo has visto {veces} veces.",
+        "Otra vez {animal}. Ya sabes cómo suena: van {veces} veces."
+      ],
+      "frases_cuaderno_vacio": [
+        "Tu cuaderno de campo está en blanco. Busca un sitio tranquilo en el campo, la ribera, la espesura o las dunas, y observa."
+      ],
+      "frases_cuaderno": [
+        "Tu cuaderno de campo: {n} de {total} animales vistos. {lista}."
+      ],
+      "frases_completo": [
+        "¡Cuaderno de campo completo! Has visto todos los animales de la comarca. Los del campo ya te saludan por tu nombre."
+      ]
+    }
+  ],
+  "entornos_naturaleza": [
+    {
+      "id": "pradera",
+      "nombre": "campo abierto",
+      "paseo": [
+        "Caminas por un camino de tierra entre trigales. El viento peina las espigas y a lo lejos ladra un perro de pastor.",
+        "Sigues la cerca de un prado. Unas vacas levantan la cabeza al verte pasar y vuelven a lo suyo, rumiando.",
+        "El camino sube a una loma y desde arriba se ve todo el llano: cortijos blancos, alamedas y el polvo de un tractor."
+      ],
+      "paseo_noche": [
+        "Caminas de noche por el camino de tierra. Los grillos callan a tu paso y vuelven a cantar en cuanto te alejas.",
+        "Noche cerrada en el llano. Huele a heno y a tierra fría, y el cielo está lleno de estrellas."
+      ],
+      "escuchar": [
+        "Te sientas en una piedra junto a la cerca. Un gallo a lo lejos, un cencerro, el viento en las espigas. Respiras hondo.",
+        "Cierras los ojos al sol. Se oyen las abejas en los cardos y una vaca que llama a su ternero."
+      ],
+      "sonidos": ["pajaro", "vaca", "gallo", "caballos_galope"],
+      "sonidos_noche": ["buho", "perro_olfatea"]
+    },
+    {
+      "id": "granja",
+      "nombre": "la granja",
+      "paseo": [
+        "Das una vuelta por la granja: el gallinero, la cuadra, el pajar. Las gallinas te siguen por si llevas grano.",
+        "Recorres los corrales. Huele a paja, a leche recién ordeñada y a estiércol, que es olor a campo."
+      ],
+      "paseo_noche": [
+        "La granja duerme. Solo se oye a los caballos moverse en la cuadra y algún mugido suelto."
+      ],
+      "escuchar": [
+        "Te apoyas en la puerta del establo. Respiran los animales, cruje la paja, un ternero mama. Todo va despacio."
+      ],
+      "sonidos": ["gallo", "vaca", "caballos_galope", "pajaro"],
+      "sonidos_noche": ["vaca", "buho"]
+    },
+    {
+      "id": "ribera",
+      "nombre": "la ribera del río",
+      "paseo": [
+        "Bajas por la orilla entre chopos y sauces. El río corre limpio sobre los cantos y salta una trucha.",
+        "Cruzas el vado de piedra en piedra. El agua suena fresca y una garza levanta el vuelo río abajo."
+      ],
+      "paseo_noche": [
+        "La ribera de noche: croan las ranas, el río murmura y una lechuza pasa sin hacer ruido."
+      ],
+      "escuchar": [
+        "Te sientas en la orilla con los pies cerca del agua. El río no se calla nunca, y eso tranquiliza.",
+        "Bajo los sauces, el rumor del agua tapa todo lo demás. Se te va el tiempo sin darte cuenta."
+      ],
+      "sonidos": ["pajaro", "lugar_rio", "pajaro"],
+      "sonidos_noche": ["buho", "lugar_rio"]
+    },
+    {
+      "id": "espesura",
+      "nombre": "la espesura",
+      "paseo": [
+        "Te abres paso por un sendero entre helechos más altos que tú. El aire es húmedo y caliente, y gotea de las hojas.",
+        "Bajo los árboles gigantes casi no llega la luz. Todo está verde, mojado y lleno de vida: chillan pájaros que no conoces.",
+        "Empieza a llover sobre las copas: el ruido es enorme, pero abajo apenas caen unas gotas. Luego, de golpe, para."
+      ],
+      "paseo_noche": [
+        "La espesura de noche no calla nunca: ranas, insectos, algo grande que se mueve entre las ramas. Mejor no salirse del sendero."
+      ],
+      "escuchar": [
+        "Te quedas quiet[o|a] bajo una ceiba enorme. Arriba, los monos aulladores; abajo, el goteo; en medio, cien pájaros a la vez.",
+        "Escuchas la lluvia caer sobre las hojas anchas. Huele a tierra mojada y a flores que no sabes nombrar."
+      ],
+      "sonidos": ["pajaro", "lluvia", "pajaro", "trueno"],
+      "sonidos_noche": ["buho", "lluvia", "caza_crujido"]
+    },
+    {
+      "id": "desierto",
+      "nombre": "las dunas",
+      "paseo": [
+        "Subes una duna con la arena hasta los tobillos. El viento la peina y la arena canta, un zumbido grave que viene de todas partes.",
+        "Caminas por el borde de las dunas. El calor sube del suelo y el aire tiembla. Bebe agua: aquí se seca la garganta.",
+        "Bajas a una hondonada entre dunas y de pronto no se oye nada. Ni el viento. Solo tu respiración."
+      ],
+      "paseo_noche": [
+        "De noche el desierto se enfría de golpe. El cielo es enorme, sin una luz en la tierra, y la Vía Láctea parece humo.",
+        "Caminas a la luz de la luna sobre la arena fría. Un coyote aúlla lejos y otro le contesta."
+      ],
+      "escuchar": [
+        "Te sientas en lo alto de una duna. El viento silba y levanta un velo de arena fina que te pica en la cara.",
+        "Escuchas el silencio de las dunas: el viento, un escarabajo que corre por la arena, y nada más en kilómetros."
+      ],
+      "sonidos": ["viento_playa", "viento_caida", "pajaro"],
+      "sonidos_noche": ["viento_playa", "buho"]
+    }
+  ],
+  "animales_naturaleza": [
+    {"id": "abubilla", "nombre": "una abubilla", "entornos": ["pradera", "granja"], "momento": "dia", "estaciones": ["primavera", "verano"], "prob": 40, "sonido": "pajaro", "frase": "Una abubilla se posa en la cerca y abre su cresta como un abanico. Hace «up-up-up» y se va volando a saltos."},
+    {"id": "liebre", "nombre": "una liebre", "entornos": ["pradera"], "momento": "siempre", "estaciones": [], "prob": 50, "sonido": "caza_huye", "frase": "Una liebre sale de entre las matas y corre en zigzag por el rastrojo, con las orejas tiesas."},
+    {"id": "cernicalo", "nombre": "un cernícalo", "entornos": ["pradera", "desierto"], "momento": "dia", "estaciones": [], "prob": 35, "sonido": "pajaro", "frase": "Un cernícalo se queda quieto en el aire, batiendo las alas sobre el trigo, y se deja caer en picado."},
+    {"id": "potro", "nombre": "un potro recién nacido", "entornos": ["granja", "pradera"], "momento": "dia", "estaciones": ["primavera"], "prob": 25, "sonido": "caballos_galope", "frase": "Un potro de patas largas trota detrás de su madre por el prado, tropezando y relinchando de alegría."},
+    {"id": "vaca_campana", "nombre": "la vaca del cencerro", "entornos": ["granja", "pradera"], "momento": "siempre", "estaciones": [], "prob": 60, "sonido": "vaca", "frase": "La vaca más vieja del rebaño se te acerca a olerte la mano. Su cencerro suena a cada paso."},
+    {"id": "gallo", "nombre": "el gallo del corral", "entornos": ["granja"], "momento": "dia", "estaciones": [], "prob": 70, "sonido": "gallo", "frase": "El gallo se sube a la valla, saca pecho y canta como si el mundo fuera suyo."},
+    {"id": "lechuza", "nombre": "una lechuza", "entornos": ["granja", "pradera", "ribera"], "momento": "noche", "estaciones": [], "prob": 45, "sonido": "buho", "frase": "Una lechuza blanca sale del pajar sin hacer ruido y bufa como un gato al pasar sobre ti."},
+    {"id": "garza", "nombre": "una garza real", "entornos": ["ribera"], "momento": "dia", "estaciones": [], "prob": 50, "sonido": "pajaro", "frase": "Una garza real espera inmóvil en el agua, sobre una pata, y de pronto clava el pico y saca un pez."},
+    {"id": "martin", "nombre": "un martín pescador", "entornos": ["ribera"], "momento": "dia", "estaciones": [], "prob": 30, "sonido": "pajaro", "frase": "Un martín pescador pasa rozando el agua como una flecha, con un silbido agudo."},
+    {"id": "nutria", "nombre": "una nutria", "entornos": ["ribera"], "momento": "siempre", "estaciones": [], "prob": 20, "sonido": "lugar_rio", "frase": "Algo chapotea junto a la orilla: una nutria se zambulle, asoma la cabeza y te mira con bigotes mojados."},
+    {"id": "rana", "nombre": "el coro de ranas", "entornos": ["ribera", "espesura"], "momento": "noche", "estaciones": ["primavera", "verano"], "prob": 65, "sonido": "caza_crujido", "frase": "Cientos de ranas cantan a la vez en la charca. Cuando das un paso, callan todas de golpe."},
+    {"id": "mono", "nombre": "una manada de monos aulladores", "entornos": ["espesura"], "momento": "dia", "estaciones": [], "prob": 45, "sonido": "pajaro", "frase": "Arriba, en las copas, rugen los monos aulladores: un rugido grave que se oye a kilómetros y hace temblar el pecho."},
+    {"id": "tucan", "nombre": "un tucán", "entornos": ["espesura"], "momento": "dia", "estaciones": [], "prob": 35, "sonido": "pajaro", "frase": "Un tucán de pico enorme salta de rama en rama y suelta un graznido ronco, como una rana gorda."},
+    {"id": "colibri", "nombre": "un colibrí", "entornos": ["espesura"], "momento": "dia", "estaciones": [], "prob": 30, "sonido": "pajaro", "frase": "Un zumbido junto a tu oreja: un colibrí se queda suspendido delante de una flor roja, y desaparece."},
+    {"id": "jaguar", "nombre": "las huellas de un jaguar", "entornos": ["espesura"], "momento": "siempre", "estaciones": [], "prob": 8, "sonido": "caza_pasos", "frase": "En el barro del sendero, unas huellas redondas y grandes, frescas. Algo enorme ha pasado por aquí hace poco. Respiras despacio."},
+    {"id": "lagarto", "nombre": "un lagarto de las dunas", "entornos": ["desierto"], "momento": "dia", "estaciones": [], "prob": 55, "sonido": "caza_crujido", "frase": "Un lagarto corre por la arena caliente levantando las patas de dos en dos, para no quemarse."},
+    {"id": "coyote", "nombre": "un coyote", "entornos": ["desierto", "pradera"], "momento": "noche", "estaciones": [], "prob": 35, "sonido": "perro_olfatea", "frase": "Un coyote cruza la duna a la luz de la luna, se para a mirarte y se aleja sin prisa."},
+    {"id": "buitre", "nombre": "unos buitres", "entornos": ["desierto"], "momento": "dia", "estaciones": [], "prob": 30, "sonido": "viento_caida", "frase": "Tres buitres dan vueltas muy alto, sin mover las alas, aprovechando el aire caliente."},
+    {"id": "escarabajo", "nombre": "un escarabajo pelotero", "entornos": ["desierto", "granja"], "momento": "dia", "estaciones": ["primavera", "verano"], "prob": 40, "sonido": "caza_crujido", "frase": "Un escarabajo empuja una bola más grande que él, cuesta arriba, con una paciencia que da envidia."},
+    {"id": "buho_real", "nombre": "un búho real", "entornos": ["desierto", "espesura", "pradera"], "momento": "noche", "estaciones": [], "prob": 25, "sonido": "buho", "frase": "Dos ojos naranjas en lo alto de una roca: un búho real ulula grave, «buuu-oh», y gira la cabeza hacia ti."}
+  ]
+}

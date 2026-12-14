@@ -278,13 +278,28 @@ ESQUEMAS = {
         c("plantas", tr("Plantas, de abajo arriba"), "lista", sub="planta_plano", req=True),
         c("puertas", tr("Puertas a la calle"), "textos", tr("Una por línea: columna, fila y planta, desde cero. Por ejemplo 1,0,0.")),
         c("ventanas", tr("Ventanas"), "textos", tr("Una por línea: columna, fila y planta, desde cero."))]},
+    "ajuste_casas_encargo": {"titulo": tr("Casas por encargo: números y frases"), "campos": [
+        c("id", tr("Identificador"), req=True, defecto="general", ayuda=tr("Déjalo en general: solo se usa el primero.")),
+        c("aviso_cada", tr("Cada cuántos días avisa la constructora de cómo va"), "entero", tr("En días del juego."), minimo=1, maximo=60, defecto=2),
+        c("frases_encargo", tr("Al firmar el encargo"), "textos", tr("Una por línea; se dice una al azar. Huecos: {casa}, {parcela}, {dias}.")),
+        c("frases_avance", tr("El aviso de cómo va"), "textos", tr("Una por línea. Huecos: {parcela}, {pct}, {fase}."))]},
+    "casa_encargo": {"titulo": tr("Casa por encargo, llave en mano"), "resumen": lambda d: tr("{n}: plano {p}").format(n=d.get("nombre", "?"), p=d.get("plano", "?")), "campos": [
+        c("id", tr("Identificador"), req=True),
+        c("nombre", tr("Nombre"), req=True, ayuda=tr("Con su artículo y en minúscula: una casa de campo con porche.")),
+        c("plano", tr("Plano hecho que se levanta"), "ref", tr("Uno de los planos hechos. Solo se ofrece en las parcelas en las que cabe y cumple las normas."), ref="plano_constructor", req=True),
+        c("constructora", tr("Quién la construye"), "ref", tr("Una constructora de tipo empresa: pone el material, su precio y sus días."), ref="constructora", req=True),
+        c("gestion_pct", tr("Lo que cobran por la gestión, por ciento"), "entero", tr("Sobre la obra y el permiso: llevar los papeles y no tener que ocuparte de nada."), minimo=0, maximo=300, defecto=10),
+        c("zonas", tr("Zonas donde se ofrece"), "textos", tr("Una por línea: ciudad, campo, costa o montaña. Vacío, en todas.")),
+        c("desc", tr("Descripción"), "largo", tr("Lo que dice F1 en la lista: cómo es la casa y quién la hace."))]},
 }
 SECCIONES = [("constructor", tr("Modo constructor: números y frases"), "ajuste_constructor"), ("parcelas_constructor", tr("Modo constructor: parcelas"), "parcela_constructor"),
              ("lugares_constructor", tr("Modo constructor: oficinas, almacenes y obras"), "lugar_constructor"),
              ("edificios_constructor", tr("Modo constructor: edificios"), "edificio_constructor"), ("estancias_constructor", tr("Modo constructor: estancias del plano"), "estancia_constructor"),
              ("fases_obra", tr("Modo constructor: fases de la obra"), "fase_obra"), ("materiales_constructor", tr("Modo constructor: materiales"), "material_constructor"),
              ("constructoras", tr("Modo constructor: quién construye"), "constructora"), ("averias_constructor", tr("Modo constructor: averías"), "averia_constructor"),
-             ("vehiculos_carga", tr("Modo constructor: vehículos de carga"), "vehiculo_carga"), ("planos_constructor", tr("Modo constructor: planos hechos"), "plano_constructor")]
+             ("vehiculos_carga", tr("Modo constructor: vehículos de carga"), "vehiculo_carga"), ("planos_constructor", tr("Modo constructor: planos hechos"), "plano_constructor"),
+             ("ajuste_casas_encargo", tr("Casas por encargo: números y frases"), "ajuste_casas_encargo"),
+             ("casas_encargo", tr("Casas por encargo, llave en mano"), "casa_encargo")]
 
 
 def aplicar(esquemas, secciones):

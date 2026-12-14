@@ -21,7 +21,7 @@ from juego import cifrado, mundo
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONOCIDOS = os.path.join(RAIZ, "pruebas", "esquemas_errores_conocidos.json")
 MODS_DE_SERIE = ["costa_dorada", "oficios_y_recados", "valdeolmos", "motor_y_asfalto", "penas_altas", "isla_de_los_vientos",
-                 "noches_de_neon", "bahia_del_ocaso", "el_diablo", "rocaviva", "new_calder"]
+                 "noches_de_neon", "bahia_del_ocaso", "el_diablo", "rocaviva", "new_calder", "tierra_mansa"]
 CLAVES_EDITOR = {c for c, _, _ in SECCIONES}
 GRUPOS = sorted(n for n in dir(mundo) if n.startswith("SECCIONES_"))
 # Secciones del juego sin formulario en el editor, ya sabidas (test_la_vida_cotidiana_tiene_esquema_entera)

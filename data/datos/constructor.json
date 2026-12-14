@@ -1624,6 +1624,115 @@
         "3,0,0",
         "3,2,0"
       ]
+    },
+    {
+      "id": "casa_campo_porche",
+      "nombre": "Casa de campo con porche y huerto",
+      "edificio": "casa",
+      "ancho": 5,
+      "fondo": 4,
+      "plantas": [
+        {
+          "filas": [
+            "JJSSS",
+            "JJSCC",
+            "DDPBB",
+            "DDPGG"
+          ]
+        }
+      ],
+      "puertas": [
+        "2,0,0"
+      ],
+      "ventanas": [
+        "4,0,0",
+        "0,3,0"
+      ]
+    },
+    {
+      "id": "cortijo_patio",
+      "nombre": "Cortijo de dos plantas con patio y cuadra",
+      "edificio": "chale",
+      "ancho": 6,
+      "fondo": 5,
+      "plantas": [
+        {
+          "filas": [
+            "GGJJSS",
+            "GGJJSC",
+            "QQJJEC",
+            "QQJJBB",
+            "DDDDBB"
+          ]
+        },
+        {
+          "filas": [
+            "......",
+            "......",
+            "....ED",
+            "....DD",
+            "......"
+          ]
+        }
+      ],
+      "puertas": [
+        "4,0,0"
+      ],
+      "ventanas": [
+        "5,0,0",
+        "0,4,0",
+        "5,3,1"
+      ]
+    }
+  ],
+  "ajuste_casas_encargo": [
+    {
+      "id": "general",
+      "aviso_cada": 2,
+      "frases_encargo": [
+        "Firmas el encargo de {casa} en {parcela}. La constructora se ocupa de todo, papeles incluidos: en unos {dias} días tendrás las llaves.",
+        "Apretón de manos y un fajo de papeles: {casa} en {parcela}, llave en mano. Dicen que en unos {dias} días estará lista."
+      ],
+      "frases_avance": [
+        "Te llama la constructora: tu casa de {parcela} va por el {pct} por ciento. Ahora están con {fase}.",
+        "Mensaje de la constructora: la obra de {parcela} va por el {pct} por ciento; esta semana, {fase}."
+      ]
+    }
+  ],
+  "casas_encargo": [
+    {
+      "id": "casa_campo",
+      "nombre": "una casa de campo con porche y huerto",
+      "plano": "casa_campo_porche",
+      "constructora": "media",
+      "gestion_pct": 12,
+      "zonas": [
+        "campo",
+        "montaña",
+        "costa"
+      ],
+      "desc": "Una planta, salón con chimenea, cocina, baño, un dormitorio que da al campo, garaje y un porche con huerto. La levantan Obras Hermanos Pardo, que cumplen los plazos."
+    },
+    {
+      "id": "cortijo",
+      "nombre": "un cortijo con patio y cuadra",
+      "plano": "cortijo_patio",
+      "constructora": "solida",
+      "gestion_pct": 10,
+      "zonas": [
+        "campo",
+        "montaña"
+      ],
+      "desc": "Dos plantas alrededor de un patio, con cuadra para los animales, garaje, salón, cocina, dos baños y dormitorios arriba y abajo. Lo hace Construcciones Roble: caro y lento, pero dura cien años."
+    },
+    {
+      "id": "casa_sencilla",
+      "nombre": "una casa pequeña de una planta",
+      "plano": "casa_pequena",
+      "constructora": "media",
+      "gestion_pct": 15,
+      "zonas": [],
+      "desc": "Lo justo para vivir: salón, cocina, baño, dormitorio y garaje. Cabe en casi cualquier parcela."
     }
   ]
 }

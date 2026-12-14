@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 MODS_DE_SERIE = ("costa_dorada.pbm", "oficios_y_recados.pbm", "valdeolmos.pbm", "motor_y_asfalto.pbm",
                  "penas_altas.pbm", "isla_de_los_vientos.pbm", "noches_de_neon.pbm", "bahia_del_ocaso.pbm", "el_diablo.pbm", "rocaviva.pbm",
-                 "new_calder.pbm")
+                 "new_calder.pbm", "tierra_mansa.pbm")
 # La documentación que se reparte es para quien juega: nada de programación.
 SOLO_DESARROLLO = (("data", "docs", "crear_mods.html"), ("data", "actualizacion"), ("data", "logs"), ("data", "error.log"), ("data", "comunidad_descargada.json"), ("herramientas",), ("pruebas",))
 

@@ -341,6 +341,10 @@ POR_DEFECTO = {
     "pareja_complice": "si",       # proponerle a tu pareja el lado malo: si | sin_denuncias | no (pareja_complice.py)
     "conocidos_mas": True,         # mensajes, regalos, ayudar y favores con tus conocidos (conocidos_mas.py)
     "padrinos": True,              # padrinos y madrinas de tus ceremonias (padrinos.py)
+    "naturaleza": True,            # pasear, observar animales y escuchar en los sitios de naturaleza (naturaleza.py, issue 203)
+    "naturaleza_sonidos": "normales",  # los sonidos sueltos de las zonas de naturaleza: normales | pocos | muchos | no (naturaleza.py)
+    "naturaleza_avistamientos": "normales",  # lo fácil que es ver un animal: normales | faciles | dificiles (naturaleza.py)
+    "casas_encargo": True,         # encargar una casa llave en mano en una inmobiliaria o en urbanismo (casa_encargo.py, issue 203)
     "carnes": "realista",          # carnés y licencias: realista (moto y armas se sacan) | desde_cero (también el de coche) | no (carnes.py, issue 141)
     "fiestas_mas": True,           # lo que se vive en las fiestas: Navidad, enamorados, Todos los Santos... (fiestas_mas.py, issue 141)
     "enfermedades": "normales",    # enfermedades comunes: normales | suaves | no (salud.py, 1.8.6, issue 141)
@@ -913,6 +917,8 @@ OPCIONES = {
     "estilos_intensidad": ["normales", "suaves", "marcados"],      # los estilos de juego (estilos.py)
     "adicciones_pareja": ["si", "sin_sustancias", "no"],          # las adicciones en tu vida social (adicciones_pareja.py)
     "pareja_complice": ["si", "sin_denuncias", "no"],             # el lado malo con tu pareja (pareja_complice.py)
+    "naturaleza_sonidos": ["normales", "pocos", "muchos", "no"],   # los sonidos sueltos de la naturaleza (naturaleza.py)
+    "naturaleza_avistamientos": ["normales", "faciles", "dificiles"],      # los animales que se dejan ver (naturaleza.py)
 }
 
 

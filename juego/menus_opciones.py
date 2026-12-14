@@ -20,7 +20,7 @@ from . import opciones_propias      # las opciones de juego propias de cada part
 from . import suenos_noche, tiempo_real, voluntad      # los sueños al dormir, el tiempo real y las sustancias que quitan la voluntad
 from . import marli      # Marli, la curandera de Fuentefría, y su historia
 from . import vida_honrada      # la Oficina de Empleo, las licitaciones, lo que se oye trabajando y el puesto del mercado
-from . import vida_civica, estilos, gestion_locales, casino_juegos      # los rescates graves, los juicios orales y el informante del periódico; los estilos de juego
+from . import vida_civica, estilos, gestion_locales, casino_juegos, naturaleza, casa_encargo      # los rescates graves, los juicios orales y el informante del periódico; los estilos de juego
 from . import adicciones_pareja, conocidos_mas, padrinos, pareja_complice      # las relaciones que se tuercen o se estrechan (foro)
 from . import radio_propia, taxi_alquilado      # Mi música como una emisora más y las noticias a pie; el taxi alquilado con sus llaves
 from .config import OPCIONES
@@ -1278,6 +1278,7 @@ def opciones(app, abrir=True, construir=False):
             *vida_civica.opciones(lista_p, si_no, D),    # rescates graves, juicios orales e informante del periódico
             *estilos.opciones(lista_p, si_no, D),        # los estilos de juego: tu banda, la vida honrada y la policía
             *deportes.opciones(si_no),                   # fútbol, surf y caballo (issue 141)
+            *naturaleza.opciones(lista_p, si_no, D),     # pasear, observar animales y escuchar (issue 203)
             *metas.opciones(lista_p),                    # metas de vida y resumen (issue 141)
             *alquileres.opciones(si_no),                 # coche, bici, scooter y moto de agua de alquiler (issue 141)
             taxi_alquilado.opcion(si_no),                # el taxi alquilado, con sus llaves, para trabajar y devolverlo (foro)
@@ -1703,7 +1704,7 @@ def opciones(app, abrir=True, construir=False):
         seccion(tr("Las épocas: viajar en el tiempo"), epocas.opciones(lista_p, si_no, D),
                 tr("Para las localidades de otra época, como New Calder en 1929: lo que llevas encima al cruzar, lo que dice la gente de lo que no es de su época, "
                    "lo que pagan los coleccionistas en el presente y lo que te cuenta el diario al llegar.")),
-        seccion(tr("Modo constructor: construir lo tuyo"), constructor.opciones(lista_p, si_no, D),
+        seccion(tr("Modo constructor: construir lo tuyo"), constructor.opciones(lista_p, si_no, D) + casa_encargo.opciones(si_no, D),
                 tr("Comprar o alquilar una parcela, dibujar el plano de oído, el permiso de obra y el inspector, construir con una constructora, con obreros o con tus manos, "
                    "y usar lo construido: vivir, alquilar pisos, abrir un negocio o esconder a tu banda. Cuánto viene el inspector, lo que tardan las obras y los precios.")),
         seccion(tr("El móvil y el portátil"), portatil.opciones(lista_p, si_no, D) + [decisiones_pendientes.opcion_movil(si_no)],

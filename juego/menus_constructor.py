@@ -106,6 +106,7 @@ def menu_oficina(p, l):
                     continue
                 lista.append(Opcion(lambda pr=pr: tr("Trámites de {n}: {l}").format(n=C.nombre_obra(pr), l=C.licencia_txt(p, pr)), lambda pid=pid: menu_tramites(p, l, pid),
                                     ayuda=tr("El permiso de obra, legalizar lo que no lo tiene, las multas, el permiso de uso del edificio terminado y, si eres alcalde o alcaldesa, firmarlo tú.")))
+        lista += p.sis.casa_encargo.opciones_oficina(p, l, lambda: _oficina_abierta(p))      # una casa llave en mano (casa_encargo.py)
         vendibles = [pid for pid, pr in C.proyectos(p).items() if pr.get("modo") != "alquiler"]
         if vendibles:
             lista.append(Opcion(tr("Vender una parcela o un edificio tuyo"), lambda: menu_vender(p),

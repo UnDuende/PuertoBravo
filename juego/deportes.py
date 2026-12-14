@@ -6,6 +6,7 @@
 - Surf, en las playas con chiringuito: alquilas una tabla y vas ola a ola (remar, ponerte de pie, girar o esperar la
   siguiente). Con la práctica coges más olas; en verano y con levante hay más.
 - Caballo: clases en el hipódromo, comprar uno propio y montarlo por el campo, en los cotos de Villaseca y Fuentefría.
+  Un lugar de los datos o de un mod también puede ser cuadra («cuadra_caballos») o camino para montar («montar_caballo»).
   Hay que pagar su cuadra y su comida cada día; si lo descuidas, pierde forma y te quiere menos.
 - Y lo de antes: el gimnasio, las pruebas deportivas (carreras, bici, travesía y triatlón) y el ring.
 
@@ -301,13 +302,13 @@ class Deportes(Subsistema):
         if l.id in SURF:
             ops.append(Opcion(tr("Alquilar una tabla de surf: {e}").format(e=euros(AJ.entero("tabla_precio"))), lambda: self.surf(),
                               ayuda=tr("Ola a ola: remar y ponerte de pie, girar o esperar. En verano y con levante hay más olas.")))
-        if l.id in CABALLO_COMPRA:
+        if l.id in CABALLO_COMPRA or l.get("cuadra_caballos"):           # el hipódromo, o una cuadra de los datos o de un mod
             ops.append(Opcion(tr("Una clase de equitación: {e}").format(e=euros(AJ.entero("clase_caballo"))), decir(self.clase_caballo),
                               ayuda=tr("Con tres clases ya puedes tener caballo propio.")))
             if not self.st().caballo:
                 ops.append(Opcion(tr("Comprar un caballo: {e}").format(e=euros(AJ.entero("caballo_precio"))), decir(self.comprar_caballo),
                                   ayuda=tr("Vive en la cuadra de aquí, se le monta por el campo y hay que pagar su cuadra cada día.")))
-        if l.id in CABALLO_MONTAR and self.st().caballo:
+        if (l.id in CABALLO_MONTAR or l.get("montar_caballo")) and self.st().caballo:
             c = self.st().caballo
             ops.append(Opcion(tr("Montar a {n} por el campo. Forma {f}").format(n=c["n"], f=c["forma"]), decir(self.montar),
                               ayuda=tr("Un paseo a caballo: sube tu ánimo y su forma. Si lo dejas días sin salir, la pierde.")))
