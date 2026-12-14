@@ -382,9 +382,10 @@ class BandaPropia:
     def bp_rinde(self, f):
         return 1.0 + rango_de(f)["rinde_pct"] / 100.0 + min(5, int(f.get("exp", 0))) * 0.03
 
-    def bp_repele(self, bid, banda, azar=random):
+    def bp_repele(self, bid, banda, azar=random, bonus=1.0):
         """Un ataque de otra banda a un barrio tuyo (sistemas.sucesos_territorio): quien lo vigila puede frustrarlo, y quien
-        lo defiende puede echarlos. Devuelve la frase si no llega a nada, o vacío."""
+        lo defiende puede echarlos. Devuelve la frase si no llega a nada, o vacío. Con bonus, la defensa aguanta más: es la
+        última resistencia cuando el plazo vence y el jugador no ha ido (sistemas.sucesos_territorio)."""
         if not self.bp_activa():
             return ""
         barrio = _barrio_nombre(self, bid)
@@ -394,7 +395,7 @@ class BandaPropia:
             self.bp_merito(f, AJ.entero("merito_defensa"))
             return AJ.frase("frases_vigilar_frustra", n=f["n"], banda=banda, barrio=barrio)
         defs = self.bp_en_barrio("defender", bid)
-        if defs and azar.random() * 100 < min(92, AJ("defender_repele") * peso(len(defs))):
+        if defs and azar.random() * 100 < min(92, AJ("defender_repele") * peso(len(defs)) * bonus):
             f = azar.choice(defs)
             texto = AJ.frase("frases_defender_repele", n=f["n"], banda=banda, barrio=barrio)
             for x in defs:

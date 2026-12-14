@@ -164,7 +164,7 @@ class Conspiraciones:
             self.j.amenaza = {"territorio": o["id"], "banda": banda, "dia": self.dia}
             self.son("amenaza_barrio", cat="interfaz")
             self.decir(AJ.frase("frases_golpe_barrio", banda=banda, objetivo=o["nombre"]) + " " +
-                       tr("Tienes hasta la próxima medianoche para defenderlo, desde el móvil, en Territorios. Si no vas, lo pierdes."))
+                       tr("Tienes hasta la próxima medianoche para defenderlo, desde el móvil, en Territorios. Si no vas, lo intentan salvar los que tengas defendiendo el barrio."))
             return "barrio"
         if o["tipo"] == "local":
             from . import locales
