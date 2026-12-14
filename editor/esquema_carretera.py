@@ -26,6 +26,7 @@ _G_CARGA = tr("La carga")
 _G_PRQ = tr("El parque")
 _G_PIL = tr("El piloto y el freno motor")
 _G_VEN = tr("Las ventanillas")
+_G_TRY = tr("Como un viaje, sin conducir")
 _G_PIE = tr("A pie")
 _G_PSON = tr("Lo que se oye a pie")
 _G_PMUL = tr("La multa por dejar el vehículo")
@@ -84,6 +85,13 @@ _NUM_CARRETERA = {
     "vent_trafico": (tr("Cuánto más se oye el tráfico con las ventanillas bajadas"), _G_VEN, tr("Multiplicador."), 1, 5),
     "vent_ambiente": (tr("Volumen del campo con las ventanillas bajadas"), _G_VEN, "", 0, 1),
     "ambiente_cerrado": (tr("Volumen del campo con las ventanillas subidas"), _G_VEN, "", 0, 1),
+    "trayecto_ritmo": (tr("Cuántas veces más deprisa pasa el viaje que conduciendo"), _G_TRY,
+                       tr("Con 4, el camino se hace en la cuarta parte del tiempo de verdad que al volante; el tiempo del juego que pasa es el mismo. "
+                          "Con los viajes reales del tiempo real, no cuenta."), 1, 50),
+    "trayecto_aviso_km": (tr("Cada cuántos kilómetros se dicen los kilómetros y el tiempo que queda"), _G_TRY, tr("Con cero, no se dicen solos."), 0, 500),
+    "trayecto_cerca_km": (tr("Kilómetros antes del destino a los que se avisa de que ya llegas"), _G_TRY, tr("Con cero, no se avisa."), 0, 50),
+    "trayecto_reserva_pct": (tr("Por debajo de qué combustible para el piloto en la gasolinera"), _G_TRY,
+                             tr("Por ciento del depósito o de la batería. Con cero, nunca para solo."), 0, 100),
 }
 _FRASES_CARRETERA = {
     "frases_empieza": (tr("Al empezar el viaje"), "{carretera}, {destino}, {km}, {tramo}"),
@@ -105,6 +113,17 @@ _FRASES_CARRETERA = {
     "frases_repostar": (tr("Al repostar"), "{litros}, {euros}"),
     "frases_fm_respeta": (tr("Cambias el freno motor con el piloto puesto"), ""),
     "frases_fm_piloto": (tr("El piloto vuelve a llevar el freno motor"), ""),
+    "frases_trayecto_empieza": (tr("Como un viaje: al empezar"), "{carretera}, {destino}, {km}, {tiempo}"),
+    "frases_trayecto_km": (tr("Como un viaje: los kilómetros y el tiempo que quedan"), "{km}, {falta}, {destino}, {tiempo}"),
+    "frases_trayecto_cerca": (tr("Como un viaje: ya casi llegas"), "{destino}, {falta}"),
+    "frases_trayecto_parada": (tr("Como un viaje: segundo aviso de una parada"), "{parada}"),
+    "frases_trayecto_entra": (tr("Como un viaje: el piloto va a entrar en la parada"), "{parada}"),
+    "frases_trayecto_bascula": (tr("Como un viaje: el piloto parará en la báscula abierta"), "{parada}"),
+    "frases_trayecto_gasolina": (tr("Como un viaje: el piloto parará a repostar"), "{parada}"),
+    "frases_trayecto_hasta": (tr("Como un viaje: Intro te lleva hasta la báscula"), "{parada}"),
+    "frases_trayecto_buscado": (tr("Como un viaje: Intro con la policía buscándote"), ""),
+    "frases_trayecto_volante": (tr("Como un viaje: tomas el volante"), ""),
+    "frases_trayecto_suelta": (tr("Sueltas el volante y sigues como un viaje"), "{tiempo}"),
 }
 _LISTAS_CARRETERA = {
     "nombres_descanso": (tr("Nombres de áreas de descanso"), tr("Para las carreteras que no están en los datos. Uno por línea.")),

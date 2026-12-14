@@ -301,7 +301,7 @@ POR_DEFECTO = {
     "pesca_real": True,            # la pesca de verdad: mareas, vedas, subasta, vivero y turistas (pesca_mas.py, issue 144)
     "negocios_vivos": True,        # reseñas, limpieza, inspecciones, críticos, plantilla, rivales, traspaso y premios (negocios_vivos.py, issue 144)
     "cambio_manual": False,        # conducir con marchas: Mayúsculas flechas (vehiculos_mas.py, issue 143)
-    "carretera_conducir": "preguntar",   # las carreteras entre localidades se conducen: preguntar | siempre | nunca (carretera.py)
+    "carretera_conducir": "preguntar",   # las carreteras entre localidades se conducen: preguntar | siempre | viaje | nunca (carretera.py)
     "carretera_largo": "larga",    # lo largas que son al conducirlas: normal | larga | muy_larga
     "carretera_trafico": "normal", # el tráfico al conducirlas: normal | poco | mucho | sin
     "trailers": True,              # tráileres y encargos de carga en las centrales de cargas
@@ -912,7 +912,7 @@ OPCIONES = {
     "atracos_noche": ["no", "a_veces", "a_menudo"],
     "atascos_salida": ["normal", "rapido", "paciente", "no"],
     "margen_x": ["amplio", "normal", "estricto"],
-    "carretera_conducir": ["preguntar", "siempre", "nunca"],
+    "carretera_conducir": ["preguntar", "siempre", "viaje", "nunca"],
     "carretera_largo": ["normal", "larga", "muy_larga"],
     "carretera_trafico": ["normal", "poco", "mucho", "sin"],
     "trailer_peso": ["realista", "suave", "no"],

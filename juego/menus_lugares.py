@@ -84,7 +84,12 @@ def salida(p, l):
         conducir = Opcion(tr('Conducir la carretera hasta {nombre}: {km} kilómetros al volante').format(nombre=mapa.nombre, km=km),
                           lambda: (app.cerrar(m), carretera_viaje.empezar(p, l, dest, mapa)),
                           ayuda=tr("Con sus carriles, sus cuestas, el tráfico y las paradas por el camino. El Tabulador pone el piloto automático y F1 lo explica todo."))
-        ops = [conducir] if p.cfg["carretera_conducir"] == "siempre" else ops + [conducir]
+        trayecto = Opcion(tr('Hacer el viaje hasta {nombre} sin conducir: {km} kilómetros, con Intro para llegar ya').format(nombre=mapa.nombre, km=km),
+                          lambda: (app.cerrar(m), carretera_viaje.empezar(p, l, dest, mapa, trayecto=True)),
+                          ayuda=tr("Como en el autobús o el taxi: tu vehículo va solo, se oyen el motor y el camino, se dicen los kilómetros y el tiempo, "
+                                   "y pasan el tiempo y el combustible del trayecto. Intro llega ya, con lo que cueste."))
+        modo = p.cfg["carretera_conducir"]
+        ops = [conducir] if modo == "siempre" else [trayecto] if modo == "viaje" else ops + [conducir, trayecto]
     elif p.en_servidor and j.veh is not None and not j.veh.modelo.get("vuela") and not j.veh.modelo.get("barco"):
         ops += contenido.opciones_fuera(p, "carretera", Opcion, tr("Conducir la carretera"))      # en un servidor no se conduce: dice por qué
     m = _menu(p, l, ops)

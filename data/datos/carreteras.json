@@ -52,6 +52,10 @@
       "vent_trafico": 1.8,
       "vent_ambiente": 0.3,
       "ambiente_cerrado": 0.04,
+      "trayecto_ritmo": 4,
+      "trayecto_aviso_km": 10,
+      "trayecto_cerca_km": 2,
+      "trayecto_reserva_pct": 20,
       "frases_empieza": [
         "Tomas {carretera} hacia {destino}: {km}. {tramo}"
       ],
@@ -196,6 +200,39 @@
       ],
       "frases_fm_piloto": [
         "El piloto vuelve a llevar el freno motor."
+      ],
+      "frases_trayecto_empieza": [
+        "Tomas {carretera} hacia {destino} y dejas que el vehículo vaya solo: {km}, unos {tiempo} de viaje. Pulsa Intro si quieres llegar ya; cualquier otra tecla dice cómo vas."
+      ],
+      "frases_trayecto_km": [
+        "Kilómetro {km}: quedan {falta} hasta {destino}, unos {tiempo}."
+      ],
+      "frases_trayecto_cerca": [
+        "Ya casi estás: {destino} queda a {falta}."
+      ],
+      "frases_trayecto_parada": [
+        "{parada} a quinientos metros. Si quieres parar, pulsa la P."
+      ],
+      "frases_trayecto_entra": [
+        "{parada} a quinientos metros. El piloto se pone a la derecha para entrar."
+      ],
+      "frases_trayecto_bascula": [
+        "{parada} está abierta y llevas el tráiler cargado: el piloto parará para pasar por ella."
+      ],
+      "frases_trayecto_gasolina": [
+        "Queda poco combustible: el piloto parará en {parada}."
+      ],
+      "frases_trayecto_hasta": [
+        "El viaje se adelanta hasta {parada}: con el tráiler cargado hay que pasar por ella antes de llegar."
+      ],
+      "frases_trayecto_buscado": [
+        "Con la policía buscándote no hay atajos: el viaje sigue a su ritmo. El Tabulador te da el volante."
+      ],
+      "frases_trayecto_volante": [
+        "Tomas el volante. El piloto automático sigue puesto: las flechas conducen, el Tabulador lo quita, Intro dice cómo vas y Escape abre el menú del viaje."
+      ],
+      "frases_trayecto_suelta": [
+        "Sueltas el volante y el vehículo sigue solo, como un viaje: quedan unos {tiempo}. Intro llega ya."
       ]
     }
   ],

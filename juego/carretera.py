@@ -37,6 +37,7 @@ AJ = Ajustes("ajuste_carretera", {
     "animo_mirador": 4, "animo_descanso": 2,
     "fm_sobre": 3, "fm_bajo": 8, "piloto_respeta_s": 60, "reductora_vel": 8, "reductora_acel": 1.2, "arcen_vel": 20,
     "vent_aire": 0.3, "vent_rodar": 1.6, "vent_trafico": 1.8, "vent_ambiente": 0.3, "ambiente_cerrado": 0.04,
+    "trayecto_ritmo": 4, "trayecto_aviso_km": 10, "trayecto_cerca_km": 2, "trayecto_reserva_pct": 20,
 }, {
     "frases_empieza": [tr("Tomas {carretera} hacia {destino}: {km}. {tramo}")],
     "frases_tramo": [tr("Empieza {tramo}: {carriles}, a {limite} por hora como mucho.")],
@@ -82,9 +83,22 @@ AJ = Ajustes("ajuste_carretera", {
     "nombres_trafico_camion": [tr("un camión")],
     "frases_fm_respeta": [tr("El piloto deja el freno motor como dices hasta que acabe este tramo.")],
     "frases_fm_piloto": [tr("El piloto vuelve a llevar el freno motor.")],
+    "frases_trayecto_empieza": [tr("Tomas {carretera} hacia {destino} y dejas que el vehículo vaya solo: {km}, unos {tiempo} de viaje. "
+                                   "Pulsa Intro si quieres llegar ya; cualquier otra tecla dice cómo vas.")],
+    "frases_trayecto_km": [tr("Kilómetro {km}: quedan {falta} hasta {destino}, unos {tiempo}.")],
+    "frases_trayecto_cerca": [tr("Ya casi estás: {destino} queda a {falta}.")],
+    "frases_trayecto_parada": [tr("{parada} a quinientos metros. Si quieres parar, pulsa la P.")],
+    "frases_trayecto_entra": [tr("{parada} a quinientos metros. El piloto se pone a la derecha para entrar.")],
+    "frases_trayecto_bascula": [tr("{parada} está abierta y llevas el tráiler cargado: el piloto parará para pasar por ella.")],
+    "frases_trayecto_gasolina": [tr("Queda poco combustible: el piloto parará en {parada}.")],
+    "frases_trayecto_hasta": [tr("El viaje se adelanta hasta {parada}: con el tráiler cargado hay que pasar por ella antes de llegar.")],
+    "frases_trayecto_buscado": [tr("Con la policía buscándote no hay atajos: el viaje sigue a su ritmo. El Tabulador te da el volante.")],
+    "frases_trayecto_volante": [tr("Tomas el volante. El piloto automático sigue puesto: las flechas conducen, el Tabulador lo quita, Intro dice cómo vas "
+                                   "y Escape abre el menú del viaje.")],
+    "frases_trayecto_suelta": [tr("Sueltas el volante y el vehículo sigue solo, como un viaje: quedan unos {tiempo}. Intro llega ya.")],
 }, cero=("pendiente_fuerza", "bache_cada_km", "bache_dano", "dano_choque", "suceso_cada_km", "cafe_precio", "comida_precio", "animo_mirador",
          "animo_descanso", "precio_gasoleo", "trafico_poco", "calor_sube", "piloto_respeta_s", "reductora_acel", "vent_aire", "vent_ambiente",
-         "ambiente_cerrado"))
+         "ambiente_cerrado", "trayecto_aviso_km", "trayecto_cerca_km", "trayecto_reserva_pct"))
 
 AJT = Ajustes("ajuste_trailer", {
     "trailer_precio": 32000, "tara": 16, "peso_max": 40, "empresa_pct": 50, "paga_km": 9, "paga_ton": 0.03,
@@ -113,7 +127,7 @@ TIPOS_CARGA = ("normal", "fragil", "refrigerada", "peligrosa")
 TIPOS_PARADA = ("descanso", "gasolinera", "bascula", "mirador", "venta")
 TIPOS_SUCESO = ("obras", "animal")
 FIRMES = ("asfalto", "tierra")
-CONDUCIR = ("preguntar", "siempre", "nunca")
+CONDUCIR = ("preguntar", "siempre", "viaje", "nunca")
 LARGOS = ("normal", "larga", "muy_larga")
 TRAFICOS = ("normal", "poco", "mucho", "sin")
 PESOS = ("realista", "suave", "no")
@@ -632,12 +646,16 @@ def opciones(si_no, lista_p, D):
     """Las opciones, en Movimiento y conducción (menus_opciones.py)."""
     conducir = D("carretera_conducir", cuando=lambda c: c["carretera_conducir"] != "nunca")
     return [lista_p("carretera_conducir", tr("Conducir las carreteras entre localidades"),
-                    {"preguntar": tr("preguntar en cada salida"), "siempre": tr("siempre"), "nunca": tr("nunca, se llega de un salto")},
+                    {"preguntar": tr("preguntar en cada salida"), "siempre": tr("siempre"), "viaje": tr("siempre como un viaje, sin conducir"),
+                     "nunca": tr("nunca, se llega de un salto")},
                     tr("Al tomar una salida de la localidad en un vehículo, la carretera se puede conducir de verdad: autovías de varios carriles, carreteras "
                        "nacionales, puertos de montaña, cerros y caminos de terracería, con tráfico, obras, animales, áreas de descanso, gasolineras para "
                        "tráileres, básculas, miradores y ventas. Arriba acelera, abajo frena, izquierda y derecha cambian de carril, el Tabulador pone el "
-                       "piloto automático y F1 lo explica todo. Con «preguntar en cada salida», que es lo de serie, eliges al salir si la conduces o llegas "
-                       "de un salto; con siempre, se conduce; con nunca, se llega de un salto, como antes. Cámbialo con las flechas izquierda y derecha.")),
+                       "piloto automático y F1 lo explica todo. También se puede hacer como un viaje en autobús o en taxi: el vehículo va solo, se oyen el "
+                       "motor y el camino, se dicen los kilómetros y el tiempo, pasan el tiempo y el combustible del trayecto, e Intro llega ya, con lo que "
+                       "cueste. Con «preguntar en cada salida», que es lo de serie, eliges al salir si la conduces, la haces como un viaje o llegas de un "
+                       "salto; con siempre, se conduce; con siempre como un viaje, va sola; con nunca, se llega de un salto, como antes. "
+                       "Cámbialo con las flechas izquierda y derecha.")),
             lista_p("carretera_largo", tr("Lo largas que son las carreteras"),
                     {"normal": tr("como en el mapa"), "larga": tr("largas, el doble"), "muy_larga": tr("muy largas, el triple")},
                     tr("Los kilómetros de cada carretera que conduces, y con ellos lo que se paga por un encargo de carga. Con «largas, el doble», que es "
