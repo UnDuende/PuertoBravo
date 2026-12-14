@@ -504,6 +504,16 @@
       ],
       "frases_base": [
         "La base de {banda}. Desde fuera se oye que hay gente dentro."
+      ],
+      "traslado_precio": 2000,
+      "traslado_dias": 7,
+      "traslado_resistencia_pct": 50,
+      "frases_traslado": [
+        "Recogéis la caja, las armas y los colchones y os mudáis a {barrio}. La puerta nueva todavía no aguanta como la vieja.",
+        "Una noche de furgonetas y cajas: la sede está ahora en {barrio}. En el barrio de antes ya no os ven."
+      ],
+      "frases_elegida": [
+        "La sede queda en {barrio}: la tienes en el GPS, en Lugares."
       ]
     }
   ],
@@ -11445,6 +11455,137 @@
     {
       "id": "contrabando",
       "precio": true
+    }
+  ],
+  "coaliciones_bandas": [
+    {
+      "id": "general",
+      "minimo_barrios": 6,
+      "barrios_tramo": 10,
+      "bandas_tramo": 3,
+      "prob_base": 25,
+      "prob_por_barrio": 3,
+      "prob_max": 85,
+      "raras_pct": 50,
+      "frecuentes_pct": 160,
+      "gran_bandas": 3,
+      "oleadas_gran": 1,
+      "llamada_extra": 4,
+      "sede_minimo_barrios": 8,
+      "sede_prob": 35,
+      "sede_fuerza_pct": 45,
+      "sede_enemigos": 2,
+      "frases_coalicion": [
+        "No es una banda: {bandas} se han aliado contra ti. Mandas en {barrios} barrios y eso les ha puesto de acuerdo. Es un asalto a gran escala: esta vez, al llamar a los tuyos, acuden más de los que suelen caber.",
+        "Una coalición: {bandas} van juntas a por lo tuyo. Con {barrios} barrios eres demasiado grande para ellas solas. Llama a tu gente: en un asalto así acuden más que de costumbre."
+      ],
+      "frases_llamada": [
+        "Es un asalto a gran escala: vienen también los que estaban con otras tareas."
+      ]
+    }
+  ],
+  "asociacion_bandas": [
+    {
+      "id": "general",
+      "inscripcion": 4000,
+      "cuota_mensual": 1200,
+      "cuota_anual": 12000,
+      "dias_mes": 30,
+      "dias_anio": 360,
+      "gracia_dias": 5,
+      "minimo_barrios": 1,
+      "fama_inscripcion": 3,
+      "respeto_inscripcion": 8,
+      "veto_dias": 30,
+      "congreso_cada": 7,
+      "congreso_hora": 21,
+      "congreso_horas": 3,
+      "congreso_dura": 2,
+      "faltas_subida": 2,
+      "subida_pct": 25,
+      "cuota_max_pct": 200,
+      "acuerdo_base": 45,
+      "acuerdo_respeto": 0.4,
+      "acuerdo_por_barrio": 1.5,
+      "acuerdo_fondo": 10,
+      "acuerdo_min": 5,
+      "acuerdo_max": 95,
+      "tregua_dias": 10,
+      "no_agresion_dias": 14,
+      "no_agresion_dificil": 15,
+      "reparto_dias": 21,
+      "reparto_dificil": 5,
+      "reparto_proteccion_pct": 20,
+      "romper_respeto": 20,
+      "romper_multa": 4000,
+      "romper_fama": 4,
+      "fondo_dias_mil": 10,
+      "fondo_retraso": 10,
+      "fondo_registro_pct": 50,
+      "escandalo_pct": 2,
+      "escandalo_busqueda": 2,
+      "escandalo_multa": 3000,
+      "escandalo_prestigio": 6,
+      "nombre": [
+        "La Mesa del Rompeolas"
+      ],
+      "lugares": [
+        "taberna_puerto"
+      ],
+      "aportes_fondo": [
+        "1000",
+        "3000",
+        "8000"
+      ],
+      "frases_entrada": [
+        "Por una puerta del fondo de {lugar} se baja a la trastienda: una mesa larga, humo, una silla para cada banda y un libro de actas. Aquí se reúne {asociacion}."
+      ],
+      "frases_inscripcion": [
+        "Firmas en el libro de {asociacion} y pagas {euros}. Desde hoy, {banda} se sienta a la mesa con las demás. La cuota está pagada hasta el {dia}."
+      ],
+      "frases_cuota": [
+        "{asociacion} cobra la cuota: {euros}. Pagada hasta el {dia}."
+      ],
+      "frases_impago": [
+        "{asociacion} te reclama la cuota, {euros}, y no hay con qué pagarla. Si no la pagas antes del {dia}, te echan."
+      ],
+      "frases_expulsion": [
+        "{asociacion} te ha echado por no pagar. Las demás bandas te respetan menos, y no te dejarán volver hasta el {dia}."
+      ],
+      "frases_baja": [
+        "Te das de baja de {asociacion}. Te despiden sin una palabra; los acuerdos que tenías se acaban."
+      ],
+      "frases_congreso_hoy": [
+        "Hoy a las {hora} hay congreso de {asociacion} en {lugar}."
+      ],
+      "frases_congreso": [
+        "Empieza el congreso. Los jefes de cada banda se sientan alrededor de la mesa y alguien cierra la puerta con llave. Se lee el acta del último y se abre el turno de propuestas.",
+        "Golpe de mazo: empieza el congreso. Nadie lleva armas a la vista, pero todo el mundo sabe quién las lleva. Turno de propuestas."
+      ],
+      "frases_acuerdo_si": [
+        "Votan a mano alzada y sale adelante: {acuerdo}, hasta el {dia}."
+      ],
+      "frases_acuerdo_no": [
+        "Se miran entre ellos y lo rechazan: {acuerdo} no sale. Otra vez será."
+      ],
+      "frases_escuchar": [
+        "Escuchas sin proponer nada. Se habla de precios, de un chivato y de quién debe qué a quién. Te ven en tu silla, y eso cuenta."
+      ],
+      "frases_sin_ti": [
+        "{asociacion} se ha reunido sin ti otra vez y ha acordado subirte la cuota: no ir también se paga."
+      ],
+      "frases_rompes": [
+        "Has roto el acuerdo de {asociacion}: {acuerdo}. Te multan con {euros}, y las demás bandas te miran de otra manera."
+      ],
+      "frases_fondo": [
+        "Dejas {euros} en el fondo común de {asociacion}. Hasta el {dia}, la policía mira un poco para otro lado."
+      ],
+      "frases_fondo_ayuda": [
+        "Alguien pagado por el fondo de la asociación retrasa la primera patrulla. Tienes unos segundos de más."
+      ],
+      "frases_escandalo": [
+        "Sale a la luz el fondo de sobornos de {asociacion}: la policía va a por las bandas que pagaban. Te buscan, te multan con {euros} y tu nombre sale en los periódicos."
+      ]
     }
   ]
 }

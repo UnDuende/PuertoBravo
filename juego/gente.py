@@ -124,7 +124,9 @@ def configurar(datos):
     ban = [dict(b, nombre=str(b["nombre"]).strip()) for b in datos.get("bandas", []) if isinstance(b, dict) and str(b.get("nombre", "")).strip()]
     BANDAS[:] = ban or [{"id": n, "nombre": n} for n in _BANDAS_SERIE]
     _epocas_bandas(datos, BANDAS)                           # las de New Calder son de 1929 (1.8.4)
+    _mapas_bandas(datos, BANDAS)                            # las de la ciudad de un mod, solo en ella
     EPOCA[0] = None
+    MAPA[0] = None
     TIPOS.clear()
     for t in datos.get("tipos_enemigo", []):
         if isinstance(t, dict) and t.get("id"):
@@ -179,6 +181,7 @@ def habla_de(ident):
 # ------------------------------------------------------------------------- bandas
 ACTUAL, TODAS = "actual", "todas"
 EPOCA = [None]              # la época de la localidad donde estás (None, la de hoy): la pone la partida al cambiar de localidad (epocas.py)
+MAPA = [None]               # la localidad donde estás: la pone la partida al cambiar de localidad (epocas.situar)
 
 
 def epoca_banda(b):
@@ -187,14 +190,53 @@ def epoca_banda(b):
     return (b or {}).get("_epoca")
 
 
-def nombres_bandas(epoca=ACTUAL):
+def mapas_banda(b):
+    """Las localidades donde opera una banda (sus datos o su nombre): un conjunto, o vacío si opera en todas."""
+    b = banda(b) if isinstance(b, str) else b
+    return (b or {}).get("_mapas") or frozenset()
+
+
+def activa_en(b, mapa):
+    """¿Opera esa banda en esa localidad? Las que no dicen nada, en todas."""
+    m = mapas_banda(b)
+    return not m or not mapa or mapa in m
+
+
+def nombres_bandas(epoca=ACTUAL, mapa=ACTUAL):
     """Las bandas de una época: por defecto, las de la época donde estás (en 1929, las de 1929; hoy, las de hoy). Con
-    TODAS, todas. Si en esa época no hay ninguna, las de hoy, para que nunca venga vacía si hay bandas."""
+    TODAS, todas. Si en esa época no hay ninguna, las de hoy, para que nunca venga vacía si hay bandas.
+
+    Y de esas, las que operan en una localidad (mapas_banda): por defecto, con la época de donde estás, las de la localidad
+    donde estás; con una época dada, en todas, salvo que se diga la localidad. Si allí no opera ninguna, todas las de la época."""
     if epoca == TODAS:
         return [b["nombre"] for b in BANDAS]
     e = EPOCA[0] if epoca == ACTUAL else (epoca or None)
-    return ([b["nombre"] for b in BANDAS if b.get("_epoca") == e] or [b["nombre"] for b in BANDAS if not b.get("_epoca")]
-            or [b["nombre"] for b in BANDAS])
+    de_epoca = ([b for b in BANDAS if b.get("_epoca") == e] or [b for b in BANDAS if not b.get("_epoca")] or list(BANDAS))
+    mid = (MAPA[0] if epoca == ACTUAL else None) if mapa == ACTUAL else mapa
+    aqui = [b for b in de_epoca if activa_en(b, mid)] if mid else de_epoca
+    return [b["nombre"] for b in (aqui or de_epoca)]
+
+
+def _mapas_bandas(datos, bandas):
+    """Dónde opera cada banda. Una banda de los datos de serie (Los Calaveras...) o que no manda en ningún barrio, en todas
+    las localidades. Una banda de un mod que solo manda en barrios de sus localidades (los de su ciudad), solo en ellas: sus
+    bases, sus asaltos y su gente por la calle no salen en Puerto Bravo. Con «mapas» en sus datos (ambito.py), solo en esas."""
+    donde = {}
+    for m in datos.get("mapas", []) or []:
+        if not isinstance(m, dict) or not m.get("id"):
+            continue
+        for b in m.get("barrios", []) or []:
+            if isinstance(b, dict) and str(b.get("banda") or "").strip():
+                donde.setdefault(str(b["banda"]).strip(), set()).add(str(m["id"]))
+    serie = set(_BANDAS_SERIE)
+    for b in bandas:
+        propios = b.get("mapas")
+        if isinstance(propios, (list, tuple)) and propios:
+            b["_mapas"] = frozenset(str(x) for x in propios)
+        elif b["nombre"] in serie or b.get("id") in serie:
+            b["_mapas"] = frozenset()
+        else:
+            b["_mapas"] = frozenset(donde.get(b["nombre"]) or ())
 
 
 def _epocas_bandas(datos, bandas):

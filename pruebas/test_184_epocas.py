@@ -87,11 +87,12 @@ def test_las_familias_de_1929_son_de_1929(robot):
     hoy = gente.nombres_bandas(None)
     antes = gente.nombres_bandas(1929)
     assert hoy and not set(hoy) & set(antes) and set(antes) == {"Familia Varrone", "Familia Scarano", "Los de Kinnane"}
-    assert set(gente.nombres_bandas()) == set(hoy)               # en el presente, las de hoy
+    aqui = {n for n in hoy if gente.activa_en(n, "puerto_bravo")}       # las de hoy que operan en Puerto Bravo (no las de Rocaviva)
+    assert set(gente.nombres_bandas()) == aqui                   # en el presente, las de hoy
     _a_new_calder(p)
     assert set(gente.nombres_bandas()) == set(antes)             # en 1929, las de 1929
     _a_puerto_bravo(p)
-    assert set(gente.nombres_bandas()) == set(hoy)
+    assert set(gente.nombres_bandas()) == aqui
 
 
 def test_la_guerra_de_bandas_reparte_cada_barrio_entre_las_de_su_epoca(robot):
@@ -117,6 +118,9 @@ def test_la_reconquista_solo_mira_los_barrios_de_la_epoca_de_la_banda(robot):
     p.j.territorios += [uno_hoy, uno_1929]
     for banda in gente.nombres_bandas(gente.TODAS):
         m, b, _ = p.rec_elegir_objetivo(banda, azar=random.Random(3))
+        if not (gente.activa_en(banda, "puerto_bravo") or gente.activa_en(banda, "new_calder")):
+            assert b is None                                     # una banda de Rocaviva solo va a por barrios de Rocaviva
+            continue
         assert m is not None and m.epoca == gente.epoca_banda(banda)
         assert b["id"] == (uno_1929 if gente.epoca_banda(banda) == 1929 else uno_hoy)
 

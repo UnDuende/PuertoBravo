@@ -3,7 +3,7 @@ from .i18n import tr
 from . import genero, reparto
 from .menus import EntradaTexto, Menu, Opcion
 from .trabajos import NOMBRE_TRABAJO
-from . import vida_honrada
+from . import universidad, vida_honrada
 from .vida import HAB_NOMBRE, MAX_NIVEL, MAX_NOMBRE, PUNTOS, RANGOS, VENTAJAS, limpiar_nombre, personaje_propio
 
 DONDE = {"taxi": tr("un taxi"), "ambulancia": tr("una ambulancia"), "autobus": tr("un autobús"), "vigilante": tr("un coche patrulla"), "camion": tr("un camión"),
@@ -270,6 +270,7 @@ def academia(p, l):
         ops.append(Opcion(lambda: tr('Curso de recuperación de puntos del carné: {int} euros y cuatro horas.').format(int=(int(R.aj('precio_carne')))) + p.carne_txt(), p.recuperar_carne,
                           ayuda=tr('Devuelve {int} puntos, hasta el tope de {int2}. Si te lo han retirado, con el curso vuelves a tenerlo.').format(int=(int(R.aj('puntos_curso'))), int2=(int(R.aj('puntos_carne'))))))
     ops += p.sis.carnes.opciones_academia(l)                     # el carné de moto, el de coche y la licencia de armas (carnes.py, 1.8.6)
+    ops += universidad.opciones_academia(p, l, Opcion)          # las carreras son en la universidad, no aquí
     if p.datos.get("titulos"):
         from . import menus_honrado as mh
         ops.append(Opcion(lambda: tr("Estudios con título. ") + mh.estudios_txt(p), lambda: mh.menu_estudios(p, l),

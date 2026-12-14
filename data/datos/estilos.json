@@ -322,6 +322,12 @@
           "valor": 0.7,
           "ventaja": false,
           "frase": "Con código, apretar a la gente corriente apenas deja nada."
+        },
+        {
+          "clave": "asociacion_acuerdos",
+          "valor": 15,
+          "ventaja": true,
+          "frase": "En la asociación de bandas te creen: una banda con código cumple su palabra, y tus propuestas salen más."
         }
       ]
     },
@@ -351,6 +357,12 @@
           "valor": 1.2,
           "ventaja": true,
           "frase": "Cobrar es lo vuestro: hay quien se encarga de cada zona."
+        },
+        {
+          "clave": "asociacion_cuota",
+          "valor": 0.85,
+          "ventaja": true,
+          "frase": "A la asociación de bandas le conviene tu orden: te cobra menos cuota."
         }
       ]
     },
@@ -411,6 +423,12 @@
           "clave": "golpe_botin",
           "valor": 0.85,
           "ventaja": false
+        },
+        {
+          "clave": "asociacion_escandalo",
+          "valor": 0.6,
+          "ventaja": true,
+          "frase": "Sabes mover dinero sin dejar rastro: el fondo de la asociación para la policía sale a la luz menos."
         }
       ]
     },
@@ -455,6 +473,18 @@
           "clave": "proteccion_dinero",
           "valor": 0.9,
           "ventaja": false
+        },
+        {
+          "clave": "asociacion_cuota",
+          "valor": 1.3,
+          "ventaja": false,
+          "frase": "La asociación de bandas desconfía de quien da un golpe y desaparece: te cobra más cuota."
+        },
+        {
+          "clave": "asociacion_acuerdos",
+          "valor": -10,
+          "ventaja": false,
+          "frase": "En los congresos de la asociación nadie se fía de vosotros: tus propuestas salen menos."
         }
       ]
     },
@@ -656,6 +686,12 @@
           "clave": "topo_sospecha",
           "valor": 1.5,
           "ventaja": false
+        },
+        {
+          "clave": "asociacion_escandalo",
+          "valor": 1.5,
+          "ventaja": false,
+          "frase": "Tu unidad de anticorrupción tira de los hilos del dinero: si pagas al fondo de una asociación de bandas, sale a la luz antes."
         }
       ]
     },

@@ -464,7 +464,7 @@
         "sl_universidad"
       ],
       "frases_entrar": [
-        "Cruzas el patio de la Universidad de San Lucero entre estudiantes con carpetas, bicicletas y prisas. En el tablón, horarios, pisos compartidos y una fiesta el viernes."
+        "Llegas a {lugar}. Cruzas el patio entre estudiantes con carpetas, bicicletas y prisas. En el tablón, horarios, pisos compartidos y una fiesta el viernes."
       ],
       "frases_cerrada": [
         "La universidad está cerrada a estas horas. Abre a las {abre}."

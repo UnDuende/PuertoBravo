@@ -1505,7 +1505,7 @@ class Honrado:
             if banda:
                 return banda
         mapa = self.mapas.get(l.mapa) if l is not None else None
-        nombres = G.nombres_bandas(getattr(mapa, "epoca", None) or None) if mapa is not None else G.nombres_bandas()      # las de la época del negocio (1.8.4)
+        nombres = G.nombres_bandas(getattr(mapa, "epoca", None) or None, mapa.id) if mapa is not None else G.nombres_bandas()      # las de la época y la localidad del negocio
         return random.Random(f"{self.j.semilla}-extorsion").choice(nombres) if nombres else tr("una banda")
 
     def _hon_extorsion_dano(self, negocios, banda, frase="frases_extorsion_dano"):

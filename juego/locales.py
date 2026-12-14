@@ -541,7 +541,7 @@ def _represalia(p, l, e, rng):
             perder(p, l, e, "frases_denuncia_pierdes")
     elif que == "banda":
         mapa = p.mapas.get(l.mapa)                               # las de la época del local (1.8.4)
-        bandas = [b for b in gente.nombres_bandas(getattr(mapa, "epoca", None) or None) if b != p.j.banda_nombre] or [tr("una banda")]
+        bandas = [b for b in gente.nombres_bandas(getattr(mapa, "epoca", None) or None, getattr(mapa, "id", None)) if b != p.j.banda_nombre] or [tr("una banda")]
         banda = rng.choice(bandas)
         e["amenaza"] = {"banda": banda, "dia": p.dia + AJ.entero("banda_dias")}
         p.son("amenaza_barrio", cat="interfaz")

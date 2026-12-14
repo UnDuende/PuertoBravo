@@ -19,7 +19,7 @@ from . import opciones_propias      # las opciones de juego propias de cada part
 from . import suenos_noche, tiempo_real, voluntad      # los sueños al dormir, el tiempo real y las sustancias que quitan la voluntad
 from . import marli      # Marli, la curandera de Fuentefría, y su historia
 from . import vida_honrada      # la Oficina de Empleo, las licitaciones, lo que se oye trabajando y el puesto del mercado
-from . import vida_civica, estilos, gestion_locales      # los rescates graves, los juicios orales y el informante del periódico; los estilos de juego
+from . import vida_civica, estilos, gestion_locales, coaliciones, asociacion_bandas      # los rescates graves, los juicios orales y el informante del periódico; los estilos de juego
 from .config import OPCIONES
 from .menus import Menu, Opcion
 
@@ -1677,7 +1677,9 @@ def opciones(app, abrir=True, construir=False):
             *arsenal_red.opciones(si_no),                 # en un servidor: el taller de la banda de jugadores y los golpes grandes (issue 171)
             *golpes_red.opciones(lista_p),
             *ascensos.opciones(lista_p),
-            *sedes_banda.opciones(lista_p),
+            *sedes_banda.opciones(lista_p, D),
+            *coaliciones.opciones(lista_p, si_no, D),       # las bandas que se alían contra ti cuantos más barrios tienes
+            *asociacion_bandas.opciones(lista_p, si_no, D),  # la asociación de bandas: cuota, congresos, acuerdos y el fondo para la policía
             *banda_negocios.opciones(lista_p),
             *banda_viva.opciones(lista_p, si_no),         # una banda viva y sus tareas nuevas (issue 139)
             *banda_encargos.opciones(lista_p, si_no),     # mandar a los tuyos a un encargo por su cuenta

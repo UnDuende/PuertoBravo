@@ -8,7 +8,7 @@
 """
 from .i18n import tr
 from .formato import euros
-from . import robo_vehiculos
+from . import coaliciones, robo_vehiculos
 import random
 
 import pygame
@@ -334,10 +334,12 @@ def llamar(p):
     de_baja = sum(1 for f in fichas if f.get("baja", 0) >= p.dia and f["id"] not in aqui)      # los heridos en un golpe no acuden hasta curarse
     from . import banda_propia as BP
     # acuden primero los que tienen la tarea de acompañarte y los de más rango; los que vigilan, defienden o cobran siguen a lo suyo
-    libres = [f for f in fichas if f["id"] not in aqui and f.get("baja", 0) < p.dia and p.bp_tarea(f)[0] in ("", "acompanar", "escoltar")]
-    libres.sort(key=lambda f: (p.bp_tarea(f)[0] not in ("acompanar", "escoltar"), -BP.rango_de(f)["nivel"], -int(f.get("lealtad", 0))))
-    ocupados = sum(1 for f in fichas if f["id"] not in aqui and f.get("baja", 0) < p.dia and p.bp_tarea(f)[0] not in ("", "acompanar", "escoltar"))
-    hueco = max(0, BP.AJ.entero("acompanan_max") - len(presentes))
+    extra = p.sis.coaliciones.llamada_extra()                   # un asalto a gran escala: acuden más, también los ocupados (coaliciones.py)
+    libres = [f for f in fichas if f["id"] not in aqui and f.get("baja", 0) < p.dia and (extra or p.bp_tarea(f)[0] in ("", "acompanar", "escoltar"))
+              and not (extra and f.get("detenido"))]
+    libres.sort(key=lambda f: (p.bp_tarea(f)[0] not in ("", "acompanar", "escoltar"), p.bp_tarea(f)[0] not in ("acompanar", "escoltar"), -BP.rango_de(f)["nivel"], -int(f.get("lealtad", 0))))
+    ocupados = sum(1 for f in fichas if f["id"] not in aqui and f.get("baja", 0) < p.dia and p.bp_tarea(f)[0] not in ("", "acompanar", "escoltar")) if not extra else 0
+    hueco = max(0, BP.AJ.entero("acompanan_max") + extra - len(presentes))
     faltan = min(hueco, len(libres))
     if faltan <= 0:
         if libres and not hueco:
@@ -355,6 +357,8 @@ def llamar(p):
     p.son("notificacion", cat="interfaz", vol=0.5)
     resto = len(libres) - faltan
     comenta = p.vp_comentario("banda", libres[0]["n"])           # lo primero que ven es tu aspecto nuevo (vida_protagonista.py)
+    if extra:
+        comenta = (coaliciones.AJ.frase("frases_llamada") + " " + comenta).strip()
     return faltan, (comenta + " " if comenta else "") + tr('{v} {faltan} de {banda_nombre} y se {v2} a tu lado.').format(v=(tr('Llega') if faltan == 1 else tr('Llegan')), faltan=(faltan), banda_nombre=(j.banda_nombre), v2=(tr('pone') if faltan == 1 else tr('ponen'))) \
         + (tr(' Los otros {n} se quedan esperando: más a la vez no caben en la calle.').format(n=resto) if resto else "") \
         + (tr(' Otros {n} siguen con sus tareas.').format(n=ocupados) if ocupados else "")

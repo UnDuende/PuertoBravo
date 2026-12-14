@@ -124,6 +124,14 @@ def mapa_presente(p):
     return p.mapas.get("puerto_bravo") or next((m for m in p.mapas.values() if epoca_mapa(p, m) is None and m.tipo != "mar"), p.mundo)
 
 
+def mapa_de_barrio(p, bid, preferido=None):
+    """La localidad (Mundo) de un barrio por su id, mirando antes la preferida (la de donde estás); None si no se encuentra."""
+    mapas = list((getattr(p, "mapas", None) or {}).values())
+    if preferido is not None:
+        mapas = [preferido] + [m for m in mapas if m is not preferido]
+    return next((m for m in mapas if any(b.get("id") == bid for b in getattr(m, "barrios", []) or [])), None)
+
+
 def epoca_barrio(p, bid):
     """La época del barrio (por su id): la de su localidad. None si es de hoy o no se encuentra."""
     for m in p.mapas.values():
@@ -353,6 +361,7 @@ def situar(p):
     m = getattr(p, "mundo", None)
     ambito.situar(getattr(m, "id", None), actual(p), getattr(m, "perfil", None))      # puede reconfigurar los módulos
     gente.EPOCA[0] = actual(p)
+    gente.MAPA[0] = getattr(m, "id", None)
 
 
 def al_cambiar_mapa(p, antes_id):

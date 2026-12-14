@@ -29,9 +29,10 @@ from . import contenido
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
-from . import banda_propia as BP, gente as G, menus_banda, mudanza
+from . import banda_propia as BP, coaliciones, epocas, gente as G, menus_banda, mudanza
 from .gente import BANDAS
 from .mundo import Lugar
+from .formato import euros
 from .menus import Menu, Menu as _M, Opcion
 
 PREFIJO = "sede_banda_"
@@ -44,6 +45,7 @@ AJ = Ajustes("sedes_mapa", {
     "asalto_resistencia": 30, "asalto_cerca": 200, "asalto_enemigos": 4, "libro": 40, "plazas_local": 8,
     "entrenan": 3, "entreno_meritos": 1, "recluta_mas_pct": 100, "escondite_estrellas": 3,
     "registro_pct": 1, "registro_por_arma": 0.1, "registro_max_armas": 4, "registro_droga": 2, "registro_armas_pct": 50, "registro_multa": 2500,
+    "traslado_precio": 2000, "traslado_dias": 7, "traslado_resistencia_pct": 50,
 }, {
     "frases_entras": [tr("La sede de {banda}: {tipo}. Te saludan los que están.")],
     "frases_asalto_aviso": [tr("Te llega un chivatazo: {rival} va a asaltar tu sede de {barrio} hoy a las {hora}.")],
@@ -61,10 +63,14 @@ AJ = Ajustes("sedes_mapa", {
     "frases_uso_entrenamiento": [tr("En la sede de {barrio}, los tuyos entrenan: {n} ganan méritos.")],
     "frases_escondite": [tr("Te metes en la sede de {barrio} y echas el cierre. La policía pasa de largo: ya no te buscan.")],
     "frases_base": [tr("La base de {banda}. Desde fuera se oye que hay gente dentro.")],
-}, cero=("vigilante", "fiesta_policia_pct", "fiesta_multa", "cumple_olvido", "asalto_raros", "asalto_normales", "asalto_frecuentes", "asalto_caja_pct",
+    "frases_traslado": [tr("Recogéis la caja, las armas y los colchones y os mudáis a {barrio}. La puerta nueva todavía no aguanta como la vieja."),
+                        tr("Una noche de furgonetas y cajas: la sede está ahora en {barrio}. En el barrio de antes ya no os ven.")],
+    "frases_elegida": [tr("La sede queda en {barrio}: la tienes en el GPS, en Lugares.")],
+}, cero=("traslado_precio", "traslado_dias", "traslado_resistencia_pct", "vigilante", "fiesta_policia_pct", "fiesta_multa", "cumple_olvido", "asalto_raros", "asalto_normales", "asalto_frecuentes", "asalto_caja_pct",
          "asalto_armas_pct", "asalto_resistencia", "registro_pct", "registro_por_arma", "registro_max_armas", "registro_droga", "registro_armas_pct", "registro_multa"))
 
 USOS = ("ninguno", "entrenamiento", "reclutamiento", "escondite")
+BARRIO_MODOS = ("elegir", "trasladar", "auto")
 
 
 def nombre_uso(u):
@@ -140,7 +146,8 @@ class Sedes(Subsistema):
         cuenta = {b: sum(1 for x in self.lista() if x.get("barrio") == b) for b in terr}
         barrio = min(terr, key=lambda b: cuenta.get(b, 0))
         uid = max([int(x.get("uid", 0)) for x in self.lista()] + [0]) + 1
-        self.lista().append({"uid": uid, "tipo": s["id"], "mapa": getattr(p.mundo, "id", ""), "barrio": barrio, "xy": None,
+        mapa = epocas.mapa_de_barrio(p, barrio, getattr(p, "mundo", None)) if barrio else None      # la localidad de ese barrio, no la de donde estás
+        self.lista().append({"uid": uid, "tipo": s["id"], "mapa": getattr(mapa or p.mundo, "id", ""), "barrio": barrio, "xy": None,
                              "resistencia": AJ.entero("resistencia")})
         bp["sede"] = max(self.lista(), key=lambda x: int(self.def_tipo(x["tipo"]).get("plazas", 0)))["tipo"]
         self.colocar(forzar=True)
@@ -182,9 +189,10 @@ class Sedes(Subsistema):
         if getattr(m, "tipo", "") == "ciudad":
             libres = [x for x in getattr(m, "barrios", []) if x["id"] not in p.j.territorios]
             for b in BANDAS:
-                suyos = [x for x in libres if (p.banda_de_barrio(x) if hasattr(p, "banda_de_barrio") else x.get("banda")) == b["nombre"]]
-                barrios = suyos or libres                        # su barrio; si no tiene, uno que no sea tuyo, siempre el mismo
-                if barrios:
+                if not G.activa_en(b, m.id):
+                    continue                                     # una banda de la ciudad de un mod no tiene base aquí
+                barrios = [x for x in libres if (p.banda_de_barrio(x) if hasattr(p, "banda_de_barrio") else x.get("banda")) == b["nombre"]]
+                if barrios:                                      # solo donde manda: en uno de sus barrios, siempre el mismo
                     bx = random.Random(f"base:{getattr(p.j, 'semilla', 0)}:{b['nombre']}").choice(barrios)
                     lid = PREFIJO_BASE + str(b["id"]).lower().replace(" ", "_")
                     out[lid] = (m.id, {"id": lid, "nombre": tr("La base de {banda}").format(banda=b["nombre"]), "tipo": "base_rival", "desc": tr("Una banda rival se reúne aquí."),
@@ -224,6 +232,10 @@ class Sedes(Subsistema):
             d = dict(dl)
             d["xy"] = list(xy_guardado.get(lid) or [ancla.x, ancla.y])
             lugar = Lugar(d, m)
+            if xy_guardado.get(lid) and barrio and _barrio(m, lugar) != barrio:      # trasladada, o una base que estaba donde su banda no manda
+                xy_guardado.pop(lid, None)
+                d["xy"] = [ancla.x, ancla.y]
+                lugar = Lugar(d, m)
             if not xy_guardado.get(lid):
                 mudanza._situar(lugar, ancla, m)
                 xy_guardado[lid] = [round(lugar.x, 2), round(lugar.y, 2)]
@@ -244,6 +256,99 @@ class Sedes(Subsistema):
     def sede_de_lugar(self, l):
         uid = l.d.get("sede") if l is not None else None
         return next((x for x in self.lista() if x.get("uid") == uid or (x.get("lugar") and x.get("lugar") == getattr(l, "id", None))), None)
+
+    # ------------------------------------------------------------------ en qué barrio está cada sede: elegirlo y trasladarla
+    def modo_barrio(self):
+        """La opción «sedes_barrio»: elegir (al comprar eliges el barrio, y se puede trasladar), trasladar o auto."""
+        try:
+            v = self.p.cfg["sedes_barrio"]
+        except (KeyError, TypeError, AttributeError):
+            v = "elegir"
+        return v if v in BARRIO_MODOS else "elegir"
+
+    def barrios_tuyos(self):
+        """[(localidad, barrio)] de tus barrios, primero los de la localidad donde estás."""
+        p = self.p
+        out = []
+        for bid in p.j.territorios:
+            m = epocas.mapa_de_barrio(p, bid, getattr(p, "mundo", None))
+            b = next((y for y in getattr(m, "barrios", []) or [] if y.get("id") == bid), None) if m is not None else None
+            if b is not None and getattr(m, "tipo", "") != "mar":
+                out.append((m, b))
+        aqui = getattr(getattr(p, "mundo", None), "id", None)
+        return sorted(out, key=lambda mb: mb[0].id != aqui)
+
+    def motivo_traslado(self, x):
+        """Por qué no se puede trasladar esa sede ahora, o vacío si se puede."""
+        p = self.p
+        if self.modo_barrio() == "auto":
+            return tr("Con la opción de las sedes en el barrio que elige el juego, no se trasladan.")
+        if x.get("lugar"):
+            return tr("Es un local tuyo: la sede está en él.")
+        if not [mb for mb in self.barrios_tuyos() if mb[1]["id"] != x.get("barrio")]:
+            return tr("No tienes otro barrio adonde llevarla.")
+        hasta = int(x.get("trasladada", -999)) + AJ.entero("traslado_dias")
+        if p.dia < hasta:
+            return tr("La trasladasteis hace poco: los tuyos no quieren otra mudanza hasta el {dia}.").format(dia=p.fecha_txt(hasta))
+        return ""
+
+    def mover(self, x, m, b):
+        """La sede pasa a ese barrio: se quita del mapa y se vuelve a poner allí, junto a algún sitio del barrio."""
+        p = self.p
+        x["mapa"], x["barrio"] = m.id, b["id"]
+        lid = PREFIJO + str(x["uid"])
+        self.j.sedes.xy.pop(lid, None)
+        for mm in (getattr(p, "mapas", None) or {}).values():
+            for dic in (mm.lugares, getattr(mm, "lugares_todos", {})):
+                dic.pop(lid, None)
+        p.lugares.pop(lid, None)
+        self.colocar(forzar=True)
+
+    def menu_barrio(self, x, precio=0, titulo=None, intro=None):
+        """Elegir el barrio de una sede: al comprarla, gratis; después, un traslado que cuesta y deja la puerta sin parte de sus refuerzos."""
+        p = self.p
+        app = p.app
+
+        def ir(m, b):
+            def f():
+                if precio and not p.pagar(precio):
+                    return
+                if precio:
+                    x["resistencia"] = int(int(x.get("resistencia", 0)) * AJ("traslado_resistencia_pct") / 100)
+                    x["trasladada"] = p.dia
+                self.mover(x, m, b)
+                app.cerrar(mm)
+                p.son("sede_puerta", cat="interfaz")
+                nombre = self.nombre_barrio(x) + (tr(", en {ciudad}").format(ciudad=m.nombre) if m.id != getattr(p.mundo, "id", None) else "")
+                self.apuntar(tr("la sede pasa a {barrio}").format(barrio=nombre))
+                p.decir(AJ.frase("frases_traslado" if precio else "frases_elegida", barrio=nombre), True)
+            return f
+        ops = []
+        for m, b in self.barrios_tuyos():
+            if b["id"] == x.get("barrio") and m.id == x.get("mapa"):
+                continue
+            hay = sum(1 for y in self.lista() if y.get("barrio") == b["id"] and y is not x)
+            lealtad = p.rec_barrio(b["id"])["lealtad"] if hasattr(p, "rec_barrio") else None
+            partes = [b["nombre"] + (tr(", en {ciudad}").format(ciudad=m.nombre) if m.id != getattr(p.mundo, "id", None) else "")]
+            partes.append(tr("ya hay {n} sedes vuestras").format(n=hay) if hay > 1 else tr("ya hay otra sede vuestra") if hay == 1 else tr("sin sede vuestra"))
+            if lealtad is not None:
+                partes.append(tr("lealtad del barrio {n} de 100").format(n=int(lealtad)))
+            ops.append(Opcion(". ".join(partes), ir(m, b), callado=True,
+                              ayuda=tr("La sede pasa a este barrio, junto a alguno de sus sitios, con su caja, su armero y su puerta. Los tuyos que vigilen "
+                                       "este barrio la vigilan. Un barrio con más lealtad avisa antes de lo que se prepara.")))
+        ops.append(Opcion(tr("Dejarla donde está") if not precio else tr("Volver"), lambda: app.cerrar(mm), ayuda=tr("No cambias nada. También sirve Escape.")))
+        mm = Menu(app, titulo or tr("Trasladar la sede: {euros}").format(euros=euros(precio)), ops, intro=intro)
+        app.abrir(mm)
+        return mm
+
+    def tras_comprar(self, antes=""):
+        """menus_banda: recién comprada una sede, con la opción de elegir, se pregunta en cuál de tus barrios la ponéis."""
+        lista = self.lista()
+        if not self.activo() or self.modo_barrio() != "elegir" or not lista or lista[-1].get("lugar") or len(self.barrios_tuyos()) < 2:
+            return None
+        x = lista[-1]
+        return self.menu_barrio(x, 0, tr("¿En cuál de tus barrios ponéis la sede nueva?"),
+                                intro=((antes + " ") if antes else "") + tr("Elige en cuál de tus barrios la ponéis, o déjala donde está, en {barrio}.").format(barrio=self.nombre_barrio(x)))
 
     # ------------------------------------------------------------------ un local tuyo como sede (foro, mensaje 1021)
     def puede_ser_sede(self, l):
@@ -313,15 +418,21 @@ class Sedes(Subsistema):
         prob = {"raros": AJ("asalto_raros"), "normales": AJ("asalto_normales"), "frecuentes": AJ("asalto_frecuentes")}.get(modo, 0)
         if st.asalto or not prob or random.random() * 100 >= prob:
             return
-        rivales = [b["nombre"] for b in BANDAS if b["nombre"] != p.j.banda_nombre]
+        x = random.choice(self.lista())
+        m = self._mapa(x.get("mapa"))
+        rivales = [n for n in G.nombres_bandas(getattr(m, "epoca", None) or None, x.get("mapa"))      # las que operan allí y no tienen un acuerdo contigo
+                   if n != p.j.banda_nombre and not p.sis.asociacion.protegido_de(n)]
         if not rivales:
             return
-        x = random.choice(self.lista())
         hora = random.randint(20, 23)
-        st.asalto = {"uid": x["uid"], "rival": random.choice(rivales), "minuto": dia * 1440 + hora * 60}
+        bandas = p.sis.coaliciones.contra_sede(random.choice(rivales), rivales)      # con muchos barrios, a veces varias a la vez (coaliciones.py)
+        st.asalto = {"uid": x["uid"], "rival": coaliciones.nombres_y(bandas), "n": len(bandas), "minuto": dia * 1440 + hora * 60}
         p.son("notificacion", cat="interfaz", vol=0.6)
         p.decir(AJ.frase("frases_asalto_aviso", rival=st.asalto["rival"], barrio=self.nombre_barrio(x), hora=hora))
-        vigilado = p.sis.banda_tareas.aviso_asalto(st.asalto["rival"])   # uno de los tuyos los sigue: lo sabíais y reforzáis la puerta (issue 139)
+        aviso = p.sis.coaliciones.aviso(bandas)
+        if aviso:
+            p.decir(aviso)
+        vigilado = p.sis.banda_tareas.aviso_asalto(bandas[0])   # uno de los tuyos los sigue: lo sabíais y reforzáis la puerta (issue 139)
         if vigilado:
             x["resistencia"] = min(AJ.entero("resistencia_max"), int(x.get("resistencia", 0)) + AJ.entero("refuerzo"))
             p.decir(vigilado)
@@ -356,6 +467,7 @@ class Sedes(Subsistema):
             return
         prob = AJ("registro_pct") * {"raros": 1.0, "normales": 1.5, "frecuentes": 2.0}.get(modo, 1.0)
         prob += min(AJ("registro_max_armas"), p.sis.arsenal.total() * AJ("registro_por_arma")) + (AJ("registro_droga") if st.droga_caja else 0)
+        prob *= p.sis.asociacion.factor_registro()               # el fondo de la asociación de bandas para la policía
         if random.random() * 100 >= prob:
             return
         x = random.choice(self.lista())
@@ -394,16 +506,17 @@ class Sedes(Subsistema):
             from math import hypot
             px, py = p.pos()
             cerca = hypot(l.x - px, l.y - py) <= AJ("asalto_cerca")
+        bandas = int(a.get("n", 1) or 1)
         if cerca and not p.mision and not getattr(p, "trabajo", None):
-            n = AJ.entero("asalto_enemigos") + random.randint(0, 2)
-            m = {"id": "defender_sede", "titulo": tr("Defender tu sede de {b}").format(b=self.nombre_barrio(x)), "lugar": lid,
+            n = AJ.entero("asalto_enemigos") + random.randint(0, 2) + p.sis.coaliciones.enemigos_sede(bandas)
+            m = {"id": "defender_sede", "coalicion": bandas, "titulo": tr("Defender tu sede de {b}").format(b=self.nombre_barrio(x)), "lugar": lid,
                  "pasos": [{"tipo": "eliminar", "lugar": lid, "ya": True, "texto": AJ.frase("frases_asalto_defiende", rival=a["rival"], barrio=self.nombre_barrio(x)),
                             "enemigos": [G.grupo("pandillero", n, tipo=tr("De {b}").format(b=a["rival"]), arma="pistola", salud=75)]}], "recompensa": {"dinero": 0}}
             m["al_completar"] = lambda: p.decir(AJ.frase("frases_asalto_aguanta", rival=a["rival"], barrio=self.nombre_barrio(x)))
             p._empezar_repetible(m)
             return
         defensa = int(x.get("resistencia", 0)) + self._vigilantes(x) * AJ("vigilante")
-        if defensa + random.randint(0, 40) >= AJ("asalto_fuerza"):
+        if defensa + random.randint(0, 40) >= AJ("asalto_fuerza") * p.sis.coaliciones.fuerza_sede(bandas):
             x["resistencia"] = max(0, int(x.get("resistencia", 0)) - AJ.entero("asalto_resistencia") // 2)
             p.decir(AJ.frase("frases_asalto_aguanta", rival=a["rival"], barrio=self.nombre_barrio(x)))
             return
@@ -549,6 +662,12 @@ class Sedes(Subsistema):
                                 lambda: (setattr(st, "droga_caja", not st.droga_caja), hablar(tr("A la caja de la banda.") if st.droga_caja else tr("A tu bolsillo, como siempre."))), ayuda=tr("Lo que traen a la sede los que venden para la banda. Intro para elegir a qué se dedican.")))
             lista += p.sis.arsenal.opciones_banda(Opcion)
             lista.append(Opcion(tr("Reforzar la puerta: {e} euros").format(e=AJ.entero("refuerzo_precio")), reforzar, ayuda=tr("Pagas para reforzar la puerta de la sede: los asaltos lo tienen más difícil.")))
+            if self.modo_barrio() != "auto" and not x.get("lugar"):
+                motivo = self.motivo_traslado(x)
+                lista.append(Opcion(tr("Trasladar la sede a otro de tus barrios: {euros}").format(euros=euros(AJ.entero("traslado_precio"))) + (". " + motivo if motivo else ""),
+                                    (lambda: self.menu_barrio(x, AJ.entero("traslado_precio"))) if not motivo else (lambda: hablar(motivo)),
+                                    ayuda=tr("Eliges a cuál de tus barrios os mudáis, con la caja y el armero. La puerta nueva conserva solo parte de sus refuerzos "
+                                             "y no se puede volver a trasladar hasta pasados unos días.")))
             lista += p.sis.banda_viva.opciones_sede(hablar)            # cenar, el fútbol o una noche de discoteca juntos (issue 139)
             lista.append(Opcion(tr("Dar una fiesta a los tuyos: {e} euros por cabeza").format(e=AJ.entero("fiesta_precio")), fiesta,
                                 ayuda=tr("Todos ganan lealtad. Pasan unas horas y, a veces, la música trae a la policía. Una cada semana.")))
@@ -568,7 +687,7 @@ def _barrio(m, l):
         return None
 
 
-def opciones(lista_p):
+def opciones(lista_p, D=None):
     return [
         lista_p("sedes_mapa", tr("Las sedes de tu banda"),
                 {"mapa": tr("en el mapa, varias"), "antes": tr("como antes, solo un nombre")},
@@ -576,6 +695,13 @@ def opciones(lista_p):
                    "varias: sus plazas se suman. Dentro están la caja con su libro, el armero, pasar lista, reforzar la puerta, las fiestas y los cumpleaños de los "
                    "tuyos. Un negocio tuyo o un edificio que hayas construido también puede ser sede, desde su menú. Cada banda rival tiene su base en uno de sus "
                    "barrios. Con como antes, la sede es un nombre y solo se tiene una.")),
+        lista_p("sedes_barrio", tr("En qué barrio está cada sede"),
+                {"elegir": tr("lo eliges tú, y se puede trasladar"), "trasladar": tr("lo elige el juego, y se puede trasladar"), "auto": tr("lo elige el juego, y ahí se queda")},
+                tr("Con lo eliges tú, que es lo de serie, al comprar una sede se pregunta en cuál de tus barrios la ponéis, y desde dentro de la sede se puede "
+                   "trasladar a otro de tus barrios, también de otra localidad: cuesta dinero, la puerta nueva conserva solo parte de sus refuerzos y no se "
+                   "puede volver a trasladar hasta pasados unos días (cuánto, en los datos). Con lo elige el juego, la sede va al barrio que tenga menos, "
+                   "pero se puede trasladar igual. Con ahí se queda, como antes: ni se elige ni se traslada."),
+                depende=D("sedes_mapa", cuando=lambda c: c["sedes_mapa"] == "mapa") if D else None),
         lista_p("asaltos_sede", tr("Asaltos a tus sedes"),
                 {"raros": tr("raros"), "normales": tr("normales"), "frecuentes": tr("frecuentes"), "no": tr("no")},
                 tr("Una banda rival puede ir a por una de tus sedes, por la caja y las armas, y la policía puede registrarla y llevarse armas con una multa. Del asalto se avisa antes; si estás cerca a esa hora, la defiendes tú; si no, la "

@@ -216,7 +216,7 @@ class Reconquista:
 
     def rec_nombres(self):
         """Las bandas que cuentan: las de la comarca y, si ha llegado alguna, las forasteras."""
-        nativas = G.nombres_bandas()
+        nativas = G.nombres_bandas()                             # las que operan donde estás
         return nativas + [n for n, b in self.rec()["bandas"].items() if b.get("forastera") and n not in nativas]
 
     def rec_buscar(self, bid):
@@ -426,7 +426,7 @@ class Reconquista:
         """El barrio al que irá una banda y por qué: (mapa, barrio, motivo). El motivo es lo que más ha pesado. Solo los de
         su época: las bandas de hoy no asaltan tus barrios de 1929, ni las de 1929 los de hoy (1.8.4)."""
         epoca = G.epoca_banda(banda)
-        barrios = [(m, b) for m, b in self.rec_barrios() if (getattr(m, "epoca", None) or None) == epoca]
+        barrios = [(m, b) for m, b in self.rec_barrios() if (getattr(m, "epoca", None) or None) == epoca and G.activa_en(banda, m.id)]
         if not barrios:
             return None, None, ""
         rentas = {b["id"]: self.rec_renta(b, m) for m, b in barrios}
@@ -461,9 +461,12 @@ class Reconquista:
         if barrio is None:
             return
         bandas, fuerza = [banda], b["fuerza"]
-        otras = [n for n in listas if n != banda and self.rec_banda(n)["fuerza"] >= AJ("alianza_fuerza")]
-        if otras and azar.random() * 100 < AJ("alianza_prob"):
-            aliada = azar.choice(otras)
+        aqui = [n for n in listas if n != banda and G.activa_en(n, mapa.id)]       # solo las que operan en esa localidad
+        coalicion = self.sis.coaliciones.formar(banda, aqui, lambda n: self.rec_banda(n)["fuerza"], azar)      # con muchos barrios, varias a la vez (coaliciones.py)
+        otras = [n for n in aqui if self.rec_banda(n)["fuerza"] >= AJ("alianza_fuerza")]
+        if coalicion is None and otras and azar.random() * 100 < AJ("alianza_prob"):
+            coalicion = [azar.choice(otras)]
+        for aliada in coalicion or []:
             bandas.append(aliada)
             fuerza += self.rec_banda(aliada)["fuerza"] * AJ("alianza_suma") / 100.0
         b["umbral"] = round(AJ.entre("umbral_min", "umbral_max", azar), 1)
@@ -498,7 +501,7 @@ class Reconquista:
             else:
                 texto = AJ.frase("frases_rumor", azar, barrio=donde, cuando=_cuando(faltan))
             if sabe >= 2 and len(a["bandas"]) > 1:
-                texto += " " + AJ.frase("frases_alianza", azar, banda=a["bandas"][0], aliada=a["bandas"][1])
+                texto += " " + (self.sis.coaliciones.aviso(a["bandas"]) or AJ.frase("frases_alianza", azar, banda=a["bandas"][0], aliada=a["bandas"][1]))
             self._rec_decir(texto.strip() + tr(" Mira qué puedes hacer en el móvil, en Territorios, Defensa de tus barrios."), "amenaza_barrio")
         elif not a["sabido"] and faltan <= 0 and "vago" not in a["avisos"]:
             a["avisos"].append("vago")
@@ -568,7 +571,7 @@ class Reconquista:
         donde = a["nombre"] + (tr(', en {ciudad}').format(ciudad=(a['ciudad'])) if a["mapa"] != self.mundo.id else "")
         texto = AJ.frase("frases_asalto", banda=_y(a["bandas"]), barrio=donde)
         if len(a["bandas"]) > 1:
-            texto += " " + AJ.frase("frases_alianza", banda=a["bandas"][0], aliada=a["bandas"][1])
+            texto += " " + (self.sis.coaliciones.aviso(a["bandas"]) or AJ.frase("frases_alianza", banda=a["bandas"][0], aliada=a["bandas"][1]))
         if atraso > 30:
             texto += tr(" Empezó mientras no estabas, y tu gente ha aguantado como ha podido.")
         texto += (tr(' Tienes {_rato}: ve allí y defiéndelo en persona, la pelea empieza al entrar en el barrio, o abre el móvil, Territorios, y envía a tu gente. ').format(_rato=(_rato(a['quedan'])))
@@ -594,7 +597,8 @@ class Reconquista:
         """Cómo será la defensa en persona del asalto en curso: (oleadas, enemigos de la primera)."""
         a = self.rec()["asalto"]
         efectiva = max(0.0, a["fuerza"] - self.rec_defensa(a["barrio"]) * AJ("defensa_resta") / 100.0)
-        oleadas = AJ.entero("oleadas") + (1 if efectiva >= AJ("fuerza_oleada_extra") else 0) + (1 if len(a["bandas"]) > 1 else 0)
+        oleadas = (AJ.entero("oleadas") + (1 if efectiva >= AJ("fuerza_oleada_extra") else 0) + (1 if len(a["bandas"]) > 1 else 0)
+                   + self.sis.coaliciones.oleadas_de_mas(a["bandas"]))      # una coalición de varias bandas, una más (coaliciones.py)
         base = AJ.entero("oleada_base") - (1 if efectiva < AJ("fuerza_oleada_menos") else 0) + (1 if self.rec_nivel() == "duro" else 0)
         return max(1, min(5, oleadas)), max(2, base)
 

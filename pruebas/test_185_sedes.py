@@ -82,9 +82,10 @@ def test_cada_banda_rival_tiene_su_base_y_el_golpe_va_alli(robot):
     p = _banda(robot.nueva_partida())
     if not p.bp_activa() or p.mundo.tipo != "ciudad":
         return
+    p.cfg["guerra_calle"] = True                                  # cada barrio, de una banda: cada una tiene su base donde manda
     p.sis.sedes.colocar(forzar=True)
     bases = [l for l in p.lugares.values() if l.tipo == "base_rival"]
-    assert bases
+    assert bases and all(p.banda_de_barrio(p.mundo.barrio(l.x, l.y)) == l.d["banda"] for l in bases)
     banda = bases[0].d["banda"]
     assert p.sis.sedes.base_de(banda) is bases[0]
 

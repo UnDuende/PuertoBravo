@@ -1,4 +1,4 @@
-"""La Universidad de San Lucero (versión 1.8.1): matricularse en una carrera, ir a clase, estudiar, aprobar los exámenes
+"""La universidad (la de San Lucero, y la que ponga un mod en su localidad): matricularse en una carrera, ir a clase, estudiar, aprobar los exámenes
 y graduarse, con compañeros, becas y alguna fiesta de la facultad. Amplía los estudios con título que ya había (las
 academias, honrado.py): un grado cuenta como los títulos de academia a los que equivale, paga más en su contrato fijo,
 acerca los ascensos y abre trabajos de titulado en la Oficina de empleo.
@@ -37,7 +37,7 @@ AJ = Ajustes("vida_universidad", {
     "plus_nomina": 15, "atajo_ascenso": 1, "abogado_descuento": 40,
 }, {
     "lugares": ["sl_universidad"],
-    "frases_entrar": [tr("Cruzas el patio de la Universidad de San Lucero entre estudiantes con carpetas, bicicletas y prisas. En el tablón, horarios, pisos compartidos y una fiesta el viernes.")],
+    "frases_entrar": [tr("Llegas a {lugar}. Cruzas el patio entre estudiantes con carpetas, bicicletas y prisas. En el tablón, horarios, pisos compartidos y una fiesta el viernes.")],
     "frases_cerrada": [tr("La universidad está cerrada a estas horas. Abre a las {abre}.")],
     "frases_fuera_horario": [tr("Ahora no hay clase. Se puede entrar a clase de lunes a viernes, de {desde} a {ultima}: la última empieza a las {ultima} y acaba a las {acaba}.")],
     "frases_clase_entra": [tr("Suena el timbre. Entras en el aula y te sientas. {profesor} deja sus papeles en la mesa: «Seguimos con {asignatura}»."),
@@ -141,6 +141,26 @@ def activo(p):
 def es_universidad(p, l):
     """¿Abre este lugar el menú? Si está en la lista de los datos, o si su tipo dice que es este servicio (tipos_lugar.py)."""
     return l is not None and activo(p) and (getattr(l, "id", l) in AJ.lista("lugares") or tipos_lugar.servicio(l) == "universidad")
+
+
+def en_la_localidad(p, mapa=None):
+    """Las universidades de una localidad (la de donde estás, sin decirla): sus lugares."""
+    m = mapa or p.mundo
+    return [l for l in (getattr(m, "lugares_todos", None) or m.lugares).values() if es_universidad(p, l)]
+
+
+def opciones_academia(p, l, Opcion):
+    """En una academia (los cursos de siempre): dónde está la universidad de la localidad, para no confundirlas."""
+    if not activo(p):
+        return []
+    unis = en_la_localidad(p, p.mapas.get(l.mapa) if l is not None else None)
+    if not unis:
+        return []
+    u = min(unis, key=lambda u: (u.x - l.x) ** 2 + (u.y - l.y) ** 2)
+    return [Opcion(tr("Las carreras están en {lugar}: llevarte allí con el GPS").format(lugar=u.nombre),
+                   lambda: p.fijar_gps(u.x, u.y, u.nombre, radio=3),
+                   ayuda=tr("Aquí se dan los cursos de siempre, de cuatro horas. Matricularte en una carrera, ir a clase, los exámenes, las asignaturas y "
+                            "las fiestas de la facultad son en la universidad: este GPS te lleva a su puerta."))]
 
 
 def carrera(ident):
@@ -771,14 +791,14 @@ def menu_lugar(p, l):
                               lambda cc=cc: menu_carrera(p, cc, refrescar), ayuda=cc["desc"]))
         ops += __import__("juego.asignaturas", fromlist=["x"]).opciones_universidad(p, l, refrescar)      # las asignaturas sueltas que abren algo (1.8.3)
         return ops
-    m = Menu(app, titulo, opciones, intro=AJ.frase("frases_entrar") if p.uni_una_vez("entrar") else None)
+    m = Menu(app, titulo, opciones, intro=AJ.frase("frases_entrar", lugar=l.nombre) if p.uni_una_vez("entrar") else None)
     app.abrir(m)
     return m
 
 
 def menu_movil(p):
     from .menus import Menu, Opcion
-    ops = [Opcion(lambda: p.uni_resumen(), ayuda=tr("A clase y a los exámenes se va en la Universidad de San Lucero."))]
+    ops = [Opcion(lambda: p.uni_resumen(), ayuda=tr("A clase y a los exámenes se va a la universidad: la de San Lucero, o la de la localidad de un mod que tenga una."))]
     for i in p.uni()["graduados"]:
         c = carrera(i)
         if c:
