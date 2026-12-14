@@ -188,6 +188,8 @@ SONIDOS = {
         ("casco_moto", tr("El casco"), tr("El roce del acolchado y el clic de la hebilla: te pones o te quitas el casco al subir o bajar de una moto.")),
         ("motor_camion", tr("Motor de camión o autobús"), tr("El motor de un camión o de un autobús, grave y pesado.")),
         ("motor_furgoneta", tr("Motor de furgoneta o todoterreno"), tr("El motor de una furgoneta o de un todoterreno.")),
+        ("motor_coche_electrico", tr("Motor de coche eléctrico"), tr("Un zumbido limpio con un gemido agudo y algo de rodadura, sin explosiones: un coche eléctrico. Sube de tono con la velocidad.")),
+        ("motor_autobus_electrico", tr("Motor de autobús eléctrico"), tr("El zumbido de un motor eléctrico, más grave y ancho, con el compresor del aire de fondo: un autobús eléctrico. Sube de tono con la velocidad.")),
         ("motor_tractor", tr("Motor de tractor"), tr("El motor de un tractor, lento y a golpes.")),
         ("motor_rv_volquete", tr("Motor de volquete de cantera"), tr("El volquete de las canteras de Rocaviva: un diésel grave y renqueante, con el traqueteo de la caja basculante.")),
         ("motor_nc_berlina", tr("Motor de berlina de 1928"), tr("El coche de New Calder, en 1929: cuatro cilindros lentos y ásperos, más graves que un coche de hoy, con el traqueteo de los taqués y de la chapa. Sube de tono con la velocidad.")),
@@ -198,6 +200,9 @@ SONIDOS = {
         ("arranque", tr("Arrancar el motor"), tr("Arrancas el motor de un vehículo.")),
         ("motor_apagar", tr("Apagar el motor"), tr("Giras la llave y el motor baja de vueltas hasta pararse: lo has apagado con Mayúsculas E.")),
         ("puerta_coche", tr("Puerta de un vehículo"), tr("Subes a un vehículo o te bajas de él.")),
+        ("puerta_autobus_abrir", tr("La puerta del autobús se abre"), tr("El soplido del aire y el golpe de las hojas plegables: se abren las puertas del autobús en la parada.")),
+        ("puerta_autobus_cerrar", tr("La puerta del autobús se cierra"), tr("Un pitido corto, el siseo del aire y el golpe de goma de las hojas al juntarse: se cierran las puertas del autobús.")),
+        ("carga_electrica", tr("Cargar un vehículo eléctrico"), tr("El clic del conector, un pitido corto y el zumbido suave de la corriente: enchufas tu vehículo eléctrico al poste de carga.")),
         ("cinturon_abrochar", tr("Abrocharse el cinturón"), tr("Quien te acompaña sube contigo a un coche y se abrocha el cinturón: la cinta y el clic del cierre, desde su asiento.")),
         ("cinturon_quitar", tr("Quitarse el cinturón"), tr("Quien te acompaña se suelta el cinturón antes de bajar: el botón, el clic y la cinta que se recoge.")),
         ("claxon", tr("Claxon de coche"), tr("Tocas el claxon, o te lo toca otro conductor. Tu chófer lo toca dos veces al llegar, y tu mecánico cuando te deja un vehículo.")),
@@ -416,6 +421,8 @@ SONIDOS = {
         ("mordisco", tr("Mordisco del perro policía"), tr("Un perro policía te alcanza: un gruñido y un mordisco. Te frena, o te tira al suelo un momento.")),
         ("carterista_tiron", tr("Un carterista"), tr("Un empujón sordo, el roce rápido de la ropa y unas monedas: entre el gentío, un carterista te ha quitado dinero.")),
         ("vaca", tr("Vaca"), tr("Una vaca muge en la granja: lo oyes al hacer las faenas del día.")),
+        ("tm_mono_aullador", tr("Monos aulladores"), tr("Rugidos graves y huecos de varios monos en las copas, lejos: en La Espesura de Tierra Mansa, una manada de monos aulladores.")),
+        ("tm_cencerro", tr("Cencerros"), tr("Unos cencerros de chapa que suenan al paso de cada vaca: en el campo y en las granjas de Tierra Mansa, el rebaño camina cerca.")),
     ],
     "casa": [
         ("cisterna", tr("La cisterna"), tr("Has ido al baño: el pulsador, el agua que baja y la cisterna que se vuelve a llenar.")),
@@ -598,6 +605,9 @@ SONIDOS = {
         ("karaoke_base_2", tr("Karaoke, base de balada"), tr("Acordes largos y suaves, un bajo y un chasquido de dedos: la base de las baladas del karaoke. Se repite sin corte.")),
         ("karaoke_base_3", tr("Karaoke, base de rock"), tr("Bombo, caja y una guitarra distorsionada: la base de las canciones rockeras del karaoke. Se repite sin corte.")),
         ("torneo_anuncio", tr("Torneo"), tr("Un redoble corto y tres notas de trompeta que suben: la radio anuncia un torneo o empieza uno.")),
+        ("mesa_guerra", tr("La guerra, empate"), tr("Dos cartas que golpean la mesa a la vez y un redoble corto de caja: en la guerra, las dos cartas valen lo mismo y hay batalla.")),
+        ("mesa_escoba", tr("Escoba"), tr("Un barrido rápido de cartas por el tapete y tres notas alegres que suben: alguien se lleva todas las cartas de la mesa y hace escoba.")),
+        ("truco_canto", tr("Un canto en el truco"), tr("Una palmada en la mesa y un golpe de metales enérgico: en el truco, alguien canta truco, envido o flor.")),
     ],
     "juegos": [
         ("pesca_lanzar", tr("Pesca, lanzar el anzuelo"), tr("Echas la caña: el anzuelo cae al agua.")),
@@ -640,6 +650,9 @@ SONIDOS = {
         ("caza_reclamo", tr("Caza, reclamo"), tr("Usas el reclamo para atraer a los animales que acuden a él.")),
         ("caza_huye", tr("Caza, el animal huye"), tr("El animal sale corriendo: te ha oído o has fallado.")),
         ("silbato", tr("Silbato de salida"), tr("Empieza una carrera deportiva.")),
+        ("bingo_bola", tr("Bingo, sale una bola"), tr("El bombo que gira con las bolas dentro y una bola que cae en la bandeja: sale un número nuevo en el bingo.")),
+        ("bingo_tienes", tr("Bingo, lo tienes"), tr("Dos notas suaves y claras, la segunda más aguda: con ese número tienes línea o bingo. Cántalo.")),
+        ("bingo_premio", tr("Bingo, premio"), tr("Un aplauso corto de toda la sala y unas campanillas: has ganado la línea o el bingo.")),
     ],
     "negocios": [
         # las tragaperras de cada sitio y los negocios nuevos (1.8.6, issue 135)
@@ -653,6 +666,9 @@ SONIDOS = {
         ("sello_documentos", tr("El sello de la gestoría"), tr("Un toque en la almohadilla y el golpe del sello en el papel: unos papeles nuevos.")),
         ("recreativo_ambiente", tr("El salón recreativo"), tr("Pitidos y musiquillas de máquinas por todas partes: echas una partida en el salón recreativo.")),
         ("emisora_sintonia", tr("La sintonía de tu emisora"), tr("Cinco notas con su acorde, como por la radio: empieza tu programa.")),
+        ("tragaperras_pista", tr("Tragaperras con historia, una pista"), tr("Un clinc metálico de la máquina y un acorde de misterio que se queda flotando: la historia de la tragaperras avanza.")),
+        ("tragaperras_capitulo", tr("Tragaperras con historia, capítulo completo"), tr("Una fanfarria corta de máquina, notas que suben y un acorde final con campanillas: has completado un capítulo de la historia.")),
+        ("tragaperras_cofre", tr("Tragaperras con historia, el cofre"), tr("El pestillo, la tapa de madera que cruje al abrirse y las monedas que brillan dentro: abres un cofre de la historia de la tragaperras.")),
     ],
     "iglesia": [
         ("nave_iglesia", tr("Dentro de una iglesia"), tr("Estás dentro de una iglesia: la nave de piedra, quieta y fresca, con una tos lejana, un banco que cruje y pasos al fondo, todo con su eco largo.")),
@@ -956,6 +972,8 @@ SONIDOS = {
         ("temporal_ola", tr("Una ola golpea tu barco"), tr("Un golpe hueco y el agua que cae sobre la cubierta: con temporal, cada ola daña el barco.")),
         ("apagon", tr("Apagón"), tr("El zumbido de la red que se cae y un chasquido: un barrio se ha quedado sin luz.")),
         ("tiempo_gota_fria", tr("Gota fría"), tr("Una tromba de agua y las calles que corren como ríos, con borbotones: gota fría. Los coches se calan y el agua arrastra género de las tiendas.")),
+        ("amb_tm_selva", tr("Ambiente de La Espesura, en Tierra Mansa"), tr("Estás en La Espesura: aire húmedo, insectos, pájaros de muchas clases, el goteo de las hojas, monos aulladores muy lejos y algún chaparrón sobre las copas.")),
+        ("amb_tm_dunas", tr("Ambiente de las dunas, en Tierra Mansa"), tr("Estás en las Dunas de Arenisca: viento seco que va y viene, arena que se arrastra y, de tarde en tarde, el zumbido grave de la arena que canta.")),
     ],
     "relaciones": [
         ("afinidad_sube", tr("Sube la afinidad"), tr("Alguien te aprecia más, por una charla, una cita o un regalo.")),

@@ -1422,6 +1422,51 @@ _rot = [0.0, 0.32, 0.6, 0.84, 1.05, 1.23, 1.39, 1.53, 1.66, 1.78, 1.9, 2.02]    
 r("rotativa", [drum("kick", tune=58, decay=0.12, at=t, gain=0.8) for t in _rot] + [sfx("click", tone=3500, at=t + 0.06, gain=0.35) for t in _rot]
   + [sfx("noise", dur=2.0, color="pink", at=0.2, gain=0.25, fx=[bp(3500, 0.7), fade(1.2, 0.1)]), sfx("paper", action="turn", seed=277, at=2.2)], dur=2.6)
 
+# ================================================================== el casino y los bares: la guerra, la escoba, el truco, el bingo y la tragaperras con historia
+r("mesa_guerra", [sfx("card", action="flip", seed=280), sfx("card", action="flip", seed=281, at=0.03),
+                  rep(drum("snare", at=0.22, gain=0.35, fx=[hp(800)]), 16, 0.035), drum("rimshot", at=0.8), drum("tom", at=0.8, gain=0.7)], dur=1.0)
+r("mesa_escoba", [sfx("whoosh", dur=0.42, low=1800, high=8000, direction="down", gain=0.4), rep(sfx("card", action="deal", seed=282, gain=0.5), 3, 0.12),
+                  seq("glockenspiel", "C6:0.09 E6:0.09 G6:0.3", at=0.52, vel=0.7)], dur=1.0)
+r("truco_canto", [drum("cajon", stroke="bass"), drum("slapstick", gain=0.5), seq("brass", "[G4,B4,D5]:0.13 [C5,E5,G5]:0.35", at=0.13, vel=0.9, gain=0.7)], dur=0.7)
+r("bingo_bola", [sfx("ball_roll", dur=0.62, speed=0.9, seed=283, gain=0.4), rep(drum("shaker", decay=0.06, gain=0.4), 7, 0.08),
+                 sfx("bounce", ball="ping", bounces=3, seed=284, at=0.66)], dur=1.0)
+r("bingo_tienes", [seq("marimba", "E5:0.17 B5:0.3", vel=0.6)], dur=0.5)
+r("bingo_premio", [sfx("applause", size=0.4, dur=1.5, seed=285), seq("glockenspiel", "G6:0.1 B6:0.1 D7:0.1 G7:0.5", at=0.1, vel=0.6, gain=0.5)], dur=1.5)
+r("tragaperras_pista", [nota("glockenspiel", "E7", 0.2, vel=0.7), seq("warm_pad", "[A3,C4,D#4,F#4]:0.5", at=0.07, vel=0.6, gain=0.6)], dur=0.6)
+r("tragaperras_capitulo", [seq("chip", "G4:0.12 C5:0.12 E5:0.12 G5:0.36 E5:0.12 G5:0.16 [C5,E5,G5,C6]:0.9", vel=0.7),
+                           sfx("magic", dur=0.8, density=10, freq="C7", at=1.05, gain=0.4)], dur=2.0)
+r("tragaperras_cofre", [sfx("click", tone=2500), sfx("creak", dur=0.4, pitch=1.3, seed=286, at=0.05, gain=0.7),
+                        sfx("knock", count=1, surface="wood", force=0.6, seed=287, at=0.47), sfx("coins", count=8, surface="wood", seed=288, at=0.55, gain=0.6)], dur=1.0)
+
+# ================================================================== Tierra Mansa: la espesura, las dunas, los monos aulladores y los cencerros
+r("amb_tm_selva", [sfx("birds", dur=14.3, species="song", seed=289, gain=0.35), sfx("birds", dur=14.3, species="trill", seed=290, gain=0.2),
+                   sfx("crickets", dur=14.3, count=6, freq=4500, seed=291, gain=0.2),
+                   sfx("rain", dur=14.3, intensity=0.25, seed=292, gain=0.35, fx=[trem(0.07, 0.95)]),
+                   sfx("growl", dur=2.5, size=1.0, seed=293, at=7.0, gain=0.15, fx=LEJOS),
+                   rep(sfx("water_drip", pitch=1.6, seed=294, gain=0.15), 8, 1.7)], dur=14.0, loop=0.3, mono=False)
+r("amb_tm_dunas", [sfx("wind_howl", dur=12.3, gust=0.5, seed=295), sfx("noise", dur=12.3, color="white", gain=0.12, fx=[hp(4000), trem(0.25, 0.8)]),
+                   sfx("tone", freq=96, dur=4.0, wave="saw", at=5.5, gain=0.2, fx=[lp(400), trem(7.0, 0.3), fade(1.5, 1.5)])], dur=12.0, loop=0.3, mono=False)
+r("tm_mono_aullador", [sfx("growl", dur=2.6, size=1.0, seed=296), sfx("growl", dur=2.8, size=0.9, seed=297, at=0.5, gain=0.8),
+                       sfx("growl", dur=2.4, size=1.0, seed=298, at=1.1, gain=0.9), sfx("growl", dur=2.0, size=0.8, seed=299, at=1.9, gain=0.6)],
+  fx=[lp(1400), rev(0.35, 0.8)], dur=4.0)
+r("tm_cencerro", [rep(drum("agogo", bell="low", gain=0.6), 5, 0.52), rep(drum("cowbell", at=0.22, gain=0.35), 4, 0.61),
+                  rep(drum("agogo", bell="high", at=0.4, gain=0.3), 4, 0.57), sfx("footfall", surface="grass", steps=4, pace=0.6, weight=0.9, seed=300, gain=0.3)],
+  fx=[rev(0.1, 0.5)], dur=2.6)
+
+# ================================================================== los vehículos eléctricos: la puerta del autobús, los motores y la carga
+r("puerta_autobus_abrir", [sfx("air_brake", dur=0.6, seed=301), sfx("noise", dur=0.7, color="pink", at=0.12, gain=0.2, fx=[bp(500, 1.0), trem(23.0, 0.3)]),
+                           sfx("door", at=0.88), sfx("door", at=0.95, gain=0.5), sfx("noise", dur=0.45, color="white", at=1.0, gain=0.15, fx=[hp(2500), fade(0.02, 0.3)])], dur=1.5)
+r("puerta_autobus_cerrar", [sfx("beep", freq=1750, dur=0.16, wave="square", gain=0.5, fx=[lp(5000)]),
+                            sfx("noise", dur=0.75, color="white", at=0.25, gain=0.35, fx=[hp(1800), fade(0.03, 0.2)]),
+                            drum("stomp", at=1.0, fx=[lp(600)]), sfx("door", at=1.02, gain=0.4)], dur=1.5)
+r("motor_coche_electrico", [sfx("tone", freq=560, dur=2.4, wave="sine", gain=0.5), sfx("tone", freq=1120, dur=2.4, wave="sine", gain=0.12),
+                            sfx("tone", freq=3150, dur=2.4, wave="sine", gain=0.04), sfx("tire_roll", dur=2.4, speed=0.4, seed=302, gain=0.5)], dur=2.0, loop=0.3)
+r("motor_autobus_electrico", [sfx("tram", dur=2.9, speed=0.3, seed=303, gain=0.6), sfx("tone", freq=180, dur=2.9, wave="saw", gain=0.3, fx=[lp(900)]),
+                              sfx("tire_roll", dur=2.9, speed=0.3, seed=304, gain=0.5), sfx("noise", dur=2.9, color="pink", gain=0.06, fx=[bp(1500, 1.0), trem(0.4, 0.9)])],
+  dur=2.5, loop=0.3)
+r("carga_electrica", [sfx("switch", state="on", seed=305), sfx("click", tone=2300, at=0.045), sfx("beep", freq=1320, dur=0.1, at=0.25, gain=0.5),
+                      sfx("beep", freq=1760, dur=0.1, at=0.37, gain=0.5), sfx("forcefield", dur=1.0, seed=306, at=0.5, gain=0.4, fx=[lp(2500), fade(0.25, 0.3)])], dur=1.5)
+
 # ================================================================== colas recortadas
 # El eco y la reverberación alargan algunos sonidos mucho más que el original del juego: se cortan donde la cola baja
 # de este nivel (dB), para que duren lo que deben y no se pisen al repetirse.

@@ -23,8 +23,11 @@ from .sintesis_ocio import _ocio  # noqa: F401
 from .sintesis_carretera import _sonidos_carretera  # noqa: F401
 from .sintesis_suenos import _sonidos_suenos  # noqa: F401
 from .sintesis_rescates import _sonidos_rescates  # noqa: F401
+from .sintesis_casino import _sonidos_casino  # noqa: F401
+from .sintesis_campo import _sonidos_campo  # noqa: F401
+from .sintesis_electricos import _sonidos_electricos  # noqa: F401
 
-VERSION_CACHE = 71
+VERSION_CACHE = 72
 
 
 def _noqueado():
@@ -1062,6 +1065,9 @@ def generar(semilla=7):
     S.update(_sonidos_carretera())                              # las carreteras y los tráileres (issue 156)
     S.update(_sonidos_suenos())                                 # los sueños al dormir y las sustancias que quitan la voluntad
     S.update(_sonidos_rescates())                               # los rescates graves y la rotativa del informante del periódico
+    S.update(_sonidos_casino())                                 # la guerra, la escoba, el truco, el bingo y la tragaperras con historia
+    S.update(_sonidos_campo())                                  # Tierra Mansa: la espesura, las dunas, los monos aulladores y los cencerros
+    S.update(_sonidos_electricos())                             # los vehículos eléctricos: la puerta del autobús, los motores y la carga
     return S
 
 

@@ -128,7 +128,7 @@
       0,
       4
      ],
-     "ambiente": "amb_montana",
+     "ambiente": "amb_tm_selva",
      "vehiculos": [
       "todoterreno",
       "quad"
@@ -147,7 +147,7 @@
       5,
       7
      ],
-     "ambiente": "amb_montana",
+     "ambiente": "amb_tm_dunas",
      "vehiculos": [
       "todoterreno",
       "quad"
