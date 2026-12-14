@@ -954,6 +954,20 @@
      ],
      "desc": "Una explanada sin una luz en kilómetros. De noche se ve la Vía Láctea entera.",
      "naturaleza": "desierto"
+    },
+    {
+     "id": "tm_aerodromo",
+     "nombre": "Aeródromo de Los Llanos",
+     "tipo": "aeropuerto",
+     "bloque": [
+      0,
+      0
+     ],
+     "lado": "S",
+     "pos": 45,
+     "desc": "Entre los trigales: una pista de tierra, una manga de viento y una caseta con un banco a la sombra. Llegan y salen avionetas de línea, y se alquilan avionetas.",
+     "precio": 120,
+     "aerodromo": true
     }
    ]
   }

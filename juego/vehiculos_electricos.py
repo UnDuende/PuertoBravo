@@ -25,9 +25,9 @@ AJ = Ajustes("vehiculos_electricos", {
     "precio_kwh": 0.45, "puerta_cierra": 1.0, "puerta_subir": 1.6,
 }, {
     "modelos_nuevos": ["taxi_electrico", "coche_electrico", "autobus_electrico"],
-    "sonido_puerta_abrir": ["puertas_abrir"],
-    "sonido_puerta_cerrar": ["puertas_cerrar"],
-    "sonido_carga": ["repostar"],
+    "sonido_puerta_abrir": ["puerta_autobus_abrir"],
+    "sonido_puerta_cerrar": ["puerta_autobus_cerrar"],
+    "sonido_carga": ["carga_electrica"],
     "frases_sin_bateria": [tr("Te has quedado sin batería. El motor eléctrico se apaga. Con el móvil, en Servicios, puedes llamar a la asistencia en carretera.")],
     "frases_casi": [tr("Casi no queda batería. Cárgala ya.")],
     "frases_reserva": [tr("Queda poca batería.")],
