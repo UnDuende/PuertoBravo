@@ -380,6 +380,8 @@ def menu_lugar(p, l):
     """Un lugar que no tiene menú propio pero sí juegos (la bolera, el club deportivo, el hipódromo, el coto o el campo de
     golf): su descripción y lo que se hace allí. Devuelve False si allí no hay nada."""
     ops = opciones(p, l)
+    if l.id == "club_deportivo_pb":
+        ops += p.sis.deportes.opciones_lugar(l)
     if not ops:
         return False
     juegos = juegos_en(p, l)
