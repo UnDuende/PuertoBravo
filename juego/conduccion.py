@@ -1534,6 +1534,9 @@ class Conduccion:
                 v.ardiendo -= dt
                 if v.fuego:
                     v.fuego.mover(v.x, v.y)
+                if v is j.veh and v.ardiendo > 0 and int(v.ardiendo / 2.5) != int((v.ardiendo + dt) / 2.5):
+                    # ardiendo ya no anda: se recuerda cómo salir, por encima de lo demás que se esté diciendo
+                    self.decir(tr("¡Tu vehículo arde y no anda! Sal con F: explota en {s} segundos.").format(s=max(1, round(v.ardiendo))), True)
                 if v.ardiendo <= 0:
                     self.explotar(v)
                     continue

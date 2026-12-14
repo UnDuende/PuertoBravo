@@ -1889,9 +1889,10 @@ class Misiones:
     def _sin_persecucion_al_volver(self):
         """Al reintentar una misión fallida, o volver a su punto de control, nadie te busca: ni la persecución de antes,
         ni una llamada a la policía que iba de camino, ni el golpe de antes. Si el paso al que vuelves es huir de la
-        policía, es el propio paso el que la trae, con el nivel que dicen sus datos."""
+        policía, es el propio paso el que la trae, con el nivel que dicen sus datos. Y lo que quedó de la pelea ya no está."""
         self._cuentas_saldadas()
         self.pd_olvidar()
+        self.despejar_escena()
 
     def fallar_mision(self, motivo):
         if self.sis.suenos_noche.interceptar("mision_fallida", motivo):

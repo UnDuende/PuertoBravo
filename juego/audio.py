@@ -348,8 +348,9 @@ class Mezclador:
             normal_, importante_, protegido_ = self.limites[:3]
             limite = protegido_ if c.protegido else importante_ if importante else normal_
             # Los fuegos que arden en bucle tampoco cuentan: con media ciudad ardiendo llenaban el tope y ya no sonaban
-            # los pasos ni los disparos (1.8.6, foro 1055).
-            ocupados = sum(not v.fin and not (v.bucle and v.nombre.startswith(BUCLES_SIN_TOPE)) for v in self.canales)
+            # los pasos ni los disparos. Ni los bucles que ahora no se oyen (motores, sirenas y alarmas lejanos): un bucle no
+            # cede su sitio, y con muchos lejos el tope se quedaba lleno y los disparos de cerca salían a trozos.
+            ocupados = sum(not v.fin and not (v.bucle and (v.nombre.startswith(BUCLES_SIN_TOPE) or self.callado(v))) for v in self.canales)
             # La interfaz y la música (la radio, el hilo musical, Mi música) no cuentan para el tope: el tramo siguiente de
             # una canción siempre entra (1.8.5, issue 130).
             if ocupados >= limite and not bucle and cat not in ("interfaz", "musica"):
@@ -529,6 +530,10 @@ class Mezclador:
         c.dl_obj = ITD_MAX * p if p > 0 else 0.0
         c.dr_obj = -ITD_MAX * p if p < 0 else 0.0
         c.muf_obj = min(0.95, max(c.filtro, 0.7 * detras + 0.45 * min(1.0, d / c.maxd)))
+
+    def callado(self, c):
+        """¿Este sonido no se oye ahora (lejos, o con su volumen a cero)? Lo dice su último cálculo de volumen."""
+        return max(c.gl_obj, c.gr_obj) < 1e-4
 
     def actualizar(self):
         """Recalcula la posición relativa de todos los sonidos. Una vez por fotograma."""

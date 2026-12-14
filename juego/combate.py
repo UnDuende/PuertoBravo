@@ -639,7 +639,7 @@ class Combate:
                 self.cm_suceso("abatido", p.x, p.y)              # la calle lo cuenta y los grupos lo opinan (crimen_memoria.py)
             if p.tipo != "civil" and random.random() < 0.6 or random.random() < 0.2:
                 o = Objeto("dinero", tr("Dinero en el suelo"), p.x, p.y)
-                o.valor = random.randint(20, 120) if p.tipo != "civil" else random.randint(5, 50)
+                o.valor, o.tag = (random.randint(20, 120) if p.tipo != "civil" else random.randint(5, 50)), "botin"
                 self.objetos.append(o)
             self.soltar_botin(p)                                 # y la munición de su arma o, con la opción, el arma
             if p.tipo not in ("aliado", "perro", "policia"):
@@ -1270,6 +1270,7 @@ class Combate:
         j.blindaje = 0.0
         j.agachado = False
         self.pasar_horas(6)
+        self.despejar_escena()                                   # seis horas después, lo de la pelea ya no está
         self.cancelar_gps()
 
         def fin():
