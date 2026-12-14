@@ -406,8 +406,13 @@ def jugar(p, ctx, rng=None):
                 out.append(tr("Tienes {t} de envido.").format(t=v) if i == 0 else tr("{q} tiene {t}.").format(q=nombre, t=v))
             elif que == "puntos":
                 pts, por = v
-                que_txt = {"envido": tr("del envido"), "truco": tr("de la mano"), "mazo": tr("por irse al mazo")}[por]
-                out.append(tr("Te llevas {n} {p}.").format(n=pts, p=que_txt) if i == 0 else tr("{q} se lleva {n} {p}.").format(q=nombre, n=pts, p=que_txt))
+                if i == 0:                          # frases enteras, para que cada idioma las diga a su manera
+                    t = {"envido": tr("Te llevas {n} tantos del envido."), "truco": tr("Te llevas {n} tantos por la mano."),
+                         "mazo": tr("Te llevas {n} tantos: tu rival se va al mazo.")}[por]
+                else:
+                    t = {"envido": tr("{q} se lleva {n} tantos del envido."), "truco": tr("{q} se lleva {n} tantos por la mano."),
+                         "mazo": tr("{q} se lleva {n} tantos: te vas al mazo.")}[por]
+                out.append(t.format(n=pts, q=nombre))
             elif que == "juega":
                 app.son("mesa_carta", vol=0.7)
                 out.append(tr("Juegas el {c}.").format(c=R.carta_txt(v)) if i == 0 else tr("{q} juega el {c}.").format(q=nombre, c=R.carta_txt(v)))
