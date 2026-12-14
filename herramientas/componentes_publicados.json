@@ -1,7 +1,7 @@
 {
  "idioma-en": {
-  "version": 17,
-  "huella": "acaedb10f169c95620007ec9a6f00de2ea92dcd794105a07c2a632f343a1812f",
+  "version": 19,
+  "huella": "19654fb43ace4909d0de09258cde40d8475648e30a43aafbb9411ffab9b35351",
   "archivos": [
    "data/idiomas/en/mando_teclas.json",
    "data/idiomas/en/palabras.json",
@@ -14,6 +14,34 @@
    "data/docs/teclas_en.html"
   ],
   "novedades": [
+   {
+    "version": 19,
+    "juego": "1.8.7",
+    "texto": "Textos nuevos y corregidos, al día con la versión 1.8.7 del juego, y sus guías puestas al día.",
+    "textos": {
+     "es": "Textos nuevos y corregidos, al día con la versión 1.8.7 del juego, y sus guías puestas al día.",
+     "en": "New and corrected texts, up to date with version 1.8.7 of the game, and its guides brought up to date.",
+     "pl": "Nowe i poprawione teksty, zgodne z wersją gry 1.8.7, oraz zaktualizowane poradniki.",
+     "pt": "Textos novos e corrigidos, em dia com a versão 1.8.7 do jogo, e os seus guias atualizados.",
+     "ru": "Новые и исправленные тексты под версию игры 1.8.7 и обновлённые справки.",
+     "vi": "Văn bản mới và đã sửa, cập nhật theo phiên bản 1.8.7 của trò chơi, cùng các tài liệu hướng dẫn được cập nhật.",
+     "zh": "新增及修订文本，已同步至游戏1.8.7版本，附带最新指南。"
+    }
+   },
+   {
+    "version": 18,
+    "juego": "1.8.7",
+    "texto": "Textos nuevos y corregidos, al día con la versión 1.8.7 del juego, y sus guías puestas al día.",
+    "textos": {
+     "es": "Textos nuevos y corregidos, al día con la versión 1.8.7 del juego, y sus guías puestas al día.",
+     "en": "New and corrected texts, up to date with version 1.8.7 of the game, and its guides brought up to date.",
+     "pl": "Nowe i poprawione teksty, zgodne z wersją gry 1.8.7, oraz zaktualizowane poradniki.",
+     "pt": "Textos novos e corrigidos, em dia com a versão 1.8.7 do jogo, e os seus guias atualizados.",
+     "ru": "Новые и исправленные тексты под версию игры 1.8.7 и обновлённые справки.",
+     "vi": "Văn bản mới và đã sửa, cập nhật theo phiên bản 1.8.7 của trò chơi, cùng các tài liệu hướng dẫn được cập nhật.",
+     "zh": "新增及修订文本，已同步至游戏1.8.7版本，附带最新指南。"
+    }
+   },
    {
     "version": 17,
     "juego": "1.8.6",
@@ -137,8 +165,8 @@
   ]
  },
  "voces-en": {
-  "version": 7,
-  "huella": "c05ba951c20e75e15e3158d1f0cfb21b41c93ed63f94bfcca8e6e41452002dd5",
+  "version": 8,
+  "huella": "0a13f5464c3c0bfa79c7e3bc4436b6ac99a5d3c3bc6da7d6563234fbee444b4d",
   "archivos": [
    "data/datos/voces_puente/bahia_del_ocaso_en/oc01_1_1.ogg",
    "data/datos/voces_puente/bahia_del_ocaso_en/oc01_1_2.ogg",
@@ -1046,6 +1074,152 @@
    "data/datos/voces_puente/historia_principal_en/m20_3_4.ogg",
    "data/datos/voces_puente/historia_principal_en/m20_3_5.ogg",
    "data/datos/voces_puente/historia_principal_en/m20_3_6.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_2_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_2_2.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_2_2@alex_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_2_2@alex_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_2_2@cris_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_2_2@cris_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_2_2@dani_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_2_2@sam_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_2_2@sam_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_2_3.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_4_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_4_2.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_4_3.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_4_3@alex_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_4_3@alex_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_4_3@cris_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_4_3@cris_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_4_3@dani_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_4_3@sam_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_4_3@sam_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_4_4.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_4_5.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_4_6.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_8_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_8_1@alex_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_8_1@alex_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_8_1@cris_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_8_1@cris_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_8_1@dani_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_8_1@sam_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_8_1@sam_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_8_2.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl1_8_3.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl2_10_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl2_10_2.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl2_1_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl2_1_2.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl2_1_3.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl2_1_4.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl2_3_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl2_3_2.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl2_5_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl2_5_2.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl2_6_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl2_7_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl2_8_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_1_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_1_2.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_1_3.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_3_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_3_1@alex_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_3_1@alex_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_3_1@cris_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_3_1@cris_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_3_1@dani_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_3_1@sam_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_3_1@sam_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_3_2.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_4_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_4_1@alex_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_4_1@alex_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_4_1@cris_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_4_1@cris_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_4_1@dani_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_4_1@sam_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_4_1@sam_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_4_2.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_9_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_9_1@alex_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_9_1@alex_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_9_1@cris_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_9_1@cris_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_9_1@dani_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_9_1@sam_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_9_1@sam_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_9_2.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl3_9_3.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl4_1_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl4_1_2.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl4_1_3.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl4_1_3@alex_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl4_1_3@alex_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl4_1_3@cris_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl4_1_3@cris_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl4_1_3@dani_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl4_1_3@sam_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl4_1_3@sam_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl4_1_4.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl4_3_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl4_3_2.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl4_3_3.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl4_5_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl4_5_2.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl4_5_3.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl4_5_4.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl4_7_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl4_7_2.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_10_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_11_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_12_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_2_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_2_2.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_2_2@alex_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_2_2@alex_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_2_2@cris_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_2_2@cris_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_2_2@dani_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_2_2@sam_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_2_2@sam_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_2_3.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_5_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_5_2.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_6_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_9_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_9_2.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_9_2@alex_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_9_2@alex_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_9_2@cris_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_9_2@cris_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_9_2@dani_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_9_2@sam_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_9_2@sam_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_9_3.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_9_4.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl5_9_5.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl6_1_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl6_1_2.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl6_1_3.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl6_5_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl6_5_2.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl6_7_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl6_8_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl6_8_2.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl7_1_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl7_1_2.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl7_1_2@alex_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl7_1_2@alex_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl7_1_2@cris_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl7_1_2@cris_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl7_1_2@dani_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl7_1_2@sam_h.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl7_1_2@sam_m.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl7_1_3.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl7_1_4.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl7_3_1.ogg",
+   "data/datos/voces_puente/historia_principal_en/mrl7_3_2.ogg",
    "data/datos/voces_puente/historia_principal_en/n01_1_1.ogg",
    "data/datos/voces_puente/historia_principal_en/n01_1_2.ogg",
    "data/datos/voces_puente/historia_principal_en/n01_1_3.ogg",
@@ -1480,6 +1654,55 @@
    "data/datos/voces_puente/isla_de_los_vientos_en/ivo1_1_1.ogg",
    "data/datos/voces_puente/isla_de_los_vientos_en/ivo1_1_2.ogg",
    "data/datos/voces_puente/isla_de_los_vientos_en/ivo1_4_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_alojada_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_amanecer_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_aniversario_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_boda_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_charla_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_charla_2_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_charla_3_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_charla_4_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_charla_5_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_charla_6_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_conocida_lejos_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_consulta_hecha_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_coqueteo_bien_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_coqueteo_bien_2_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_coqueteo_pronto_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_despedida_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_despedida_2_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_esc_pareja_pregunta_1_2.ogg",
+   "data/datos/voces_puente/marli_en/mrl_esc_pareja_pregunta_2_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_esc_victimas_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_esc_victimas_2_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_esc_victimas_3_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_esc_victimas_4_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_falta_amistad_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_gratis_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_hierbas_nada_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_lectura_nada_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_llamada_cafe_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_llamada_noche_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_llamada_noche_2_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_llamada_noche_3_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_llamada_tu_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_llamada_tu_2_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_noche_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_premonicion_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_primera_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_primera_2_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_primera_3_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_reconoce_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_reconoce_1_1@m.ogg",
+   "data/datos/voces_puente/marli_en/mrl_regalo_gusta_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_rumor_nada_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_saludo_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_saludo_2_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_saludo_3_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_saludo_madrugada_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_saludo_tormenta_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_sueno_sin_1_1.ogg",
+   "data/datos/voces_puente/marli_en/mrl_ultima_hora_1_1.ogg",
    "data/datos/voces_puente/motor_y_asfalto_en/ma01_1_1.ogg",
    "data/datos/voces_puente/motor_y_asfalto_en/ma01_1_1@alex.ogg",
    "data/datos/voces_puente/motor_y_asfalto_en/ma01_1_1@cris.ogg",
@@ -2639,6 +2862,15 @@
    "data/datos/voces_puente/rocaviva_en/rvs2_1_1.ogg",
    "data/datos/voces_puente/rocaviva_en/rvs2_1_2.ogg",
    "data/datos/voces_puente/rocaviva_en/rvs2_4_1.ogg",
+   "data/datos/voces_puente/tierra_mansa_en/tm01_1_1.ogg",
+   "data/datos/voces_puente/tierra_mansa_en/tm01_1_2.ogg",
+   "data/datos/voces_puente/tierra_mansa_en/tm01_5_1.ogg",
+   "data/datos/voces_puente/tierra_mansa_en/tm02_1_1.ogg",
+   "data/datos/voces_puente/tierra_mansa_en/tm02_1_2.ogg",
+   "data/datos/voces_puente/tierra_mansa_en/tm02_3_1.ogg",
+   "data/datos/voces_puente/tierra_mansa_en/tm03_1_1.ogg",
+   "data/datos/voces_puente/tierra_mansa_en/tm03_1_2.ogg",
+   "data/datos/voces_puente/tierra_mansa_en/tm03_5_1.ogg",
    "data/datos/voces_puente/valdeolmos_en/vo01_1_1.ogg",
    "data/datos/voces_puente/valdeolmos_en/vo01_1_2.ogg",
    "data/datos/voces_puente/valdeolmos_en/vo01_5_1.ogg",
@@ -2687,6 +2919,20 @@
    "data/phonon/reparto_en.json"
   ],
   "novedades": [
+   {
+    "version": 8,
+    "juego": "1.8.7",
+    "texto": "Voces nuevas o corregidas, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Voces nuevas o corregidas, al día con la versión 1.8.7 del juego.",
+     "en": "New or corrected voices, up to date with version 1.8.7 of the game.",
+     "pl": "Nowe albo poprawione głosy, zgodne z wersją gry 1.8.7.",
+     "pt": "Vozes novas ou corrigidas, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Новые или исправленные голоса под версию игры 1.8.7.",
+     "vi": "Giọng đọc mới hoặc đã sửa, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "新增或修正的语音包，已适配游戏1.8.7版。"
+    }
+   },
    {
     "version": 7,
     "juego": "1.8.6",
@@ -2758,8 +3004,8 @@
   ]
  },
  "voces-es": {
-  "version": 7,
-  "huella": "449e2daba8300d13ffe9548483860d0125a245ab16228e521de64d65d73f3897",
+  "version": 8,
+  "huella": "55c68c0029be5fb8d96e60f6ea25cb4fb610d51f759df1bd18f148432adee484",
   "archivos": [
    "data/datos/voces_puente/bahia_del_ocaso_es/oc01_1_1.ogg",
    "data/datos/voces_puente/bahia_del_ocaso_es/oc01_1_2.ogg",
@@ -3706,6 +3952,153 @@
    "data/datos/voces_puente/historia_principal_es/m20_3_4.ogg",
    "data/datos/voces_puente/historia_principal_es/m20_3_5.ogg",
    "data/datos/voces_puente/historia_principal_es/m20_3_6.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_2_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_2_2.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_2_2@alex_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_2_2@alex_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_2_2@cris_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_2_2@cris_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_2_2@dani_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_2_2@sam_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_2_2@sam_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_2_3.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_4_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_4_2.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_4_3.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_4_3@alex_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_4_3@alex_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_4_3@cris_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_4_3@cris_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_4_3@dani_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_4_3@sam_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_4_3@sam_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_4_4.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_4_5.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_4_6.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_8_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_8_1@alex_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_8_1@alex_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_8_1@cris_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_8_1@cris_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_8_1@dani_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_8_1@sam_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_8_1@sam_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_8_2.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_8_3.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl1_8_3@m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl2_10_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl2_10_2.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl2_1_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl2_1_2.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl2_1_3.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl2_1_4.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl2_3_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl2_3_2.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl2_5_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl2_5_2.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl2_6_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl2_7_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl2_8_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_1_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_1_2.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_1_3.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_3_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_3_1@alex_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_3_1@alex_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_3_1@cris_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_3_1@cris_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_3_1@dani_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_3_1@sam_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_3_1@sam_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_3_2.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_4_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_4_1@alex_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_4_1@alex_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_4_1@cris_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_4_1@cris_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_4_1@dani_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_4_1@sam_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_4_1@sam_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_4_2.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_9_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_9_1@alex_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_9_1@alex_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_9_1@cris_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_9_1@cris_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_9_1@dani_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_9_1@sam_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_9_1@sam_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_9_2.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl3_9_3.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl4_1_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl4_1_2.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl4_1_3.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl4_1_3@alex_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl4_1_3@alex_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl4_1_3@cris_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl4_1_3@cris_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl4_1_3@dani_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl4_1_3@sam_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl4_1_3@sam_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl4_1_4.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl4_3_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl4_3_2.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl4_3_3.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl4_5_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl4_5_2.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl4_5_3.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl4_5_4.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl4_7_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl4_7_2.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_10_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_11_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_12_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_2_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_2_2.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_2_2@alex_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_2_2@alex_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_2_2@cris_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_2_2@cris_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_2_2@dani_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_2_2@sam_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_2_2@sam_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_2_3.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_5_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_5_2.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_6_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_9_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_9_2.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_9_2@alex_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_9_2@alex_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_9_2@cris_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_9_2@cris_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_9_2@dani_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_9_2@sam_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_9_2@sam_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_9_3.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_9_4.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl5_9_5.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl6_1_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl6_1_2.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl6_1_3.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl6_5_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl6_5_2.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl6_7_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl6_8_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl6_8_2.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl7_1_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl7_1_2.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl7_1_2@alex_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl7_1_2@alex_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl7_1_2@cris_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl7_1_2@cris_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl7_1_2@dani_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl7_1_2@sam_h.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl7_1_2@sam_m.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl7_1_3.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl7_1_4.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl7_3_1.ogg",
+   "data/datos/voces_puente/historia_principal_es/mrl7_3_2.ogg",
    "data/datos/voces_puente/historia_principal_es/n01_1_1.ogg",
    "data/datos/voces_puente/historia_principal_es/n01_1_2.ogg",
    "data/datos/voces_puente/historia_principal_es/n01_1_3.ogg",
@@ -4145,6 +4538,57 @@
    "data/datos/voces_puente/isla_de_los_vientos_es/ivo1_1_1.ogg",
    "data/datos/voces_puente/isla_de_los_vientos_es/ivo1_1_2.ogg",
    "data/datos/voces_puente/isla_de_los_vientos_es/ivo1_4_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_alojada_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_amanecer_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_aniversario_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_boda_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_charla_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_charla_2_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_charla_3_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_charla_4_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_charla_5_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_charla_6_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_conocida_lejos_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_consulta_hecha_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_coqueteo_bien_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_coqueteo_bien_2_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_coqueteo_pronto_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_despedida_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_despedida_2_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_esc_pareja_pregunta_1_2.ogg",
+   "data/datos/voces_puente/marli_es/mrl_esc_pareja_pregunta_2_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_esc_victimas_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_esc_victimas_2_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_esc_victimas_2_1@m.ogg",
+   "data/datos/voces_puente/marli_es/mrl_esc_victimas_3_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_esc_victimas_4_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_falta_amistad_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_gratis_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_hierbas_nada_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_lectura_nada_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_llamada_cafe_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_llamada_noche_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_llamada_noche_2_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_llamada_noche_3_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_llamada_tu_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_llamada_tu_2_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_noche_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_premonicion_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_primera_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_primera_2_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_primera_3_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_reconoce_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_reconoce_1_1@m.ogg",
+   "data/datos/voces_puente/marli_es/mrl_regalo_gusta_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_rumor_nada_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_saludo_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_saludo_2_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_saludo_3_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_saludo_madrugada_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_saludo_tormenta_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_sueno_sin_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_ultima_hora_1_1.ogg",
+   "data/datos/voces_puente/marli_es/mrl_ultima_hora_1_1@m.ogg",
    "data/datos/voces_puente/motor_y_asfalto_es/ma01_1_1.ogg",
    "data/datos/voces_puente/motor_y_asfalto_es/ma01_1_1@alex.ogg",
    "data/datos/voces_puente/motor_y_asfalto_es/ma01_1_1@cris.ogg",
@@ -5333,6 +5777,15 @@
    "data/datos/voces_puente/rocaviva_es/rvs2_1_1.ogg",
    "data/datos/voces_puente/rocaviva_es/rvs2_1_2.ogg",
    "data/datos/voces_puente/rocaviva_es/rvs2_4_1.ogg",
+   "data/datos/voces_puente/tierra_mansa_es/tm01_1_1.ogg",
+   "data/datos/voces_puente/tierra_mansa_es/tm01_1_2.ogg",
+   "data/datos/voces_puente/tierra_mansa_es/tm01_5_1.ogg",
+   "data/datos/voces_puente/tierra_mansa_es/tm02_1_1.ogg",
+   "data/datos/voces_puente/tierra_mansa_es/tm02_1_2.ogg",
+   "data/datos/voces_puente/tierra_mansa_es/tm02_3_1.ogg",
+   "data/datos/voces_puente/tierra_mansa_es/tm03_1_1.ogg",
+   "data/datos/voces_puente/tierra_mansa_es/tm03_1_2.ogg",
+   "data/datos/voces_puente/tierra_mansa_es/tm03_5_1.ogg",
    "data/datos/voces_puente/valdeolmos_es/vo01_1_1.ogg",
    "data/datos/voces_puente/valdeolmos_es/vo01_1_2.ogg",
    "data/datos/voces_puente/valdeolmos_es/vo01_5_1.ogg",
@@ -5350,6 +5803,20 @@
    "data/datos/voces_puente/valdeolmos_es/voo1_3_1.ogg"
   ],
   "novedades": [
+   {
+    "version": 8,
+    "juego": "1.8.7",
+    "texto": "Voces nuevas o corregidas, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Voces nuevas o corregidas, al día con la versión 1.8.7 del juego.",
+     "en": "New or corrected voices, up to date with version 1.8.7 of the game.",
+     "pl": "Nowe albo poprawione głosy, zgodne z wersją gry 1.8.7.",
+     "pt": "Vozes novas ou corrigidas, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Новые или исправленные голоса под версию игры 1.8.7.",
+     "vi": "Giọng đọc mới hoặc đã sửa, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "新增或修正的语音包，已适配游戏1.8.7版。"
+    }
+   },
    {
     "version": 7,
     "juego": "1.8.6",
@@ -5421,8 +5888,8 @@
   ]
  },
  "docs-es": {
-  "version": 15,
-  "huella": "d9ede91974835bbb1132dcc78ca2955616705a51e38163682ad2b588a278fd29",
+  "version": 17,
+  "huella": "733dcd024456fcbb36d707b15691edb42b96484a03f2df6eae0e1798c2afd326",
   "archivos": [
    "data/docs/cambiar_sonidos_es.html",
    "data/docs/editor_mods_es.html",
@@ -5432,6 +5899,34 @@
    "data/docs/teclas_es.html"
   ],
   "novedades": [
+   {
+    "version": 17,
+    "juego": "1.8.7",
+    "texto": "El manual y las guías, puestos al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "El manual y las guías, puestos al día con la versión 1.8.7 del juego.",
+     "en": "The manual and the guides, brought up to date with version 1.8.7 of the game.",
+     "pl": "Instrukcja i poradniki zaktualizowane do wersji gry 1.8.7.",
+     "pt": "O manual e os guias, atualizados com a versão 1.8.7 do jogo.",
+     "ru": "Руководство и справки, обновлённые под версию игры 1.8.7.",
+     "vi": "Hướng dẫn sử dụng và các tài liệu hướng dẫn, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "手册与指南已更新至游戏1.8.7版本。"
+    }
+   },
+   {
+    "version": 16,
+    "juego": "1.8.7",
+    "texto": "El manual y las guías, puestos al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "El manual y las guías, puestos al día con la versión 1.8.7 del juego.",
+     "en": "The manual and the guides, brought up to date with version 1.8.7 of the game.",
+     "pl": "Instrukcja i poradniki zaktualizowane do wersji gry 1.8.7.",
+     "pt": "O manual e os guias, atualizados com a versão 1.8.7 do jogo.",
+     "ru": "Руководство и справки, обновлённые под версию игры 1.8.7.",
+     "vi": "Hướng dẫn sử dụng và các tài liệu hướng dẫn, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "手册与指南已更新至游戏1.8.7版本。"
+    }
+   },
    {
     "version": 15,
     "juego": "1.8.6",
@@ -5542,8 +6037,8 @@
   ]
  },
  "sonidos-alternativo": {
-  "version": 13,
-  "huella": "696127ae9f33be0ab2d2314ac9aae2097d4d67811f83e203b168bc79a8adde7b",
+  "version": 15,
+  "huella": "557e7906ae07474827ae23774000aae33bd78ba144059df6f0183966618ca557",
   "archivos": [
    "data/sonidos/alternativo/CREDITOS.txt",
    "data/sonidos/alternativo/a_tiro_entra.flac",
@@ -5593,6 +6088,8 @@
    "data/sonidos/alternativo/amb_rv_mercado.flac",
    "data/sonidos/alternativo/amb_sin_voluntad.flac",
    "data/sonidos/alternativo/amb_sueno.flac",
+   "data/sonidos/alternativo/amb_tm_dunas.flac",
+   "data/sonidos/alternativo/amb_tm_selva.flac",
    "data/sonidos/alternativo/amenaza_barrio.flac",
    "data/sonidos/alternativo/amigo_entra.flac",
    "data/sonidos/alternativo/amigo_sale.flac",
@@ -5659,6 +6156,9 @@
    "data/sonidos/alternativo/biblioteca_sala.flac",
    "data/sonidos/alternativo/billar_tacada.flac",
    "data/sonidos/alternativo/billar_tronera.flac",
+   "data/sonidos/alternativo/bingo_bola.flac",
+   "data/sonidos/alternativo/bingo_premio.flac",
+   "data/sonidos/alternativo/bingo_tienes.flac",
    "data/sonidos/alternativo/boda_arroz.flac",
    "data/sonidos/alternativo/bodega_cierre.flac",
    "data/sonidos/alternativo/boletin_radio.flac",
@@ -5695,6 +6195,7 @@
    "data/sonidos/alternativo/canto_asamblea.flac",
    "data/sonidos/alternativo/carcel_ambiente.flac",
    "data/sonidos/alternativo/carga_cajas.flac",
+   "data/sonidos/alternativo/carga_electrica.flac",
    "data/sonidos/alternativo/carraca.flac",
    "data/sonidos/alternativo/carrete.flac",
    "data/sonidos/alternativo/cartas.flac",
@@ -5719,6 +6220,7 @@
    "data/sonidos/alternativo/chat_accion.flac",
    "data/sonidos/alternativo/chat_fuera.flac",
    "data/sonidos/alternativo/chat_personaje.flac",
+   "data/sonidos/alternativo/chispas_cable.flac",
    "data/sonidos/alternativo/choque.flac",
    "data/sonidos/alternativo/choque_leve.flac",
    "data/sonidos/alternativo/choque_pared.flac",
@@ -5829,6 +6331,7 @@
    "data/sonidos/alternativo/estres_crisis.flac",
    "data/sonidos/alternativo/estres_latido.flac",
    "data/sonidos/alternativo/estres_respira.flac",
+   "data/sonidos/alternativo/estructura_cruje.flac",
    "data/sonidos/alternativo/evento.flac",
    "data/sonidos/alternativo/examen_aprobado.flac",
    "data/sonidos/alternativo/examen_suspenso.flac",
@@ -5873,6 +6376,7 @@
    "data/sonidos/alternativo/fuego.flac",
    "data/sonidos/alternativo/fuego_apagado.flac",
    "data/sonidos/alternativo/fuego_propaga.flac",
+   "data/sonidos/alternativo/fuga_gas.flac",
    "data/sonidos/alternativo/furgon_traslado.flac",
    "data/sonidos/alternativo/galeria_mina.flac",
    "data/sonidos/alternativo/gallo.flac",
@@ -6047,6 +6551,8 @@
    "data/sonidos/alternativo/mesa_cante.flac",
    "data/sonidos/alternativo/mesa_carta.flac",
    "data/sonidos/alternativo/mesa_dado.flac",
+   "data/sonidos/alternativo/mesa_escoba.flac",
+   "data/sonidos/alternativo/mesa_guerra.flac",
    "data/sonidos/alternativo/mesa_repartir.flac",
    "data/sonidos/alternativo/mina_armada.flac",
    "data/sonidos/alternativo/mina_colocar.flac",
@@ -6054,12 +6560,14 @@
    "data/sonidos/alternativo/mision_ok.flac",
    "data/sonidos/alternativo/mordisco.flac",
    "data/sonidos/alternativo/motor_apagar.flac",
+   "data/sonidos/alternativo/motor_autobus_electrico.flac",
    "data/sonidos/alternativo/motor_avioneta.flac",
    "data/sonidos/alternativo/motor_barco.flac",
    "data/sonidos/alternativo/motor_bici.flac",
    "data/sonidos/alternativo/motor_camion.flac",
    "data/sonidos/alternativo/motor_chopper.flac",
    "data/sonidos/alternativo/motor_coche.flac",
+   "data/sonidos/alternativo/motor_coche_electrico.flac",
    "data/sonidos/alternativo/motor_deportivo.flac",
    "data/sonidos/alternativo/motor_electrico.flac",
    "data/sonidos/alternativo/motor_escape_deportivo.flac",
@@ -6188,6 +6696,8 @@
    "data/sonidos/alternativo/proyector_cine.flac",
    "data/sonidos/alternativo/publico_sala.flac",
    "data/sonidos/alternativo/puente_eco.flac",
+   "data/sonidos/alternativo/puerta_autobus_abrir.flac",
+   "data/sonidos/alternativo/puerta_autobus_cerrar.flac",
    "data/sonidos/alternativo/puerta_coche.flac",
    "data/sonidos/alternativo/puerta_entrar.flac",
    "data/sonidos/alternativo/puerta_iglesia.flac",
@@ -6198,6 +6708,8 @@
    "data/sonidos/alternativo/pulso_ritmo.flac",
    "data/sonidos/alternativo/punteria_centro.flac",
    "data/sonidos/alternativo/punteria_tono.flac",
+   "data/sonidos/alternativo/quejido_debil.flac",
+   "data/sonidos/alternativo/quejido_debil_mujer.flac",
    "data/sonidos/alternativo/radar.flac",
    "data/sonidos/alternativo/radio_cambio.flac",
    "data/sonidos/alternativo/radio_pirata.flac",
@@ -6221,6 +6733,8 @@
    "data/sonidos/alternativo/reparar.flac",
    "data/sonidos/alternativo/reponer.flac",
    "data/sonidos/alternativo/repostar.flac",
+   "data/sonidos/alternativo/rescate_atrapada.flac",
+   "data/sonidos/alternativo/rescate_atrapado.flac",
    "data/sonidos/alternativo/reserva.flac",
    "data/sonidos/alternativo/reserva_encargo.flac",
    "data/sonidos/alternativo/reserva_placa.flac",
@@ -6232,6 +6746,7 @@
    "data/sonidos/alternativo/risas_publico.flac",
    "data/sonidos/alternativo/rival_sintonia.flac",
    "data/sonidos/alternativo/rodadura.flac",
+   "data/sonidos/alternativo/rotativa.flac",
    "data/sonidos/alternativo/rueda_fortuna.flac",
    "data/sonidos/alternativo/ruleta.flac",
    "data/sonidos/alternativo/ruptura.flac",
@@ -6326,6 +6841,8 @@
    "data/sonidos/alternativo/tiros_lejanos.flac",
    "data/sonidos/alternativo/titulo.flac",
    "data/sonidos/alternativo/tiza_pizarra.flac",
+   "data/sonidos/alternativo/tm_cencerro.flac",
+   "data/sonidos/alternativo/tm_mono_aullador.flac",
    "data/sonidos/alternativo/tomar_caballo.flac",
    "data/sonidos/alternativo/tomar_copa.flac",
    "data/sonidos/alternativo/tomar_cristal.flac",
@@ -6357,7 +6874,10 @@
    "data/sonidos/alternativo/torneo_anuncio.flac",
    "data/sonidos/alternativo/tos.flac",
    "data/sonidos/alternativo/tragaperras_bote.flac",
+   "data/sonidos/alternativo/tragaperras_capitulo.flac",
+   "data/sonidos/alternativo/tragaperras_cofre.flac",
    "data/sonidos/alternativo/tragaperras_giro.flac",
+   "data/sonidos/alternativo/tragaperras_pista.flac",
    "data/sonidos/alternativo/tragaperras_premio.flac",
    "data/sonidos/alternativo/tranvia.flac",
    "data/sonidos/alternativo/tranvia_campana.flac",
@@ -6366,6 +6886,7 @@
    "data/sonidos/alternativo/tren_silbato.flac",
    "data/sonidos/alternativo/truco_accion.flac",
    "data/sonidos/alternativo/truco_activar.flac",
+   "data/sonidos/alternativo/truco_canto.flac",
    "data/sonidos/alternativo/truco_desactivar.flac",
    "data/sonidos/alternativo/trueno.flac",
    "data/sonidos/alternativo/tunel_fuga.flac",
@@ -6392,6 +6913,34 @@
    "data/sonidos/alternativo/voz_pulso.flac"
   ],
   "novedades": [
+   {
+    "version": 15,
+    "juego": "1.8.7",
+    "texto": "Sonidos nuevos o cambiados, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Sonidos nuevos o cambiados, al día con la versión 1.8.7 del juego.",
+     "en": "New or changed sounds, up to date with version 1.8.7 of the game.",
+     "pl": "Nowe albo zmienione dźwięki, zgodne z wersją gry 1.8.7.",
+     "pt": "Sons novos ou alterados, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Новые или изменённые звуки под версию игры 1.8.7.",
+     "vi": "Âm thanh mới hoặc đã thay đổi, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "新增或调整的音效，已与游戏1.8.7版本同步。"
+    }
+   },
+   {
+    "version": 14,
+    "juego": "1.8.7",
+    "texto": "Sonidos nuevos o cambiados, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Sonidos nuevos o cambiados, al día con la versión 1.8.7 del juego.",
+     "en": "New or changed sounds, up to date with version 1.8.7 of the game.",
+     "pl": "Nowe albo zmienione dźwięki, zgodne z wersją gry 1.8.7.",
+     "pt": "Sons novos ou alterados, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Новые или изменённые звуки под версию игры 1.8.7.",
+     "vi": "Âm thanh mới hoặc đã thay đổi, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "新增或调整的音效，已与游戏1.8.7版本同步。"
+    }
+   },
    {
     "version": 13,
     "juego": "1.8.6",
@@ -6489,8 +7038,8 @@
   ]
  },
  "sonidos-envolvente": {
-  "version": 13,
-  "huella": "7872f3ed4ed6fa9707e4c4689cba06c933f4f6ed9cb8571f62be57173cd243be",
+  "version": 15,
+  "huella": "f49dd234bd0b86b4d1079091a8afa04066b35b03f2d80ededaa1cc9d865d0915",
   "archivos": [
    "data/sonidos/envolvente/CREDITOS.txt",
    "data/sonidos/envolvente/a_tiro_entra.flac",
@@ -6540,6 +7089,8 @@
    "data/sonidos/envolvente/amb_rv_mercado.flac",
    "data/sonidos/envolvente/amb_sin_voluntad.flac",
    "data/sonidos/envolvente/amb_sueno.flac",
+   "data/sonidos/envolvente/amb_tm_dunas.flac",
+   "data/sonidos/envolvente/amb_tm_selva.flac",
    "data/sonidos/envolvente/amenaza_barrio.flac",
    "data/sonidos/envolvente/amigo_entra.flac",
    "data/sonidos/envolvente/amigo_sale.flac",
@@ -6606,6 +7157,9 @@
    "data/sonidos/envolvente/biblioteca_sala.flac",
    "data/sonidos/envolvente/billar_tacada.flac",
    "data/sonidos/envolvente/billar_tronera.flac",
+   "data/sonidos/envolvente/bingo_bola.flac",
+   "data/sonidos/envolvente/bingo_premio.flac",
+   "data/sonidos/envolvente/bingo_tienes.flac",
    "data/sonidos/envolvente/boda_arroz.flac",
    "data/sonidos/envolvente/bodega_cierre.flac",
    "data/sonidos/envolvente/boletin_radio.flac",
@@ -6642,6 +7196,7 @@
    "data/sonidos/envolvente/canto_asamblea.flac",
    "data/sonidos/envolvente/carcel_ambiente.flac",
    "data/sonidos/envolvente/carga_cajas.flac",
+   "data/sonidos/envolvente/carga_electrica.flac",
    "data/sonidos/envolvente/carraca.flac",
    "data/sonidos/envolvente/carrete.flac",
    "data/sonidos/envolvente/cartas.flac",
@@ -6666,6 +7221,7 @@
    "data/sonidos/envolvente/chat_accion.flac",
    "data/sonidos/envolvente/chat_fuera.flac",
    "data/sonidos/envolvente/chat_personaje.flac",
+   "data/sonidos/envolvente/chispas_cable.flac",
    "data/sonidos/envolvente/choque.flac",
    "data/sonidos/envolvente/choque_leve.flac",
    "data/sonidos/envolvente/choque_pared.flac",
@@ -6776,6 +7332,7 @@
    "data/sonidos/envolvente/estres_crisis.flac",
    "data/sonidos/envolvente/estres_latido.flac",
    "data/sonidos/envolvente/estres_respira.flac",
+   "data/sonidos/envolvente/estructura_cruje.flac",
    "data/sonidos/envolvente/evento.flac",
    "data/sonidos/envolvente/examen_aprobado.flac",
    "data/sonidos/envolvente/examen_suspenso.flac",
@@ -6820,6 +7377,7 @@
    "data/sonidos/envolvente/fuego.flac",
    "data/sonidos/envolvente/fuego_apagado.flac",
    "data/sonidos/envolvente/fuego_propaga.flac",
+   "data/sonidos/envolvente/fuga_gas.flac",
    "data/sonidos/envolvente/furgon_traslado.flac",
    "data/sonidos/envolvente/galeria_mina.flac",
    "data/sonidos/envolvente/gallo.flac",
@@ -6994,6 +7552,8 @@
    "data/sonidos/envolvente/mesa_cante.flac",
    "data/sonidos/envolvente/mesa_carta.flac",
    "data/sonidos/envolvente/mesa_dado.flac",
+   "data/sonidos/envolvente/mesa_escoba.flac",
+   "data/sonidos/envolvente/mesa_guerra.flac",
    "data/sonidos/envolvente/mesa_repartir.flac",
    "data/sonidos/envolvente/mina_armada.flac",
    "data/sonidos/envolvente/mina_colocar.flac",
@@ -7001,12 +7561,14 @@
    "data/sonidos/envolvente/mision_ok.flac",
    "data/sonidos/envolvente/mordisco.flac",
    "data/sonidos/envolvente/motor_apagar.flac",
+   "data/sonidos/envolvente/motor_autobus_electrico.flac",
    "data/sonidos/envolvente/motor_avioneta.flac",
    "data/sonidos/envolvente/motor_barco.flac",
    "data/sonidos/envolvente/motor_bici.flac",
    "data/sonidos/envolvente/motor_camion.flac",
    "data/sonidos/envolvente/motor_chopper.flac",
    "data/sonidos/envolvente/motor_coche.flac",
+   "data/sonidos/envolvente/motor_coche_electrico.flac",
    "data/sonidos/envolvente/motor_deportivo.flac",
    "data/sonidos/envolvente/motor_electrico.flac",
    "data/sonidos/envolvente/motor_escape_deportivo.flac",
@@ -7135,6 +7697,8 @@
    "data/sonidos/envolvente/proyector_cine.flac",
    "data/sonidos/envolvente/publico_sala.flac",
    "data/sonidos/envolvente/puente_eco.flac",
+   "data/sonidos/envolvente/puerta_autobus_abrir.flac",
+   "data/sonidos/envolvente/puerta_autobus_cerrar.flac",
    "data/sonidos/envolvente/puerta_coche.flac",
    "data/sonidos/envolvente/puerta_entrar.flac",
    "data/sonidos/envolvente/puerta_iglesia.flac",
@@ -7145,6 +7709,8 @@
    "data/sonidos/envolvente/pulso_ritmo.flac",
    "data/sonidos/envolvente/punteria_centro.flac",
    "data/sonidos/envolvente/punteria_tono.flac",
+   "data/sonidos/envolvente/quejido_debil.flac",
+   "data/sonidos/envolvente/quejido_debil_mujer.flac",
    "data/sonidos/envolvente/radar.flac",
    "data/sonidos/envolvente/radio_cambio.flac",
    "data/sonidos/envolvente/radio_pirata.flac",
@@ -7168,6 +7734,8 @@
    "data/sonidos/envolvente/reparar.flac",
    "data/sonidos/envolvente/reponer.flac",
    "data/sonidos/envolvente/repostar.flac",
+   "data/sonidos/envolvente/rescate_atrapada.flac",
+   "data/sonidos/envolvente/rescate_atrapado.flac",
    "data/sonidos/envolvente/reserva.flac",
    "data/sonidos/envolvente/reserva_encargo.flac",
    "data/sonidos/envolvente/reserva_placa.flac",
@@ -7179,6 +7747,7 @@
    "data/sonidos/envolvente/risas_publico.flac",
    "data/sonidos/envolvente/rival_sintonia.flac",
    "data/sonidos/envolvente/rodadura.flac",
+   "data/sonidos/envolvente/rotativa.flac",
    "data/sonidos/envolvente/rueda_fortuna.flac",
    "data/sonidos/envolvente/ruleta.flac",
    "data/sonidos/envolvente/ruptura.flac",
@@ -7273,6 +7842,8 @@
    "data/sonidos/envolvente/tiros_lejanos.flac",
    "data/sonidos/envolvente/titulo.flac",
    "data/sonidos/envolvente/tiza_pizarra.flac",
+   "data/sonidos/envolvente/tm_cencerro.flac",
+   "data/sonidos/envolvente/tm_mono_aullador.flac",
    "data/sonidos/envolvente/tomar_caballo.flac",
    "data/sonidos/envolvente/tomar_copa.flac",
    "data/sonidos/envolvente/tomar_cristal.flac",
@@ -7304,7 +7875,10 @@
    "data/sonidos/envolvente/torneo_anuncio.flac",
    "data/sonidos/envolvente/tos.flac",
    "data/sonidos/envolvente/tragaperras_bote.flac",
+   "data/sonidos/envolvente/tragaperras_capitulo.flac",
+   "data/sonidos/envolvente/tragaperras_cofre.flac",
    "data/sonidos/envolvente/tragaperras_giro.flac",
+   "data/sonidos/envolvente/tragaperras_pista.flac",
    "data/sonidos/envolvente/tragaperras_premio.flac",
    "data/sonidos/envolvente/tranvia.flac",
    "data/sonidos/envolvente/tranvia_campana.flac",
@@ -7313,6 +7887,7 @@
    "data/sonidos/envolvente/tren_silbato.flac",
    "data/sonidos/envolvente/truco_accion.flac",
    "data/sonidos/envolvente/truco_activar.flac",
+   "data/sonidos/envolvente/truco_canto.flac",
    "data/sonidos/envolvente/truco_desactivar.flac",
    "data/sonidos/envolvente/trueno.flac",
    "data/sonidos/envolvente/tunel_fuga.flac",
@@ -7339,6 +7914,34 @@
    "data/sonidos/envolvente/voz_pulso.flac"
   ],
   "novedades": [
+   {
+    "version": 15,
+    "juego": "1.8.7",
+    "texto": "Sonidos nuevos o cambiados, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Sonidos nuevos o cambiados, al día con la versión 1.8.7 del juego.",
+     "en": "New or changed sounds, up to date with version 1.8.7 of the game.",
+     "pl": "Nowe albo zmienione dźwięki, zgodne z wersją gry 1.8.7.",
+     "pt": "Sons novos ou alterados, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Новые или изменённые звуки под версию игры 1.8.7.",
+     "vi": "Âm thanh mới hoặc đã thay đổi, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "新增或调整的音效，已与游戏1.8.7版本同步。"
+    }
+   },
+   {
+    "version": 14,
+    "juego": "1.8.7",
+    "texto": "Sonidos nuevos o cambiados, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Sonidos nuevos o cambiados, al día con la versión 1.8.7 del juego.",
+     "en": "New or changed sounds, up to date with version 1.8.7 of the game.",
+     "pl": "Nowe albo zmienione dźwięki, zgodne z wersją gry 1.8.7.",
+     "pt": "Sons novos ou alterados, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Новые или изменённые звуки под версию игры 1.8.7.",
+     "vi": "Âm thanh mới hoặc đã thay đổi, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "新增或调整的音效，已与游戏1.8.7版本同步。"
+    }
+   },
    {
     "version": 13,
     "juego": "1.8.6",
@@ -7436,8 +8039,8 @@
   ]
  },
  "sonidos-realista": {
-  "version": 13,
-  "huella": "801e72f29bf9d7bbf70f119b9251911b22972e72864bfc7266301a48d85f262d",
+  "version": 15,
+  "huella": "e6ddc999714ff597382ce227d3da091c8e4ead9f551dd8c614f2bbb805231d44",
   "archivos": [
    "data/sonidos/realista/CREDITOS.txt",
    "data/sonidos/realista/a_tiro_entra.flac",
@@ -7487,6 +8090,8 @@
    "data/sonidos/realista/amb_rv_mercado.flac",
    "data/sonidos/realista/amb_sin_voluntad.flac",
    "data/sonidos/realista/amb_sueno.flac",
+   "data/sonidos/realista/amb_tm_dunas.flac",
+   "data/sonidos/realista/amb_tm_selva.flac",
    "data/sonidos/realista/amenaza_barrio.flac",
    "data/sonidos/realista/amigo_entra.flac",
    "data/sonidos/realista/amigo_sale.flac",
@@ -7553,6 +8158,9 @@
    "data/sonidos/realista/biblioteca_sala.flac",
    "data/sonidos/realista/billar_tacada.flac",
    "data/sonidos/realista/billar_tronera.flac",
+   "data/sonidos/realista/bingo_bola.flac",
+   "data/sonidos/realista/bingo_premio.flac",
+   "data/sonidos/realista/bingo_tienes.flac",
    "data/sonidos/realista/boda_arroz.flac",
    "data/sonidos/realista/bodega_cierre.flac",
    "data/sonidos/realista/boletin_radio.flac",
@@ -7589,6 +8197,7 @@
    "data/sonidos/realista/canto_asamblea.flac",
    "data/sonidos/realista/carcel_ambiente.flac",
    "data/sonidos/realista/carga_cajas.flac",
+   "data/sonidos/realista/carga_electrica.flac",
    "data/sonidos/realista/carraca.flac",
    "data/sonidos/realista/carrete.flac",
    "data/sonidos/realista/cartas.flac",
@@ -7613,6 +8222,7 @@
    "data/sonidos/realista/chat_accion.flac",
    "data/sonidos/realista/chat_fuera.flac",
    "data/sonidos/realista/chat_personaje.flac",
+   "data/sonidos/realista/chispas_cable.flac",
    "data/sonidos/realista/choque.flac",
    "data/sonidos/realista/choque_leve.flac",
    "data/sonidos/realista/choque_pared.flac",
@@ -7723,6 +8333,7 @@
    "data/sonidos/realista/estres_crisis.flac",
    "data/sonidos/realista/estres_latido.flac",
    "data/sonidos/realista/estres_respira.flac",
+   "data/sonidos/realista/estructura_cruje.flac",
    "data/sonidos/realista/evento.flac",
    "data/sonidos/realista/examen_aprobado.flac",
    "data/sonidos/realista/examen_suspenso.flac",
@@ -7767,6 +8378,7 @@
    "data/sonidos/realista/fuego.flac",
    "data/sonidos/realista/fuego_apagado.flac",
    "data/sonidos/realista/fuego_propaga.flac",
+   "data/sonidos/realista/fuga_gas.flac",
    "data/sonidos/realista/furgon_traslado.flac",
    "data/sonidos/realista/galeria_mina.flac",
    "data/sonidos/realista/gallo.flac",
@@ -7941,6 +8553,8 @@
    "data/sonidos/realista/mesa_cante.flac",
    "data/sonidos/realista/mesa_carta.flac",
    "data/sonidos/realista/mesa_dado.flac",
+   "data/sonidos/realista/mesa_escoba.flac",
+   "data/sonidos/realista/mesa_guerra.flac",
    "data/sonidos/realista/mesa_repartir.flac",
    "data/sonidos/realista/mina_armada.flac",
    "data/sonidos/realista/mina_colocar.flac",
@@ -7948,12 +8562,14 @@
    "data/sonidos/realista/mision_ok.flac",
    "data/sonidos/realista/mordisco.flac",
    "data/sonidos/realista/motor_apagar.flac",
+   "data/sonidos/realista/motor_autobus_electrico.flac",
    "data/sonidos/realista/motor_avioneta.flac",
    "data/sonidos/realista/motor_barco.flac",
    "data/sonidos/realista/motor_bici.flac",
    "data/sonidos/realista/motor_camion.flac",
    "data/sonidos/realista/motor_chopper.flac",
    "data/sonidos/realista/motor_coche.flac",
+   "data/sonidos/realista/motor_coche_electrico.flac",
    "data/sonidos/realista/motor_deportivo.flac",
    "data/sonidos/realista/motor_electrico.flac",
    "data/sonidos/realista/motor_escape_deportivo.flac",
@@ -8082,6 +8698,8 @@
    "data/sonidos/realista/proyector_cine.flac",
    "data/sonidos/realista/publico_sala.flac",
    "data/sonidos/realista/puente_eco.flac",
+   "data/sonidos/realista/puerta_autobus_abrir.flac",
+   "data/sonidos/realista/puerta_autobus_cerrar.flac",
    "data/sonidos/realista/puerta_coche.flac",
    "data/sonidos/realista/puerta_entrar.flac",
    "data/sonidos/realista/puerta_iglesia.flac",
@@ -8092,6 +8710,8 @@
    "data/sonidos/realista/pulso_ritmo.flac",
    "data/sonidos/realista/punteria_centro.flac",
    "data/sonidos/realista/punteria_tono.flac",
+   "data/sonidos/realista/quejido_debil.flac",
+   "data/sonidos/realista/quejido_debil_mujer.flac",
    "data/sonidos/realista/radar.flac",
    "data/sonidos/realista/radio_cambio.flac",
    "data/sonidos/realista/radio_pirata.flac",
@@ -8115,6 +8735,8 @@
    "data/sonidos/realista/reparar.flac",
    "data/sonidos/realista/reponer.flac",
    "data/sonidos/realista/repostar.flac",
+   "data/sonidos/realista/rescate_atrapada.flac",
+   "data/sonidos/realista/rescate_atrapado.flac",
    "data/sonidos/realista/reserva.flac",
    "data/sonidos/realista/reserva_encargo.flac",
    "data/sonidos/realista/reserva_placa.flac",
@@ -8126,6 +8748,7 @@
    "data/sonidos/realista/risas_publico.flac",
    "data/sonidos/realista/rival_sintonia.flac",
    "data/sonidos/realista/rodadura.flac",
+   "data/sonidos/realista/rotativa.flac",
    "data/sonidos/realista/rueda_fortuna.flac",
    "data/sonidos/realista/ruleta.flac",
    "data/sonidos/realista/ruptura.flac",
@@ -8220,6 +8843,8 @@
    "data/sonidos/realista/tiros_lejanos.flac",
    "data/sonidos/realista/titulo.flac",
    "data/sonidos/realista/tiza_pizarra.flac",
+   "data/sonidos/realista/tm_cencerro.flac",
+   "data/sonidos/realista/tm_mono_aullador.flac",
    "data/sonidos/realista/tomar_caballo.flac",
    "data/sonidos/realista/tomar_copa.flac",
    "data/sonidos/realista/tomar_cristal.flac",
@@ -8251,7 +8876,10 @@
    "data/sonidos/realista/torneo_anuncio.flac",
    "data/sonidos/realista/tos.flac",
    "data/sonidos/realista/tragaperras_bote.flac",
+   "data/sonidos/realista/tragaperras_capitulo.flac",
+   "data/sonidos/realista/tragaperras_cofre.flac",
    "data/sonidos/realista/tragaperras_giro.flac",
+   "data/sonidos/realista/tragaperras_pista.flac",
    "data/sonidos/realista/tragaperras_premio.flac",
    "data/sonidos/realista/tranvia.flac",
    "data/sonidos/realista/tranvia_campana.flac",
@@ -8260,6 +8888,7 @@
    "data/sonidos/realista/tren_silbato.flac",
    "data/sonidos/realista/truco_accion.flac",
    "data/sonidos/realista/truco_activar.flac",
+   "data/sonidos/realista/truco_canto.flac",
    "data/sonidos/realista/truco_desactivar.flac",
    "data/sonidos/realista/trueno.flac",
    "data/sonidos/realista/tunel_fuga.flac",
@@ -8286,6 +8915,34 @@
    "data/sonidos/realista/voz_pulso.flac"
   ],
   "novedades": [
+   {
+    "version": 15,
+    "juego": "1.8.7",
+    "texto": "Sonidos nuevos o cambiados, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Sonidos nuevos o cambiados, al día con la versión 1.8.7 del juego.",
+     "en": "New or changed sounds, up to date with version 1.8.7 of the game.",
+     "pl": "Nowe albo zmienione dźwięki, zgodne z wersją gry 1.8.7.",
+     "pt": "Sons novos ou alterados, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Новые или изменённые звуки под версию игры 1.8.7.",
+     "vi": "Âm thanh mới hoặc đã thay đổi, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "新增或调整的音效，已与游戏1.8.7版本同步。"
+    }
+   },
+   {
+    "version": 14,
+    "juego": "1.8.7",
+    "texto": "Sonidos nuevos o cambiados, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Sonidos nuevos o cambiados, al día con la versión 1.8.7 del juego.",
+     "en": "New or changed sounds, up to date with version 1.8.7 of the game.",
+     "pl": "Nowe albo zmienione dźwięki, zgodne z wersją gry 1.8.7.",
+     "pt": "Sons novos ou alterados, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Новые или изменённые звуки под версию игры 1.8.7.",
+     "vi": "Âm thanh mới hoặc đã thay đổi, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "新增或调整的音效，已与游戏1.8.7版本同步。"
+    }
+   },
    {
     "version": 13,
     "juego": "1.8.6",
@@ -8383,8 +9040,8 @@
   ]
  },
  "sonidos-retro": {
-  "version": 13,
-  "huella": "a38d71de82b24e2e4aa044dd10079e2544afe5ced1cb9afa7bfabdd3e655689e",
+  "version": 15,
+  "huella": "7faac07344a01e567d56cbe2377cf0cd9965b8852e043f287d7e94680045a87e",
   "archivos": [
    "data/sonidos/retro/CREDITOS.txt",
    "data/sonidos/retro/a_tiro_entra.flac",
@@ -8434,6 +9091,8 @@
    "data/sonidos/retro/amb_rv_mercado.flac",
    "data/sonidos/retro/amb_sin_voluntad.flac",
    "data/sonidos/retro/amb_sueno.flac",
+   "data/sonidos/retro/amb_tm_dunas.flac",
+   "data/sonidos/retro/amb_tm_selva.flac",
    "data/sonidos/retro/amenaza_barrio.flac",
    "data/sonidos/retro/amigo_entra.flac",
    "data/sonidos/retro/amigo_sale.flac",
@@ -8500,6 +9159,9 @@
    "data/sonidos/retro/biblioteca_sala.flac",
    "data/sonidos/retro/billar_tacada.flac",
    "data/sonidos/retro/billar_tronera.flac",
+   "data/sonidos/retro/bingo_bola.flac",
+   "data/sonidos/retro/bingo_premio.flac",
+   "data/sonidos/retro/bingo_tienes.flac",
    "data/sonidos/retro/boda_arroz.flac",
    "data/sonidos/retro/bodega_cierre.flac",
    "data/sonidos/retro/boletin_radio.flac",
@@ -8536,6 +9198,7 @@
    "data/sonidos/retro/canto_asamblea.flac",
    "data/sonidos/retro/carcel_ambiente.flac",
    "data/sonidos/retro/carga_cajas.flac",
+   "data/sonidos/retro/carga_electrica.flac",
    "data/sonidos/retro/carraca.flac",
    "data/sonidos/retro/carrete.flac",
    "data/sonidos/retro/cartas.flac",
@@ -8560,6 +9223,7 @@
    "data/sonidos/retro/chat_accion.flac",
    "data/sonidos/retro/chat_fuera.flac",
    "data/sonidos/retro/chat_personaje.flac",
+   "data/sonidos/retro/chispas_cable.flac",
    "data/sonidos/retro/choque.flac",
    "data/sonidos/retro/choque_leve.flac",
    "data/sonidos/retro/choque_pared.flac",
@@ -8670,6 +9334,7 @@
    "data/sonidos/retro/estres_crisis.flac",
    "data/sonidos/retro/estres_latido.flac",
    "data/sonidos/retro/estres_respira.flac",
+   "data/sonidos/retro/estructura_cruje.flac",
    "data/sonidos/retro/evento.flac",
    "data/sonidos/retro/examen_aprobado.flac",
    "data/sonidos/retro/examen_suspenso.flac",
@@ -8714,6 +9379,7 @@
    "data/sonidos/retro/fuego.flac",
    "data/sonidos/retro/fuego_apagado.flac",
    "data/sonidos/retro/fuego_propaga.flac",
+   "data/sonidos/retro/fuga_gas.flac",
    "data/sonidos/retro/furgon_traslado.flac",
    "data/sonidos/retro/galeria_mina.flac",
    "data/sonidos/retro/gallo.flac",
@@ -8888,6 +9554,8 @@
    "data/sonidos/retro/mesa_cante.flac",
    "data/sonidos/retro/mesa_carta.flac",
    "data/sonidos/retro/mesa_dado.flac",
+   "data/sonidos/retro/mesa_escoba.flac",
+   "data/sonidos/retro/mesa_guerra.flac",
    "data/sonidos/retro/mesa_repartir.flac",
    "data/sonidos/retro/mina_armada.flac",
    "data/sonidos/retro/mina_colocar.flac",
@@ -8895,12 +9563,14 @@
    "data/sonidos/retro/mision_ok.flac",
    "data/sonidos/retro/mordisco.flac",
    "data/sonidos/retro/motor_apagar.flac",
+   "data/sonidos/retro/motor_autobus_electrico.flac",
    "data/sonidos/retro/motor_avioneta.flac",
    "data/sonidos/retro/motor_barco.flac",
    "data/sonidos/retro/motor_bici.flac",
    "data/sonidos/retro/motor_camion.flac",
    "data/sonidos/retro/motor_chopper.flac",
    "data/sonidos/retro/motor_coche.flac",
+   "data/sonidos/retro/motor_coche_electrico.flac",
    "data/sonidos/retro/motor_deportivo.flac",
    "data/sonidos/retro/motor_electrico.flac",
    "data/sonidos/retro/motor_escape_deportivo.flac",
@@ -9029,6 +9699,8 @@
    "data/sonidos/retro/proyector_cine.flac",
    "data/sonidos/retro/publico_sala.flac",
    "data/sonidos/retro/puente_eco.flac",
+   "data/sonidos/retro/puerta_autobus_abrir.flac",
+   "data/sonidos/retro/puerta_autobus_cerrar.flac",
    "data/sonidos/retro/puerta_coche.flac",
    "data/sonidos/retro/puerta_entrar.flac",
    "data/sonidos/retro/puerta_iglesia.flac",
@@ -9039,6 +9711,8 @@
    "data/sonidos/retro/pulso_ritmo.flac",
    "data/sonidos/retro/punteria_centro.flac",
    "data/sonidos/retro/punteria_tono.flac",
+   "data/sonidos/retro/quejido_debil.flac",
+   "data/sonidos/retro/quejido_debil_mujer.flac",
    "data/sonidos/retro/radar.flac",
    "data/sonidos/retro/radio_cambio.flac",
    "data/sonidos/retro/radio_pirata.flac",
@@ -9062,6 +9736,8 @@
    "data/sonidos/retro/reparar.flac",
    "data/sonidos/retro/reponer.flac",
    "data/sonidos/retro/repostar.flac",
+   "data/sonidos/retro/rescate_atrapada.flac",
+   "data/sonidos/retro/rescate_atrapado.flac",
    "data/sonidos/retro/reserva.flac",
    "data/sonidos/retro/reserva_encargo.flac",
    "data/sonidos/retro/reserva_placa.flac",
@@ -9073,6 +9749,7 @@
    "data/sonidos/retro/risas_publico.flac",
    "data/sonidos/retro/rival_sintonia.flac",
    "data/sonidos/retro/rodadura.flac",
+   "data/sonidos/retro/rotativa.flac",
    "data/sonidos/retro/rueda_fortuna.flac",
    "data/sonidos/retro/ruleta.flac",
    "data/sonidos/retro/ruptura.flac",
@@ -9167,6 +9844,8 @@
    "data/sonidos/retro/tiros_lejanos.flac",
    "data/sonidos/retro/titulo.flac",
    "data/sonidos/retro/tiza_pizarra.flac",
+   "data/sonidos/retro/tm_cencerro.flac",
+   "data/sonidos/retro/tm_mono_aullador.flac",
    "data/sonidos/retro/tomar_caballo.flac",
    "data/sonidos/retro/tomar_copa.flac",
    "data/sonidos/retro/tomar_cristal.flac",
@@ -9198,7 +9877,10 @@
    "data/sonidos/retro/torneo_anuncio.flac",
    "data/sonidos/retro/tos.flac",
    "data/sonidos/retro/tragaperras_bote.flac",
+   "data/sonidos/retro/tragaperras_capitulo.flac",
+   "data/sonidos/retro/tragaperras_cofre.flac",
    "data/sonidos/retro/tragaperras_giro.flac",
+   "data/sonidos/retro/tragaperras_pista.flac",
    "data/sonidos/retro/tragaperras_premio.flac",
    "data/sonidos/retro/tranvia.flac",
    "data/sonidos/retro/tranvia_campana.flac",
@@ -9207,6 +9889,7 @@
    "data/sonidos/retro/tren_silbato.flac",
    "data/sonidos/retro/truco_accion.flac",
    "data/sonidos/retro/truco_activar.flac",
+   "data/sonidos/retro/truco_canto.flac",
    "data/sonidos/retro/truco_desactivar.flac",
    "data/sonidos/retro/trueno.flac",
    "data/sonidos/retro/tunel_fuga.flac",
@@ -9233,6 +9916,34 @@
    "data/sonidos/retro/voz_pulso.flac"
   ],
   "novedades": [
+   {
+    "version": 15,
+    "juego": "1.8.7",
+    "texto": "Sonidos nuevos o cambiados, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Sonidos nuevos o cambiados, al día con la versión 1.8.7 del juego.",
+     "en": "New or changed sounds, up to date with version 1.8.7 of the game.",
+     "pl": "Nowe albo zmienione dźwięki, zgodne z wersją gry 1.8.7.",
+     "pt": "Sons novos ou alterados, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Новые или изменённые звуки под версию игры 1.8.7.",
+     "vi": "Âm thanh mới hoặc đã thay đổi, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "新增或调整的音效，已与游戏1.8.7版本同步。"
+    }
+   },
+   {
+    "version": 14,
+    "juego": "1.8.7",
+    "texto": "Sonidos nuevos o cambiados, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Sonidos nuevos o cambiados, al día con la versión 1.8.7 del juego.",
+     "en": "New or changed sounds, up to date with version 1.8.7 of the game.",
+     "pl": "Nowe albo zmienione dźwięki, zgodne z wersją gry 1.8.7.",
+     "pt": "Sons novos ou alterados, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Новые или изменённые звуки под версию игры 1.8.7.",
+     "vi": "Âm thanh mới hoặc đã thay đổi, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "新增或调整的音效，已与游戏1.8.7版本同步。"
+    }
+   },
    {
     "version": 13,
     "juego": "1.8.6",
@@ -9330,12 +10041,40 @@
   ]
  },
  "mod-bahia_del_ocaso": {
-  "version": 13,
-  "huella": "446801f5e69b296de3bf0814b9b6a87d1ea8a4a657f6bc0dbe52d57544968144",
+  "version": 15,
+  "huella": "9306e51cca279acef18be8d7ed5b085946fd2904ad60f41eb4082b9f43f22a8c",
   "archivos": [
    "data/mods/bahia_del_ocaso.pbm"
   ],
   "novedades": [
+   {
+    "version": 15,
+    "juego": "1.8.7",
+    "texto": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+     "en": "Changes to the mod, up to date with version 1.8.7 of the game.",
+     "pl": "Zmiany w modzie, zgodne z wersją gry 1.8.7.",
+     "pt": "Mudanças no mod, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Изменения в моде под версию игры 1.8.7.",
+     "vi": "Thay đổi trong bản mod, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "模组更新日志，与游戏1.8.7版本同步。"
+    }
+   },
+   {
+    "version": 14,
+    "juego": "1.8.7",
+    "texto": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+     "en": "Changes to the mod, up to date with version 1.8.7 of the game.",
+     "pl": "Zmiany w modzie, zgodne z wersją gry 1.8.7.",
+     "pt": "Mudanças no mod, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Изменения в моде под версию игры 1.8.7.",
+     "vi": "Thay đổi trong bản mod, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "模组更新日志，与游戏1.8.7版本同步。"
+    }
+   },
    {
     "version": 13,
     "juego": "1.8.6",
@@ -9433,12 +10172,40 @@
   ]
  },
  "mod-costa_dorada": {
-  "version": 13,
-  "huella": "322ae815b4a1a4e5261aad37e755b3bfb6fdda924f4f83dfe33b277d34b19205",
+  "version": 15,
+  "huella": "e65ce21aec169ba08fa5a1b603e3c70a2c1ee138bab14b041525162ae5ec2e84",
   "archivos": [
    "data/mods/costa_dorada.pbm"
   ],
   "novedades": [
+   {
+    "version": 15,
+    "juego": "1.8.7",
+    "texto": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+     "en": "Changes to the mod, up to date with version 1.8.7 of the game.",
+     "pl": "Zmiany w modzie, zgodne z wersją gry 1.8.7.",
+     "pt": "Mudanças no mod, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Изменения в моде под версию игры 1.8.7.",
+     "vi": "Thay đổi trong bản mod, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "模组更新日志，与游戏1.8.7版本同步。"
+    }
+   },
+   {
+    "version": 14,
+    "juego": "1.8.7",
+    "texto": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+     "en": "Changes to the mod, up to date with version 1.8.7 of the game.",
+     "pl": "Zmiany w modzie, zgodne z wersją gry 1.8.7.",
+     "pt": "Mudanças no mod, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Изменения в моде под версию игры 1.8.7.",
+     "vi": "Thay đổi trong bản mod, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "模组更新日志，与游戏1.8.7版本同步。"
+    }
+   },
    {
     "version": 13,
     "juego": "1.8.6",
@@ -9536,12 +10303,40 @@
   ]
  },
  "mod-isla_de_los_vientos": {
-  "version": 13,
-  "huella": "71988ddfc4ef8d35fb8db72bb433eda008b17f8ebb8e510a3c7463143df142b2",
+  "version": 15,
+  "huella": "56e687e161aeb093b548a3959aedf29b66e202efae5e1a0c209aace7ce180116",
   "archivos": [
    "data/mods/isla_de_los_vientos.pbm"
   ],
   "novedades": [
+   {
+    "version": 15,
+    "juego": "1.8.7",
+    "texto": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+     "en": "Changes to the mod, up to date with version 1.8.7 of the game.",
+     "pl": "Zmiany w modzie, zgodne z wersją gry 1.8.7.",
+     "pt": "Mudanças no mod, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Изменения в моде под версию игры 1.8.7.",
+     "vi": "Thay đổi trong bản mod, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "模组更新日志，与游戏1.8.7版本同步。"
+    }
+   },
+   {
+    "version": 14,
+    "juego": "1.8.7",
+    "texto": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+     "en": "Changes to the mod, up to date with version 1.8.7 of the game.",
+     "pl": "Zmiany w modzie, zgodne z wersją gry 1.8.7.",
+     "pt": "Mudanças no mod, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Изменения в моде под версию игры 1.8.7.",
+     "vi": "Thay đổi trong bản mod, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "模组更新日志，与游戏1.8.7版本同步。"
+    }
+   },
    {
     "version": 13,
     "juego": "1.8.6",
@@ -9639,12 +10434,40 @@
   ]
  },
  "mod-motor_y_asfalto": {
-  "version": 13,
-  "huella": "d0ce7c20ac45ab99bb24edef9aeec5cfe723009fc560748250414f3c74f515b1",
+  "version": 15,
+  "huella": "2ae27fd42be68d6dafe82ee23b20b3a8414eb56a034650651b7fec30eb91f673",
   "archivos": [
    "data/mods/motor_y_asfalto.pbm"
   ],
   "novedades": [
+   {
+    "version": 15,
+    "juego": "1.8.7",
+    "texto": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+     "en": "Changes to the mod, up to date with version 1.8.7 of the game.",
+     "pl": "Zmiany w modzie, zgodne z wersją gry 1.8.7.",
+     "pt": "Mudanças no mod, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Изменения в моде под версию игры 1.8.7.",
+     "vi": "Thay đổi trong bản mod, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "模组更新日志，与游戏1.8.7版本同步。"
+    }
+   },
+   {
+    "version": 14,
+    "juego": "1.8.7",
+    "texto": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+     "en": "Changes to the mod, up to date with version 1.8.7 of the game.",
+     "pl": "Zmiany w modzie, zgodne z wersją gry 1.8.7.",
+     "pt": "Mudanças no mod, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Изменения в моде под версию игры 1.8.7.",
+     "vi": "Thay đổi trong bản mod, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "模组更新日志，与游戏1.8.7版本同步。"
+    }
+   },
    {
     "version": 13,
     "juego": "1.8.6",
@@ -9742,12 +10565,40 @@
   ]
  },
  "mod-noches_de_neon": {
-  "version": 13,
-  "huella": "1ac08d16fa4460675c56b492fe382f554caaa435e85df2a4272373a5ce8f261a",
+  "version": 15,
+  "huella": "c4be20334fba53b244be9383893da7793652e4c366f37c4fdbd38b14b64c695a",
   "archivos": [
    "data/mods/noches_de_neon.pbm"
   ],
   "novedades": [
+   {
+    "version": 15,
+    "juego": "1.8.7",
+    "texto": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+     "en": "Changes to the mod, up to date with version 1.8.7 of the game.",
+     "pl": "Zmiany w modzie, zgodne z wersją gry 1.8.7.",
+     "pt": "Mudanças no mod, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Изменения в моде под версию игры 1.8.7.",
+     "vi": "Thay đổi trong bản mod, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "模组更新日志，与游戏1.8.7版本同步。"
+    }
+   },
+   {
+    "version": 14,
+    "juego": "1.8.7",
+    "texto": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+     "en": "Changes to the mod, up to date with version 1.8.7 of the game.",
+     "pl": "Zmiany w modzie, zgodne z wersją gry 1.8.7.",
+     "pt": "Mudanças no mod, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Изменения в моде под версию игры 1.8.7.",
+     "vi": "Thay đổi trong bản mod, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "模组更新日志，与游戏1.8.7版本同步。"
+    }
+   },
    {
     "version": 13,
     "juego": "1.8.6",
@@ -9845,12 +10696,40 @@
   ]
  },
  "mod-oficios_y_recados": {
-  "version": 13,
-  "huella": "a1c59bd875db3d00063635d22095f31cf5cf1906ed97535f56c0f1940871b0a1",
+  "version": 15,
+  "huella": "7511add78c219fc579a5cb8c768e550c418200f2aad40bc8b4b14f0c0822a0f3",
   "archivos": [
    "data/mods/oficios_y_recados.pbm"
   ],
   "novedades": [
+   {
+    "version": 15,
+    "juego": "1.8.7",
+    "texto": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+     "en": "Changes to the mod, up to date with version 1.8.7 of the game.",
+     "pl": "Zmiany w modzie, zgodne z wersją gry 1.8.7.",
+     "pt": "Mudanças no mod, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Изменения в моде под версию игры 1.8.7.",
+     "vi": "Thay đổi trong bản mod, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "模组更新日志，与游戏1.8.7版本同步。"
+    }
+   },
+   {
+    "version": 14,
+    "juego": "1.8.7",
+    "texto": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+     "en": "Changes to the mod, up to date with version 1.8.7 of the game.",
+     "pl": "Zmiany w modzie, zgodne z wersją gry 1.8.7.",
+     "pt": "Mudanças no mod, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Изменения в моде под версию игры 1.8.7.",
+     "vi": "Thay đổi trong bản mod, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "模组更新日志，与游戏1.8.7版本同步。"
+    }
+   },
    {
     "version": 13,
     "juego": "1.8.6",
@@ -9948,12 +10827,40 @@
   ]
  },
  "mod-penas_altas": {
-  "version": 13,
-  "huella": "2d797f009dd31db0916342d5f18e4f207ecd7a17b366c44e3162f38c4cea8c26",
+  "version": 15,
+  "huella": "609717dfaf3bc2897e79a70e6058c66efbcad1cc6890e050a0a58c44dc61223d",
   "archivos": [
    "data/mods/penas_altas.pbm"
   ],
   "novedades": [
+   {
+    "version": 15,
+    "juego": "1.8.7",
+    "texto": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+     "en": "Changes to the mod, up to date with version 1.8.7 of the game.",
+     "pl": "Zmiany w modzie, zgodne z wersją gry 1.8.7.",
+     "pt": "Mudanças no mod, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Изменения в моде под версию игры 1.8.7.",
+     "vi": "Thay đổi trong bản mod, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "模组更新日志，与游戏1.8.7版本同步。"
+    }
+   },
+   {
+    "version": 14,
+    "juego": "1.8.7",
+    "texto": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+     "en": "Changes to the mod, up to date with version 1.8.7 of the game.",
+     "pl": "Zmiany w modzie, zgodne z wersją gry 1.8.7.",
+     "pt": "Mudanças no mod, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Изменения в моде под версию игры 1.8.7.",
+     "vi": "Thay đổi trong bản mod, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "模组更新日志，与游戏1.8.7版本同步。"
+    }
+   },
    {
     "version": 13,
     "juego": "1.8.6",
@@ -10051,12 +10958,40 @@
   ]
  },
  "mod-valdeolmos": {
-  "version": 13,
-  "huella": "5d3fd7abeb07d10f6ac22d66fee31f311f4675c25691b9e6c3c693ea1c24f777",
+  "version": 15,
+  "huella": "a6b8dfad1acbd1b34518e6be280eaf9cb44e36fa88ef17f19bc03434be0a6ecf",
   "archivos": [
    "data/mods/valdeolmos.pbm"
   ],
   "novedades": [
+   {
+    "version": 15,
+    "juego": "1.8.7",
+    "texto": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+     "en": "Changes to the mod, up to date with version 1.8.7 of the game.",
+     "pl": "Zmiany w modzie, zgodne z wersją gry 1.8.7.",
+     "pt": "Mudanças no mod, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Изменения в моде под версию игры 1.8.7.",
+     "vi": "Thay đổi trong bản mod, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "模组更新日志，与游戏1.8.7版本同步。"
+    }
+   },
+   {
+    "version": 14,
+    "juego": "1.8.7",
+    "texto": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+     "en": "Changes to the mod, up to date with version 1.8.7 of the game.",
+     "pl": "Zmiany w modzie, zgodne z wersją gry 1.8.7.",
+     "pt": "Mudanças no mod, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Изменения в моде под версию игры 1.8.7.",
+     "vi": "Thay đổi trong bản mod, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "模组更新日志，与游戏1.8.7版本同步。"
+    }
+   },
    {
     "version": 13,
     "juego": "1.8.6",
@@ -10611,8 +11546,8 @@
   ]
  },
  "idioma-vi": {
-  "version": 18,
-  "huella": "55312427ad9bade8e45e5cf0b51a143adfff7898dc3edcdd406a48271f778ebe",
+  "version": 20,
+  "huella": "eff8a430e8cd7e3952fefc7d666114cb235c00817676494e74bba883612a5278",
   "archivos": [
    "data/idiomas/vi/idioma.json",
    "data/idiomas/vi/mando_teclas.json",
@@ -10625,6 +11560,34 @@
    "data/docs/teclas_vi.html"
   ],
   "novedades": [
+   {
+    "version": 20,
+    "juego": "1.8.7",
+    "texto": "Textos nuevos y corregidos, al día con la versión 1.8.7 del juego, y sus guías puestas al día.",
+    "textos": {
+     "es": "Textos nuevos y corregidos, al día con la versión 1.8.7 del juego, y sus guías puestas al día.",
+     "en": "New and corrected texts, up to date with version 1.8.7 of the game, and its guides brought up to date.",
+     "pl": "Nowe i poprawione teksty, zgodne z wersją gry 1.8.7, oraz zaktualizowane poradniki.",
+     "pt": "Textos novos e corrigidos, em dia com a versão 1.8.7 do jogo, e os seus guias atualizados.",
+     "ru": "Новые и исправленные тексты под версию игры 1.8.7 и обновлённые справки.",
+     "vi": "Văn bản mới và đã sửa, cập nhật theo phiên bản 1.8.7 của trò chơi, cùng các tài liệu hướng dẫn được cập nhật.",
+     "zh": "新增及修订文本，已同步至游戏1.8.7版本，附带最新指南。"
+    }
+   },
+   {
+    "version": 19,
+    "juego": "1.8.7",
+    "texto": "Textos nuevos y corregidos, al día con la versión 1.8.7 del juego, y sus guías puestas al día.",
+    "textos": {
+     "es": "Textos nuevos y corregidos, al día con la versión 1.8.7 del juego, y sus guías puestas al día.",
+     "en": "New and corrected texts, up to date with version 1.8.7 of the game, and its guides brought up to date.",
+     "pl": "Nowe i poprawione teksty, zgodne z wersją gry 1.8.7, oraz zaktualizowane poradniki.",
+     "pt": "Textos novos e corrigidos, em dia com a versão 1.8.7 do jogo, e os seus guias atualizados.",
+     "ru": "Новые и исправленные тексты под версию игры 1.8.7 и обновлённые справки.",
+     "vi": "Văn bản mới và đã sửa, cập nhật theo phiên bản 1.8.7 của trò chơi, cùng các tài liệu hướng dẫn được cập nhật.",
+     "zh": "新增及修订文本，已同步至游戏1.8.7版本，附带最新指南。"
+    }
+   },
    {
     "version": 18,
     "juego": "1.8.6",
@@ -10748,8 +11711,8 @@
   ]
  },
  "sonidos-genny": {
-  "version": 9,
-  "huella": "a9df11bab30adf5d2590fa6aece29b1e94296b17f631f039eaa64170d8b6498c",
+  "version": 10,
+  "huella": "3317f6308c476328ee50975caa73565ada3c2737a07a0e582dd6e7753e8d250a",
   "archivos": [
    "data/sonidos/genny/CREDITOS.txt",
    "data/sonidos/genny/a_tiro_entra.flac",
@@ -10799,6 +11762,8 @@
    "data/sonidos/genny/amb_rv_mercado.flac",
    "data/sonidos/genny/amb_sin_voluntad.flac",
    "data/sonidos/genny/amb_sueno.flac",
+   "data/sonidos/genny/amb_tm_dunas.flac",
+   "data/sonidos/genny/amb_tm_selva.flac",
    "data/sonidos/genny/amenaza_barrio.flac",
    "data/sonidos/genny/amigo_entra.flac",
    "data/sonidos/genny/amigo_sale.flac",
@@ -10865,6 +11830,9 @@
    "data/sonidos/genny/biblioteca_sala.flac",
    "data/sonidos/genny/billar_tacada.flac",
    "data/sonidos/genny/billar_tronera.flac",
+   "data/sonidos/genny/bingo_bola.flac",
+   "data/sonidos/genny/bingo_premio.flac",
+   "data/sonidos/genny/bingo_tienes.flac",
    "data/sonidos/genny/boda_arroz.flac",
    "data/sonidos/genny/bodega_cierre.flac",
    "data/sonidos/genny/boletin_radio.flac",
@@ -10901,6 +11869,7 @@
    "data/sonidos/genny/canto_asamblea.flac",
    "data/sonidos/genny/carcel_ambiente.flac",
    "data/sonidos/genny/carga_cajas.flac",
+   "data/sonidos/genny/carga_electrica.flac",
    "data/sonidos/genny/carraca.flac",
    "data/sonidos/genny/carrete.flac",
    "data/sonidos/genny/cartas.flac",
@@ -10925,6 +11894,7 @@
    "data/sonidos/genny/chat_accion.flac",
    "data/sonidos/genny/chat_fuera.flac",
    "data/sonidos/genny/chat_personaje.flac",
+   "data/sonidos/genny/chispas_cable.flac",
    "data/sonidos/genny/choque.flac",
    "data/sonidos/genny/choque_leve.flac",
    "data/sonidos/genny/choque_pared.flac",
@@ -11035,6 +12005,7 @@
    "data/sonidos/genny/estres_crisis.flac",
    "data/sonidos/genny/estres_latido.flac",
    "data/sonidos/genny/estres_respira.flac",
+   "data/sonidos/genny/estructura_cruje.flac",
    "data/sonidos/genny/evento.flac",
    "data/sonidos/genny/examen_aprobado.flac",
    "data/sonidos/genny/examen_suspenso.flac",
@@ -11079,6 +12050,7 @@
    "data/sonidos/genny/fuego.flac",
    "data/sonidos/genny/fuego_apagado.flac",
    "data/sonidos/genny/fuego_propaga.flac",
+   "data/sonidos/genny/fuga_gas.flac",
    "data/sonidos/genny/furgon_traslado.flac",
    "data/sonidos/genny/galeria_mina.flac",
    "data/sonidos/genny/gallo.flac",
@@ -11253,6 +12225,8 @@
    "data/sonidos/genny/mesa_cante.flac",
    "data/sonidos/genny/mesa_carta.flac",
    "data/sonidos/genny/mesa_dado.flac",
+   "data/sonidos/genny/mesa_escoba.flac",
+   "data/sonidos/genny/mesa_guerra.flac",
    "data/sonidos/genny/mesa_repartir.flac",
    "data/sonidos/genny/mina_armada.flac",
    "data/sonidos/genny/mina_colocar.flac",
@@ -11260,12 +12234,14 @@
    "data/sonidos/genny/mision_ok.flac",
    "data/sonidos/genny/mordisco.flac",
    "data/sonidos/genny/motor_apagar.flac",
+   "data/sonidos/genny/motor_autobus_electrico.flac",
    "data/sonidos/genny/motor_avioneta.flac",
    "data/sonidos/genny/motor_barco.flac",
    "data/sonidos/genny/motor_bici.flac",
    "data/sonidos/genny/motor_camion.flac",
    "data/sonidos/genny/motor_chopper.flac",
    "data/sonidos/genny/motor_coche.flac",
+   "data/sonidos/genny/motor_coche_electrico.flac",
    "data/sonidos/genny/motor_deportivo.flac",
    "data/sonidos/genny/motor_electrico.flac",
    "data/sonidos/genny/motor_escape_deportivo.flac",
@@ -11394,6 +12370,8 @@
    "data/sonidos/genny/proyector_cine.flac",
    "data/sonidos/genny/publico_sala.flac",
    "data/sonidos/genny/puente_eco.flac",
+   "data/sonidos/genny/puerta_autobus_abrir.flac",
+   "data/sonidos/genny/puerta_autobus_cerrar.flac",
    "data/sonidos/genny/puerta_coche.flac",
    "data/sonidos/genny/puerta_entrar.flac",
    "data/sonidos/genny/puerta_iglesia.flac",
@@ -11404,6 +12382,8 @@
    "data/sonidos/genny/pulso_ritmo.flac",
    "data/sonidos/genny/punteria_centro.flac",
    "data/sonidos/genny/punteria_tono.flac",
+   "data/sonidos/genny/quejido_debil.flac",
+   "data/sonidos/genny/quejido_debil_mujer.flac",
    "data/sonidos/genny/radar.flac",
    "data/sonidos/genny/radio_cambio.flac",
    "data/sonidos/genny/radio_pirata.flac",
@@ -11427,6 +12407,8 @@
    "data/sonidos/genny/reparar.flac",
    "data/sonidos/genny/reponer.flac",
    "data/sonidos/genny/repostar.flac",
+   "data/sonidos/genny/rescate_atrapada.flac",
+   "data/sonidos/genny/rescate_atrapado.flac",
    "data/sonidos/genny/reserva.flac",
    "data/sonidos/genny/reserva_encargo.flac",
    "data/sonidos/genny/reserva_placa.flac",
@@ -11438,6 +12420,7 @@
    "data/sonidos/genny/risas_publico.flac",
    "data/sonidos/genny/rival_sintonia.flac",
    "data/sonidos/genny/rodadura.flac",
+   "data/sonidos/genny/rotativa.flac",
    "data/sonidos/genny/rueda_fortuna.flac",
    "data/sonidos/genny/ruleta.flac",
    "data/sonidos/genny/ruptura.flac",
@@ -11532,6 +12515,8 @@
    "data/sonidos/genny/tiros_lejanos.flac",
    "data/sonidos/genny/titulo.flac",
    "data/sonidos/genny/tiza_pizarra.flac",
+   "data/sonidos/genny/tm_cencerro.flac",
+   "data/sonidos/genny/tm_mono_aullador.flac",
    "data/sonidos/genny/tomar_caballo.flac",
    "data/sonidos/genny/tomar_copa.flac",
    "data/sonidos/genny/tomar_cristal.flac",
@@ -11563,7 +12548,10 @@
    "data/sonidos/genny/torneo_anuncio.flac",
    "data/sonidos/genny/tos.flac",
    "data/sonidos/genny/tragaperras_bote.flac",
+   "data/sonidos/genny/tragaperras_capitulo.flac",
+   "data/sonidos/genny/tragaperras_cofre.flac",
    "data/sonidos/genny/tragaperras_giro.flac",
+   "data/sonidos/genny/tragaperras_pista.flac",
    "data/sonidos/genny/tragaperras_premio.flac",
    "data/sonidos/genny/tranvia.flac",
    "data/sonidos/genny/tranvia_campana.flac",
@@ -11572,6 +12560,7 @@
    "data/sonidos/genny/tren_silbato.flac",
    "data/sonidos/genny/truco_accion.flac",
    "data/sonidos/genny/truco_activar.flac",
+   "data/sonidos/genny/truco_canto.flac",
    "data/sonidos/genny/truco_desactivar.flac",
    "data/sonidos/genny/trueno.flac",
    "data/sonidos/genny/tunel_fuga.flac",
@@ -11598,6 +12587,20 @@
    "data/sonidos/genny/voz_pulso.flac"
   ],
   "novedades": [
+   {
+    "version": 10,
+    "juego": "1.8.7",
+    "texto": "Sonidos nuevos o cambiados, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Sonidos nuevos o cambiados, al día con la versión 1.8.7 del juego.",
+     "en": "New or changed sounds, up to date with version 1.8.7 of the game.",
+     "pl": "Nowe albo zmienione dźwięki, zgodne z wersją gry 1.8.7.",
+     "pt": "Sons novos ou alterados, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Новые или изменённые звуки под версию игры 1.8.7.",
+     "vi": "Âm thanh mới hoặc đã thay đổi, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "新增或调整的音效，已与游戏1.8.7版本同步。"
+    }
+   },
    {
     "version": 9,
     "juego": "1.8.6",
@@ -11695,8 +12698,8 @@
   ]
  },
  "idioma-pt": {
-  "version": 17,
-  "huella": "2d3793d86d19f2c45527eb861c3ab29b08152c74b658d71f337c89a7897ab22c",
+  "version": 19,
+  "huella": "f3c5efbc9f460f6e6a8e999900d026e66efcd36de912d0463d271d1e778504a8",
   "archivos": [
    "data/idiomas/pt/idioma.json",
    "data/idiomas/pt/mando_teclas.json",
@@ -11709,6 +12712,34 @@
    "data/docs/teclas_pt.html"
   ],
   "novedades": [
+   {
+    "version": 19,
+    "juego": "1.8.7",
+    "texto": "Textos nuevos y corregidos, al día con la versión 1.8.7 del juego, y sus guías puestas al día.",
+    "textos": {
+     "es": "Textos nuevos y corregidos, al día con la versión 1.8.7 del juego, y sus guías puestas al día.",
+     "en": "New and corrected texts, up to date with version 1.8.7 of the game, and its guides brought up to date.",
+     "pl": "Nowe i poprawione teksty, zgodne z wersją gry 1.8.7, oraz zaktualizowane poradniki.",
+     "pt": "Textos novos e corrigidos, em dia com a versão 1.8.7 do jogo, e os seus guias atualizados.",
+     "ru": "Новые и исправленные тексты под версию игры 1.8.7 и обновлённые справки.",
+     "vi": "Văn bản mới và đã sửa, cập nhật theo phiên bản 1.8.7 của trò chơi, cùng các tài liệu hướng dẫn được cập nhật.",
+     "zh": "新增及修订文本，已同步至游戏1.8.7版本，附带最新指南。"
+    }
+   },
+   {
+    "version": 18,
+    "juego": "1.8.7",
+    "texto": "Textos nuevos y corregidos, al día con la versión 1.8.7 del juego, y sus guías puestas al día.",
+    "textos": {
+     "es": "Textos nuevos y corregidos, al día con la versión 1.8.7 del juego, y sus guías puestas al día.",
+     "en": "New and corrected texts, up to date with version 1.8.7 of the game, and its guides brought up to date.",
+     "pl": "Nowe i poprawione teksty, zgodne z wersją gry 1.8.7, oraz zaktualizowane poradniki.",
+     "pt": "Textos novos e corrigidos, em dia com a versão 1.8.7 do jogo, e os seus guias atualizados.",
+     "ru": "Новые и исправленные тексты под версию игры 1.8.7 и обновлённые справки.",
+     "vi": "Văn bản mới và đã sửa, cập nhật theo phiên bản 1.8.7 của trò chơi, cùng các tài liệu hướng dẫn được cập nhật.",
+     "zh": "新增及修订文本，已同步至游戏1.8.7版本，附带最新指南。"
+    }
+   },
    {
     "version": 17,
     "juego": "1.8.6",
@@ -11832,12 +12863,40 @@
   ]
  },
  "mod-el_diablo": {
-  "version": 6,
-  "huella": "b94bb64c64676c2f1b7729668b6395df475480c87dbfd7a91ad5403278cb160d",
+  "version": 8,
+  "huella": "0be68f9d250759ef999acffae83011c13beee3d38dd5601767348ccbf62c81ab",
   "archivos": [
    "data/mods/el_diablo.pbm"
   ],
   "novedades": [
+   {
+    "version": 8,
+    "juego": "1.8.7",
+    "texto": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+     "en": "Changes to the mod, up to date with version 1.8.7 of the game.",
+     "pl": "Zmiany w modzie, zgodne z wersją gry 1.8.7.",
+     "pt": "Mudanças no mod, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Изменения в моде под версию игры 1.8.7.",
+     "vi": "Thay đổi trong bản mod, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "模组更新日志，与游戏1.8.7版本同步。"
+    }
+   },
+   {
+    "version": 7,
+    "juego": "1.8.7",
+    "texto": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+     "en": "Changes to the mod, up to date with version 1.8.7 of the game.",
+     "pl": "Zmiany w modzie, zgodne z wersją gry 1.8.7.",
+     "pt": "Mudanças no mod, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Изменения в моде под версию игры 1.8.7.",
+     "vi": "Thay đổi trong bản mod, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "模组更新日志，与游戏1.8.7版本同步。"
+    }
+   },
    {
     "version": 6,
     "juego": "1.8.6",
@@ -11883,8 +12942,8 @@
   ]
  },
  "idioma-ru": {
-  "version": 17,
-  "huella": "5f78df233960a50677efce4551ca9f1f06bf8841cd7e5c72da2be07637755d5d",
+  "version": 19,
+  "huella": "f5ef747f5291a43f3191421a0ea9907f103a1c49ec87a6d244e7ca5e6089061e",
   "archivos": [
    "data/idiomas/ru/idioma.json",
    "data/idiomas/ru/mando_teclas.json",
@@ -11894,6 +12953,34 @@
    "data/docs/teclas_ru.html"
   ],
   "novedades": [
+   {
+    "version": 19,
+    "juego": "1.8.7",
+    "texto": "Textos nuevos y corregidos, al día con la versión 1.8.7 del juego, y sus guías puestas al día.",
+    "textos": {
+     "es": "Textos nuevos y corregidos, al día con la versión 1.8.7 del juego, y sus guías puestas al día.",
+     "en": "New and corrected texts, up to date with version 1.8.7 of the game, and its guides brought up to date.",
+     "pl": "Nowe i poprawione teksty, zgodne z wersją gry 1.8.7, oraz zaktualizowane poradniki.",
+     "pt": "Textos novos e corrigidos, em dia com a versão 1.8.7 do jogo, e os seus guias atualizados.",
+     "ru": "Новые и исправленные тексты под версию игры 1.8.7 и обновлённые справки.",
+     "vi": "Văn bản mới và đã sửa, cập nhật theo phiên bản 1.8.7 của trò chơi, cùng các tài liệu hướng dẫn được cập nhật.",
+     "zh": "新增及修订文本，已同步至游戏1.8.7版本，附带最新指南。"
+    }
+   },
+   {
+    "version": 18,
+    "juego": "1.8.7",
+    "texto": "Textos nuevos y corregidos, al día con la versión 1.8.7 del juego, y sus guías puestas al día.",
+    "textos": {
+     "es": "Textos nuevos y corregidos, al día con la versión 1.8.7 del juego, y sus guías puestas al día.",
+     "en": "New and corrected texts, up to date with version 1.8.7 of the game, and its guides brought up to date.",
+     "pl": "Nowe i poprawione teksty, zgodne z wersją gry 1.8.7, oraz zaktualizowane poradniki.",
+     "pt": "Textos novos e corrigidos, em dia com a versão 1.8.7 do jogo, e os seus guias atualizados.",
+     "ru": "Новые и исправленные тексты под версию игры 1.8.7 и обновлённые справки.",
+     "vi": "Văn bản mới và đã sửa, cập nhật theo phiên bản 1.8.7 của trò chơi, cùng các tài liệu hướng dẫn được cập nhật.",
+     "zh": "新增及修订文本，已同步至游戏1.8.7版本，附带最新指南。"
+    }
+   },
    {
     "version": 17,
     "juego": "1.8.6",
@@ -12004,8 +13091,8 @@
   ]
  },
  "idioma-pl": {
-  "version": 11,
-  "huella": "6a97fb27e9c59da88bd5c7415dac2747ddb2be4c461ed7bb84d3bfe141db298e",
+  "version": 13,
+  "huella": "254974c8ee90d7e456c1867e2dfd951229ae39a8624ac379890305541881eafb",
   "archivos": [
    "data/idiomas/pl/idioma.json",
    "data/idiomas/pl/mando_teclas.json",
@@ -12018,6 +13105,34 @@
    "data/docs/teclas_pl.html"
   ],
   "novedades": [
+   {
+    "version": 13,
+    "juego": "1.8.7",
+    "texto": "Textos nuevos y corregidos, al día con la versión 1.8.7 del juego, y sus guías puestas al día.",
+    "textos": {
+     "es": "Textos nuevos y corregidos, al día con la versión 1.8.7 del juego, y sus guías puestas al día.",
+     "en": "New and corrected texts, up to date with version 1.8.7 of the game, and its guides brought up to date.",
+     "pl": "Nowe i poprawione teksty, zgodne z wersją gry 1.8.7, oraz zaktualizowane poradniki.",
+     "pt": "Textos novos e corrigidos, em dia com a versão 1.8.7 do jogo, e os seus guias atualizados.",
+     "ru": "Новые и исправленные тексты под версию игры 1.8.7 и обновлённые справки.",
+     "vi": "Văn bản mới và đã sửa, cập nhật theo phiên bản 1.8.7 của trò chơi, cùng các tài liệu hướng dẫn được cập nhật.",
+     "zh": "新增及修订文本，已同步至游戏1.8.7版本，附带最新指南。"
+    }
+   },
+   {
+    "version": 12,
+    "juego": "1.8.7",
+    "texto": "Textos nuevos y corregidos, al día con la versión 1.8.7 del juego, y sus guías puestas al día.",
+    "textos": {
+     "es": "Textos nuevos y corregidos, al día con la versión 1.8.7 del juego, y sus guías puestas al día.",
+     "en": "New and corrected texts, up to date with version 1.8.7 of the game, and its guides brought up to date.",
+     "pl": "Nowe i poprawione teksty, zgodne z wersją gry 1.8.7, oraz zaktualizowane poradniki.",
+     "pt": "Textos novos e corrigidos, em dia com a versão 1.8.7 do jogo, e os seus guias atualizados.",
+     "ru": "Новые и исправленные тексты под версию игры 1.8.7 и обновлённые справки.",
+     "vi": "Văn bản mới và đã sửa, cập nhật theo phiên bản 1.8.7 của trò chơi, cùng các tài liệu hướng dẫn được cập nhật.",
+     "zh": "新增及修订文本，已同步至游戏1.8.7版本，附带最新指南。"
+    }
+   },
    {
     "version": 11,
     "juego": "1.8.6",
@@ -14533,12 +15648,40 @@
   ]
  },
  "mod-rocaviva": {
-  "version": 5,
-  "huella": "2c4ed540d18f9180f368f38582b7f87bd4f8245a94b76550cecea2cc4534c914",
+  "version": 7,
+  "huella": "d5a117f9040facdec2758a870e1d89196cfe6edb990046c6bdf7e0b35c4265d5",
   "archivos": [
    "data/mods/rocaviva.pbm"
   ],
   "novedades": [
+   {
+    "version": 7,
+    "juego": "1.8.7",
+    "texto": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+     "en": "Changes to the mod, up to date with version 1.8.7 of the game.",
+     "pl": "Zmiany w modzie, zgodne z wersją gry 1.8.7.",
+     "pt": "Mudanças no mod, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Изменения в моде под версию игры 1.8.7.",
+     "vi": "Thay đổi trong bản mod, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "模组更新日志，与游戏1.8.7版本同步。"
+    }
+   },
+   {
+    "version": 6,
+    "juego": "1.8.7",
+    "texto": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+     "en": "Changes to the mod, up to date with version 1.8.7 of the game.",
+     "pl": "Zmiany w modzie, zgodne z wersją gry 1.8.7.",
+     "pt": "Mudanças no mod, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Изменения в моде под версию игры 1.8.7.",
+     "vi": "Thay đổi trong bản mod, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "模组更新日志，与游戏1.8.7版本同步。"
+    }
+   },
    {
     "version": 5,
     "juego": "1.8.6",
@@ -14610,12 +15753,40 @@
   ]
  },
  "mod-new_calder": {
-  "version": 4,
-  "huella": "65ae0291f3ae1ce4f53ecb3ba884c1bd4bf2f2453a1de87326a2d29ead4aa414",
+  "version": 6,
+  "huella": "6c52f907a185feae71fce9c6b85d07787fae4625f93d4c798c32250bd8b46cc2",
   "archivos": [
    "data/mods/new_calder.pbm"
   ],
   "novedades": [
+   {
+    "version": 6,
+    "juego": "1.8.7",
+    "texto": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+     "en": "Changes to the mod, up to date with version 1.8.7 of the game.",
+     "pl": "Zmiany w modzie, zgodne z wersją gry 1.8.7.",
+     "pt": "Mudanças no mod, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Изменения в моде под версию игры 1.8.7.",
+     "vi": "Thay đổi trong bản mod, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "模组更新日志，与游戏1.8.7版本同步。"
+    }
+   },
+   {
+    "version": 5,
+    "juego": "1.8.7",
+    "texto": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+     "en": "Changes to the mod, up to date with version 1.8.7 of the game.",
+     "pl": "Zmiany w modzie, zgodne z wersją gry 1.8.7.",
+     "pt": "Mudanças no mod, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Изменения в моде под версию игры 1.8.7.",
+     "vi": "Thay đổi trong bản mod, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "模组更新日志，与游戏1.8.7版本同步。"
+    }
+   },
    {
     "version": 4,
     "juego": "1.8.6",
@@ -16271,8 +17442,8 @@
   ]
  },
  "sonidos-modelado-fisico": {
-  "version": 4,
-  "huella": "9d2f61517e4bee5ce025db0b508f9f505ecae39f2ea6390e09483ac1d50e12bf",
+  "version": 5,
+  "huella": "cf4baaa484e48cf65aab4eaba5a195eebc85f5d70552337207aafec8e713bde2",
   "archivos": [
    "data/sonidos/modelado_fisico/CREDITOS.txt",
    "data/sonidos/modelado_fisico/a_tiro_entra.flac",
@@ -16322,6 +17493,8 @@
    "data/sonidos/modelado_fisico/amb_rv_mercado.flac",
    "data/sonidos/modelado_fisico/amb_sin_voluntad.flac",
    "data/sonidos/modelado_fisico/amb_sueno.flac",
+   "data/sonidos/modelado_fisico/amb_tm_dunas.flac",
+   "data/sonidos/modelado_fisico/amb_tm_selva.flac",
    "data/sonidos/modelado_fisico/amenaza_barrio.flac",
    "data/sonidos/modelado_fisico/amigo_entra.flac",
    "data/sonidos/modelado_fisico/amigo_sale.flac",
@@ -16388,6 +17561,9 @@
    "data/sonidos/modelado_fisico/biblioteca_sala.flac",
    "data/sonidos/modelado_fisico/billar_tacada.flac",
    "data/sonidos/modelado_fisico/billar_tronera.flac",
+   "data/sonidos/modelado_fisico/bingo_bola.flac",
+   "data/sonidos/modelado_fisico/bingo_premio.flac",
+   "data/sonidos/modelado_fisico/bingo_tienes.flac",
    "data/sonidos/modelado_fisico/boda_arroz.flac",
    "data/sonidos/modelado_fisico/bodega_cierre.flac",
    "data/sonidos/modelado_fisico/boletin_radio.flac",
@@ -16424,6 +17600,7 @@
    "data/sonidos/modelado_fisico/canto_asamblea.flac",
    "data/sonidos/modelado_fisico/carcel_ambiente.flac",
    "data/sonidos/modelado_fisico/carga_cajas.flac",
+   "data/sonidos/modelado_fisico/carga_electrica.flac",
    "data/sonidos/modelado_fisico/carraca.flac",
    "data/sonidos/modelado_fisico/carrete.flac",
    "data/sonidos/modelado_fisico/cartas.flac",
@@ -16448,6 +17625,7 @@
    "data/sonidos/modelado_fisico/chat_accion.flac",
    "data/sonidos/modelado_fisico/chat_fuera.flac",
    "data/sonidos/modelado_fisico/chat_personaje.flac",
+   "data/sonidos/modelado_fisico/chispas_cable.flac",
    "data/sonidos/modelado_fisico/choque.flac",
    "data/sonidos/modelado_fisico/choque_leve.flac",
    "data/sonidos/modelado_fisico/choque_pared.flac",
@@ -16582,6 +17760,7 @@
    "data/sonidos/modelado_fisico/estres_crisis.flac",
    "data/sonidos/modelado_fisico/estres_latido.flac",
    "data/sonidos/modelado_fisico/estres_respira.flac",
+   "data/sonidos/modelado_fisico/estructura_cruje.flac",
    "data/sonidos/modelado_fisico/evento.flac",
    "data/sonidos/modelado_fisico/examen_aprobado.flac",
    "data/sonidos/modelado_fisico/examen_suspenso.flac",
@@ -16628,6 +17807,7 @@
    "data/sonidos/modelado_fisico/fuego.flac",
    "data/sonidos/modelado_fisico/fuego_apagado.flac",
    "data/sonidos/modelado_fisico/fuego_propaga.flac",
+   "data/sonidos/modelado_fisico/fuga_gas.flac",
    "data/sonidos/modelado_fisico/furgon_traslado.flac",
    "data/sonidos/modelado_fisico/galeria_mina.flac",
    "data/sonidos/modelado_fisico/gallo.flac",
@@ -16802,6 +17982,8 @@
    "data/sonidos/modelado_fisico/mesa_cante.flac",
    "data/sonidos/modelado_fisico/mesa_carta.flac",
    "data/sonidos/modelado_fisico/mesa_dado.flac",
+   "data/sonidos/modelado_fisico/mesa_escoba.flac",
+   "data/sonidos/modelado_fisico/mesa_guerra.flac",
    "data/sonidos/modelado_fisico/mesa_repartir.flac",
    "data/sonidos/modelado_fisico/mina_armada.flac",
    "data/sonidos/modelado_fisico/mina_colocar.flac",
@@ -16809,12 +17991,14 @@
    "data/sonidos/modelado_fisico/mision_ok.flac",
    "data/sonidos/modelado_fisico/mordisco.flac",
    "data/sonidos/modelado_fisico/motor_apagar.flac",
+   "data/sonidos/modelado_fisico/motor_autobus_electrico.flac",
    "data/sonidos/modelado_fisico/motor_avioneta.flac",
    "data/sonidos/modelado_fisico/motor_barco.flac",
    "data/sonidos/modelado_fisico/motor_bici.flac",
    "data/sonidos/modelado_fisico/motor_camion.flac",
    "data/sonidos/modelado_fisico/motor_chopper.flac",
    "data/sonidos/modelado_fisico/motor_coche.flac",
+   "data/sonidos/modelado_fisico/motor_coche_electrico.flac",
    "data/sonidos/modelado_fisico/motor_deportivo.flac",
    "data/sonidos/modelado_fisico/motor_electrico.flac",
    "data/sonidos/modelado_fisico/motor_escape_deportivo.flac",
@@ -16949,6 +18133,8 @@
    "data/sonidos/modelado_fisico/proyector_cine.flac",
    "data/sonidos/modelado_fisico/publico_sala.flac",
    "data/sonidos/modelado_fisico/puente_eco.flac",
+   "data/sonidos/modelado_fisico/puerta_autobus_abrir.flac",
+   "data/sonidos/modelado_fisico/puerta_autobus_cerrar.flac",
    "data/sonidos/modelado_fisico/puerta_coche.flac",
    "data/sonidos/modelado_fisico/puerta_entrar.flac",
    "data/sonidos/modelado_fisico/puerta_iglesia.flac",
@@ -16959,6 +18145,8 @@
    "data/sonidos/modelado_fisico/pulso_ritmo.flac",
    "data/sonidos/modelado_fisico/punteria_centro.flac",
    "data/sonidos/modelado_fisico/punteria_tono.flac",
+   "data/sonidos/modelado_fisico/quejido_debil.flac",
+   "data/sonidos/modelado_fisico/quejido_debil_mujer.flac",
    "data/sonidos/modelado_fisico/radar.flac",
    "data/sonidos/modelado_fisico/radio_cambio.flac",
    "data/sonidos/modelado_fisico/radio_pirata.flac",
@@ -16982,6 +18170,8 @@
    "data/sonidos/modelado_fisico/reparar.flac",
    "data/sonidos/modelado_fisico/reponer.flac",
    "data/sonidos/modelado_fisico/repostar.flac",
+   "data/sonidos/modelado_fisico/rescate_atrapada.flac",
+   "data/sonidos/modelado_fisico/rescate_atrapado.flac",
    "data/sonidos/modelado_fisico/reserva.flac",
    "data/sonidos/modelado_fisico/reserva_encargo.flac",
    "data/sonidos/modelado_fisico/reserva_placa.flac",
@@ -16993,6 +18183,7 @@
    "data/sonidos/modelado_fisico/risas_publico.flac",
    "data/sonidos/modelado_fisico/rival_sintonia.flac",
    "data/sonidos/modelado_fisico/rodadura.flac",
+   "data/sonidos/modelado_fisico/rotativa.flac",
    "data/sonidos/modelado_fisico/rueda_fortuna.flac",
    "data/sonidos/modelado_fisico/ruleta.flac",
    "data/sonidos/modelado_fisico/ruptura.flac",
@@ -17087,6 +18278,8 @@
    "data/sonidos/modelado_fisico/tiros_lejanos.flac",
    "data/sonidos/modelado_fisico/titulo.flac",
    "data/sonidos/modelado_fisico/tiza_pizarra.flac",
+   "data/sonidos/modelado_fisico/tm_cencerro.flac",
+   "data/sonidos/modelado_fisico/tm_mono_aullador.flac",
    "data/sonidos/modelado_fisico/tomar_caballo.flac",
    "data/sonidos/modelado_fisico/tomar_copa.flac",
    "data/sonidos/modelado_fisico/tomar_cristal.flac",
@@ -17118,7 +18311,10 @@
    "data/sonidos/modelado_fisico/torneo_anuncio.flac",
    "data/sonidos/modelado_fisico/tos.flac",
    "data/sonidos/modelado_fisico/tragaperras_bote.flac",
+   "data/sonidos/modelado_fisico/tragaperras_capitulo.flac",
+   "data/sonidos/modelado_fisico/tragaperras_cofre.flac",
    "data/sonidos/modelado_fisico/tragaperras_giro.flac",
+   "data/sonidos/modelado_fisico/tragaperras_pista.flac",
    "data/sonidos/modelado_fisico/tragaperras_premio.flac",
    "data/sonidos/modelado_fisico/tranvia.flac",
    "data/sonidos/modelado_fisico/tranvia_campana.flac",
@@ -17127,6 +18323,7 @@
    "data/sonidos/modelado_fisico/tren_silbato.flac",
    "data/sonidos/modelado_fisico/truco_accion.flac",
    "data/sonidos/modelado_fisico/truco_activar.flac",
+   "data/sonidos/modelado_fisico/truco_canto.flac",
    "data/sonidos/modelado_fisico/truco_desactivar.flac",
    "data/sonidos/modelado_fisico/trueno.flac",
    "data/sonidos/modelado_fisico/tunel_fuga.flac",
@@ -17336,6 +18533,20 @@
   ],
   "novedades": [
    {
+    "version": 5,
+    "juego": "1.8.7",
+    "texto": "Sonidos nuevos o cambiados, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Sonidos nuevos o cambiados, al día con la versión 1.8.7 del juego.",
+     "en": "New or changed sounds, up to date with version 1.8.7 of the game.",
+     "pl": "Nowe albo zmienione dźwięki, zgodne z wersją gry 1.8.7.",
+     "pt": "Sons novos ou alterados, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Новые или изменённые звуки под версию игры 1.8.7.",
+     "vi": "Âm thanh mới hoặc đã thay đổi, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "新增或调整的音效，已与游戏1.8.7版本同步。"
+    }
+   },
+   {
     "version": 4,
     "juego": "1.8.6",
     "texto": "Sonidos nuevos o cambiados, al día con la versión 1.8.6 del juego.",
@@ -17393,8 +18604,8 @@
   ]
  },
  "idioma-zh": {
-  "version": 6,
-  "huella": "d17c849b9f15576c397948529235bb7e14611d15d5c88f7f58d2343348e3caee",
+  "version": 8,
+  "huella": "532a39b5beb23b6393eca25876dc332e3d0d46820e68bad6f244832fe0f897af",
   "archivos": [
    "data/idiomas/zh/idioma.json",
    "data/idiomas/zh/mando_teclas.json",
@@ -17408,6 +18619,34 @@
    "data/docs/teclas_zh.html"
   ],
   "novedades": [
+   {
+    "version": 8,
+    "juego": "1.8.7",
+    "texto": "Textos nuevos y corregidos, al día con la versión 1.8.7 del juego, y sus guías puestas al día.",
+    "textos": {
+     "es": "Textos nuevos y corregidos, al día con la versión 1.8.7 del juego, y sus guías puestas al día.",
+     "en": "New and corrected texts, up to date with version 1.8.7 of the game, and its guides brought up to date.",
+     "pl": "Nowe i poprawione teksty, zgodne z wersją gry 1.8.7, oraz zaktualizowane poradniki.",
+     "pt": "Textos novos e corrigidos, em dia com a versão 1.8.7 do jogo, e os seus guias atualizados.",
+     "ru": "Новые и исправленные тексты под версию игры 1.8.7 и обновлённые справки.",
+     "vi": "Văn bản mới và đã sửa, cập nhật theo phiên bản 1.8.7 của trò chơi, cùng các tài liệu hướng dẫn được cập nhật.",
+     "zh": "新增及修订文本，已同步至游戏1.8.7版本，附带最新指南。"
+    }
+   },
+   {
+    "version": 7,
+    "juego": "1.8.7",
+    "texto": "Textos nuevos y corregidos, al día con la versión 1.8.7 del juego, y sus guías puestas al día.",
+    "textos": {
+     "es": "Textos nuevos y corregidos, al día con la versión 1.8.7 del juego, y sus guías puestas al día.",
+     "en": "New and corrected texts, up to date with version 1.8.7 of the game, and its guides brought up to date.",
+     "pl": "Nowe i poprawione teksty, zgodne z wersją gry 1.8.7, oraz zaktualizowane poradniki.",
+     "pt": "Textos novos e corrigidos, em dia com a versão 1.8.7 do jogo, e os seus guias atualizados.",
+     "ru": "Новые и исправленные тексты под версию игры 1.8.7 и обновлённые справки.",
+     "vi": "Văn bản mới và đã sửa, cập nhật theo phiên bản 1.8.7 của trò chơi, cùng các tài liệu hướng dẫn được cập nhật.",
+     "zh": "新增及修订文本，已同步至游戏1.8.7版本，附带最新指南。"
+    }
+   },
    {
     "version": 6,
     "juego": "1.8.6",
@@ -17495,8 +18734,8 @@
   ]
  },
  "sonidos-alquimia": {
-  "version": 1,
-  "huella": "e69dfbbcec485d170647adf53b0a35c26ac4d07ae62a4b2005f33533d640c52f",
+  "version": 2,
+  "huella": "7891f77b41442cb99e051cc28dd90d28e28bdcf9ee24684548aa6ab1c81d3fd3",
   "archivos": [
    "data/sonidos/alquimia/CREDITOS.txt",
    "data/sonidos/alquimia/a_tiro_entra.flac",
@@ -17546,6 +18785,8 @@
    "data/sonidos/alquimia/amb_rv_mercado.flac",
    "data/sonidos/alquimia/amb_sin_voluntad.flac",
    "data/sonidos/alquimia/amb_sueno.flac",
+   "data/sonidos/alquimia/amb_tm_dunas.flac",
+   "data/sonidos/alquimia/amb_tm_selva.flac",
    "data/sonidos/alquimia/amenaza_barrio.flac",
    "data/sonidos/alquimia/amigo_entra.flac",
    "data/sonidos/alquimia/amigo_sale.flac",
@@ -17612,6 +18853,9 @@
    "data/sonidos/alquimia/biblioteca_sala.flac",
    "data/sonidos/alquimia/billar_tacada.flac",
    "data/sonidos/alquimia/billar_tronera.flac",
+   "data/sonidos/alquimia/bingo_bola.flac",
+   "data/sonidos/alquimia/bingo_premio.flac",
+   "data/sonidos/alquimia/bingo_tienes.flac",
    "data/sonidos/alquimia/boda_arroz.flac",
    "data/sonidos/alquimia/bodega_cierre.flac",
    "data/sonidos/alquimia/boletin_radio.flac",
@@ -17648,6 +18892,7 @@
    "data/sonidos/alquimia/canto_asamblea.flac",
    "data/sonidos/alquimia/carcel_ambiente.flac",
    "data/sonidos/alquimia/carga_cajas.flac",
+   "data/sonidos/alquimia/carga_electrica.flac",
    "data/sonidos/alquimia/carraca.flac",
    "data/sonidos/alquimia/carrete.flac",
    "data/sonidos/alquimia/cartas.flac",
@@ -17672,6 +18917,7 @@
    "data/sonidos/alquimia/chat_accion.flac",
    "data/sonidos/alquimia/chat_fuera.flac",
    "data/sonidos/alquimia/chat_personaje.flac",
+   "data/sonidos/alquimia/chispas_cable.flac",
    "data/sonidos/alquimia/choque.flac",
    "data/sonidos/alquimia/choque_leve.flac",
    "data/sonidos/alquimia/choque_pared.flac",
@@ -17824,6 +19070,7 @@
    "data/sonidos/alquimia/estres_crisis.flac",
    "data/sonidos/alquimia/estres_latido.flac",
    "data/sonidos/alquimia/estres_respira.flac",
+   "data/sonidos/alquimia/estructura_cruje.flac",
    "data/sonidos/alquimia/evento.flac",
    "data/sonidos/alquimia/examen_aprobado.flac",
    "data/sonidos/alquimia/examen_suspenso.flac",
@@ -17870,6 +19117,7 @@
    "data/sonidos/alquimia/fuego.flac",
    "data/sonidos/alquimia/fuego_apagado.flac",
    "data/sonidos/alquimia/fuego_propaga.flac",
+   "data/sonidos/alquimia/fuga_gas.flac",
    "data/sonidos/alquimia/furgon_traslado.flac",
    "data/sonidos/alquimia/galeria_mina.flac",
    "data/sonidos/alquimia/gallo.flac",
@@ -18046,6 +19294,8 @@
    "data/sonidos/alquimia/mesa_cante.flac",
    "data/sonidos/alquimia/mesa_carta.flac",
    "data/sonidos/alquimia/mesa_dado.flac",
+   "data/sonidos/alquimia/mesa_escoba.flac",
+   "data/sonidos/alquimia/mesa_guerra.flac",
    "data/sonidos/alquimia/mesa_repartir.flac",
    "data/sonidos/alquimia/mina_armada.flac",
    "data/sonidos/alquimia/mina_colocar.flac",
@@ -18053,12 +19303,14 @@
    "data/sonidos/alquimia/mision_ok.flac",
    "data/sonidos/alquimia/mordisco.flac",
    "data/sonidos/alquimia/motor_apagar.flac",
+   "data/sonidos/alquimia/motor_autobus_electrico.flac",
    "data/sonidos/alquimia/motor_avioneta.flac",
    "data/sonidos/alquimia/motor_barco.flac",
    "data/sonidos/alquimia/motor_bici.flac",
    "data/sonidos/alquimia/motor_camion.flac",
    "data/sonidos/alquimia/motor_chopper.flac",
    "data/sonidos/alquimia/motor_coche.flac",
+   "data/sonidos/alquimia/motor_coche_electrico.flac",
    "data/sonidos/alquimia/motor_deportivo.flac",
    "data/sonidos/alquimia/motor_electrico.flac",
    "data/sonidos/alquimia/motor_escape_deportivo.flac",
@@ -18193,6 +19445,8 @@
    "data/sonidos/alquimia/proyector_cine.flac",
    "data/sonidos/alquimia/publico_sala.flac",
    "data/sonidos/alquimia/puente_eco.flac",
+   "data/sonidos/alquimia/puerta_autobus_abrir.flac",
+   "data/sonidos/alquimia/puerta_autobus_cerrar.flac",
    "data/sonidos/alquimia/puerta_coche.flac",
    "data/sonidos/alquimia/puerta_entrar.flac",
    "data/sonidos/alquimia/puerta_iglesia.flac",
@@ -18203,6 +19457,8 @@
    "data/sonidos/alquimia/pulso_ritmo.flac",
    "data/sonidos/alquimia/punteria_centro.flac",
    "data/sonidos/alquimia/punteria_tono.flac",
+   "data/sonidos/alquimia/quejido_debil.flac",
+   "data/sonidos/alquimia/quejido_debil_mujer.flac",
    "data/sonidos/alquimia/radar.flac",
    "data/sonidos/alquimia/radio_cambio.flac",
    "data/sonidos/alquimia/radio_pirata.flac",
@@ -18226,6 +19482,8 @@
    "data/sonidos/alquimia/reparar.flac",
    "data/sonidos/alquimia/reponer.flac",
    "data/sonidos/alquimia/repostar.flac",
+   "data/sonidos/alquimia/rescate_atrapada.flac",
+   "data/sonidos/alquimia/rescate_atrapado.flac",
    "data/sonidos/alquimia/reserva.flac",
    "data/sonidos/alquimia/reserva_encargo.flac",
    "data/sonidos/alquimia/reserva_placa.flac",
@@ -18237,6 +19495,7 @@
    "data/sonidos/alquimia/risas_publico.flac",
    "data/sonidos/alquimia/rival_sintonia.flac",
    "data/sonidos/alquimia/rodadura.flac",
+   "data/sonidos/alquimia/rotativa.flac",
    "data/sonidos/alquimia/rueda_fortuna.flac",
    "data/sonidos/alquimia/ruleta.flac",
    "data/sonidos/alquimia/ruptura.flac",
@@ -18343,6 +19602,8 @@
    "data/sonidos/alquimia/tiros_lejanos_lejos.flac",
    "data/sonidos/alquimia/titulo.flac",
    "data/sonidos/alquimia/tiza_pizarra.flac",
+   "data/sonidos/alquimia/tm_cencerro.flac",
+   "data/sonidos/alquimia/tm_mono_aullador.flac",
    "data/sonidos/alquimia/tomar_caballo.flac",
    "data/sonidos/alquimia/tomar_copa.flac",
    "data/sonidos/alquimia/tomar_cristal.flac",
@@ -18374,7 +19635,10 @@
    "data/sonidos/alquimia/torneo_anuncio.flac",
    "data/sonidos/alquimia/tos.flac",
    "data/sonidos/alquimia/tragaperras_bote.flac",
+   "data/sonidos/alquimia/tragaperras_capitulo.flac",
+   "data/sonidos/alquimia/tragaperras_cofre.flac",
    "data/sonidos/alquimia/tragaperras_giro.flac",
+   "data/sonidos/alquimia/tragaperras_pista.flac",
    "data/sonidos/alquimia/tragaperras_premio.flac",
    "data/sonidos/alquimia/tranvia.flac",
    "data/sonidos/alquimia/tranvia_campana.flac",
@@ -18383,6 +19647,7 @@
    "data/sonidos/alquimia/tren_silbato.flac",
    "data/sonidos/alquimia/truco_accion.flac",
    "data/sonidos/alquimia/truco_activar.flac",
+   "data/sonidos/alquimia/truco_canto.flac",
    "data/sonidos/alquimia/truco_desactivar.flac",
    "data/sonidos/alquimia/trueno.flac",
    "data/sonidos/alquimia/trueno_interior.flac",
@@ -18581,6 +19846,12 @@
    "data/sonidos/alquimia/tomas/perro_olfatea/perro_olfatea_3.flac",
    "data/sonidos/alquimia/tomas/pie_arrastra/pie_arrastra_1.flac",
    "data/sonidos/alquimia/tomas/pie_arrastra/pie_arrastra_2.flac",
+   "data/sonidos/alquimia/tomas/puerta_autobus_abrir/puerta_autobus_abrir_1.flac",
+   "data/sonidos/alquimia/tomas/puerta_autobus_abrir/puerta_autobus_abrir_2.flac",
+   "data/sonidos/alquimia/tomas/puerta_autobus_abrir/puerta_autobus_abrir_3.flac",
+   "data/sonidos/alquimia/tomas/puerta_autobus_cerrar/puerta_autobus_cerrar_1.flac",
+   "data/sonidos/alquimia/tomas/puerta_autobus_cerrar/puerta_autobus_cerrar_2.flac",
+   "data/sonidos/alquimia/tomas/puerta_autobus_cerrar/puerta_autobus_cerrar_3.flac",
    "data/sonidos/alquimia/tomas/puerta_coche/puerta_coche_1.flac",
    "data/sonidos/alquimia/tomas/puerta_coche/puerta_coche_2.flac",
    "data/sonidos/alquimia/tomas/puerta_coche/puerta_coche_3.flac",
@@ -18593,6 +19864,12 @@
    "data/sonidos/alquimia/tomas/puerta_salir/puerta_salir_1.flac",
    "data/sonidos/alquimia/tomas/puerta_salir/puerta_salir_2.flac",
    "data/sonidos/alquimia/tomas/puerta_salir/puerta_salir_3.flac",
+   "data/sonidos/alquimia/tomas/quejido_debil/quejido_debil_1.flac",
+   "data/sonidos/alquimia/tomas/quejido_debil/quejido_debil_2.flac",
+   "data/sonidos/alquimia/tomas/quejido_debil/quejido_debil_3.flac",
+   "data/sonidos/alquimia/tomas/quejido_debil_mujer/quejido_debil_mujer_1.flac",
+   "data/sonidos/alquimia/tomas/quejido_debil_mujer/quejido_debil_mujer_2.flac",
+   "data/sonidos/alquimia/tomas/quejido_debil_mujer/quejido_debil_mujer_3.flac",
    "data/sonidos/alquimia/tomas/risa/risa_1.flac",
    "data/sonidos/alquimia/tomas/risa/risa_2.flac",
    "data/sonidos/alquimia/tomas/risa/risa_3.flac",
@@ -18619,8 +19896,59 @@
   ],
   "novedades": [
    {
+    "version": 2,
+    "juego": "1.8.7",
+    "texto": "Sonidos nuevos o cambiados, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Sonidos nuevos o cambiados, al día con la versión 1.8.7 del juego.",
+     "en": "New or changed sounds, up to date with version 1.8.7 of the game.",
+     "pl": "Nowe albo zmienione dźwięki, zgodne z wersją gry 1.8.7.",
+     "pt": "Sons novos ou alterados, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Новые или изменённые звуки под версию игры 1.8.7.",
+     "vi": "Âm thanh mới hoặc đã thay đổi, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "新增或调整的音效，已与游戏1.8.7版本同步。"
+    }
+   },
+   {
     "version": 1,
     "juego": "1.8.6",
+    "texto": "Primera versión publicada.",
+    "textos": {
+     "es": "Primera versión publicada.",
+     "en": "First published version.",
+     "pl": "Pierwsza opublikowana wersja.",
+     "pt": "Primeira versão publicada.",
+     "ru": "Первая опубликованная версия.",
+     "vi": "Phiên bản phát hành đầu tiên.",
+     "zh": "首个发布版本。"
+    }
+   }
+  ]
+ },
+ "mod-tierra_mansa": {
+  "version": 2,
+  "huella": "c444128ddf2e2e888f3e26bab4ac09be107fdefdf94b98726ee00c46bd2d2588",
+  "archivos": [
+   "data/mods/tierra_mansa.pbm"
+  ],
+  "novedades": [
+   {
+    "version": 2,
+    "juego": "1.8.7",
+    "texto": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+    "textos": {
+     "es": "Cambios en el mod, al día con la versión 1.8.7 del juego.",
+     "en": "Changes to the mod, up to date with version 1.8.7 of the game.",
+     "pl": "Zmiany w modzie, zgodne z wersją gry 1.8.7.",
+     "pt": "Mudanças no mod, em dia com a versão 1.8.7 do jogo.",
+     "ru": "Изменения в моде под версию игры 1.8.7.",
+     "vi": "Thay đổi trong bản mod, cập nhật theo phiên bản 1.8.7 của trò chơi.",
+     "zh": "模组更新日志，与游戏1.8.7版本同步。"
+    }
+   },
+   {
+    "version": 1,
+    "juego": "1.8.7",
     "texto": "Primera versión publicada.",
     "textos": {
      "es": "Primera versión publicada.",
