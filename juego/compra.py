@@ -478,8 +478,9 @@ class Compra:
             return tr("Ahora no tienes hambre.") if j.hambre < 15 and (j.sed < 15 or not info["sed"]) and lleno else ""
         return tr("No te hace falta: tu salud está al máximo.") if lleno and info["animo"] <= 0 else ""
 
-    def comer_lote(self, lotes, lote):
-        """Te comes o te bebes una unidad de un lote. Devuelve la frase, o None si no se puede (y lo dice)."""
+    def comer_lote(self, lotes, lote, servido=False):
+        """Te comes o te bebes una unidad de un lote. Devuelve la frase, o None si no se puede (y lo dice). Con servido,
+        la frase es la del plato que te sirves al acabar de cocinar."""
         info = self.lote_info(lote)
         j = self.j
         if info is None or lote not in lotes:
@@ -514,6 +515,8 @@ class Compra:
         j.stats["comidas_caseras" if info["plato"] else "tentempies"] = j.stats.get("comidas_caseras" if info["plato"] else "tentempies", 0) + 1
         from . import cafeina
         cafe = cafeina.tomar(self, info)                         # el café, el té, la bebida energética o la pastilla (1.8.4)
+        if servido:
+            return tr('Te sirves un plato. Salud {int}.{necesidades_txt}').format(int=(int(j.salud)), necesidades_txt=(self.necesidades_txt())) + cafe
         v = tr('Te bebes') if info['bebida'] else tr('Te tomas una de las') if info.get("cafeina") and not info["hambre"] and not info["sed"] else tr('Te comes')
         return tr('{v} {lower}. Salud {int}.{necesidades_txt}').format(v=v, lower=(info['nombre'].lower()), int=(int(j.salud)), necesidades_txt=(self.necesidades_txt())) + cafe
 
@@ -641,9 +644,10 @@ class Compra:
         temporal = [dict(plato, n=1)]
         info = self.lote_info(temporal[0])
         if not self._sin_ganas(info):
-            comido = self.comer_lote(temporal, temporal[0])
+            comido = self.comer_lote(temporal, temporal[0], servido=True)
             raciones -= 1
-            partes.append(tr("Te sirves un plato. ") + comido.split(". ", 1)[1])
+            if comido:
+                partes.append(comido)
         else:
             partes.append(tr("Ahora no tienes hambre: lo guardas todo."))
         if raciones > 0:

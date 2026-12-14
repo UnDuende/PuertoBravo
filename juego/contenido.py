@@ -80,6 +80,13 @@ def nombre_cap(cap):
             "heridas": tr("las heridas y el combate realista")}.get(cap, cap)
 
 
+def nombre_cap_corto(cap):
+    """Cómo se dice cada capacidad en una lista: sin el detalle de lo que lleva."""
+    return {"vida": tr("la vida diaria"),
+            "delitos": tr("los delitos por tu cuenta"),
+            "ciudad": tr("la vida de la ciudad")}.get(cap) or nombre_cap(cap)
+
+
 def nombre_modo(modo):
     return {"no": tr("apagado"), "privado": tr("en tu juego, con el dinero justificado"), "comun": tr("común, lo lleva el servidor")}.get(modo, modo)
 
@@ -264,7 +271,7 @@ def resumen(c):
     caps = [cap for cap in CAPACIDADES if (c.get("sis") or {}).get(cap) in ("privado", "comun")]
     if not caps:
         return tr("Básico: lo de siempre")
-    return nombre_nivel(c.get("nivel", "mixto")).capitalize() + ": " + ", ".join(nombre_cap(x).split(":")[0] for x in caps)
+    return nombre_nivel(c.get("nivel", "mixto")).capitalize() + ": " + ", ".join(nombre_cap_corto(x) for x in caps)
 
 
 def bienvenida(p):

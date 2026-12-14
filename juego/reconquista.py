@@ -954,6 +954,13 @@ class Reconquista:
         b = self.rec_banda(nombre)
         if self.dia <= b["fuera"]:
             return tr('{nombre}: desmantelada hasta el día {fuera}').format(nombre=(nombre), fuera=(b['fuera']))
+        return f"{nombre}: " + self.rec_banda_estado_txt(nombre)
+
+    def rec_banda_estado_txt(self, nombre):
+        """Cómo está una banda, sin su nombre delante."""
+        b = self.rec_banda(nombre)
+        if self.dia <= b["fuera"]:
+            return tr('desmantelada hasta el día {fuera}').format(fuera=(b['fuera']))
         partes = [self.rec_fuerza_txt(b["fuerza"]) + (tr(', fuerza {int} de 100').format(int=(int(b['fuerza']))) if self.rec()["informantes"] >= 2 else "")]
         if b.get("forastera"):
             partes.append(tr("banda forastera"))
@@ -963,7 +970,7 @@ class Reconquista:
             partes.append(tr("te paga tributo y no ataca"))
         if b["derrotas"]:
             partes.append(tr('lleva {derrotas} de {entero} derrotas para quedar desmantelada').format(derrotas=(b['derrotas']), entero=(AJ.entero('derrotas_desmantela'))))
-        return f"{nombre}: " + ", ".join(partes)
+        return ", ".join(partes)
 
     def rec_estado_txt(self):
         r = self.rec()

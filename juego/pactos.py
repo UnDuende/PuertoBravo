@@ -421,7 +421,7 @@ def menu_pactos(p):
         if p.rec_nivel():                                        # con la reconquista: treguas, también con las bandas forasteras
             for banda in p.rec_nombres():
                 lista.append(Opcion(lambda banda=banda: (tr('Tregua con {banda} en vigor hasta el día {tregua}').format(banda=(banda), tregua=(p.rec_banda(banda)['tregua'])) if p.dia <= p.rec_banda(banda)["tregua"]
-                                                         else tr('Pactar una tregua con {banda}: {v}').format(banda=(banda), v=(p.rec_banda_txt(banda).split(': ', 1)[1]))),
+                                                         else tr('Pactar una tregua con {banda}: {v}').format(banda=(banda), v=(p.rec_banda_estado_txt(banda)))),
                                     lambda banda=banda: menu_tregua(p, banda, lambda: m.refrescar(False)), ayuda=AYUDA_TREGUA))
         return lista
     m = Menu(app, tr('Negociar con las bandas de {nombre}').format(nombre=(p.mundo.nombre)), ops, intro=tr("Devolver un barrio por dinero, comprar uno o cobrar un tributo. F1 explica cada trato"))
