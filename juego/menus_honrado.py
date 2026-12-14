@@ -150,7 +150,7 @@ def menu_contrato(p):
         if not ct:
             motivo = p.hon_bloqueo("contrato")
             if motivo:
-                return lista + [Opcion(motivo)]
+                return lista + [Opcion(motivo, ayuda=tr("Sin nóminas del servidor no hay contrato que firmar: sigue trabajando por tu cuenta."))]
             return lista + [Opcion(tr("Los contratos fijos se firman en las oficinas de empleo. Sin contrato, trabajas cuando quieres, como siempre"),
                                    ayuda=tr("En la oficina de empleo eliges la empresa y ves sus puestos, lo que pagan y lo que piden.")),
                             Opcion(tr("Buscar trabajo en la oficina de empleo"), ir_a_firmar,
