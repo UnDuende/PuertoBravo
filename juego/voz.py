@@ -31,11 +31,22 @@ def _sapi_nueva():
     return SAPI5()
 
 
+_AVISADOS = set()
+
+
+def _anotar(clave, texto):
+    """Apunta en el registro un fallo de la voz solo la primera vez: estas comprobaciones se hacen en cada fotograma."""
+    if clave not in _AVISADOS:
+        _AVISADOS.add(clave)
+        registro.excepcion("voz", texto)
+
+
 def _sapi_hablando(salida):
     """¿Está hablando esa voz de Windows? None si no se puede saber."""
     try:
         return int(salida.object.Status.RunningState) == 2         # 1, ha acabado; 2, está hablando (SAPI)
     except Exception:
+        _anotar("estado", "No se puede saber si la voz de Windows de un canal está hablando")
         return None
 
 
@@ -81,7 +92,7 @@ class CanalVoz:
                 if poner is not None:
                     poner(max(minimo, min(maximo, int(valor))))
             except Exception:
-                pass
+                _anotar("ajuste", "La voz de Windows de un canal no acepta su velocidad, tono o volumen")
 
     def poner(self, texto, interrumpir=False, ahora=None):
         """Un aviso al canal. Devuelve False si la voz del canal no se puede abrir (entonces lo dice el lector)."""
@@ -124,7 +135,7 @@ class CanalVoz:
             try:
                 self.salida.silence()
             except Exception:
-                pass
+                _anotar("callar_" + self.nombre, "La voz de Windows del canal %s no se pudo callar" % self.nombre)
 
 
 def resumir(texto):
@@ -225,7 +236,7 @@ class Voz:
                 if poner is not None:
                     poner(max(minimo, min(maximo, int(valor))))
             except Exception:
-                pass
+                _anotar("ajuste", "La voz de Windows de un canal no acepta su velocidad, tono o volumen")
 
     def decir(self, texto, interrumpir=False, guardar=True, hablar=True, canal=None):
         """Dice un texto. Los avisos del juego no interrumpen; los menús sí. Con canal («policia», «gps»), si su opción
@@ -254,7 +265,7 @@ class Voz:
             try:
                 self.salida.braille(texto)                       # al braille, como lo demás; el lector no lo lee
             except Exception:
-                pass
+                _anotar("braille", "El lector no acepta el braille de lo que dice un canal de voz")
             return
         try:
             self.salida.speak(texto, interrupt=interrumpir)

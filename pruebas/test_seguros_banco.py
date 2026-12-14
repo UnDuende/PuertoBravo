@@ -68,7 +68,9 @@ class SegurosBanco(TestCase):
         self.p.cfg['credito'] = False
         self.p.dia = 14
         self.p.j.vida_mas.seguros.append('vida')
-        self.vida._al_dia()
+        from juego import enfermedades_cronicas
+        with patch.object(enfermedades_cronicas, "al_dia", lambda *a, **k: None):     # aquí solo se prueba el cobro de los seguros
+            self.vida._al_dia()
         self.assertEqual(self.p.j.banco, 1000 - 20)
 
     def test_activar_por_omision_y_respetar_el_no_del_jugador(self):
