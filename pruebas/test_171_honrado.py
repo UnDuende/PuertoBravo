@@ -1831,6 +1831,10 @@ def test_en_un_servidor_en_linea_no_cuenta_lo_que_mueve_dinero_y_lo_dice(robot):
         n = _marca(robot)
         MH.menu_empleos(p, p.lugares["empleo_pb"])
         assert robot.app.pila[-1] is p and "En un servidor en línea no hay contratos fijos" in _desde(robot, n)
+        MH.menu_contrato(p)
+        textos = " ".join(o.texto() if callable(o.texto) else o.texto for o in robot.app.pila[-1].opciones)
+        assert "Buscar trabajo en la oficina de empleo" not in textos      # no lleva a una oficina que allí no tramita contratos
+        assert "En un servidor en línea no hay contratos fijos" in textos
         h = dict(p.hon())
         p.dia_honrado()
         p.t_honrado = 0.0

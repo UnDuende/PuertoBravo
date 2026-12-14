@@ -148,6 +148,9 @@ def menu_contrato(p):
         ct = j.contrato
         lista = [Opcion(p.hon_contrato_txt, ayuda=tr('Con contrato, al acabar cada periodo te evalúan por los turnos cumplidos y por cómo los has hecho, y cobras la nómina según la nota. Con {entero} avisos te despiden.').format(entero=(AJ.entero('avisos_despido'))))]
         if not ct:
+            motivo = p.hon_bloqueo("contrato")
+            if motivo:
+                return lista + [Opcion(motivo)]
             return lista + [Opcion(tr("Los contratos fijos se firman en las oficinas de empleo. Sin contrato, trabajas cuando quieres, como siempre"),
                                    ayuda=tr("En la oficina de empleo eliges la empresa y ves sus puestos, lo que pagan y lo que piden.")),
                             Opcion(tr("Buscar trabajo en la oficina de empleo"), ir_a_firmar,
