@@ -631,7 +631,7 @@ class Turno:
         for a in self.rng.sample(arts, min(len(arts), 4)):
             lotes.append({"id": a["id"], "dias": self.rng.choice((-1, 0, 2, 4, 7))})
         if not any(x["dias"] <= 0 for x in lotes):
-            lotes[0]["dias"] = 0
+            self.rng.choice(lotes)["dias"] = 0          # el que caduca, en cualquier puesto de la lista
         self.tareas.append({"tipo": "caduca", "seccion": s["id"], "lotes": lotes})
         return _frase(AJ.lista("frases_tarea_caduca"), self.rng, seccion=s["nombre"])
 
