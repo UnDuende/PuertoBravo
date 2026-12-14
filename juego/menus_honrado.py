@@ -137,12 +137,21 @@ def menu_contrato(p):
                                               Opcion(tr("No, me quedo"), lambda: p.app.cerrar(c))])
         p.app.abrir(c)
 
+    def ir_a_firmar():
+        l = _oficina_empleo_cerca(p)
+        if l is None:
+            p.app.son("error")
+            return p.app.decir(tr("En esta localidad no hay oficina de empleo."), True)
+        _ir_a(p, l, tr('Destino: {nombre}. Allí puedes ver las empresas y firmar un contrato fijo.').format(nombre=l.nombre))
+
     def ops():
         ct = j.contrato
         lista = [Opcion(p.hon_contrato_txt, ayuda=tr('Con contrato, al acabar cada periodo te evalúan por los turnos cumplidos y por cómo los has hecho, y cobras la nómina según la nota. Con {entero} avisos te despiden.').format(entero=(AJ.entero('avisos_despido'))))]
         if not ct:
             return lista + [Opcion(tr("Los contratos fijos se firman en las oficinas de empleo. Sin contrato, trabajas cuando quieres, como siempre"),
-                                   ayuda=tr("En la oficina de empleo eliges la empresa y ves sus puestos, lo que pagan y lo que piden."))]
+                                   ayuda=tr("En la oficina de empleo eliges la empresa y ves sus puestos, lo que pagan y lo que piden.")),
+                            Opcion(tr("Buscar trabajo en la oficina de empleo"), ir_a_firmar,
+                                   ayuda=tr("Marca en el GPS la oficina de empleo más cercana, donde puedes firmar un contrato fijo."))]
         c = p.hon_empleo()
         k = int(ct["puesto"])
         if c:
@@ -162,6 +171,26 @@ def menu_contrato(p):
     m = _abrir(p, tr("Tu trabajo"), ops)
 
 
+def _oficina_empleo_cerca(p):
+    """La oficina de empleo más próxima en esta localidad, o None si no hay."""
+    x, y = p.pos()
+    ls = [l for l in p.mundo.lugares.values() if l.tipo == "empleo"]
+    if not ls:
+        return None
+    return min(ls, key=lambda l: (l.x - x) ** 2 + (l.y - y) ** 2)
+
+
+def _ir_a(p, lugar, frase):
+    """Cierra lo que esté abierto, sale del interior y marca el lugar en el GPS."""
+    app = p.app
+    while len(app.pila) > 1 and app.pila[-1] is not p:
+        app.pila.pop()
+    app.teclas.clear()
+    p.salir_interior()
+    p.gps_a_lugar(lugar)
+    p.decir(frase)
+
+
 def opciones_ir_a_trabajar(p, c):
     """Una opción por cada cosa que cuenta como turno: marca en el GPS dónde hacerla. Las jornadas, en la oficina de
     empleo más cercana; los oficios con vehículo, donde hay uno aparcado."""
@@ -169,24 +198,13 @@ def opciones_ir_a_trabajar(p, c):
     from .trabajos import NOMBRE_TRABAJO
     jornadas = {x["id"]: x["nombre"].lower() for x in p.datos.get("jornadas", [])}
 
-    def ir(lugar, frase):
-        app = p.app
-        while len(app.pila) > 1 and app.pila[-1] is not p:
-            app.pila.pop()
-        app.teclas.clear()
-        p.salir_interior()
-        p.gps_a_lugar(lugar)
-        p.decir(frase)
-
     def oficina():
-        x, y = p.pos()
-        ls = [l for l in p.mundo.lugares.values() if l.tipo == "empleo"]
-        if not ls:
+        l = _oficina_empleo_cerca(p)
+        if l is None:
             p.app.son("error")
             p.app.decir(tr("En esta localidad no hay oficina de empleo. Las jornadas se hacen en la de otra localidad."), True)
             return
-        l = min(ls, key=lambda l: (l.x - x) ** 2 + (l.y - y) ** 2)
-        ir(l, tr('Destino: {nombre}. Allí, en el menú de la oficina, eliges la jornada y cuenta como turno.').format(nombre=l.nombre))
+        _ir_a(p, l, tr('Destino: {nombre}. Allí, en el menú de la oficina, eliges la jornada y cuenta como turno.').format(nombre=l.nombre))
 
     def oficio(tipo):
         def f():
@@ -198,7 +216,7 @@ def opciones_ir_a_trabajar(p, c):
                 p.app.son("error")
                 p.app.decir(tr('En esta localidad no hay ningún sitio fijo donde encontrar {v}.').format(v=DONDE.get(tipo, tipo)), True)
                 return
-            ir(donde, tr('Hay {v} aparcado junto a {nombre}. Sube con F y pulsa J para empezar a trabajar.').format(v=DONDE.get(tipo, tipo), nombre=donde.nombre))
+            _ir_a(p, donde, tr('Hay {v} aparcado junto a {nombre}. Sube con F y pulsa J para empezar a trabajar.').format(v=DONDE.get(tipo, tipo), nombre=donde.nombre))
         return f
     ops = []
     from . import trabajos_mundo as TM                           # los turnos de la mina, el campo y el ferry se hacen allí, no en la oficina (issue 68)
@@ -208,7 +226,7 @@ def opciones_ir_a_trabajar(p, c):
             sitio = TM.lugar_jornada(p, ident)
             if sitio is not None:
                 ops.append(Opcion(tr('Ir a hacer un turno: {nombre}, en {sitio}').format(nombre=TM.nombre_jornada(ident), sitio=sitio.nombre),
-                                  (lambda s=sitio: ir(s, tr('Destino: {nombre}. Allí, pulsa Intro y elige el turno: cuenta para tu contrato.').format(nombre=s.nombre))),
+                                  (lambda s=sitio: _ir_a(p, s, tr('Destino: {nombre}. Allí, pulsa Intro y elige el turno: cuenta para tu contrato.').format(nombre=s.nombre))),
                                   ayuda=tr("Marca en el GPS dónde se trabaja. Cada turno entero cuenta para tu contrato.")))
     if any(cl.startswith("jornada:") and cl.partition(":")[2] in jornadas for cl in c.get("cuenta") or []):
         nombres = ", ".join(jornadas.get(cl.partition(":")[2], cl.partition(":")[2]) for cl in c["cuenta"] if cl.startswith("jornada:") and cl.partition(":")[2] in jornadas)
@@ -224,7 +242,7 @@ def opciones_ir_a_trabajar(p, c):
                 p.app.son("error")
                 return p.app.decir(tr("No hay ningún museo en el mapa."), True)
             l = min(aqui, key=lambda l: (l.x - x) ** 2 + (l.y - y) ** 2)
-            ir(l, tr('Destino: {nombre}. Allí, en el menú del museo, eliges el turno: una visita guiada, la conservación o, de noche, la guardia.').format(nombre=l.nombre))
+            _ir_a(p, l, tr('Destino: {nombre}. Allí, en el menú del museo, eliges el turno: una visita guiada, la conservación o, de noche, la guardia.').format(nombre=l.nombre))
         ops.append(Opcion(tr("Ir a hacer un turno en el museo"), museo, ayuda=tr("Marca en el GPS el museo más cercano. Cada visita guiada, turno de conservación, guardia o tasación cuenta como turno.")))
     if any(cl.startswith("taller:") for cl in c.get("cuenta") or []):      # los talleres (issue 72): el turno de mecánico se hace en un taller
         def taller():
@@ -236,7 +254,7 @@ def opciones_ir_a_trabajar(p, c):
                 return p.app.decir(tr("En esta localidad no hay ningún taller donde trabajar de mecánico.") if talleres.activo(p) else
                                    tr("Con la opción El oficio de mecánico y tu taller apagada, el turno es la jornada de ayudante de mecánico, en la oficina de empleo."), True)
             l = min(ls, key=lambda l: (l.x - x) ** 2 + (l.y - y) ** 2)
-            ir(l, tr('Destino: {nombre}. Allí, a pie, eliges trabajar de mecánico jugando el turno, o el turno rápido.').format(nombre=l.nombre))
+            _ir_a(p, l, tr('Destino: {nombre}. Allí, a pie, eliges trabajar de mecánico jugando el turno, o el turno rápido.').format(nombre=l.nombre))
         ops.append(Opcion(tr("Ir a hacer un turno en un taller"), taller, ayuda=tr("Marca en el GPS el taller más cercano. Cada turno de mecánico cuenta para tu contrato.")))
     for cl in c.get("cuenta") or []:
         tipo, _, ident = cl.partition(":")

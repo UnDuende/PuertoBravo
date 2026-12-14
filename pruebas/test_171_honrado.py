@@ -623,6 +623,21 @@ def test_contrato_fijo_turnos_evaluacion_nomina_y_ascenso(robot, monkeypatch):
     _cerrar(robot)
 
 
+def test_sin_contrato_el_menu_lleva_a_la_oficina_de_empleo(robot):
+    """El menú decía dónde se firma, pero no daba cómo llegar: ahora marca la oficina más cercana en el GPS."""
+    p = _empezar(robot)
+    assert not p.j.contrato
+    oficinas = [l for l in p.mundo.lugares.values() if l.tipo == "empleo"]
+    assert oficinas
+    MH.menu_contrato(p)
+    m = robot.app.pila[-1]
+    textos = [o.texto() if callable(o.texto) else o.texto for o in m.opciones]
+    assert any("Buscar trabajo en la oficina de empleo" in t for t in textos)
+    _elegir(robot, "Buscar trabajo en la oficina de empleo")
+    assert p.gps and p.gps["nombre"] in [l.nombre for l in oficinas]
+    assert robot.app.pila[-1] is p
+
+
 def test_faltar_o_hacerlo_mal_trae_avisos_sancion_y_despido(robot, monkeypatch):
     p = _empezar(robot)
     j = p.j
