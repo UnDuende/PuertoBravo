@@ -1052,6 +1052,8 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
             __import__("juego.aprender_teclas", fromlist=["x"]).abrir(self)      # cada tecla dice lo que hace, sin hacerlo (1.8.3)
         elif k == pygame.K_F1:
             mj.ayuda_teclas(self.app, "coche" if j.veh else "pie", bool(getattr(ev, "mando", False)))      # con el mando, primero el mando
+        elif ev.mod & pygame.KMOD_ALT and self.sis.radio_propia.tecla_alt(k):
+            pass                                                 # Alt R, Alt punto y Alt coma: la radio y tu música (radio_propia.py)
         elif k == pygame.K_c:
             self.donde(mayus)
         elif k == pygame.K_v:
@@ -1117,7 +1119,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
             self.baliza_radar()
         elif k == pygame.K_F6:
             ops = ["todo", "lugares", "vehiculos", "personas", "objetos", "marcadores"]
-            self.cfg["radar_filtro"] = ops[(ops.index(self.cfg["radar_filtro"]) + 1) % len(ops)]
+            self.cfg["radar_filtro"] = ops[(ops.index(self.cfg["radar_filtro"]) + (-1 if mayus else 1)) % len(ops)]      # Mayúsculas F6, hacia atrás
             self.radar_lista = []
             self.decir(tr("Radar: ") + {"todo": tr("todo"), "lugares": tr("solo lugares"), "vehiculos": tr("solo vehículos"), "personas": tr("solo personas"), "objetos": tr("solo objetos"), "marcadores": tr("solo tus marcadores")}[self.cfg["radar_filtro"]], True)
         elif k == pygame.K_F2:
@@ -1144,10 +1146,8 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
             self.voz.repasar_extremo(k == pygame.K_PAGEDOWN)
         elif k in (pygame.K_PAGEUP, pygame.K_PAGEDOWN, pygame.K_PERIOD) and ev.mod & pygame.KMOD_SHIFT:
             self.voz.repasar_mensajes({pygame.K_PAGEUP: -1, pygame.K_PAGEDOWN: 1}.get(k, 0))      # los del chat y del servidor, aparte
-        elif k == pygame.K_PAGEUP:
-            self.voz.repasar(-1)
-        elif k == pygame.K_PAGEDOWN:
-            self.voz.repasar(1)
+        elif k in (pygame.K_PAGEUP, pygame.K_PAGEDOWN):
+            self.voz.repasar(-1 if k == pygame.K_PAGEUP else 1)
         elif k == pygame.K_PERIOD:
             self.voz.repasar(0)
         elif k == pygame.K_q:
@@ -2707,7 +2707,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
             nuevo = b["id"] not in j.barrios_vistos and self.mundo.tipo != "recinto"
             if nuevo:
                 j.barrios_vistos.append(b["id"])
-            if self.cfg["anunciar_barrios"] and not primera:
+            if self.cfg["anunciar_barrios"] and not primera and not self.piloto_calla("barrios"):      # con el piloto, según Opciones
                 # la primera vez que pisas un barrio, además del nombre, cómo es
                 if nuevo and self.cfg["describir_zonas"] and b.get("descripcion"):
                     self.decir(tr('Entras en {nombre} por primera vez. {barrio_desc}').format(nombre=(b['nombre']), barrio_desc=(self.barrio_desc(b))))

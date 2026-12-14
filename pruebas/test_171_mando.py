@@ -826,10 +826,10 @@ def test_la_ayuda_del_juego_y_la_documentacion_cuentan_todo_lo_del_mando(robot):
 # ====================================================================== 11. la prueba vigilante: ninguna tecla sin mando
 _SUELTAS = {"intro": pygame.K_RETURN, "escape": pygame.K_ESCAPE, "espacio": pygame.K_SPACE, "tabulador": pygame.K_TAB, "retroceso": pygame.K_BACKSPACE,
             "control": pygame.K_LCTRL, "re pág": pygame.K_PAGEUP, "av pág": pygame.K_PAGEDOWN, "flecha arriba": pygame.K_UP, "flecha abajo": pygame.K_DOWN, "flecha izquierda": pygame.K_LEFT, "flecha derecha": pygame.K_RIGHT,
-            "inicio": pygame.K_HOME, "fin": pygame.K_END}
+            "inicio": pygame.K_HOME, "fin": pygame.K_END, "punto": pygame.K_PERIOD, "coma": pygame.K_COMMA}
 _ENTERAS = {"Flechas": [pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT], "Flechas izquierda y derecha": [pygame.K_LEFT, pygame.K_RIGHT], "Flechas arriba y abajo": [pygame.K_UP, pygame.K_DOWN],
             "Mayúsculas izquierda con las flechas": [pygame.K_LSHIFT]}
-S, CT = pygame.KMOD_SHIFT, pygame.KMOD_CTRL
+S, CT, AL = pygame.KMOD_SHIFT, pygame.KMOD_CTRL, pygame.KMOD_ALT
 
 
 def _teclas_de(etiqueta):
@@ -844,6 +844,8 @@ def _teclas_de(etiqueta):
             mod, t = S, t[len("Mayúsculas "):]
         elif t.startswith("Control ") and len(t) > len("Control "):
             mod, t = CT, t[len("Control "):]
+        elif t.startswith("Alt ") and len(t) > len("Alt "):
+            mod, t = AL, t[len("Alt "):]
         n = t.lower()
         if n in _SUELTAS:
             k = _SUELTAS[n]
@@ -860,14 +862,14 @@ def _teclas_de(etiqueta):
 def _con_mando(k, mod, ctx):
     """Cómo se hace con el mando, de serie, esa tecla en ese contexto (pie o coche). None si no se puede."""
     for a, (_, key, m, _) in mando.ACCIONES.items():
-        if key == k and (m & (S | CT)) == (mod & (S | CT)):
+        if key == k and (m & (S | CT | AL)) == (mod & (S | CT | AL)):
             if a in mando.POR_DEFECTO[ctx].values():
                 return "botón"
             if a in mando.POR_DEFECTO[ctx + "_combo"].values():
                 return "combinación"
     if mod == 0 and k in mando.PALANCAS[ctx]:
         return "palanca"
-    if any(e[1] == k and (e[2] & (S | CT)) == (mod & (S | CT)) and e[3] in ("ambos", ctx) for e in mando.MENU_ACCIONES):
+    if any(e[1] == k and (e[2] & (S | CT | AL)) == (mod & (S | CT | AL)) and e[3] in ("ambos", ctx) for e in mando.MENU_ACCIONES):
         return "menú de acciones"
     return None
 
@@ -911,7 +913,7 @@ def test_vigilante_el_menu_de_acciones_manda_teclas_que_el_juego_entiende(robot,
     for grupo in ayuda.TECLAS.values():
         for etiqueta, que in grupo:
             for k, mod in (_teclas_de(etiqueta) or []):
-                nombres[(k, mod & (S | CT))] = etiqueta
+                nombres[(k, mod & (S | CT | AL))] = etiqueta
     extra = {(pygame.K_c, S): "Con Mayúsculas añade las coordenadas", (pygame.K_q, S): "Mayúsculas Q fija a cualquiera", (pygame.K_PERIOD, 0): "El punto repite el último",
              (pygame.K_z, S): "las sustancias, con el contenido para adultos", (pygame.K_F7, 0): "F7 y F8", (pygame.K_F8, 0): "F7 y F8"}
     todo = " ".join(q for g in ayuda.TECLAS.values() for _, q in g) + " ".join(e for g in ayuda.TECLAS.values() for e, _ in g)
@@ -920,7 +922,7 @@ def test_vigilante_el_menu_de_acciones_manda_teclas_que_el_juego_entiende(robot,
     vistos = set()
     for frase, k, mod, donde, cond, explicacion, queda in mando.MENU_ACCIONES:
         assert frase and frase[0].isupper() and not frase.endswith("."), frase
-        assert donde in ("pie", "coche", "ambos") and (k, mod & (S | CT)) in nombres or (k, mod) in extra, frase
+        assert donde in ("pie", "coche", "ambos") and (k, mod & (S | CT | AL)) in nombres or (k, mod) in extra, frase
         for ctx in (("pie", "coche") if donde == "ambos" else (donde,)):
             assert (k, mod, ctx, cond) not in vistos, frase
             vistos.add((k, mod, ctx, cond))

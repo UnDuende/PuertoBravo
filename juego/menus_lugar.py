@@ -12,6 +12,7 @@ from . import oficios_jugados
 from . import tragaperras
 from . import menus_carretera, menus_contrabando
 from . import venta_lugares
+from . import taxi_alquilado
 
 
 # ========================================================================= lugares
@@ -240,10 +241,23 @@ def menu_agua(p):
     zonas = list(L.ZONAS) + [p.limpieza_zona_id(i) for i in d["zonas"] if ":" in i]
     ops = [Opcion(tr("Bolsa de basura: ") + (", ".join(x.get("n", "") for x in d["bolsa"]) if d["bolsa"] else tr("vacía")),
                   ayuda=tr("Lo que has sacado con la caña y no es un pez. Se deja en un contenedor del puerto o de la lonja: la cooperativa paga un poco o, si no cobras, sube tu prestigio."))]
+    def gps(z):
+        def f():
+            from . import menus_extra
+            if p._limpieza_sitio_aqui(z) is not None and p.mundo.tipo == "mar" and not any(s["xy"] for s in z["sitios"] if s["mapa"] == p.mundo.id):
+                return app.decir(tr("Ya estás en {zona}: aquí mismo se limpia.").format(zona=z["nombre"]), True)
+            menus_extra._volver_al_juego(p)
+            if not p.limpieza_gps_zona(z):
+                app.son("error")
+                p.decir(tr("No encuentro cómo llevarte a {zona}.").format(zona=z["nombre"]), True)
+        return f
     for z in [z for z in zonas if z]:
         kg = L._num(d["kilos"].get(z["id"]), 0.0)
-        ops.append(Opcion(tr("{zona}: {estado}. Has sacado {kilos}").format(zona=z["nombre"][:1].upper() + z["nombre"][1:], estado=L.estado_txt(p.limpieza_valor(z)), kilos=L.kilos_txt(kg)),
-                          ayuda=tr("Cuanto más limpia está, menos basura sacas pescando y más peces buenos pican. Si nadie limpia, empeora un poco cada día.")))
+        ops.append(Opcion(tr("{zona}: {estado}. Has sacado {kilos}. Intro lo marca en el GPS").format(zona=z["nombre"][:1].upper() + z["nombre"][1:], estado=L.estado_txt(p.limpieza_valor(z)), kilos=L.kilos_txt(kg)),
+                          gps(z),
+                          ayuda=tr("Cuanto más limpia está, menos basura sacas pescando y más peces buenos pican. Si nadie limpia, empeora un poco cada día. "
+                                   "Intro marca en el GPS dónde se limpia esa agua: en el mar, su zona; en tierra, su embarcadero o su punto de pesca, "
+                                   "donde se empieza la limpieza. Si está en otra localidad, te guía hasta el camino.")))
     app.abrir(Menu(app, p.limpieza_txt(), ops))
 
 
@@ -939,7 +953,7 @@ def _taller(p, l):
     aparcado = None
     if not j.veh:                                                # a pie: el tuyo, o el de tu chófer, aparcado aquí al lado también vale
         c = getattr(p, "chofer", None)
-        cerca = [u for u in (p.tu_vehiculo(30), c.get("veh") if c else None)
+        cerca = [u for u in (p.vc_dejado_en(l), p.tu_vehiculo(30), c.get("veh") if c else None)      # primero el que trajiste con la grúa
                  if u is not None and not u.muerto and u.ardiendo < 0 and u.dist(l.x, l.y) < 30 and not u.modelo.get("vuela")]
         aparcado = cerca[0] if cerca else None
     from . import talleres
@@ -1210,10 +1224,11 @@ def _taxi(p, l):
             return
         app.cerrar(m)
         menu_viaje(p)
+    llaves = taxi_alquilado.opciones_parada(p, l, lambda: app.cerrar(m))      # con sus llaves, para devolverlo (taxi_alquilado.py)
     m = _menu_lugar(p, l, [Opcion(tr("Que te lleven a otro lugar"), viajar,
-                                  ayuda=tr("Eliges el destino y el taxi te lleva. El precio depende de la distancia, y pasa el tiempo del viaje. No te llevan si te busca la policía ni durante una misión.")),
-                           Opcion(tr('Alquilar un taxi para trabajar de taxista: {precio} euros').format(precio=(p.precio('alquiler_taxi', 40))), alquilar,
-                                  ayuda=tr("Te dejan un taxi aparcado en la calle. Súbete con F y pulsa J para empezar a hacer carreras y cobrar por cada una."))])
+                                  ayuda=tr("Eliges el destino y el taxi te lleva. El precio depende de la distancia, y pasa el tiempo del viaje. No te llevan si te busca la policía ni durante una misión."))]
+                    + (llaves or [Opcion(tr('Alquilar un taxi para trabajar de taxista: {precio} euros').format(precio=(p.precio('alquiler_taxi', 40))), alquilar,
+                                         ayuda=tr("Te dejan un taxi aparcado en la calle. Súbete con F y pulsa J para empezar a hacer carreras y cobrar por cada una."))]))
 
 
 def _carrera(p, l):

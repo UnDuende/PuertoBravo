@@ -38,7 +38,9 @@ def mi_musica(app):
         "Valen archivos mp3, ogg, flac y wav. También puedes pegar carpetas enteras."),
         tr("Tres. Vuelve al juego con Alt y Tabulador. No hace falta cerrarlo ni reiniciarlo."),
         tr("Cuatro. Sube a cualquier vehículo y cambia de emisora, ") + (tr("con la combinación del mando que dice la ayuda, ") if con_mando else tr("con la R, "))
-        + tr("hasta oír Mi música. Dentro de Mi música, la misma tecla pasa a la canción siguiente. Si tienes el reproductor con auriculares, también suena a pie."),
+        + (tr("hasta oír Mi música. Ahí, Alt y el punto pasan a la canción siguiente, y Alt y la coma a la anterior; la R sigue a la emisora siguiente, y Alt R vuelve a la anterior. "
+              "Si tienes el reproductor con auriculares, también suena a pie.") if app.cfg["radio_una_parada"] else
+           tr("hasta oír Mi música. Dentro de Mi música, la misma tecla pasa a la canción siguiente. Si tienes el reproductor con auriculares, también suena a pie.")),
         tr("Tus canciones no salen de tu ordenador: en un servidor en línea nadie las oye, y las actualizaciones del juego no las tocan."),
     ]
     ops = [Opcion(t.rstrip("."), ayuda=tr("Es un paso de la explicación: Intro lo vuelve a leer. La opción que abre la carpeta está después del último paso.")) for t in pasos]               # el menú pone el punto

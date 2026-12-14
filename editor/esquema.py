@@ -603,7 +603,11 @@ ESQUEMAS = {
         c("locales_con_musica", tr("Tipos de local donde suena la radio de fondo"), "textos", tr("Uno por línea, con el nombre interno del tipo: tienda, comida, bar, taberna, ropa, gimnasio... "
           "Cada lugar puede además pedirla o quitarla por su cuenta.")),
         c("volumen_auriculares", tr("Volumen de la radio por los auriculares, a pie, en tanto por ciento"), "entero", minimo=5, maximo=100, defecto=70),
-        c("volumen_local", tr("Volumen de la música de fondo de los locales, en tanto por ciento"), "entero", minimo=2, maximo=100, defecto=30)]},
+        c("volumen_local", tr("Volumen de la música de fondo de los locales, en tanto por ciento"), "entero", minimo=2, maximo=100, defecto=30),
+        c("noticias_movil_min", tr("Las noticias de la radio por el móvil, a pie: segundos entre titulares, como poco"), "entero",
+          tr("Con la opción de las noticias a pie por el móvil, si te bajas con la radio en El Faro Noticias, los titulares te llegan al móvil. "
+             "Cada vez tarda un tiempo distinto entre este y el de abajo."), minimo=20, maximo=3600, defecto=90),
+        c("noticias_movil_max", tr("Y como mucho"), "entero", minimo=20, maximo=3600, defecto=150)]},
     "ajuste_vehiculos": {"titulo": tr("Mis vehículos y chófer"), "resumen": lambda d: tr('Hasta {get} vehículos del jugador en la calle; seguro a {get2} euros al día por vehículo; chófer de la banda').format(get=(d.get('tope_calle', 6)), get2=(d.get('seguro_cuota', 12))), "campos": [
         c("id", tr("Identificador"), req=True, defecto="general", ayuda=tr("Déjalo en general: solo se usa el primero.")),
         c("tope_calle", tr("Vehículos del jugador que caben en la calle"), "entero", tr("Los vehículos del jugador no desaparecen. Al pasar de este número, el más antiguo va solo a un garaje con sitio; "

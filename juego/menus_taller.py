@@ -1462,7 +1462,7 @@ def opciones_pie(p, l, con_vehiculo=False):
         ops.append(Opcion(tr("Llevar el negocio: mecánicos, máquinas, piezas, precios y restauraciones"), lambda: menu_negocio(p, l),
                           ayuda=tr("Todo lo de tu taller: contratar mecánicos, comprar máquinas que abren trabajos, pedir piezas, poner precios y restaurar coches del desguace.")))
         if l.tipo != "taller" and not p.j.veh:                   # un taller comprado no tiene la puerta de reparar: tu vehículo, aparcado al lado
-            v = p.tu_vehiculo(30)
+            v = p.vc_dejado_en(l) or p.tu_vehiculo(30)          # el que trajiste con la grúa, o del que te has bajado
             if v is not None and not v.muerto and v.dist(l.x, l.y) < 30:
                 ops += opciones_vehiculo(p, l, v)
     else:

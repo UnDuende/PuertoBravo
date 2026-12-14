@@ -279,7 +279,8 @@ class Conduccion:
                     self.decir(tr("¡Derrapas!"))
                 v.vel *= 0.6
             via = m.avenidas[i] if cand in (0, 2) else m.calles[j]
-            self.decir((tr("Fin de la vía. ") if forzado else "") + tr('{via}, hacia el {v}.').format(via=(via), v=(M.NOMBRE_DIR[cand])))
+            if forzado or not self.piloto_calla("cruces"):           # con el piloto, la calle a la que gira, según Opciones
+                self.decir((tr("Fin de la vía. ") if forzado else "") + tr('{via}, hacia el {v}.').format(via=(via), v=(M.NOMBRE_DIR[cand])))
         return cand
 
     def _parar_intermitente(self):
@@ -709,16 +710,7 @@ class Conduccion:
                 if p.tipo == "civil" and not p.muerto and p.dist(v.x, v.y) < 18 and p.estado == "pasea":
                     self.asustar(p, 4, "aparta", grito=0.15)
         elif k == pygame.K_r:
-            self.son("radio_cambio", vol=0.5, cat="musica")
-            if mayus:
-                self.cfg["emisora"] = 0
-            else:
-                if self.app.radio.id_actual() == "usuario" and len(self.app.radio.pistas_usuario) > self.app.radio.pista_idx % max(1, len(self.app.radio.pistas_usuario)) + 1:
-                    self.decir(self.app.radio.siguiente_pista(), True)       # dentro de «Mi música», R pasa de canción
-                    return
-                self.app.radio.pista_idx = 0
-                self.cfg["emisora"] = (self.cfg["emisora"] + 1) % len(self.app.radio.emisoras)
-            self.decir(self.app.radio.sintonizar(self.cfg["emisora"]), True)
+            self.sis.radio_propia.tecla_r(mayus)                 # emisora siguiente o apagada; Mi música, una parada (radio_propia.py)
         elif k == pygame.K_e and mayus:
             self.alternar_motor()
         elif k == pygame.K_e:
@@ -772,6 +764,23 @@ class Conduccion:
         self._piloto_prisa = None                                # que diga cómo va con el estilo nuevo
         self.son("menu_mover", cat="interfaz", vol=0.6)
         self.decir(texto_estilo_piloto(self.estilo_piloto()), True)
+
+    def piloto_huye(self):
+        """¿Pasa el piloto en rojo porque te persigue la policía? Según la opción «Con la policía detrás, el piloto»: con
+        prisa (lo de serie), si va con prisa; siempre, en cualquier modo; no, manda solo el modo, como antes. Tu chófer no."""
+        modo = self.cfg["piloto_huida"]
+        if not self.j.estrellas or modo == "no" or self.chofer_conduce():
+            return False
+        return modo == "siempre" or self.estilo_piloto() == "prisa"
+
+    def piloto_calla(self, que):
+        """Con el piloto del GPS llevando el coche, ¿se callan los cruces y las calles («cruces») o los barrios («barrios»)?
+        Según la opción «Con el piloto del GPS, anunciar»: todo (lo de siempre), solo los barrios, o nada. A pie y
+        conduciendo tú, se anuncia todo como siempre."""
+        modo = self.cfg["piloto_avisos"]
+        if modo == "todo" or self.j.veh is None or not self.piloto_completo():
+            return False
+        return modo == "nada" or que == "cruces"
 
     def piloto_puesto(self):
         """El piloto del GPS está activado, o conduce tu chófer, que usa el mismo piloto."""
@@ -847,7 +856,7 @@ class Conduccion:
         sirena propia y las carreras (si la opción lo deja) van sin parar en rojo. Ver _pilotar."""
         estilo = self.estilo_piloto()
         carrera_sin_parar = self.piloto_en_carrera() and bool(self.cfg["piloto_carreras_sin_parar"])
-        salta = bool(self.sirena_propia) or estilo in ("mucha_prisa", "temerario") or carrera_sin_parar
+        salta = bool(self.sirena_propia) or estilo in ("mucha_prisa", "temerario") or carrera_sin_parar or self.piloto_huye()
         if self.chofer_conduce():
             from . import foro_183c
             if foro_183c.huye(self):                             # tu pareja sale de un tiroteo: corre más, pero para en rojo (1.8.3)
@@ -909,6 +918,8 @@ class Conduccion:
                 self.decir(tr('Carrera: {v} va a toda velocidad y no para en los semáforos, como los rivales. Puedes quitarlo en Opciones, Movimiento y conducción.').format(v=el_piloto))
             elif self.sirena_propia and estilo not in ("mucha_prisa", "temerario"):
                 self.decir(tr('Con la sirena puesta, {v} corre más y no espera en los semáforos.').format(v=el_piloto))
+            elif self.piloto_huye() and estilo not in ("mucha_prisa", "temerario"):
+                self.decir(tr('Con la policía detrás, {v} corre más y no espera en los semáforos. Puedes cambiarlo en Opciones, Movimiento y conducción.').format(v=el_piloto))
             else:
                 self.decir(tr('Vas con prisa: {v} corre más').format(v=el_piloto) + (tr(" y no espera en los semáforos.") if salta else tr(", pero espera en los semáforos.")))
         elif not prisa and getattr(self, "_piloto_reloj", None) is not self.mision and self.mision and self.mision.get("limite") is not None:
@@ -1152,7 +1163,7 @@ class Conduccion:
                 g = self.giro_gps()
                 if g in (-1, 1):
                     v.giro = g
-            if self.cfg["anunciar_cruces"]:
+            if self.cfg["anunciar_cruces"] and not self.piloto_calla("cruces"):
                 via = m.calles[idx] if dx == 0 else m.avenidas[idx]
                 i, jj = (m._idx(v.x, m.NX), idx) if dx == 0 else (idx, m._idx(v.y, m.NY))
                 txt = tr('Cruce con {via}').format(via=(via))

@@ -499,6 +499,40 @@ class Limpieza:
         self.decir(t.get("texto", ""))
         return True
 
+    def limpieza_gps_zona(self, z):
+        """Intro sobre una zona en el móvil (foro): el GPS al sitio donde se limpia esa agua. En el mar, si la zona tiene su
+        punto en el agua, a ese punto; en tierra, al lugar de la zona o al embarcadero o punto de pesca más cercano de su
+        localidad, desde donde se empieza la limpieza. Devuelve False si no hay a dónde llevarte."""
+        from .extras import agua_de
+        x, y = self.pos()
+        aqui = self._limpieza_sitio_aqui(z)
+        if aqui is not None and aqui["xy"] is not None and self.mundo.tipo == "mar":
+            self.fijar_gps(aqui["xy"][0], aqui["xy"][1], z["nombre"], radio=aqui["radio"] * 0.8)
+            self.repetir_gps()
+            return True
+
+        def marcar(l):
+            self.gps_a_lugar(l)                                  # en otra localidad dice ya por dónde se va
+            if l.mapa == self.mundo.id:
+                self.repetir_gps()
+            return True
+        sitios = sorted(z["sitios"], key=lambda s: s["mapa"] != self.mundo.id)      # primero lo de esta localidad
+        for s in sitios:
+            m = self.mapas.get(s["mapa"])
+            if m is None or m.tipo == "mar":
+                continue
+            l = self.lug(s["lugar"]) if s["lugar"] else None
+            if l is None:
+                cerca = [q for q in m.lugares.values() if q.tipo in ("pesca", "embarcadero") and (not s["agua"] or agua_de(q, m) == s["agua"])]
+                ref = (x, y) if m.id == self.mundo.id else (m.ancho / 2.0, m.alto / 2.0)
+                l = min(cerca, key=lambda q: math.hypot(q.x - ref[0], q.y - ref[1])) if cerca else None
+            if l is not None:
+                return marcar(l)
+        cerca = [q for q in self.mundo.lugares.values() if q.tipo == "embarcadero"]       # el mar abierto: zarpar desde el embarcadero más cercano
+        if cerca and any(s["mapa"] in self.mapas and self.mapas[s["mapa"]].tipo == "mar" for s in z["sitios"]) and self.mundo.tipo != "mar":
+            return marcar(min(cerca, key=lambda q: math.hypot(q.x - x, q.y - y)))
+        return False
+
     def limpieza_resumen(self, t, texto):
         extra = tr(" Has recogido {n} piezas, {kilos}.").format(n=t["n"], kilos=kilos_txt(t["kilos"])) if t.get("n") else ""
         if t.get("ganado"):
