@@ -75,11 +75,16 @@ ESQUEMAS = {
 SECCIONES = [("ajuste_naturaleza", tr("Naturaleza: números y frases"), "ajuste_naturaleza"),
              ("entornos_naturaleza", tr("Naturaleza: entornos"), "entorno_naturaleza"),
              ("animales_naturaleza", tr("Naturaleza: animales que se dejan ver"), "animal_naturaleza")]
+def _no_salida(d):
+    """Los campos de naturaleza no tienen sentido en una salida del mapa (y así su formulario conserva letras de acceso libres)."""
+    return d.get("tipo") != "salida"
+
+
 CAMPOS_LUGAR = [
     c("naturaleza", tr("Entorno de naturaleza"), "ref", tr("Con un entorno, es un sitio de naturaleza: en su menú se pasea, se observan animales y se sienta uno a escuchar. "
-      "Vacío, nada de eso."), ref="entorno_naturaleza"),
-    c("montar_caballo", tr("Se monta a caballo aquí"), "si_no", tr("Con sí, quien tenga caballo puede montarlo por aquí, como en los cotos.")),
-    c("cuadra_caballos", tr("Es una cuadra: clases de equitación y venta de caballos"), "si_no", tr("Con sí, aquí se dan clases de equitación y se compra un caballo, como en el hipódromo.")),
+      "Vacío, nada de eso."), ref="entorno_naturaleza", si=_no_salida),
+    c("montar_caballo", tr("Se monta a caballo aquí"), "si_no", tr("Con sí, quien tenga caballo puede montarlo por aquí, como en los cotos."), si=_no_salida),
+    c("cuadra_caballos", tr("Es una cuadra: clases de equitación y venta de caballos"), "si_no", tr("Con sí, aquí se dan clases de equitación y se compra un caballo, como en el hipódromo."), si=_no_salida),
 ]
 CAMPO_BARRIO = c("naturaleza", tr("Entorno de naturaleza"), "ref", tr("Con un entorno, al ir a pie por este barrio suenan de vez en cuando a tu alrededor sus sonidos sueltos: "
                  "pájaros, ganado, el viento en las dunas. Vacío, solo su sonido de ambiente."), ref="entorno_naturaleza")

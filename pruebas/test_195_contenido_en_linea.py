@@ -197,7 +197,7 @@ def test_cada_fuente_tiene_su_techo_y_el_mundo_del_servidor_no_cambia_de_huella(
     assert m["huella"] == "1d0b33876ae40ff3"
     assert set(t["fuentes"]) == set(contenido.FUENTES) and all(int(v) > 0 for v in t["fuentes"].values())
     assert set(t["instancias"]) == set(contenido_red.TIPOS_INSTANCIA)
-    assert set(t["tragaperras"]["maquinas"]) == {x["id"] for x in TG.maquinas()}
+    assert set(t["tragaperras"]["maquinas"]) == {x["id"] for x in TG.maquinas() if x.get("modo") != "historia"}      # las de historia no se juegan en un servidor
     assert t["fiestas"]["ano"] > 0 and t["fiestas"]["dias"]
     try:
         reglas = M.cargar_datos(traducir=False)["reglas"]
