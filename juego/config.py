@@ -39,6 +39,8 @@ POR_DEFECTO = {
     "piloto_estilo": "normal",     # normal | prisa | mucha_prisa | temerario: cómo conduce el piloto del GPS
     "piloto_trabajos": True,       # en los trabajos (taxi, ambulancia, autobús...), el piloto sigue solo al destino siguiente sin esperar a la Y
     "piloto_carreras_sin_parar": True,   # en las carreras, el piloto no para en los semáforos aunque lo tengas en normal (1.8.3)
+    "piloto_huida": "con_prisa",   # con la policía detrás, el piloto no para en rojo: con_prisa (si va con prisa) | siempre | no (solo su modo)
+    "piloto_avisos": "todo",       # con el piloto del GPS llevando el coche: todo (cruces, calles y barrios) | barrios | nada
     "paseo_sucesos": True,         # caminando solo (la U), pararse cuando pasa algo cerca (foro 1023); con no, solo se avisa (foro 1054)
     "paseo_esperar": True,         # caminando solo (la U), esperar en la acera a que pasen los vehículos y el tren (1.8.3)
     "semaforos_coche": True,       # al conducir tú, el semáforo del próximo cruce: si está en rojo o en verde
@@ -149,6 +151,9 @@ POR_DEFECTO = {
     "entrada_compatible_puesta": False,   # en automático, se puso solo tras un cierre al leer el teclado
     "radar_filtro": "todo",
     "emisora": 1,
+    "radio_una_parada": True,      # «Mi música» es una sola parada en la R; Alt punto y Alt coma pasan de canción (radio_propia.py)
+    "noticias_a_pie": "movil",     # las noticias de la radio a pie: movil (si la dejaste en El Faro Noticias) | auriculares (solo con ellos)
+    "taxi_llaves": True,           # alquilar un taxi en la parada: te dan las llaves, empiezas a trabajar y lo devuelves (taxi_alquilado.py)
     "cuadro_windows": "f2",        # escribir en el cuadro de texto de Windows: f2 (F2 lo abre) | siempre | no (cuadro_windows.py, foro 1052)
     "radio_pausa": True,           # al bajarte o cambiar de emisora, la canción se queda en pausa y sigue luego por donde iba;
                                    # con no, la emisora sigue «sonando» sin ti, como una radio de verdad
@@ -821,6 +826,9 @@ OPCIONES = {
     "sonidos_a_la_vez": ["normal", "reducido", "minimo"],
     "detector_aviso": ["todo", "pitido", "voz", "no"],
     "ventanillas": ["realista", "sencillo", "no"],
+    "piloto_huida": ["con_prisa", "siempre", "no"],
+    "piloto_avisos": ["todo", "barrios", "nada"],
+    "noticias_a_pie": ["movil", "auriculares"],
     "ventanillas_amortiguar": ["no", "poco", "normal", "mucho"],
     "elecciones_votar": ["todo", "votar", "no"],
     "ir_al_bano": ["sin_apuros", "realista", "no"],

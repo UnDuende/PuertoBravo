@@ -221,10 +221,16 @@ class Extras2:
 
     # ----------------------------------------------------------------- noticias
     def _noticias(self, dt):
-        if not self.j.veh or self.app.radio.id_actual() != "noticias" or presente_pausa.pausado(self):
+        """El Faro Noticias: en el vehículo, con los auriculares y, a pie, por el móvil si la opción lo dice (radio_propia.py)."""
+        por = self.sis.radio_propia.noticias_por()
+        if por is None or presente_pausa.pausado(self):
             return                                               # en otra época, ni una noticia de hoy (foro 965)
         self.t_noticia -= dt
         if self.t_noticia > 0:
+            return
+        if por == "movil":
+            self.t_noticia = self.sis.radio_propia.espera_movil()
+            self.sis.radio_propia.noticia_al_movil(self.noticia())
             return
         self.t_noticia = random.uniform(18, 28)
         if self.pe_tertulia_ahora():                             # de noche, la tertulia: llaman los oyentes (periodico.py)

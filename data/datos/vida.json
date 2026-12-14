@@ -203,6 +203,7 @@
     {"id": "alquiler_helicoptero", "nombre": "Alquilar un helicóptero", "precio": 900},
     {"id": "alquiler_lancha", "nombre": "Alquilar una lancha en un embarcadero", "precio": 60},
     {"id": "alquiler_taxi", "nombre": "Alquilar un taxi para trabajar de taxista", "precio": 40},
+    {"id": "fianza_taxi", "nombre": "Fianza del taxi alquilado con sus llaves: te la devuelven al devolverlo en una parada", "precio": 60},
     {"id": "taxi_base", "nombre": "Viaje en taxi: bajada de bandera, a la que se suma la distancia", "precio": 10},
     {"id": "hotel_noche", "nombre": "Noche de hotel, si el hotel no dice su precio", "precio": 70},
     {"id": "cura_punto", "nombre": "Hospital: cada punto de salud que te curan", "precio": 2},
@@ -271,7 +272,7 @@
     {"id": "mandar_hangar", "nombre": "Mandar tu aeronave a uno de tus hangares", "precio": 250}
   ],
   "ambiente": [
-    {"id": "general", "locales_con_musica": ["tienda", "comida", "pizzeria", "bar", "taberna", "ropa", "gimnasio", "club", "casino", "taller", "concesionario", "feria", "empenos", "nautica", "armeria"], "volumen_auriculares": 70, "volumen_local": 30}
+    {"id": "general", "locales_con_musica": ["tienda", "comida", "pizzeria", "bar", "taberna", "ropa", "gimnasio", "club", "casino", "taller", "concesionario", "feria", "empenos", "nautica", "armeria"], "volumen_auriculares": 70, "volumen_local": 30, "noticias_movil_min": 90, "noticias_movil_max": 150}
   ],
   "vehiculos_propios": [
     {"id": "general",

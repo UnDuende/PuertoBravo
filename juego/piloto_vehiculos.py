@@ -326,3 +326,23 @@ def opciones(si_no):
                      "Si delante hay poca agua, el barco está muy dañado, se queda sin combustible o no hay camino, se para y lo dice, y sigue solo cuando puede. "
                      "En un servidor en línea, si la posición del barco cambia sin que la mueva él, o al volver tras un corte, sigue desde un punto seguro de la ruta "
                      "o se quita diciéndolo. Con no, el piloto del GPS solo conduce en tierra."))]
+
+
+def opcion_huida(lista_p, depende=None):
+    """En Movimiento y conducción: si el piloto pasa en rojo con la policía detrás (conduccion.piloto_huye)."""
+    return lista_p("piloto_huida", tr("Con la policía detrás, el piloto del GPS"),
+                   {"con_prisa": tr("con prisa, no para en rojo"), "siempre": tr("no para en rojo en ningún modo"), "no": tr("hace lo que diga su modo, como antes")},
+                   tr("Cuando te busca la policía y el piloto del GPS lleva el coche. Con con prisa, que es lo de serie, si lo tienes en el modo con prisa tampoco espera "
+                      "en los semáforos, para poder escapar, y lo dice al empezar; en normal sigue parando en rojo. Con no para en rojo en ningún modo, ni en normal: "
+                      "corre como con prisa y no espera. Con hace lo que diga su modo, como antes: solo con mucha prisa o temerario se salta los semáforos. "
+                      "Con la policía detrás no hay multa por saltarte un semáforo. El modo se cambia con Mayúsculas Y al volante."), depende=depende)
+
+
+def opcion_avisos(lista_p, depende=None):
+    """En Orientación y avisos: lo que se anuncia mientras el piloto del GPS lleva el coche (conduccion.piloto_calla)."""
+    return lista_p("piloto_avisos", tr("Con el piloto del GPS llevando el coche, anunciar"),
+                   {"todo": tr("los cruces, las calles y los barrios"), "barrios": tr("solo los cambios de barrio"), "nada": tr("ni cruces, ni calles, ni barrios")},
+                   tr("Mientras el piloto del GPS conduce hasta un destino, qué se sigue diciendo por el camino. Con los cruces, las calles y los barrios, que es lo de serie, "
+                      "como siempre: el cruce que viene, la calle a la que gira y el barrio en el que entras. Con solo los cambios de barrio, se callan los cruces y las calles. "
+                      "Con ni cruces, ni calles, ni barrios, el viaje va en silencio hasta llegar. A pie y conduciendo tú se anuncia todo, según las opciones de cruces y de barrios. "
+                      "Las indicaciones del GPS, los semáforos y la llegada se siguen diciendo: las primeras tienen su propia opción."), depende=depende)

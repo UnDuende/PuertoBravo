@@ -29,6 +29,7 @@ TECLAS = {
         ("B", tr("pone el GPS y la baliza hacia lo último que dijo el radar. Si ya ibas a algún sitio, es un desvío: al subir a ese vehículo, llegar junto a esa persona, llegar a ese objeto o recogerlo, o llegar a ese lugar, "
               "el GPS vuelve solo a lo que llevabas, y lo dice")),
         ("F6", tr("cambia el filtro del radar: todo, lugares, vehículos, personas, objetos o tus marcadores")),
+        (tr("Mayúsculas F6"), tr("cambia el filtro del radar hacia atrás, al anterior")),
         ("L", tr("lista de lugares de la ciudad para marcar un destino. Dentro de un grupo, Tabulador cambia el orden: alfabético, o de más cerca a más lejos. "
               "Con los horarios de los locales, F2 dice el horario del lugar y si ahora está abierto; F1 lo dice también, tras la descripción")),
         ("G", tr("repite la indicación del GPS. En una misión, sin destino marcado, vuelve a marcar lo que pide la misión; sin misión, recupera el último destino que quitaste")),
@@ -74,6 +75,8 @@ TECLAS = {
         (tr("Espacio"), tr("atacar o disparar. Con armas automáticas, mantenla pulsada; o, con el disparo automático con una pulsación de Opciones, una pulsación empieza la ráfaga y otra la para")),
         ("R", tr("recargar")),
         (tr("Mayúsculas R"), tr("el reproductor con auriculares, si lo has comprado: lo enciende y pasa de emisora, para oír la radio y tu música a pie. Una de las emisoras es apagado")),
+        (tr("Alt R"), tr("con el reproductor con auriculares puesto, vuelve a la emisora anterior")),
+        (tr("Alt punto y Alt coma"), tr("con los auriculares puestos en Mi música, pasan a la canción siguiente y a la anterior")),
         ("X", tr("agacharte o levantarte. Al agacharte te aciertan menos, pero vas más lento")),
         (tr("Mayúsculas X"), tr("ponerte a cubierto tras una pared o un vehículo parado, o salir. A cubierto te alcanzan mucho menos; si te mueves, sales")),
         (tr("Retroceso"), tr("tiempo lento: todo va más despacio mientras te quede concentración. Otra pulsación lo quita")),
@@ -121,7 +124,9 @@ TECLAS = {
         (tr("Mayúsculas E"), tr("arrancar o apagar el motor. Se apaga con el vehículo parado: no gasta combustible, no anda y no se oye, para esperar en silencio u oír la radio aparcado. Otra vez lo arranca, si queda combustible; muy dañado, puede costar")),
         ("H", tr("claxon. En un helicóptero o una avioneta, la radio con la torre de control: permiso para despegar y para aterrizar, el parte del tiempo, "
                  "declarar una emergencia y dónde estás. En Opciones, Movimiento y conducción, se puede volver a poner el claxon")),
-        ("R", tr("cambia de emisora. Mayúsculas R apaga la radio")),
+        ("R", tr("cambia de emisora. Mi música es una emisora más; con la opción «Mi música, una sola parada en la R» quitada, dentro de ella la R pasa de canción. Mayúsculas R apaga la radio")),
+        (tr("Alt R"), tr("vuelve a la emisora anterior")),
+        (tr("Alt punto y Alt coma"), tr("en Mi música, pasan a la canción siguiente y a la anterior")),
         (tr("Control"), tr("disparar desde el vehículo sin bajarte, con un arma de fuego en la mano: primero la Q fija a quien tengas cerca, y Control le dispara. La I cambia de arma. Con un arma automática, mantenla pulsada; o, con el disparo automático con una pulsación, una pulsación empieza la ráfaga y otra la para")),
         ("J", tr("empieza o termina un trabajo con el vehículo: taxi, ambulancia, autobús, coche patrulla o camión. Si eres agente de policía, en un coche patrulla empieza o termina el turno. En otro vehículo, con la ventanilla bajada y casi parado, habla con quien está junto al coche")),
         (tr("Mayúsculas J"), tr("habla con quien va contigo en el vehículo y da órdenes a los tuyos: con tu pareja o quien te acompaña de la vida social, la conversación de siempre; "

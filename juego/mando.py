@@ -315,6 +315,7 @@ MENU_ACCIONES = [
     (tr("Dónde está tu vehículo, y marcarlo en el GPS"), K.K_l, S, "ambos", None, tr("El último que has usado. Si tienes más, están en el móvil, en Mis vehículos."), False),
     (tr("Dónde estoy, con las coordenadas"), K.K_c, S, "ambos", None, None, False),
     (tr("Cambiar el filtro del radar"), K.K_F6, 0, "ambos", None, tr("Todo, solo lugares, solo vehículos, solo personas o solo objetos."), False),
+    (tr("Volver al filtro anterior del radar"), K.K_F6, S, "ambos", None, None, False),
     (tr("Lo que tienes a los cuatro lados"), K.K_k, S, "ambos", None, tr("Lo más importante delante, a la derecha, detrás y a la izquierda, con su distancia, y un toque desde cada lado."), False),
     (tr("Cómo va el enemigo fijado"), K.K_HOME, 0, "ambos", None, None, False),
     (tr("Velocidad fija: fijarla o soltarla"), K.K_END, 0, "coche", None, tr("En conducción asistida, deja el coche a la velocidad que llevas, sin mantener el acelerador."), False),
@@ -336,6 +337,10 @@ MENU_ACCIONES = [
     (tr("Devolver la música y el ambiente"), K.K_F8, C, "ambos", None, None, True),
     (tr("Pregúntale al juego"), K.K_F1, S, "ambos", None, tr("Escribes lo que quieres saber y el juego lo busca en la ayuda."), False),
     (tr("Poner una marca en el registro de la sesión"), K.K_F12, 0, "ambos", None, tr("Para cuando notes algo raro: quien revise el registro sabrá en qué momento fue."), False),
+    # al final, para que la R, el punto y la coma sin Alt sigan encontrando antes lo suyo (aquí solo se mira Mayúsculas y Control)
+    (tr("Volver a la emisora anterior"), K.K_r, pygame.KMOD_ALT, "ambos", "radio", tr("En la radio del vehículo o en el reproductor con auriculares puesto."), True),
+    (tr("Mi música: canción siguiente"), K.K_PERIOD, pygame.KMOD_ALT, "ambos", "radio", tr("Cuando suena Mi música en la radio del vehículo o en los auriculares. El menú no se cierra."), True),
+    (tr("Mi música: canción anterior"), K.K_COMMA, pygame.KMOD_ALT, "ambos", "radio", None, True),
 ]
 # Lo que sale en la ayuda de teclas y no necesita botón, con el porqué. Lo vigila una prueba: una tecla nueva tiene que
 # tener botón, combinación o sitio en el menú de acciones, o estar aquí con su razón.
@@ -377,6 +382,8 @@ def _condicion(p, cual):
     if cual == "ventanillas":
         from . import ventanillas
         return ventanillas.tiene(p)
+    if cual == "radio":
+        return p.sis.radio_propia.suena()
     if cual == "mar_o_sirena":
         return p.mundo.tipo == "mar" or bool(j.veh and j.veh.modelo.get("sirena"))
     return True
@@ -922,7 +929,8 @@ def _sin_articulos():
 
 def _en_menu_acciones(mapa, key, mod, contexto):
     """Si esa tecla (con su modificador) está en el menú de acciones, «menu:entrada:botón que lo abre». None si no."""
-    i = next((n for n, e in enumerate(MENU_ACCIONES) if e[1] == key and (e[2] & (S | C)) == (mod & (S | C)) and e[3] in ("ambos", contexto)), None)
+    m = S | C | K.KMOD_ALT                                        # Alt R, Alt punto y Alt coma: la radio, solo en este menú
+    i = next((n for n, e in enumerate(MENU_ACCIONES) if e[1] == key and (e[2] & m) == (mod & m) and e[3] in ("ambos", contexto)), None)
     if i is None:
         return None
     b = next((b for b in ORDEN_BOTONES if mapa.get(contexto, {}).get(b) == "menu_acciones"), None)
@@ -934,7 +942,7 @@ def _en_menu_acciones(mapa, key, mod, contexto):
 def _boton_de(mapa, key, mod, contexto, frase, tipo, con_menu=False):
     """El botón que hace lo mismo que esa tecla. None si ninguno, o si no se sabe cuál de sus dos usos es.
     Con con_menu, lo que solo está en el menú de acciones (Control G, Mayúsculas O) se dice con su entrada de ese menú."""
-    acciones = [a for a, d in ACCIONES.items() if d[1] == key and (d[2] & (S | C)) == (mod & (S | C)) and a != "nada"]
+    acciones = [a for a, d in ACCIONES.items() if d[1] == key and (d[2] & (S | C)) == (mod & (S | C)) and a != "nada" and not mod & K.KMOD_ALT]
     if not acciones:
         return _en_menu_acciones(mapa, key, mod, contexto) if con_menu else None
     if len(acciones) > 1:

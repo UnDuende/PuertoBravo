@@ -20,6 +20,7 @@ from . import suenos_noche, tiempo_real, voluntad      # los sueños al dormir, 
 from . import marli      # Marli, la curandera de Fuentefría, y su historia
 from . import vida_honrada      # la Oficina de Empleo, las licitaciones, lo que se oye trabajando y el puesto del mercado
 from . import vida_civica, estilos, gestion_locales      # los rescates graves, los juicios orales y el informante del periódico; los estilos de juego
+from . import radio_propia, taxi_alquilado      # Mi música como una emisora más y las noticias a pie; el taxi alquilado con sus llaves
 from .config import OPCIONES
 from .menus import Menu, Opcion
 
@@ -365,6 +366,7 @@ def opciones(app, abrir=True, construir=False):
                    ayuda=tr("Vale para todas las emisoras y para Mi música. En pausa: al bajarte, la canción se detiene, y al subir a cualquier vehículo sigue justo donde se quedó; "
                          "cada emisora recuerda la suya, así que al volver a una que dejaste, sigue con su canción. Sin pausa: la emisora sigue su curso aunque no la oigas, "
                          "y al volver te la encuentras más adelante. Las canciones de menos de un minuto y medio empiezan siempre desde el principio.")),
+            *radio_propia.opciones(si_no, lista_p),      # Mi música, una sola parada en la R, y las noticias a pie (foro)
             si_no("radio_coches", tr("En un servidor, oír la radio de los vehículos de otros jugadores"),
                   tr("Con sí, cuando tienes cerca el vehículo de otro jugador que lleva puesta una emisora del juego, la oyes floja y apagada, desde donde está su vehículo, "
                   "y se pierde al alejarte. Solo suena si tú no llevas tu propia radio puesta, y solo una a la vez. Nunca se oye la música propia de nadie: de «Mi música» "
@@ -591,6 +593,7 @@ def opciones(app, abrir=True, construir=False):
                   "como los rivales, aunque lo tengas en modo normal; lo dice al empezar. Con no, en las carreras también manda el modo que elijas con Mayúsculas Y, "
                   "y en normal o con prisa para en los semáforos, aunque así es más fácil perder. Fuera de las carreras manda siempre tu modo, también en las misiones contra el reloj."),
                   depende="piloto_gps"),
+            piloto_vehiculos.opcion_huida(lista_p, depende="piloto_gps"),      # con la policía detrás, pasar en rojo (foro)
             *ventanillas.opciones(lista_p, D),      # las ventanillas (1.8.5, foro 976)
             lista_p("detector_aviso", tr("El detector de radares avisa"),
                     {"todo": tr("con pitido y voz"), "pitido": tr("solo con el pitido"), "voz": tr("solo con la voz"), "no": tr("no, apagado")},
@@ -705,6 +708,7 @@ def opciones(app, abrir=True, construir=False):
                   tr("Con sí, al llegar a la puerta de un lugar se dice cuál es y, si allí empieza una misión, que puedes empezarla con Intro. Con no, no se dice nada al llegar.")),
             si_no("anunciar_cruces", tr("Anunciar los cruces"),
                   tr("Con sí, a pie suena un toque al llegar a un cruce y se dice dónde estás; al volante se avisa del cruce que viene y de con qué calle es. Con no, los cruces no se anuncian.")),
+            piloto_vehiculos.opcion_avisos(lista_p, depende="piloto_gps"),      # callar cruces, calles y barrios con el piloto (foro)
             si_no("anunciar_barrios", tr("Anunciar los cambios de barrio"),
                   tr("Con sí, cada vez que pasas a otro barrio se dice su nombre. Con no, no se dice, y la tecla N te dice dónde estás cuando quieras.")),
             si_no("describir_zonas", tr("Describir cada barrio la primera vez que entras"),
@@ -1274,6 +1278,7 @@ def opciones(app, abrir=True, construir=False):
             *deportes.opciones(si_no),                   # fútbol, surf y caballo (issue 141)
             *metas.opciones(lista_p),                    # metas de vida y resumen (issue 141)
             *alquileres.opciones(si_no),                 # coche, bici, scooter y moto de agua de alquiler (issue 141)
+            taxi_alquilado.opcion(si_no),                # el taxi alquilado, con sus llaves, para trabajar y devolverlo (foro)
             *familia_prota.opciones(si_no),              # tu madre, tus hermanos y tus primos (issue 141)
             *reglas.opciones(si_no),                     # las reglas del mundo de los datos y los mods (issues 146 a 148)
             *pareja_se_entera.opciones(lista_p, D),      # cómo se entera tu pareja (1.8.4, foro)

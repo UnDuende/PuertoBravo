@@ -308,7 +308,7 @@ FOTO = ("dificultad", "velocidad_juego", "tiempo_extra", "reflejos_solos", "punt
         "caos_peatones", "caos_vehiculos", "caos_reacciones", "caos_consecuencias",
         "pareja_se_entera", "cafeina", "venta_casas", "inquilinos_trato",
         "permitir_trucos", "trucos_amigos", "aliados_policia", "busqueda_laboratorio", "atracos_noche", "desarmar", "familia_ritmo", "familia_cuidados",
-        "epoca_presente", "ventanillas")
+        "epoca_presente", "ventanillas", "taxi_llaves")
 
 
 def foto(cfg):

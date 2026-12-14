@@ -889,9 +889,13 @@ class Radio:
             self._pedir(self._elegir(e["id"]))
         return e["nombre"]
 
-    def siguiente_pista(self):
+    def anterior_pista(self):
+        """En Mi música, la canción anterior (Alt y la coma). Devuelve el texto a anunciar, o None si no suena Mi música."""
+        return self.siguiente_pista(-1)
+
+    def siguiente_pista(self, paso=1):
         if self.id_actual() == "usuario" and self.pistas_usuario:
-            self.pista_idx += 1
+            self.pista_idx = (self.pista_idx + paso) % len(self.pistas_usuario)
             self._guardar_estado()
             ruta = self.pistas_usuario[self.pista_idx % len(self.pistas_usuario)]
             if self.canal is not None:
