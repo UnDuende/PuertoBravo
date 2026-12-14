@@ -69,6 +69,8 @@ def _tragaperras(datos):
     maquinas = {}
     tope = 0
     for m in T.maquinas():
+        if m.get("modo") == "historia":                          # las de historia no se juegan en un servidor
+            continue
         sims = [{k: s.get(k) for k in ("id", "peso", "paga", "dispersa", "bote") if s.get(k) is not None} for s in m.get("simbolos") or []]
         apuestas = [int(_n(x)) for x in m.get("apuestas") or [5]]
         lineas = [int(_n(x)) for x in m.get("lineas") or [1]]

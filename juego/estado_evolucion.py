@@ -355,6 +355,8 @@ class EstadoTratosHampa(Estado):
 
 
 class EstadoNegociosMas(Estado):
-    """j.negocios_mas (negocios_mas.py y tragaperras.py, 1.8.6): lo de cada negocio nuevo tuyo y los botes de las máquinas."""
+    """j.negocios_mas (negocios_mas.py, tragaperras.py y tragaperras_historia.py): lo de cada negocio nuevo tuyo, los botes de
+    las máquinas y por dónde vas en cada tragaperras con historia."""
     CAMPOS = (("negocios", "nm_negocios", {}),       # {id del negocio: {"flota": n, "programa": id, "produce": bool}}
-              ("botes", "nm_botes", {}))             # {id de la máquina: euros del bote}
+              ("botes", "nm_botes", {}),             # {id de la máquina: euros del bote}
+              ("historias", "nm_historias", {}))     # {id de una tragaperras con historia: {"cap", "avance", "ultimo"}}

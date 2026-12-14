@@ -11,6 +11,7 @@ clase (bar, taberna, casino, salón recreativo...) o el sitio exacto, y cada má
 - rueda: una rueda de la fortuna con sus casillas; gira, va frenando con su carraca y se para en un premio o en nada.
 - escalera: tras un premio, puedes doblarlo a alto o bajo con una carta, y seguir subiendo, o cobrar.
 - bote: tres rodillos con un bote que crece con cada apuesta de todos los que juegan; tres coronas se lo llevan entero.
+- historia: tres rodillos con su tema y un relato por capítulos, con premios al acabar cada uno (tragaperras_historia.py).
 
 Cada máquina dice sus reglas con F1 en su opción. Opción «Las tragaperras» (Opciones, La calle): variadas, lo de serie, o
 la de siempre en todas partes. Las máquinas, sus símbolos, premios, apuestas y sitios están en los datos (evolucion.json,
@@ -19,6 +20,7 @@ sección maquinas_tragaperras, y los números en tragaperras) y en el editor. El
 import random
 
 from . import azar_comun, contenido
+from . import tragaperras_historia as TH
 from .i18n import tr
 from .ajustes import Ajustes
 from .menus import Menu, Opcion
@@ -61,7 +63,7 @@ MAQUINAS_SERIE = [
                   {"id": "corona", "nombre": tr("corona"), "peso": 6, "paga": 0, "bote": True}]},
 ]
 _DATOS = {"maquinas": [dict(m) for m in MAQUINAS_SERIE]}
-MODOS = ("clasica", "retener", "lineas", "rueda", "escalera", "bote")
+MODOS = ("clasica", "retener", "lineas", "rueda", "escalera", "bote", "historia")
 
 
 def _enteros(v, serie):
@@ -115,7 +117,7 @@ def en_sitio(p, l):
         pass
     clases = _clase(l)
     ident = getattr(l, "id", None)
-    out = [m for m in maquinas() if ident in (m.get("sitios") or []) or clases & set(m.get("sitios") or [])]
+    out = [m for m in maquinas() if (ident in (m.get("sitios") or []) or clases & set(m.get("sitios") or [])) and (m["modo"] != "historia" or TH.activa(p))]
     return out or [maquina("clasica") or _CLASICA]
 
 
@@ -156,6 +158,8 @@ class Jugada:
         self.gratis = 0                  # líneas: giros gratis que quedan
         self.az = None                   # en un servidor que lleva el azar: [sid, número de tirada, decisiones] (azar_comun.py)
         self.de_gratis = False
+        self.cofres = None               # historia: el premio de un capítulo, por elegir
+        self.mult_gratis = 1             # historia: lo que multiplican los giros gratis de un capítulo
 
     def son(self, nombre, vol=0.6):
         self.p.son(nombre, cat="interfaz", vol=vol)
@@ -164,6 +168,8 @@ class Jugada:
     def tirar(self):
         """Una tirada pagada (o gratis, si hay giros gratis). Devuelve la frase."""
         p, m = self.p, self.m
+        if self.cofres:
+            return tr("Antes elige tu premio del capítulo.")
         coste = self.apuesta * (self.lineas if m["modo"] == "lineas" else 1)
         if self.gratis > 0:
             self.gratis -= 1
@@ -266,6 +272,9 @@ class Jugada:
         elif self.gratis:
             texto += " " + tr("Te quedan {g} giros gratis.").format(g=self.gratis)
         return texto
+
+    def _t_historia(self):
+        return TH.tirada(self)
 
     def _t_rueda(self):
         s = _tirar(self.m, self.rng)
@@ -378,13 +387,15 @@ def menu_maquina(p, m, rng=None):
             lista += [Opcion(tr("Doblar: más alta"), decir(lambda: j.doblar(True)), callado=True, ayuda=tr("Si la siguiente carta es más alta, se dobla el premio; si no, lo pierdes.")),
                       Opcion(tr("Doblar: más baja"), decir(lambda: j.doblar(False)), callado=True, ayuda=tr("Si la siguiente carta es más baja, se dobla el premio; si no, lo pierdes.")),
                       Opcion(lambda: tr("Cobrar: {euros}").format(euros=euros(j.premio)), decir(j.cobrar), callado=True, ayuda=tr("Te llevas lo que llevas."))]
+        if m["modo"] == "historia":
+            lista[1:1] = TH.opciones(j, decir)
         if m["modo"] == "bote":
             lista.append(Opcion(lambda: tr("El bote: {euros}").format(euros=euros(j.bote())), ayuda=tr("Crece con cada apuesta. Tres coronas se lo llevan entero.")))
         lista.append(Opcion(tr("Las reglas"), lambda: app.decir(m.get("desc", ""), True), ayuda=tr("Cómo se juega en esta máquina.")))
         lista.append(Opcion(tr("Dejar la máquina"), lambda: app.cerrar(menu), ayuda=tr("Vuelves al sitio. Lo que has ganado ya está en tu dinero.")))
         return lista
     menu = Menu(app, lambda: tr("{nombre}. Tienes {euros}").format(nombre=m["nombre"], euros=euros(p.j.dinero)), ops,
-                intro=m.get("desc") or None)
+                intro=(TH.intro(p, m) if m["modo"] == "historia" else m.get("desc")) or None)
     app.abrir(menu)
     return j
 

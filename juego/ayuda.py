@@ -265,6 +265,18 @@ TECLAS_OCIO = {
         ("D", tr("tus piezas y las suyas, con sus casillas")),
         ("F1", tr("estas teclas")),
     ],
+    "bingo": [
+        (tr("Intro"), tr("cantar lo que se juega ahora: línea, cuando tienes una fila entera, o bingo, cuando tienes el cartón entero")),
+        (tr("Espacio"), tr("marcar la última bola en tus cartones, si la opción del bingo dice que lo marcas tú")),
+        ("N", tr("la última bola y cuántas van")),
+        ("D", tr("lo que te falta en cada fila de todos tus cartones")),
+        (tr("Flecha arriba y flecha abajo"), tr("pasar de un cartón a otro: dice lo que te falta en ese")),
+        (tr("Flecha izquierda"), tr("las últimas bolas que han salido")),
+        (tr("Flecha derecha"), tr("pedir al locutor que espere, y seguir")),
+        (tr("Tabulador"), tr("qué se juega ahora, lo que paga y lo que llevas ganado")),
+        ("F1", tr("estas teclas")),
+        (tr("Escape"), tr("pulsado dos veces, dejar la partida: lo pagado no se devuelve")),
+    ],
     "karaoke": [
         (tr("Flecha izquierda, flecha arriba, flecha abajo y flecha derecha"), tr("la nota que acaba de sonar: izquierda, la grave; arriba o abajo, la del centro; derecha, la aguda")),
         (tr("Tabulador"), tr("las notas que llevas acertadas")),
@@ -383,7 +395,7 @@ TECLAS_TALLER = [
 # Cómo se llama cada juego en la ayuda y en la lista de teclas.
 TITULOS_OCIO = {"comunes": tr("En todos los juegos del tiempo libre"), "billar": tr("Billar"), "dardos": tr("Dardos"), "bolos": tr("Bolos"), "golf": tr("Golf"),
                 "tenis": tr("Tenis"), "pulsos": tr("Pulsos"), "caballos": tr("Carreras de caballos"), "caza": tr("Caza"), "pruebas": tr("Carreras deportivas"),
-                "ajedrez": tr("Ajedrez"), "karaoke": tr("Karaoke"), "pesca": tr("Concurso de pesca de los torneos"),
+                "ajedrez": tr("Ajedrez"), "bingo": tr("Bingo"), "karaoke": tr("Karaoke"), "pesca": tr("Concurso de pesca de los torneos"),
                 "duelo": tr("Duelo a navaja"), "grabacion": tr("Escuchar una grabación por capas"), "oido": tr("Juegos de oído de los rituales y las asignaturas")}
 
 INTRO = [

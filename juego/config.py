@@ -563,6 +563,13 @@ POR_DEFECTO = {
     "mesa_mus": True,
     "mesa_parchis": True,
     "mesa_ajedrez": True,
+    "mesa_truco": True,            # el truco, el chinchón, la escoba y la guerra (mesa_truco.py y los demás, con ocio_mesa.py)
+    "mesa_chinchon": True,
+    "mesa_escoba": True,
+    "mesa_guerra": True,
+    "bingo": "marca_solo",         # el bingo de los casinos (bingo.py): marca_solo, a_mano, todo_solo o no
+    "tragaperras_historia": True,  # las tragaperras con historia por capítulos (tragaperras_historia.py)
+    "casino_caballos": True,       # la sala de apuestas a los caballos de los casinos (ocio.py)
     "mesa_dificultad": "rival",    # el nivel de los rivales de mesa: el de cada rival (rival) o uno fijo: facil, normal o dificil
     "mesa_apuestas": True,         # en los juegos de mesa de los bares y casinos se apuesta dinero (con no, se juega sin dinero)
     "mus_senas": True,             # en el mus, tu compañero te dice por señas lo mejor que lleva
@@ -838,6 +845,7 @@ OPCIONES = {
     "desgaste_armas": ["suave", "realista", "no"],
     "banda_heridos": ["noqueados", "realista", "no"],
     "tragaperras": ["variadas", "clasica"],
+    "bingo": ["marca_solo", "a_mano", "todo_solo", "no"],
     "clientela_negocios": ["viva", "sencilla", "no"],
     "reparto_negocios": ["repartidor", "al_momento"],
     "llamadas_plantilla": ["todas", "urgentes", "no"],

@@ -1,9 +1,9 @@
 """Esquema del editor para los juegos de mesa, el karaoke, los torneos y el modo de guardar (1.8.3; data/datos/ocio_mesa.json;
 juego/ocio_mesa.py, mesa_ajedrez.py, karaoke.py, torneos.py y guardar_escaso.py): sus números y frases, los juegos con sus
 reglas y dónde se juegan, los rivales y sus caracteres, las canciones del karaoke, los torneos con su calendario y los sitios
-donde se guarda durmiendo. Añade además al lugar los campos «tiene karaoke» y «juegos de mesa que hay aquí»."""
+donde se guarda durmiendo, y el bingo de los casinos. Añade además al lugar los campos «tiene karaoke» y «juegos de mesa que hay aquí»."""
 from juego.i18n import tr
-from juego import guardar_escaso, karaoke, ocio_mesa, torneos
+from juego import bingo, guardar_escaso, karaoke, ocio_mesa, torneos
 
 
 def c(k, e, t="texto", ayuda="", **kw):
@@ -20,6 +20,8 @@ _G_PAS = tr("Al acabar")
 _G_KAR = tr("Karaoke")
 _G_TOR = tr("Torneos")
 _G_PES = tr("Concurso de pesca")
+_G_TRU = tr("Truco, chinchón, escoba y guerra")
+_G_BIN = tr("Bingo")
 
 # clave: (etiqueta, grupo, ayuda, mínimo, máximo)
 _NUM_MESA = {
@@ -55,6 +57,43 @@ _NUM_MESA = {
     "carino_hijo": (tr("Cariño que se gana con un hijo"), _G_PAS, "", 0, 50),
     "comenta_prob": (tr("Probabilidad de que el rival comente una jugada, por ciento"), _G_PAS, tr("Con cero, los rivales solo hablan al final."), 0, 100),
     "rivales_dia": (tr("Rivales de cada juego en el local cada día"), _G_PAS, "", 1, 12),
+    "truco_tantos": (tr("Truco: tantos para ganar la partida"), _G_TRU, tr("De serie, treinta; a quince, partidas más cortas."), 5, 100),
+    "truco_simulaciones": (tr("Truco: manos de prueba que juega el rival para decidir si canta o quiere"), _G_TRU, tr("Más, juega mejor y tarda más."), 5, 400),
+    "chinchon_limite": (tr("Chinchón: puntos con los que se queda eliminado quien los pasa"), _G_TRU, tr("De serie, cien."), 10, 500),
+    "chinchon_cierre": (tr("Chinchón: puntos sueltos como mucho para cerrar"), _G_TRU, tr("De serie, cinco."), 0, 30),
+    "chinchon_menos_diez": (tr("Chinchón: lo que resta cerrar con todo ligado"), _G_TRU, "", 0, 50),
+    "chinchon_gana": (tr("Chinchón: siete seguidas del mismo palo ganan la partida"), _G_TRU, tr("1 sí, 0 no: entonces cuentan como cerrar con todo ligado."), 0, 1),
+    "chinchon_colocar": (tr("Chinchón: los demás colocan sus sueltas en las jugadas de quien cierra"), _G_TRU, tr("1 sí, 0 no."), 0, 1),
+    "escoba_tantos": (tr("Escoba: tantos para ganar la partida"), _G_TRU, tr("De serie, veintiuno."), 3, 100),
+    "guerra_as_alto": (tr("Guerra: el as es la carta más alta"), _G_TRU, tr("1 sí; 0, el as es la más baja y el rey la más alta."), 0, 1),
+    "guerra_boca_abajo": (tr("Guerra: cartas que se ponen boca abajo en cada guerra"), _G_TRU, tr("Antes de destapar la que la decide."), 0, 5),
+    "guerra_manos": (tr("Guerra: manos como mucho; luego gana quien tenga más cartas"), _G_TRU, "", 20, 5000),
+    "horas_truco": (tr("Horas que pasan en un truco"), _G_PAS, "", 0, 6),
+    "horas_chinchon": (tr("Horas que pasan en un chinchón"), _G_PAS, "", 0, 6),
+    "horas_escoba": (tr("Horas que pasan en una escoba"), _G_PAS, "", 0, 6),
+    "horas_guerra": (tr("Horas que pasan en una guerra"), _G_PAS, "", 0, 6),
+}
+_NUM_BINGO = {
+    "cartones_max": (tr("Cartones que puedes comprar como mucho"), _G_BIN, "", 1, 5),
+    "rivales_min": (tr("Cartones de la sala, como poco"), _G_BIN, tr("Además de los tuyos. Con más, la línea y el bingo salen antes y el premio es mayor."), 0, 500),
+    "rivales_max": (tr("Cartones de la sala, como mucho"), _G_BIN, "", 0, 500),
+    "pct_linea": (tr("La línea se lleva, por ciento de lo pagado por todos los cartones"), _G_BIN, "", 0, 100),
+    "pct_bingo": (tr("El bingo se lleva, por ciento de lo pagado por todos los cartones"), _G_BIN, tr("Lo que falta hasta cien se lo queda la casa."), 1, 100),
+    "segundos_bola": (tr("Segundos entre una bola y la siguiente"), _G_BIN, "", 1, 30),
+    "reaccion": (tr("Segundos que tarda la sala en cantar lo que tiene"), _G_BIN, tr("El tiempo que tienes para cantar antes que nadie."), 0, 20),
+    "pausa_inicio": (tr("Segundos hasta la primera bola"), _G_BIN, "", 0, 30),
+    "horas": (tr("Horas que pasan en una partida de bingo"), _G_BIN, "", 0, 4),
+    "animo_gana": (tr("Ánimo que sube al ganar algo"), _G_BIN, "", 0, 50),
+}
+_FRASES_BINGO = {
+    "frases_bola": (tr("El locutor canta una bola"), "{n}"), "frases_linea_rival": (tr("Alguien de la sala canta línea"), "{quien}"),
+    "frases_bingo_rival": (tr("Alguien de la sala canta bingo"), "{quien}"), "frases_falso": (tr("Cantas sin tenerlo"), ""),
+}
+_LISTAS_BINGO = {
+    "precios": (tr("Precios del cartón"), tr("Una cantidad por línea: cada una es una sala.")),
+    "tipos": (tr("Tipos de lugar con bingo"), tr("Uno por línea, con el nombre interno del tipo: casino...")),
+    "lugares": (tr("Lugares sueltos con bingo"), tr("Identificadores, uno por línea.")),
+    "quienes": (tr("Quién canta en la sala"), tr("Uno por línea, dicho como «una señora de la tercera fila»: hombres y mujeres.")),
 }
 _FRASES_MESA = {
     "frases_hijo_gana": (tr("Te gana un hijo"), "{n}, {o}"), "frases_hijo_pierde": (tr("Le ganas a un hijo"), "{n}, {o}"),
@@ -112,7 +151,9 @@ _LISTAS_GUARDAR = {"tipos_sitios": (tr("Tipos de lugar donde se guarda durmiendo
 _ENTEROS = {"brisca_cartas", "tute_cartas", "mus_tantos", "mus_envite", "mus_simulaciones", "parchis_fichas", "parchis_comer", "parchis_meta", "parchis_seis_siete",
             "error_facil", "error_normal", "error_dificil", "ajedrez_prof_facil", "ajedrez_prof_normal", "ajedrez_prof_dificil", "ajedrez_error_facil",
             "ajedrez_error_normal", "ajedrez_error_dificil", "animo_gana", "animo_familia", "afinidad", "amistad", "carino_hijo", "comenta_prob", "rivales_dia",
-            "precio", "aplausos_pct", "abucheos_pct", "animo", "cuenta", "resolver", "anuncio_hora", "periodo_minimo", "animo_campeon", "historial",
+            "precio", "aplausos_pct", "abucheos_pct", "animo", "cuenta", "resolver",
+            "truco_tantos", "truco_simulaciones", "chinchon_limite", "chinchon_cierre", "chinchon_menos_diez", "chinchon_gana", "chinchon_colocar", "escoba_tantos",
+            "guerra_as_alto", "guerra_boca_abajo", "guerra_manos", "cartones_max", "rivales_min", "rivales_max", "pct_linea", "pct_bingo", "animo_gana", "anuncio_hora", "periodo_minimo", "animo_campeon", "historial",
             "habilidad_facil", "habilidad_normal", "habilidad_dificil", "desempate_pct", "pesca_segundos", "tienda_campana"}
 
 
@@ -132,9 +173,11 @@ def _campos(aj, numeros, frases=None, listas=None):
     return campos
 
 
-JUEGOS = [("brisca", tr("Brisca")), ("tute", tr("Tute")), ("mus", tr("Mus")), ("parchis", tr("Parchís")), ("ajedrez", tr("Ajedrez"))]
+JUEGOS = [("brisca", tr("Brisca")), ("tute", tr("Tute")), ("mus", tr("Mus")), ("parchis", tr("Parchís")), ("ajedrez", tr("Ajedrez")),
+          ("truco", tr("Truco")), ("chinchon", tr("Chinchón")), ("escoba", tr("Escoba")), ("guerra", tr("La guerra"))]
+JUEGOS_TORNEO_BASE = JUEGOS[:5]
 NIVELES = [("facil", tr("Fácil")), ("normal", tr("Normal")), ("dificil", tr("Difícil"))]
-JUEGOS_TORNEO = JUEGOS + [("billar", tr("Billar")), ("dardos", tr("Dardos")), ("pesca", tr("Pesca"))]
+JUEGOS_TORNEO = JUEGOS_TORNEO_BASE + [("billar", tr("Billar")), ("dardos", tr("Dardos")), ("pesca", tr("Pesca"))]
 _FR = tr("Una por línea; se dice una al azar. Huecos: {n} el nombre, {o} lo que cambia si es hombre o mujer, [o|a] lo que cambia según tu protagonista.")
 
 ESQUEMAS = {
@@ -155,7 +198,7 @@ ESQUEMAS = {
         c("genero", tr("Cómo se le habla"), "opcion", "", ops=[("h", tr("En masculino")), ("m", tr("En femenino"))], defecto="h"),
         c("nivel", tr("Nivel"), "opcion", tr("Fácil se equivoca a menudo; difícil, casi nunca. La opción del nivel de los rivales puede fijar uno para todos."), ops=NIVELES, defecto="normal"),
         c("caracter", tr("Carácter"), "texto", tr("El identificador de uno de los caracteres de los juegos de mesa: dice sus frases. Sin él, amistoso.")),
-        c("juegos", tr("Juegos a los que juega"), "textos", tr("Uno por línea: brisca, tute, mus, parchis o ajedrez. Sin ninguno, a todos.")),
+        c("juegos", tr("Juegos a los que juega"), "textos", tr("Uno por línea: brisca, tute, mus, parchis, ajedrez, truco, chinchon, escoba o guerra. Sin ninguno, a todos.")),
         c("saludo", tr("Lo que dice al retarle"), "largo")]},
     "caracter_mesa": {"titulo": tr("Carácter de un rival de mesa"), "resumen": lambda d: d.get("nombre", d.get("id", "?")), "campos": [
         c("id", tr("Identificador"), req=True, ayuda=tr("amistoso es el de tu pareja, tus amigos y tus hijos mayores; nino, el de los pequeños.")),
@@ -191,6 +234,9 @@ ESQUEMAS = {
         c("parejas", tr("Brisca: por parejas"), "si_no", ""),
         c("premios", tr("Premios: campeón y finalista"), "textos", tr("Una cantidad por línea.")),
         c("desc", tr("Descripción"), "largo")]},
+    "ajuste_bingo": {"titulo": tr("Bingo: números, frases y dónde hay"),
+                     "resumen": lambda d: tr("La línea, {l} por ciento; el bingo, {b} por ciento").format(l=d.get("pct_linea", 15), b=d.get("pct_bingo", 55)),
+                     "campos": _campos(bingo.AJ, _NUM_BINGO, _FRASES_BINGO, _LISTAS_BINGO)},
     "ajuste_guardar": {"titulo": tr("Guardar la partida: sitios y frases del modo exigente"), "resumen": lambda d: ", ".join(d.get("tipos_sitios", [])) or "?",
                        "campos": _campos(guardar_escaso.AJ, _NUM_GUARDAR, _FRASES_GUARDAR, _LISTAS_GUARDAR)},
 }
@@ -198,10 +244,11 @@ SECCIONES = [("ocio_mesa", tr("Juegos de mesa: números y frases"), "ajuste_ocio
              ("rivales_mesa", tr("Juegos de mesa: rivales y su nivel"), "rival_mesa"), ("caracteres_mesa", tr("Juegos de mesa: caracteres y sus frases"), "caracter_mesa"),
              ("karaoke", tr("Karaoke: números, frases y dónde hay"), "ajuste_karaoke"), ("canciones_karaoke", tr("Karaoke: canciones"), "cancion_karaoke"),
              ("ajustes_torneos", tr("Torneos: números y frases"), "ajuste_torneos"), ("torneos", tr("Torneos: calendario, sitios y premios"), "torneo"),
-             ("guardar_partida", tr("Guardar la partida: sitios y frases del modo exigente"), "ajuste_guardar")]
+             ("guardar_partida", tr("Guardar la partida: sitios y frases del modo exigente"), "ajuste_guardar"),
+             ("bingo", tr("Bingo: números, frases y dónde hay"), "ajuste_bingo")]
 CAMPOS_LUGAR = [
     c("karaoke", tr("Tiene karaoke"), "si_no", tr("Con la opción del karaoke, aquí se canta.")),
-    c("mesa", tr("Juegos de mesa que hay aquí"), "textos", tr("Además de los que van con su tipo de lugar. Uno por línea: brisca, tute, mus, parchis o ajedrez.")),
+    c("mesa", tr("Juegos de mesa que hay aquí"), "textos", tr("Además de los que van con su tipo de lugar. Uno por línea: brisca, tute, mus, parchis, ajedrez, truco, chinchon, escoba o guerra.")),
 ]
 
 

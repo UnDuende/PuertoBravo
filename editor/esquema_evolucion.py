@@ -865,15 +865,29 @@ ESQUEMAS["simbolo_tragaperras"] = {"titulo": tr("Símbolo o casilla de una traga
     c("id", tr("Identificador"), req=True), c("nombre", tr("Cómo se dice"), req=True),
     c("peso", tr("Lo a menudo que sale"), "decimal", tr("En relación con los demás."), minimo=0, maximo=1000, defecto=10),
     c("paga", tr("Veces la apuesta que paga"), "decimal", minimo=0, maximo=100000, defecto=0),
-    c("dispersa", tr("Estrella: da giros gratis en cualquier sitio"), "si_no", defecto=False), c("bote", tr("Corona: tres se llevan el bote"), "si_no", defecto=False)]}
+    c("dispersa", tr("Estrella: da giros gratis en cualquier sitio"), "si_no", defecto=False), c("bote", tr("Corona: tres se llevan el bote"), "si_no", defecto=False),
+    c("avanza", tr("Hace avanzar la historia"), "si_no", tr("Solo en las máquinas con historia: cada uno que sale cuenta para el capítulo, y no paga."), defecto=False)]}
+ESQUEMAS["capitulo_tragaperras"] = {"titulo": tr("Capítulo de una tragaperras con historia"), "resumen": lambda d: d.get("titulo", "?"), "campos": [
+    c("titulo", tr("Título"), req=True), c("texto", tr("Lo que se narra al completarlo"), "largo", req=True),
+    c("bonus", tr("Su premio"), "opcion", ops=[("cofres", tr("elegir uno con premio escondido")), ("giros", tr("giros gratis con multiplicador"))], defecto="cofres"),
+    c("premios", tr("Premios escondidos, en veces la apuesta"), "textos", tr("Con elegir: uno por línea, uno por cada cosa que se elige.")),
+    c("giros", tr("Giros gratis"), "entero", minimo=1, maximo=100, defecto=5), c("multiplica", tr("Lo que multiplican los giros gratis"), "entero", minimo=1, maximo=20, defecto=2)]}
 ESQUEMAS["maquina_tragaperras"] = {"titulo": tr("Tragaperras"), "resumen": lambda d: d.get("nombre", d.get("id", "?")), "campos": [
     c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre"), req=True), c("desc", tr("Cómo se juega"), req=True),
     c("modo", tr("Forma de jugar"), "opcion", ops=[("clasica", tr("clásica")), ("retener", tr("retener rodillos")), ("lineas", tr("cinco rodillos por líneas")),
-                                                   ("rueda", tr("rueda de la fortuna")), ("escalera", tr("escalera: doblar a alto o bajo")), ("bote", tr("con bote"))], req=True),
+                                                   ("rueda", tr("rueda de la fortuna")), ("escalera", tr("escalera: doblar a alto o bajo")), ("bote", tr("con bote")),
+                                                   ("historia", tr("con historia por capítulos"))], req=True),
     c("apuestas", tr("Apuestas"), "textos", tr("Una por línea, en euros.")), c("lineas", tr("Líneas que se pueden jugar"), "textos", tr("Solo en la de cinco rodillos. Una por línea: 1, 5, 10.")),
     c("dobles", tr("Veces la apuesta que paga una pareja"), "decimal", minimo=0, maximo=1000, defecto=2),
     c("sitios", tr("Dónde está"), "textos", tr("Uno por línea: una clase de sitio (bar, taberna, casino, recreativo, feria) o el identificador de un lugar.")),
-    c("simbolos", tr("Símbolos o casillas"), "lista", sub="simbolo_tragaperras", req=True)]}
+    c("simbolos", tr("Símbolos o casillas"), "lista", sub="simbolo_tragaperras", req=True),
+    c("pista", tr("Con historia: cómo se dicen los símbolos que la hacen avanzar"), ayuda=tr("En plural: «trozos de mapa», «pistas»...")),
+    c("pasos", tr("Con historia: cuántos hacen falta para cada capítulo"), "entero", minimo=1, maximo=50, defecto=4),
+    c("prologo", tr("Con historia: lo que se cuenta la primera vez"), "largo"),
+    c("capitulos", tr("Con historia: los capítulos"), "lista", tr("En orden. Tras el último, el final y la historia vuelve a empezar."), sub="capitulo_tragaperras"),
+    c("cofres", tr("Con historia: entre qué se elige"), "textos", tr("Uno por línea: «el cofre de la izquierda»...")),
+    c("final", tr("Con historia: el final"), "largo"),
+    c("premio_final", tr("Con historia: premio del final, en veces la apuesta"), "entero", minimo=0, maximo=100000, defecto=50)]}
 ESQUEMAS["apertura"] = {"titulo": tr("Lo que abre una localidad"), "resumen": lambda d: d.get("mapa", "?"), "campos": [
     c("id", tr("Identificador"), req=True), c("mapa", tr("La localidad"), "ref", ref="mapa", req=True),
     c("requiere", tr("Lo que hace falta"), "opcion", ops=[("barco", tr("tener un barco")), ("misiones", tr("misiones completadas")), ("dinero", tr("dinero ahorrado"))], req=True),
