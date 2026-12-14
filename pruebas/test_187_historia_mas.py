@@ -60,3 +60,32 @@ def test_relaciones_y_heredero(robot):
     assert p.j.nombre == "Alba" and p.j.genero == "m" and p.j.dinero < 1000 and p.j.historia_mas.antes
     assert alba not in p.fam_hijos() and hugo not in p.fam_hijos()  # Hugo es su hermano, no su hijo
     assert "Hugo: tu hermano" in hm.arbol()
+
+
+def test_cada_paso_dice_el_lugar_con_su_nombre_y_no_su_identificador(robot):
+    """Issue 205: los pasos decían el tipo interno («en un comisaria»). Ahora dicen cómo se llama, con su artículo, y el
+    identificador sigue sirviendo para comprobar el paso. Una historia empezada antes (con «un {lugar}» en su texto) se lee bien."""
+    p = robot.nueva_partida()
+    hm = p.sis.historia_mas
+    hm.nueva_cadena(random.Random(2))
+    c = p.j.historia_mas.cadena
+    for tipo, dicho in (("comisaria", "una comisaría"), ("bar", "un bar"), ("taberna", "una taberna")):
+        c["pasos"][0]["tipo"] = tipo
+        txt = hm.paso_txt()
+        assert dicho in txt and "un una" not in txt and "un un " not in txt and "un comisaria" not in txt, txt
+    c["pasos"][0] = {"tipo": "comisaria", "texto": "Recoge un sobre en un {lugar}."}          # una historia de la 1.8.6
+    assert "Recoge un sobre en una comisaría." in hm.paso_txt()
+    assert HM.nombre_lugar("garaje_raro") == "garaje raro"                                    # un tipo nuevo de un mod, sin nombre
+
+
+def test_en_otro_idioma_el_paso_no_dice_nada_en_espanol():
+    """El juego en inglés (en un proceso aparte, como al abrirlo así): el paso dice «a police station»."""
+    import os
+    import subprocess
+    import sys
+    codigo = ("import random; from juego import historia_mas as HM; "
+              "print(HM.nombre_lugar('comisaria')); print(HM.AJ.lista('pasos_cadena')[3].replace('{lugar}', HM.nombre_lugar('hotel')))")
+    env = dict(os.environ, PUERTOBRAVO_IDIOMA="en", PYTHONIOENCODING="utf-8")
+    r = subprocess.run([sys.executable, "-c", codigo], capture_output=True, text=True, encoding="utf-8", env=env, timeout=300)
+    assert r.returncode == 0, r.stderr[-2000:]
+    assert "a police station" in r.stdout and "Pick up an envelope at a hotel." in r.stdout and "comisar" not in r.stdout, r.stdout

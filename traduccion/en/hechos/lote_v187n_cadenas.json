@@ -1,0 +1,14 @@
+{
+ "bar|un bar": "bar|a bar",
+ "taberna|una taberna": "taberna|a tavern",
+ "hospital|un hospital": "hospital|a hospital",
+ "comisaria|una comisaría": "comisaria|a police station",
+ "banco|un banco": "banco|a bank",
+ "tienda|una tienda": "tienda|a shop",
+ "embarcadero|un embarcadero": "embarcadero|a pier",
+ "hotel|un hotel": "hotel|a hotel",
+ "Ve a {lugar}: allí te esperan con una pista.": "Go to {lugar}: someone is waiting there with a lead.",
+ "Pásate por {lugar}: alguien vio algo.": "Drop by {lugar}: someone saw something.",
+ "Habla con quien está en {lugar}.": "Talk to whoever is at {lugar}.",
+ "Recoge un sobre en {lugar}.": "Pick up an envelope at {lugar}."
+}

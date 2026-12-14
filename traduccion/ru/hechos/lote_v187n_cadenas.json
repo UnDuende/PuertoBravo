@@ -1,0 +1,14 @@
+{
+ "bar|un bar": "bar|бар",
+ "taberna|una taberna": "taberna|таверна",
+ "hospital|un hospital": "hospital|больница",
+ "comisaria|una comisaría": "comisaria|полицейский участок",
+ "banco|un banco": "banco|банк",
+ "tienda|una tienda": "tienda|магазин",
+ "embarcadero|un embarcadero": "embarcadero|причал",
+ "hotel|un hotel": "hotel|отель",
+ "Ve a {lugar}: allí te esperan con una pista.": "Куда идти: {lugar}. Там вас ждут с зацепкой.",
+ "Pásate por {lugar}: alguien vio algo.": "Загляните сюда: {lugar}. Кто-то что-то видел.",
+ "Habla con quien está en {lugar}.": "Поговорите с тем, кто здесь: {lugar}.",
+ "Recoge un sobre en {lugar}.": "Заберите конверт. Где: {lugar}."
+}

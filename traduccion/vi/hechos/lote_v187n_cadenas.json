@@ -1,0 +1,14 @@
+{
+ "bar|un bar": "bar|một quán bar",
+ "taberna|una taberna": "taberna|một quán rượu",
+ "hospital|un hospital": "hospital|một bệnh viện",
+ "comisaria|una comisaría": "comisaria|một đồn cảnh sát",
+ "banco|un banco": "banco|một ngân hàng",
+ "tienda|una tienda": "tienda|một cửa hàng",
+ "embarcadero|un embarcadero": "embarcadero|một bến tàu",
+ "hotel|un hotel": "hotel|một khách sạn",
+ "Ve a {lugar}: allí te esperan con una pista.": "Hãy đến {lugar}: ở đó có người chờ bạn với một manh mối.",
+ "Pásate por {lugar}: alguien vio algo.": "Ghé qua {lugar}: có người đã thấy điều gì đó.",
+ "Habla con quien está en {lugar}.": "Nói chuyện với người đang ở {lugar}.",
+ "Recoge un sobre en {lugar}.": "Nhận một phong bì ở {lugar}."
+}

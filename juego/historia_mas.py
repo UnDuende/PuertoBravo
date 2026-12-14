@@ -43,11 +43,14 @@ AJ = Ajustes("historia_mas", {
                  tr("un coche de lujo desaparecido de un garaje")],
     "detalles": [tr("una chaqueta roja"), tr("una moto negra"), tr("una gorra azul"), tr("un maletín plateado"), tr("una furgoneta blanca")],
     "lugares_cadena": ["bar", "taberna", "hospital", "comisaria", "banco", "tienda", "embarcadero", "hotel"],
+    # cómo se dice cada tipo de lugar dentro de un paso, con su artículo: «tipo|cómo se dice» (issue 205)
+    "nombres_lugar_cadena": [tr("bar|un bar"), tr("taberna|una taberna"), tr("hospital|un hospital"), tr("comisaria|una comisaría"),
+                             tr("banco|un banco"), tr("tienda|una tienda"), tr("embarcadero|un embarcadero"), tr("hotel|un hotel")],
     "plantillas_cadena": [tr("{quien} te pide ayuda: alguien le debe dinero y no da la cara."),
                           tr("{quien} ha perdido el rastro de su hermano y no se fía de la policía."),
                           tr("{quien} quiere saber quién le está saboteando el negocio.")],
-    "pasos_cadena": [tr("Ve a un {lugar}: allí te esperan con una pista."), tr("Pásate por un {lugar}: alguien vio algo."),
-                     tr("Habla con quien está en un {lugar}."), tr("Recoge un sobre en un {lugar}.")],
+    "pasos_cadena": [tr("Ve a {lugar}: allí te esperan con una pista."), tr("Pásate por {lugar}: alguien vio algo."),
+                     tr("Habla con quien está en {lugar}."), tr("Recoge un sobre en {lugar}.")],
     "historias_cuarto": [tr("Fotos de una boda en la pared, y una de ellas boca abajo."), tr("Un montón de cartas sin abrir del banco."),
                          tr("Una maleta a medio hacer, como si alguien fuera a irse deprisa."), tr("Dibujos de niños pegados en la nevera."),
                          tr("Un trofeo de pesca polvoriento y una caña rota."), tr("Una cuna vacía, todavía con el precio puesto.")],
@@ -59,6 +62,16 @@ AJ = Ajustes("historia_mas", {
     "frases_cadena_fin": [tr("Historia acabada. Te pagan {euros}.")],
     "frases_heredero": [tr("Pasas el testigo. Desde hoy, la vida sigue con {nombre}.")],
 }, cero=("cadena_pct", "impuesto_herencia", "caso_fama"))
+def nombre_lugar(tipo):
+    """Cómo se dice un tipo de lugar dentro de un paso de una historia, con su artículo y en el idioma del juego («una comisaría»).
+    El tipo sigue siendo el identificador con el que se comprueba el paso; esto es solo lo que se dice (issue 205)."""
+    for v in AJ.lista("nombres_lugar_cadena"):
+        clave, _, dicho = str(v).partition("|")
+        if clave.strip() == tipo and dicho.strip():
+            return dicho.strip()
+    return tr(tipo.replace("_", " "))
+
+
 EJES = (("confianza", tr("confianza")), ("carino", tr("cariño")), ("respeto", tr("respeto")), ("miedo", tr("miedo")), ("deuda", tr("deuda")))
 _AZAR = random.Random()                                         # sus tiradas no tocan el azar del resto del juego
 
@@ -244,7 +257,11 @@ class HistoriaMas(Subsistema):
         st = self.st()
         quien = azar.choice(AJ.lista("nombres"))
         n = azar.randint(AJ.entero("cadena_pasos_min"), max(AJ.entero("cadena_pasos_min"), AJ.entero("cadena_pasos_max")))
-        pasos = [{"tipo": azar.choice(AJ.lista("lugares_cadena")), "texto": azar.choice(AJ.lista("pasos_cadena"))} for _ in range(n)]
+        plantillas = AJ.lista("pasos_cadena")
+        pasos = []
+        for _ in range(n):
+            k = azar.randrange(len(plantillas))
+            pasos.append({"tipo": azar.choice(AJ.lista("lugares_cadena")), "p": k, "texto": plantillas[k]})     # «p»: la plantilla, para decirla en el idioma de ahora
         st.cadena = {"quien": quien, "texto": azar.choice(AJ.lista("plantillas_cadena")).replace("{quien}", quien), "pasos": pasos, "i": 0, "dia": -1}
         return AJ.frase("frases_cadena", rng=azar, texto=st.cadena["texto"]) + " " + self.paso_txt()
 
@@ -253,7 +270,12 @@ class HistoriaMas(Subsistema):
         if not c:
             return ""
         x = c["pasos"][c["i"]]
-        return AJ.frase("frases_paso", n=c["i"] + 1, t=len(c["pasos"]), texto=x["texto"].replace("{lugar}", x["tipo"].replace("_", " ")))
+        plantillas = AJ.lista("pasos_cadena")
+        if isinstance(x.get("p"), int) and 0 <= x["p"] < len(plantillas):
+            texto = plantillas[x["p"]]
+        else:                                                   # una historia de antes de la 1.8.7: su texto traía «un {lugar}»
+            texto = x.get("texto", "{lugar}").replace("un {lugar}", "{lugar}")
+        return AJ.frase("frases_paso", n=c["i"] + 1, t=len(c["pasos"]), texto=texto.replace("{lugar}", nombre_lugar(x["tipo"])))
 
     def _al_evento(self, cual="", datos=None, **kw):
         p, st = self.p, self.st()

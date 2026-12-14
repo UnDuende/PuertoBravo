@@ -1,0 +1,14 @@
+{
+ "bar|un bar": "bar|um bar",
+ "taberna|una taberna": "taberna|uma taberna",
+ "hospital|un hospital": "hospital|um hospital",
+ "comisaria|una comisaría": "comisaria|uma delegacia",
+ "banco|un banco": "banco|um banco",
+ "tienda|una tienda": "tienda|uma loja",
+ "embarcadero|un embarcadero": "embarcadero|um cais de embarque",
+ "hotel|un hotel": "hotel|um hotel",
+ "Ve a {lugar}: allí te esperan con una pista.": "Vá a {lugar}: lá estão esperando você com uma pista.",
+ "Pásate por {lugar}: alguien vio algo.": "Passe por {lugar}: alguém viu alguma coisa.",
+ "Habla con quien está en {lugar}.": "Fale com quem está em {lugar}.",
+ "Recoge un sobre en {lugar}.": "Pegue um envelope em {lugar}."
+}

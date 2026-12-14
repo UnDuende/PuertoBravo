@@ -1,0 +1,14 @@
+{
+ "bar|un bar": "bar|一家酒吧",
+ "taberna|una taberna": "taberna|一家小酒馆",
+ "hospital|un hospital": "hospital|一家医院",
+ "comisaria|una comisaría": "comisaria|一个警察局",
+ "banco|un banco": "banco|一家银行",
+ "tienda|una tienda": "tienda|一家商店",
+ "embarcadero|un embarcadero": "embarcadero|一个码头",
+ "hotel|un hotel": "hotel|一家酒店",
+ "Ve a {lugar}: allí te esperan con una pista.": "去{lugar}：那里有人带着线索等你。",
+ "Pásate por {lugar}: alguien vio algo.": "去{lugar}转一转：有人看到了些什么。",
+ "Habla con quien está en {lugar}.": "和{lugar}里的人谈谈。",
+ "Recoge un sobre en {lugar}.": "到{lugar}取一个信封。"
+}

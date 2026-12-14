@@ -72903,7 +72903,7 @@
 "Habla con los tres testigos: el Mercado Central, la estación de autobuses y el quiosco junto a la Taberna La Sirena, por ese orden, en siete minutos.": [
 "data/datos/misiones_historias.json"
 ],
-"Habla con quien está en un {lugar}.": [
+"Habla con quien está en {lugar}.": [
 "juego/historia_mas.py"
 ],
 "Habla de sí misma, de sus opiniones y de algún secreto. Una vez al día, os acerca un poco.": [
@@ -134716,7 +134716,7 @@
 "Pásalo por encima de {alt} metros.": [
 "juego/escuelas.py"
 ],
-"Pásate por un {lugar}: alguien vio algo.": [
+"Pásate por {lugar}: alguien vio algo.": [
 "juego/historia_mas.py"
 ],
 "Pégate a mí y no te pierdes.": [
@@ -137938,7 +137938,7 @@
 "Recoge un saco de sal en las Salinas de Poniente.": [
 "data/mods/isla_de_los_vientos.json"
 ],
-"Recoge un sobre en un {lugar}.": [
+"Recoge un sobre en {lugar}.": [
 "juego/historia_mas.py"
 ],
 "Recoge un tramo de tubería de los que llevaban.": [
@@ -178060,15 +178060,15 @@
 "Ve a mirar quién descarga y qué. No te dejes ver hasta que sepas cuántos son. Después, tú decides cuándo empieza la fiesta.": [
 "data/mods/new_calder.json"
 ],
-"Ve a un {lugar}: allí te esperan con una pista.": [
-"juego/historia_mas.py"
-],
 "Ve a una de esas ciudades y vuelve a abrir este menú para ver sus barrios.": [
 "juego/menus_extra.py"
 ],
 "Ve a {lugar} y sigue a {persona} sin que te descubra hasta donde vaya. Guíate por sus pasos; la O te dice a cuánto va.": [
 "juego/reserva_policia.py",
 "data/datos/foro_banda.json"
+],
+"Ve a {lugar}: allí te esperan con una pista.": [
+"juego/historia_mas.py"
 ],
 "Ve al Banco Mercantil a preguntar por las hipotecas.": [
 "data/datos/misiones_honrada.json"
@@ -185649,6 +185649,9 @@
 "balas": [
 "juego/calle.py"
 ],
+"banco|un banco": [
+"juego/historia_mas.py"
+],
 "banda forastera": [
 "juego/reconquista.py"
 ],
@@ -185696,6 +185699,9 @@
 ],
 "barro": [
 "juego/vida_sigue.py"
+],
+"bar|un bar": [
+"juego/historia_mas.py"
 ],
 "bastante": [
 "juego/historia_mas.py",
@@ -186752,6 +186758,9 @@
 "comisaria jefa": [
 "juego/poder.py",
 "data/datos/poder.json"
+],
+"comisaria|una comisaría": [
+"juego/historia_mas.py"
 ],
 "comisario jefe": [
 "juego/poder.py",
@@ -190891,6 +190900,9 @@
 "juego/familia.py",
 "juego/menus_poder.py"
 ],
+"embarcadero|un embarcadero": [
+"juego/historia_mas.py"
+],
 "embargo de {int} euros": [
 "juego/menus_honrado.py"
 ],
@@ -192853,6 +192865,9 @@
 "hospital, comisaria..., uno por línea.": [
 "editor/esquema_vida_civica.py"
 ],
+"hospital|un hospital": [
+"juego/historia_mas.py"
+],
 "hotel pequeño": [
 "data/datos/constructor.json",
 "data/datos/constructor.json"
@@ -192860,6 +192875,9 @@
 "hotel=El recepcionista": [
 "juego/atracos.py",
 "data/datos/vida.json"
+],
+"hotel|un hotel": [
+"juego/historia_mas.py"
 ],
 "house": [
 "data/datos/vida.json"
@@ -201684,6 +201702,9 @@
 "juego/atracos.py",
 "data/datos/vida.json"
 ],
+"taberna|una taberna": [
+"juego/historia_mas.py"
+],
 "tablones de madera": [
 "juego/sitios_abandonados.py",
 "data/datos/golpes_oficios.json"
@@ -202080,6 +202101,9 @@
 "tienda=El dependiente": [
 "juego/atracos.py",
 "data/datos/vida.json"
+],
+"tienda|una tienda": [
+"juego/historia_mas.py"
 ],
 "tiende la mano": [
 "data/datos/gente.json"
