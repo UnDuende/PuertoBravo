@@ -55,6 +55,7 @@ def test_cronica_y_aficiones(robot):
     p = robot.nueva_partida()
     vm = p.sis.vida_mas
     p.j.dinero = 1000
+    p.cfg["cronicas_origen"] = "azar"                     # como antes: el chequeo encuentra algo al azar (las causas, en test_prestigio_y_cronicas.py)
     VM.AJ.n["cronica_pct"] = 100
     try:
         vm.chequeo(random.Random(1))

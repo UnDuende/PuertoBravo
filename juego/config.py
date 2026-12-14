@@ -210,6 +210,8 @@ POR_DEFECTO = {
     "golpes_en_linea": "preguntar",      # cuando te proponen un golpe grande en línea: preguntar | aceptar | no (golpes_red.py)
     "taller_armas_modelos": "modelos",   # el taller de armas: modelos | antes (1.8.5, foro 1012, taller_modelos.py)
     "ascensos_espera": "paciencia",      # los que esperan un ascenso que no cabe: paciencia | quejas | se_van (1.8.5, foro 1013, ascensos.py)
+    "prestigio_tope": "sin_tope",        # el prestigio pasa de 100, cada punto más caro: sin_tope | cien (prestigio_vivo.py)
+    "prestigio_olvido": "lento",         # los vecinos olvidan tus buenas obras si dejas de hacerlas: no | lento | normal | rapido (prestigio_vivo.py)
     "intereses_banco": "realistas",      # los intereses del banco: realistas | generosos | no (1.8.5, banco_intereses.py)
     "aviso_intereses": True,             # decir en el parte de la noche lo que te da el banco (banco_intereses.py, issue 163)
     "aviso_a_tiro": True,          # un tono al entrar y salir del alcance de tu arma quien va a por ti (1.8.5, avisos_juego.py)
@@ -286,6 +288,7 @@ POR_DEFECTO = {
     "seguros": True,        # vida_mas.py (1.8.6, issue 144)
     "directo": True,        # vida_mas.py (1.8.6, issue 144)
     "cronicas": True,       # vida_mas.py (1.8.6, issue 144)
+    "cronicas_origen": "causas",   # de dónde salen las crónicas: causas (hábitos, edad, heridas...; el chequeo solo encuentra lo que hay) | azar (enfermedades_cronicas.py)
     "tu_casa": True,        # vida_mas.py (1.8.6, issue 144)
     "aficiones": True,      # vida_mas.py (1.8.6, issue 144)
     "ciudad_gente": True,          # cruceros, ferias y barrios de moda (ciudad_mas.py, issue 144)
@@ -864,6 +867,9 @@ OPCIONES = {
     "taller_armas_modelos": ["modelos", "antes"],
     "ascensos_espera": ["paciencia", "quejas", "se_van"],
     "intereses_banco": ["realistas", "generosos", "no"],
+    "prestigio_tope": ["sin_tope", "cien"],
+    "prestigio_olvido": ["no", "lento", "normal", "rapido"],
+    "cronicas_origen": ["causas", "azar"],
     "parte_noche": ["agrupado", "resumen", "uno_a_uno"],
     "sedes_mapa": ["mapa", "antes"],
     "ritmo_experiencia": ["normal", "lento", "rapido"],

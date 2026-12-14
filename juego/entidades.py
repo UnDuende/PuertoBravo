@@ -19,6 +19,7 @@ from .estado_vida_civica import EstadoEmergencias, EstadoInformante, EstadoJuici
 from .estado_estilos import EstadoEstilos
 from .estado_relaciones import EstadoAdicciones, EstadoComplices, EstadoPadrinos
 from .estado_naturaleza import EstadoNaturaleza
+from .estado_prestigio import EstadoPrestigio
 from .estado_asociacion import EstadoAsociacion
 from .estado_almacenes import EstadoAlmacenes
 from .estado_policia_equipo import EstadoPoliciaEquipo
@@ -113,6 +114,7 @@ class Jugador:
         self.padrinos = EstadoPadrinos()  # los padrinos y madrinas de tus ceremonias (padrinos.py)
         self.naturaleza = EstadoNaturaleza()  # tu cuaderno de campo y tus paseos por la naturaleza (naturaleza.py)
         self.asociacion = EstadoAsociacion()  # tu banda en la asociación de bandas: cuota, acuerdos, fondo y congresos (asociacion_bandas.py)
+        self.prestigio = EstadoPrestigio()  # lo que pasa de 100 de prestigio y tu última buena obra (prestigio_vivo.py)
         self.ropa = tr("ropa de calle")
         self.calzado = tr("zapatillas de calle")
         self.vestuario = {}              # lo que tienes: {"prendas", "calzado", "complementos"} (vestuario.py)

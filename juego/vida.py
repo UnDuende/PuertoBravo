@@ -8,7 +8,7 @@ import math
 import random
 import re
 
-from . import genero, registro, reparto
+from . import genero, prestigio_vivo, registro, reparto
 
 PROPIO = "propio"            # el id del personaje que se hace el jugador
 MAX_NOMBRE = 20
@@ -135,12 +135,14 @@ class Vida:
 
     # ------------------------------------------------------ prestigio ciudadano
     def ciudadania_txt(self):
-        c = self.j.ciudadania
+        c = prestigio_vivo.valor(self)                       # con lo que pasa de 100 (prestigio_vivo.py)
+        if c >= prestigio_vivo.AJ("referente"):
+            return tr("eres [un referente|una referente] para todo el barrio")
         return tr("los vecinos te evitan") if c < 10 else tr("eres [un vecino|una vecina] más") if c < 40 else tr("los vecinos te aprecian") if c < 75 else tr("eres [un ciudadano|una ciudadana] ejemplar")
 
     def cambiar_ciudadania(self, n):
         antes = self.ciudadania_txt()
-        self.j.ciudadania = max(0.0, min(100.0, self.j.ciudadania + n))
+        prestigio_vivo.cambiar(self, n)                      # j.ciudadania entre 0 y 100, y lo que pasa, aparte
         if n >= 1:
             self.cm_suceso("buena_accion")                       # los grupos de la ciudad lo notan, y la calle lo cuenta (crimen_memoria.py)
         elif n > 0:

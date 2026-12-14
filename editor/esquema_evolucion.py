@@ -514,7 +514,7 @@ _NUMEROS["vida_mas"] = {
     "seguro_coche": (tr("Cuota semanal del seguro de coche"), "", 0, 10000), "seguro_vida": (tr("Del de vida"), "", 0, 10000), "seguro_hogar": (tr("Del de hogar"), "", 0, 10000),
     "seguro_coche_paga": (tr("Lo que paga el seguro por un coche robado"), "", 0, 1000000), "directo_seguidores": (tr("Seguidores por cada cosa que pasa en directo"), "", 0, 1000),
     "directo_donacion": (tr("Donaciones por seguidor, en euros"), "", 0, 10), "directo_delito": (tr("Lo que cuenta un delito en directo"), "", 0, 10),
-    "chequeo_precio": (tr("Precio del chequeo"), "", 0, 10000), "cronica_pct": (tr("Probabilidad de encontrar algo crónico"), _PCT, 0, 100),
+    "chequeo_precio": (tr("Precio del chequeo"), "", 0, 10000), "cronica_pct": (tr("Probabilidad de que el chequeo encuentre algo crónico al azar"), tr("Solo con la opción de las crónicas al azar, como antes."), 0, 100),
     "medicacion_precio": (tr("Precio de la medicación de una semana"), "", 0, 10000), "cronica_animo": (tr("Ánimo que se pierde cada día sin medicación"), "", 0, 50),
     "cronica_salud": (tr("Y salud"), "", 0, 100), "invitar_animo": (tr("Ánimo de invitar a alguien"), "", 0, 100), "fiesta_animo": (tr("Ánimo de una fiesta"), "", 0, 100),
     "fiesta_precio": (tr("Precio de una fiesta"), "", 0, 100000), "vecinos_pct": (tr("Probabilidad de que se quejen los vecinos de noche"), _PCT, 0, 100),

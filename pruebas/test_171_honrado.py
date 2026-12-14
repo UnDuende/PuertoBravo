@@ -32,7 +32,8 @@ def _empezar(robot, nivel="suave", **opciones):
                    negocios_mundo=False, apagones=False, retos_semana=False, intereses_banco="generosos",
                    negocios_vida=False, averias_locales=False, desgaste_armas="no", mercado_vivo=False,     # las cuentas de siempre (1.8.5)
                    negocios_vivos=False, ciudad_gente=False, catastrofes=False, sociedad=False, sueno_calidad=False, cronicas=False,
-                   contaminacion=False, historias_generadas=False, condena_por_otro=False, infiltrados=False)     # y las de la 1.8.6 (issues 143 y 144)
+                   contaminacion=False, historias_generadas=False, condena_por_otro=False, infiltrados=False,     # y las de la 1.8.6 (issues 143 y 144)
+                   prestigio_olvido="no", prestigio_tope="cien")     # el prestigio de siempre: hasta 100 y sin olvido (prestigio_vivo.py)
     valores.update(opciones)
     for k, v in valores.items():
         p.cfg[k] = v
