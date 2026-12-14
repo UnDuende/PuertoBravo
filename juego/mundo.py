@@ -269,6 +269,10 @@ SECCIONES_ESTILOS = ("ajuste_estilos", "estilos")
 # La gestión de stock de tus negocios (almacenes.json; almacenes_locales.py, gestion_locales.py, lotes_almacenes.py y
 # produccion_legal.py): los números de los almacenes, las políticas y los repartos, y las plantas que producen
 SECCIONES_ALMACENES = ("ajuste_almacenes", "produccion_legal")
+# Las relaciones que se tuercen o se estrechan (relaciones.json; adicciones_pareja.py, pareja_complice.py, conocidos_mas.py y
+# padrinos.py): las adicciones, el lado malo con tu pareja, más formas de tratar a tus conocidos y los padrinos de tus ceremonias
+SECCIONES_RELACIONES = ("ajuste_adicciones", "adicciones", "ajuste_complices", "caracteres_complice", "planes_complice", "ajuste_conocidos_mas",
+                        "regalos_conocidos", "apuros_conocidos", "favores_conocidos", "ajuste_padrinos", "ceremonias")
 # Lo que se juega en línea de lo que hay sin conexión (contenido_en_linea.json, issues 154 y 155): los sistemas con su clase,
 # su oleada y su capacidad (contenido.py los lee para el móvil y la información del servidor), y lo que nunca se juega en línea
 SECCIONES_CONTENIDO_EN_LINEA = ("contenido_en_linea", "nunca_en_linea")
@@ -818,6 +822,13 @@ def cargar_datos(con_mods=True, traducir=True):
     for clave in SECCIONES_ALMACENES:
         v = stk.get(clave, [])
         d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
+    try:
+        rel = _leer_json(os.path.join(rutas.DATOS, "relaciones.json"))
+    except (OSError, ValueError):
+        rel = {}                                               # unos datos antiguos, sin el archivo: nadie tiene adicciones ni hay ceremonias que celebrar
+    for clave in SECCIONES_RELACIONES:
+        v = rel.get(clave, [])
+        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
     # Las joyerías solo se juegan sin conexión (en un servidor no hay joyería): fuera de la huella del mundo, que no cambia
     # para los jugadores de la 1.8.3, y de lo que se manda al servidor (1.8.4)
     _fuera = d["solo_sin_conexion"].setdefault("lugares", [])
@@ -875,7 +886,7 @@ def cargar_datos(con_mods=True, traducir=True):
         from . import cifrado
         secciones_mod = ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO + SECCIONES_TRABAJOS_MUNDO + SECCIONES_MUSEOS + SECCIONES_JUSTICIA + SECCIONES_TALLERES + SECCIONES_TACTICA + SECCIONES_BANDA_PROPIA + SECCIONES_VEHICULOS_CALLE + SECCIONES_VIDA_PROT + SECCIONES_MEJORAS + SECCIONES_TRUCOS + SECCIONES_FORO_183 + SECCIONES_ALIENTO_MOTOS + SECCIONES_SERVIDOR_SOCIAL + SECCIONES_MENTE_VIDA + SECCIONES_ACCESIBILIDAD + SECCIONES_FORO_183C + SECCIONES_AGENDA_AYUDAS + SECCIONES_FAMILIA + SECCIONES_OCIO_MESA + SECCIONES_CRIMEN_MEMORIA + SECCIONES_MUNDO_CUENTA + SECCIONES_PODER + SECCIONES_GOLPES_OFICIOS + SECCIONES_MUDANZA + SECCIONES_FAMILIA_PELIGRO + SECCIONES_FAMILIA_VIDA + SECCIONES_SOCIAL_FORO + SECCIONES_FORO_BANDA + SECCIONES_JOYERIA + SECCIONES_CONSTRUCTOR + SECCIONES_ALCALDIA +SECCIONES_PORTATIL + SECCIONES_CAOS + SECCIONES_POLICIA_GOLPES + SECCIONES_VIDA_COTIDIANA + SECCIONES_INQUILINOS + SECCIONES_EVOLUCION + SECCIONES_CARRETERA + SECCIONES_CONTENIDO_EN_LINEA
         secciones_mod += SECCIONES_CLASIFICACIONES
-        secciones_mod += SECCIONES_SUENOS_NOCHE + SECCIONES_MARLI + SECCIONES_VIDA_HONRADA + SECCIONES_VIDA_CIVICA + SECCIONES_ESTILOS + SECCIONES_ALMACENES
+        secciones_mod += SECCIONES_SUENOS_NOCHE + SECCIONES_MARLI + SECCIONES_VIDA_HONRADA + SECCIONES_VIDA_CIVICA + SECCIONES_ESTILOS + SECCIONES_ALMACENES + SECCIONES_RELACIONES
         nombres = sorted(os.listdir(rutas.MODS))
         choques = choques_mods.Choques()                         # de dónde viene cada entrada, para avisar de lo que se pisa (issues 180 y 182)
         choques.juego(d)
@@ -1093,7 +1104,7 @@ def configurar_modulos(d):
     vida_honrada.configurar(d)                                 # los rasgos, los concursos, las empresas, las charlas y los datos
     from . import mundo_abierto, novatos, calle_ausencia       # noqa: F401  (calle_ausencia apunta sus ajustes al cargarse)
     mundo_abierto.configurar(d)                                # lo que abre cada localidad (1.8.5)
-    from . import banda_heridos, ninera, ropa_hijos, carretera, carretera_a_pie, parque_rampas, suenos_noche, voluntad, tiempo_real, coche_funebre, sepulturero, carpinteria_ataudes, funeraria_propia, marli, vida_civica, estilos, produccion_legal      # noqa: F401  (apuntan sus ajustes al cargarse; vida_civica, los de emergencias, juicios_orales e informante)
+    from . import banda_heridos, ninera, ropa_hijos, carretera, carretera_a_pie, parque_rampas, suenos_noche, voluntad, tiempo_real, coche_funebre, sepulturero, carpinteria_ataudes, funeraria_propia, marli, vida_civica, estilos, produccion_legal, adicciones_pareja, pareja_complice, conocidos_mas, padrinos      # noqa: F401  (apuntan sus ajustes al cargarse; vida_civica, los de emergencias, juicios_orales e informante)
     from . import clientela, negocios_mas, tragaperras, banda_negocios, banda_viva, banda_tareas, banda_romance, banda_chofer, salud, movil_vivo, fiestas_mas, carnes, oficios_jugados, deportes, metas, alquileres, familia_prota, reglas, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, ciudad_mas, vida_mas, mundo_vida, sonido_mas, historia_mas      # noqa: F401  (adultos_ciudad y cruces llegan con oficios_jugados)  (1.8.6: issues 134, 135, 139, 140 y 141)
     salud.configurar(d)                                        # las enfermedades (1.8.6, issue 141)
     oficios_jugados.configurar(d)                              # los oficios que se juegan (1.8.6, issue 141)

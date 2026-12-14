@@ -1,0 +1,491 @@
+{
+  "nota": "Las relaciones que se tuercen o se estrechan (1.8.7, propuestas del foro): las adicciones de algunas personas de tu vida social (adicciones_pareja.py), proponerle a tu pareja el lado malo (pareja_complice.py), más formas de cuidar a tus conocidos (conocidos_mas.py) y los padrinos y madrinas de tus ceremonias (padrinos.py). En las frases, {n} es el nombre de la persona; {o} cambia a «a» si es mujer; {el} es «él» o «ella»; [o|a], según seas protagonista hombre o mujer. Qué persona tiene una adicción y cómo es ante la ley se pone en su ficha (adiccion y complice), en adultos.json y en los perfiles de Brava Cita.",
+  "ajuste_adicciones": [
+    {
+      "id": "general",
+      "senal_pct": 35,
+      "senal_afinidad": 15,
+      "senales_saber": 3,
+      "confesar_afinidad": 25,
+      "nivel_inicial": 45,
+      "nivel_sube_dia": 2,
+      "salud_baja_nivel": 60,
+      "salud_baja_dia": 2,
+      "salud_recupera_dia": 2,
+      "crisis_nivel": 75,
+      "crisis_pct": 25,
+      "crisis_afinidad": 5,
+      "hospital_salud": 15,
+      "hospital_vuelve": 40,
+      "apoyo_nivel": 6,
+      "apoyo_ayuda": 12,
+      "apoyo_afinidad": 3,
+      "terapia_afinidad": 40,
+      "terapia_si_base": 30,
+      "terapia_si_afinidad": 50,
+      "terapia_dias": 14,
+      "terapia_nivel_dia": 5,
+      "terapia_ayuda": 40,
+      "terapia_rechazo_afinidad": 3,
+      "recaida_pct": 12,
+      "recaida_nivel": 20,
+      "redencion_ayuda": 100,
+      "redencion_nivel": 20,
+      "redencion_afinidad": 15,
+      "redencion_animo": 10,
+      "fomento_nivel": 15,
+      "fomento_salud": 6,
+      "fomento_afinidad": 2,
+      "fomento_ciudadania": 2,
+      "culpa_fomentos": 3,
+      "culpa_afinidad": 30,
+      "deja_afinidad": 30,
+      "contactos_pct": 10,
+      "frases_niega": [
+        "{n} se ríe sin ganas: «¿Yo? Qué cosas tienes. Estoy bien, de verdad.» Y cambia de tema."
+      ],
+      "frases_apoyo": [
+        "Pasas un buen rato con {n}, sin prisas y sin sermones. Al despedirte te dice: «Gracias por no mirarme raro.»",
+        "Acompañas a {n} a dar un paseo largo en lugar de ir al sitio de siempre. Hablan las ganas, y luego se callan.",
+        "Le preguntas a {n} cómo lleva el día, y te lo cuenta entero, también lo malo. Hoy no ha caído."
+      ],
+      "frases_apoyo_telefono": [
+        "Llamas a {n} solo para preguntar cómo está. Se le nota en la voz que lo agradece."
+      ],
+      "frases_terapia_si": [
+        "{n} se queda mirando el folleto un buen rato. «Vale. Pero vienes conmigo el primer día.» Empieza {terapia}."
+      ],
+      "frases_terapia_no": [
+        "«No estoy tan mal como para eso», te dice {n}, y se le cierra la cara. Quizá más adelante, con más confianza."
+      ],
+      "frases_terapia_fin": [
+        "{n} termina {terapia}. Te enseña el papel que le dieron el último día como quien enseña una medalla."
+      ],
+      "frases_recaida": [
+        "{n} te llama, con vergüenza: ha recaído. «Lo siento. No quería contártelo, pero te lo tenía que contar.»"
+      ],
+      "frases_redencion": [
+        "{n} te coge de las manos: «Hace meses no me veía capaz de esto. Sigo aquí porque tú seguiste aquí.» Lo peor ha pasado."
+      ],
+      "frases_crisis_telefono": [
+        "Te llega un mensaje de {n} a deshoras, sin sentido. Al día siguiente no se acuerda de habértelo mandado."
+      ],
+      "frases_hospital": [
+        "Te llaman del hospital: {n} ha ingresado esta noche. Se recuperará, pero el cuerpo le ha dado un aviso serio."
+      ],
+      "frases_culpa": [
+        "{n} sabe quién le invitaba, quién le pagaba y quién le animaba a seguir. Desde el hospital no te coge el teléfono."
+      ],
+      "frases_deja": [
+        "{n} te escribe desde el hospital: «No puedo seguir contigo. Contigo no salgo de esto.» Se acabó."
+      ],
+      "frases_fomento_redimido": [
+        "{n} te mira muy serio: «Ni se te ocurra. Me ha costado demasiado salir.»"
+      ]
+    }
+  ],
+  "adicciones": [
+    {
+      "id": "alcohol",
+      "sonido": "beber",
+      "nombre": "el alcohol",
+      "sustancias": false,
+      "senales": [
+        "{n} pide otra copa antes de acabar la primera, y luego otra. Dice que hoy le hace falta.",
+        "Llamas a {n} a media mañana y le notas la voz pastosa, como recién levantad{o}.",
+        "{n} te dice que no se acuerda de lo que hablasteis anoche, y lo dice riéndose, pero no te mira.",
+        "En casa de {n} hay más botellas vacías junto al cubo de la basura que la última vez."
+      ],
+      "confiesa": [
+        "{n} se queda callad{o} un rato largo. «Bebo más de lo que debería. Lo sé. Creía que nadie se daba cuenta.»"
+      ],
+      "crisis": [
+        "{n} te llama de madrugada, con la voz rota: ha bebido hasta no tenerse en pie y no sabe muy bien dónde está."
+      ],
+      "fomentar_nombre": "Invitarle a unas copas",
+      "fomentar_precio": 30,
+      "fomentar_frases": [
+        "Pides una ronda, y otra, y otra. {n} se ríe más que nunca, pero mañana no se acordará de por qué."
+      ],
+      "terapia_nombre": "un grupo de ayuda para dejar la bebida",
+      "terapia_precio": 300
+    },
+    {
+      "id": "juego",
+      "sonido": "fichas",
+      "nombre": "el juego",
+      "sustancias": false,
+      "senales": [
+        "{n} te pide dinero prestado hasta final de mes, y aún no ha llegado la mitad.",
+        "{n} mira el móvil a cada rato: resultados, cuotas, una apuesta que va a salir seguro.",
+        "{n} no puede quedar: dice que tiene «una cosa» en el salón de juego, y que es la última vez.",
+        "A {n} le han cortado la luz, y no sabe explicarte por qué si cobró hace una semana."
+      ],
+      "confiesa": [
+        "{n} se tapa la cara con las manos. «Lo he perdido casi todo. Siempre pienso que la próxima lo arregla.»"
+      ],
+      "crisis": [
+        "{n} te llama muy nervios{o}: debe dinero a gente que no espera, y no sabe cómo va a pagarlo."
+      ],
+      "fomentar_nombre": "Darle dinero para que apueste",
+      "fomentar_precio": 100,
+      "fomentar_frases": [
+        "Le das a {n} el dinero. Le brillan los ojos, y se va derech{o} al salón de juego sin despedirse."
+      ],
+      "terapia_nombre": "una asociación de ayuda a jugadores",
+      "terapia_precio": 250
+    },
+    {
+      "id": "sustancias",
+      "sonido": "dinero",
+      "nombre": "las drogas",
+      "sustancias": true,
+      "senales": [
+        "{n} se va al baño cada media hora y vuelve demasiado despiert{o}, hablando muy deprisa.",
+        "A {n} se le ven las pupilas enormes a media tarde, y le tiemblan un poco las manos.",
+        "{n} adelgaza a ojos vista y duerme a deshoras. Dice que es el trabajo.",
+        "Llamas a {n} y no lo coge en dos días; luego te dice que estaba «de bajón»."
+      ],
+      "confiesa": [
+        "{n} aparta la mirada. «Empecé para aguantar las noches. Ahora no aguanto sin ello, ni de día.»"
+      ],
+      "crisis": [
+        "{n} te llama sin poder respirar bien, asustad{o}: se ha pasado. Le dices que llame a urgencias, y lo hace."
+      ],
+      "fomentar_nombre": "Pasarle algo para la noche",
+      "fomentar_precio": 80,
+      "fomentar_frases": [
+        "Le pasas a {n} lo que te pide. Te da las gracias demasiado deprisa, y se va sin mirarte."
+      ],
+      "terapia_nombre": "un centro de desintoxicación",
+      "terapia_precio": 900
+    }
+  ],
+  "ajuste_complices": [
+    {
+      "id": "general",
+      "pareja_minima": 40,
+      "confianza_minima": 65,
+      "afinidad_factor": 0.6,
+      "gravedad_resta": 15,
+      "veces_suma": 10,
+      "negativa_afinidad": 8,
+      "deja_afinidad": 30,
+      "denuncia_puntos": 45,
+      "plan_afinidad": 5,
+      "acompana_afinidad": 5,
+      "acompana_fallo_afinidad": 4,
+      "detenido_afinidad": 10,
+      "acompana_dias": 2,
+      "frases_ya_hoy": [
+        "Hoy ya habéis hablado de eso. Mejor no tentar a la suerte dos veces el mismo día."
+      ],
+      "frases_poca_confianza": [
+        "{n} todavía no se fía tanto de ti como para algo así. Hace falta mucha confianza."
+      ],
+      "frases_acompana_si": [
+        "«Cuenta conmigo», te dice {n}. «Avísame cuando empecemos.» Va contigo en tu próxima misión."
+      ],
+      "frases_acompana_empieza": [
+        "{n} va contigo en esto. Te guiña un ojo: «Tú dirás.»"
+      ],
+      "frases_acompana_bien": [
+        "{n} respira hondo cuando todo acaba: «Lo hemos hecho. Juntos.» Os mira la ciudad de otra manera."
+      ],
+      "frases_acompana_mal": [
+        "Ha salido mal. {n} no dice nada en todo el camino, y eso dice mucho."
+      ],
+      "frases_detenido": [
+        "A {n} le ha tocado ver cómo te detenían. No sabe si llamarte o no volver a hacerlo."
+      ],
+      "frases_denunciado": [
+        "Desde que {n} fue a la policía, no queda nada de lo vuestro."
+      ]
+    }
+  ],
+  "caracteres_complice": [
+    {
+      "id": "recto",
+      "nombre": "recto: no quiere saber nada de la ley rota",
+      "acepta": 0,
+      "tope": 5,
+      "deja": 35,
+      "denuncia": 25,
+      "frases_acepta": [
+        "{n} cierra los ojos un momento. «Solo esta vez. Y no me lo vuelvas a pedir.»"
+      ],
+      "frases_niega": [
+        "{n} se aparta de ti. «¿Me estás hablando en serio? No. Ni ahora ni nunca.»"
+      ],
+      "frases_deja": [
+        "{n} no te deja ni terminar: «No sé quién eres. No quiero estar con alguien así.» Se acabó."
+      ],
+      "frases_denuncia": [
+        "{n} no dice nada, pero esa misma tarde va a la comisaría y cuenta lo que le propusiste. La policía ya sabe de ti."
+      ]
+    },
+    {
+      "id": "prudente",
+      "nombre": "prudente: le cuesta, pero según la confianza",
+      "acepta": 20,
+      "tope": 70,
+      "deja": 8,
+      "denuncia": 4,
+      "frases_acepta": [
+        "{n} lo piensa mucho. «Me da miedo. Pero si vas tú, voy yo.»"
+      ],
+      "frases_niega": [
+        "«Prefiero no meterme en líos», te dice {n}. «Y preferiría que tú tampoco.»"
+      ],
+      "frases_deja": [
+        "{n} lo ve claro de golpe: «Esto no es lo que yo quería.» Se aleja de ti."
+      ],
+      "frases_denuncia": [
+        "{n} ha tenido miedo, y el miedo le ha llevado a hablar con la policía. Ya saben lo que andas tramando."
+      ]
+    },
+    {
+      "id": "atrevido",
+      "nombre": "atrevido: le tira la aventura",
+      "acepta": 50,
+      "tope": 90,
+      "deja": 2,
+      "denuncia": 0,
+      "frases_acepta": [
+        "A {n} le brillan los ojos: «¿Cuándo empezamos?»"
+      ],
+      "frases_niega": [
+        "«Hoy no», te dice {n}. «Hay cosas que no me pido ni a mí.»"
+      ],
+      "frases_deja": [
+        "«Me has visto más loc{o} de lo que soy», te dice {n}, y se va."
+      ],
+      "frases_denuncia": [
+        "{n} se ha ido de la lengua delante de quien no debía. La policía ya ha oído hablar de ti."
+      ]
+    },
+    {
+      "id": "canalla",
+      "nombre": "canalla: ya ha pisado el lado malo",
+      "acepta": 80,
+      "tope": 98,
+      "deja": 0,
+      "denuncia": 0,
+      "frases_acepta": [
+        "{n} sonríe de medio lado: «Pensaba que no me lo ibas a pedir nunca.»"
+      ],
+      "frases_niega": [
+        "«Eso es una chapuza», te dice {n}. «Cuando tengas algo serio, me llamas.»"
+      ],
+      "frases_deja": [
+        "«No me fío de cómo haces las cosas», te dice {n}. Y se va."
+      ],
+      "frases_denuncia": [
+        "{n} te ha vendido para salvar su pellejo. La policía ya sabe de ti."
+      ]
+    }
+  ],
+  "planes_complice": [
+    {
+      "id": "tienda",
+      "nombre": "Llevaros algo de una tienda sin pagar",
+      "ayuda": "Lo más leve: uno distrae a la dependienta y el otro se llena los bolsillos.",
+      "gravedad": 1,
+      "botin_min": 40,
+      "botin_max": 140,
+      "busqueda": 15,
+      "pillados": 15,
+      "horas": 1,
+      "reputacion": 1,
+      "ciudadania": 2,
+      "escena": [
+        "Entráis por separado. {n} le pregunta a la dependienta por algo del almacén.",
+        "Mientras la dependienta busca, tú vas llenando los bolsillos sin prisa."
+      ],
+      "exito": [
+        "Salís por separado y os juntáis dos calles más allá. {n} se ríe con nervios: «Qué barbaridad.» Lo que os lleváis vale {euros}."
+      ],
+      "fallo": [
+        "Salta la alarma de la puerta. Corréis cada uno por un lado, y alguien os ha visto bien la cara."
+      ]
+    },
+    {
+      "id": "coche",
+      "nombre": "Llevaros un coche aparcado y venderlo por piezas",
+      "ayuda": "Uno vigila la calle y el otro abre el coche. Luego, al desguace de alguien que no hace preguntas.",
+      "gravedad": 2,
+      "botin_min": 400,
+      "botin_max": 900,
+      "busqueda": 30,
+      "pillados": 22,
+      "horas": 3,
+      "reputacion": 2,
+      "ciudadania": 3,
+      "escena": [
+        "{n} se queda en la esquina, con el móvil en la mano, como quien espera a alguien.",
+        "Abres la puerta con cuidado. Un perro ladra lejos; {n} levanta la mano: todo tranquilo.",
+        "Arrancáis y conduces sin correr hasta el desguace. Allí nadie pregunta nada."
+      ],
+      "exito": [
+        "El del desguace cuenta los billetes dos veces: {euros}. {n} no ha dejado de sonreír en todo el camino."
+      ],
+      "fallo": [
+        "Una patrulla dobla la esquina justo cuando arrancáis. Dejáis el coche tirado y os separáis corriendo."
+      ]
+    },
+    {
+      "id": "caja",
+      "nombre": "Vaciar la caja de un bar al cierre",
+      "ayuda": "El golpe más serio: uno entra a última hora y entretiene al dueño, y el otro va a por la caja.",
+      "gravedad": 3,
+      "botin_min": 800,
+      "botin_max": 2000,
+      "busqueda": 45,
+      "pillados": 30,
+      "horas": 2,
+      "reputacion": 4,
+      "ciudadania": 5,
+      "escena": [
+        "Es la hora del cierre. {n} entra a pedir la última y le da conversación al dueño.",
+        "Tú entras por la puerta de atrás. La caja registradora suena al abrirse; contienes la respiración.",
+        "{n} se ríe muy alto de un chiste malo del dueño, justo a tiempo."
+      ],
+      "exito": [
+        "Os juntáis en el coche. {n} tiene las manos heladas y no para de hablar. En la bolsa hay {euros}."
+      ],
+      "fallo": [
+        "El dueño se gira antes de tiempo y grita. Salís a la carrera; ya se oyen sirenas."
+      ]
+    }
+  ],
+  "ajuste_conocidos_mas": [
+    {
+      "id": "general",
+      "mensaje_amistad": 2,
+      "mensaje_animo": 1,
+      "envio": 5,
+      "apuro_pct": 35,
+      "favor_espera_dias": 5,
+      "deuda_dias": 7,
+      "deuda_amistad": 4,
+      "devolver_amistad": 5,
+      "frases_mensaje": [
+        "Le escribes a {n} un mensaje sin motivo. Te contesta con una foto de lo que está comiendo y un «¿y tú?».",
+        "Le mandas a {n} una canción que te ha recordado a {el}. Te contesta enseguida: «¡Qué buena!»"
+      ],
+      "frases_regalo": [
+        "{n} recibe {regalo}. Te llama al momento: «¡Pero bueno! No tenías por qué.» Se le nota contento."
+      ],
+      "frases_sin_apuro": [
+        "{n} te lo agradece, pero ahora mismo no necesita nada. «Te tomo la palabra para otro día.»"
+      ],
+      "frases_ayuda": [
+        "Le echas una mano a {n} con {apuro}. Al acabar, os tomáis algo y te dice que no se le olvida."
+      ],
+      "frases_favor_pronto": [
+        "Hace muy poco que le pediste algo a {n}. Mejor dejarlo unos días."
+      ],
+      "frases_favor_poca": [
+        "Con {n} todavía no hay tanta amistad como para pedirle eso."
+      ],
+      "frases_deuda": [
+        "{n} te recuerda, con cierta tirantez, que aún le debes {euros}."
+      ],
+      "frases_devuelve": [
+        "Le devuelves a {n} los {euros} que te prestó. «Así da gusto», te dice."
+      ]
+    }
+  ],
+  "regalos_conocidos": [
+    {"id": "vino", "nombre": "una botella de vino", "precio": 20, "amistad": 4},
+    {"id": "libro", "nombre": "un libro que le puede gustar", "precio": 15, "amistad": 3},
+    {"id": "dulces", "nombre": "una caja de dulces", "precio": 25, "amistad": 4},
+    {"id": "entradas", "nombre": "dos entradas para un concierto", "precio": 60, "amistad": 8}
+  ],
+  "apuros_conocidos": [
+    {"id": "mudanza", "texto": "una mudanza en la que le faltan brazos", "horas": 3, "amistad": 10, "animo": 3},
+    {"id": "coche", "texto": "el coche, que no le arranca", "horas": 1, "amistad": 6, "animo": 2},
+    {"id": "papeles", "texto": "unos papeles del ayuntamiento que no entiende", "horas": 2, "amistad": 8, "animo": 2},
+    {"id": "perro", "texto": "su perro, que hay que sacar mientras está fuera", "horas": 1, "amistad": 5, "animo": 3},
+    {"id": "pintar", "texto": "pintar el salón de su casa", "horas": 4, "amistad": 12, "animo": 2}
+  ],
+  "favores_conocidos": [
+    {"id": "enterado", "nombre": "Preguntarle qué se cuenta por ahí", "ayuda": "Te cuenta lo que se dice en su barrio. No cuesta amistad.", "efecto": "rumor", "valor": 0, "amistad_minima": 15, "coste": 0},
+    {"id": "prestamo", "nombre": "Pedirle dinero prestado", "ayuda": "Te presta algo de dinero. Hay que devolvérselo en unos días o la amistad se resiente.", "efecto": "dinero", "valor": 200, "amistad_minima": 40, "coste": 5},
+    {"id": "recomienda", "nombre": "Pedirle que hable bien de ti", "ayuda": "Te recomienda entre sus conocidos: los vecinos te miran un poco mejor.", "efecto": "ciudadania", "valor": 3, "amistad_minima": 50, "coste": 5},
+    {"id": "coartada", "nombre": "Pedirle que te cubra si la policía pregunta", "ayuda": "Si te busca la policía, dice que estabais juntos: la búsqueda baja. Solo a quien te tiene mucha amistad.", "efecto": "busqueda", "valor": 30, "amistad_minima": 65, "coste": 15}
+  ],
+  "ajuste_padrinos": [
+    {
+      "id": "general",
+      "amistad_minima": 30,
+      "afinidad_minima": 35,
+      "maximo": 2,
+      "elegido_amistad": 10,
+      "elegido_afinidad": 6,
+      "elegido_animo": 2,
+      "boda_amistad": 8,
+      "boda_afinidad": 5,
+      "boda_animo": 5,
+      "frases_elegido": [
+        "Se lo dices a {n}. Se queda sin palabras un segundo y luego te abraza: «Será un honor.»"
+      ],
+      "frases_quitado": [
+        "Le dices a {n} que al final no será {papel}. Lo entiende, pero se le nota la desilusión."
+      ],
+      "frases_boda": [
+        "En la boda, a vuestro lado todo el día: {padrinos}. Los anillos, las fotos y un discurso que hace llorar a medio salón."
+      ]
+    }
+  ],
+  "ceremonias": [
+    {
+      "id": "bautizo",
+      "nombre": "El bautizo",
+      "para": "hijo",
+      "religiosa": true,
+      "precio": 400,
+      "horas": 3,
+      "animo": 8,
+      "afinidad": 6,
+      "amistad": 10,
+      "frases": [
+        "La familia se reúne en la iglesia del barrio, con la ropa de los domingos. {n} mira el techo con los ojos muy abiertos.",
+        "El agua cae sobre la cabeza de {n}, que llora con todas sus fuerzas. Junto a la pila, con la vela encendida: {padrinos}.",
+        "A la salida se tiran caramelos a los niños del barrio, y luego hay comida para todos. A {padrinos} no se les borra la sonrisa."
+      ]
+    },
+    {
+      "id": "bienvenida",
+      "nombre": "La fiesta de bienvenida",
+      "para": "hijo",
+      "religiosa": false,
+      "precio": 250,
+      "horas": 3,
+      "animo": 7,
+      "afinidad": 5,
+      "amistad": 8,
+      "frases": [
+        "Preparáis la casa con globos y una mesa larga. Van llegando los amigos y la familia.",
+        "Llega el turno de {padrinos}: unas palabras para {n}, con lo que le desean y una promesa por si alguna vez hace falta.",
+        "{n} pasa de brazo en brazo hasta quedarse dormid{o} en los de {padrinos}."
+      ]
+    },
+    {
+      "id": "votos",
+      "nombre": "La renovación de los votos",
+      "para": "casados",
+      "religiosa": false,
+      "precio": 600,
+      "horas": 4,
+      "animo": 10,
+      "afinidad": 12,
+      "amistad": 8,
+      "frases": [
+        "Volvéis a poneros frente a frente, ahora sin nervios. A vuestro lado, como la primera vez: {padrinos}.",
+        "{n} dice sus votos de memoria, y los tuyos se te atragantan a la mitad. Nadie se ríe; casi todos lloran.",
+        "Al final se levantan las copas, con {padrinos} a la cabeza: por lo que habéis aguantado juntos, y por lo que os queda."
+      ]
+    }
+  ]
+}

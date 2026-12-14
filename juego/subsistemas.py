@@ -38,7 +38,8 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "coche_funebre", "sepulturero", "carpinteria_ataudes", "funeraria_propia", "mercado_precios", "alcaldia_red",
            "arsenal_red", "golpes_red", "jurisdiccion", "marli",
            "plantilla_oficina", "licitaciones", "charla_pasajeros", "puesto_mercado",
-           "emergencias", "juicios_orales", "informante", "vida_civica", "estilos", "gestion_locales", "produccion_legal")
+           "emergencias", "juicios_orales", "informante", "vida_civica", "estilos", "gestion_locales", "produccion_legal",
+           "adicciones_pareja", "pareja_complice", "conocidos_mas", "padrinos")
 
 _CLASES = []
 
