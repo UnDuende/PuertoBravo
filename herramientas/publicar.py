@@ -83,7 +83,8 @@ def novedades(cod="es"):
     apartado = apartado_novedades(cod)
     if not apartado:
         return ""
-    cuerpo = re.sub(r"</(li|p|h3)>", "\n", apartado[1])
+    cuerpo = re.sub(r"<h3[^>]*>[^<]*</h3>\s*<ul>\s*</ul>", "", apartado[1])      # un apartado sin nada todavía no se dice
+    cuerpo = re.sub(r"</(li|p|h3)>", "\n", cuerpo)
     texto = html.unescape(re.sub(r"<[^>]+>", "", apartado[0] + ".\n" + cuerpo))
     return recortar_novedades([l.strip() for l in texto.splitlines() if l.strip()], cola=COLAS.get(cod, COLAS["en"]))
 
@@ -103,7 +104,7 @@ def notas_github(cods=None):
         apartado = apartado_novedades(cod)
         if not apartado:
             continue
-        md = apartado[1]
+        md = re.sub(r"<h3[^>]*>[^<]*</h3>\s*<ul>\s*</ul>", "", apartado[1])          # sin apartados vacíos
         md = re.sub(r"<h3[^>]*>(.*?)</h3>", lambda m: "\n### " + " ".join(m.group(1).split()) + "\n", md, flags=re.S)
         md = re.sub(r"<li[^>]*>(.*?)</li>", lambda m: "- " + " ".join(m.group(1).split()) + "\n", md, flags=re.S)
         md = re.sub(r"<p[^>]*>(.*?)</p>", lambda m: "\n" + " ".join(m.group(1).split()) + "\n", md, flags=re.S)
