@@ -350,6 +350,7 @@ def menu_hijo(p, h, l=None):
                                          "y el médico, en el hospital.")))
         lista += p.sis.ninera.opciones_hijo(h, en_casa, lambda: mh.refrescar(False))          # la niñera y la guardería (issue 114)
         lista += p.sis.ropa_hijos.opciones_hijo(h, en_casa, lambda: mh.refrescar(False))      # vestirle con lo suyo (issue 114)
+        lista += p.sis.padrinos.opciones_hijo(h, lambda: mh.refrescar(False))                  # sus padrinos y su bautizo o su fiesta de bienvenida (padrinos.py)
         lista += __import__("juego.familia_vida", fromlist=["x"]).opciones_hijo(p, h, l, lambda: mh.refrescar(False))     # salir juntos y su vida de adulto (issue 96)
         lista.append(Opcion(tr("Volver"), lambda: app.cerrar(mh)))
         return lista

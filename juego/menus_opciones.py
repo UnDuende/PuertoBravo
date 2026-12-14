@@ -21,6 +21,7 @@ from . import suenos_noche, tiempo_real, voluntad      # los sueños al dormir, 
 from . import marli      # Marli, la curandera de Fuentefría, y su historia
 from . import vida_honrada      # la Oficina de Empleo, las licitaciones, lo que se oye trabajando y el puesto del mercado
 from . import vida_civica, estilos, gestion_locales      # los rescates graves, los juicios orales y el informante del periódico; los estilos de juego
+from . import adicciones_pareja, conocidos_mas, padrinos, pareja_complice      # las relaciones que se tuercen o se estrechan (foro)
 from .config import OPCIONES
 from .menus import Menu, Opcion
 
@@ -1278,6 +1279,8 @@ def opciones(app, abrir=True, construir=False):
             *familia_prota.opciones(si_no),              # tu madre, tus hermanos y tus primos (issue 141)
             *reglas.opciones(si_no),                     # las reglas del mundo de los datos y los mods (issues 146 a 148)
             *pareja_se_entera.opciones(lista_p, D),      # cómo se entera tu pareja (1.8.4, foro)
+            *adicciones_pareja.opciones(lista_p, SENTIMENTAL), *pareja_complice.opciones(lista_p, SENTIMENTAL),     # adicciones y el lado malo (foro)
+            *conocidos_mas.opciones(si_no), *padrinos.opciones(si_no, SENTIMENTAL),      # tus conocidos y los padrinos de tus ceremonias (foro)
             lista_p("noche_casa_pareja", tr("Pasar la noche con otra persona en la casa que compartes con tu pareja"),
                     {"nunca": tr("nunca"), "riesgo": tr("arriesgarse")},
                     tr("Con nunca, que es lo de serie, si tienes pareja y vives en su casa o ella en la tuya, la noche con otra persona no puede ser allí: "

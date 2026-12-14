@@ -1599,6 +1599,8 @@
   },
   {
    "id": "javi",
+   "adiccion": "alcohol",
+   "complice": "canalla",
    "nombre": "Javi",
    "edad": 26,
    "genero": "h",
@@ -1614,6 +1616,7 @@
   },
   {
    "id": "ines",
+   "complice": "recto",
    "nombre": "Inés",
    "edad": 33,
    "genero": "m",
@@ -1674,6 +1677,8 @@
   },
   {
    "id": "carla",
+   "adiccion": "juego",
+   "complice": "prudente",
    "nombre": "Carla",
    "edad": 28,
    "genero": "m",
@@ -1704,6 +1709,8 @@
   },
   {
    "id": "vera",
+   "adiccion": "sustancias",
+   "complice": "atrevido",
    "nombre": "Vera",
    "edad": 32,
    "genero": "m",
@@ -1720,6 +1727,7 @@
   },
   {
    "id": "dario",
+   "complice": "canalla",
    "nombre": "Darío",
    "edad": 34,
    "genero": "h",
@@ -1841,6 +1849,7 @@
   },
   {
    "id": "amparo",
+   "complice": "recto",
    "nombre": "Amparo",
    "edad": 52,
    "genero": "m",

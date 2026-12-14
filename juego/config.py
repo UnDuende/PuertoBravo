@@ -332,6 +332,10 @@ POR_DEFECTO = {
     "informante_calle": True,      # la calle comenta lo que publicas (informante.py)
     "estilos_juego": True,         # un estilo en cada camino: tu banda, la vida honrada y la policía (estilos.py)
     "estilos_intensidad": "normales",  # cuánto se notan sus efectos: normales | suaves | marcados (estilos.py)
+    "adicciones_pareja": "si",     # adicciones en tu vida social: si | sin_sustancias | no (adicciones_pareja.py)
+    "pareja_complice": "si",       # proponerle a tu pareja el lado malo: si | sin_denuncias | no (pareja_complice.py)
+    "conocidos_mas": True,         # mensajes, regalos, ayudar y favores con tus conocidos (conocidos_mas.py)
+    "padrinos": True,              # padrinos y madrinas de tus ceremonias (padrinos.py)
     "carnes": "realista",          # carnés y licencias: realista (moto y armas se sacan) | desde_cero (también el de coche) | no (carnes.py, issue 141)
     "fiestas_mas": True,           # lo que se vive en las fiestas: Navidad, enamorados, Todos los Santos... (fiestas_mas.py, issue 141)
     "enfermedades": "normales",    # enfermedades comunes: normales | suaves | no (salud.py, 1.8.6, issue 141)
@@ -891,6 +895,8 @@ OPCIONES = {
     "juicios_orales": ["normal", "facil", "dificil", "no"],       # los juicios orales (juicios_orales.py)
     "informante_prensa": ["si", "represalias", "no"],             # el informante del periódico (informante.py)
     "estilos_intensidad": ["normales", "suaves", "marcados"],      # los estilos de juego (estilos.py)
+    "adicciones_pareja": ["si", "sin_sustancias", "no"],          # las adicciones en tu vida social (adicciones_pareja.py)
+    "pareja_complice": ["si", "sin_denuncias", "no"],             # el lado malo con tu pareja (pareja_complice.py)
 }
 
 
