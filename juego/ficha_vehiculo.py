@@ -7,6 +7,7 @@ no hay ningún número propio: si un mod cambia un modelo, la ficha cambia con �
 """
 from .i18n import tr
 from . import combustible, i18n, sistemas
+from . import vehiculos_electricos as EL
 
 REF_KMH = 50                                   # la velocidad de referencia para acelerar y frenar: la de la ciudad
 
@@ -31,7 +32,7 @@ def valores(mo, mejoras=None):
     return {"kmh": int(round(vel * 3.6)), "ref_kmh": int(round(ref * 3.6)), "segundos": ref / acel, "metros": ref * ref / (2 * freno),
             "salud": int(round(float(mo.get("salud", 100)) * sistemas.factor_blindaje(o))),
             "litros": int(round(combustible.deposito(mo) * sistemas.factor_deposito(o))), "vuela": bool(mo.get("vuela")),
-            "barco": bool(mo.get("barco"))}
+            "barco": bool(mo.get("barco")), "electrico": EL.electrico(mo)}
 
 
 def _num(x):
@@ -49,7 +50,9 @@ def ficha(mo, mejoras=None):
         partes.append((tr('Frenada: de {ref} kilómetros por hora a parado en {m} metros.') if c["barco"] else
                        tr('Frenada: de {ref} kilómetros por hora a parado en {m} metros, en seco.')).format(ref=c["ref_kmh"], m=_num(c["metros"])))
     partes.append(tr('Resistencia: {salud} puntos.').format(salud=c["salud"]))
-    if c["litros"] > 0:
+    if c["litros"] > 0 and c["electrico"]:
+        partes.append(tr('Eléctrico, con una batería de {kwh} kilovatios hora: se carga en los puntos de carga de las gasolineras.').format(kwh=c["litros"]))
+    elif c["litros"] > 0:
         partes.append(tr('Depósito: {litros} litros.').format(litros=c["litros"]))
     elif not c["vuela"] and not c["barco"]:
         partes.append(tr("No gasta combustible."))
@@ -78,7 +81,9 @@ def comparar(mo, nombre_tuyo, mo_tuyo, mejoras_tuyas=None):
     if d:
         partes.append((tr('{n} puntos más de resistencia') if d > 0 else tr('{n} puntos menos de resistencia')).format(n=abs(d)))
     d = a["litros"] - b["litros"]
-    if d and a["litros"] and b["litros"]:
+    if d and a["litros"] and b["litros"] and a["electrico"] and b["electrico"]:
+        partes.append((tr('{n} kilovatios hora más de batería') if d > 0 else tr('{n} kilovatios hora menos de batería')).format(n=abs(d)))
+    elif d and a["litros"] and b["litros"] and not a["electrico"] and not b["electrico"]:
         partes.append((tr('{n} litros más de depósito') if d > 0 else tr('{n} litros menos de depósito')).format(n=abs(d)))
     # foro, 1.8.1: en Autos Platino, sobre el Platino GT, decía «Frente a tu Platino GT: 11 kilómetros por hora menos» sin
     # decir que el tuyo lleva mejoras del taller: parecía que comparaba mal el mismo modelo

@@ -4,6 +4,7 @@ import math
 import random
 
 from . import mundo as M
+from . import vehiculos_electricos as EL
 
 NOMBRE_TRABAJO = {"taxi": tr("taxista"), "ambulancia": tr("conductor[|a] de ambulancia"), "autobus": tr("conductor[|a] de autobús"),
                   "vigilante": tr("vigilante"), "camion": tr("transportista"), "helados": tr("helader[o|a]"), "mensajeria": tr("mensajer[o|a] del mar"),
@@ -72,28 +73,42 @@ class Trabajos:
             self.decir(texto + resumen)
 
     # ----------------------------------------------- el vehículo de oficio que da un local (1.8.3, foro: la heladería)
-    def vehiculo_oficio_del_lugar(self, l):
-        """El modelo del vehículo de trabajo que este local tiene en la puerta (campo «vehiculo» de sus datos), si es de un oficio."""
-        mod = l.get("vehiculo") if l is not None else None
+    def vehiculo_oficio_del_lugar(self, l, mod=None):
+        """El modelo del vehículo de trabajo que este local tiene en la puerta (campo «vehiculo» de sus datos), si es de un
+        oficio; con mod, ese otro de los que también ofrece (campo «vehiculos_oficio»)."""
+        if mod is None:
+            mod = l.get("vehiculo") if l is not None else None
+        elif l is None or mod not in (l.get("vehiculos_oficio") or []):
+            return None
         m = self.modelos.get(mod) if mod else None
         return m if m is not None and m.get("trabajo") in NOMBRE_TRABAJO and m.get("trabajo") != "vigilante" else None
 
-    def opciones_vehiculo_oficio(self, l, Opcion, cerrar):
-        """La opción del menú del local para coger su vehículo de oficio y empezar a trabajar («vehiculo_texto» de los datos)."""
-        m = self.vehiculo_oficio_del_lugar(l)
-        if m is None or self.mundo.tipo == "mar":
+    def otros_vehiculos_oficio(self, l, trabajo=None):
+        """Los modelos de oficio que el local ofrece además del de la puerta (el taxi o el autobús eléctricos, issue 169)."""
+        ms = [self.vehiculo_oficio_del_lugar(l, mod) for mod in (l.get("vehiculos_oficio") or []) if isinstance(mod, str)] if l is not None else []
+        return [m for m in ms if m is not None and (trabajo is None or m.get("trabajo") == trabajo) and not EL.fuera_de_linea(self, m["id"])]
+
+    def opciones_vehiculo_oficio(self, l, Opcion, cerrar, otros=True, puerta=True):
+        """Las opciones del menú del local para coger un vehículo de oficio y empezar a trabajar: el de la puerta («vehiculo_texto»
+        de los datos), con puerta, y los demás que ofrece, con otros."""
+        if self.mundo.tipo == "mar":
             return []
-        texto = l.get("vehiculo_texto") or tr('Coger {nombre} y empezar a trabajar').format(nombre=m["nombre"].lower())
+        m = self.vehiculo_oficio_del_lugar(l) if puerta else None
+        ops = []
+        for mo in ([m] if m is not None else []) + (self.otros_vehiculos_oficio(l) if otros else []):
+            texto = (l.get("vehiculo_texto") if mo is m else None) or tr('Coger {nombre} y empezar a trabajar').format(nombre=mo["nombre"].lower())
 
-        def f():
-            cerrar()
-            self.coger_vehiculo_oficio(l)
-        return [Opcion(texto, f, ayuda=tr('Sales a la puerta, te subes a {nombre}, que te prestan para el oficio (no es robarlo), y empiezas a trabajar de {oficio}. '
-                                              'La J, ya dentro, termina el servicio.').format(nombre=m["nombre"].lower(), oficio=NOMBRE_TRABAJO[m["trabajo"]]))]
+            def f(mo=mo):
+                cerrar()
+                self.coger_vehiculo_oficio(l, None if mo is m else mo["id"])
+            ops.append(Opcion(texto, f, ayuda=tr('Sales a la puerta, te subes a {nombre}, que te prestan para el oficio (no es robarlo), y empiezas a trabajar de {oficio}. '
+                                                 'La J, ya dentro, termina el servicio.').format(nombre=mo["nombre"].lower(), oficio=NOMBRE_TRABAJO[mo["trabajo"]])))
+        return ops
 
-    def coger_vehiculo_oficio(self, l):
-        """Te subes al vehículo de oficio aparcado en la puerta del local (o a uno que sacan si no está) y empiezas a trabajar."""
-        m = self.vehiculo_oficio_del_lugar(l)
+    def coger_vehiculo_oficio(self, l, mod=None):
+        """Te subes al vehículo de oficio aparcado en la puerta del local (o a uno que sacan si no está, o al otro que has
+        elegido de los que ofrece) y empiezas a trabajar."""
+        m = self.vehiculo_oficio_del_lugar(l, mod)
         if m is None:
             return False
         j = self.j

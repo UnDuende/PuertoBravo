@@ -157,7 +157,7 @@ def test_tren_entre_localidades(robot):
     robot.tecla(pygame.K_RETURN)
     assert p.mundo.id == "puerto_bravo" and j.stats["trenes"] == 2
     menus_juego.lugar(p, bus)
-    assert all(o.texto.startswith(("Autobús a ", "Volver", "Cajero automático")) for o in app.pila[-1].opciones)      # y el cajero de la estación
+    assert all(o.texto.startswith(("Autobús a ", "Volver", "Cajero automático", "Coger autobús urbano")) for o in app.pila[-1].opciones)      # el cajero y trabajar de conductor
     _al_juego(app)
 
 

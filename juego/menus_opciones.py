@@ -13,6 +13,7 @@ from . import coche_funebre, sepulturero, carpinteria_ataudes, funeraria_propia,
 from . import mercado_precios       # el mercado de casas, negocios, armas y vehículos (issue 171)
 from . import alcaldia_red      # la alcaldía de un servidor en línea (issue 171)
 from . import decisiones_pendientes
+from . import vehiculos_electricos
 from . import arsenal_red, golpes_red      # el armero, el taller de armas y los golpes grandes de las bandas en línea (issue 171)
 from . import accesibilidad, alcaldia, apagones, arsenal_banda, ascensos, asistente, avisos_juego, banco_intereses, banda_heridos, bano, cafeina, caos, constructor, defensa, desarme, desgaste, epocas, gestor_mods, golpes_oficios, habilidades_mas, inquilinos_trato, joyas_puestas, mascotas_mas, menus_actualizar, menus_charla, menus_registro, menus_trucos, mercado_vivo, mision_al_entrar, mundo_abierto, musica, negocios_vida, ninera, nochevieja, novatos, pareja_se_entera, policia_golpes, portatil, ropa_hijos, sedes_banda, seguridad_privada, suplantacion, taller_modelos, venta_casa, ventanillas, votar, vozgen      # las opciones de la 1.8.5
 from . import agente_servicio, clasificaciones, menus_contenido, policia_equipo, reserva_policia
@@ -644,6 +645,7 @@ def opciones(app, abrir=True, construir=False):
             *torre.opciones(lista_p),      # la H en las aeronaves: la radio con la torre de control
             *vehiculos_mas.opciones(si_no),      # marchas, carga, firme, suciedad, localizador, maletero y ancla (1.8.6, issue 143)
             *carretera.opciones(si_no, lista_p, D), *piloto_vehiculos.opciones(si_no), *parque_rampas.opciones(si_no), *palmares.opciones(si_no, D),      # issues 156 y 158
+            *vehiculos_electricos.opciones(si_no),      # los eléctricos por la calle, su carga en casa y la puerta del autobús (issue 169)
         ], tr("Cómo caminas y cómo conduces.")),
         seccion(tr("Orientación y avisos"), [
             *novatos.opciones(lista_p, si_no),      # preguntar antes de robar y pregúntale al juego (1.8.5, foro 1023)

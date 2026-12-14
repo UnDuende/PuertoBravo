@@ -4,9 +4,11 @@ Con la opción activada, cada coche, moto o camión tiene su depósito. Gasta al
 al ralentí. Avisa al entrar en reserva y cuando queda muy poco; con el depósito vacío, el motor se para y el vehículo se
 queda donde esté. Se reposta en las gasolineras (tiendas con surtidor), con un bidón comprado en ellas, o llamando a la
 asistencia en carretera desde el móvil. Viene desactivada. No cuenta en los barcos, en lo que vuela, en las bicicletas,
-en los vehículos de las misiones ni jugando en un servidor.
+en los vehículos de las misiones ni jugando en un servidor. Los eléctricos llevan batería en vez de depósito: se cargan en
+el punto de carga de las gasolineras y no admiten bidones (vehiculos_electricos.py).
 """
 from . import contenido
+from . import vehiculos_electricos as EL
 from .i18n import tr
 import random
 
@@ -106,6 +108,9 @@ class Combustible:
         if b <= 0:
             v.seco = True
             self.son("motor_seco", cat="interfaz")
+            if EL.electrico(v.modelo):
+                self.decir(EL.frase("frases_sin_bateria"))
+                return False
             if v.modelo.get("barco"):
                 from .astillero import AJ as AST
                 self.decir(AST.frase("frases_seco"))
@@ -113,13 +118,17 @@ class Combustible:
             self.decir(tr("Te has quedado sin combustible. El motor se para. Con el móvil, en Servicios, puedes llamar a la asistencia en carretera, "
                        "o echarle un bidón si llevas uno."))
             return False
+        el = EL.electrico(v.modelo)
         if a > 0.05 >= b:
             self.son("reserva", cat="interfaz")
-            self.decir(tr("Casi no queda combustible. Reposta ya."))
+            self.decir(EL.frase("frases_casi") if el else tr("Casi no queda combustible. Reposta ya."))
         elif a > RESERVA >= b:
             self.son("reserva", cat="interfaz")
             g = self.surtidor_cercano()
-            self.decir(tr("Entras en reserva: queda poco combustible.") + (tr(' La gasolinera más cercana: {situar}.').format(situar=(self.situar(g.x, g.y, g.nombre))) if g else ""))
+            if el:
+                self.decir(EL.frase("frases_reserva") + (tr(' El punto de carga más cercano, en la gasolinera {situar}.').format(situar=self.situar(g.x, g.y, g.nombre)) if g else ""))
+            else:
+                self.decir(tr("Entras en reserva: queda poco combustible.") + (tr(' La gasolinera más cercana: {situar}.').format(situar=(self.situar(g.x, g.y, g.nombre))) if g else ""))
         v.seco = False
         return True
 
@@ -133,6 +142,9 @@ class Combustible:
             return ""
         cap = capacidad(v)
         l = self.litros(v)
+        if EL.electrico(v.modelo):
+            return (tr(' Batería al {pct} por ciento, {kwh} kilovatios hora').format(pct=int(round(100 * l / cap)), kwh=int(round(l)))
+                    + (tr(", en reserva.") if l / cap <= RESERVA else "."))
         return tr(' Depósito al {int} por ciento, {int2} litros').format(int=(int(round(100 * l / cap))), int2=(int(round(l)))) + (tr(", en reserva.") if l / cap <= RESERVA else ".")
 
     def repostar(self, v, litros=None, gratis=False, precio=None):
@@ -148,7 +160,7 @@ class Combustible:
             return 0
         v.litros = min(cap, v.litros + n)
         v.seco = False
-        self.son("repostar", cat="interfaz")
+        self.son(EL.sonido("sonido_carga") if EL.electrico(v.modelo) else "repostar", cat="interfaz")
         return n
 
     def vehiculo_para_repostar(self, radio=45):
@@ -164,6 +176,9 @@ class Combustible:
         elif v is None or deposito(v.modelo) <= 0:
             self.app.son("error")
             self.decir(tr("Tienes que estar en tu vehículo o al lado de él."), True)
+        elif EL.electrico(v.modelo):
+            self.app.son("error")
+            self.decir(EL.frase("frases_bidon", vehiculo=v.nombre), True)
         elif self.repostar(v, LITROS_BIDON, gratis=True):
             j.objetos["bidon"] -= 1
             self.decir(tr('Vacías el bidón en el depósito de {nombre}.{combustible_txt}').format(nombre=(v.nombre), combustible_txt=(self.combustible_txt(v))), True)
@@ -189,5 +204,8 @@ class Combustible:
             return False
         self.pasar_horas(0.5)
         self.repostar(v, LITROS_ASISTENCIA, gratis=True)
+        if EL.electrico(v.modelo):
+            self.decir(EL.frase("frases_asistencia", kwh=LITROS_ASISTENCIA) + self.combustible_txt(v), True)
+            return True
         self.decir(tr('En media hora llega la asistencia y te echa {LITROS_ASISTENCIA} litros.{combustible_txt}').format(LITROS_ASISTENCIA=(LITROS_ASISTENCIA), combustible_txt=(self.combustible_txt(v))), True)
         return True

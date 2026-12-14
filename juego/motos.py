@@ -21,6 +21,7 @@ import math
 import random
 
 from .ajustes import Ajustes, quien_es
+from . import vehiculos_calle, vehiculos_electricos
 
 AJ = Ajustes("caidas_moto", {
     "vel_minima": 9, "dano_base": 12, "dano_ms": 2.6, "casco_pct": 45, "metros_despedido": 6, "lesion_vel": 12, "lesion_pct": 45,
@@ -44,14 +45,18 @@ MOTORES_DOS_RUEDAS = ("motor_moto", "motor_bici", "motor_chopper", "motor_electr
 
 
 def dos_ruedas(modelo):
-    """¿Es una moto, una bici, un quad o un scooter? Por su motor, o porque el modelo lo dice."""
+    """¿Es una moto, una bici, un quad o un scooter? Porque el modelo lo dice, o por su motor, salvo que su clase de masa
+    lo ponga con los coches o los pesados (el taxi eléctrico lleva el zumbido de la moto eléctrica y es un coche)."""
     modelo = modelo or {}
-    return bool(modelo.get("dos_ruedas")) or modelo.get("motor", "") in MOTORES_DOS_RUEDAS
+    if modelo.get("dos_ruedas"):
+        return True
+    if modelo.get("motor", "") not in MOTORES_DOS_RUEDAS:
+        return False
+    return not any(modelo.get("id") in c["modelos"] for c in vehiculos_calle.CLASES if c["id"] not in ("moto", "bici"))
 
 
 def puede_caer(modelo):
     """Los que te tiran al suelo al chocar: los de las clases de masa de la lista (moto y bici), salvo los excluidos."""
-    from . import vehiculos_calle
     modelo = modelo or {}
     if modelo.get("barco") or modelo.get("vuela") or modelo.get("id") in AJ.lista("excluidos"):
         return False
@@ -103,8 +108,8 @@ class Motos:
     """Mixin de Partida."""
 
     def mt_en_calle(self, ident):
-        """¿Puede salir este modelo en el tráfico o aparcado? Las motos nuevas, solo con su opción."""
-        return self.cfg["motos_calle"] or ident not in AJ.lista("modelos_nuevos")
+        """¿Puede salir este modelo en el tráfico o aparcado? Las motos nuevas y los eléctricos nuevos, solo con su opción."""
+        return (self.cfg["motos_calle"] or ident not in AJ.lista("modelos_nuevos")) and vehiculos_electricos.en_calle(self, ident)
 
     def mt_tiene_casco(self):
         return self.j.objetos.get(id_casco(), 0) > 0

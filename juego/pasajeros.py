@@ -9,12 +9,17 @@ Cada uno por su lado (detrás a la derecha, detrás a la izquierda, delante...) 
 no se amontonen. En una moto, una bici o un quad no hay puerta: suena el subir o bajar, y solo cabe uno detrás. Se quitan
 en Opciones, Movimiento y conducción («Puertas de los pasajeros»): con no, solo suenan la tuya y la de tu acompañante.
 
+En los autobuses, con la opción «puerta_autobus», se oye la puerta neumática: se abre antes de que bajen y suban los
+viajeros de una parada y se cierra después, y se abre y se cierra cuando subes o bajas tú (vehiculos_electricos.py).
+
 Los retrasos y cuántos caben están en data/datos/aliento_motos.json (sección puertas_pasajeros), que un mod puede cambiar.
 """
+import bisect
 import math
 
 from .ajustes import Ajustes
 from .motos import dos_ruedas
+from . import vehiculos_electricos as EL
 
 AJ = Ajustes("puertas_pasajeros", {
     "retraso_primero": 0.8, "retraso_entre": 0.55, "maximo": 4, "maximo_dos_ruedas": 1, "pasajeros_autobus": 3,
@@ -24,6 +29,7 @@ AJ = Ajustes("puertas_pasajeros", {
 # al lado es de tu acompañante de la vida social (sistemas.py), así que los demás empiezan por detrás.
 ASIENTOS = {"detras_der": (0.9, -1.0), "detras_izq": (-0.9, -1.0), "delante_der": (0.9, 0.4), "conductor": (-0.9, 0.4),
             "atras": (0.0, -2.3), "moto": (0.0, -0.7), "autobus": (1.3, 4.5)}
+PUERTA_BUS = ("bus_abrir", "bus_cerrar")                         # la puerta del autobús en la cola, con los pasajeros
 ORDEN = ("detras_der", "detras_izq", "delante_der", "atras")
 
 
@@ -66,6 +72,22 @@ class Pasajeros:
         for k, a in enumerate(asientos[:tope]):
             cola.append({"t": t0 + AJ("retraso_entre") * (k + 1), "v": v, "asiento": a, "modelo": mo, "xy": xy, "rumbo": rumbo, "quien": quien})
 
+    def _pas_encolar(self, t, v, quien, modelo=None, xy=None):
+        """Mete en la cola, en su momento, un sonido que no es la puerta de un pasajero (la del autobús)."""
+        cola = self.__dict__.setdefault("pas_cola", [])
+        c = {"t": t, "v": v, "asiento": None if xy else "autobus", "modelo": modelo if modelo is not None else (v.modelo if v is not None else {}),
+             "xy": xy, "rumbo": None, "quien": quien}
+        cola.insert(bisect.bisect_right([x["t"] for x in cola], t), c)
+
+    def pas_puerta_autobus(self, modelo, xy=None):
+        """Tu puerta en un autobús: la neumática se abre ahora y se cierra un momento después. Devuelve si ha sonado."""
+        if not EL.puerta_autobus(self.cfg, modelo):
+            return False
+        kw = {"xy": xy} if xy else {}
+        self.son(EL.sonido("sonido_puerta_abrir"), vol=0.9, **kw)
+        self._pas_encolar(self.t + EL.AJ("puerta_subir"), None, "bus_cerrar", modelo, xy=xy or self.pos())
+        return True
+
     def _pas_sonar(self, c):
         v = c["v"]
         if v is not None:
@@ -77,6 +99,12 @@ class Pasajeros:
             x, y = self.pos()
             rumbo = self.j.veh.rumbo if self.j.veh else self.j.rumbo
         xy = sitio(x, y, rumbo, c["asiento"]) if c["asiento"] else (x, y)
+        if c["quien"] in PUERTA_BUS:
+            self.son(EL.sonido("sonido_puerta_abrir" if c["quien"] == "bus_abrir" else "sonido_puerta_cerrar"), xy=xy, ref=5, maxd=40, vol=0.9)
+            return
+        if EL.puerta_autobus(self.cfg, c["modelo"]):             # en el autobús se sube por la puerta ya abierta: solo los pasos
+            self.son("paso_npc", xy=xy, ref=3, maxd=25, vol=0.6)
+            return
         self.son_puerta_modelo(c["modelo"], xy=xy)
         if c["quien"] == "perro":                                # salta al asiento: las patas
             self.son("paso_hierba0", xy=xy, ref=2, maxd=18, vol=0.5, tono=1.5)
@@ -109,6 +137,9 @@ class Pasajeros:
     # --------------------------------------------------- los que suben en tus trabajos y los de la red
     def pas_trabajo(self, v, tipo):
         """Un cliente sube o baja del taxi, un herido de la ambulancia, viajeros del autobús en una parada."""
+        if tipo == "autobus" and v is not None and EL.puerta_autobus(self.cfg, v.modelo):
+            self._pas_parada_autobus(v)
+            return
         if v is None or not self.pas_activo():
             if tipo != "autobus":
                 self.son("puerta_coche")                         # sin las puertas de los pasajeros, como antes
@@ -121,6 +152,15 @@ class Pasajeros:
             self.pas_puertas(v, max(1, AJ.entero("pasajeros_autobus")), asientos=["autobus"] * max(1, AJ.entero("pasajeros_autobus")), retraso=0.2, quien="autobus")
         else:
             self.pas_puertas(v, 1, retraso=0.2)
+
+    def _pas_parada_autobus(self, v):
+        """Una parada: se abre la puerta, bajan y suben los viajeros (con las puertas de los pasajeros) y se cierra."""
+        self._pas_encolar(self.t + 0.2, v, "bus_abrir")
+        if self.pas_activo():
+            n = max(1, AJ.entero("pasajeros_autobus"))
+            self.pas_puertas(v, n, asientos=["autobus"] * n, retraso=0.2, quien="autobus")
+        fin = max(c["t"] for c in self.__dict__["pas_cola"])
+        self._pas_encolar(fin + EL.AJ("puerta_cierra"), v, "bus_cerrar")
 
     def pas_remoto(self, de, sube=True):
         """Un amigo o un jugador sube a tu vehículo o se baja: su puerta, desde donde está él o desde el asiento de al lado."""

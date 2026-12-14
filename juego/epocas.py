@@ -28,7 +28,7 @@ respeta:
 
 Los números y las frases están en los datos (foro_183.json, sección epocas) y en el editor de mods.
 """
-from . import ambito, contenido
+from . import ambito, contenido, vehiculos_electricos
 from .i18n import tr
 import random
 
@@ -173,7 +173,10 @@ def vale_en(d, epoca, clase="arma"):
 
 
 def se_vende_aqui(p, d, clase="arma"):
-    """Las tiendas solo venden lo de su época: en 1929 no hay subfusiles compactos, y hoy no se hacen berlinas de 1928."""
+    """Las tiendas solo venden lo de su época: en 1929 no hay subfusiles compactos, y hoy no se hacen berlinas de 1928.
+    En un servidor, tampoco los vehículos que solo son sin conexión (vehiculos_electricos.py)."""
+    if clase == "vehiculo" and vehiculos_electricos.fuera_de_linea(p, d.get("id")):
+        return False
     return vale_en(d, actual(p), clase)
 
 

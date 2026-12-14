@@ -324,7 +324,7 @@ def test_en_moto_solo_uno_y_sin_puerta(robot):
 
 
 def test_taxi_autobus_y_amigos(robot):
-    p = _partida(robot)
+    p = _partida(robot, puerta_autobus=False)                    # con la puerta del autobús: test_vehiculos_electricos.py
     x, y = _sitio_libre(p)
     p.j.x, p.j.y = x, y
     v = _subir(robot, p, "autobus")

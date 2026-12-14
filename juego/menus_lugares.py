@@ -177,7 +177,8 @@ def estacion(p, l):
         return f
     ops = [Opcion(tr('Autobús a {nombre}: {int} euros').format(nombre=(p.mapas[e.mapa].nombre), int=(int(e.get('precio', p.precio('autobus', 20))))), viajar(e), ayuda=p.desc_localidad(p.mapas[e.mapa]))
            for e in p.lugares.values() if e.tipo == "estacion" and e.mapa != p.mundo.id and p.mapa_jugable(e.mapa)]
-    m = _menu(p, l, ops or [Opcion(tr("Hoy no sale ningún autobús"), ayuda=tr("Ninguna otra localidad tiene estación de autobuses. Para salir de aquí, prueba el tren o tu propio vehículo."))])
+    ops = ops or [Opcion(tr("Hoy no sale ningún autobús"), ayuda=tr("Ninguna otra localidad tiene estación de autobuses. Para salir de aquí, prueba el tren o tu propio vehículo."))]
+    m = _menu(p, l, ops + p.opciones_vehiculo_oficio(l, Opcion, lambda: app.cerrar(m)))      # trabajar de conductor: el autobús de la puerta o el eléctrico (issue 169)
 
 
 # ------------------------------------------------------------------ tranvía: para moverse dentro de la ciudad
