@@ -434,7 +434,10 @@ def test_caballos_cuotas_y_carrera_en_directo(robot, monkeypatch):
     menus_juego.lugar(p, l)
     elegir(robot, "Apostar a las carreras de caballos")
     assert any("Ya corrida" in x for x in _textos(robot))
-    robot.app.cerrar(robot.app.pila[-1])
+    for _ in range(4):                                              # las carreras y el menú del hipódromo, que desde la 1.8.7 se abre antes
+        if robot.app.pila[-1] is p:
+            break
+        robot.app.cerrar(robot.app.pila[-1])
     assert robot.app.pila[-1] is p
     assert not p.lug("sl_apuestas").get("directo")
 

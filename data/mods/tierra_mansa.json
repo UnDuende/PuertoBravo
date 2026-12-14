@@ -1522,6 +1522,7 @@
    "id": "tm_trini",
    "nombre": "Trini",
    "apellido": "Lindero",
+   "genero": "m",
    "desc": "Se crio en un rancho de Tierra Mansa: monta a caballo desde la infancia y lee el tiempo en el cielo. Empieza con la resistencia al nivel tres, buen nombre entre los vecinos y un botiquín.",
    "salud_max": 105,
    "ciudadania": 30,

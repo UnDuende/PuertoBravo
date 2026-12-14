@@ -730,9 +730,9 @@ def test_todo_el_transporte_publico(robot):
         t.voz(f"vuelos desde {origen.nombre}")
         _coherente(app.partida, f"vuelos desde {origen.nombre}")
     # cinco ciudades (con Rocaviva, en la 1.8.1) y sus 60 paradas, más las 8 de New Calder (1.8.3); once estaciones y once aeropuertos
-    assert viajes["tranvia"] == 68 and viajes["tren"] == 110 and viajes["avion"] == 110, viajes
+    assert viajes["tranvia"] == 68 and viajes["tren"] == 132 and viajes["avion"] == 132, viajes
     j = app.partida.j
-    assert j.stats["tranvias"] >= 65 and j.stats["trenes"] == 110 and j.stats["vuelos"] == 110
+    assert j.stats["tranvias"] >= 65 and j.stats["trenes"] == 132 and j.stats["vuelos"] == 132
 
 
 def test_veinte_minutos_junto_a_las_vias_en_cada_ciudad(robot):

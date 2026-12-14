@@ -294,7 +294,7 @@ def test_recorrer_a_pie_todas_las_paradas_estaciones_y_aeropuertos(robot):
             # está en la lista de lugares y en el radar
             assert l.id in p.lugares and l in [x for x in p.mundo.lugares.values()]
             visitados[l.tipo] += 1
-    assert visitados == {"tranvia": 68, "tren": 11, "aeropuerto": 11}, visitados          # cinco aeropuertos (con Rocaviva, 1.8.1) y seis aeródromos; New Calder (1.8.3), ocho paradas
+    assert visitados == {"tranvia": 68, "tren": 12, "aeropuerto": 12}, visitados          # cinco aeropuertos (con Rocaviva, 1.8.1) y siete aeródromos (con Tierra Mansa, 1.8.7); New Calder (1.8.3), ocho paradas
     assert metros > 6000
 
 
