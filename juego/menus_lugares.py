@@ -3,7 +3,7 @@ from .i18n import tr
 import math
 import random
 
-from . import banco_intereses, contenido, contratos, epocas, ficha_vehiculo, mundo as M, cruces, carretera, carretera_viaje, menus_contrabando
+from . import banco_intereses, contenido, contratos, epocas, ficha_vehiculo, mundo as M, cruces, carretera, carretera_viaje, menus_contrabando, oficios_jugados
 from .extras import agua_de
 from .menus import Menu, Opcion, pedir_numero
 
@@ -17,6 +17,7 @@ PELICULAS = [
 ]
 def _menu(p, l, ops, intro=None):
     ops = __import__("juego.golpes_oficios", fromlist=["x"]).con_lugar(p, l, ops)      # uniformes, retos a navaja, sitios, materiales, asignaturas (1.8.3)
+    ops = oficios_jugados.con_lugar(p, l, ops)                   # los oficios, los deportes, los alquileres... como en menus_lugar._menu_lugar
     m = Menu(p.app, lambda: tr('{nombre}. Tienes {dinero} euros').format(nombre=(l.nombre), dinero=(p.j.dinero)), ops, intro=intro)
     p.app.abrir(m)
     return m
@@ -281,7 +282,6 @@ def tren(p, l):
         intro += tr('. La vía cruza {nombre} por {tren_donde}: cada minuto y medio, más o menos, pasa un tren, y se le oye venir').format(nombre=(p.mundo.nombre), tren_donde=(p.mundo.tren_donde()))
     from . import ferrocarril                                    # conducir el tren: de maquinista, mercancías o uno vacío del depósito
     ops = (ops or [Opcion(tr("De esta estación no sale ningún tren"), ayuda=tr("Desde esta localidad no se llega por tierra a ninguna otra estación de tren."))]) + ferrocarril.opciones_estacion(p, l)
-    ops += p.sis.alquileres.opciones_lugar(l)
     m = _menu(p, l, ops, intro=intro)
 
 
@@ -369,7 +369,6 @@ def aeropuerto(p, l):
                           ayuda=tr("Te lo dejan en la pista y lo pilotas tú. Más lento que la avioneta, pero se detiene en el aire y aterriza en menos sitio.")))
     from . import vuelo_pantalla
     ops += vuelo_pantalla.opciones_campo(p, l)
-    ops += p.sis.alquileres.opciones_lugar(l)
     m = _menu(p, l, ops, intro=tr("Avionetas de línea a las ciudades, a los otros pueblos y helicópteros a las islas, y avionetas de alquiler") if pequeno
               else tr("Aviones de pasajeros a las otras ciudades, avionetas de línea a los pueblos, helicópteros a las islas, y avionetas y helicópteros de alquiler"))
 
@@ -442,7 +441,7 @@ def embarcadero(p, l):
                 lista.append(Opcion(tr('Zarpar con tu barco: {get}').format(get=(b.get('nombre', b['modelo']))), con_propio(k),
                                     ayuda=tr("Sales al mar con tu barco, gratis y con el estado en que lo dejaste. Al atracar en otro muelle, queda amarrado allí.")))
         lista.append(Opcion(tr('Alquilar una lancha: {precio} euros').format(precio=(p.precio('alquiler_lancha', 60))), alquilar, ayuda=tr("La lancha de alquiler se devuelve sola al atracar en cualquier muelle.")))
-        lista += p.sis.alquileres.moto_agua(lambda modelo, nombre: (app.cerrar(m), _zarpar(p, l, modelo, nombre=nombre)))      # alquileres.py, 1.8.6
+        lista += p.sis.alquileres.moto_agua(l, lambda modelo, nombre: (app.cerrar(m), _zarpar(p, l, modelo, nombre=nombre)))      # alquilarla, o zarpar con la que tienes amarrada aquí (alquileres.py)
         lista += p.sis.pesca_mas.opciones_embarcadero(l, lambda: app.cerrar(m))      # salir con turistas (pesca_mas.py, issue 144)
         lista.append(Opcion(tr("Robar una embarcación amarrada"), robar, ayuda=tr("Gratis, pero puede que te vean.")))
         lista.append(Opcion(tr("Pescar desde el muelle"), pescar, ayuda=tr("Desde tierra solo pican peces pequeños. Los grandes están mar adentro.")))
@@ -478,7 +477,7 @@ def muelle(p, l):
 
     def atracar():
         app.cerrar(m)
-        extra = ""
+        extra = p.sis.alquileres.al_atracar(v, dest)              # la moto de agua alquilada queda amarrada aquí hasta medianoche
         if j.barco_actual:
             from . import astillero
             j.barcos.append(astillero.guardar(j.barco_actual, v, dest.id))      # con sus mejoras y su gasóleo

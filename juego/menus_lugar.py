@@ -141,16 +141,23 @@ def lugar(p, l):
         return
     if f is None:
         from . import ocio
-        if not en_coche and ocio.menu_lugar(p, l):              # la bolera, el club deportivo, el hipódromo, el coto o el campo de golf (1.8.0)
+        if not en_coche and ocio.menu_lugar(p, l, mas=bool(oficios_jugados.extras(p, l))):      # la bolera, el club deportivo, el hipódromo, el coto o el campo de golf
+            oficios_jugados.en_menu(p, l, app.pila[-1])          # con el fútbol del club, la equitación del hipódromo, montar en el coto...
+            return
+        if not en_coche and oficios_jugados.extras(p, l):        # un sitio sin menú propio en el que se hace algo: alquilar una bici en la plaza Mayor
+            _menu_lugar(p, l, [Opcion(l.desc or l.nombre, ayuda=tr("Cómo es este sitio. Intro lo vuelve a leer."))])
             return
         app.decir(f"{l.nombre}. {l.desc}", True)
         return
+    arriba = app.pila[-1] if app.pila else None
     if p.acompanante and l.tipo in ("casa", "casa_pareja"):  # llegar juntos a casa: antes de que te reciba nadie (issue 29)
         from . import sistemas
         sistemas.visita_con_acompanante(p, l)
     if not en_coche and l.tipo not in ("salida", "muelle", "embarcadero", "estacion", "pesca", "tesoro", "helipuerto", "carrera", "taxi", "tranvia", "tren", "aeropuerto", "escondite"):
         p.entrar_interior(l)
     f(p, l)
+    if app.pila and app.pila[-1] is not arriba:
+        oficios_jugados.en_menu(p, l, app.pila[-1])              # los menús que no pasan por _menu_lugar: los oficios, los deportes, los alquileres...
     p.sis.civica.tras_menu_lugar(l, en_coche)                    # rescates, juicios y la redacción, en el menú del sitio (vida_civica.py)
     if app.pila and app.pila[-1] is p:
         p.salir_interior(silencio=True)

@@ -340,13 +340,7 @@ class VidaMas(Subsistema):
         decir = (lambda fn: (lambda: p.app.decir(fn() or "", True)))
         tipo = getattr(l, "tipo", "")
         out = []
-        if tipo == "banco":      # la sucursal no llega aquí: menus_lugar la abre con menus_lugares.banco, con los créditos de menus_honrado y los seguros
-            if self.si("credito"):
-                for n in (2000, 5000, AJ.entero("credito_max")):
-                    out.append(Opcion(tr("Pedir un crédito de {euros}").format(euros=euros(n)), decir(lambda n=n: self.pedir_credito(n)),
-                                      ayuda=tr("Se devuelve en cuotas semanales desde tu cuenta, con intereses. Si no pagas, recargos y lista de morosos.")))
-                if st.deuda:
-                    out.append(Opcion(lambda: tr("Tu crédito: debes {euros}").format(euros=euros(st.deuda)), ayuda=tr("La cuota se cobra cada semana.")))
+        # En el banco no se ofrece nada: la sucursal (menus_lugares.banco) ya tiene los créditos de menus_honrado y los seguros.
         if tipo == "hospital" and self.si("cronicas"):
             out.append(Opcion(tr("Hacerte un chequeo: {euros}").format(euros=euros(AJ.entero("chequeo_precio"))), decir(self.chequeo),
                               ayuda=tr("Te miran de arriba abajo. A veces encuentran algo que hay que tratar.")))

@@ -351,7 +351,7 @@ def _titulo_juego(p, l, g):
     if g["id"] == "caza":
         return tr("Salir de caza")
     if g["id"] == "caballos":
-        return tr("Apostar a los caballos")
+        return tr("Apostar a las carreras de caballos")
     return tr("Jugar al {v}").format(v=g["nombre"].lower()) if g["id"] in ("billar", "golf", "tenis", "poquer") else tr("Jugar a los {v}").format(v=g["nombre"].lower()) \
         if g["id"] in ("dardos", "bolos", "pulsos") else g["nombre"]
 
@@ -376,18 +376,21 @@ def _entrar(p, l, g, intro=None):
     return f
 
 
-def menu_lugar(p, l):
+def menu_lugar(p, l, mas=False):
     """Un lugar que no tiene menú propio pero sí juegos (la bolera, el club deportivo, el hipódromo, el coto o el campo de
-    golf): su descripción y lo que se hace allí. Devuelve False si allí no hay nada."""
+    golf): su descripción y lo que se hace allí. Devuelve False si allí no hay nada. Con mas, el sitio tiene además otras
+    cosas (las clases de equitación del hipódromo, montar a caballo en el coto: oficios_jugados.extras, que menus_lugar
+    pone después en el menú)."""
     ops = opciones(p, l)
-    if l.id == "club_deportivo_pb":
-        ops += p.sis.deportes.opciones_lugar(l)
     if not ops:
         return False
     juegos = juegos_en(p, l)
-    if len(ops) == 1 and len(juegos) == 1 and juegos[0]["id"] in ("caza", "caballos", "pruebas"):     # un sitio para una sola cosa: su menú, directamente
-        _entrar(p, l, juegos[0], intro=l.desc)()
-        return True
+    if len(ops) == 1 and len(juegos) == 1 and juegos[0]["id"] in ("caza", "caballos", "pruebas"):     # un sitio para una sola cosa
+        if not mas:
+            _entrar(p, l, juegos[0], intro=l.desc)()             # su menú, directamente
+            return True
+        p.app.abrir(Menu(p.app, lambda: tr("{nombre}. Tienes {v}").format(nombre=l.nombre, v=euros(p.j.dinero)), ops, intro=l.desc or None))
+        return True                                              # y si hay más, lo suyo lo primero: Intro lleva a las apuestas o a la caza
     if l.desc:
         ops.insert(0, Opcion(l.desc, ayuda=tr("Cómo es este sitio. Intro lo vuelve a leer.")))
     p.app.abrir(Menu(p.app, lambda: tr("{nombre}. Tienes {v}").format(nombre=l.nombre, v=euros(p.j.dinero)), ops))

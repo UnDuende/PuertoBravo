@@ -246,7 +246,7 @@ def test_el_partido_de_fuera_por_la_radio_y_las_apuestas(robot):
     cuotas = p.est_cuotas(k, a, b)
     assert all(c >= 1.1 for c in cuotas.values())
     _entrar(robot, p, l)
-    _elegir(robot, "Apostar a los caballos") if robot.app.pila[-1].opciones[0].texto.startswith("Apostar a los caballos") else None
+    _elegir(robot, "Apostar a las carreras de caballos") if robot.app.pila[-1].opciones[0].texto.startswith("Apostar a las carreras de caballos") else None
     t = _textos(robot)
     assert any(x.startswith("Oír por la radio el partido del Atlético") for x in t), t
     _elegir(robot, "Oír por la radio")

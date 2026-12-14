@@ -4,7 +4,7 @@ from unittest.mock import Mock, patch
 
 import pygame
 
-from juego import golpes_oficios, menus_capo, menus_lugares, vida_mas
+from juego import golpes_oficios, menus_capo, menus_lugares, oficios_jugados, vida_mas
 
 
 class SegurosBanco(TestCase):
@@ -19,9 +19,10 @@ class SegurosBanco(TestCase):
         banco_intereses.start()
         self.addCleanup(banco_intereses.stop)
         self.banco = D(id='oc_banco', tipo='banco', nombre='Banco de la Bahía')
-        limpiar = patch.object(golpes_oficios, 'con_lugar', side_effect=lambda p, l, ops: ops)
-        limpiar.start()
-        self.addCleanup(limpiar.stop)
+        for modulo in (golpes_oficios, oficios_jugados):           # lo que añaden los demás sistemas a cualquier sitio, fuera
+            limpiar = patch.object(modulo, 'con_lugar', side_effect=lambda p, l, ops: ops)
+            limpiar.start()
+            self.addCleanup(limpiar.stop)
 
     def abrir_banco(self):
         menus_lugares.banco(self.p, self.banco)

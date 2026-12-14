@@ -240,8 +240,9 @@ class EstadoMetas(Estado):
 
 
 class EstadoAlquiler(Estado):
-    """j.alquiler (alquileres.py, 1.8.6, issue 141): lo que tienes alquilado y desde qué día."""
-    CAMPOS = (("que", "al_que", ""), ("nombre", "al_nombre", ""), ("dia", "al_dia", -1))
+    """j.alquiler (alquileres.py, 1.8.6, issue 141): lo que tienes alquilado, desde qué día y, la moto de agua, en qué
+    embarcadero está amarrada ("" si no lo está)."""
+    CAMPOS = (("que", "al_que", ""), ("nombre", "al_nombre", ""), ("dia", "al_dia", -1), ("en", "al_en", ""))
 
 
 class EstadoFamiliaProta(Estado):
