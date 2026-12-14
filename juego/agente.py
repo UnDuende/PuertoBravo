@@ -626,7 +626,7 @@ class Agente:
             self._aviso_vehiculo(a)
         else:
             self.gps_a_lugar(l, auto=True, callar=True)
-        self.decir(texto + tr(' {situar}. Tienes {int} segundos para llegar.').format(situar=(self.situar(l.x, l.y, tr('Está'))), int=(int(a['limite']))))
+        self.decir(texto + tr(' {situar}. Tienes {int} segundos para llegar.').format(situar=(self.situar(l.x, l.y, tr('Está'))), int=(int(a['limite']))), canal="policia")
         if d["tipo"] == "temerario":
             self.agente_como_temerario()
         if self.gps:
@@ -862,7 +862,7 @@ class Agente:
             antes = a["limite"]
             a["limite"] -= __import__("juego.accesibilidad", fromlist=["x"]).reloj(self, dt)       # con el tiempo de más de Opciones (1.8.3)
             if antes > 30 >= a["limite"]:
-                self.decir(tr("Central: le quedan treinta segundos."))
+                self.decir(tr("Central: le quedan treinta segundos."), canal="policia")
             if a["limite"] <= 0:
                 self._aviso_fin(AJ.frase("frases_tarde" if a["fase"] == "ir" else "frases_escapa"), pagar=False)
                 return

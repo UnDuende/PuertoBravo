@@ -110,7 +110,7 @@ def _decir(p, pil, clave, texto):
     """Dice un cambio de estado una sola vez."""
     if pil.dicho != clave:
         pil.dicho = clave
-        p.decir(texto, True)
+        p.decir(texto, True, canal="gps")
 
 
 def _pausar(p, v, pil, motivo, texto):
@@ -185,7 +185,7 @@ def reanudar(p, v):
     if pil is None or pil.estado != "cancelado" or not p.cfg["piloto_gps"] or not p.gps:
         return False
     pil.estado, pil.motivo, pil.clave, pil.dicho = "navega", "", None, ""
-    p.decir(tr("El piloto vuelve a llevarlo hacia {nombre}.").format(nombre=p.gps.get("nombre", tr("el destino"))), True)
+    p.decir(tr("El piloto vuelve a llevarlo hacia {nombre}.").format(nombre=p.gps.get("nombre", tr("el destino"))), True, canal="gps")
     return True
 
 
@@ -275,7 +275,7 @@ def paso(p, v, dt, teclas, ruta_agua):
         pil.estado, pil.motivo, pil.esperado = "llegado", "", (v.x, v.y)
         pil.dicho = "llegado"
         p.app.son("llegada")
-        p.decir(tr("El piloto se detiene en {nombre}.").format(nombre=g.get("nombre", "")) + (tr(" Para aterrizar, la F.") if aire else ""), True)
+        p.decir(tr("El piloto se detiene en {nombre}.").format(nombre=g.get("nombre", "")) + (tr(" Para aterrizar, la F.") if aire else ""), True, canal="gps")
         return True
     # el timón: hacia el punto, con un giro máximo por segundo
     pil.rumbo_deseado = math.degrees(math.atan2(tx - v.x, ty - v.y)) % 360

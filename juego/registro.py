@@ -422,14 +422,16 @@ def _gancho_suelto(args):
 
 
 # ------------------------------------------------------------- lo que se anota
-def voz(texto):
-    """Lo que el juego dice en voz alta: es el relato de la sesión."""
+def voz(texto, canal=None):
+    """Lo que el juego dice en voz alta: es el relato de la sesión. Con canal, lo ha dicho la voz de Windows aparte de
+    ese canal (la radio de la policía, el GPS), no el lector: va como [voz policia] o [voz gps]."""
     if _sesion is None:
         return
+    cat = "voz " + canal if canal else "voz"
     if _privado:
-        _linea("VOZ", "voz", tr("(texto privado, no se registra)"))
+        _linea("VOZ", cat, tr("(texto privado, no se registra)"))
     else:
-        _linea("VOZ", "voz", texto)
+        _linea("VOZ", cat, texto)
 
 
 def tecla(nombre, en_texto=False):
@@ -554,7 +556,8 @@ def datos_del_juego(app):
         motor += f" ({type(primero).__name__})"
     except Exception:
         pass
-    secciones.append((tr("Voz"), {"salida": motor, "voz de Windows forzada": "sí" if app.cfg["voz_sapi"] else "no"}))
+    secciones.append((tr("Voz"), {"salida": motor, "voz de Windows forzada": "sí" if app.cfg["voz_sapi"] else "no",
+                                  "radio de la policía": app.cfg["voz_canal_policia"], "GPS": app.cfg["voz_canal_gps"]}))
     mez = app.mez
     envolvente = bool(getattr(mez, "envolvente", False))
     sonido_ = {"motor": tr("envolvente, OpenAL Soft") + (tr(", binaural") if getattr(mez, "binaural", False) else tr(", sin binaural")) if envolvente else "clásico",

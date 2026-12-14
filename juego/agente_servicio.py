@@ -154,7 +154,7 @@ class PoliciaServicio(Subsistema):
         x, y = p.pos()
         objetivos = self.activos(a)
         if not objetivos:
-            p.decir(tr("Central: la patrulla de refuerzo se vuelve, ya no hace falta."))
+            p.decir(tr("Central: la patrulla de refuerzo se vuelve, ya no hace falta."), canal="policia")
             return
         o = min(objetivos, key=lambda s: s.dist(x, y))
         m = p.mundo
@@ -176,7 +176,7 @@ class PoliciaServicio(Subsistema):
             ag.hostil, ag.estado, ag.tag, ag.acecha, ag.refuerzo = False, "quieto", "refuerzo", True, True      # los mueve este módulo, no la calle
             p.personas.append(ag)
             r["agentes"].append(ag)
-        p.decir(AJ.frase("frases_refuerzos_llegan", n=n, situar=p.situar(cx, cy, tr("Está"))))
+        p.decir(AJ.frase("frases_refuerzos_llegan", n=n, situar=p.situar(cx, cy, tr("Está"))), canal="policia")
 
     def _mover_refuerzos(self, a, dt):
         p = self.p
@@ -422,7 +422,7 @@ class PoliciaServicio(Subsistema):
             e["resta"] -= paso
             if e["resta"] <= 30 and not e["aviso30"]:
                 e["aviso30"] = True
-                p.decir(tr("Central: le quedan treinta segundos para entregar a {nombre} en comisaría.").format(nombre=e["nombre"]))
+                p.decir(tr("Central: le quedan treinta segundos para entregar a {nombre} en comisaría.").format(nombre=e["nombre"]), canal="policia")
             if e["resta"] > 0:
                 continue
             self._quitar(e)
@@ -509,7 +509,7 @@ class PoliciaServicio(Subsistema):
         pol["traslados"] = int(pol.get("traslados", 0)) + n
         p.j.stats["traslados_policia"] = int(p.j.stats.get("traslados_policia", 0)) + n
         extra = int(AJ("traslado_extra") * n * (1.0 + AJ("rango_extra") / 100.0 * p.rango_policia()) * EQ("recogida_paga") / 100.0)
-        p.decir(EQ.frase("frases_recogida_llega", nombres=", ".join(e["nombre"] for e in llegan)))
+        p.decir(EQ.frase("frases_recogida_llega", nombres=", ".join(e["nombre"] for e in llegan)), canal="policia")
         if extra > 0 and t is not None:
             t["ganado"] += extra
             p.dar_dinero(extra, tr("Traslado de detenidos"))

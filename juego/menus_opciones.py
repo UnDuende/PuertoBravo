@@ -23,7 +23,7 @@ from . import marli      # Marli, la curandera de Fuentefría, y su historia
 from . import vida_honrada      # la Oficina de Empleo, las licitaciones, lo que se oye trabajando y el puesto del mercado
 from . import vida_civica, estilos, gestion_locales, casino_juegos, naturaleza, casa_encargo, coaliciones, asociacion_bandas      # los rescates graves, los juicios orales y el informante del periódico; los estilos de juego
 from . import adicciones_pareja, conocidos_mas, padrinos, pareja_complice      # las relaciones que se tuercen o se estrechan (foro)
-from . import radio_propia, taxi_alquilado      # Mi música como una emisora más y las noticias a pie; el taxi alquilado con sus llaves
+from . import radio_propia, taxi_alquilado, voz_canales      # Mi música como emisora y las noticias a pie; el taxi alquilado; la radio de la policía y el GPS con su voz
 from .config import OPCIONES
 from .menus import Menu, Opcion
 
@@ -300,6 +300,7 @@ def opciones(app, abrir=True, construir=False):
             numero("voz_velocidad", tr("Velocidad de la voz de Windows"), -10, 10, 1, tr("De menos diez a diez. Solo afecta a la voz de Windows; si usas un lector de pantalla, la velocidad se cambia en el lector."), depende=SAPI),
             numero("voz_tono", tr("Tono de la voz de Windows"), -10, 10, 1, tr("De menos diez, más grave, a diez, más agudo. Solo afecta a la voz de Windows."), depende=SAPI),
             numero("voz_volumen", tr("Volumen de la voz de Windows"), 0, 100, 10, tr("De cero a cien. Solo afecta a la voz de Windows."), depende=SAPI),
+            *voz_canales.opciones(app, lista_p),         # la radio de la policía y el GPS, por el lector o con su propia voz de Windows
             lista("detalle_voz", tr("Cuánto explica el juego al hablar"),
                   tr("Con poco, se quitan las frases que solo recuerdan qué tecla pulsar. Con mucho, en los menús se lee además la explicación de cada opción, sin tener que pulsar F1. Normal es lo de siempre.")),
             si_no("menu_posicion", tr("Decir la posición en los menús, por ejemplo 3 de 9"),

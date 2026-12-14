@@ -453,10 +453,10 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         return sum(len(m.casetes) for m in self.mapas.values())
 
     # ----------------------------------------------------------------- básicos
-    def decir(self, texto, interrumpir=False):
-        self.voz.detalle = self.cfg["detalle_voz"]
+    def decir(self, texto, interrumpir=False, canal=None):
+        self.voz.detalle = self.cfg["detalle_voz"]                # canal: «policia» o «gps», que pueden ir con su propia voz (voz.py)
         from . import teclado
-        self.voz.decir(teclado.textos(self.cfg, self.app.mando.textos(texto)), interrumpir)      # con tus botones y tus teclas
+        self.voz.decir(teclado.textos(self.cfg, self.app.mando.textos(texto)), interrumpir, canal=canal)      # con tus botones y tus teclas
 
     def son(self, nombre, xy=None, **kw):
         nombre = self.mv_al_sonar(nombre, xy, kw) or nombre      # estresa o calma, mancha la ropa, habla una voz o es tu móvil (mente.py)
@@ -1003,7 +1003,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         if self.gps:
             clave, texto = self._instruccion()
             self.gps["clave"] = clave
-            self.decir(texto)
+            self.decir(texto, canal="gps")
 
     def naufragar(self, callar=False):
         """Te quedas sin barco en el mar: te rescatan y te dejan en el puerto más cercano."""
@@ -1653,7 +1653,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         antes["clave"] = None
         self.t_gps = 0.0
         self.app.son("notificacion")
-        self.decir(tr('{texto} El GPS vuelve a {nombre}.').format(texto=(texto), nombre=(antes['nombre'])).strip())
+        self.decir(tr('{texto} El GPS vuelve a {nombre}.').format(texto=(texto), nombre=(antes['nombre'])).strip(), canal="gps")
         self._recalcular_gps()
         return True
 
@@ -1691,7 +1691,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         else:
             return False
         if g is self.gps and not self._volver_del_desvio(texto):
-            self.decir(texto + tr(" El GPS se queda sin destino."))
+            self.decir(texto + tr(" El GPS se queda sin destino."), canal="gps")
             self.gps = None
         return True
 
@@ -1820,7 +1820,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
             return
         clave, texto = self._instruccion()
         self.gps["clave"] = clave
-        self.decir(texto, True)
+        self.decir(texto, True, canal="gps")
 
     def _recalcular_gps(self):
         g = self.gps
@@ -1963,21 +1963,21 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
                 if g.get("avisado") != bool(self.j.veh):          # se repite si llegas de otra manera: lo que hay que hacer cambia
                     g["avisado"] = bool(self.j.veh)
                     self.app.son("llegada")
-                    self.decir(tr('Has llegado a {nombre}. {v}').format(nombre=(g['nombre']), v=(self.pista_de_llegada(self._lugar_del_gps()) or tr('Pulsa Intro para continuar el viaje.'))))
+                    self.decir(tr('Has llegado a {nombre}. {v}').format(nombre=(g['nombre']), v=(self.pista_de_llegada(self._lugar_del_gps()) or tr('Pulsa Intro para continuar el viaje.'))), canal="gps")
                     g["clave"] = "fin"
                 return
             elif llegado and not g["auto"] and g["sigue"] is None and (d < 1.5 or not isinstance(g.get("cosa"), Objeto)):       # a un objeto se llega al estar encima, o al recogerlo
                 self.app.son("llegada")
                 self.app.vibrar(0.2, 0.6, 150)
                 if not self._volver_del_desvio(tr('Has llegado a {nombre}.').format(nombre=(g['nombre']))):
-                    self.decir(tr('Has llegado a {nombre}. {pista_de_llegada}').format(nombre=(g['nombre']), pista_de_llegada=(self.pista_de_llegada(self._lugar_del_gps()))).strip())
+                    self.decir(tr('Has llegado a {nombre}. {pista_de_llegada}').format(nombre=(g['nombre']), pista_de_llegada=(self.pista_de_llegada(self._lugar_del_gps()))).strip(), canal="gps")
                     self.gps = None
                 return
             if self.cfg["gps_voz"]:
                 clave, texto = self._instruccion()
                 if clave != g["clave"]:
                     g["clave"] = clave
-                    self.decir(texto)
+                    self.decir(texto, canal="gps")
                     pre = tr("En ")                       # «En 40 metros...», en el idioma del juego
                     if texto.startswith(pre) or " " + pre in texto:
                         try:
@@ -1990,7 +1990,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
                     if math.hypot(p1[0] - x, p1[1] - y) < (40 if self.j.veh else 10):
                         g["recordado"] = clave
                         corto = g.get("corto")
-                        self.decir(corto[1] if corto and corto[0] == clave else texto)
+                        self.decir(corto[1] if corto and corto[0] == clave else texto, canal="gps")
         # baliza sonora hacia el siguiente punto
         if not self.cfg["baliza"] or not g["ruta"]:
             return

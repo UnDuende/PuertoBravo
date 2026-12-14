@@ -397,6 +397,7 @@ class App:
                 self.t_estado = 0.0
                 registro.estado()
         self._recarga_pendiente(dt)                              # el pack de sonidos en el que te has parado (1.8.4)
+        self.voz.paso()                                          # la radio de la policía y el GPS con su propia voz de Windows
         for tarea in list(getattr(self, "tareas_fondo", ())):    # descargas que siguen mientras juegas
             if tarea.paso_fondo():
                 self.tareas_fondo.remove(tarea)

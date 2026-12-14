@@ -943,7 +943,7 @@ class Persecucion:
             return False
         self.pol_t_radio = self.t
         self.son("emisora", cat="interfaz", vol=0.75)
-        self.decir(tr("Radio: ") + texto)
+        self.decir(tr("Radio: ") + texto, canal="policia")
         return True
 
     def pol_radio(self, clave, prioridad=False, **huecos):
@@ -961,7 +961,7 @@ class Persecucion:
             return False
         self.pol_t_radio = self.t
         self.son("emisora", cat="interfaz", vol=0.75)
-        self.decir(tr("Radio: ") + texto)
+        self.decir(tr("Radio: ") + texto, canal="policia")
         return True
 
     def color_vehiculo(self, v):

@@ -281,7 +281,7 @@ class Conduccion:
                 v.vel *= 0.6
             via = m.avenidas[i] if cand in (0, 2) else m.calles[j]
             if forzado or not self.piloto_calla("cruces"):           # con el piloto, la calle a la que gira, según Opciones
-                self.decir((tr("Fin de la vía. ") if forzado else "") + tr('{via}, hacia el {v}.').format(via=(via), v=(M.NOMBRE_DIR[cand])))
+                self.decir((tr("Fin de la vía. ") if forzado else "") + tr('{via}, hacia el {v}.').format(via=(via), v=(M.NOMBRE_DIR[cand])), canal="gps")
         return cand
 
     def _parar_intermitente(self):
@@ -815,7 +815,7 @@ class Conduccion:
         self.piloto_en_pausa = True
         from . import teclado
         self.decir(tr('El piloto se para aquí. El siguiente destino es {nombre}: {tecla} sigue con el piloto, o conduce tú.').format(
-            nombre=nombre, tecla=teclado.textos(self.cfg, tr("la Y"))))
+            nombre=nombre, tecla=teclado.textos(self.cfg, tr("la Y"))), canal="gps")
         return True
 
     def piloto_en_carrera(self):
@@ -919,13 +919,13 @@ class Conduccion:
         estado = (prisa, salta, carrera_sin_parar)
         if prisa and getattr(self, "_piloto_prisa", None) != estado:
             if carrera_sin_parar and estilo not in ("mucha_prisa", "temerario"):
-                self.decir(tr('Carrera: {v} va a toda velocidad y no para en los semáforos, como los rivales. Puedes quitarlo en Opciones, Movimiento y conducción.').format(v=el_piloto))
+                self.decir(tr('Carrera: {v} va a toda velocidad y no para en los semáforos, como los rivales. Puedes quitarlo en Opciones, Movimiento y conducción.').format(v=el_piloto), canal="gps")
             elif self.sirena_propia and estilo not in ("mucha_prisa", "temerario"):
-                self.decir(tr('Con la sirena puesta, {v} corre más y no espera en los semáforos.').format(v=el_piloto))
+                self.decir(tr('Con la sirena puesta, {v} corre más y no espera en los semáforos.').format(v=el_piloto), canal="gps")
             elif self.piloto_huye() and estilo not in ("mucha_prisa", "temerario"):
-                self.decir(tr('Con la policía detrás, {v} corre más y no espera en los semáforos. Puedes cambiarlo en Opciones, Movimiento y conducción.').format(v=el_piloto))
+                self.decir(tr('Con la policía detrás, {v} corre más y no espera en los semáforos. Puedes cambiarlo en Opciones, Movimiento y conducción.').format(v=el_piloto), canal="gps")
             else:
-                self.decir(tr('Vas con prisa: {v} corre más').format(v=el_piloto) + (tr(" y no espera en los semáforos.") if salta else tr(", pero espera en los semáforos.")))
+                self.decir(tr('Vas con prisa: {v} corre más').format(v=el_piloto) + (tr(" y no espera en los semáforos.") if salta else tr(", pero espera en los semáforos.")), canal="gps")
         elif not prisa and getattr(self, "_piloto_reloj", None) is not self.mision and self.mision and self.mision.get("limite") is not None:
             self._piloto_reloj = self.mision                     # una vez por misión: va contra el reloj, pero manda tu estilo
             from . import teclado
@@ -950,7 +950,7 @@ class Conduccion:
                 v.aviso_cruce = None
                 if self.t - getattr(self, "t_piloto_vuelta", -99) > 5:
                     self.t_piloto_vuelta = self.t
-                    self.decir(tr('{quien} da media vuelta. Ahora vas hacia el {v}.').format(quien=(quien), v=(M.NOMBRE_DIR[v.dir])))
+                    self.decir(tr('{quien} da media vuelta. Ahora vas hacia el {v}.').format(quien=(quien), v=(M.NOMBRE_DIR[v.dir])), canal="gps")
                 return
         if self.gps.get("sigue") is None and not self.gps.get("de_paso"):      # a un sitio se llega y se para; a quien persigues, o a un punto de control de una carrera, no
             radio = self.gps.get("radio") or 16
@@ -966,7 +966,7 @@ class Conduccion:
                         self.son("llegada", cat="interfaz", vol=0.6)
                         self._chofer_dice("chofer_frases_llegada", tr('{nombre}. Con F te bajas, y te espera.').format(nombre=(self.gps['nombre'])))
                     else:
-                        self.decir(tr('El piloto se detiene: has llegado a {nombre}.').format(nombre=(self.gps['nombre'])))
+                        self.decir(tr('El piloto se detiene: has llegado a {nombre}.').format(nombre=(self.gps['nombre'])), canal="gps")
             else:
                 self._piloto_parado = False
         hasta_linea = None if salta else self._piloto_semaforo(v, freno)
@@ -977,7 +977,7 @@ class Conduccion:
                 objetivo = 0.0
             if self.t - getattr(self, "t_aviso_rojo", -99) > 20:
                 self.t_aviso_rojo = self.t
-                self.decir(tr('Semáforo en rojo. {quien} espera.').format(quien=(quien)))
+                self.decir(tr('Semáforo en rojo. {quien} espera.').format(quien=(quien)), canal="gps")
         if estilo != "temerario":                                 # el temerario no mira a nadie: por eso choca
             hasta_paso = self._piloto_cede(v, freno)
             gente = self._piloto_gente(v)
@@ -1176,7 +1176,7 @@ class Conduccion:
                 elif not m.dir_valida(i, jj, v.dir):
                     txt += tr(", fin de la vía")
                 self.son("cruce", cat="interfaz", vol=0.5)
-                self.decir(txt + ".")
+                self.decir(txt + ".", canal="gps")
 
     def _conducir_libre(self, v, dt, t):
         giro = (1 if pygame.K_RIGHT in t else 0) - (1 if pygame.K_LEFT in t else 0)
