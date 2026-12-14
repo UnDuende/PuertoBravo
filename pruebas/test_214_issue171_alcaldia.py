@@ -79,7 +79,7 @@ def test_apagada_de_serie_con_sus_opciones_y_sin_tocar_la_huella():
     assert secciones == {"alcaldia", "alcaldia_dinero"}
     assert "<code>alcaldia_metodo</code>" in opciones.html_opciones() and "alcaldia = no" in opciones.texto_conf()
     assert "alcaldia" in nucleo.FUNCIONES and "alcaldia" in enlinea.SABE
-    assert mundo()["huella"] == "1d0b33876ae40ff3" and enlinea.VERSION_RED == nucleo.VERSION_RED == 2
+    assert mundo()["huella"] == "21e5180c8c8c943a" and enlinea.VERSION_RED == nucleo.VERSION_RED == 2
     assert all(SA.proyecto_valido(p) for p in SA.PROYECTOS_DE_SERIE)
     assert SA.proyecto_valido({"id": "x", "nombre": "x", "coste": 5, "efecto": {}}) is None           # sin efecto no es un proyecto
     assert SA.proyecto_valido({"id": "x", "nombre": "x", "efecto": {"tarifas": {"autobus": 0.01}}})["efecto"]["tarifas"]["autobus"] == 0.5

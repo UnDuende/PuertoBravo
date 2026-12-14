@@ -9,6 +9,7 @@
 from .i18n import tr
 from .formato import euros
 from . import robo_vehiculos
+from . import vehiculos_electricos
 import random
 
 import pygame
@@ -545,7 +546,7 @@ def al_dormir_en_casa(p, lugar):
                 arreglados += 1
         if arreglados:
             texto += tr(' En el garaje, {arreglados} {v}.').format(arreglados=(arreglados), v=(tr('vehículo ha quedado reparado') if arreglados == 1 else tr('vehículos han quedado reparados')))
-    return texto
+    return texto + vehiculos_electricos.al_dormir_en_casa(p, lugar)      # la carga de los eléctricos del garaje (issue 169)
 
 
 class Interior:

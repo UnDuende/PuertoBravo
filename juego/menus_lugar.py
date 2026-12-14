@@ -12,6 +12,8 @@ from . import oficios_jugados
 from . import tragaperras
 from . import menus_carretera, menus_contrabando
 from . import venta_lugares
+from . import vehiculos_electricos as EL
+from .formato import euros
 
 
 # ========================================================================= lugares
@@ -768,6 +770,10 @@ def _surtidor(p, l):
     app = p.app
     pl = C.precio_litro(l)
 
+    def electrico():                                             # el punto de carga de los eléctricos (vehiculos_electricos.py, issue 169)
+        v = p.vehiculo_para_repostar()
+        return v is not None and EL.electrico(v.modelo)
+
     def echar(litros):
         def f():
             v = p.vehiculo_para_repostar()
@@ -775,11 +781,16 @@ def _surtidor(p, l):
                 app.son("error")
                 app.decir(tr("No tienes aquí ningún vehículo que reposte. Ven con él, o déjalo aparcado al lado."), True)
                 return
-            n = p.repostar(v, litros, precio=pl)
-            if n:
+            el = EL.electrico(v.modelo)
+            precio = EL.precio_kwh(l) if el else pl
+            n = p.repostar(v, litros, precio=precio)
+            if n and el:
+                app.decir(tr('Cargas {kwh} kilovatios hora en {nombre}: {euros}.{combustible_txt}').format(
+                    kwh=int(round(n)), nombre=v.nombre, euros=euros(max(1, int(round(n * precio)))), combustible_txt=p.combustible_txt(v)), True)
+            elif n:
                 app.decir(tr('{int} litros a {nombre}: {max} euros.{combustible_txt}').format(int=(int(round(n))), nombre=(v.nombre), max=(max(1, int(round(n * pl)))), combustible_txt=(p.combustible_txt(v))), True)
             elif C.capacidad(v) - p.litros(v) < 0.5:
-                app.decir(tr("El depósito ya está lleno."), True)
+                app.decir(tr("La batería ya está llena.") if el else tr("El depósito ya está lleno."), True)
         return f
 
     def bidon():
@@ -799,10 +810,18 @@ def _surtidor(p, l):
         if v is None or C.deposito(v.modelo) <= 0:
             return tr("Llenar el depósito: ven con tu vehículo o déjalo aparcado al lado")
         hueco = C.capacidad(v) - p.litros(v)
+        if EL.electrico(v.modelo):
+            return tr('Cargar del todo la batería de {nombre} en el punto de carga: {kwh} kilovatios hora, {euros}').format(
+                nombre=v.nombre, kwh=int(round(hueco)), euros=euros(int(round(hueco * EL.precio_kwh(l)))))
         return tr('Llenar el depósito de {nombre}: {int} litros, {int2} euros').format(nombre=(v.nombre), int=(int(round(hueco))), int2=(int(round(hueco * pl))))
-    return [Opcion(cuanto, echar(None), ayuda=tr("Llena el depósito del vehículo que llevas o del que has dejado aparcado al lado. Se paga al momento.")),
-            Opcion(tr('Echar diez litros: {int} euros').format(int=(int(round(10 * pl)))), echar(10),
-                   ayuda=tr("Echa diez litros al vehículo que llevas o al que has dejado aparcado al lado, o lo que quepa si falta menos. Se paga al momento.")),
+
+    def diez():
+        if electrico():
+            return tr('Cargar diez kilovatios hora: {euros}').format(euros=euros(int(round(10 * EL.precio_kwh(l)))))
+        return tr('Echar diez litros: {int} euros').format(int=(int(round(10 * pl))))
+    return [Opcion(cuanto, echar(None), ayuda=tr("Llena el depósito del vehículo que llevas o del que has dejado aparcado al lado; si es eléctrico, le carga la batería en el punto de carga. Se paga al momento.")),
+            Opcion(diez, echar(10),
+                   ayuda=tr("Echa diez litros al vehículo que llevas o al que has dejado aparcado al lado, o lo que quepa si falta menos; a uno eléctrico, diez kilovatios hora de batería. Se paga al momento.")),
             Opcion(lambda: tr('Bidón de gasolina de {LITROS_BIDON} litros: {PRECIO_BIDON} euros. Llevas {get}').format(LITROS_BIDON=(C.LITROS_BIDON), PRECIO_BIDON=(C.PRECIO_BIDON), get=(p.j.objetos.get('bidon', 0))), bidon,
                    ayuda=tr("Para llevarlo encima. Si te quedas tirado, se lo echas al depósito desde el móvil, en Servicios. Mayúsculas Intro compra varios de una vez: dices cuántos."),
                    varios=bidones)]
@@ -1194,14 +1213,22 @@ def _taxi(p, l):
     from .menus_juego import menu_viaje  # sigue allí, o se importa allí (issue 102)
     app = p.app
 
-    def alquilar():
+    def alquilar(modelo="taxi"):
         if p.pagar(p.precio("alquiler_taxi", 40)):
             x, y, d = p.mundo.plaza_junto_a(l)
-            v = p.crear_vehiculo("taxi", x, y, d, None)
+            v = p.crear_vehiculo(modelo, x, y, d, None)
             v.propio = True
             v.alquilado = True                                   # no es tuyo para venderlo en un desguace
             app.cerrar(m)
-            app.decir(tr('Tienes un taxi en la calle. {situar}. Sube con F y pulsa J para empezar a hacer carreras.').format(situar=(p.situar(x, y, tr('Está')))), True)
+            if modelo == "taxi":
+                app.decir(tr('Tienes un taxi en la calle. {situar}. Sube con F y pulsa J para empezar a hacer carreras.').format(situar=(p.situar(x, y, tr('Está')))), True)
+            else:
+                app.decir(tr('Tu {nombre} de alquiler te espera en la calle. {situar}. Sube con F y pulsa J para empezar a hacer carreras.').format(
+                    nombre=v.modelo["nombre"].lower(), situar=p.situar(x, y, tr('Está'))), True)
+    # los otros taxis que alquila la parada, como el eléctrico (campo «vehiculos_oficio», issue 169)
+    otros = [Opcion(tr('Alquilar {nombre} para trabajar de taxista: {precio}').format(nombre=mo["nombre"].lower(), precio=euros(p.precio('alquiler_taxi', 40))),
+                    lambda mo=mo: alquilar(mo["id"]), ayuda=mo.get("desc") or tr("Te lo dejan aparcado en la calle. Súbete con F y pulsa J para empezar a hacer carreras."))
+             for mo in p.otros_vehiculos_oficio(l, "taxi")]
 
     def viajar():
         if p.j.estrellas or p.mision:
@@ -1213,7 +1240,7 @@ def _taxi(p, l):
     m = _menu_lugar(p, l, [Opcion(tr("Que te lleven a otro lugar"), viajar,
                                   ayuda=tr("Eliges el destino y el taxi te lleva. El precio depende de la distancia, y pasa el tiempo del viaje. No te llevan si te busca la policía ni durante una misión.")),
                            Opcion(tr('Alquilar un taxi para trabajar de taxista: {precio} euros').format(precio=(p.precio('alquiler_taxi', 40))), alquilar,
-                                  ayuda=tr("Te dejan un taxi aparcado en la calle. Súbete con F y pulsa J para empezar a hacer carreras y cobrar por cada una."))])
+                                  ayuda=tr("Te dejan un taxi aparcado en la calle. Súbete con F y pulsa J para empezar a hacer carreras y cobrar por cada una."))] + otros)
 
 
 def _carrera(p, l):

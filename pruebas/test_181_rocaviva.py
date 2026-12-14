@@ -14,7 +14,7 @@ from juego import voces as V
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = os.path.join(RAIZ, "componentes_extra", "mod_rocaviva")
 MOD = os.path.join(RAIZ, "data", "mods", "rocaviva.json")
-HUELLA = "1d0b33876ae40ff3"
+HUELLA = "21e5180c8c8c943a"
 TRONCO = ("rv01", "rv02", "rv03", "rv04", "rv05", "rv06", "rv07", "rv08")
 RAMAS = {1: ("rc1", "rc2", "rc3", "rc4", "rc5"), 2: ("ro1", "ro2", "ro3", "ro4", "ro5"), 3: ("rh1", "rh2", "rh3", "rh4", "rh5")}
 TRATO = {1: "rv_trato_c", 2: "rv_trato_o", 3: "rv_trato_h"}

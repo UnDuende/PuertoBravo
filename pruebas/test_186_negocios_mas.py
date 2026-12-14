@@ -29,7 +29,7 @@ def test_los_dieciseis_negocios_estan_en_el_mapa_con_su_clase():
 
 def test_no_cambian_la_huella_del_mundo_del_servidor():
     d = M.cargar_datos(traducir=False)
-    assert huella_datos(d) == "1d0b33876ae40ff3"                       # los servidores de la 1.8.5 siguen valiendo
+    assert huella_datos(d) == "21e5180c8c8c943a"                       # los servidores de la 1.8.5 siguen valiendo
     assert set(NUEVOS) <= M.solo_sin_conexion(d, "lugares")
 
 

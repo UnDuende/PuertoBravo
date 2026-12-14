@@ -324,7 +324,7 @@ def test_en_moto_solo_uno_y_sin_puerta(robot):
 
 
 def test_taxi_autobus_y_amigos(robot):
-    p = _partida(robot)
+    p = _partida(robot, puerta_autobus=False)                    # con la puerta del autobús: test_vehiculos_electricos.py
     x, y = _sitio_libre(p)
     p.j.x, p.j.y = x, y
     v = _subir(robot, p, "autobus")
@@ -379,7 +379,7 @@ def test_los_datos_y_el_editor():
     from juego import enlinea
     import json
     with open(os.path.join(rutas.base(), "servidor", "mundo.json"), encoding="utf-8") as f:
-        assert json.load(f)["huella"] == enlinea.huella_datos(d) == "1d0b33876ae40ff3"
+        assert json.load(f)["huella"] == enlinea.huella_datos(d) == "21e5180c8c8c943a"
 
 
 def test_los_sonidos_nuevos_en_todos_los_packs():

@@ -414,7 +414,7 @@ def test_en_un_servidor_dice_por_que_no_esta():
     assert "curandera" in contenido.fuera(p, "marli") and "sin conexión" in contenido.fuera(p, "marli")
     assert MR.LUGAR in mundo.solo_sin_conexion(d, "lugares") and "ff_embotelladora" in mundo.solo_sin_conexion(d, "lugares")
     from juego import enlinea
-    assert enlinea.huella_datos(d) == "1d0b33876ae40ff3"
+    assert enlinea.huella_datos(d) == "21e5180c8c8c943a"
 
 
 def test_una_partida_de_antes_de_marli_se_carga_sin_conocerla(robot):

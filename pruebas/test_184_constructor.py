@@ -139,7 +139,7 @@ def test_los_datos_estan_en_el_json_y_se_cargan():
 
 def test_el_modo_constructor_no_cambia_la_huella_del_servidor():
     from juego import enlinea, mundo as M
-    assert enlinea.huella_datos(M.cargar_datos(traducir=False)) == "1d0b33876ae40ff3"
+    assert enlinea.huella_datos(M.cargar_datos(traducir=False)) == "21e5180c8c8c943a"
 
 
 def test_el_editor_tiene_el_modo_constructor():

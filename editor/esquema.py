@@ -95,6 +95,10 @@ ESQUEMAS = {
         c("vehiculo_texto", tr("Opción del menú para coger ese vehículo y trabajar"), ayuda=tr(
             "Si el vehículo de la puerta es de un oficio (el de los helados, el taxi...), el menú del local ofrece cogerlo, como tuyo de servicio, "
             "y empezar a trabajar al momento. Esto es lo que dice esa opción; vacío, «Coger» y el vehículo. Solo en los locales de comida, como la heladería.")),
+        c("vehiculos_oficio", tr("Otros vehículos de oficio que ofrece"), "refs", tr(
+            "En una estación de autobuses, cada uno es una opción más para cogerlo y trabajar de conductor, además del autobús de la puerta; en una parada de taxis, "
+            "otro taxi que se alquila para trabajar de taxista. Solo cuentan los vehículos con un trabajo, como el autobús o el taxi eléctricos."),
+          ref="modelo", si=_es("estacion", "taxi")),
         c("precio", tr("Precio"), "entero", tr("De compra en casas, negocios y negocios del crimen; del billete o del vuelo en estaciones y helipuertos. "
           "Una casa o un negocio sin precio, o con cero o menos, no se vende: su menú dice que no está en venta, y el editor y el juego lo avisan."),
           si=_es("casa", "negocio", "estacion", "helipuerto", "aeropuerto", "taller_armas", "exportacion", "contrabando")),
@@ -289,7 +293,7 @@ ESQUEMAS = {
         c("trabajo", tr("Trabajo con la tecla J"), "opcion", ops=TRABAJOS),
         c("barco", tr("Es una embarcación"), "si_no"), c("vuela", tr("Vuela"), "si_no"),
         c("deposito", tr("Litros que caben en el depósito"), "entero", tr("Solo cuenta con la opción de combustible activada. Vacío, el juego lo pone según el motor: 45 litros un coche, "
-          "14 una moto, 70 una furgoneta, 60 un deportivo y 160 un camión. Los barcos y lo que vuela no gastan."), minimo=1, maximo=600),
+          "14 una moto, 70 una furgoneta, 60 un deportivo y 160 un camión. Los barcos y lo que vuela no gastan. En un eléctrico, los kilovatios hora de su batería."), minimo=1, maximo=600),
         c("sin_motor", tr("No gasta combustible"), "si_no", tr("Para bicicletas, patinetes y cualquier cosa que no lleve motor de gasolina.")),
         c("desc", tr("Descripción"), "largo")]},
     "carrera": {"titulo": tr("Carrera"), "resumen": lambda d: f"{d.get('nombre', '?')} ({d.get('mapa', '?')})", "campos": [

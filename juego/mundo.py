@@ -140,8 +140,9 @@ SECCIONES_MEJORAS = ("ceder_negocio", "robo_guardias", "separacion", "regimenes_
 # (astillero.py), el teatro y los conciertos con sus salas y su cartelera (espectaculos.py) y la funeraria (funeraria.py);
 # desde la 1.8.4, también las épocas: lo que llevas al cruzar a otra época, lo que dice la gente y los coleccionistas (epocas.py)
 SECCIONES_FORO_183 = ("detenidos_banda", "astillero", "mejoras_barco", "espectaculos", "salas_espectaculo", "funciones", "funeraria", "epocas")
-# Cansarse al correr, caerse de la moto y las puertas de los pasajeros (aliento_motos.json, 1.8.3): aliento.py, motos.py y pasajeros.py
-SECCIONES_ALIENTO_MOTOS = ("aliento", "caidas_moto", "puertas_pasajeros")
+# Cansarse al correr, caerse de la moto, las puertas de los pasajeros y los eléctricos (aliento_motos.json): aliento.py, motos.py,
+# pasajeros.py y vehiculos_electricos.py
+SECCIONES_ALIENTO_MOTOS = ("aliento", "caidas_moto", "puertas_pasajeros", "vehiculos_electricos")
 # Las ayudas de accesibilidad de la 1.8.3 (accesibilidad.json, accesibilidad.py): los números y las frases de la velocidad del
 # juego, el tiempo de más y los minijuegos de reflejos, y los perfiles de ayudas del asistente del primer arranque
 SECCIONES_ACCESIBILIDAD = ("accesibilidad", "perfiles_ayudas", "orientacion", "exploracion", "bordes", "volante", "copiloto", "amenazas", "mira")

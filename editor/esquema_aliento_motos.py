@@ -2,7 +2,7 @@
 data/datos/aliento_motos.json; juego/aliento.py, juego/motos.py y juego/pasajeros.py): sus números y sus frases. Añade
 además a la ficha de los vehículos las marcas «de dos ruedas» y «de campo»."""
 from juego.i18n import tr
-from juego import aliento, motos, pasajeros
+from juego import aliento, motos, pasajeros, vehiculos_electricos
 
 
 def c(k, e, t="texto", ayuda="", **kw):
@@ -77,6 +77,24 @@ _NUM_PUERTAS = {
     "pasajeros_autobus": (tr("Viajeros que bajan o suben en cada parada del autobús"), _G_PUE, "", 1, 20),
 }
 _ENTEROS = ("maximo", "maximo_dos_ruedas", "pasajeros_autobus")
+_G_ELE = tr("Los eléctricos")
+_NUM_ELECTRICOS = {
+    "precio_kwh": (tr("Precio del kilovatio hora en los puntos de carga"), _G_ELE, tr("En euros. Una gasolinera puede poner el suyo, con precio_kwh en el mapa."), 0, 100),
+    "puerta_cierra": (tr("Segundos entre el último viajero y el cierre de la puerta"), _G_PUE, tr("En las paradas del autobús."), 0, 10),
+    "puerta_subir": (tr("Segundos que la puerta del autobús está abierta cuando subes o bajas tú"), _G_PUE, "", 0.1, 10),
+}
+_FRASES_ELECTRICOS = {
+    "frases_sin_bateria": (tr("Te quedas sin batería"), ""), "frases_casi": (tr("Casi no queda batería"), ""), "frases_reserva": (tr("En reserva"), ""),
+    "frases_no_arranca": (tr("No arranca sin batería"), ""), "frases_bidon": (tr("Un bidón no le sirve"), "{vehiculo}"),
+    "frases_asistencia": (tr("La asistencia la carga"), "{kwh}"), "frases_carga_casa": (tr("Varios cargados en casa"), "{n}"),
+    "frases_carga_casa_uno": (tr("Uno cargado en casa"), "{vehiculo}"),
+}
+_LISTAS_ELECTRICOS = {
+    "modelos_nuevos": (tr("Eléctricos que solo salen por la calle con su opción"), tr("Identificadores, uno por línea: Opciones, Los vehículos eléctricos también por la calle.")),
+    "sonido_puerta_abrir": (tr("Sonido de la puerta del autobús al abrirse"), tr("El nombre de un sonido del juego o de un mod.")),
+    "sonido_puerta_cerrar": (tr("Sonido de la puerta del autobús al cerrarse"), tr("El nombre de un sonido del juego o de un mod.")),
+    "sonido_carga": (tr("Sonido de la carga de la batería"), tr("El nombre de un sonido del juego o de un mod.")),
+}
 
 
 def _campos(aj, numeros, frases=None, listas=None):
@@ -105,14 +123,20 @@ ESQUEMAS = {
     "ajuste_puertas_pasajeros": {"titulo": tr("Las puertas de los pasajeros: números"),
                                  "resumen": lambda d: tr('Una puerta cada {a} segundos').format(a=d.get("retraso_entre", 0.55)),
                                  "campos": _campos(pasajeros.AJ, _NUM_PUERTAS)},
+    "ajuste_vehiculos_electricos": {"titulo": tr("Los eléctricos y la puerta del autobús: números, frases y sonidos"),
+                                    "resumen": lambda d: tr('El kilovatio hora a {a}').format(a=d.get("precio_kwh", 0.45)),
+                                    "campos": _campos(vehiculos_electricos.AJ, _NUM_ELECTRICOS, _FRASES_ELECTRICOS, _LISTAS_ELECTRICOS)},
 }
 SECCIONES = [("aliento", tr("Cansarse al correr: números y frases"), "ajuste_aliento"),
              ("caidas_moto", tr("Caerse de la moto y el casco: números y frases"), "ajuste_caidas_moto"),
-             ("puertas_pasajeros", tr("Las puertas de los pasajeros: números"), "ajuste_puertas_pasajeros")]
+             ("puertas_pasajeros", tr("Las puertas de los pasajeros: números"), "ajuste_puertas_pasajeros"),
+             ("vehiculos_electricos", tr("Los eléctricos y la puerta del autobús: números, frases y sonidos"), "ajuste_vehiculos_electricos")]
 
 _CAMPOS_VEHICULO = [
     c("dos_ruedas", tr("Es de dos ruedas, como una moto"), "si_no", tr("Sin puerta ni cinturón; si te caes al chocar, sales despedido. Las motos con motor de moto, custom, eléctrico o de bici ya lo son.")),
     c("campo", tr("Va igual por tierra, hierba y arena"), "si_no", tr("Como la trail o un todoterreno: fuera del asfalto no se frena.")),
+    c("electrico", tr("Es eléctrico: lleva batería en vez de depósito"), "si_no", tr("Con el combustible activado, se carga en los puntos de carga de las gasolineras, "
+      "pagando el kilovatio hora, o en el garaje de casa, y no admite bidones de gasolina. Su depósito son los kilovatios hora de la batería.")),
 ]
 
 

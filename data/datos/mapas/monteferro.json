@@ -8,13 +8,13 @@
   "calles": ["Carretera de Villaseca", "Calle de la Fundición", "Calle del Sindicato", "Calle de la Estación", "Calle del Penal", "Carretera de Fuentefría"],
   "barrios": [
     {"id": "mf_fundicion", "nombre": "La Fundición", "i": [0, 2], "j": [0, 2], "ambiente": "amb_industrial", "vehiculos": ["camion", "furgoneta", "pickup", "utilitario", "grua"], "descripcion": "Monteferro, la ciudad minera de la sierra. La Fundición es su barrio obrero: chimeneas, hollín y sirenas de cambio de turno."},
-    {"id": "mf_alto", "nombre": "Barrio Alto", "i": [3, 5], "j": [0, 2], "ambiente": "amb_ciudad", "vehiculos": ["sedan", "utilitario", "todoterreno", "taxi", "autobus"], "descripcion": "El centro de Monteferro: el banco, el hospital y las oficinas de la compañía minera."},
+    {"id": "mf_alto", "nombre": "Barrio Alto", "i": [3, 5], "j": [0, 2], "ambiente": "amb_ciudad", "vehiculos": ["sedan", "utilitario", "todoterreno", "taxi", "autobus", "taxi_electrico", "autobus_electrico"], "descripcion": "El centro de Monteferro: el banco, el hospital y las oficinas de la compañía minera."},
     {"id": "mf_penal", "nombre": "El Penal", "i": [0, 2], "j": [3, 4], "ambiente": "amb_montana", "vehiculos": ["furgoneta", "utilitario", "pickup", "patrulla"], "descripcion": "El barrio que creció alrededor de la prisión de Monteferro, donde pasaste tres años."},
     {"id": "mf_ladera", "nombre": "La Ladera", "i": [3, 5], "j": [3, 4], "ambiente": "amb_montana", "vehiculos": ["todoterreno", "pickup", "quad", "caravana", "bici", "trail"], "descripcion": "Casas colgadas de la montaña, el parador y el helipuerto."}
   ],
   "bloques": {"5,4": "plaza", "5,0": "hierba"},
   "lugares": [
-    {"id": "mf_estacion", "cajero": true, "nombre": "Estación de autobuses de Monteferro", "tipo": "estacion", "bloque": [3, 2], "lado": "S", "pos": 36, "precio": 30, "vehiculo": "autobus", "desc": "La estación de la sierra."},
+    {"id": "mf_estacion", "cajero": true, "nombre": "Estación de autobuses de Monteferro", "tipo": "estacion", "bloque": [3, 2], "lado": "S", "pos": 36, "precio": 30, "vehiculo": "autobus", "desc": "La estación de la sierra.", "vehiculos_oficio": ["autobus_electrico"]},
     {"id": "mf_salida_sur", "nombre": "Salida sur, carretera de Villaseca", "tipo": "salida", "bloque": [2, 0], "lado": "S", "pos": 36, "a_mapa": "villaseca", "a_lugar": "vs_salida_norte", "km": 30, "horas": 0.7, "desc": "La carretera de montaña que baja a Villaseca."},
     {"id": "mf_salida_norte", "nombre": "Salida norte, carretera de Fuentefría", "tipo": "salida", "bloque": [3, 4], "lado": "N", "pos": 36, "a_mapa": "fuentefria", "a_lugar": "ff_salida", "km": 14, "horas": 0.4, "desc": "La carretera que sube al pueblo de Fuentefría."},
     {"id": "mf_helipuerto", "nombre": "Helipuerto de Monteferro", "tipo": "helipuerto", "bloque": [5, 4], "xy": [36, 36], "vehiculo": "helicoptero", "precio": 150, "desc": ""},
@@ -37,7 +37,7 @@
     {"id": "mf_concesionario", "nombre": "Motor Sierra", "tipo": "concesionario", "bloque": [5, 1], "lado": "S", "pos": 36, "modelos": ["todoterreno", "pickup", "monster", "buggy", "quad", "trail", "caravana", "bici"], "desc": "Especialistas en vehículos de montaña."},
     {"id": "mf_cine", "nombre": "Cine Minero", "tipo": "cine", "bloque": [1, 3], "lado": "S", "pos": 36, "desc": "Un cine de barrio con sesión doble."},
     {"id": "mf_parador", "cajero": true, "nombre": "Parador de Monteferro", "tipo": "hotel", "bloque": [4, 3], "lado": "N", "pos": 36, "precio_noche": 80, "desc": "Un antiguo convento convertido en hotel."},
-    {"id": "mf_taxi", "nombre": "Parada de taxis de Monteferro", "tipo": "taxi", "bloque": [3, 2], "lado": "N", "pos": 36, "vehiculo": "taxi", "desc": "La parada de taxis de la sierra."},
+    {"id": "mf_taxi", "nombre": "Parada de taxis de Monteferro", "tipo": "taxi", "bloque": [3, 2], "lado": "N", "pos": 36, "vehiculo": "taxi", "desc": "La parada de taxis de la sierra.", "vehiculos_oficio": ["taxi_electrico"]},
     {"id": "mf_loteria", "nombre": "Lotería La Veta de Oro", "tipo": "loteria", "bloque": [1, 0], "lado": "N", "pos": 36, "desc": "Administración de lotería."},
     {"id": "mf_ropa", "nombre": "Confecciones La Sierra", "tipo": "ropa", "bloque": [2, 2], "lado": "S", "pos": 36, "desc": "Ropa de abrigo y monos de trabajo."},
     {"id": "mf_meson", "nombre": "Mesón del Minero", "tipo": "comida", "carta": "meson", "bloque": [3, 0], "lado": "N", "pos": 36, "desc": "Cocido de montaña en raciones para tres."},

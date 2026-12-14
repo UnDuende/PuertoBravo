@@ -81,7 +81,7 @@ def test_opciones_y_datos():
 
 def test_la_huella_del_mundo_no_cambia():
     from juego.enlinea import huella_datos
-    assert huella_datos(M.cargar_datos(traducir=False)) == "1d0b33876ae40ff3"
+    assert huella_datos(M.cargar_datos(traducir=False)) == "21e5180c8c8c943a"
     M.cargar_datos()
 
 

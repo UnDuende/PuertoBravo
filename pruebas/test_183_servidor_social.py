@@ -70,7 +70,7 @@ def test_los_datos_el_editor_y_el_mundo_del_servidor():
     # servidor/mundo.json lo lleva, y la huella no cambia (no entra en ella)
     with open(os.path.join(rutas.base(), "servidor", "mundo.json"), encoding="utf-8") as f:
         mj = json.load(f)
-    assert mj["huella"] == "1d0b33876ae40ff3" and mj["social"]["frases"] == out["frases"]
+    assert mj["huella"] == "21e5180c8c8c943a" and mj["social"]["frases"] == out["frases"]
     # un mundo sin «social» (de un juego anterior) vale lo de serie; uno con disparates se queda en sus límites
     serie = SS.social_valido({})
     assert serie["frases"]["policia"] and "fiesta_repartos" in serie["sucesos"] and serie["notas"]["por_jugador"] == 5

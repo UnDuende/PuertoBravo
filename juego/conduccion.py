@@ -8,6 +8,7 @@ import pygame
 from . import gente as G
 from . import mundo as M
 from . import piloto_vehiculos
+from . import vehiculos_electricos as EL
 from .entidades import Persona, Vehiculo
 
 
@@ -125,7 +126,7 @@ class Conduccion:
             return self.decir(tr("Motor apagado."), True)
         if self.gasta(v) and self.litros(v) <= 0:
             self.son("motor_seco", cat="interfaz")
-            return self.decir(tr("No arranca: no queda combustible."), True)
+            return self.decir(EL.frase("frases_no_arranca") if EL.electrico(v.modelo) else tr("No arranca: no queda combustible."), True)
         if getattr(v, "arranque_hasta", None) is not None:
             return self.decir(tr("Ya lo estás arrancando: un momento."), True)
         estado = v.salud / max(1.0, v.salud_max)
@@ -402,6 +403,8 @@ class Conduccion:
         from .motos import dos_ruedas
         motor = modelo.get("motor", "")
         kw = {"xy": xy} if xy else {}
+        if self.pas_puerta_autobus(modelo, xy):                 # la puerta neumática de los autobuses (pasajeros.py, issue 169)
+            return None
         if dos_ruedas(modelo):
             return self.son("levantarse", vol=0.7, tono=1.25 if motor == "motor_bici" else 0.9, **kw)
         if modelo.get("barco"):

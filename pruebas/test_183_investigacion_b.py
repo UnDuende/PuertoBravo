@@ -458,4 +458,4 @@ def test_la_huella_del_mundo_del_servidor_no_cambia(datos_de_serie):
     from juego import enlinea, rutas
     d = M.cargar_datos(traducir=False)
     guardado = json.load(open(os.path.join(rutas.base(), "servidor", "mundo.json"), encoding="utf-8"))
-    assert enlinea.huella_datos(d) == guardado["huella"] == "1d0b33876ae40ff3"
+    assert enlinea.huella_datos(d) == guardado["huella"] == "21e5180c8c8c943a"

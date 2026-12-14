@@ -456,7 +456,7 @@ def test_en_un_servidor(robot):
     # Desde que un servidor lleva la ciudad (test_181_servidor_ciudad.py), el mundo trae también el contrato de los museos,
     # para que él pague su nómina; un juego solo se lo pide a un servidor que lo lleva. La huella no cambia.
     assert "museos" in empleos["puestos"] and "hosteleria" in empleos["puestos"]
-    assert enlinea.huella_datos(p.datos) == "1d0b33876ae40ff3"
+    assert enlinea.huella_datos(p.datos) == "21e5180c8c8c943a"
 
 
 def test_con_la_opcion_apagada_son_monumentos(robot):

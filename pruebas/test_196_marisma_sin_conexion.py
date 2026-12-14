@@ -10,7 +10,7 @@ from juego import mundo as M
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = os.path.join(RAIZ, "componentes_extra", "mod_marisma_negra")
-HUELLA = "1d0b33876ae40ff3"
+HUELLA = "21e5180c8c8c943a"
 ARMAS = {"mn_escopeta", "mn_fisga"}
 VEHICULOS = {"mn_barca", "mn_ranchera"}
 

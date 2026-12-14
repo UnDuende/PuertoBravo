@@ -20,6 +20,7 @@ import random
 import pygame
 
 from . import carretera as C, carretera_a_pie as PIE, combustible, menus_contrabando, mundo as M, tiempo_real, ventanillas as VE
+from . import vehiculos_electricos as EL
 from .carretera import AJ
 from .formato import euros
 from .i18n import tr
@@ -857,6 +858,11 @@ def menu_parada(viaje, q):
     def repostar():
         if not p.gasta(v):
             return tr("Tu vehículo no gasta combustible: con el combustible quitado en Opciones, no hace falta.")
+        if EL.electrico(v.modelo):                               # un eléctrico, en el punto de carga del área (vehiculos_electricos.py)
+            n = p.repostar(v, None, precio=EL.precio_kwh())
+            if not n:
+                return tr("La batería ya está llena.") if p.litros(v) > 0 else ""
+            return tr('Cargas {kwh} kilovatios hora en el punto de carga del área: {euros}.').format(kwh=int(round(n)), euros=euros(int(round(n * EL.precio_kwh()))))
         n = p.repostar(v, None, precio=AJ("precio_gasoleo"))
         if not n:
             return tr("El depósito ya está lleno.") if p.litros(v) > 0 else ""
@@ -877,7 +883,7 @@ def menu_parada(viaje, q):
                 Opcion(tr("Un café: {e}").format(e=euros(AJ.entero("cafe_precio"))), lambda: hecho(cafe()), ayuda=tr("En la máquina del área."))]
     elif q["tipo"] == "gasolinera":
         ops += [Opcion(tr("Llenar el depósito de gasóleo profesional, a {p} el litro").format(p=AJ("precio_gasoleo")), lambda: hecho(repostar()),
-                       ayuda=tr("Más barato que en las gasolineras de la ciudad.")),
+                       ayuda=tr("Más barato que en las gasolineras de la ciudad. Si vas en un eléctrico, le cargas la batería en el punto de carga del área.")),
                 Opcion(tr("Un café: {e}").format(e=euros(AJ.entero("cafe_precio"))), lambda: hecho(cafe()), ayuda=tr("En la barra.")),
                 Opcion(tr("Comer: {e}").format(e=euros(AJ.entero("comida_precio"))), lambda: hecho(comer()), ayuda=tr("El menú de los camioneros."))]
     elif q["tipo"] == "bascula":

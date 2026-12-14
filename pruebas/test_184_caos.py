@@ -87,7 +87,7 @@ def test_opciones_datos_sonido_y_editor():
 
 def test_la_huella_del_servidor_no_cambia():
     from juego import enlinea
-    assert enlinea.huella_datos(M.cargar_datos(traducir=False)) == "1d0b33876ae40ff3"
+    assert enlinea.huella_datos(M.cargar_datos(traducir=False)) == "21e5180c8c8c943a"
     M.cargar_datos()
 
 

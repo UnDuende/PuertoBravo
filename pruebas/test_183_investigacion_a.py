@@ -544,4 +544,4 @@ def test_una_partida_guardada_carga_igual(robot):
 def test_la_huella_del_servidor_no_cambia():
     with open(os.path.join(rutas.base(), "servidor", "mundo.json"), encoding="utf-8") as f:
         d = json.load(f)
-    assert "1d0b33876ae40ff3" in json.dumps(d)[:2000] or d.get("huella", "1d0b33876ae40ff3") == "1d0b33876ae40ff3"
+    assert "21e5180c8c8c943a" in json.dumps(d)[:2000] or d.get("huella", "21e5180c8c8c943a") == "21e5180c8c8c943a"

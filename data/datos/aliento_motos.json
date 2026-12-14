@@ -91,5 +91,35 @@
       "maximo_dos_ruedas": 1,
       "pasajeros_autobus": 3
     }
+  ],
+  "vehiculos_electricos": [
+    {
+      "id": "general",
+      "precio_kwh": 0.45,
+      "puerta_cierra": 1.0,
+      "puerta_subir": 1.6,
+      "modelos_nuevos": ["taxi_electrico", "coche_electrico", "autobus_electrico"],
+      "sonido_puerta_abrir": ["puertas_abrir"],
+      "sonido_puerta_cerrar": ["puertas_cerrar"],
+      "sonido_carga": ["repostar"],
+      "frases_sin_bateria": [
+        "Te has quedado sin batería. El motor eléctrico se apaga. Con el móvil, en Servicios, puedes llamar a la asistencia en carretera."
+      ],
+      "frases_casi": ["Casi no queda batería. Cárgala ya."],
+      "frases_reserva": ["Queda poca batería."],
+      "frases_no_arranca": ["No arranca: la batería está vacía."],
+      "frases_bidon": [
+        "{vehiculo} no lleva gasolina, sino batería: se carga en el punto de carga de una gasolinera, o en el garaje de tu casa mientras duermes."
+      ],
+      "frases_asistencia": [
+        "En media hora llega la asistencia con una batería portátil y le carga {kwh} kilovatios hora."
+      ],
+      "frases_carga_casa": [
+        "En el garaje, {n} vehículos eléctricos se han cargado del todo."
+      ],
+      "frases_carga_casa_uno": [
+        "En el garaje, {vehiculo} se ha cargado del todo."
+      ]
+    }
   ]
 }
