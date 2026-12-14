@@ -1541,6 +1541,9 @@
 "juego/actualizador.py",
 "juego/actualizador.py",
 "juego/actualizador.py",
+"juego/aspecto_gente.py",
+"juego/aspecto_gente.py",
+"juego/aspecto_gente.py",
 "juego/capo.py",
 "juego/ceder.py",
 "juego/combate.py",
@@ -16402,6 +16405,9 @@
 "Barbas y afeitados": [
 "editor/esquema_vida_protagonista.py"
 ],
+"Barbas y bigotes": [
+"editor/esquema_aspecto_gente.py"
+],
 "Barbería clásica junto a la sastrería, con sillones de cuero.": [
 "data/datos/vida_protagonista.json"
 ],
@@ -21408,6 +21414,12 @@
 "Caracteres o estilos que más la ponen": [
 "editor/esquema_mudanza.py"
 ],
+"Caras": [
+"editor/esquema_aspecto_gente.py"
+],
+"Caras de bebé": [
+"editor/esquema_aspecto_gente.py"
+],
 "Carcajadas que suben, se contagian y se apagan: una comedia.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -25550,6 +25562,12 @@
 "Colores de los vehículos, para la radio": [
 "editor/esquema_policia.py"
 ],
+"Colores de pelo": [
+"editor/esquema_aspecto_gente.py"
+],
+"Colores del pelo de los mayores": [
+"editor/esquema_aspecto_gente.py"
+],
 "Colores fuertes, café solo y conversaciones que acaban a las tres de la mañana.": [
 "data/datos/vida_protagonista.json"
 ],
@@ -26389,6 +26407,9 @@
 "Completar un servicio de ese trabajo": [
 "editor/esquema.py"
 ],
+"Complexiones": [
+"editor/esquema_aspecto_gente.py"
+],
 "Componentes para instalar o actualizar: {n}": [
 "juego/menus_componentes.py"
 ],
@@ -27182,6 +27203,9 @@
 ],
 "Con algo en la mano que no sean los puños. Rompes lo que puedas y te vas: salta la alarma, te busca la policía, el local te recuerda y sus acciones caen.": [
 "juego/menus_imperio.py"
+],
+"Con algo que se les nota: {n} de cada cien": [
+"editor/esquema_aspecto_gente.py"
 ],
 "Con alguien a su lado todo el día, {n} vuelve a estar tranquil{o}.": [
 "juego/ninera.py",
@@ -29290,6 +29314,9 @@
 ],
 "Con poco a poco, que es lo de serie, si pasan más de {g} días sin hacer nada bueno por los vecinos (trabajar honradamente, ayudar, donar, el voluntariado...), cada medianoche el prestigio baja un poco: {b} puntos, y algo más de lo que pase de 100. Se avisa la primera vez, y cualquier buena obra lo para. Nunca baja de {s} por olvido. A ritmo normal baja {bn} puntos cada medianoche, y deprisa, {br}. Con no, el prestigio solo baja por lo que haces, como siempre. También en línea.": [
 "juego/prestigio_vivo.py"
+],
+"Con poco pelo": [
+"editor/esquema_aspecto_gente.py"
 ],
 "Con poco se puede ser feliz, te lo digo yo.": [
 "juego/respuestas_datos1.py"
@@ -35379,6 +35406,7 @@
 "Cuántos": [
 "editor/esquema.py",
 "editor/esquema_ambito.py",
+"editor/esquema_aspecto_gente.py",
 "editor/esquema_crimen_memoria.py"
 ],
 "Cuántos a la vez como mucho": [
@@ -35810,6 +35838,13 @@
 "editor/esquema_vida_honrada.py",
 "editor/esquema_vida_honrada.py"
 ],
+"Cómo es la gente: números, palabras y frases": [
+"editor/esquema_aspecto_gente.py",
+"editor/esquema_aspecto_gente.py"
+],
+"Cómo es la gente: su aspecto": [
+"juego/aspecto_gente.py"
+],
 "Cómo es la policía de aquí": [
 "editor/esquema.py"
 ],
@@ -35826,6 +35861,9 @@
 "Cómo es, cuando ya se sabe": [
 "editor/esquema_vida_honrada.py"
 ],
+"Cómo es, escrito a mano": [
+"editor/esquema_aspecto_gente.py"
+],
 "Cómo es, lo que no soporta y lo que te falta para dar el siguiente paso.": [
 "juego/esquiva.py"
 ],
@@ -35834,6 +35872,13 @@
 ],
 "Cómo es, para reconocerle": [
 "editor/esquema_policia.py"
+],
+"Cómo es: ": [
+"juego/menus_adultos.py",
+"juego/menus_familia.py"
+],
+"Cómo es: si es hombre o mujer, su estatura, su complexión, su pelo, sus ojos, su cara y algo que se le nota. Siempre es igual para la misma persona. En Opciones se elige completo, breve o nada.": [
+"juego/aspecto_gente.py"
 ],
 "Cómo está el agua de cada zona, lo que has sacado de cada una y lo que llevas en la bolsa de basura.": [
 "juego/menus_movil.py"
@@ -44261,6 +44306,9 @@
 "Déjala vacía para quitarla. Lo que escribas no se anota en el registro del juego.": [
 "juego/marcadores.py"
 ],
+"Déjalo así: solo se usa el primero.": [
+"editor/esquema_aspecto_gente.py"
+],
 "Déjalo en general: solo se usa el primero.": [
 "editor/esquema.py",
 "editor/esquema.py",
@@ -46010,6 +46058,12 @@
 "editor/esquema_evolucion.py",
 "editor/esquema_vida_protagonista.py"
 ],
+"Edad a la que a algunos hombres se les cae el pelo": [
+"editor/esquema_aspecto_gente.py"
+],
+"Edad a la que empiezan las canas": [
+"editor/esquema_aspecto_gente.py"
+],
 "Edad al empezar": [
 "editor/esquema_mente_vida.py"
 ],
@@ -46024,6 +46078,9 @@
 ],
 "Edad de la primera frase de la madurez": [
 "editor/esquema_mente_vida.py"
+],
+"Edad del pelo blanco o gris": [
+"editor/esquema_aspecto_gente.py"
 ],
 "Edad desde la que lo pregunta": [
 "editor/esquema_familia.py"
@@ -52316,6 +52373,9 @@
 ],
 "El pedido tarda, como poco, estos minutos del juego": [
 "editor/esquema.py"
+],
+"El pelo de un bebé": [
+"editor/esquema_aspecto_gente.py"
 ],
 "El pelo y la barba crecen con los días. Los tatuajes se quedan, salvo con láser.": [
 "juego/menus_vida_prot.py"
@@ -58827,6 +58887,9 @@
 "editor/esquema_ocio_mesa.py",
 "editor/esquema_reparto.py"
 ],
+"En masculino: el pelo rubio.": [
+"editor/esquema_aspecto_gente.py"
+],
 "En media hora la entrada está libre, y sin una mala palabra.": [
 "data/datos/evolucion.json"
 ],
@@ -65202,6 +65265,12 @@
 "Estas teclas valen en el viaje por carretera y no se cambian.": [
 "juego/ayuda_teclas.py"
 ],
+"Estaturas": [
+"editor/esquema_aspecto_gente.py"
+],
+"Estaturas de un niño": [
+"editor/esquema_aspecto_gente.py"
+],
 "Este": [
 "editor/esquema_carretera.py",
 "editor/esquema_vehiculos.py"
@@ -68553,6 +68622,9 @@
 "Fijarle como objetivo": [
 "juego/menus_enlinea.py"
 ],
+"Fijarte en cómo es": [
+"juego/menus_charla.py"
+],
 "Fila {y}, {p}: {c}.": [
 "juego/menus_constructor.py"
 ],
@@ -69464,6 +69536,7 @@
 "editor/esquema_agenda_ayudas.py",
 "editor/esquema_alcaldia.py",
 "editor/esquema_aliento_motos.py",
+"editor/esquema_aspecto_gente.py",
 "editor/esquema_banda_propia.py",
 "editor/esquema_caos.py",
 "editor/esquema_carretera.py",
@@ -76003,6 +76076,9 @@
 "Hijos como mucho": [
 "editor/esquema_familia.py"
 ],
+"Hijos de cada cien que sacan los ojos, y otros tantos el pelo, de su otra madre o su otro padre": [
+"editor/esquema_aspecto_gente.py"
+],
 "Hilo con el que cae el títere": [
 "editor/esquema_alcaldia.py"
 ],
@@ -76171,6 +76247,12 @@
 ],
 "Hombre: módulo de hombres": [
 "editor/esquema_justicia.py"
+],
+"Hombres adultos de cada cien con barba o bigote": [
+"editor/esquema_aspecto_gente.py"
+],
+"Hombres de cada cien con poco pelo desde esa edad": [
+"editor/esquema_aspecto_gente.py"
 ],
 "Honorarios del abogado, por ciento de lo que cobra en un juicio": [
 "editor/esquema_foro_183.py"
@@ -78241,6 +78323,23 @@
 "editor/esquema_vuelo.py",
 "editor/esquema_vuelo.py"
 ],
+"Huecos: {altura_nino}, {pelo}, {ojos}, {cara}, {rasgo}.": [
+"editor/esquema_aspecto_gente.py"
+],
+"Huecos: {altura}, {complexion}, {pelo}, {ojos}, {cara}, {rasgo}.": [
+"editor/esquema_aspecto_gente.py",
+"editor/esquema_aspecto_gente.py"
+],
+"Huecos: {altura}, {pelo}.": [
+"editor/esquema_aspecto_gente.py"
+],
+"Huecos: {color}.": [
+"editor/esquema_aspecto_gente.py",
+"editor/esquema_aspecto_gente.py",
+"editor/esquema_aspecto_gente.py",
+"editor/esquema_aspecto_gente.py",
+"editor/esquema_aspecto_gente.py"
+],
 "Huecos: {dias}.": [
 "editor/esquema_iglesias.py"
 ],
@@ -78279,10 +78378,15 @@
 "editor/esquema_inquilinos.py"
 ],
 "Huecos: {n}.": [
+"editor/esquema_aspecto_gente.py",
+"editor/esquema_aspecto_gente.py",
 "editor/esquema_vida_protagonista.py"
 ],
 "Huecos: {pareja}, {hijo1}, {hijo2}, {destino}, {lugar}, {localidad}, {nombre}, {perro}; {p:él|ella} cambia con la otra persona y {h:él|ella} con el primer hijo; [o|a], con tu protagonista.": [
 "editor/esquema_suenos_noche.py"
+],
+"Huecos: {pelo}, {ojos}, {cara}.": [
+"editor/esquema_aspecto_gente.py"
 ],
 "Huecos: {quien}, {Quien}, {h:él|ella}.": [
 "editor/esquema_esquiva.py",
@@ -78620,6 +78724,7 @@
 "editor/esquema_alcaldia.py",
 "editor/esquema_aliento_motos.py",
 "editor/esquema_almacenes.py",
+"editor/esquema_aspecto_gente.py",
 "editor/esquema_banda_propia.py",
 "editor/esquema_banda_propia.py",
 "editor/esquema_banda_propia.py",
@@ -84605,6 +84710,12 @@
 ],
 "La descarga terminó, pero el archivo ha desaparecido o no se deja leer: casi siempre es el antivirus, que lo ha apartado. Añade la carpeta del juego a sus excepciones y vuelve a intentarlo. ": [
 "juego/actualizador.py"
+],
+"La descripción breve": [
+"editor/esquema_aspecto_gente.py"
+],
+"La descripción completa de un adulto": [
+"editor/esquema_aspecto_gente.py"
 ],
 "La descripción completa, el código fuente y todas las versiones.": [
 "juego/menus_juego.py"
@@ -100785,6 +100896,12 @@
 ],
 "Lo que se le dice a cada jugador nada más entrar.": [
 "servidor/opciones.py"
+],
+"Lo que se le nota a cualquiera": [
+"editor/esquema_aspecto_gente.py"
+],
+"Lo que se le nota a un niño": [
+"editor/esquema_aspecto_gente.py"
 ],
 "Lo que se le ofrece al inspector": [
 "editor/esquema_evolucion.py"
@@ -120529,6 +120646,9 @@
 "Ojo: {pez} está en veda esta estación.": [
 "juego/pesca_mas.py"
 ],
+"Ojos": [
+"editor/esquema_aspecto_gente.py"
+],
 "Ojos ahumados y labios oscuros": [
 "data/datos/vida_protagonista.json",
 "data/datos/vida_protagonista.json"
@@ -122322,6 +122442,9 @@
 "Palabra de Kinnane": [
 "data/mods/new_calder.json"
 ],
+"Palabras": [
+"editor/esquema_aspecto_gente.py"
+],
 "Palabras de la pregunta que tienen que salir, como poco": [
 "editor/esquema_evolucion.py"
 ],
@@ -123305,6 +123428,9 @@
 ],
 "Para quien no los tiene, se sortean con estos pesos para cada partida.": [
 "editor/esquema_noches.py"
+],
+"Para quien no ve: en la ficha de cada persona de tu vida social (también tu pareja), al hablar con alguien en la calle, en los perfiles de Brava Cita y en la ficha de tus hijos hay una opción que dice cómo es. Con completo, que es lo de serie, si es hombre o mujer, la estatura, la complexión, el pelo, los ojos, la cara y algo que se le nota, como unas pecas o unas gafas; tus hijos, a su edad, y a veces con los ojos o el pelo de su otra madre o su otro padre. Con breve, solo si es hombre o mujer, la estatura y el pelo. Con no, no sale. Cada persona tiene siempre el mismo aspecto, y el pelo encanece con los años.": [
+"juego/aspecto_gente.py"
 ],
 "Para quien oye por un solo oído o usa un solo auricular. Se pierde la sensación de izquierda y derecha: oriéntate con el radar, el escáner y el GPS hablado.": [
 "juego/menus_opciones.py"
@@ -125779,6 +125905,12 @@
 "Peinado de toda la vida, con su raya al lado.": [
 "data/datos/vida_protagonista.json"
 ],
+"Peinados de las mujeres": [
+"editor/esquema_aspecto_gente.py"
+],
+"Peinados de los hombres": [
+"editor/esquema_aspecto_gente.py"
+],
 "Peldaños que suben y bajan de planta.": [
 "data/datos/constructor.json"
 ],
@@ -125919,6 +126051,9 @@
 ],
 "Pell. El concejal que sale en el periódico cortando cintas. Así que los Varrone y Pell tienen cuentas juntas en el mismo banco.": [
 "data/mods/new_calder.json"
+],
+"Pelo con canas": [
+"editor/esquema_aspecto_gente.py"
 ],
 "Pelota de goma": [
 "juego/catalogo_sonidos.py"
@@ -126374,6 +126509,15 @@
 ],
 "Personas atrapadas": [
 "editor/esquema_vida_civica.py"
+],
+"Personas de cada cien con algo que se les nota": [
+"editor/esquema_aspecto_gente.py"
+],
+"Personas de cada cien con canas desde esa edad": [
+"editor/esquema_aspecto_gente.py"
+],
+"Personas de cada cien con el pelo blanco o gris desde esa edad": [
+"editor/esquema_aspecto_gente.py"
 ],
 "Personas e inteligencia artificial": [
 "juego/menus_charla.py",
@@ -128854,6 +128998,7 @@
 ],
 "Por ciento, de 0 a 100.": [
 "editor/esquema_almacenes.py",
+"editor/esquema_aspecto_gente.py",
 "editor/esquema_caos.py",
 "editor/esquema_carretera.py",
 "editor/esquema_esquiva.py",
@@ -141840,6 +141985,9 @@
 "juego/caos.py",
 "data/datos/caos.json"
 ],
+"Saca el pelo de su otra madre o su otro padre": [
+"editor/esquema_aspecto_gente.py"
+],
 "Saca la medalla de oro en todos los retos de las escuelas de vuelo y de navegación.": [
 "juego/extras2.py"
 ],
@@ -141848,6 +141996,9 @@
 ],
 "Saca la ranchera cargada del patio de la Comisaría del Centro.": [
 "data/mods/bahia_del_ocaso.json"
+],
+"Saca los ojos de su otra madre o su otro padre": [
+"editor/esquema_aspecto_gente.py"
 ],
 "Saca todo lo que guardan los pecios del fondo del mar.": [
 "juego/extras2.py"
@@ -153112,6 +153263,9 @@
 "editor/esquema_social_foro.py",
 "editor/esquema_social_foro.py"
 ],
+"Su aspecto para quien no ve: hombre o mujer, estatura, pelo, ojos, cara y lo que se le nota. La primera frase es la descripción breve. Vacío, el juego le da uno, siempre el mismo.": [
+"editor/esquema_aspecto_gente.py"
+],
 "Su barba": [
 "editor/esquema_social_foro.py"
 ],
@@ -161315,6 +161469,10 @@
 "Tiene dudas": [
 "editor/esquema_esquiva.py"
 ],
+"Tiene el pelo de {n}.": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
 "Tiene enemigos": [
 "editor/esquema.py"
 ],
@@ -161338,6 +161496,10 @@
 ],
 "Tiene lanchas para perseguirte si huyes por mar": [
 "editor/esquema.py"
+],
+"Tiene los ojos de {n}.": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
 ],
 "Tiene mesas y máquinas de casino": [
 "editor/esquema.py"
@@ -168090,7 +168252,8 @@
 "data/datos/noches.json"
 ],
 "Un bebé": [
-"juego/menus_familia.py"
+"juego/menus_familia.py",
+"editor/esquema_aspecto_gente.py"
 ],
 "Un beso de buenos días que se alarga. Después hay que correr para no llegar tarde.": [
 "data/datos/noches.json"
@@ -168376,6 +168539,9 @@
 "Un chaval te tira de la manga: «A ese le he visto {donde}». Te lo apuntas: ahora la zona es de unos {radio} metros. El GPS te lleva.": [
 "juego/recompensas.py",
 "data/datos/vida.json"
+],
+"Un chico o una chica de trece a diecisiete años": [
+"editor/esquema_aspecto_gente.py"
 ],
 "Un chirrido al arrancar": [
 "data/datos/talleres.json"
@@ -169554,11 +169720,26 @@
 "juego/calle.py",
 "editor/esquema_policia.py"
 ],
+"Un hombre alto y de hombros anchos, con el pelo negro muy corto. Tiene la nariz algo torcida de sus años de boxeo, los ojos marrones y tranquilos, barba de tres días y unas manos enormes.": [
+"data/datos/adultos.json"
+],
+"Un hombre alto y delgado, con el pelo negro, corto y peinado hacia atrás. Tiene los ojos grises y fríos, los pómulos muy marcados, la piel muy clara, la cara siempre afeitada y un anillo antiguo de plata en la mano derecha.": [
+"data/datos/vida_cotidiana.json"
+],
+"Un hombre alto y delgado, con el pelo negro, ondulado y peinado hacia atrás. Tiene los ojos negros, un bigote bien cuidado, la cara alargada y unas manos finas, con alguna quemadura pequeña de la cocina.": [
+"data/datos/adultos.json"
+],
+"Un hombre alto y desgarbado, con el pelo castaño, algo largo y despeinado. Tiene los ojos marrones, la cara fina, hoyuelos al sonreír y las yemas de los dedos endurecidas de la guitarra.": [
+"data/datos/adultos.json"
+],
 "Un hombre atrapado bajo los escombros": [
 "juego/catalogo_sonidos.py"
 ],
 "Un hombre con un dolor de cabeza leve desde ayer, sin más síntomas, exige una resonancia y antibióticos. ¿Qué haces?": [
 "data/datos/evolucion.json"
+],
+"Un hombre de estatura mediana y fuerte, con el pelo castaño claro, rizado y revuelto por el viento. Tiene los ojos azules, la piel curtida por el sol y el salitre, una barba rubia poblada y las manos ásperas.": [
+"data/datos/adultos.json"
 ],
 "Un hombre de treinta años, bajito y fibroso, con ropa de deporte, zapatillas de escalada y una mochila a la espalda.": [
 "data/datos/vida.json"
@@ -170177,6 +170358,9 @@
 ],
 "Un niño del mercado de San Lucero te ha visto meter la mano en un bolso. Te mira con los ojos muy abiertos. ¿Qué haces?": [
 "data/datos/evolucion.json"
+],
+"Un niño o una niña": [
+"editor/esquema_aspecto_gente.py"
 ],
 "Un niño o una niña algo mayor": [
 "juego/menus_familia.py"
@@ -173739,6 +173923,12 @@
 "juego/calle.py",
 "editor/esquema_policia.py"
 ],
+"Una mujer alta y delgada, con el pelo negro, largo y liso, siempre recogido en un moño bajo. Tiene los ojos grises y fríos, los pómulos muy marcados, la piel muy clara y un anillo antiguo de plata en la mano derecha.": [
+"data/datos/vida_cotidiana.json"
+],
+"Una mujer alta y esbelta, con el pelo rubio por los hombros, siempre perfecto. Tiene los ojos grises, los pómulos marcados, alguna arruga junto a los ojos que no se molesta en esconder y la espalda muy recta.": [
+"data/datos/adultos.json"
+],
 "Una mujer atrapada bajo los escombros": [
 "juego/catalogo_sonidos.py"
 ],
@@ -173753,6 +173943,12 @@
 ],
 "Una mujer de cuarenta y tantos, media melena castaña, traje de chaqueta y un teléfono en cada mano.": [
 "data/datos/vida.json"
+],
+"Una mujer de estatura mediana y delgada, con el pelo castaño, largo y rizado, casi siempre recogido con una pinza. Tiene los ojos marrones, la piel morena de estar al sol, pecas en los hombros y el tatuaje de un ancla en la muñeca.": [
+"data/datos/adultos.json"
+],
+"Una mujer de estatura mediana y fuerte, con el pelo pelirrojo, corto y práctico. Tiene los ojos color miel, pecas por toda la cara, una cicatriz pequeña de una chispa en el antebrazo y una risa que se oye desde lejos.": [
+"data/datos/adultos.json"
 ],
 "Una mujer de pelo gris recogido te mira sin prisa, como quien ya sabía tu nombre. «Me llamo Marli. Siéntate, que el monte cansa.»": [
 "data/datos/marli.json"
@@ -173778,6 +173974,9 @@
 ],
 "Una mujer mayor": [
 "editor/esquema_crimen_memoria.py"
+],
+"Una mujer menuda, con el pelo negro y muy corto. Lleva unas gafas redondas de pasta, tiene los ojos verdes, la cara fina y una sonrisa torcida cuando algo le hace gracia.": [
+"data/datos/adultos.json"
 ],
 "Una mujer sale del club llorando y dice que le han robado el bolso dentro. ¿Qué haces?": [
 "data/datos/evolucion.json"
@@ -175331,6 +175530,9 @@
 ],
 "Una por línea; se escribe una al azar. Hueco: {n}, la cifra.": [
 "editor/esquema_mundo_cuenta.py"
+],
+"Una por línea; se usa una al azar, siempre la misma para la misma persona.": [
+"editor/esquema_aspecto_gente.py"
 ],
 "Una por línea; se usa una al azar. Lo de cada plan va en el propio plan, en Planes para citas.": [
 "editor/esquema.py"
@@ -179696,6 +179898,9 @@
 ],
 "Ver quién te manda la oficina para {l}": [
 "juego/plantilla_oficina.py"
+],
+"Ver sus fotos": [
+"juego/menus_vida_prot.py"
 ],
 "Ver un rato lo que echen": [
 "juego/menus_vida_prot.py"
@@ -184727,6 +184932,26 @@
 "[Padre|Madre] de familia": [
 "juego/extras2.py"
 ],
+"[Un bebé|Una bebé] con {pelo} y {ojos}. Tiene {cara}.": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
+"[Un chico|Una chica] {altura} y {complexion}, con {pelo} y {ojos}. Tiene {cara}{rasgo}.": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
+"[Un hombre|Una mujer] {altura} y {complexion}, con {pelo} y {ojos}. Tiene {cara}{rasgo}.": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
+"[Un hombre|Una mujer] {altura}, con {pelo}.": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
+"[Un niño|Una niña] {altura_nino}, con {pelo} y {ojos}. Tiene {cara}{rasgo}.": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
 "[Un vecino|Una vecina] más de Puerto Bravo": [
 "juego/cronica.py",
 "juego/cronica.py",
@@ -184740,6 +184965,9 @@
 "[o|a] se dice según tu protagonista.": [
 "editor/esquema_golpes_oficios.py",
 "editor/esquema_golpes_oficios.py"
+],
+"[o|a] y [un hombre|una mujer] cambian según la persona descrita.": [
+"editor/esquema_aspecto_gente.py"
 ],
 "[un hombre|una mujer] con {aspecto}": [
 "juego/periodico.py",
@@ -185502,6 +185730,13 @@
 "alquilar escopeta y cartuchos, {v}": [
 "juego/ocio.py"
 ],
+"alt[o|a]": [
+"juego/aspecto_gente.py"
+],
+"alt[o|a] para su edad": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
 "alta": [
 "juego/mercado_precios.py",
 "juego/mercado_precios.py",
@@ -185863,6 +186098,9 @@
 "atiendes al cliente: le pasas por caja lo que llevas, le dices el precio y le das el cambio": [
 "juego/dependiente.py"
 ],
+"atlétic[o|a]": [
+"juego/aspecto_gente.py"
+],
 "atraca {n} locales": [
 "juego/avisos_juego.py",
 "data/datos/evolucion.json"
@@ -186084,6 +186322,13 @@
 "bajar los impuestos": [
 "data/datos/alcaldia.json"
 ],
+"bajit[o|a]": [
+"juego/aspecto_gente.py"
+],
+"bajit[o|a] para su edad": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
 "bajo": [
 "juego/alcaldia.py",
 "juego/alcaldia.py",
@@ -186131,7 +186376,9 @@
 "juego/constructor.py"
 ],
 "barba de tres días": [
-"juego/vida_protagonista.py"
+"juego/aspecto_gente.py",
+"juego/vida_protagonista.py",
+"data/datos/vida_cotidiana.json"
 ],
 "barba de unos días": [
 "juego/vida_protagonista.py"
@@ -186170,6 +186417,10 @@
 ],
 "bastante afectad[o|a]": [
 "juego/adultos.py"
+],
+"bastante pelo {color} para ser tan pequeñ[o|a]": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
 ],
 "bastos": [
 "juego/mesa_reglas.py"
@@ -186237,6 +186488,9 @@
 ],
 "bienvenida": [
 "juego/asistente.py"
+],
+"bigote": [
+"juego/aspecto_gente.py"
 ],
 "billetes falsos": [
 "juego/negocios_mas.py",
@@ -186393,6 +186647,9 @@
 ],
 "botón superior izquierdo": [
 "juego/mando.py"
+],
+"breve": [
+"juego/aspecto_gente.py"
 ],
 "bronce": [
 "juego/escuelas.py"
@@ -186709,6 +186966,9 @@
 "candidato a la alcaldía": [
 "juego/alcaldia.py"
 ],
+"canoso": [
+"juego/aspecto_gente.py"
+],
 "cantar lo que se juega ahora: línea, cuando tienes una fila entera, o bingo, cuando tienes el cartón entero": [
 "juego/ayuda.py"
 ],
@@ -186849,6 +187109,16 @@
 ],
 "casino=Octavio Belmonte|h": [
 "data/datos/evolucion.json"
+],
+"castaño claro": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
+"castaño oscuro": [
+"juego/aspecto_gente.py",
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json",
+"data/datos/vida_cotidiana.json"
 ],
 "catalán": [
 "juego/i18n.py"
@@ -187301,6 +187571,13 @@
 "completa, con actuaciones, gente, deseo y brindis": [
 "juego/nochevieja.py"
 ],
+"completamente blanco": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
+"completo": [
+"juego/aspecto_gente.py"
+],
 "compra de mercancía de contrabando": [
 "juego/tactica.py"
 ],
@@ -187361,6 +187638,10 @@
 ],
 "con algo de tensión": [
 "juego/mente.py"
+],
+"con algo de tripa": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
 ],
 "con algunos kilos de más": [
 "juego/vida_protagonista.py"
@@ -188238,9 +188519,17 @@
 "de compañía": [
 "juego/perros.py"
 ],
+"de complexión normal": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
 "de confianza|de confianza": [
 "juego/ascensos.py",
 "data/datos/evolucion.json"
+],
+"de constitución fuerte": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
 ],
 "de donde eres|eres de aqui|naciste aqui|donde naciste|de que pueblo|de donde vienes|eres de fuera|llevas mucho aqui|cuanto llevas aqui|siempre has vivido": [
 "juego/respuestas_datos1.py"
@@ -188254,6 +188543,16 @@
 "de espaldas": [
 "juego/ocio_juegos.py"
 ],
+"de estatura mediana": [
+"juego/aspecto_gente.py",
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json",
+"data/datos/vida_cotidiana.json"
+],
+"de estatura normal para su edad": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
 "de expertos": [
 "juego/banda_encargos.py"
 ],
@@ -188262,6 +188561,10 @@
 ],
 "de hogar": [
 "juego/vida_mas.py"
+],
+"de hombros anchos": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
 ],
 "de la Ladera": [
 "data/datos/constructor.json"
@@ -188583,6 +188886,9 @@
 ],
 "delante, derecha, detrás, izquierda": [
 "juego/menus_opciones.py"
+],
+"delgad[o|a]": [
+"juego/aspecto_gente.py"
 ],
 "demasiado": [
 "juego/robo_casas.py"
@@ -190764,6 +191070,54 @@
 ],
 "el pelo sin arreglar": [
 "juego/vida_protagonista.py"
+],
+"el pelo {color} por los hombros": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
+"el pelo {color} recogido en una coleta": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
+"el pelo {color} y corto": [
+"juego/aspecto_gente.py",
+"juego/aspecto_gente.py",
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json",
+"data/datos/vida_cotidiana.json",
+"data/datos/vida_cotidiana.json"
+],
+"el pelo {color} y muy corto": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
+"el pelo {color} y rizado": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
+"el pelo {color}, algo largo y despeinado": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
+"el pelo {color}, largo y liso": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
+"el pelo {color}, largo y recogido en una coleta": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
+"el pelo {color}, largo y rizado": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
+"el pelo {color}, muy corto": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
+"el pelo {color}, ondulado y recogido en un moño": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
 ],
 "el pelo: {corte}": [
 "juego/vida_protagonista.py"
@@ -192972,6 +193326,10 @@
 "data/datos/tactica.json",
 "data/datos/vida.json"
 ],
+"gris plateado": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
 "grita fuerte": [
 "juego/emergencias.py",
 "data/datos/vida_civica.json"
@@ -193407,6 +193765,12 @@
 ],
 "hoy se queda con tu pareja": [
 "juego/ninera.py"
+],
+"hoyuelos al sonreír": [
+"juego/aspecto_gente.py",
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json",
+"data/datos/vida_cotidiana.json"
 ],
 "humedades en las paredes": [
 "data/datos/constructor.json",
@@ -194316,6 +194680,14 @@
 "la cabeza": [
 "juego/heridas.py"
 ],
+"la cabeza afeitada": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
+"la cabeza rapada": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
 "la cabeza te va a estallar y la luz molesta. Resaca.": [
 "juego/salud.py"
 ],
@@ -194402,6 +194774,34 @@
 ],
 "la capataz, Elvira Montes": [
 "data/datos/vida_civica.json"
+],
+"la cara alargada": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
+"la cara ancha de mandíbula fuerte": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
+"la cara angulosa de pómulos marcados": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
+"la cara fina": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
+"la cara muy redonda": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
+"la cara ovalada": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
+"la cara redonda": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
 ],
 "la carcel|he estado en la carcel|estuve preso|estuve presa|la prision|sali de la carcel|mi pasado|un error|me arrepiento|soy inocente|no lo hice": [
 "juego/respuestas_datos2.py"
@@ -195167,6 +195567,14 @@
 "la música en directo": [
 "data/datos/mente_vida.json"
 ],
+"la nariz algo torcida": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
+"la nariz chiquitita": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
 "la nave": [
 "juego/menus_imperio.py",
 "data/datos/constructor.json",
@@ -195297,6 +195705,14 @@
 "juego/compra.py",
 "data/datos/vida.json",
 "data/datos/vida.json"
+],
+"la piel muy clara": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
+"la piel muy morena, de estar al sol": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
 ],
 "la piel roja y ardiendo. Te has quemado al sol.": [
 "juego/salud.py"
@@ -195993,6 +196409,10 @@
 "las cejas arregladas": [
 "data/datos/vida_protagonista.json"
 ],
+"las cejas muy pobladas": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
 "las cinco cifras: el bote": [
 "juego/loteria.py"
 ],
@@ -196170,6 +196590,10 @@
 "las opciones del servidor sin tocar archivos: sin nada, las secciones; ajustes y una sección, sus opciones con su valor; ajustes y una opción, su ayuda y su valor; ajustes, la opción y el valor la cambia, la aplica si se puede sin reiniciar y la guarda en servidor.conf. Para dejar un texto vacío, dos comillas seguidas": [
 "servidor/ajustes.py"
 ],
+"las orejas un poco de soplillo": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
 "las palabras": [
 "juego/funeraria.py"
 ],
@@ -196220,6 +196644,10 @@
 ],
 "las restauraciones a medias: los coches se quedan en el taller y te pagan parte de lo que costaron": [
 "juego/ceder.py"
+],
+"las rodillas siempre con alguna costra": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
 ],
 "las ruinas de una casa de peones camineros": [
 "data/datos/carreteras.json",
@@ -197034,6 +197462,10 @@
 "juego/alcaldia.py",
 "data/datos/alcaldia.json"
 ],
+"los mofletes redondos": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
 "los moteros": [
 "data/datos/crimen_memoria.json"
 ],
@@ -197050,8 +197482,34 @@
 "los oficios que se juegan": [
 "juego/contenido.py"
 ],
+"los ojos azules": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
+"los ojos color miel": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
+"los ojos grises": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
 "los ojos llorosos y no paras de estornudar. La alergia de la primavera.": [
 "juego/salud.py"
+],
+"los ojos marrones": [
+"juego/aspecto_gente.py",
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json",
+"data/datos/vida_cotidiana.json"
+],
+"los ojos negros": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
+"los ojos verdes": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
 ],
 "los oros": [
 "juego/mesa_escoba.py"
@@ -197536,6 +197994,9 @@
 "juego/asociacion_bandas.py",
 "juego/asociacion_bandas.py"
 ],
+"menud[o|a]": [
+"juego/aspecto_gente.py"
+],
 "menú de acciones: todo lo que no tiene botón propio, como dar el alto, gritar, atracar, cubrirte, el tiempo lento, los canales de rol o tu perro": [
 "juego/mando.py"
 ],
@@ -197789,6 +198250,10 @@
 "muy afectad[o|a]": [
 "juego/adultos.py"
 ],
+"muy alt[o|a]": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
 "muy alto": [
 "juego/alcaldia.py",
 "data/datos/alcaldia.json"
@@ -197858,6 +198323,10 @@
 ],
 "muy raro": [
 "juego/imperio.py"
+],
+"muy rubio": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
 ],
 "muy rápida": [
 "juego/combate.py"
@@ -198095,6 +198564,10 @@
 "juego/mesa_ajedrez.py",
 "juego/tactica.py"
 ],
+"negro azabache": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
 "negro sobre blanco, claro": [
 "juego/menus_opciones.py"
 ],
@@ -198238,6 +198711,7 @@
 "juego/asistente.py",
 "juego/asistente.py",
 "juego/asistente.py",
+"juego/aspecto_gente.py",
 "juego/banda_heridos.py",
 "juego/banda_negocios.py",
 "juego/banda_viva.py",
@@ -199309,6 +199783,12 @@
 "peatones": [
 "juego/trucos.py"
 ],
+"pecas en la nariz": [
+"juego/aspecto_gente.py",
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json",
+"data/datos/vida_cotidiana.json"
+],
 "peculio de {e}": [
 "juego/menus_justicia.py"
 ],
@@ -199330,6 +199810,9 @@
 ],
 "peligroso": [
 "juego/recompensas.py"
+],
+"pelirrojo": [
+"juego/aspecto_gente.py"
 ],
 "pelo largo sin arreglar": [
 "juego/vida_protagonista.py"
@@ -199610,6 +200093,12 @@
 ],
 "poco peligroso": [
 "juego/recompensas.py"
+],
+"poco pelo, {color}": [
+"juego/aspecto_gente.py",
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json",
+"data/datos/vida_cotidiana.json"
 ],
 "poco, la aceptan casi siempre": [
 "juego/menus_opciones.py"
@@ -200766,6 +201255,9 @@
 "juego/recompensas.py",
 "data/datos/vida.json"
 ],
+"robust[o|a]": [
+"juego/aspecto_gente.py"
+],
 "rojo": [
 "juego/parchis.py",
 "juego/tactica.py",
@@ -200826,6 +201318,9 @@
 "rottweiler": [
 "juego/perros.py",
 "data/datos/vida_protagonista.json"
+],
+"rubio": [
+"juego/aspecto_gente.py"
 ],
 "rubí": [
 "juego/joyeria.py"
@@ -204007,6 +204502,10 @@
 "un diamante en bruto": [
 "data/datos/marli.json"
 ],
+"un diente menos": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
 "un disco de pizarra de jazz": [
 "data/mods/new_calder.json"
 ],
@@ -204266,6 +204765,10 @@
 ],
 "un lucio del embalse": [
 "data/mods/rocaviva.json"
+],
+"un lunar junto a la boca": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
 ],
 "un maletín": [
 "juego/contratos.py"
@@ -204798,6 +205301,10 @@
 "una bandada de palomas": [
 "data/datos/ferrocarril.json"
 ],
+"una barba poblada y bien cuidada": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
 "una barrendera de verdad": [
 "data/datos/golpes_oficios.json"
 ],
@@ -204970,6 +205477,10 @@
 ],
 "una chica junto a la columna": [
 "data/datos/ocio_mesa.json"
+],
+"una cicatriz pequeña en la ceja": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
 ],
 "una cita": [
 "juego/vida_sigue.py"
@@ -205250,6 +205761,10 @@
 "juego/ceder.py",
 "data/datos/mejoras_foro.json"
 ],
+"una mirada muy viva": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
 "una misión": [
 "juego/ceder.py",
 "data/datos/clasificaciones.json"
@@ -205390,6 +205905,10 @@
 "una parte pequeña": [
 "juego/menus_opciones.py"
 ],
+"una pelusilla de pelo {color}": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
 "una perra marrón con collar rojo": [
 "juego/mascotas.py",
 "data/datos/vida_protagonista.json"
@@ -205519,6 +206038,10 @@
 "una sola vez": [
 "juego/agenda.py"
 ],
+"una sonrisa muy amplia": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
 "una sortija": [
 "juego/joyeria.py",
 "data/datos/joyeria.json"
@@ -205633,6 +206156,10 @@
 "unas fotos de Valls cenando con el dueño de una constructora la noche antes de darle una obra.": [
 "data/datos/vida_civica.json"
 ],
+"unas gafas de pasta": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
+],
 "unas gafas de sol": [
 "juego/convivencia.py",
 "data/datos/vida.json"
@@ -205644,6 +206171,10 @@
 "unas gafas graduadas": [
 "juego/mochila.py",
 "data/datos/vida.json"
+],
+"unas gafas redondas": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
 ],
 "unas horas": [
 "juego/menus_opciones.py"
@@ -207683,6 +208214,10 @@
 ],
 "{coche}: trabajar en {fase}. Quedan {n} fases": [
 "juego/taller_restaurar.py"
+],
+"{color} con canas": [
+"juego/aspecto_gente.py",
+"data/datos/vida_cotidiana.json"
 ],
 "{como} {cant} euros sin justificar. Se pierde un {pct} por ciento por el camino, {perdida} euros, pero {limpio} ya tienen papeles.": [
 "juego/imperio.py"

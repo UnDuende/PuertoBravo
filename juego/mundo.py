@@ -230,7 +230,8 @@ SECCIONES_PORTATIL = ("portatil", "modelos_portatil", "tiendas_portatil")
 # La vida de cada día (vida_cotidiana.json, 1.8.4, foro): cómo se entera tu pareja (pareja_se_entera.py), el café contra el
 # sueño (cafeina.py) y vender una casa tuya (venta_casa.py); desde la 1.8.5 (foro 976), las ventanillas (ventanillas.py) y desarmar (desarme.py)
 SECCIONES_VIDA_COTIDIANA = ("pareja_se_entera", "cafeina", "venta_casa", "ventanillas", "desarme", "noqueo", "votar", "bano", "muelle_gente",
-                            "persona_esquiva", "perfiles_esquiva", "escenas_esquiva")   # la persona que no se deja conquistar (esquiva.py, foro 999 a 1001)
+                            "persona_esquiva", "perfiles_esquiva", "escenas_esquiva",       # la persona que no se deja conquistar (esquiva.py, foro 999 a 1001)
+                            "aspecto_gente")                                                  # cómo es la gente (aspecto_gente.py, issue 213)
 # Lo que salió del foro (mensajes 1012 y 1013) y del estudio de otros juegos accesibles (evolucion.json, 1.8.5): las joyas
 # que llevas puestas, el armero de tu banda, el taller de armas por modelos, los ascensos que no caben y los intereses del banco
 SECCIONES_EVOLUCION = ("joyas_puestas", "arsenal_banda", "taller_modelos", "modelos_taller", "mejoras_taller", "ascensos_banda", "intereses_banco",
@@ -1105,6 +1106,7 @@ def configurar_modulos(d):
     from . import votar, bano                                  # noqa: F401  (votar y la mesa, ir al baño: 1.8.5, issue 114)
     from . import muelle_gente                                 # noqa: F401  (lo que publican los tuyos en El Muelle: 1.8.5, foro 979)
     from . import esquiva                                      # noqa: F401  (la persona que no se deja conquistar: 1.8.5, foro 999 a 1001)
+    from . import aspecto_gente                                # noqa: F401  (cómo es la gente: issue 213, 1.8.8)
     from . import banco_intereses, joyas_puestas, arsenal_banda, ascensos, apagones, sedes_banda      # noqa: F401  (foro 1012 y 1013, 1.8.5: apuntan sus ajustes al cargarse)
     from . import taller_modelos, avisos_juego
     formato.configurar(d)                                      # la moneda de donde estás (issue 186)

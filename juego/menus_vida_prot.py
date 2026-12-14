@@ -13,6 +13,7 @@ import random
 
 import pygame
 
+from . import aspecto_gente
 from . import vida_protagonista as V
 from .ciudad_viva import Escena
 from .menus import EntradaTexto, Menu, Opcion
@@ -1045,7 +1046,9 @@ def deslizar(p, perfiles):
             return [Opcion(tr("Volver"), lambda: app.cerrar(m))]
         return [Opcion(tr("Me gusta"), gusta, ayuda=tr("Si tú también le gustas, podéis escribiros."), callado=True),
                 Opcion(tr("No me interesa"), pasar, ayuda=tr("No vuelve a salir en unos días."), callado=True),
-                Opcion(tr("Leer otra vez su perfil"), lambda: app.decir(titulo(), True), ayuda=tr("Su nombre, su edad, su trabajo y lo que cuenta de sí."))]
+                Opcion(tr("Leer otra vez su perfil"), lambda: app.decir(titulo(), True), ayuda=tr("Su nombre, su edad, su trabajo y lo que cuenta de sí."))] + \
+            ([Opcion(tr("Ver sus fotos"), lambda: app.decir(aspecto_gente.texto(p, dict(actual(), perfil=actual()["id"])), True), ayuda=aspecto_gente.AYUDA)]     # issue 213
+             if aspecto_gente.activo(p) else [])
     m = Menu(app, titulo, ops)
     app.abrir(m)
 

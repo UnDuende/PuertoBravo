@@ -23,6 +23,7 @@ from . import marli      # Marli, la curandera de Fuentefría, y su historia
 from . import vida_honrada      # la Oficina de Empleo, las licitaciones, lo que se oye trabajando y el puesto del mercado
 from . import vida_civica, estilos, gestion_locales, casino_juegos, naturaleza, casa_encargo, coaliciones, asociacion_bandas      # los rescates graves, los juicios orales y el informante del periódico; los estilos de juego
 from . import adicciones_pareja, conocidos_mas, padrinos, pareja_complice      # las relaciones que se tuercen o se estrechan (foro)
+from . import aspecto_gente      # cómo es la gente (issue 213)
 from . import radio_propia, taxi_alquilado, voz_canales      # Mi música como emisora y las noticias a pie; el taxi alquilado; la radio de la policía y el GPS con su voz
 from .config import OPCIONES
 from .menus import Menu, Opcion
@@ -1372,6 +1373,7 @@ def opciones(app, abrir=True, construir=False):
                        "criaste, de lo que te quiere y del azar. Con normal, que es lo de serie, cambia cada pocos días y a veces tiene problemas; con tranquila, menos "
                        "problemas y menos mal camino; con agitada, más, y cambia más deprisa; con no, solo se habla con él o con ella, como antes."),
                     depende=D("tener_hijos")),
+            *aspecto_gente.opciones(lista_p),                     # cómo es la gente (issue 213)
             si_no("red_social_movil", tr("La red social y la aplicación de citas del móvil"),
                   tr("Con sí, que es lo de serie, en el móvil está El Muelle, la red social de la ciudad: cotilleos, pistas de lo que pasa de verdad y lo que se dice de lo que has hecho; "
                      "publicas, ganas seguidores, fama o prestigio, y presumir de un delito lo lee también la policía. Y Brava Cita, para conocer gente: perfiles, coincidencias, "

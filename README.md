@@ -664,6 +664,8 @@ Gracias a todas las personas que han ayudado a mejorar Puerto Bravo desde GitHub
 - [LJTY011-CODE](https://github.com/LJTY011-CODE): en la 1.8.7, el aviso, con su informe, de que el juego en chino se cerraba al cocinar.
 - [Urh2006](https://github.com/Urh2006): en la 1.8.7, el trabajo de adaptar el juego a macOS y VoiceOver.
 - [white-rice94](https://github.com/white-rice94): en la 1.8.8, la propuesta de que los sonidos de los menús y de los avisos suenen en estéreo cuando su archivo lo es.
+- [omidbadv](https://github.com/omidbadv): en la 1.8.8, el aviso, con su registro, de que las Mesas de póquer del gran casino cerraban el juego.
+- [jellyassassin](https://github.com/jellyassassin): en la 1.8.8, la propuesta de saber cómo es la gente: el aspecto de cada persona, de tu pareja y de tus hijos, para quien no ve.
 - La comunidad del foro de jugadores: en la 1.8.6, las propuestas de noquear en vez de matar y reducir a quien te ataca hasta que llegue la policía, y de dar más trabajo de verdad al agente de policía, con los refuerzos por la emisora, el traslado de los detenidos y la taquilla; y los avisos de la calle que seguía igual tras pasar horas dentro, de la misión saltada que no se cobraba al hacerla, de la llamada al 112 que no mandaba a nadie, de la pareja o el hijo secuestrados que seguían en casa, de la gente de quien murió que pasaba a ser tuya al seguir con tu heredero, del coche prestado en una misión que contaba como robado, del acuerdo de divorcio que se podía firmar sin estar pendiente, de la misión del blindado de Bahía del Ocaso, que hablaba del ejército, y del agente especial de la reserva al que multaban en un encargo.
 
 ---

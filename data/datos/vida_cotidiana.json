@@ -623,6 +623,7 @@
       "genero": "m",
       "edad": 34,
       "desc": "Tasadora de joyas y relojes antiguos. Llegó al puerto hace poco, del norte, y no cuenta de dónde. Abrigo largo, el pelo recogido, un anillo antiguo de plata que no se quita nunca y una puntería que asusta. Dice exactamente lo que piensa y entiende exactamente lo que dices. Tiene un genio de mil demonios y una lealtad que todavía nadie ha visto.",
+      "fisico": "Una mujer alta y delgada, con el pelo negro, largo y liso, siempre recogido en un moño bajo. Tiene los ojos grises y fríos, los pómulos muy marcados, la piel muy clara y un anillo antiguo de plata en la mano derecha.",
       "casa_nombre": "El piso de Vera",
       "casa_desc": "Un ático de alquiler sobre el puerto, casi vacío: una mesa de trabajo con lupas y pinzas, un tablero de ajedrez a medias, un baúl cerrado con llave y una ventana enorme a la bahía. Huele a café solo y a metal limpio.",
       "despedida": "Vera te coloca bien el cuello de la camisa, como quien tasa una pieza. «Mañana te diré lo que vales. Hoy, que no te vayas.» Y no te vas.",
@@ -669,6 +670,7 @@
       "genero": "h",
       "edad": 36,
       "desc": "Tasador de joyas y relojes antiguos. Llegó al puerto hace poco, del norte, y no cuenta de dónde. Traje oscuro, un reloj de bolsillo, un anillo antiguo de plata que no se quita nunca y una puntería que asusta. Dice exactamente lo que piensa y entiende exactamente lo que dices. Tiene un genio de mil demonios y una lealtad que todavía nadie ha visto.",
+      "fisico": "Un hombre alto y delgado, con el pelo negro, corto y peinado hacia atrás. Tiene los ojos grises y fríos, los pómulos muy marcados, la piel muy clara, la cara siempre afeitada y un anillo antiguo de plata en la mano derecha.",
       "casa_nombre": "El piso de Adrián",
       "casa_desc": "Un ático de alquiler sobre el puerto, casi vacío: una mesa de trabajo con lupas y pinzas, un tablero de ajedrez a medias, un baúl cerrado con llave y una ventana enorme a la bahía. Huele a café solo y a metal limpio.",
       "despedida": "Adrián te coloca bien el cuello de la camisa, como quien tasa una pieza. «Mañana te diré lo que vales. Hoy, que no te vayas.» Y no te vas.",
@@ -1045,6 +1047,155 @@
           "respuesta": "«Si te lo digo, ya no es lo mismo.» Se la guarda otra vez.",
           "confianza": -3
         }
+      ]
+    }
+  ],
+  "aspecto_gente": [
+    {
+      "id": "aspecto_gente",
+      "rasgo_pct": 60,
+      "barba_pct": 35,
+      "canas_desde": 45,
+      "canas_pct": 40,
+      "canoso_desde": 60,
+      "canoso_pct": 70,
+      "calvo_desde": 40,
+      "calvo_pct": 25,
+      "hereda_pct": 50,
+      "frases_completo": [
+        "[Un hombre|Una mujer] {altura} y {complexion}, con {pelo} y {ojos}. Tiene {cara}{rasgo}."
+      ],
+      "frases_breve": [
+        "[Un hombre|Una mujer] {altura}, con {pelo}."
+      ],
+      "frases_bebe": [
+        "[Un bebé|Una bebé] con {pelo} y {ojos}. Tiene {cara}."
+      ],
+      "frases_nino": [
+        "[Un niño|Una niña] {altura_nino}, con {pelo} y {ojos}. Tiene {cara}{rasgo}."
+      ],
+      "frases_chico": [
+        "[Un chico|Una chica] {altura} y {complexion}, con {pelo} y {ojos}. Tiene {cara}{rasgo}."
+      ],
+      "frases_hereda_ojos": [
+        "Tiene los ojos de {n}."
+      ],
+      "frases_hereda_pelo": [
+        "Tiene el pelo de {n}."
+      ],
+      "alturas": [
+        "bajit[o|a]",
+        "de estatura mediana",
+        "de estatura mediana",
+        "alt[o|a]",
+        "muy alt[o|a]"
+      ],
+      "alturas_nino": [
+        "bajit[o|a] para su edad",
+        "de estatura normal para su edad",
+        "alt[o|a] para su edad"
+      ],
+      "complexiones": [
+        "delgad[o|a]",
+        "de complexión normal",
+        "de constitución fuerte",
+        "robust[o|a]",
+        "atlétic[o|a]",
+        "menud[o|a]",
+        "de hombros anchos",
+        "con algo de tripa"
+      ],
+      "colores": [
+        "negro azabache",
+        "castaño oscuro",
+        "castaño oscuro",
+        "castaño claro",
+        "rubio",
+        "pelirrojo",
+        "muy rubio"
+      ],
+      "colores_canas": [
+        "canoso",
+        "completamente blanco",
+        "gris plateado"
+      ],
+      "con_canas": [
+        "{color} con canas"
+      ],
+      "peinados_h": [
+        "el pelo {color} y muy corto",
+        "el pelo {color} y corto",
+        "el pelo {color} y corto",
+        "el pelo {color}, algo largo y despeinado",
+        "el pelo {color} y rizado",
+        "el pelo {color}, largo y recogido en una coleta",
+        "la cabeza rapada"
+      ],
+      "peinados_m": [
+        "el pelo {color} y corto",
+        "el pelo {color} por los hombros",
+        "el pelo {color}, largo y liso",
+        "el pelo {color}, largo y rizado",
+        "el pelo {color}, ondulado y recogido en un moño",
+        "el pelo {color} recogido en una coleta",
+        "el pelo {color}, muy corto"
+      ],
+      "peinados_calvo": [
+        "poco pelo, {color}",
+        "la cabeza afeitada"
+      ],
+      "peinados_bebe": [
+        "una pelusilla de pelo {color}",
+        "poco pelo, {color}",
+        "bastante pelo {color} para ser tan pequeñ[o|a]"
+      ],
+      "ojos": [
+        "los ojos marrones",
+        "los ojos marrones",
+        "los ojos negros",
+        "los ojos verdes",
+        "los ojos azules",
+        "los ojos grises",
+        "los ojos color miel"
+      ],
+      "caras": [
+        "la cara redonda",
+        "la cara alargada",
+        "la cara ovalada",
+        "la cara angulosa de pómulos marcados",
+        "la cara ancha de mandíbula fuerte",
+        "la cara fina"
+      ],
+      "caras_bebe": [
+        "los mofletes redondos",
+        "la cara muy redonda",
+        "la nariz chiquitita"
+      ],
+      "rasgos": [
+        "pecas en la nariz",
+        "hoyuelos al sonreír",
+        "una sonrisa muy amplia",
+        "unas gafas de pasta",
+        "una cicatriz pequeña en la ceja",
+        "un lunar junto a la boca",
+        "las cejas muy pobladas",
+        "la nariz algo torcida",
+        "una mirada muy viva",
+        "las orejas un poco de soplillo",
+        "la piel muy morena, de estar al sol",
+        "la piel muy clara"
+      ],
+      "rasgos_h": [
+        "barba de tres días",
+        "una barba poblada y bien cuidada",
+        "bigote"
+      ],
+      "rasgos_nino": [
+        "pecas en la nariz",
+        "hoyuelos al sonreír",
+        "un diente menos",
+        "unas gafas redondas",
+        "las rodillas siempre con alguna costra"
       ]
     }
   ]

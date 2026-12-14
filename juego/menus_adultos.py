@@ -2,6 +2,7 @@
 from .i18n import tr
 import random
 
+from . import aspecto_gente
 from .adultos import FASES
 from .menus import Dialogo, Menu, Opcion
 
@@ -388,6 +389,8 @@ def vida_social(p, directo=None):
             lista = [Opcion(tr('{nombre}, {edad} años. {desc} ').format(nombre=(pers['nombre']), edad=(pers['edad']), desc=(pers['desc'])) + encuentros.donde_txt(p, pers)
                             + (" " + vestuario.estilo_sabido(p, pers) if vestuario.estilo_sabido(p, pers) else ""),
                             ayuda=tr("Quién es, dónde suele estar y, si ya lo sabes, el estilo de ropa que le gusta. Ir vestido a su gusto se nota en las citas."))]
+            if aspecto_gente.activo(p):                          # cómo es: para quien no ve (issue 213)
+                lista.append(Opcion(lambda: tr("Cómo es: ") + aspecto_gente.texto(p, pers), ayuda=aspecto_gente.AYUDA))
             if encuentros.retenida(p, pers):                     # secuestrada: ni en persona ni por el móvil (familia_peligro.py)
                 return lista + [Opcion(tr("Volver"), lambda: app.cerrar())]
             if r is None:

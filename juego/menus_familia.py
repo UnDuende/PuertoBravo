@@ -6,6 +6,7 @@ Intro adelanta, N repite, Tabulador dice el momento y Escape sale.
 from .i18n import tr
 import random
 
+from . import aspecto_gente
 from . import familia as F
 from .familia import AJ, huecos
 from .menus import EntradaTexto, Menu, Opcion
@@ -324,6 +325,8 @@ def menu_hijo(p, h, l=None):
         lista = [Opcion(lambda: tr("{n}, {edad}. {cuidado}; {carino}; {custodia}.").format(n=h.get("nombre") or tr("Tu bebé"), edad=p.fam_edad_txt(h), cuidado=_cuidado_txt(h).capitalize(),
                                                                                          carino=_carino_txt(h), custodia=_custodia_txt(p, h)),
                         ayuda=tr("Cómo está y con quién vive. Cuidarle, jugar y estar a su lado le hacen bien; si pasas de largo, lo nota, y tu pareja también."))]
+        if aspecto_gente.activo(p):                              # cómo es a su edad (issue 213)
+            lista.append(Opcion(lambda: tr("Cómo es: ") + aspecto_gente.texto_hijo(p, h), ayuda=aspecto_gente.AYUDA))
         if not F.activo(p):
             return lista + [Opcion(tr("Volver"), lambda: app.cerrar(mh))]
         if p.fp_retenido("hijo", h.get("id")):                   # secuestrado: solo lo que queda de plazo y cómo traerle

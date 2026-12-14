@@ -1863,6 +1863,8 @@ from . import esquema_vida_185  # noqa: E402  (1.8.5: votar y la mesa, ir al ba�
 esquema_vida_185.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_esquiva  # noqa: E402  (1.8.5, foro 999 a 1001: la persona que no se deja conquistar)
 esquema_esquiva.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_aspecto_gente  # noqa: E402  (1.8.8, issue 213: cómo es la gente)
+esquema_aspecto_gente.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_evolucion  # noqa: E402  (1.8.5, foro 1012 y 1013: joyas puestas, armero de la banda, taller por modelos, ascensos e intereses)
 esquema_evolucion.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_prestigio_cronicas  # noqa: E402  (el prestigio que pasa de 100 y se olvida; las enfermedades crónicas y sus causas)
