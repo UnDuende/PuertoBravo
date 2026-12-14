@@ -961,11 +961,18 @@ def sucesos_territorio(p, azar=None):
         if a["territorio"] in j.territorios and p.truco_proteger_barrio():      # con el truco, el barrio aguanta (trucos.py)
             pass
         elif a["territorio"] in j.territorios:
-            j.territorios.remove(a["territorio"])
-            j.barrios_banda[a["territorio"]] = a["banda"]          # desde ahora ese barrio es de ellos
-            p.son("mision_fallo", cat="interfaz")
-            p.decir(tr('No defendiste {v} y {banda} se lo ha quedado. Ya no te paga.').format(v=(_nombre_barrio(p, a['territorio'])[0]), banda=(a['banda'])))
-            p.cambiar_reputacion(-4)
+            frenado = (p.bp_repele(a["territorio"], a["banda"], azar, 1.5)
+                       if p.bp_defensores(a["territorio"]) else "")      # los que defendían el barrio aguantan sin ti
+            if frenado:
+                p.son("barrio_defendido", cat="interfaz")
+                p.decir(frenado)
+                p.cambiar_reputacion(2)
+            else:
+                j.territorios.remove(a["territorio"])
+                j.barrios_banda[a["territorio"]] = a["banda"]          # desde ahora ese barrio es de ellos
+                p.son("mision_fallo", cat="interfaz")
+                p.decir(tr('No defendiste {v} y {banda} se lo ha quedado. Ya no te paga.').format(v=(_nombre_barrio(p, a['territorio'])[0]), banda=(a['banda'])))
+                p.cambiar_reputacion(-4)
     r = j.redada
     if r and p.dia > r["dia"]:
         j.redada = None

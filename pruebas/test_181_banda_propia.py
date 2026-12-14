@@ -261,6 +261,34 @@ def test_vigilar_y_defender_frenan_los_ataques(robot):
     assert j.amenaza is None and b in j.territorios
 
 
+def test_los_defensores_aguantan_el_barrio_al_vencer_el_plazo(robot):
+    """Si el plazo vence y no has ido, los que defendían el barrio hacen una última resistencia en vez de entregarlo."""
+    p = _partida(robot)
+    j = p.j
+    _banda(p, 2)
+    b = j.territorios[0]
+    j.amenaza = {"territorio": b, "banda": "Los Calaveras", "dia": p.dia}
+    p.dia += 1
+    sistemas.sucesos_territorio(p, _Siempre())
+    assert b not in j.territorios                                      # sin defensores, se pierde
+
+    fichas = _banda(p, 2)
+    fichas[0]["tarea"] = "defender:" + b
+    j.territorios = [b]
+    j.amenaza = {"territorio": b, "banda": "Los Calaveras", "dia": p.dia}
+    p.dia += 1
+
+    class _Azar(_Siempre):
+        def __init__(self):
+            self.valores = [0.0, 50.0]                                 # aguantan, y nadie sale herido
+
+        def random(self):
+            return self.valores.pop(0) if self.valores else 50.0
+
+    sistemas.sucesos_territorio(p, _Azar())
+    assert b in j.territorios and j.amenaza is None
+
+
 def test_con_mucha_gente_la_policia_detiene_a_alguno(robot, monkeypatch):
     p = _partida(robot)
     fichas = _banda(p, 30, barrios=30)
