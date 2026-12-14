@@ -112,6 +112,17 @@ def de_los_datos():
                 for v in o:
                     con_femenino(v)
         con_femenino(d)
+
+        def con_descripcion(o):                                          # el nombre de lo que se describe (la música de una
+            if isinstance(o, dict):                                      # discoteca: «reguetón», «house»): una palabra en
+                if isinstance(o.get("nombre"), str) and o["nombre"].strip() and isinstance(o.get("desc"), str):   # minúscula,
+                    r.setdefault(o["nombre"], []).append(rel)            # como un identificador, pero se lee
+                for v in o.values():
+                    con_descripcion(v)
+            elif isinstance(o, list):
+                for v in o:
+                    con_descripcion(v)
+        con_descripcion(d)
     packs_json = glob.glob(os.path.join(RAIZ, "data", "sonidos", "*", "pack.json"))
     packs_json += glob.glob(os.path.join(RAIZ, "componentes_extra", "sonidos_*", "pack", "pack.json"))   # y los que solo llegan como componente
     for f in sorted(packs_json):     # el nombre y la descripción de cada pack
