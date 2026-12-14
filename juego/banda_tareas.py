@@ -54,6 +54,7 @@ AJ = Ajustes("banda_tareas", {
     "frases_venganza_muere": [tr("{n} fue a por {banda} y no ha vuelto.")],
     "frases_entrenar": [tr("{n} ha entrenado en {sitio}: su {que} sube a {valor}.")],
     "frases_entrenar_sin_dinero": [tr("No te llega para pagar el entrenamiento de {n}.")],
+    "frases_entrenar_sin_dinero_varios": [tr("No te llega para pagar el entrenamiento de {cuantos} de los tuyos: hoy no han entrenado.")],
     "frases_trabajillos": [tr("{n} ha hecho unos trabajillos: {euros} a la caja.")],
     "frases_detenido": [tr("Han detenido a {n} mientras {que}.")],
     "frases_escolta": [tr("Te buscan: {n}, tu escolta, llega corriendo a tu lado."), tr("{n} aparece a tu lado: «Aquí estoy. No te preocupes»."),],
@@ -247,6 +248,7 @@ class BandaTareas(Subsistema):
             return
         p = self.p
         avisos = []
+        self._sin_pagar = []                          # los que no han podido entrenar por falta de dinero: un solo aviso (PR 210)
         for f in list(p.banda_fichas()):
             que, arg = self.leer(f)
             if que not in TAREAS or que == "escoltar" or int(f.get("baja", 0) or 0) >= p.dia or f.get("detenido"):
@@ -259,6 +261,11 @@ class BandaTareas(Subsistema):
                     p.bp_merito(f, AJ.entero("merito"))
                 except (AttributeError, TypeError, KeyError):
                     pass
+        sin_pagar, self._sin_pagar = self._sin_pagar, None
+        if len(sin_pagar) == 1:
+            avisos.append(AJ.frase("frases_entrenar_sin_dinero", n=sin_pagar[0]))
+        elif sin_pagar:
+            avisos.append(AJ.frase("frases_entrenar_sin_dinero_varios", cuantos=len(sin_pagar)))
         if avisos:
             try:
                 p.sis.avisos.agrupar(lambda: [p.decir(t) for t in avisos])
@@ -323,6 +330,9 @@ class BandaTareas(Subsistema):
             if e is None:
                 return ""
             if not _cobrar(p, AJ.entero("entrenar_precio")):
+                if getattr(self, "_sin_pagar", None) is not None:      # a medianoche se juntan en un aviso
+                    self._sin_pagar.append(f["n"])
+                    return ""
                 return AJ.frase("frases_entrenar_sin_dinero", n=f["n"])
             f[e[0]] = min(AJ.entero("entrenar_tope"), int(f.get(e[0], 50)) + AJ.entero("entrenar_sube"))
             return AJ.frase("frases_entrenar", n=f["n"], sitio=e[1], que=e[2], valor=f[e[0]])

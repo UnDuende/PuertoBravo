@@ -961,8 +961,9 @@ def sucesos_territorio(p, azar=None):
         if a["territorio"] in j.territorios and p.truco_proteger_barrio():      # con el truco, el barrio aguanta (trucos.py)
             pass
         elif a["territorio"] in j.territorios:
-            frenado = (p.bp_repele(a["territorio"], a["banda"], azar, 1.5)
-                       if p.bp_defensores(a["territorio"]) else "")      # los que defendían el barrio aguantan sin ti
+            from .banda_propia import AJ as AJ_BANDA
+            frenado = (p.bp_repele(a["territorio"], a["banda"], azar, AJ_BANDA("defender_ultima_pct") / 100.0)
+                       if p.bp_defensores(a["territorio"]) else "")      # los que defendían el barrio aguantan sin ti (PR 209)
             if frenado:
                 p.son("barrio_defendido", cat="interfaz")
                 p.decir(frenado)

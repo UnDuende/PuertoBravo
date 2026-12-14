@@ -36,7 +36,7 @@ import os
 
 import numpy as np
 
-from . import cifrado, rutas, sintesis
+from . import cifrado, registro, rutas, sintesis
 from .i18n import tr
 
 SR = sintesis.SR
@@ -311,6 +311,38 @@ def _diferible(nombre, archivo):
         return False
 
 
+ESTEREO = "@estereo"           # la copia en estéreo de un sonido de los menús o de un aviso: nombre + ESTEREO (issue 207)
+
+
+def _cargar_estereo(mez, cfg, S, archivos_pack, de_serie):
+    """Los sonidos de los menús y de los avisos no se colocan en el mundo: si su archivo es estéreo, se guarda también así,
+    al mismo nivel que la copia en mono, y suena en estéreo cuando se pide sin sitio (audio.sonar). Los que se colocan
+    siguen en mono, que es lo que necesita el juego para ponerlos a la izquierda o a la derecha. Devuelve cuántos."""
+    from .catalogo_sonidos import es_de_interfaz
+    for k in [k for k in mez.sonidos if isinstance(k, str) and k.endswith(ESTEREO)]:
+        mez.sonidos.pop(k, None)
+    if not cfg["sonido_interfaz_estereo"]:
+        return 0
+    n = 0
+    for nombre, mono in S.items():
+        archivo = archivos_pack.get(nombre) or de_serie.get(nombre)
+        if not archivo or not es_de_interfaz(nombre):
+            continue
+        try:
+            d = sintesis.leer_audio(archivo, mono=False, maximo=sintesis.MAX_EFECTO)
+        except Exception as e:
+            registro.aviso("sonido", "No se pudo leer en estéreo " + nombre + ": " + str(e))
+            continue
+        if d.ndim != 2 or len(d) <= 8:
+            continue
+        a, b = nivel(mono), nivel(d)
+        if b > 1e-6:
+            d = d * (a / b)                                  # al nivel de la copia en mono, con el pack y tus ajustes
+        mez.registrar(nombre + ESTEREO, d.astype(np.float32))
+        n += 1
+    return n
+
+
 def cargar(mez, cfg):
     """Carga los sonidos del juego, el pack elegido encima y los ajustes del jugador.
 
@@ -421,6 +453,7 @@ def cargar(mez, cfg):
             S[nombre] = S[nombre] * max(AJUSTE_MIN, min(AJUSTE_MAX, float(f)))
     for k, v in S.items():
         mez.registrar(k, v)
+    info["estereo"] = _cargar_estereo(mez, cfg, S, archivos_pack if con_pack else {}, de_serie)
     for key in [key for key in mez._var if key[0] in mez.datos_tomas]:
         mez._var.pop(key)
     mez.datos_tomas.clear()
@@ -460,6 +493,8 @@ def ajustar(mez, cfg, nombre, delta):
     nuevo = round(max(AJUSTE_MIN, min(AJUSTE_MAX, viejo + 0.1 * delta)), 1)
     if nuevo != viejo and nombre in mez.sonidos:
         mez.registrar(nombre, mez.sonidos[nombre] * (nuevo / viejo))
+        if nombre + ESTEREO in mez.sonidos:                  # su copia en estéreo, igual (issue 207)
+            mez.registrar(nombre + ESTEREO, mez.sonidos[nombre + ESTEREO] * (nuevo / viejo))
         for clave in mez.tomas.get(nombre, [])[1:]:
             mez.registrar(clave, mez.datos_tomas[clave] * (nuevo / viejo))
         if abs(nuevo - 1.0) < 0.01:
@@ -494,6 +529,8 @@ def restablecer(mez, cfg, nombres):
             recargar = True
         else:
             mez.registrar(nombre, mez.sonidos[nombre] / f)
+            if nombre + ESTEREO in mez.sonidos:
+                mez.registrar(nombre + ESTEREO, mez.sonidos[nombre + ESTEREO] / f)
             for clave in mez.tomas.get(nombre, [])[1:]:
                 mez.registrar(clave, mez.datos_tomas[clave] / f)
     return n, recargar

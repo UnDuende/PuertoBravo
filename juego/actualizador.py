@@ -1444,19 +1444,22 @@ def texto_relanzados(r):
     return " ".join(partes)
 
 
-def lanzar_instalador(ruta_bat):
-    """Arranca el instalador en su propia consola, pero escondida: no se ve ninguna ventana mientras se actualiza."""
+def lanzar_instalador(ruta_bat, al_frente=True):
+    """Arranca el instalador en su propia consola, pero escondida: no se ve ninguna ventana mientras se actualiza. Con
+    al_frente=False (la opción «Al reabrirse tras actualizar», issue 208), el juego que se abra al final no recibe permiso
+    para ponerse delante."""
     banderas = getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0) | getattr(subprocess, "CREATE_NEW_CONSOLE", 0)
     info = None
     if hasattr(subprocess, "STARTUPINFO"):
         info = subprocess.STARTUPINFO()
         info.dwFlags |= subprocess.STARTF_USESHOWWINDOW
         info.wShowWindow = 0                                      # SW_HIDE
-        try:                                                      # el juego que se abra al final podrá ponerse delante
-            import ctypes
-            ctypes.windll.user32.AllowSetForegroundWindow(-1)     # ASFW_ANY
-        except Exception:
-            pass
+        if al_frente:
+            try:                                                  # el juego que se abra al final podrá ponerse delante
+                import ctypes
+                ctypes.windll.user32.AllowSetForegroundWindow(-1)  # ASFW_ANY
+            except Exception:
+                pass
     subprocess.Popen([de_windows("cmd.exe"), "/c", ruta_bat], cwd=os.path.dirname(ruta_bat), creationflags=banderas, close_fds=True, startupinfo=info)
 
 

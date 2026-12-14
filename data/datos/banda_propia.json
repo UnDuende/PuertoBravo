@@ -26,6 +26,7 @@
    "vigilar_barrio": 1,
    "defensa_por_defensor": 6,
    "defender_repele": 25,
+   "defender_ultima_pct": 150,
    "defender_herido": 15,
    "defender_muere": 4,
    "herido_dias": 3,

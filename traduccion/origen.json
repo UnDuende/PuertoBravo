@@ -1038,7 +1038,7 @@
 " Si no te importa.": [
 "juego/respuestas.py"
 ],
-" Si no vas, lo pierdes.": [
+" Si no vas, lo intentan salvar los que tengas defendiendo el barrio; si no hay nadie, lo pierdes.": [
 "juego/sistemas.py"
 ],
 " Si prefieres que no cambie, está en Opciones, Combate y dificultad: Las misiones se ajustan a tu escolta.": [
@@ -9369,6 +9369,9 @@
 "Al rato, el dolor se aleja. Puedes pensar.": [
 "juego/menus_familia.py"
 ],
+"Al reabrirse tras actualizar, el juego: {v}": [
+"juego/menus_actualizar.py"
+],
 "Al recibir lo que pediste": [
 "editor/esquema_servidor_social.py"
 ],
@@ -9585,6 +9588,9 @@
 ],
 "Al tercer vaso dijo que la noche de lo de Scarano él estaba de guardia en Saltmarsh. Y que los tiros los oyó, pero que eran de revólver de policía.": [
 "data/mods/new_calder.json"
+],
+"Al terminar de instalar, el juego se vuelve a abrir solo. Con «se pone delante», que es como viene, su ventana pasa a primer plano para que puedas seguir jugando sin buscarla. Con «solo avisa», no te quita el foco: si mientras tanto estás escribiendo en otro programa, tus teclas no van a parar al juego. Su botón parpadea en la barra de tareas, suena un aviso y la voz dice que se ha actualizado; vuelves al juego con Alt Tabulador cuando quieras. Vale desde la próxima actualización.": [
+"juego/menus_actualizar.py"
 ],
 "Al terminar el turno": [
 "editor/esquema.py"
@@ -18280,6 +18286,7 @@
 ],
 "Buscar trabajo en la oficina de empleo": [
 "juego/agenda.py",
+"juego/menus_honrado.py",
 "data/datos/agenda_ayudas.json"
 ],
 "Buscar un bebé: lo gesta {n}": [
@@ -23895,6 +23902,9 @@
 ],
 "Cien balas por cinta. Poca puntería y muchísimo plomo.": [
 "data/datos/armas.json"
+],
+"Cien es la misma probabilidad de echar el ataque que de costumbre; ciento cincuenta, la mitad más. Con cero no aguantan y el barrio se pierde.": [
+"editor/esquema_banda_propia.py"
 ],
 "Cien es lo de siempre; cada día sube o baja un poco.": [
 "editor/esquema_tactica.py"
@@ -29984,6 +29994,9 @@
 "juego/menus_opciones.py"
 ],
 "Con sí, que es como viene, el dinero, la munición, las armas y los objetos de valor que sueltan los enemigos se recogen solos al pasar a pie por encima. Con no, se recogen con Intro al lado, y nada se te mete en la mochila sin querer. Lo que suelta alguien que te ha atacado cuenta como robado: en la casa de empeños dan menos por ello, y si te detienen, te lo quitan; al recogerlo, el juego lo dice.": [
+"juego/menus_opciones.py"
+],
+"Con sí, que es como viene, los sonidos de los menús, del móvil y de los avisos que no salen de ningún sitio del mundo suenan en estéreo si su archivo es estéreo, como en un pack de sonidos grabado así. Los sonidos que se colocan a tu alrededor (pasos, coches, disparos, lugares) siguen en mono, porque el juego los pone a la izquierda o a la derecha. Con no, todo suena en mono, como antes. Los sonidos de serie ya son casi todos mono: se nota sobre todo con packs. Con el sonido mono encendido se oye todo igual por los dos oídos.": [
 "juego/menus_opciones.py"
 ],
 "Con sí, que es como viene, tus pasos suenan uno un poco a la izquierda y el siguiente un poco a la derecha, como los dos pies. Con no, todos suenan al centro, delante de ti. Vale con los dos motores de sonido.": [
@@ -36083,7 +36096,7 @@
 "editor/esquema_alcaldia.py",
 "editor/esquema_alcaldia.py"
 ],
-"Cómo se defiende. De vez en cuando una banda ataca un barrio tuyo: suena un aviso de tambores y te lo dice el juego. Tienes hasta la medianoche: arriba del todo en este menú aparece la opción de defenderlo, en persona o enviando a tu banda. Si no haces nada, lo pierdes y deja de pagarte.": [
+"Cómo se defiende. De vez en cuando una banda ataca un barrio tuyo: suena un aviso de tambores y te lo dice el juego. Tienes hasta la medianoche: arriba del todo en este menú aparece la opción de defenderlo, en persona o poniendo a los tuyos a defenderlo desde el móvil. Si no hay nadie que lo defienda, lo pierdes y deja de pagarte.": [
 "juego/menus_extra.py"
 ],
 "Cómo se dice": [
@@ -41887,6 +41900,9 @@
 "Destino, {situar}.": [
 "juego/partida.py"
 ],
+"Destino: {nombre}. Allí puedes ver las empresas y firmar un contrato fijo.": [
+"juego/menus_honrado.py"
+],
 "Destino: {nombre}. Allí, a pie, eliges trabajar de mecánico jugando el turno, o el turno rápido.": [
 "juego/menus_honrado.py"
 ],
@@ -43680,7 +43696,7 @@
 "Dos golpes secos de madera sobre el estrado: se abre la sesión o se lee la sentencia.": [
 "juego/catalogo_sonidos.py"
 ],
-"Dos grupos de pandilleros. Si los echas, el barrio sigue siendo tuyo. Si llega la medianoche sin haber ido, lo pierdes. Tu banda pelea a tu lado. Con el modo de guerra de barrios en la calle, se defiende yendo allí: el GPS te lleva y la pelea empieza al entrar en el barrio.": [
+"Dos grupos de pandilleros. Si los echas, el barrio sigue siendo tuyo. Si llega la medianoche sin haber ido, lo intentan salvar los que tengas defendiendo el barrio; si no hay nadie, lo pierdes. Tu banda pelea a tu lado. Con el modo de guerra de barrios en la calle, se defiende yendo allí: el GPS te lleva y la pelea empieza al entrar en el barrio.": [
 "juego/sistemas.py"
 ],
 "Dos grupos pelean cerca de ti; si los paras, hay premio.": [
@@ -57493,6 +57509,9 @@
 "En esta localidad no hay ningún taller donde trabajar de mecánico.": [
 "juego/menus_honrado.py"
 ],
+"En esta localidad no hay oficina de empleo.": [
+"juego/menus_honrado.py"
+],
 "En esta localidad no hay oficina de empleo. Las jornadas se hacen en la de otra localidad.": [
 "juego/menus_honrado.py"
 ],
@@ -70305,6 +70324,9 @@
 ],
 "Fuerza de los golpes por cada punto de forma": [
 "editor/esquema_vida_protagonista.py"
+],
+"Fuerza de los que defienden un barrio cuando vence el plazo y no has ido, por ciento": [
+"editor/esquema_banda_propia.py"
 ],
 "Fuerza de más de un asalto a una sede por cada banda de más": [
 "editor/esquema_evolucion.py"
@@ -106154,6 +106176,9 @@
 "Marca en el GPS el taller más cercano. Cada turno de mecánico cuenta para tu contrato.": [
 "juego/menus_honrado.py"
 ],
+"Marca en el GPS la oficina de empleo más cercana, donde puedes firmar un contrato fijo.": [
+"juego/menus_honrado.py"
+],
 "Marca en el GPS la oficina de empleo más cercana. Allí eliges la jornada, y cuenta como turno de tu contrato.": [
 "juego/menus_honrado.py"
 ],
@@ -117796,6 +117821,9 @@
 "No te llega para pagar a {guardian}, y deja de vigilar tu casa.": [
 "juego/familia_peligro.py",
 "data/datos/familia_peligro.json"
+],
+"No te llega para pagar el entrenamiento de {cuantos} de los tuyos: hoy no han entrenado.": [
+"juego/banda_tareas.py"
 ],
 "No te llega para pagar el entrenamiento de {n}.": [
 "juego/banda_tareas.py"
@@ -150956,6 +150984,9 @@
 "Sin nube que te vuelva, como la aturdidora.": [
 "editor/esquema_defensa.py"
 ],
+"Sin nóminas del servidor no hay contrato que firmar: sigue trabajando por tu cuenta.": [
+"juego/menus_honrado.py"
+],
 "Sin pagar nada: es tuya. Cuanto más vale, más le llega, y más si lleva su nombre grabado o es su cumpleaños.": [
 "juego/menus_joyeria.py"
 ],
@@ -152853,6 +152884,9 @@
 ],
 "Sonidos de los lugares": [
 "juego/catalogo_sonidos.py"
+],
+"Sonidos de los menús y de los avisos en estéreo": [
+"juego/menus_opciones.py"
 ],
 "Sonidos de los pasos en el arcén": [
 "editor/esquema_carretera.py"
@@ -158917,7 +158951,7 @@
 "Te olvidas de esa casa.": [
 "juego/robo_casas.py"
 ],
-"Te paga cada medianoche sin hacer nada. Si una banda lo ataca, tienes hasta la medianoche para defenderlo o lo pierdes.": [
+"Te paga cada medianoche sin hacer nada. Si una banda lo ataca, tienes hasta la medianoche para defenderlo; si no vas, lo intentan salvar los que tengas defendiendo el barrio.": [
 "juego/menus_extra.py"
 ],
 "Te paga el 40 por ciento de lo que cuesta nueva. El arma deja de ser tuya y, si la llevabas en la mano, te quedas con los puños.": [
@@ -161505,7 +161539,7 @@
 "Tienes hasta el día {d}.": [
 "juego/mudanza.py"
 ],
-"Tienes hasta la próxima medianoche para defenderlo, desde el móvil, en Territorios. Si no vas, lo pierdes.": [
+"Tienes hasta la próxima medianoche para defenderlo, desde el móvil, en Territorios. Si no vas, lo intentan salvar los que tengas defendiendo el barrio.": [
 "juego/conspiraciones.py"
 ],
 "Tienes hijos": [
@@ -191932,6 +191966,9 @@
 "entrenar a los tuyos": [
 "juego/sedes_banda.py"
 ],
+"entrenar en {sitio}": [
+"juego/tareas_grupo.py"
+],
 "envenenar al socio de su marido": [
 "data/datos/vida.json"
 ],
@@ -201068,6 +201105,9 @@
 "se pelean como los de cualquier otra banda": [
 "juego/menus_opciones.py"
 ],
+"se pone delante": [
+"juego/menus_actualizar.py"
+],
 "se pueden ir a otra banda": [
 "juego/ascensos.py"
 ],
@@ -201601,6 +201641,9 @@
 ],
 "solo avisa": [
 "juego/movil_vivo.py"
+],
+"solo avisa, sin quitarte el foco": [
+"juego/menus_actualizar.py"
 ],
 "solo avisar": [
 "juego/menus_opciones.py"

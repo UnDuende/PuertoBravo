@@ -108,6 +108,7 @@ POR_DEFECTO = {
     "pasos_alternos": True,        # tus pasos, uno a cada lado (izquierda y derecha); con no, todos al centro
     "callar_sin_foco": True,       # con el juego en segundo plano no habla: no interrumpe a tu lector en otra ventana
     "act_instalar_solo": False,    # al arrancar, si hay versión nueva, se descarga e instala sin preguntar
+    "act_al_reabrir": "delante",   # al reabrirse tras actualizar: delante (se pone en primer plano) | avisar (parpadea en la barra y avisa, sin quitar el foco). Issue 208
     "act_musica_radio": "nueva",   # al instalar una versión: nueva (su música y su radio sustituyen las de serie) | mias (lo que tienes no se toca; solo se añade lo nuevo). PR 107
     "comp_instalar_solo": False,   # al arrancar, los componentes nuevos de las categorías que te interesan se instalan solos   # desde la 1.7.4: cada partida en su ranura, con su guardado automático y el rápido dentro
     "historial_menus": False,      # lo que se lee al moverse por los menús también va al historial (antes de la 1.7.3, siempre)
@@ -185,6 +186,7 @@ POR_DEFECTO = {
     "vol_combate": 1.0,
     "vol_dialogo": 1.0,
     "sonido_mono": False,          # los dos oídos oyen lo mismo
+    "sonido_interfaz_estereo": True,   # los sonidos de menús y avisos, en estéreo si su archivo lo es (issue 207, packs.py)
     "sonido_holgado": False,       # con el motor clásico, un búfer de sonido más grande: quita chasquidos y cortes en equipos justos
     "sonidos_a_la_vez": "normal",  # cuántos sonidos a la vez, con prioridad para lo importante: normal | reducido | minimo (1.8.4, audio.py)
     "atenuar_al_hablar": True,     # bajar ambiente y música mientras habla la voz
@@ -717,6 +719,7 @@ OPCIONES = {
     "escolta_misiones": ["no", "moderado", "fuerte"],
     "act_fuente": ["servidor", "github", "ambas", "personalizada"],
     "act_musica_radio": ["nueva", "mias"],
+    "act_al_reabrir": ["delante", "avisar"],
     "motor_sonido": ["clasico", "envolvente"],
     "sonido_marchas": ["marchas", "sin_golpe", "continuo"],
     "aguante_correr": ["normal", "poco", "mucho", "sin"],

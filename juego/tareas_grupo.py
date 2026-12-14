@@ -3,9 +3,9 @@ de la banda a varios a la vez», con sus subopciones (en qué orden salen los tu
 
 En el móvil, Territorios, Tu banda, «Tareas, a varios a la vez»: eliges la tarea (acompañarte, vigilar, defender o cobrar
 protección en un barrio, entrenar en el gimnasio, la galería de tiro o la autoescuela, vender, cocinar en un laboratorio,
-llevar mercancía en un vehículo tuyo a otra localidad) o quitarla, y sale la lista de los tuyos como casillas: cada una dice su nombre, lo que hace ahora («ya vigila Barrio
-Viejo», «sin tarea») y si está marcada. Espacio o Intro marca y desmarca, con su sonido; con las flechas izquierda y
-derecha en la primera línea se filtra la lista (todos, sin tarea, con tarea, con esta tarea o con otra), y hay opciones
+llevar mercancía en un vehículo tuyo a otra localidad) o quitarla, y sale la lista de los tuyos como casillas: cada una
+dice su nombre, lo que hace ahora («ya vigila Barrio Viejo», «sin tarea») y si está marcada. Espacio o Intro marca y
+desmarca, con su sonido; con las flechas izquierda y derecha en la primera línea se filtra la lista (todos, sin tarea, con tarea, con esta tarea o con otra), y hay opciones
 para marcar o desmarcar a todos los que se ven y para confirmar. La inicial de un nombre salta a él. Con el mando,
 igual que cualquier menú. La tarea de cada uno sigue pudiéndose cambiar desde su ficha, como siempre.
 

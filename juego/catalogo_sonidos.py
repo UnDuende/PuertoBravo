@@ -1046,12 +1046,24 @@ DESCRIPCIONES = {s: f[2] for s, f in FICHAS.items()}
 _ADULTOS = {"relaciones", "sustancias"}
 
 
+# Los grupos cuyos sonidos suenan como avisos, sin sitio en el mundo: con la opción «Sonidos de los menús y avisos en
+# estéreo» se guardan también en estéreo si su archivo lo es (issue 207, packs.py y audio.py).
+GRUPOS_INTERFAZ = ("avisos", "trabajo", "territorios", "linea")
+
+
+def es_de_interfaz(nombre):
+    f = FICHAS.get(nombre)
+    return bool(f) and _CLAVES[f[0]] in GRUPOS_INTERFAZ
+
+
 def es_orientacion(nombre):
     return nombre.startswith(_ORIENTACION) or nombre in _ORIENTACION_SUELTOS
 
 
 def es_del_juego(nombre):
     """Las canciones de la radio y la música de ambiente comparten mezclador con los sonidos, pero no son sonidos del juego."""
+    if nombre.endswith("@estereo"):                    # la copia en estéreo de un aviso (issue 207): es el mismo sonido
+        return False
     return nombre in FICHAS or not nombre.startswith(("radio_", "musica_", "_"))
 
 

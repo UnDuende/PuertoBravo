@@ -296,7 +296,7 @@ def test_instalador_reanuda_solo_si_no_pudo_arrancar(motor, monkeypatch, tmp_pat
     error = OSError("No se pudo iniciar el instalador simulado")
     estados = []
 
-    def lanzar(bat):
+    def lanzar(bat, al_frente=True):
         estados.append(V._prueba["cerrada"])
         if falla:
             raise error

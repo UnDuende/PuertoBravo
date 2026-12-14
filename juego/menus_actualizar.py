@@ -443,7 +443,8 @@ def _instalar(app, bat, confirmado=False):
             pygame.time.wait(4500)
             lanzado = False
             try:
-                A.lanzar_instalador(bat)
+                cfg = getattr(app, "cfg", None)
+                A.lanzar_instalador(bat, al_frente=cfg is None or cfg["act_al_reabrir"] != "avisar")
                 lanzado = True
             finally:
                 if not lanzado:                                  # el juego sigue abierto si no pudo arrancar el instalador: la prueba de voz vuelve a poder hacerse
@@ -503,6 +504,12 @@ def opciones(app):
                ajuste=lambda d: cfg.__setitem__("act_instalar_solo", not cfg["act_instalar_solo"]),
                ayuda=tr("Con sí, cuando al abrir el juego encuentra una versión nueva, la descarga, la comprueba y la instala sin preguntarte, en cuanto estás en el menú principal. "
                      "Te lo dice antes de empezar, y Escape lo cancela. Hace falta tener activado Buscar al arrancar. Con no, que es como viene, solo te avisa.")),
+        Opcion(lambda: tr('Al reabrirse tras actualizar, el juego: {v}').format(v=(tr('solo avisa, sin quitarte el foco') if cfg['act_al_reabrir'] == 'avisar' else tr('se pone delante'))),
+               ajuste=lambda d: cfg.__setitem__("act_al_reabrir", "delante" if cfg["act_al_reabrir"] == "avisar" else "avisar"),
+               ayuda=tr("Al terminar de instalar, el juego se vuelve a abrir solo. Con «se pone delante», que es como viene, su ventana pasa a primer plano para que puedas seguir "
+                     "jugando sin buscarla. Con «solo avisa», no te quita el foco: si mientras tanto estás escribiendo en otro programa, tus teclas no van a parar al juego. "
+                     "Su botón parpadea en la barra de tareas, suena un aviso y la voz dice que se ha actualizado; vuelves al juego con Alt Tabulador cuando quieras. "
+                     "Vale desde la próxima actualización.")),
         Opcion(lambda: tr('Al actualizar, la música y la radio: {v}').format(v=(tr('las mías, sin tocarlas') if cfg['act_musica_radio'] == 'mias' else tr('las de la versión nueva'))),
                ajuste=lambda d: cfg.__setitem__("act_musica_radio", "nueva" if cfg["act_musica_radio"] == "mias" else "mias"),
                ayuda=tr("Cada versión trae siempre su música y su radio de serie, enteras. Con «las de la versión nueva», que es como viene, al instalarla sustituyen "
@@ -581,6 +588,8 @@ def al_arrancar(app):
         if A.puede_instalar():                                   # solo en el juego compilado: quita lo que esta versión ya no usa
             A.borrar_obsoletos()                                 # (por si el instalador de la versión anterior aún no lo sabía hacer)
         registro.info("actualizar", "Primera sesión tras actualizar", version=VERSION)
+        if app.cfg["act_al_reabrir"] == "avisar":
+            app.son("notificacion")                              # sin el foco, un sonido además de la voz (issue 208)
         servidores = A.texto_relanzados(A.leer_registro_instalador())
         app.decir(tr('Juego actualizado a la versión {VERSION}. Las novedades están en el menú principal, en Acerca de, Novedades de esta versión.').format(VERSION=(VERSION)) + (" " + servidores if servidores else ""))
     elif "--actualizacion-fallida" in sys.argv:

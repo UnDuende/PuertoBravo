@@ -332,6 +332,8 @@ class Mezclador:
             opciones = self.tomas[nombre]
             muestra = self._azar_tomas.choice([k for k in opciones if k != self.ultima_toma.get(nombre)])
             self.ultima_toma[nombre] = muestra
+        if cat == "interfaz" and xy is None and not pan and isinstance(muestra, str) and muestra + "@estereo" in self.sonidos:
+            muestra += "@estereo"                                # un aviso sin sitio, en estéreo como su archivo (issue 207, packs.py)
         c.muestra = muestra
         d = self.datos_tomas[muestra] if isinstance(muestra, tuple) else self.sonidos.get(muestra)
         if d is None:

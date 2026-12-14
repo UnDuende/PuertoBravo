@@ -38,7 +38,7 @@ AJ = Ajustes("banda_propia", {
     "ascenso_lealtad": 10, "degradar_lealtad": 25, "pide_ascenso_dias": 7, "pide_ascenso_resta": 3,
     # las tareas
     "proteccion_min": 40, "proteccion_max": 120, "proteccion_detencion": 5, "proteccion_baja_dias": 3, "proteccion_barrio": 1,
-    "vigilar_frustra": 30, "vigilar_barrio": 1, "defensa_por_defensor": 6, "defender_repele": 25, "defender_herido": 15, "defender_muere": 4,
+    "vigilar_frustra": 30, "vigilar_barrio": 1, "defensa_por_defensor": 6, "defender_repele": 25, "defender_ultima_pct": 150, "defender_herido": 15, "defender_muere": 4,
     "herido_dias": 3, "peso_hasta": 10, "peso_resto_pct": 35, "policia_por_diez": 4, "policia_baja_dias": 4,
     # los candidatos
     "candidato_prob": 6, "candidato_fama": 0.3, "candidato_max": 3, "candidato_dias": 3, "candidato_pct": 50,
@@ -82,7 +82,7 @@ AJ = Ajustes("banda_propia", {
                                 tr("{n} ha caído en una redada de la policía. Unos días fuera, como poco.")],
     "frases_sede": [tr("Ya tenéis {sede}. Caben más de los tuyos, y se nota en la calle."), tr("{sede} es vuestra desde hoy. Ahí cabe más gente.")],
 }, cero=("cupo_base", "fama_plazas_max", "descontrol_resta", "pide_ascenso_resta", "proteccion_detencion", "proteccion_barrio", "vigilar_frustra",
-         "vigilar_barrio", "defender_repele", "defender_herido", "defender_muere", "policia_por_diez", "candidato_prob", "candidato_fama", "candidato_pct",
+         "vigilar_barrio", "defender_repele", "defender_ultima_pct", "defender_herido", "defender_muere", "policia_por_diez", "candidato_prob", "candidato_fama", "candidato_pct",
          "devolucion_pct", "refundar_dias", "calma_dias", "represalia_prob", "rep_devolver", "fin_rep", "merito_tarea", "merito_golpe", "merito_defensa",
          "ascenso_lealtad", "degradar_lealtad", "por_barrio", "defensa_por_defensor", "peso_resto_pct"))
 

@@ -45,6 +45,8 @@ _NUMEROS = {
     "vigilar_barrio": (tr("Lealtad que gana cada día un barrio vigilado"), _G_TAREAS, "", 0, 100),
     "defensa_por_defensor": (tr("Defensa que suma cada uno que defiende un barrio, ante un asalto"), _G_TAREAS, tr("La defensa va de cero a cien."), 0, 100),
     "defender_repele": (tr("Probabilidad de que los que defienden un barrio echen un ataque, por ciento"), _G_TAREAS, tr("Por cada uno que defiende, hasta noventa y dos."), 0, 100),
+    "defender_ultima_pct": (tr("Fuerza de los que defienden un barrio cuando vence el plazo y no has ido, por ciento"), _G_TAREAS,
+                            tr("Cien es la misma probabilidad de echar el ataque que de costumbre; ciento cincuenta, la mitad más. Con cero no aguantan y el barrio se pierde."), 0, 500),
     "defender_herido": (tr("Probabilidad de que uno salga herido al echarlos, por ciento"), _G_TAREAS, "", 0, 100),
     "defender_muere": (tr("Probabilidad de que uno caiga al echarlos, por ciento"), _G_TAREAS, "", 0, 100),
     "herido_dias": (tr("Días de baja de un herido"), _G_TAREAS, "", 1, 60),

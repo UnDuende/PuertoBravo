@@ -1,0 +1,21 @@
+{
+ "Cien es la misma probabilidad de echar el ataque que de costumbre; ciento cincuenta, la mitad más. Con cero no aguantan y el barrio se pierde.": "设为一百时，打退进攻的概率和平常一样；设为一百五十时，提高一半。设为零时，他们守不住，街区就会丢掉。",
+ "Fuerza de los que defienden un barrio cuando vence el plazo y no has ido, por ciento": "期限到了而你没去时，防守街区的手下的战力，百分比",
+ "No te llega para pagar el entrenamiento de {cuantos} de los tuyos: hoy no han entrenado.": "你的钱不够支付{cuantos}名手下的训练费：他们今天没有训练。",
+ "Tienes hasta la próxima medianoche para defenderlo, desde el móvil, en Territorios. Si no vas, lo intentan salvar los que tengas defendiendo el barrio.": "你有时间到下一个午夜之前去防守它，在手机的“地盘”中操作。如果你不去，防守这个街区的手下会设法守住它。",
+ "Al reabrirse tras actualizar, el juego: {v}": "更新后重新打开时，游戏：{v}",
+ "Al terminar de instalar, el juego se vuelve a abrir solo. Con «se pone delante», que es como viene, su ventana pasa a primer plano para que puedas seguir jugando sin buscarla. Con «solo avisa», no te quita el foco: si mientras tanto estás escribiendo en otro programa, tus teclas no van a parar al juego. Su botón parpadea en la barra de tareas, suena un aviso y la voz dice que se ha actualizado; vuelves al juego con Alt Tabulador cuando quieras. Vale desde la próxima actualización.": "安装完成后，游戏会自动重新打开。选择“切到前台”（默认）时，它的窗口会切到最前面，你不用找就能继续玩。选择“仅提醒”时，它不会抢走焦点：如果你这时正在别的程序里打字，你的按键不会跑到游戏里。它在任务栏上的按钮会闪烁，响起一声提示音，语音会说已经更新完成；你想回到游戏时按 Alt+Tab 即可。从下一次更新起生效。",
+ "se pone delante": "切到前台",
+ "solo avisa, sin quitarte el foco": "仅提醒，不抢焦点",
+ "Cómo se defiende. De vez en cuando una banda ataca un barrio tuyo: suena un aviso de tambores y te lo dice el juego. Tienes hasta la medianoche: arriba del todo en este menú aparece la opción de defenderlo, en persona o poniendo a los tuyos a defenderlo desde el móvil. Si no hay nadie que lo defienda, lo pierdes y deja de pagarte.": "怎么防守。时不时会有帮派袭击你的某个街区：会响起战鼓提示音，游戏也会告诉你。你有时间到午夜之前：这个菜单的最上方会出现防守它的选项，可以亲自去，也可以在手机上派手下去防守。如果没有人防守，你就会失去它，它也不再给你交钱。",
+ "Te paga cada medianoche sin hacer nada. Si una banda lo ataca, tienes hasta la medianoche para defenderlo; si no vas, lo intentan salvar los que tengas defendiendo el barrio.": "每到午夜，它都会给你交钱，你什么都不用做。如果有帮派袭击它，你有时间到午夜之前去防守；如果你不去，防守这个街区的手下会设法守住它。",
+ "Destino: {nombre}. Allí puedes ver las empresas y firmar un contrato fijo.": "目的地：{nombre}。在那里可以查看各家单位并签订正式合同。",
+ "En esta localidad no hay oficina de empleo.": "这座城镇没有职业介绍所。",
+ "Marca en el GPS la oficina de empleo más cercana, donde puedes firmar un contrato fijo.": "在导航上标出最近的职业介绍所，你可以在那里签订正式合同。",
+ "Sin nóminas del servidor no hay contrato que firmar: sigue trabajando por tu cuenta.": "服务器不发工资，就没有合同可签：继续自己单干吧。",
+ "Con sí, que es como viene, los sonidos de los menús, del móvil y de los avisos que no salen de ningún sitio del mundo suenan en estéreo si su archivo es estéreo, como en un pack de sonidos grabado así. Los sonidos que se colocan a tu alrededor (pasos, coches, disparos, lugares) siguen en mono, porque el juego los pone a la izquierda o a la derecha. Con no, todo suena en mono, como antes. Los sonidos de serie ya son casi todos mono: se nota sobre todo con packs. Con el sonido mono encendido se oye todo igual por los dos oídos.": "选择“是”（默认）时，菜单、手机以及那些不来自世界中某个位置的提示音，如果其文件是立体声的，就会以立体声播放，比如用立体声录制的音效包。摆放在你周围的声音（脚步、汽车、枪声、地点）仍然是单声道，因为游戏要把它们放到左边或右边。选择“否”时，一切都以单声道播放，和以前一样。游戏自带的声音几乎都已经是单声道：主要在使用音效包时才听得出区别。开启单声道后，两只耳朵听到的一切都相同。",
+ "Sonidos de los menús y de los avisos en estéreo": "菜单和提示音使用立体声",
+ " Si no vas, lo intentan salvar los que tengas defendiendo el barrio; si no hay nadie, lo pierdes.": " 如果你不去，防守这个街区的手下会设法守住它；如果没有人，你就会失去它。",
+ "Dos grupos de pandilleros. Si los echas, el barrio sigue siendo tuyo. Si llega la medianoche sin haber ido, lo intentan salvar los que tengas defendiendo el barrio; si no hay nadie, lo pierdes. Tu banda pelea a tu lado. Con el modo de guerra de barrios en la calle, se defiende yendo allí: el GPS te lleva y la pelea empieza al entrar en el barrio.": "两群帮派分子。如果你把他们赶走，街区仍归你所有。如果到了午夜你还没去，防守这个街区的手下会设法守住它；如果没有人，你就会失去它。你的帮派会在你身边战斗。开启街头街区争夺战模式时，要亲自赶去那里防守：导航会带你过去，进入街区后战斗就会开始。",
+ "entrenar en {sitio}": "在{sitio}训练"
+}

@@ -14,16 +14,44 @@ from .musica import MusicaAmbiente, Radio
 from .voz import Voz
 
 
-def al_frente():
-    """Pone la ventana del juego en primer plano. Tras actualizar la abre el instalador, que va escondido, y Windows no
-    deja que se ponga delante sola: quien juega con lector se quedaría en otra ventana sin saberlo."""
+# FlashWindowEx: el botón de la barra de tareas y el título parpadean hasta que se vuelve a la ventana (issue 208).
+_FLASHW_ALL, _FLASHW_TIMERNOFG = 0x3, 0xC
+
+
+def parpadear_en_la_barra(u32, hwnd):
+    """Aviso sin robar el teclado: el botón del juego parpadea en la barra de tareas hasta que se vuelve a la ventana."""
+    import ctypes
+
+    class PARPADEO(ctypes.Structure):                   # FLASHWINFO
+        _fields_ = [("cbSize", ctypes.c_uint), ("hwnd", ctypes.c_void_p), ("dwFlags", ctypes.c_ulong),
+                    ("uCount", ctypes.c_uint), ("dwTimeout", ctypes.c_ulong)]
+    f = PARPADEO()
+    f.cbSize = ctypes.sizeof(f)
+    f.hwnd = hwnd
+    f.dwFlags = _FLASHW_ALL | _FLASHW_TIMERNOFG
+    f.uCount = 0
+    f.dwTimeout = 0
+    u32.FlashWindowEx(ctypes.byref(f))
+
+
+def al_frente(modo="delante"):
+    """Tras actualizar abre el juego el instalador, que va escondido, y Windows no deja que se ponga delante solo: quien
+    juega con lector se quedaría en otra ventana sin saberlo. Con modo «delante» (lo de serie) la ventana pasa a primer
+    plano. Con «avisar» (Opciones, Actualizaciones, issue 208) no quita el foco, que podría llevarse lo que se escribe en
+    otro programa: el botón parpadea en la barra de tareas, y la voz y un sonido avisan (menus_actualizar.al_arrancar)."""
     if os.name != "nt":
         return
     try:
         import ctypes
         u32, k32 = ctypes.windll.user32, ctypes.windll.kernel32
         hwnd = pygame.display.get_wm_info().get("window")
-        if not hwnd or u32.SetForegroundWindow(hwnd):
+        if not hwnd:
+            return
+        if modo == "avisar":
+            parpadear_en_la_barra(u32, hwnd)
+            registro.info("arranque", "Reabierto tras actualizar: aviso en la barra de tareas, sin quitar el foco")
+            return
+        if u32.SetForegroundWindow(hwnd):
             return
         delante = u32.GetForegroundWindow()
         suyo = u32.GetWindowThreadProcessId(delante, None) if delante else 0
@@ -101,7 +129,7 @@ class App:
             self.pantalla = pygame.display.set_mode((900, 420))
             pygame.display.set_caption(NOMBRE)
             if "--tras-actualizar" in sys.argv or "--actualizacion-fallida" in sys.argv:
-                al_frente()                                   # lo abre el instalador: sin esto, Windows lo deja detrás
+                al_frente(self.cfg["act_al_reabrir"])         # lo abre el instalador: sin esto, Windows lo deja detrás
             pygame.key.set_repeat(0)
             self.fuente = pygame.font.SysFont(__import__("juego.i18n", fromlist=["x"]).fuentes_ventana(), 26)
             self.fuente_g = pygame.font.SysFont(__import__("juego.i18n", fromlist=["x"]).fuentes_ventana(), 38, bold=True)
