@@ -281,6 +281,7 @@ def tren(p, l):
         intro += tr('. La vía cruza {nombre} por {tren_donde}: cada minuto y medio, más o menos, pasa un tren, y se le oye venir').format(nombre=(p.mundo.nombre), tren_donde=(p.mundo.tren_donde()))
     from . import ferrocarril                                    # conducir el tren: de maquinista, mercancías o uno vacío del depósito
     ops = (ops or [Opcion(tr("De esta estación no sale ningún tren"), ayuda=tr("Desde esta localidad no se llega por tierra a ninguna otra estación de tren."))]) + ferrocarril.opciones_estacion(p, l)
+    ops += p.sis.alquileres.opciones_lugar(l)
     m = _menu(p, l, ops, intro=intro)
 
 
@@ -368,6 +369,7 @@ def aeropuerto(p, l):
                           ayuda=tr("Te lo dejan en la pista y lo pilotas tú. Más lento que la avioneta, pero se detiene en el aire y aterriza en menos sitio.")))
     from . import vuelo_pantalla
     ops += vuelo_pantalla.opciones_campo(p, l)
+    ops += p.sis.alquileres.opciones_lugar(l)
     m = _menu(p, l, ops, intro=tr("Avionetas de línea a las ciudades, a los otros pueblos y helicópteros a las islas, y avionetas de alquiler") if pequeno
               else tr("Aviones de pasajeros a las otras ciudades, avionetas de línea a los pueblos, helicópteros a las islas, y avionetas y helicópteros de alquiler"))
 
