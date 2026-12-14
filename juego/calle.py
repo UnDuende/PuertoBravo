@@ -498,6 +498,7 @@ class Calle:
         o = Objeto(tipo, tr('{nombre} en el suelo').format(nombre=(a['nombre'])) if tipo == "arma" else tr('Munición de {nombre}').format(nombre=(a['nombre'])), x, y)
         o.arma = a["id"]
         o.valor = balas
+        o.tag = "botin"                                          # lo que suelta un caído: se recoge solo tras caer tú (despejar_escena)
         self.objetos.append(o)
         return o
 

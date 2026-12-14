@@ -62,6 +62,7 @@ AJ = Ajustes("tomar_locales", {
     "frases_tapadera": [tr("{local} blanquea {euros} euros.")],
     "frases_tapadera_pillada": [tr("Hacienda multa a {local} con {euros} euros.")],
     "frases_noche": [tr("Tus locales te dejan {euros} euros esta noche.")],
+    "frases_comprado": [tr("Le compras {local} a {dueno}, con papeles y todo: ya es tuyo de verdad, sin rencores ni represalias.")],
 }, cero=("tributo_pct", "encargado_pct", "empleado_pct", "empleado_rinde", "empleados_max", "precios_bajos", "precios_altos", "horario_ampliado", "mejora_coste",
          "mejora_ingreso", "abandono_pct", "prestigio_fuerza", "prestigio_chantaje", "prestigio_deuda", "delito_amenaza", "sospecha_fuerza", "amenaza_base",
          "amenaza_fama", "amenaza_arma", "deuda_pct", "chantaje_coste", "chantaje_horas", "chantaje_prob", "chantaje_ok", "rencor_fuerza", "rencor_chantaje",
@@ -166,13 +167,38 @@ def estado(p, l):
     return p.j.locales.get(l.id) if l is not None else None
 
 
+def legalizar(p):
+    """Un local tomado que luego compras deja de estar tomado: es un negocio comprado, con su género y lo que vendes, sin dueño
+    antiguo, rencor ni represalias. Así no sale dos veces ni paga dos veces (y se arreglan las partidas que ya lo tenían)."""
+    for lid in p.j.propiedades:
+        e = p.j.locales.get(lid)
+        if isinstance(e, dict) and e.get("modo") in MODOS:
+            for k in ("como", "dueno", "rencor", "amenaza", "oferta", "barrio", "barrio_tuyo", "tapadera", "dano"):
+                e.pop(k, None)
+            e["modo"] = "comprado"
+
+
+def comprar_tomado(p, l):
+    """Tras pagar un local que habías tomado: se lo compras a su dueño antiguo, y se dice."""
+    e = estado(p, l)
+    if not (isinstance(e, dict) and e.get("modo") in MODOS):
+        return
+    dueno = e.get("dueno") or tr("su dueño")
+    legalizar(p)
+    p.decir(_frase(AJ, "frases_comprado", dueno=dueno, local=l.nombre))
+
+
 def es_tomado(p, l):
     e = estado(p, l)
+    if e and e.get("modo") in MODOS and l.id in p.j.propiedades:
+        legalizar(p)
+        return False
     return bool(e and e.get("modo") in MODOS)
 
 
 def tomados(p):
     """Los locales que has tomado: [(lugar, estado)]."""
+    legalizar(p)
     out = []
     for lid, e in list(p.j.locales.items()):
         l = p.lug(lid)

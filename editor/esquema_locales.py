@@ -161,6 +161,7 @@ _FRA_TOM = {
     "frases_redada": (tr("Encuentran tu mercancía"), tr("Frases de la tapadera"), "{dueno}, {local}"),
     "frases_tapadera": (tr("El local blanquea"), tr("Frases de la tapadera"), "{local}, {euros}"),
     "frases_tapadera_pillada": (tr("Hacienda lo nota"), tr("Frases de la tapadera"), "{local}, {euros}"),
+    "frases_comprado": (tr("Compras un local que habías tomado"), tr("Frases de las consecuencias"), "{dueno}, {local}"),
 }
 _NUM_CON = {
     "compra_pct": (tr("Lo que cuesta un coche para la exposición, por ciento de su precio"), tr("General"), "", 0, 200),

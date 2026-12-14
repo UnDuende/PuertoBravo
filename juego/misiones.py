@@ -584,7 +584,7 @@ class Misiones:
             self.fijar_gps(v.x, v.y, v.nombre, auto=True, radio=4, callar=True)
         elif tipo == "sigilo" and l:
             self._gps_sigilo(ms, l)
-        elif tipo in ("ir", "entregar", "eliminar") and l:
+        elif tipo in ("ir", "entregar", "eliminar") and l and not self.combate_en_ring(p):
             self.gps_a_lugar(l, auto=True, callar=True)
         elif tipo == "recoger" and ms.get("objeto") is not None and not ms["recogido"]:
             o = ms["objeto"]
@@ -725,8 +725,8 @@ class Misiones:
             v.sirena = self.son("loc_vehiculo", bucle=True, xy=(x, y), ref=5, maxd=70)
             ms["veh"] = v
             self.fijar_gps(x, y, v.nombre, auto=True, radio=4)
-        elif tipo == "eliminar" and l:
-            self.gps_a_lugar(l, auto=True)
+        elif tipo == "eliminar" and l:                           # en un combate del gimnasio el rival está delante: sin GPS que pite
+            self.quitar_gps_auto() if self.combate_en_ring(p) else self.gps_a_lugar(l, auto=True)
             if p.get("ya"):
                 self._generar_enemigos(p, l)
         elif tipo == "recoger":
@@ -1889,9 +1889,10 @@ class Misiones:
     def _sin_persecucion_al_volver(self):
         """Al reintentar una misión fallida, o volver a su punto de control, nadie te busca: ni la persecución de antes,
         ni una llamada a la policía que iba de camino, ni el golpe de antes. Si el paso al que vuelves es huir de la
-        policía, es el propio paso el que la trae, con el nivel que dicen sus datos."""
+        policía, es el propio paso el que la trae, con el nivel que dicen sus datos. Y lo que quedó de la pelea ya no está."""
         self._cuentas_saldadas()
         self.pd_olvidar()
+        self.despejar_escena()
 
     def fallar_mision(self, motivo):
         if self.sis.suenos_noche.interceptar("mision_fallida", motivo):

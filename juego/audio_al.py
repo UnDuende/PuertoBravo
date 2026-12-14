@@ -14,12 +14,13 @@ import ctypes
 import math
 import os
 import sys
+import time
 import weakref
 
 import numpy as np
 
 from . import registro, rutas
-from .audio import SR, Mezclador
+from .audio import IMPORTANTES, SR, Mezclador
 
 AL_POSITION, AL_GAIN, AL_PITCH, AL_LOOPING, AL_BUFFER, AL_SOURCE_STATE = 0x1004, 0x100A, 0x1003, 0x1007, 0x1009, 0x1010
 AL_PLAYING, AL_PAUSED, AL_ORIENTATION, AL_SOURCE_RELATIVE = 0x1012, 0x1013, 0x100F, 0x202
@@ -178,7 +179,6 @@ class MezcladorAL(Mezclador):
         return ok
 
     def vigilar(self, ahora=None):
-        import time
         ahora = time.monotonic() if ahora is None else ahora
         if ahora - self._t_vigila < 1.5:
             return False
@@ -282,10 +282,21 @@ class MezcladorAL(Mezclador):
             return
         s = ctypes.c_uint(0)
         self.al.alGenSources(1, ctypes.byref(s))
-        if self.al.alGetError() or not s.value:          # sin fuentes libres: ese sonido no suena
-            c.fin = True
-            return
+        if self.al.alGetError() or not s.value:          # sin fuentes libres: se la cede el que menos se oye, si puede
+            victima = self._victima(c)
+            if victima is not None:
+                self._virtualizar(victima) if victima.bucle else self._soltar(victima)
+                self.al.alGenSources(1, ctypes.byref(s))
+            if victima is None or self.al.alGetError() or not s.value:
+                if c.bucle:                              # un bucle espera callado a que haya una; uno corto ya no suena
+                    c._virtual = True
+                else:
+                    c.fin = True
+                return
         c._src = s.value
+        c._virtual = False
+        c._pausado = False
+        c._filtro = 0.
         c._g = 0.0 if c.bucle else None                  # los bucles entran con fundido
         self.al.alSourcei(c._src, AL_BUFFER, b)
         self.al.alSourcei(c._src, AL_LOOPING, 1 if c.bucle else 0)
@@ -298,6 +309,52 @@ class MezcladorAL(Mezclador):
             self.al.alGetError()
         self._poner(c)
         self.al.alSourcePlay(c._src)
+
+    def _victima(self, c):
+        """A quién se le quita la fuente para que suene c, con las mismas prioridades que el tope de sonidos a la vez: una
+        señal de orientación quita lo que sea; un disparo, una sirena o una voz, el ambiente o un efecto corriente; uno
+        corriente, solo lo que ya casi no se oye. Nunca la interfaz, la música ni una señal. Siempre el que menos se oye."""
+        importante = c.nombre.startswith(IMPORTANTES)
+
+        def cede(v):
+            if v is c or v.fin or not getattr(v, "_src", 0) or v.protegido or v.cat in ("interfaz", "musica"):
+                return False
+            if c.protegido:
+                return True
+            if importante:
+                return v.cat == "ambiente" or not v.nombre.startswith(IMPORTANTES)
+            return (v._g or 0.0) < .03
+        with self._lock:
+            lista = list(self.canales)
+        return min((v for v in lista if cede(v)), key=lambda v: v._g or 0.0, default=None)
+
+    def _fuera(self, c, holgura=1.0):
+        """¿Está tan lejos (o tan bajo) que no se oye? Entonces no necesita una fuente de OpenAL, que son pocas."""
+        if c.xy is None:
+            return c.vol <= 0 or self.vols.get(c.cat, 1.0) <= 0
+        ox, oy, _ = self.oyente
+        return math.dist(c.xy, (ox, oy)) >= c.maxd * holgura
+
+    def callado(self, c):
+        return self._fuera(c)
+
+    def _virtualizar(self, c):
+        """Suelta su fuente sin acabar el sonido: sigue su curso sin sonar, y vuelve a sonar por donde iba al acercarse."""
+        s = getattr(c, "_src", 0)
+        if s:
+            c.pos = self.posicion(c)
+            self.al.alSourceStop(s)
+            u = ctypes.c_uint(s)
+            self.al.alDeleteSources(1, ctypes.byref(u))
+            c._src = 0
+        c._virtual = True
+
+    def _avanzar_virtual(self, c, dt):
+        c.pos += dt * SR * c.rate * (self.tono_mundo if c.cat in _CATS_MUNDO else 1.0)
+        if c.bucle:
+            c.pos %= max(1, c.largo)
+        elif c.pos >= c.largo:
+            c.fin = True
 
     def _soltar(self, c):
         s = getattr(c, "_src", 0)
@@ -377,7 +434,6 @@ class MezcladorAL(Mezclador):
         self.vigilar()
         with self._lock:
             lista = list(self.canales)
-        import time
         voz_grabada = any(c.nombre == "_voz_escena" and c.activo for c in lista)
         objetivo = .45 if self.atenuar and (voz_grabada or time.time() < self.duck_hasta) else 1.
         self.duck += (objetivo - self.duck) * (0.35 if objetivo < self.duck else 0.08)
@@ -387,15 +443,28 @@ class MezcladorAL(Mezclador):
         self.al.alListenerfv(AL_ORIENTATION, (ctypes.c_float * 6)(math.sin(r), 0.0, -math.cos(r), 0.0, 1.0, 0.0))
         self.al.alListenerf(AL_GAIN, float(self.vols["maestro"]))
         self._actualizar_eco()
+        ahora = time.monotonic()
+        dt = min(0.5, max(0.0, ahora - getattr(self, "_t_actualizado", ahora)))
+        self._t_actualizado = ahora
         estado = ctypes.c_int(0)
+        for c in lista:                                  # primero sueltan su fuente los que ya no se oyen: así hay para los que sí
+            if getattr(c, "_src", 0) and not c.fin and not c.parando and self._fuera(c, 1.1):
+                self._virtualizar(c)
         for c in lista:
             if c.fin:
                 if getattr(c, "_src", 0):
                     self._soltar(c)
                 continue
             if not getattr(c, "_src", 0):
+                if self._fuera(c):                       # lejos: sin fuente, que son pocas; sigue su curso callado
+                    c._virtual = True
+                    if c.parando:
+                        c.fin = True
+                    elif not self.pausar_canal(c):
+                        self._avanzar_virtual(c, dt)
+                    continue
                 self._crear_fuente(c)
-                if c.fin:
+                if c.fin or not c._src:
                     continue
             self._poner(c)
             if c.parando and c._g < 0.01:

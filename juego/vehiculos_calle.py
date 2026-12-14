@@ -237,6 +237,21 @@ class VehiculosCalle:
         self.t_vc_choque_voz = -9.0
         self.vc_ultimo_pie = None
 
+    def despejar_escena(self):
+        """Tras caer (horas en el hospital) o al volver a una misión: lo que dejó la pelea ya no está. Los restos de los
+        vehículos que ardían están apagados, y lo que soltaron los caídos (dinero, munición, armas) y los objetos de una
+        misión que ya no está en marcha, recogidos. Lo demás que hay en el suelo (objetos de valor, casquillos) sigue."""
+        for f in [f for f in self.vc_fuegos if f.get("restos")]:
+            self.vc_fuegos.remove(f)
+            if f.get("canal") is not None:
+                f["canal"].parar()
+        actual = (self.mision or {}).get("objeto")
+        for o in [o for o in self.objetos if o.tag == "botin" or (o.tipo == "mision" and o is not actual)]:
+            if o.canal is not None:
+                o.canal.parar()
+                o.canal = None
+            self.objetos.remove(o)
+
     def vc_cambio_mapa(self):
         """Al cambiar de localidad no queda nada de lo de la calle anterior, y el coche remolcado se suelta."""
         for f in getattr(self, "vc_fuegos", []):
@@ -520,6 +535,8 @@ class VehiculosCalle:
         if not self.cfg["bomberos_acuden"] or self.en_servidor or self.mundo.tipo == "mar" or v.modelo.get("barco") or v.modelo.get("vuela"):
             return
         f = self.vc_incendio(v.x, v.y, tr("los restos de {vehiculo}").format(vehiculo=v.nombre.lower()), AJ("restos_segundos"))
+        if f is not None:
+            f["restos"] = True
         if f is not None and f["d"] < 120:
             self.decir(frase("frases_restos", vehiculo=v.nombre.lower()))
 

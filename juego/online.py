@@ -26,7 +26,7 @@ class Remoto:
         self.t_paso = 0.0
         self.visto = False
         self.aspecto = ""          # lo que lleva puesto, como lo cuenta su juego
-        self.pasajero_de = None    # en un servidor: id del jugador en cuyo vehículo va de pasajero
+        self.pasajero_de = None    # id del jugador en cuyo vehículo va de pasajero (en un servidor y jugando con amigos)
         self.radio = ""            # en un servidor: la emisora del juego que lleva puesta en su vehículo
         self.ficha = ""            # en un servidor: su frase de rol, cuando la has pedido
 
@@ -183,12 +183,25 @@ class Online:
         """Texto con dónde está otro jugador respecto a ti."""
         if r.mapa is None:
             return tr('{nombre}, todavía sin situar').format(nombre=(r.nombre))
-        como = tr("al volante") if r.veh else tr("a pie")
+        como = self.como_va(r)
         if r.mapa != self.mundo.id:
             m = self.mapas.get(r.mapa)
             return tr('{nombre}, {como}, en {v}').format(nombre=(r.nombre), como=(como), v=(m.nombre if m else tr('otra localidad')))
         x, y = self.pos()
         return f"{r.nombre}, {como}, {M.metros(r.dist(x, y))}, {self.direccion_txt(r.x, r.y)}"
+
+    def como_va(self, r):
+        """Cómo va otro jugador: al volante, a pie o de pasajero (contigo o con otro). Quien va de pasajero no tiene vehículo
+        propio en lo que manda su juego, pero no va a pie; y quien te lleva, te lleva."""
+        if r.veh and getattr(self, "pasajero", None) == r.id:
+            return tr("al volante, llevándote")
+        lleva = getattr(r, "pasajero_de", None)
+        if lleva is not None:
+            if getattr(self, "red", None) is not None and lleva == self.red.id:
+                return tr("de pasajero en tu vehículo")
+            otro = self.remotos.get(lleva)
+            return tr("de pasajero con {nombre}").format(nombre=otro.nombre) if otro is not None else tr("de pasajero")
+        return tr("al volante") if r.veh else tr("a pie")
 
     def gps_a_amigo(self, r):
         if r.mapa is None:
@@ -605,6 +618,9 @@ class Online:
             self.son("evento", cat="interfaz")
             self.decir(texto + tr(" Para aceptar, abre el móvil con M y entra en Jugar con amigos."))
         elif que in ("sube", "baja"):
+            quien = self.remotos.get(de)                         # lo saben todos: quien sube va de pasajero, no a pie
+            if quien is not None:
+                quien.pasajero_de = d.get("a") if que == "sube" and isinstance(d.get("a"), int) else None
             if d.get("a") == self.red.id and getattr(self, "en_servidor", False):      # quién va contigo: a tus pasajeros no los atropellas
                 (self.sv["pasajeros"].add if que == "sube" else self.sv["pasajeros"].discard)(de)
             if d.get("a") == self.red.id:

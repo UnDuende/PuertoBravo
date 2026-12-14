@@ -29,10 +29,12 @@ AJ = Ajustes("ajustes_noches", {
     "afinidad_no_gusto": 3, "afinidad_respeto": 2, "afinidad_parar_preguntando": 2, "afinidad_deseo": 1, "afinidad_deseo_cumplido": 4,
     "preguntar_afinidad": 45, "propone_pct": 25, "propone_afinidad": 55, "ambiente_pct": 85,
     "peso_encanta": 25, "peso_curiosidad": 45, "peso_no": 30, "contacto_encanta": 2, "contacto_curiosidad": 3, "contacto_no": 2,
+    "minutos_ir_juntos": 240,
 }, {
     "tipos_hotel": ["hotel"], "ambientes_playa": ["amb_playa"],
     "frases_ir_juntos": [tr("Para pasar la noche, id juntos a {donde}: te lo marco en el GPS. {n} va contigo; al llegar, desde su ficha, empieza la noche.")],
     "frases_manana": [tr("Por la mañana, cada uno vuelve a lo suyo.")],
+    "frases_llegais_noche": [tr("Llegáis juntos a {donde}. {n} se queda contigo: en su ficha, Pasar la noche juntos.")],
     "frases_pregunta": [tr("Le preguntas a {n}, bajito, si le apetecería {f}.")],
     "frases_si_encanta": [tr("{n} se muerde el labio y asiente. «Sí. Muchísimo que sí.»")],
     "frases_si_curiosidad": [tr("«Me da curiosidad», reconoce {n}. «Probamos, y si no me gusta, paramos. ¿Trato?»")],
@@ -207,8 +209,11 @@ def ir_juntos(p, pers, det):
     """No estáis en la puerta del sitio de la noche: os lo marca el GPS y vais juntos, a pie o en el vehículo; la noche empieza
     al llegar, desde su ficha: nada de aparecer de golpe en otra parte."""
     cumplida = encuentros.ya_juntos(p, pers["id"], decir=False)  # la quedada que teníais para más tarde ya está hecha
-    if not (p.acompanante and p.acompanante.get("pid") == pers["id"]):
-        sistemas.empezar_paseo(p, pers)
+    if not (p.acompanante and p.acompanante.get("pid") == pers["id"]) and not sistemas.empezar_paseo(p, pers, noche=True):
+        return False                                             # ya vas con otra persona: lo dice empezar_paseo
+    a = p.acompanante
+    a["noche"] = det["lugar"].id if det.get("lugar") is not None else None      # al llegar allí no se despide: os quedáis
+    a["hasta"] = max(a["hasta"], p.dia * 1440 + p.reloj + AJ.entero("minutos_ir_juntos"))
     if det.get("lugar") is not None:
         p.gps_a_lugar(det["lugar"])
     p.decir(AJ.frase("frases_ir_juntos", n=pers["nombre"], donde=det["donde"]) + (" " + cumplida if cumplida else ""), True)

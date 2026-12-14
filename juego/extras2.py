@@ -559,6 +559,11 @@ class Extras2:
     # policía en mitad del combate. Se entra al empezar el combate y se vuelve a la puerta del gimnasio al terminar, de
     # cualquier manera: ganando, perdiendo, dejándolo o cayendo. En un servidor, y en las peleas ilegales de los mods, se
     # sigue peleando en la calle.
+    def combate_en_ring(self, paso):
+        """¿Es este paso un asalto de un combate del gimnasio? El rival está delante desde la campana, así que el GPS no
+        marca nada ni pita (al terminar, la vuelta a la puerta del gimnasio es automática)."""
+        return bool(self.mision and self.mision["def"].get("solo_punos") and paso.get("tipo") == "eliminar" and paso.get("ya"))
+
     def hay_arena(self):
         return ARENA in self.mapas and ARENA_RING in self.lugares and not getattr(self, "en_servidor", False)
 

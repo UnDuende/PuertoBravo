@@ -11,7 +11,7 @@ from .suenos import regalado_a
 from . import oficios_jugados
 from . import bingo, tragaperras
 from . import menus_carretera, menus_contrabando
-from . import venta_lugares
+from . import locales, venta_lugares
 from . import taxi_alquilado
 
 
@@ -1205,6 +1205,7 @@ def _negocio(p, l):
             app.cerrar(m)
             app.son("mision_ok")
             app.decir(tr('¡{nombre} es tuyo! Ganarás {ingresos} euros cada día.').format(nombre=(l.nombre), ingresos=(ingresos)), True)
+            locales.comprar_tomado(p, l)                     # si lo habías tomado, deja de estarlo: no sale ni paga dos veces
     p.sis.mercado_precios.visto(aid, precio)
     m = _menu_lugar(p, l, p.sis.negocios_mas.opciones_cliente(l) + [Opcion(tr('Comprar el negocio por {precio} euros. Da {ingresos} euros al día').format(precio=(precio), ingresos=(ingresos)), comprar, ayuda=l.desc)]
                     + p.truco_opciones_negocio(l, Opcion, lambda: app.cerrar(m))      # a plazos y sin entrada, con el truco (trucos_mundo.py)

@@ -470,15 +470,16 @@ class Conduccion:
         self.oy_rumbo = v.rumbo
         self.ultimo_veh = None
         self.son_puerta(v)
-        # El motor al subir (issues 48 y 61): en marcha si ya lo estaba (en un golpe, o quitado a su conductor); si no, arranca
-        # solo con la opción «Arrancar el motor al subir», salvo que lo dejaras apagado con Mayúsculas E. Sin motor, nada.
+        # El motor al subir (issues 48 y 61): en marcha si ya lo estaba (en un golpe, o quitado a su conductor) o si conduce
+        # otro (tu chófer, tu pareja, alguien que te lleva: lo arranca quien conduce, también con el arranque a mano de
+        # Mayúsculas E); si no, arranca solo con la opción «Arrancar el motor al subir», salvo que lo dejaras apagado con
+        # Mayúsculas E. Sin motor, nada.
         sin_motor = v.modelo.get("motor") == "motor_bici" or bool(v.modelo.get("sin_motor"))
         en_marcha = bool(getattr(v, "en_marcha", False))
         dejado_apagado = bool(getattr(v, "motor_apagado", False)) and not en_marcha
-        arranca = sin_motor or en_marcha or (self.cfg["motor_al_subir"] and not dejado_apagado)
-        # Robado aparcado: sin llave no arranca solo, ni con «Arrancar el motor al subir». Antes la opción lo arrancaba al
-        # momento y el puente quedaba pendiente para la siguiente vez (una grúa robada, por ejemplo, salía andando).
-        sin_llave = not sin_motor and not en_marcha and bool(getattr(v, "puente", False)) and _ajustes_motor(self.datos)["puente"] > 0
+        arranca = sin_motor or en_marcha or con_chofer or (self.cfg["motor_al_subir"] and not dejado_apagado)
+        # Robado aparcado: sin llave no arranca solo, ni con «Arrancar el motor al subir»: el puente se hace antes de andar.
+        sin_llave = not con_chofer and not sin_motor and not en_marcha and bool(getattr(v, "puente", False)) and _ajustes_motor(self.datos)["puente"] > 0
         if sin_llave:
             arranca = False
         if arranca:
@@ -1544,6 +1545,9 @@ class Conduccion:
                 v.ardiendo -= dt
                 if v.fuego:
                     v.fuego.mover(v.x, v.y)
+                if v is j.veh and v.ardiendo > 0 and int(v.ardiendo / 2.5) != int((v.ardiendo + dt) / 2.5):
+                    # ardiendo ya no anda: se recuerda cómo salir, por encima de lo demás que se esté diciendo
+                    self.decir(tr("¡Tu vehículo arde y no anda! Sal con F: explota en {s} segundos.").format(s=max(1, round(v.ardiendo))), True)
                 if v.ardiendo <= 0:
                     self.explotar(v)
                     continue

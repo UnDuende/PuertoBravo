@@ -20,6 +20,8 @@ _NUMEROS = {
     "articulo_animo": (tr("Ánimo de más con lo comprado para ese tipo de noche"), tr("Noches"), tr("Las velas en una romántica, el aceite en una tranquila..."), 0, 50, 6),
     "articulo_afinidad": (tr("Y afinidad de más"), tr("Noches"), "", 0, 50, 4),
     "ambiente_pct": (tr("Por ciento de noches con ambiente, si alguno encaja"), tr("Noches"), tr("Con cero, nunca hay ambiente."), 0, 100, 85),
+    "minutos_ir_juntos": (tr("Minutos de juego que te acompaña de camino al sitio de la noche"), tr("Noches"),
+                          tr("Si no estáis en la puerta, vais juntos: pasado este rato, se despide."), 30, 1440, 240),
     "afinidad_encanta": (tr("Afinidad si la fantasía le encanta"), tr("Fantasías"), "", 0, 50, 8),
     "animo_encanta": (tr("Y ánimo de más"), tr("Fantasías"), "", 0, 50, 8),
     "afinidad_curiosidad": (tr("Afinidad si le daba curiosidad y le ha gustado"), tr("Fantasías"), tr("Desde entonces, le encanta."), 0, 50, 4),
@@ -43,6 +45,7 @@ _NUMEROS = {
 _FRASES = {
     "frases_ir_juntos": (tr("No estáis en la puerta del sitio: id juntos"), tr("Una por línea, con {n} y {donde}.")),
     "frases_manana": (tr("Por la mañana, cada uno a lo suyo"), tr("Una por línea.")),
+    "frases_llegais_noche": (tr("Llegáis juntos al sitio de la noche"), tr("Una por línea, con {n} y {donde}.")),
     "frases_pregunta": (tr("Le preguntas antes"), tr("Una por línea, con {n} y {f}, la fantasía.")),
     "frases_si_encanta": (tr("Dice que sí: le encanta"), _CON_N),
     "frases_si_curiosidad": (tr("Dice que sí: le da curiosidad"), _CON_N),
