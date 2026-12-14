@@ -1154,14 +1154,15 @@ def personas_aqui(p, lugar):
     return [x for x in p.dato_adulto("personas") if x.get("lugar") == lugar.id and encuentros.presente(p, x)]
 
 
-def empezar_paseo(p, pers, plan=None):
-    """Se viene contigo. Con `plan` (una actividad), es una cita: el plan pasa al llegar a un sitio que sirve para él."""
+def empezar_paseo(p, pers, plan=None, noche=False):
+    """Se viene contigo. Con `plan` (una actividad), es una cita: el plan pasa al llegar a un sitio que sirve para él. Con
+    `noche`, os vais juntos a pasar la noche (noches.ir_juntos): vale aunque hoy ya hayáis salido."""
     j = p.j
     r = p.relacion(pers["id"])
     if p.acompanante:
         p.decir(tr('Ya vas con {nombre}.').format(nombre=(p.acompanante['nombre'])), True)
         return False
-    if p._hecho_hoy(r, "paseo"):
+    if p._hecho_hoy(r, "paseo") and not noche:
         p.decir(tr('Hoy ya habéis salido. {nombre} tiene cosas que hacer.').format(nombre=(pers['nombre'])), True)
         return False
     x, y = p.pos()
@@ -1279,6 +1280,15 @@ def con_acompanante_en_local(p, lugar, menu, Opcion):
     a = p.acompanante
     if not a:
         return
+    if a.get("noche") and a["noche"] == lugar.id:               # habéis venido a pasar la noche: se empieza desde aquí mismo
+        texto = tr("Pasar la noche con {nombre}").format(nombre=a["nombre"])
+        ayuda = tr("Abre su ficha de Vida social, la misma del móvil: allí, Pasar la noche juntos.")
+
+        def hacer():
+            from . import menus_adultos
+            menus_adultos.vida_social(p, directo=a["pid"])
+        menu.opciones.insert(max(0, len(menu.opciones) - 1), Opcion(texto, hacer, ayuda=ayuda))
+        return
     if lugar.tipo in ("comida", "pizzeria", "bar", "taberna", "heladeria"):
         clave, precio = "invitado", p.precio("invitar_acompanante", 12)
         texto = tr('Invitar a {nombre} a tomar algo: {precio} euros').format(nombre=a["nombre"], precio=precio)
@@ -1319,6 +1329,12 @@ def visita_con_acompanante(p, lugar):
     """Al entrar en un sitio con tu acompañante: si es un buen plan, le gusta. Si es donde estaba, se queda."""
     a = p.acompanante
     if not a:
+        return
+    if a.get("noche") and a["noche"] == lugar.id:               # habéis venido juntos a pasar la noche: no se despide en la puerta
+        if not a.get("llegada_noche"):
+            a["llegada_noche"] = True
+            from . import noches
+            p.decir(noches.AJ.frase("frases_llegais_noche", n=a["nombre"], donde=lugar.nombre))
         return
     if a.get("plan"):                                            # una cita en persona: el plan pasa al llegar a un sitio que sirve (encuentros.py)
         from . import encuentros
