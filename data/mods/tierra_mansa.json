@@ -1,0 +1,1519 @@
+{
+ "info": {
+  "nombre": "Tierra Mansa",
+  "autor": "Puerto Bravo",
+  "version": "1.0",
+  "formato": 2,
+  "sin_conexion": true,
+  "descripcion": "Una comarca rural al norte de Puerto Bravo para vivir sin prisa: el pueblo de Sauce Manso, Los Llanos con sus ranchos, granjas y caminos de tierra, la ribera del río Manso, La Espesura (un bosque espeso de pájaros, cascadas y lluvia) y las Dunas de Arenisca con el pueblito de Pozo Seco. Se pasea, se observan animales para el cuaderno de campo, se pesca, se caza en temporada, se monta a caballo, se trabaja en el campo con la cooperativa y se compran parcelas para encargar una casa de campo. Sin misiones obligatorias: tres encargos tranquilos, si te apetecen. Solo se juega sin conexión."
+ },
+ "lugares": [
+  {
+   "id": "pb_salida_tierra_mansa",
+   "nombre": "Salida norte, carretera de Tierra Mansa",
+   "tipo": "salida",
+   "mapa": "puerto_bravo",
+   "bloque": [
+    3,
+    7
+   ],
+   "lado": "N",
+   "pos": 20,
+   "desc": "La carretera que sube entre trigales hacia Tierra Mansa, el campo, el río y las dunas.",
+   "sonido": "lugar_salida",
+   "a_mapa": "tierra_mansa",
+   "a_lugar": "tm_salida",
+   "km": 40,
+   "horas": 0.9
+  }
+ ],
+ "mapas": [
+  {
+   "id": "tierra_mansa",
+   "nombre": "Tierra Mansa",
+   "tipo": "pueblo",
+   "avenidas": [
+    "Camino de los Corrales",
+    "Camino de las Eras",
+    "Vereda del Trigal",
+    "Calle Mayor del Sauce",
+    "Calle de la Ermita",
+    "Camino del Vado",
+    "Senda de los Helechos",
+    "Senda de la Ceiba",
+    "Camino del Barranco"
+   ],
+   "calles": [
+    "Carretera de Puerto Bravo",
+    "Calle de la Plaza",
+    "Camino del Molino",
+    "Camino del Río Manso",
+    "Cañada de los Pastores",
+    "Pista de las Dunas",
+    "Camino del Pozo Seco",
+    "Senda de la Duna Alta",
+    "Camino del Horizonte"
+   ],
+   "barrios": [
+    {
+     "id": "tm_sauce",
+     "nombre": "Sauce Manso",
+     "i": [
+      3,
+      4
+     ],
+     "j": [
+      0,
+      1
+     ],
+     "ambiente": "amb_campo",
+     "vehiculos": [
+      "tractor",
+      "pickup",
+      "utilitario",
+      "furgoneta",
+      "bici"
+     ],
+     "descripcion": "Sauce Manso, el pueblo de Tierra Mansa: una plaza con un sauce enorme, casas encaladas, un bar, una tienda y una ermita. Aquí la prisa no ha llegado."
+    },
+    {
+     "id": "tm_llanos",
+     "nombre": "Los Llanos",
+     "i": [
+      0,
+      2
+     ],
+     "j": [
+      0,
+      4
+     ],
+     "ambiente": "amb_campo",
+     "vehiculos": [
+      "tractor",
+      "todoterreno",
+      "pickup",
+      "quad",
+      "bici"
+     ],
+     "naturaleza": "pradera",
+     "descripcion": "Los Llanos: campo abierto de trigales, ranchos de ganado, granjas y caminos de tierra entre cercas de piedra. Huele a heno y a tierra."
+    },
+    {
+     "id": "tm_ribera",
+     "nombre": "La Ribera del Manso",
+     "i": [
+      3,
+      4
+     ],
+     "j": [
+      2,
+      4
+     ],
+     "ambiente": "amb_parque",
+     "vehiculos": [
+      "todoterreno",
+      "bici"
+     ],
+     "naturaleza": "ribera",
+     "descripcion": "La Ribera del Manso: chopos, sauces, huertas regadas por acequias y el río, que baja limpio y con truchas."
+    },
+    {
+     "id": "tm_espesura",
+     "nombre": "La Espesura",
+     "i": [
+      5,
+      7
+     ],
+     "j": [
+      0,
+      4
+     ],
+     "ambiente": "amb_montana",
+     "vehiculos": [
+      "todoterreno",
+      "quad"
+     ],
+     "naturaleza": "espesura",
+     "descripcion": "La Espesura: un bosque espeso y húmedo de árboles gigantes, helechos y lianas, con pájaros de colores, monos aulladores y lluvia casi todas las tardes."
+    },
+    {
+     "id": "tm_dunas",
+     "nombre": "Las Dunas de Arenisca",
+     "i": [
+      0,
+      4
+     ],
+     "j": [
+      5,
+      7
+     ],
+     "ambiente": "amb_montana",
+     "vehiculos": [
+      "todoterreno",
+      "quad"
+     ],
+     "naturaleza": "desierto",
+     "descripcion": "Las Dunas de Arenisca: un mar de arena dorada que el viento mueve cada noche. De día, calor que hace temblar el aire; de noche, frío y estrellas."
+    },
+    {
+     "id": "tm_pozo_seco",
+     "nombre": "Pozo Seco",
+     "i": [
+      5,
+      7
+     ],
+     "j": [
+      5,
+      7
+     ],
+     "ambiente": "amb_campo",
+     "vehiculos": [
+      "todoterreno",
+      "pickup",
+      "quad"
+     ],
+     "naturaleza": "desierto",
+     "descripcion": "Pozo Seco: una docena de casas de adobe alrededor de un pozo, una cantina y un surtidor, al borde del desierto. Viento, polvo y buena gente."
+    }
+   ],
+   "bloques": {
+    "0,0": "hierba",
+    "0,1": "hierba",
+    "0,2": "hierba",
+    "0,3": "hierba",
+    "0,4": "hierba",
+    "0,5": "arena",
+    "0,6": "arena",
+    "0,7": "arena",
+    "1,0": "hierba",
+    "1,1": "hierba",
+    "1,2": "hierba",
+    "1,3": "hierba",
+    "1,4": "hierba",
+    "1,5": "arena",
+    "1,6": "arena",
+    "1,7": "arena",
+    "2,0": "hierba",
+    "2,1": "hierba",
+    "2,2": "hierba",
+    "2,3": "hierba",
+    "2,4": "hierba",
+    "2,5": "arena",
+    "2,6": "arena",
+    "2,7": "arena",
+    "3,1": "plaza",
+    "3,2": "hierba",
+    "3,3": "hierba",
+    "3,4": "hierba",
+    "3,5": "arena",
+    "3,6": "arena",
+    "3,7": "arena",
+    "4,2": "hierba",
+    "4,3": "hierba",
+    "4,4": "hierba",
+    "4,5": "arena",
+    "4,6": "arena",
+    "4,7": "arena",
+    "5,0": "hierba",
+    "5,1": "hierba",
+    "5,2": "hierba",
+    "5,3": "hierba",
+    "5,4": "hierba",
+    "5,6": "arena",
+    "5,7": "arena",
+    "6,0": "hierba",
+    "6,1": "hierba",
+    "6,2": "hierba",
+    "6,3": "hierba",
+    "6,4": "hierba",
+    "6,6": "plaza",
+    "6,7": "arena",
+    "7,0": "hierba",
+    "7,1": "hierba",
+    "7,2": "hierba",
+    "7,3": "hierba",
+    "7,4": "hierba",
+    "7,5": "arena",
+    "7,7": "arena"
+   },
+   "trafico": 1,
+   "peatones": 2,
+   "aparcados": true,
+   "sin_sucesos": true,
+   "transporte": false,
+   "nombre_objeto": "Herradura de la suerte",
+   "casetes": [
+    [
+     60,
+     120
+    ],
+    [
+     200,
+     260
+    ],
+    [
+     330,
+     200
+    ],
+    [
+     520,
+     120
+    ],
+    [
+     610,
+     330
+    ],
+    [
+     150,
+     520
+    ],
+    [
+     380,
+     600
+    ],
+    [
+     600,
+     610
+    ]
+   ],
+   "tren_eje": "H",
+   "tren_n": 0,
+   "lugares": [
+    {
+     "id": "tm_salida",
+     "nombre": "Salida sur, carretera de Puerto Bravo",
+     "tipo": "salida",
+     "bloque": [
+      3,
+      0
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "La carretera que baja entre trigales y alamedas hasta Puerto Bravo.",
+     "a_mapa": "puerto_bravo",
+     "a_lugar": "pb_salida_tierra_mansa",
+     "km": 40,
+     "horas": 0.9
+    },
+    {
+     "id": "tm_colmado",
+     "nombre": "Colmado La Espiga",
+     "tipo": "tienda",
+     "bloque": [
+      3,
+      0
+     ],
+     "lado": "N",
+     "pos": 20,
+     "desc": "Una tienda de pueblo con sacos de legumbres, pan del día y de todo un poco. Se fía hasta la cosecha.",
+     "vende": [
+      "botiquin",
+      "pienso"
+     ]
+    },
+    {
+     "id": "tm_botica",
+     "nombre": "Botica de Sauce Manso",
+     "tipo": "farmacia",
+     "bloque": [
+      3,
+      0
+     ],
+     "lado": "E",
+     "pos": 36,
+     "desc": "Una botica pequeña con tarros de cerámica y una boticaria que conoce a todo el valle."
+    },
+    {
+     "id": "tm_surtidor",
+     "nombre": "Surtidor del Cruce",
+     "tipo": "tienda",
+     "bloque": [
+      3,
+      0
+     ],
+     "lado": "O",
+     "pos": 36,
+     "desc": "Dos surtidores viejos a la sombra de un sauce, una nevera de refrescos y un mecánico que dormita.",
+     "surtidor": true,
+     "cajero": true,
+     "vende": [
+      "botiquin"
+     ]
+    },
+    {
+     "id": "tierra_mansa_tren",
+     "nombre": "Apeadero de Tierra Mansa",
+     "tipo": "tren",
+     "bloque": [
+      4,
+      0
+     ],
+     "lado": "S",
+     "pos": 20,
+     "desc": "Un andén con un banco de madera, una campana y el panel de salidas. De aquí sale el regional a Puerto Bravo."
+    },
+    {
+     "id": "tm_estacion",
+     "nombre": "Parada del autobús de Sauce Manso",
+     "tipo": "estacion",
+     "bloque": [
+      4,
+      0
+     ],
+     "lado": "S",
+     "pos": 62,
+     "desc": "Una marquesina de chapa junto al abrevadero. El autobús pasa sin prisa.",
+     "precio": 20,
+     "cajero": true
+    },
+    {
+     "id": "tm_abrevadero",
+     "nombre": "Bar El Abrevadero",
+     "tipo": "taberna",
+     "bloque": [
+      4,
+      0
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "El bar del pueblo: partidas de dominó, vino de la tierra y las noticias del campo antes que en el periódico.",
+     "carta": "bar"
+    },
+    {
+     "id": "tm_cuartel",
+     "nombre": "Cuartelillo de Sauce Manso",
+     "tipo": "comisaria",
+     "bloque": [
+      4,
+      0
+     ],
+     "lado": "E",
+     "pos": 36,
+     "desc": "Dos agentes, un perro viejo y una máquina de escribir. Aquí casi nunca pasa nada."
+    },
+    {
+     "id": "tm_consultorio",
+     "nombre": "Consultorio rural de Sauce Manso",
+     "tipo": "hospital",
+     "bloque": [
+      4,
+      0
+     ],
+     "lado": "O",
+     "pos": 36,
+     "desc": "Una médica que viene tres días a la semana y una enfermera que no se va nunca."
+    },
+    {
+     "id": "tm_meson",
+     "nombre": "Mesón La Trébede",
+     "tipo": "comida",
+     "bloque": [
+      4,
+      1
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Guisos de cuchara, pan de leña y migas de pastor al mediodía.",
+     "carta": "meson"
+    },
+    {
+     "id": "tm_casa_rural",
+     "nombre": "Casa rural El Sauce",
+     "tipo": "hotel",
+     "bloque": [
+      4,
+      1
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Una casona de piedra con vigas de madera, colchas de lana y desayuno con huevos del corral.",
+     "precio_noche": 40,
+     "cajero": true
+    },
+    {
+     "id": "tm_armeria",
+     "nombre": "Armería El Zurrón",
+     "tipo": "armeria",
+     "bloque": [
+      4,
+      1
+     ],
+     "lado": "E",
+     "pos": 36,
+     "desc": "Escopetas de caza, cartuchos, cuchillos de monte y la licencia de caza para el coto."
+    },
+    {
+     "id": "tm_ermita",
+     "nombre": "Ermita de la Virgen del Trigo",
+     "tipo": "monumento",
+     "bloque": [
+      4,
+      1
+     ],
+     "lado": "O",
+     "pos": 36,
+     "desc": "Una ermita encalada con una espadaña y una campana que toca a mediodía.",
+     "sonido": "lugar_iglesia"
+    },
+    {
+     "id": "tm_fuente",
+     "nombre": "Plaza del Sauce",
+     "tipo": "monumento",
+     "bloque": [
+      3,
+      1
+     ],
+     "xy": [
+      45,
+      45
+     ],
+     "desc": "La plaza del pueblo, con un sauce enorme, bancos de piedra y un caño que no se seca nunca.",
+     "fuente": true,
+     "sonido": "lugar_fuente"
+    },
+    {
+     "id": "tm_cooperativa",
+     "nombre": "Cooperativa Agraria de Tierra Mansa",
+     "tipo": "monumento",
+     "bloque": [
+      2,
+      0
+     ],
+     "lado": "E",
+     "pos": 36,
+     "desc": "Una nave de grano, básculas, tractores y una pizarra con los jornales del día.",
+     "vehiculo": "tractor"
+    },
+    {
+     "id": "tm_taller",
+     "nombre": "Taller agrícola Hermanos Lindero",
+     "tipo": "taller",
+     "bloque": [
+      2,
+      1
+     ],
+     "lado": "E",
+     "pos": 36,
+     "desc": "Arreglan tractores, cosechadoras y lo que les lleves, aunque sea con alambre."
+    },
+    {
+     "id": "tm_rancho_alamos",
+     "nombre": "Rancho Los Álamos",
+     "tipo": "negocio",
+     "bloque": [
+      0,
+      1
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Un rancho de ganado con corrales, un pozo con molino de viento y doscientas cabezas. Se vende con todo.",
+     "precio": 26000,
+     "ingresos": 520
+    },
+    {
+     "id": "tm_cuadra",
+     "nombre": "Cuadra y escuela de equitación El Estribo",
+     "tipo": "monumento",
+     "bloque": [
+      1,
+      2
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Boxes con caballos, olor a cuero y heno, y una pista de arena donde se dan clases.",
+     "cuadra_caballos": true,
+     "montar_caballo": true,
+     "naturaleza": "granja"
+    },
+    {
+     "id": "tm_granja",
+     "nombre": "Granja de La Pradera",
+     "tipo": "monumento",
+     "bloque": [
+      1,
+      1
+     ],
+     "xy": [
+      45,
+      45
+     ],
+     "desc": "Una granja con gallinero, establo, cochiquera y un huerto. Se puede pasear entre los animales.",
+     "naturaleza": "granja"
+    },
+    {
+     "id": "tm_casa_pinarejo",
+     "nombre": "Casa de labor del Pinarejo",
+     "tipo": "casa",
+     "bloque": [
+      2,
+      3
+     ],
+     "lado": "O",
+     "pos": 36,
+     "desc": "Una casa de labor encalada con porche, chimenea, un pinar detrás y cochera para tres vehículos.",
+     "precio": 9500,
+     "garaje": 3
+    },
+    {
+     "id": "tm_camino_herradura",
+     "nombre": "Camino de herradura de Los Llanos",
+     "tipo": "monumento",
+     "bloque": [
+      0,
+      2
+     ],
+     "xy": [
+      45,
+      45
+     ],
+     "desc": "Un camino de tierra entre cercas de piedra, perfecto para ir a caballo o andando.",
+     "naturaleza": "pradera",
+     "montar_caballo": true
+    },
+    {
+     "id": "tm_alto_molino",
+     "nombre": "Alto del Molino Viejo",
+     "tipo": "monumento",
+     "bloque": [
+      1,
+      4
+     ],
+     "xy": [
+      50,
+      60
+     ],
+     "desc": "Una loma con un molino de piedra sin aspas. Desde arriba se ve todo el llano, el río y las dunas al norte.",
+     "naturaleza": "pradera",
+     "montar_caballo": true
+    },
+    {
+     "id": "tm_trigales",
+     "nombre": "Trigales de la Cañada",
+     "tipo": "monumento",
+     "bloque": [
+      2,
+      2
+     ],
+     "xy": [
+      45,
+      45
+     ],
+     "desc": "Campos de trigo y girasol hasta donde alcanza la vista, cruzados por una cañada de pastores.",
+     "naturaleza": "pradera"
+    },
+    {
+     "id": "tm_coto",
+     "nombre": "Coto de Los Llanos",
+     "tipo": "coto",
+     "bloque": [
+      0,
+      3
+     ],
+     "xy": [
+      40,
+      40
+     ],
+     "desc": "Rastrojos, lindes de zarzas y un arroyo: liebres, perdices y codornices en temporada."
+    },
+    {
+     "id": "tm_carrera_llanos",
+     "nombre": "Salida de la carrera de los caminos",
+     "tipo": "carrera",
+     "bloque": [
+      1,
+      0
+     ],
+     "lado": "S",
+     "pos": 60,
+     "desc": "En fiestas se corre por los caminos de tierra con lo que tenga ruedas."
+    },
+    {
+     "id": "tm_vado",
+     "nombre": "Vado de las Lavanderas",
+     "tipo": "pesca",
+     "bloque": [
+      3,
+      2
+     ],
+     "xy": [
+      30,
+      50
+     ],
+     "desc": "Un vado de piedras planas donde el río Manso corre limpio. Carpas y truchas.",
+     "agua": "rio",
+     "sonido": "lugar_rio"
+    },
+    {
+     "id": "tm_soto",
+     "nombre": "Soto de los Chopos",
+     "tipo": "monumento",
+     "bloque": [
+      4,
+      2
+     ],
+     "xy": [
+      50,
+      40
+     ],
+     "desc": "Un soto de chopos y sauces junto al río, con mesas de piedra y un manantial.",
+     "naturaleza": "ribera",
+     "fuente": true
+    },
+    {
+     "id": "tm_merendero",
+     "nombre": "Merendero del Río Manso",
+     "tipo": "comida",
+     "bloque": [
+      3,
+      3
+     ],
+     "lado": "O",
+     "pos": 36,
+     "desc": "Una caseta de madera con mesas bajo una parra: bocadillos, limonada y sandía fresca."
+    },
+    {
+     "id": "tm_poza",
+     "nombre": "Poza del Remanso",
+     "tipo": "pesca",
+     "bloque": [
+      4,
+      4
+     ],
+     "xy": [
+      50,
+      40
+     ],
+     "desc": "Una poza honda y tranquila bajo un sauce llorón. Aquí pican las truchas grandes.",
+     "agua": "rio",
+     "sonido": "lugar_rio"
+    },
+    {
+     "id": "tm_huertas",
+     "nombre": "Huertas de la Vega",
+     "tipo": "monumento",
+     "bloque": [
+      3,
+      4
+     ],
+     "xy": [
+      40,
+      40
+     ],
+     "desc": "Bancales de tomates, melones y lechugas regados por acequias que cantan.",
+     "naturaleza": "ribera"
+    },
+    {
+     "id": "tm_sendero",
+     "nombre": "Sendero de los Helechos Gigantes",
+     "tipo": "monumento",
+     "bloque": [
+      5,
+      1
+     ],
+     "xy": [
+      45,
+      45
+     ],
+     "desc": "Un sendero estrecho bajo árboles enormes, helechos más altos que una persona y lianas que cuelgan.",
+     "naturaleza": "espesura"
+    },
+    {
+     "id": "tm_salto",
+     "nombre": "Salto del Manso",
+     "tipo": "monumento",
+     "bloque": [
+      6,
+      3
+     ],
+     "xy": [
+      50,
+      50
+     ],
+     "desc": "Una cascada donde el río cae entre rocas cubiertas de musgo. El agua levanta una nube fría.",
+     "naturaleza": "espesura",
+     "sonido": "lugar_rio"
+    },
+    {
+     "id": "tm_enramada",
+     "nombre": "Observatorio de aves La Enramada",
+     "tipo": "monumento",
+     "bloque": [
+      7,
+      2
+     ],
+     "xy": [
+      45,
+      45
+     ],
+     "desc": "Una caseta de madera en alto, con ventanucos y un libro donde los visitantes apuntan lo que ven.",
+     "naturaleza": "espesura"
+    },
+    {
+     "id": "tm_ceiba",
+     "nombre": "La Ceiba Grande",
+     "tipo": "monumento",
+     "bloque": [
+      7,
+      4
+     ],
+     "xy": [
+      45,
+      45
+     ],
+     "desc": "Un árbol tan grande que hacen falta doce personas para abrazarlo. En sus ramas vive media espesura.",
+     "naturaleza": "espesura"
+    },
+    {
+     "id": "tm_lirios",
+     "nombre": "Remanso de los Lirios",
+     "tipo": "pesca",
+     "bloque": [
+      5,
+      4
+     ],
+     "xy": [
+      40,
+      40
+     ],
+     "desc": "Un recodo del río entre lirios de agua, oscuro y lleno de bagres.",
+     "agua": "rio",
+     "sonido": "lugar_rio"
+    },
+    {
+     "id": "tm_refugio",
+     "nombre": "Refugio de la Espesura",
+     "tipo": "hotel",
+     "bloque": [
+      6,
+      0
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Un refugio de madera con hamacas, mosquiteras y el ruido de la lluvia en el tejado.",
+     "precio_noche": 35
+    },
+    {
+     "id": "tm_duna_alta",
+     "nombre": "Mirador de la Duna Alta",
+     "tipo": "monumento",
+     "bloque": [
+      2,
+      6
+     ],
+     "xy": [
+      45,
+      45
+     ],
+     "desc": "La duna más alta de Arenisca. Cuando sopla el viento, la arena canta.",
+     "naturaleza": "desierto"
+    },
+    {
+     "id": "tm_arenal",
+     "nombre": "Arenal de los Vientos",
+     "tipo": "tesoro",
+     "bloque": [
+      1,
+      6
+     ],
+     "xy": [
+      40,
+      40
+     ],
+     "desc": "Dunas que el viento mueve cada noche. Dicen que aparecen y desaparecen cosas de caravanas antiguas."
+    },
+    {
+     "id": "tm_oasis",
+     "nombre": "Oasis de las Palmeras",
+     "tipo": "monumento",
+     "bloque": [
+      3,
+      5
+     ],
+     "xy": [
+      45,
+      45
+     ],
+     "desc": "Un manantial entre palmeras en mitad de la arena. Sombra, agua fresca y ranas.",
+     "naturaleza": "desierto",
+     "fuente": true,
+     "sonido": "lugar_fuente"
+    },
+    {
+     "id": "tm_carrera_dunas",
+     "nombre": "Salida de la travesía de las dunas",
+     "tipo": "carrera",
+     "bloque": [
+      0,
+      5
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Quads y todoterrenos, arena hasta los ejes y el que llega primero al pozo, gana."
+    },
+    {
+     "id": "tm_cauce_seco",
+     "nombre": "Cauce seco del Barranco",
+     "tipo": "monumento",
+     "bloque": [
+      4,
+      7
+     ],
+     "xy": [
+      45,
+      45
+     ],
+     "desc": "Un cauce de piedras blancas que solo lleva agua dos días al año. Por aquí pasan los coyotes.",
+     "naturaleza": "desierto"
+    },
+    {
+     "id": "tm_pozo_surtidor",
+     "nombre": "Gasolinera y colmado del Pozo Seco",
+     "tipo": "tienda",
+     "bloque": [
+      5,
+      5
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "El último surtidor antes de la arena, agua fresca en garrafas y sombreros de paja.",
+     "surtidor": true,
+     "cajero": true,
+     "vende": [
+      "botiquin"
+     ]
+    },
+    {
+     "id": "tm_alfareria",
+     "nombre": "Alfarería del Pozo Seco",
+     "tipo": "negocio",
+     "bloque": [
+      5,
+      5
+     ],
+     "lado": "E",
+     "pos": 36,
+     "desc": "Un horno de barro y botijos que mantienen fresca el agua. Se vende el taller con su clientela.",
+     "precio": 9000,
+     "ingresos": 190
+    },
+    {
+     "id": "tm_cantina",
+     "nombre": "Cantina El Botijo",
+     "tipo": "taberna",
+     "bloque": [
+      6,
+      5
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Una cantina de adobe con ventilador de techo, agua de cebada y el dueño contando historias de caravanas.",
+     "carta": "bar"
+    },
+    {
+     "id": "tm_casa_adobe",
+     "nombre": "Casa de adobe del Pozo Seco",
+     "tipo": "casa",
+     "bloque": [
+      7,
+      6
+     ],
+     "lado": "O",
+     "pos": 36,
+     "desc": "Muros gruesos de adobe, fresca de día y templada de noche, con patio y cochera para dos.",
+     "precio": 6000,
+     "garaje": 2
+    },
+    {
+     "id": "tm_pozo",
+     "nombre": "El pozo del pueblo",
+     "tipo": "monumento",
+     "bloque": [
+      6,
+      6
+     ],
+     "xy": [
+      45,
+      45
+     ],
+     "desc": "El pozo que da nombre al pueblo, con su polea y su cubo. Nunca se ha secado, digan lo que digan.",
+     "fuente": true,
+     "sonido": "lugar_fuente",
+     "naturaleza": "desierto"
+    },
+    {
+     "id": "tm_estrellas",
+     "nombre": "Mirador de las estrellas",
+     "tipo": "monumento",
+     "bloque": [
+      7,
+      7
+     ],
+     "xy": [
+      45,
+      45
+     ],
+     "desc": "Una explanada sin una luz en kilómetros. De noche se ve la Vía Láctea entera.",
+     "naturaleza": "desierto"
+    }
+   ]
+  }
+ ],
+ "lineas_tren": [
+  {
+   "id": "regional_tierra_mansa",
+   "nombre": "Regional de Tierra Mansa",
+   "tipo": "pasajeros",
+   "modelo": "regional",
+   "limite": 100,
+   "paradas": [
+    {
+     "mapa": "puerto_bravo"
+    },
+    {
+     "mapa": "tierra_mansa",
+     "km": 40,
+     "limite": 80
+    }
+   ],
+   "salidas": [
+    "7:10",
+    "10:40",
+    "14:20",
+    "17:50",
+    "20:30"
+   ],
+   "pago_base": 100,
+   "pago_km": 12
+  }
+ ],
+ "carreteras": [
+  {
+   "id": "carretera_tierra_mansa",
+   "nombre": "la carretera de Tierra Mansa",
+   "de": "puerto_bravo",
+   "a": "tierra_mansa",
+   "tramos": [
+    {
+     "tipo": "nacional",
+     "parte": 4,
+     "nombre": "la carretera de Tierra Mansa"
+    },
+    {
+     "tipo": "lomas_sube",
+     "parte": 1.5,
+     "nombre": "la cuesta de los Trigales",
+     "nombre_vuelta": "la bajada de los Trigales"
+    },
+    {
+     "tipo": "terraceria",
+     "parte": 2,
+     "nombre": "el camino de tierra del Sauce"
+    }
+   ],
+   "paradas": [
+    {
+     "tipo": "venta",
+     "nombre": "la Venta del Cruce de los Trigales",
+     "en": 0.4,
+     "desc": "Una venta con porche, mesas corridas y huevos fritos con chorizo a cualquier hora."
+    },
+    {
+     "tipo": "mirador",
+     "nombre": "el Mirador de los Trigales",
+     "en": 0.75,
+     "desc": "Lo alto de la cuesta: abajo, el llano dorado, el río y, al fondo, el brillo de las dunas."
+    }
+   ]
+  }
+ ],
+ "campos": [
+  {
+   "id": "tierra_mansa",
+   "nombre": "Cooperativa Agraria de Tierra Mansa",
+   "lugar": "tm_cooperativa",
+   "jefe": "La señora Remedios",
+   "empleo": "campo",
+   "parcela_precio": 80
+  }
+ ],
+ "faenas_campo": [
+  {
+   "id": "tm_heno",
+   "campo": "tierra_mansa",
+   "nombre": "Llevar pacas de heno a los corrales",
+   "tipo": "sacos",
+   "estaciones": [],
+   "lluvia": true,
+   "confianza": false,
+   "sacos": 8,
+   "euros_saco": 10,
+   "jornal": 45,
+   "desc": "Las pacas del pajar al remolque y del remolque a los pesebres. Las vacas te esperan mugiendo."
+  },
+  {
+   "id": "tm_fruta",
+   "campo": "tierra_mansa",
+   "nombre": "Coger melocotones en las huertas de la vega",
+   "tipo": "recoleccion",
+   "estaciones": [
+    "verano"
+   ],
+   "lluvia": false,
+   "confianza": false,
+   "arboles": 4,
+   "euros_kg": 1.2,
+   "jornal": 45,
+   "sonido": "tijera_vendimia",
+   "accion": "coger la fruta de la rama",
+   "planta": "el melocotonero",
+   "plantas": "melocotoneros en la huerta",
+   "cubo": true,
+   "desc": "Árbol a árbol, con la escalera y el cubo. La fruta madura huele desde lejos."
+  }
+ ],
+ "presas_caza": [
+  {
+   "id": "liebre",
+   "nombre": "liebre",
+   "estaciones": [
+    "otoño",
+    "invierno"
+   ],
+   "prob": 45,
+   "distancia": 40,
+   "oido": 50,
+   "tamano": 25,
+   "carne": 20,
+   "piel": 8,
+   "sonido": "caza_huye",
+   "mapas": [
+    "tierra_mansa"
+   ]
+  },
+  {
+   "id": "codorniz",
+   "nombre": "codorniz",
+   "estaciones": [
+    "verano",
+    "otoño"
+   ],
+   "prob": 35,
+   "distancia": 30,
+   "oido": 45,
+   "tamano": 15,
+   "carne": 10,
+   "piel": 0,
+   "sonido": "caza_crujido",
+   "responde_reclamo": true,
+   "mapas": [
+    "tierra_mansa"
+   ]
+  }
+ ],
+ "peces": [
+  {
+   "nombre": "una carpa del Manso",
+   "valor": 16,
+   "peso": 30,
+   "aguas": [
+    "rio"
+   ],
+   "mapas": [
+    "tierra_mansa"
+   ]
+  },
+  {
+   "nombre": "un bagre de la Espesura",
+   "valor": 22,
+   "peso": 25,
+   "aguas": [
+    "rio"
+   ],
+   "mapas": [
+    "tierra_mansa"
+   ]
+  },
+  {
+   "nombre": "una trucha del Remanso",
+   "valor": 28,
+   "peso": 14,
+   "aguas": [
+    "rio"
+   ],
+   "mapas": [
+    "tierra_mansa"
+   ]
+  }
+ ],
+ "comidas": [
+  {
+   "nombre": "Migas de pastor",
+   "precio": 9,
+   "salud": 40
+  },
+  {
+   "nombre": "Limonada de la huerta",
+   "precio": 3,
+   "salud": 8
+  }
+ ],
+ "carreras": [
+  {
+   "id": "tm_c1",
+   "nombre": "Carrera por los caminos de tierra",
+   "mapa": "tierra_mansa",
+   "premio": 350,
+   "tiempo": 120,
+   "puntos": [
+    [
+     1,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "tm_c2",
+   "nombre": "Travesía de las dunas",
+   "mapa": "tierra_mansa",
+   "premio": 450,
+   "tiempo": 130,
+   "puntos": [
+    [
+     0,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     0,
+     5
+    ]
+   ]
+  }
+ ],
+ "lugares_constructor": [
+  {
+   "id": "cons_urbanismo_tm",
+   "nombre": "Oficina comarcal de Urbanismo de Tierra Mansa",
+   "tipo": "urbanismo",
+   "mapa": "tierra_mansa",
+   "junto": "tm_consultorio",
+   "desc": "Una ventanilla con geranios en la reja: parcelas municipales, permisos de obra y casas por encargo."
+  },
+  {
+   "id": "cons_inmo_tm",
+   "nombre": "Fincas y Parcelas La Vega",
+   "tipo": "inmobiliaria",
+   "mapa": "tierra_mansa",
+   "junto": "tm_meson",
+   "desc": "Fotos de fincas en el escaparate y una agente que te lleva a verlas en su todoterreno. También encargan casas de campo llave en mano."
+  }
+ ],
+ "parcelas_constructor": [
+  {
+   "id": "par_tm_llano",
+   "nombre": "la Finca del Llano",
+   "sitio": "del Llano",
+   "mapa": "tierra_mansa",
+   "junto": "tm_casa_pinarejo",
+   "zona": "campo",
+   "suelo": "rustico",
+   "ancho": 8,
+   "fondo": 6,
+   "plantas_max": 2,
+   "usos": [
+    "agricola",
+    "vivienda"
+   ],
+   "precio": 4200,
+   "alquiler_semana": 80,
+   "oficina": "cons_inmo_tm",
+   "revalorizacion": 8,
+   "desc": "Tierra de labor con un pozo y tres encinas, en mitad de Los Llanos. Sitio de sobra para una casa de campo, un huerto y los animales."
+  },
+  {
+   "id": "par_tm_loma",
+   "nombre": "la Loma del Molino",
+   "sitio": "de la Loma",
+   "mapa": "tierra_mansa",
+   "junto": "tm_rancho_alamos",
+   "zona": "campo",
+   "suelo": "rustico",
+   "ancho": 7,
+   "fondo": 6,
+   "plantas_max": 2,
+   "usos": [
+    "agricola",
+    "vivienda"
+   ],
+   "precio": 4800,
+   "alquiler_semana": 90,
+   "oficina": "cons_inmo_tm",
+   "revalorizacion": 10,
+   "desc": "Una loma junto al Rancho Los Álamos con vistas a todo el llano. Al atardecer se oyen los cencerros volviendo a los corrales."
+  },
+  {
+   "id": "par_tm_remanso",
+   "nombre": "la Huerta del Remanso",
+   "sitio": "del Remanso",
+   "mapa": "tierra_mansa",
+   "junto": "tm_merendero",
+   "zona": "campo",
+   "suelo": "rustico",
+   "ancho": 6,
+   "fondo": 5,
+   "plantas_max": 2,
+   "usos": [
+    "vivienda",
+    "agricola"
+   ],
+   "precio": 6000,
+   "alquiler_semana": 110,
+   "oficina": "cons_inmo_tm",
+   "revalorizacion": 12,
+   "desc": "Una huerta con acequia a dos pasos del río Manso. Para dormir con el ruido del agua."
+  },
+  {
+   "id": "par_tm_claro",
+   "nombre": "el Claro de la Espesura",
+   "sitio": "del Claro",
+   "mapa": "tierra_mansa",
+   "junto": "tm_refugio",
+   "zona": "montaña",
+   "suelo": "rustico",
+   "ancho": 6,
+   "fondo": 5,
+   "plantas_max": 2,
+   "usos": [
+    "vivienda"
+   ],
+   "precio": 5200,
+   "alquiler_semana": 95,
+   "oficina": "cons_urbanismo_tm",
+   "revalorizacion": 6,
+   "desc": "Un claro en el borde de La Espesura, entre árboles gigantes. Llueve casi todas las tardes y los pájaros despiertan antes que tú."
+  },
+  {
+   "id": "par_tm_pozo",
+   "nombre": "el Solar del Pozo Seco",
+   "sitio": "del Pozo Seco",
+   "mapa": "tierra_mansa",
+   "junto": "tm_cantina",
+   "zona": "campo",
+   "suelo": "urbano",
+   "ancho": 5,
+   "fondo": 4,
+   "plantas_max": 2,
+   "usos": [
+    "vivienda",
+    "comercio"
+   ],
+   "precio": 2500,
+   "alquiler_semana": 50,
+   "oficina": "cons_urbanismo_tm",
+   "revalorizacion": 4,
+   "desc": "Un solar de tierra apisonada en Pozo Seco, frente a la cantina. Barato, con mucho sol y noches de estrellas."
+  }
+ ],
+ "misiones": [
+  {
+   "id": "tm01",
+   "titulo": "Las vacas de la vega",
+   "capitulo": 79,
+   "contacto": "La señora Remedios",
+   "lugar": "tm_cooperativa",
+   "requiere": [
+    "m01"
+   ],
+   "resumen": "Un encargo tranquilo: llevar las vacas de la cooperativa a beber al río y devolverlas a la cuadra.",
+   "pasos": [
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "La señora Remedios",
+       "Se me ha puesto malo el vaquero y las vacas no saben estar sin agua. ¿Me las llevas al río? Van solas, solo hay que acompañarlas."
+      ],
+      [
+       "La señora Remedios",
+       "Primero por los trigales, luego al vado a beber y de vuelta a la cuadra de El Estribo. Sin prisa, que se asustan."
+      ]
+     ]
+    },
+    {
+     "tipo": "ir",
+     "texto": "Ve con las vacas hasta los Trigales de la Cañada. Se oyen los cencerros detrás de ti.",
+     "lugar": "tm_trigales"
+    },
+    {
+     "tipo": "ir",
+     "texto": "Ahora bájalas a beber al Vado de las Lavanderas.",
+     "lugar": "tm_vado"
+    },
+    {
+     "tipo": "ir",
+     "texto": "Han bebido. Llévalas a la cuadra de El Estribo para que pasen la noche.",
+     "lugar": "tm_cuadra"
+    },
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Narrador",
+       "Las vacas entran solas en la cuadra, una detrás de otra. La señora Remedios te paga y te da una cuña de queso de regalo."
+      ]
+     ]
+    }
+   ],
+   "recompensa": {
+    "dinero": 180
+   }
+  },
+  {
+   "id": "tm02",
+   "titulo": "El correo del Pozo Seco",
+   "capitulo": 79,
+   "contacto": "Fermín, el cartero",
+   "lugar": "tm_colmado",
+   "requiere": [
+    "m01"
+   ],
+   "resumen": "Un encargo tranquilo: llevar el correo y unas medicinas a Pozo Seco, al otro lado de las dunas.",
+   "pasos": [
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Fermín, el cartero",
+       "Se me ha roto la furgoneta y en Pozo Seco esperan las cartas desde el martes. Y unas medicinas para la abuela de la cantina."
+      ],
+      [
+       "Fermín, el cartero",
+       "Cantina, gasolinera y la casa de adobe del final. Cruza por la pista de las dunas, que es más bonita."
+      ]
+     ]
+    },
+    {
+     "tipo": "ruta",
+     "texto": "Reparte el correo de Pozo Seco: la cantina, la gasolinera y la casa de adobe.",
+     "puntos": [
+      "tm_cantina",
+      "tm_pozo_surtidor",
+      "tm_casa_adobe"
+     ]
+    },
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Narrador",
+       "En la cantina te invitan a agua de cebada y la abuela te da las gracias con un beso en cada mejilla. Fermín te paga a la vuelta."
+      ]
+     ]
+    }
+   ],
+   "recompensa": {
+    "dinero": 220
+   }
+  },
+  {
+   "id": "tm03",
+   "titulo": "Los pájaros de La Enramada",
+   "capitulo": 79,
+   "contacto": "Lucía, la guarda del monte",
+   "lugar": "tm_enramada",
+   "requiere": [
+    "m01"
+   ],
+   "resumen": "Un encargo tranquilo: ayudar a la guarda a contar pájaros por La Espesura.",
+   "pasos": [
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Lucía, la guarda del monte",
+       "Cada primavera contamos los pájaros de La Espesura. Yo me quedo aquí con el libro; tú ve a los tres sitios y escucha."
+      ],
+      [
+       "Lucía, la guarda del monte",
+       "El sendero de los helechos, el salto del río y la ceiba grande. No hace falta verlos: aquí se cuentan de oído."
+      ]
+     ]
+    },
+    {
+     "tipo": "ir",
+     "texto": "Ve al Sendero de los Helechos Gigantes y escucha.",
+     "lugar": "tm_sendero"
+    },
+    {
+     "tipo": "ir",
+     "texto": "Ahora al Salto del Manso, junto a la cascada.",
+     "lugar": "tm_salto"
+    },
+    {
+     "tipo": "ir",
+     "texto": "Y por último, a la Ceiba Grande.",
+     "lugar": "tm_ceiba"
+    },
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Narrador",
+       "Vuelves con la cabeza llena de cantos. Lucía apunta todo en su libro, te paga lo acordado y te dice que vuelvas a observar cuando quieras."
+      ]
+     ]
+    }
+   ],
+   "recompensa": {
+    "dinero": 200
+   }
+  }
+ ],
+ "capitulos": {
+  "79": "Tierra Mansa: encargos del campo"
+ },
+ "personajes": [
+  {
+   "id": "tm_trini",
+   "nombre": "Trini",
+   "apellido": "Lindero",
+   "desc": "Se crio en un rancho de Tierra Mansa: monta a caballo desde la infancia y lee el tiempo en el cielo. Empieza con la resistencia al nivel tres, buen nombre entre los vecinos y un botiquín.",
+   "salud_max": 105,
+   "ciudadania": 30,
+   "conduccion": 2,
+   "resistencia": 3,
+   "botiquines": 1
+  }
+ ]
+}

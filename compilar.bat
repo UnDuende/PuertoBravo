@@ -125,6 +125,7 @@ if exist "data\mods\bahia_del_ocaso.json" copy /y "data\mods\bahia_del_ocaso.jso
 if exist "data\mods\el_diablo.json" copy /y "data\mods\el_diablo.json" "%D%\data\mods" >nul
 if exist "data\mods\rocaviva.json" copy /y "data\mods\rocaviva.json" "%D%\data\mods" >nul
 if exist "data\mods\new_calder.json" copy /y "data\mods\new_calder.json" "%D%\data\mods" >nul
+if exist "data\mods\tierra_mansa.json" copy /y "data\mods\tierra_mansa.json" "%D%\data\mods" >nul
 rem La version de los LEEME sale de juego\__init__.py (VERSION)
 ".venv\Scripts\python.exe" herramientas\poner_version.py
 if exist "LEEME.txt" copy /y "LEEME.txt" "%D%\LEEME.txt" >nul

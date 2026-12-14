@@ -332,6 +332,10 @@ POR_DEFECTO = {
     "informante_calle": True,      # la calle comenta lo que publicas (informante.py)
     "estilos_juego": True,         # un estilo en cada camino: tu banda, la vida honrada y la policía (estilos.py)
     "estilos_intensidad": "normales",  # cuánto se notan sus efectos: normales | suaves | marcados (estilos.py)
+    "naturaleza": True,            # pasear, observar animales y escuchar en los sitios de naturaleza (naturaleza.py, issue 203)
+    "naturaleza_sonidos": "normales",  # los sonidos sueltos de las zonas de naturaleza: normales | pocos | muchos | no (naturaleza.py)
+    "naturaleza_avistamientos": "normales",  # lo fácil que es ver un animal: normales | faciles | dificiles (naturaleza.py)
+    "casas_encargo": True,         # encargar una casa llave en mano en una inmobiliaria o en urbanismo (casa_encargo.py, issue 203)
     "carnes": "realista",          # carnés y licencias: realista (moto y armas se sacan) | desde_cero (también el de coche) | no (carnes.py, issue 141)
     "fiestas_mas": True,           # lo que se vive en las fiestas: Navidad, enamorados, Todos los Santos... (fiestas_mas.py, issue 141)
     "enfermedades": "normales",    # enfermedades comunes: normales | suaves | no (salud.py, 1.8.6, issue 141)
@@ -890,6 +894,8 @@ OPCIONES = {
     "juicios_orales": ["normal", "facil", "dificil", "no"],       # los juicios orales (juicios_orales.py)
     "informante_prensa": ["si", "represalias", "no"],             # el informante del periódico (informante.py)
     "estilos_intensidad": ["normales", "suaves", "marcados"],      # los estilos de juego (estilos.py)
+    "naturaleza_sonidos": ["normales", "pocos", "muchos", "no"],   # los sonidos sueltos de la naturaleza (naturaleza.py)
+    "naturaleza_avistamientos": ["normales", "faciles", "dificiles"],      # los animales que se dejan ver (naturaleza.py)
 }
 
 
