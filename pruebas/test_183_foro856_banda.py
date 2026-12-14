@@ -341,6 +341,14 @@ def test_tareas_a_varios_y_quitar(robot):
     p.cfg["tareas_grupo_orden"] = "lealtad"
     fichas[4]["lealtad"] = 99
     assert TG.ordenar(p, fichas)[0] is fichas[4]
+    # entrenar también se reparte a varios, como las demás tareas
+    p.cfg["banda_tareas_mas"] = True
+    tareas = dict(TG.tareas_posibles(p))
+    assert "entrenar:tiro" in tareas and "galería de tiro" in tareas["entrenar:tiro"]
+    t = TG.aplicar(p, fichas[:2], "entrenar:tiro")
+    assert t and all(f["tarea"] == "entrenar:tiro" for f in fichas[:2]) and "Entrena" in p.tarea_txt(fichas[0])
+    p.cfg["banda_tareas_mas"] = False
+    assert "entrenar:tiro" not in dict(TG.tareas_posibles(p))
 
 
 def test_casillas_con_espacio_y_lector(robot):

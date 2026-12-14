@@ -2,8 +2,8 @@
 de la banda a varios a la vez», con sus subopciones (en qué orden salen los tuyos y si se pide confirmación).
 
 En el móvil, Territorios, Tu banda, «Tareas, a varios a la vez»: eliges la tarea (acompañarte, vigilar, defender o cobrar
-protección en un barrio, vender, cocinar en un laboratorio, llevar mercancía en un vehículo tuyo a otra localidad) o
-quitarla, y sale la lista de los tuyos como casillas: cada una dice su nombre, lo que hace ahora («ya vigila Barrio
+protección en un barrio, entrenar en el gimnasio, la galería de tiro o la autoescuela, vender, cocinar en un laboratorio,
+llevar mercancía en un vehículo tuyo a otra localidad) o quitarla, y sale la lista de los tuyos como casillas: cada una dice su nombre, lo que hace ahora («ya vigila Barrio
 Viejo», «sin tarea») y si está marcada. Espacio o Intro marca y desmarca, con su sonido; con las flechas izquierda y
 derecha en la primera línea se filtra la lista (todos, sin tarea, con tarea, con esta tarea o con otra), y hay opciones
 para marcar o desmarcar a todos los que se ven y para confirmar. La inicial de un nombre salta a él. Con el mando,
@@ -45,6 +45,11 @@ def tareas_posibles(p):
             b = _nombre_barrio(p, bid)[0]
             out += [("vigilar:" + bid, tr("vigilar {b}").format(b=b)), ("defender:" + bid, tr("defender {b}").format(b=b)),
                     ("proteccion:" + bid, tr("cobrar protección en {b}").format(b=b))]
+    bt = getattr(p.sis, "banda_tareas", None)
+    if bt is not None and bt.activo():
+        from . import banda_tareas as BT
+        for k, e in BT.ENTRENOS.items():
+            out.append(("entrenar:" + k, tr("entrenar en {sitio}").format(sitio=e[1])))
     if p.modo_adulto() and p.capo_activo():
         tt = capo.tareas()
         if "vender" in tt:
