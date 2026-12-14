@@ -370,6 +370,10 @@ def _lleva_manifiesto(zruta, cid, propio):
 
 
 def main(args):
+    raros = [a for a in args if a not in ("prueba", "github", "lista", "de-serie")]
+    if raros:                                    # «--help» o una orden mal escrita no publica nada: dice cómo se usa
+        print(__doc__)
+        return 0 if all(a in ("-h", "--help", "ayuda") for a in raros) else 2
     if not os.path.isdir(DIST):
         raise SystemExit("No hay compilación en dist\\PuertoBravo. Compila primero.")
     estado = json.load(open(ESTADO, encoding="utf-8")) if os.path.exists(ESTADO) else {}
