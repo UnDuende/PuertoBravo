@@ -59,7 +59,7 @@
         "Te sientas en una piedra junto a la cerca. Un gallo a lo lejos, un cencerro, el viento en las espigas. Respiras hondo.",
         "Cierras los ojos al sol. Se oyen las abejas en los cardos y una vaca que llama a su ternero."
       ],
-      "sonidos": ["pajaro", "vaca", "gallo", "caballos_galope"],
+      "sonidos": ["pajaro", "tm_cencerro", "vaca", "gallo", "caballos_galope"],
       "sonidos_noche": ["buho", "perro_olfatea"]
     },
     {
@@ -75,7 +75,7 @@
       "escuchar": [
         "Te apoyas en la puerta del establo. Respiran los animales, cruje la paja, un ternero mama. Todo va despacio."
       ],
-      "sonidos": ["gallo", "vaca", "caballos_galope", "pajaro"],
+      "sonidos": ["gallo", "vaca", "tm_cencerro", "caballos_galope", "pajaro"],
       "sonidos_noche": ["vaca", "buho"]
     },
     {
@@ -110,7 +110,7 @@
         "Te quedas quiet[o|a] bajo una ceiba enorme. Arriba, los monos aulladores; abajo, el goteo; en medio, cien pájaros a la vez.",
         "Escuchas la lluvia caer sobre las hojas anchas. Huele a tierra mojada y a flores que no sabes nombrar."
       ],
-      "sonidos": ["pajaro", "lluvia", "pajaro", "trueno"],
+      "sonidos": ["pajaro", "lluvia", "tm_mono_aullador", "pajaro", "trueno"],
       "sonidos_noche": ["buho", "lluvia", "caza_crujido"]
     },
     {
@@ -138,14 +138,14 @@
     {"id": "liebre", "nombre": "una liebre", "entornos": ["pradera"], "momento": "siempre", "estaciones": [], "prob": 50, "sonido": "caza_huye", "frase": "Una liebre sale de entre las matas y corre en zigzag por el rastrojo, con las orejas tiesas."},
     {"id": "cernicalo", "nombre": "un cernícalo", "entornos": ["pradera", "desierto"], "momento": "dia", "estaciones": [], "prob": 35, "sonido": "pajaro", "frase": "Un cernícalo se queda quieto en el aire, batiendo las alas sobre el trigo, y se deja caer en picado."},
     {"id": "potro", "nombre": "un potro recién nacido", "entornos": ["granja", "pradera"], "momento": "dia", "estaciones": ["primavera"], "prob": 25, "sonido": "caballos_galope", "frase": "Un potro de patas largas trota detrás de su madre por el prado, tropezando y relinchando de alegría."},
-    {"id": "vaca_campana", "nombre": "la vaca del cencerro", "entornos": ["granja", "pradera"], "momento": "siempre", "estaciones": [], "prob": 60, "sonido": "vaca", "frase": "La vaca más vieja del rebaño se te acerca a olerte la mano. Su cencerro suena a cada paso."},
+    {"id": "vaca_campana", "nombre": "la vaca del cencerro", "entornos": ["granja", "pradera"], "momento": "siempre", "estaciones": [], "prob": 60, "sonido": "tm_cencerro", "frase": "La vaca más vieja del rebaño se te acerca a olerte la mano. Su cencerro suena a cada paso."},
     {"id": "gallo", "nombre": "el gallo del corral", "entornos": ["granja"], "momento": "dia", "estaciones": [], "prob": 70, "sonido": "gallo", "frase": "El gallo se sube a la valla, saca pecho y canta como si el mundo fuera suyo."},
     {"id": "lechuza", "nombre": "una lechuza", "entornos": ["granja", "pradera", "ribera"], "momento": "noche", "estaciones": [], "prob": 45, "sonido": "buho", "frase": "Una lechuza blanca sale del pajar sin hacer ruido y bufa como un gato al pasar sobre ti."},
     {"id": "garza", "nombre": "una garza real", "entornos": ["ribera"], "momento": "dia", "estaciones": [], "prob": 50, "sonido": "pajaro", "frase": "Una garza real espera inmóvil en el agua, sobre una pata, y de pronto clava el pico y saca un pez."},
     {"id": "martin", "nombre": "un martín pescador", "entornos": ["ribera"], "momento": "dia", "estaciones": [], "prob": 30, "sonido": "pajaro", "frase": "Un martín pescador pasa rozando el agua como una flecha, con un silbido agudo."},
     {"id": "nutria", "nombre": "una nutria", "entornos": ["ribera"], "momento": "siempre", "estaciones": [], "prob": 20, "sonido": "lugar_rio", "frase": "Algo chapotea junto a la orilla: una nutria se zambulle, asoma la cabeza y te mira con bigotes mojados."},
     {"id": "rana", "nombre": "el coro de ranas", "entornos": ["ribera", "espesura"], "momento": "noche", "estaciones": ["primavera", "verano"], "prob": 65, "sonido": "caza_crujido", "frase": "Cientos de ranas cantan a la vez en la charca. Cuando das un paso, callan todas de golpe."},
-    {"id": "mono", "nombre": "una manada de monos aulladores", "entornos": ["espesura"], "momento": "dia", "estaciones": [], "prob": 45, "sonido": "pajaro", "frase": "Arriba, en las copas, rugen los monos aulladores: un rugido grave que se oye a kilómetros y hace temblar el pecho."},
+    {"id": "mono", "nombre": "una manada de monos aulladores", "entornos": ["espesura"], "momento": "dia", "estaciones": [], "prob": 45, "sonido": "tm_mono_aullador", "frase": "Arriba, en las copas, rugen los monos aulladores: un rugido grave que se oye a kilómetros y hace temblar el pecho."},
     {"id": "tucan", "nombre": "un tucán", "entornos": ["espesura"], "momento": "dia", "estaciones": [], "prob": 35, "sonido": "pajaro", "frase": "Un tucán de pico enorme salta de rama en rama y suelta un graznido ronco, como una rana gorda."},
     {"id": "colibri", "nombre": "un colibrí", "entornos": ["espesura"], "momento": "dia", "estaciones": [], "prob": 30, "sonido": "pajaro", "frase": "Un zumbido junto a tu oreja: un colibrí se queda suspendido delante de una flor roja, y desaparece."},
     {"id": "jaguar", "nombre": "las huellas de un jaguar", "entornos": ["espesura"], "momento": "siempre", "estaciones": [], "prob": 8, "sonido": "caza_pasos", "frase": "En el barro del sendero, unas huellas redondas y grandes, frescas. Algo enorme ha pasado por aquí hace poco. Respiras despacio."},
