@@ -228,6 +228,9 @@
 " Con siete o más hay premio.": [
 "juego/pantallas.py"
 ],
+" Con su propia voz de Windows, lo dice una voz de Windows aparte, a la vez que tu lector: ni le corta ni él la corta, y sus avisos esperan turno entre ellos para que no se pierda ninguno, salvo el que ya no vale. Su velocidad y su volumen se ajustan justo debajo. Todo sigue yendo al braille, al historial de Re Pág y al registro de la sesión. Solo cuenta si el juego habla con tu lector de pantalla: con la voz de Windows en lugar del lector, o sin lector abierto, todo lo dice la voz de Windows de siempre. Se aplica al momento.": [
+"juego/voz_canales.py"
+],
 " Con todas fuera, el seis cuenta siete.": [
 "juego/ocio_mesa.py"
 ],
@@ -4964,6 +4967,9 @@
 "juego/menus_trucos.py",
 "data/datos/trucos.json"
 ],
+"A ritmo normal, por cuánto se multiplica": [
+"editor/esquema_prestigio_cronicas.py"
+],
 "A saber.": [
 "juego/respuestas.py"
 ],
@@ -9601,7 +9607,7 @@
 "Al tocar": [
 "editor/esquema_golpes_oficios.py"
 ],
-"Al tomar una salida de la localidad en un vehículo, la carretera se puede conducir de verdad: autovías de varios carriles, carreteras nacionales, puertos de montaña, cerros y caminos de terracería, con tráfico, obras, animales, áreas de descanso, gasolineras para tráileres, básculas, miradores y ventas. Arriba acelera, abajo frena, izquierda y derecha cambian de carril, el Tabulador pone el piloto automático y F1 lo explica todo. Con «preguntar en cada salida», que es lo de serie, eliges al salir si la conduces o llegas de un salto; con siempre, se conduce; con nunca, se llega de un salto, como antes. Cámbialo con las flechas izquierda y derecha.": [
+"Al tomar una salida de la localidad en un vehículo, la carretera se puede conducir de verdad: autovías de varios carriles, carreteras nacionales, puertos de montaña, cerros y caminos de terracería, con tráfico, obras, animales, áreas de descanso, gasolineras para tráileres, básculas, miradores y ventas. Arriba acelera, abajo frena, izquierda y derecha cambian de carril, el Tabulador pone el piloto automático y F1 lo explica todo. También se puede hacer como un viaje en autobús o en taxi: el vehículo va solo, se oyen el motor y el camino, se dicen los kilómetros y el tiempo, pasan el tiempo y el combustible del trayecto, e Intro llega ya, con lo que cueste. Con «preguntar en cada salida», que es lo de serie, eliges al salir si la conduces, la haces como un viaje o llegas de un salto; con siempre, se conduce; con siempre como un viaje, va sola; con nunca, se llega de un salto, como antes. Cámbialo con las flechas izquierda y derecha.": [
 "juego/carretera.py"
 ],
 "Al tomarlo descansado o descansada": [
@@ -14083,6 +14089,9 @@
 ],
 "Así que tú eres quien se ha quedado con nosotros. Mi hija dice que eres de fiar. Mi hija dice muchas cosas, y casi todas las apunta en un libro.": [
 "data/mods/new_calder.json"
+],
+"Así suena el GPS: en 50 metros, gira a la derecha.": [
+"juego/voz_canales.py"
 ],
 "Ataca a quien me está agrediendo": [
 "juego/menus_extra.py"
@@ -18808,6 +18817,9 @@
 "Cada cuántos días te recuerdan un retraso": [
 "editor/esquema_estadio_universidad.py"
 ],
+"Cada cuántos kilómetros se dicen los kilómetros y el tiempo que queda": [
+"editor/esquema_carretera.py"
+],
 "Cada cuántos kilómetros se pincha, de media": [
 "editor/esquema.py"
 ],
@@ -23197,6 +23209,9 @@
 "Cero en las dos: ninguna.": [
 "editor/esquema_evolucion.py"
 ],
+"Cero o vacío: esa causa no cuenta. Uno: cuenta lo normal.": [
+"editor/esquema_prestigio_cronicas.py"
+],
 "Cero, nada.": [
 "editor/esquema_evolucion.py"
 ],
@@ -25890,6 +25905,9 @@
 "Como Derecho.": [
 "editor/esquema_estadio_universidad.py"
 ],
+"Como Intro en el viaje: llegas ya, con el tiempo y el combustible de lo que falta. Con la policía buscándote no se puede, y una báscula abierta con el tráiler cargado o un retén te paran antes.": [
+"juego/carretera_viaje.py"
+],
 "Como acompañarte, y además, cuando te busca la policía o te atacan, viene solo a tu lado.": [
 "juego/banda_tareas.py"
 ],
@@ -25916,6 +25934,9 @@
 ],
 "Como el turno de siempre, pero más corto y con la mitad del sueldo. Es tu jornada de hoy, pero no cuenta para el contrato fijo de los talleres.": [
 "juego/mecanico_mas.py"
+],
+"Como en el autobús o el taxi: tu vehículo va solo, se oyen el motor y el camino, se dicen los kilómetros y el tiempo, y pasan el tiempo y el combustible del trayecto. Intro llega ya, con lo que cueste.": [
+"juego/menus_lugares.py"
 ],
 "Como en la misión: varias decisiones a la vez, cada una como nombre, dos puntos y número de opción, separadas por comas. Por ejemplo: concejal:2, cooperativa:2. Sirve para que una rama de la historia recuerde lo que decidiste en otra.": [
 "editor/esquema.py"
@@ -26113,6 +26134,9 @@
 "Como se dice: el resfriado, la gripe.": [
 "editor/esquema_evolucion.py"
 ],
+"Como se dice: la tensión alta, asma.": [
+"editor/esquema_prestigio_cronicas.py"
+],
 "Como se dice: las camisetas.": [
 "editor/esquema_locales.py"
 ],
@@ -26185,6 +26209,39 @@
 ],
 "Como un rey. ¿No se me nota?": [
 "juego/respuestas_datos1.py"
+],
+"Como un viaje, sin conducir": [
+"editor/esquema_carretera.py"
+],
+"Como un viaje: Intro con la policía buscándote": [
+"editor/esquema_carretera.py"
+],
+"Como un viaje: Intro te lleva hasta la báscula": [
+"editor/esquema_carretera.py"
+],
+"Como un viaje: al empezar": [
+"editor/esquema_carretera.py"
+],
+"Como un viaje: el piloto parará a repostar": [
+"editor/esquema_carretera.py"
+],
+"Como un viaje: el piloto parará en la báscula abierta": [
+"editor/esquema_carretera.py"
+],
+"Como un viaje: el piloto va a entrar en la parada": [
+"editor/esquema_carretera.py"
+],
+"Como un viaje: los kilómetros y el tiempo que quedan": [
+"editor/esquema_carretera.py"
+],
+"Como un viaje: segundo aviso de una parada": [
+"editor/esquema_carretera.py"
+],
+"Como un viaje: tomas el volante": [
+"editor/esquema_carretera.py"
+],
+"Como un viaje: ya casi llegas": [
+"editor/esquema_carretera.py"
 ],
 "Como una barba descuidada: en una entrevista resta. Las uñas pintadas, por ejemplo.": [
 "editor/esquema_vida_protagonista.py"
@@ -26953,6 +27010,9 @@
 "Con 3 sale tres veces más que uno con 1.": [
 "editor/esquema.py"
 ],
+"Con 4, el camino se hace en la cuarta parte del tiempo de verdad que al volante; el tiempo del juego que pasa es el mismo. Con los viajes reales del tiempo real, no cuenta.": [
+"editor/esquema_carretera.py"
+],
 "Con 40 de prestigio o más.": [
 "editor/esquema_honrado.py"
 ],
@@ -27318,6 +27378,12 @@
 "Con cero, no sangra. Un botiquín para la sangre.": [
 "editor/esquema_vehiculos_calle.py"
 ],
+"Con cero, no se avisa.": [
+"editor/esquema_carretera.py"
+],
+"Con cero, no se dicen solos.": [
+"editor/esquema_carretera.py"
+],
 "Con cero, no se dicen.": [
 "editor/esquema_vuelo.py"
 ],
@@ -27468,6 +27534,9 @@
 "Con código: un trabajo grande contra otra banda": [
 "editor/esquema_estilos.py"
 ],
+"Con de lo que vive tu personaje, que es lo de serie, una enfermedad crónica (la tensión alta, el azúcar alto, el asma o el dolor de espalda) solo empieza por una causa: la edad, el peso y la poca forma, el estrés, pasarte a menudo con el alcohol, las drogas, las heridas graves o el aire sucio de la ciudad. Un personaje joven y sano no enferma de nada crónico. Los primeros {d} días no se nota y solo la encuentra un chequeo; luego da síntomas y el médico de cabecera también la ve. El médico de cabecera y el chequeo dicen lo mismo: si no tienes nada, los dos te ven bien, y si algo empieza a pesar, los dos te dicen qué vigilar. Si un chequeo de antes te encontró algo al azar, te llaman del hospital para decirte que fue un error y te lo quitan. Con al azar en el chequeo, como antes: el chequeo a veces te encuentra algo crónico sin más.": [
+"juego/enfermedades_cronicas.py"
+],
 "Con defensa propia encendida: sus miembros a veces te dejan pasar, y tumbar a quien te ataca primero no trae guerra.": [
 "editor/esquema_honrado.py"
 ],
@@ -27601,6 +27670,9 @@
 ],
 "Con el equipo completo": [
 "editor/esquema_vida_honrada.py"
+],
+"Con el estrés de la mente.": [
+"editor/esquema_prestigio_cronicas.py"
 ],
 "Con el extra de tu rango.": [
 "editor/esquema.py"
@@ -27946,6 +28018,9 @@
 "Con este nivel, zarpar no acaba con la búsqueda.": [
 "editor/esquema_policia.py"
 ],
+"Con este prestigio por encima de 100, una buena obra cuenta la mitad; con el doble, un tercio.": [
+"editor/esquema_prestigio_cronicas.py"
+],
 "Con este resultado, el Atlético Bravo va {puesto} de {total}, con {puntos} puntos.": [
 "juego/estadio.py",
 "data/datos/estadio_universidad.json"
@@ -28197,6 +28272,9 @@
 "Con la conformidad, la fiscal rebaja lo que pide: te caerían unos {d}. No hay absolución posible.": [
 "juego/menus_justicia.py"
 ],
+"Con la contaminación de la ciudad.": [
+"editor/esquema_prestigio_cronicas.py"
+],
 "Con la cámara corporal, cada cuánto alguien te denuncia o te quiere chantajear tras un aviso en el que detuviste o abatiste a alguien. Con de vez en cuando, que es lo de serie, más o menos uno de cada {pct} avisos así; con pocas veces, la mitad; con a menudo, el doble. Si en el aviso te pasaste, más.": [
 "juego/policia_equipo.py"
 ],
@@ -28441,6 +28519,10 @@
 ],
 "Con la policía buscándote no acude nadie: despístala antes.": [
 "juego/guerra.py"
+],
+"Con la policía buscándote no hay atajos: el viaje sigue a su ritmo. El Tabulador te da el volante.": [
+"juego/carretera.py",
+"data/datos/carreteras.json"
 ],
 "Con la policía buscándote no hay boda que valga.": [
 "juego/honrado.py",
@@ -29193,6 +29275,12 @@
 "Con pocas: probabilidad cada día": [
 "editor/esquema_crimen_memoria.py"
 ],
+"Con poco a poco, por cuánto se multiplica": [
+"editor/esquema_prestigio_cronicas.py"
+],
+"Con poco a poco, que es lo de serie, si pasan más de {g} días sin hacer nada bueno por los vecinos (trabajar honradamente, ayudar, donar, el voluntariado...), cada medianoche el prestigio baja un poco: {b} puntos, y algo más de lo que pase de 100. Se avisa la primera vez, y cualquier buena obra lo para. Nunca baja de {s} por olvido. A ritmo normal baja {bn} puntos cada medianoche, y deprisa, {br}. Con no, el prestigio solo baja por lo que haces, como siempre. También en línea.": [
+"juego/prestigio_vivo.py"
+],
 "Con poco se puede ser feliz, te lo digo yo.": [
 "juego/respuestas_datos1.py"
 ],
@@ -29321,6 +29409,12 @@
 ],
 "Con qué voz se le generan las frases que nombran al jugador: la de un protagonista de la historia o la de un personaje de las historias. Las grabaciones de tu mod llevan una sola versión de cada frase de este papel.": [
 "editor/esquema_reparto.py"
+],
+"Con qué voz se oye el GPS: sus indicaciones, la G, la llegada, los cruces y las calles al volante y lo que dice el piloto mientras conduce. Con por el lector de pantalla, que es lo de serie, lo lee tu lector, como todo lo demás. En el GPS solo vale la última indicación: si llega otra mientras espera la anterior, se dice la nueva.": [
+"juego/voz_canales.py"
+],
+"Con qué voz se oye la radio de la policía: la del escáner o la de una patrulla robada cuando te buscan, lo que encuentra la científica, y de agente, los avisos de la emisora. Con por el lector de pantalla, que es lo de serie, la lee tu lector, como todo lo demás.": [
+"juego/voz_canales.py"
 ],
 "Con rango, de vez en cuando una banda te ofrece dinero por mirar hacia otro lado: arriba del móvil lo aceptas, y asuntos internos se puede enterar, o lo denuncias, y te gratifican. Más arriba en el escalafón puedes descubrir a un compañero corrupto que avisa a una banda antes de tus redadas: en la unidad contra las bandas le denuncias, le sigues para reunir pruebas o te callas y cobras tu parte. Con normal, que es lo de serie, pasa de vez en cuando; con pocos, menos; con muchos, más; con nunca, no pasa. Solo jugando en solitario.": [
 "juego/menus_opciones.py"
@@ -30122,6 +30216,9 @@
 ],
 "Con sí, que es lo de serie, el piloto del GPS, que se pone con la Y, lleva también los barcos, las lanchas, los helicópteros y las avionetas: marca un destino en el GPS y el barco navega solo hasta él rodeando la tierra, o el aparato, ya en el aire, vuela hasta él y se para encima. Despegar y aterrizar, con la F, siguen siendo cosa tuya. Las flechas o el Espacio te devuelven el mando al momento, y la Y se lo vuelve a dar. Si delante hay poca agua, el barco está muy dañado, se queda sin combustible o no hay camino, se para y lo dice, y sigue solo cuando puede. En un servidor en línea, si la posición del barco cambia sin que la mueva él, o al volver tras un corte, sigue desde un punto seguro de la ruta o se quita diciéndolo. Con no, el piloto del GPS solo conduce en tierra.": [
 "juego/piloto_vehiculos.py"
+],
+"Con sí, que es lo de serie, el prestigio entre los vecinos sigue subiendo por encima de 100 y las buenas obras siguen contando, pero cada punto cuesta más: con {e} puntos por encima, una buena obra cuenta la mitad. Lo que pasa de 100 es un colchón: lo que te quita un delito o un despido sale primero de ahí, y sigues siendo ejemplar. En la ficha se dice, por ejemplo, «130, 30 por encima de 100», y desde {r} los vecinos te tienen por un referente. Las ventajas del prestigio, como la paga, el banco o la policía, son las de 100. Con no, se queda en 100 como siempre y lo que pasaba de 100 se pierde.": [
+"juego/prestigio_vivo.py"
 ],
 "Con sí, que es lo de serie, el rango se nota: desde {r1} el armero te da al empezar el turno mejor equipo, con un chaleco; desde {r2}, patrulla fija, un coche reforzado y siempre el mismo, y el mismo compañero o compañera; y desde {r3}, en las redadas y contra los cabecillas de las bandas, te acompaña un escuadrón de {n} agentes. Cada detenido que traes vivo se paga {e} euros más, y cada sospechoso abatido queda en un informe con su motivo, que la emisora dice al cerrar el aviso y que se lee en la comisaría, en Tus informes. Con no, el rango solo sube la paga, como antes. Solo jugando en solitario.": [
 "juego/policia_equipo.py"
@@ -31059,6 +31156,10 @@
 "Con {zona} herida no puedes trabajar de {oficio}.": [
 "juego/cruces.py"
 ],
+"Con «Un cuerpo que cambia».": [
+"editor/esquema_prestigio_cronicas.py",
+"editor/esquema_prestigio_cronicas.py"
+],
 "Con «al momento, como antes»: probabilidad de que se entere en el acto": [
 "editor/esquema_vida_cotidiana.py"
 ],
@@ -31897,6 +31998,9 @@
 "Conseguir {c} para {s}: {e}. Llevas {y} de {n}": [
 "juego/sitios_abandonados.py"
 ],
+"Consejo: ": [
+"editor/esquema_prestigio_cronicas.py"
+],
 "Consejos vendo, que para mí no tengo.": [
 "juego/respuestas_datos2.py"
 ],
@@ -32017,6 +32121,9 @@
 ],
 "Contados desde el día en que se compra. Vacío o cero, no caduca. Lo caducado se tira solo al abrir la nevera o la despensa, avisando.": [
 "editor/esquema.py"
+],
+"Contaminación desde la que pesa, sobre 100": [
+"editor/esquema_prestigio_cronicas.py"
 ],
 "Contando a la vez, en voz baja, y soltando cuerda al mismo ritmo que los demás": [
 "data/datos/evolucion.json"
@@ -34113,6 +34220,12 @@
 "Cuenta atrás del giro": [
 "juego/catalogo_sonidos.py"
 ],
+"Cuenta cada día que llegas a la cuarta copa.": [
+"editor/esquema_prestigio_cronicas.py"
+],
+"Cuenta cada vez que despiertas en urgencias.": [
+"editor/esquema_prestigio_cronicas.py"
+],
 "Cuenta como el título de socorrismo y primeros auxilios: subes a técnico y a jefe de guardia en emergencias.": [
 "data/datos/estadio_universidad.json"
 ],
@@ -34844,6 +34957,9 @@
 ],
 "Cuántas veces hace falta": [
 "editor/esquema_mundo_cuenta.py"
+],
+"Cuántas veces más deprisa pasa el viaje que conduciendo": [
+"editor/esquema_carretera.py"
 ],
 "Cuántas veces más deprisa va acelerada": [
 "editor/esquema_vuelo.py"
@@ -36390,7 +36506,7 @@
 "Cómo te ve la ciudad, cómo te ve la calle y qué estás ganando o perdiendo por ello": [
 "juego/menus_honrado.py"
 ],
-"Cómo te ve la ciudad: {ciudadania_txt}. Prestigio, {int} de 100": [
+"Cómo te ve la ciudad: {ciudadania_txt}. Prestigio, {cifra}": [
 "juego/honrado.py"
 ],
 "Cómo te ven": [
@@ -36425,6 +36541,9 @@
 "editor/esquema_carretera.py"
 ],
 "Cómo va el viaje. Intro lo vuelve a leer.": [
+"juego/carretera_viaje.py"
+],
+"Cómo va el viaje: los kilómetros, el tiempo que queda y la próxima parada.": [
 "juego/carretera_viaje.py"
 ],
 "Cómo va lo de construir": [
@@ -37582,6 +37701,9 @@
 "De 0 a 1: con 1, ni la lluvia ni el frío.": [
 "editor/esquema_social_foro.py"
 ],
+"De 0 a 1: el nivel de esa causa.": [
+"editor/esquema_prestigio_cronicas.py"
+],
 "De 0 a 23.": [
 "editor/esquema.py",
 "editor/esquema_agenda_ayudas.py",
@@ -37922,6 +38044,12 @@
 "De cero a cien. Solo afecta a la voz de Windows.": [
 "juego/menus_opciones.py"
 ],
+"De cero a cien. Solo con el GPS en su propia voz de Windows. Al cambiarlo, el GPS dice una frase de muestra.": [
+"juego/voz_canales.py"
+],
+"De cero a cien. Solo con la radio de la policía en su propia voz de Windows. Al cambiarlo, la radio dice una frase de muestra.": [
+"juego/voz_canales.py"
+],
 "De cero a cien: sesenta puntos por cumplir los turnos y cuarenta por hacerlos bien.": [
 "editor/esquema_honrado.py"
 ],
@@ -38000,6 +38128,9 @@
 ],
 "De dónde salen estas tablas. Las locales comparan tus partidas guardadas; las de un servidor las calcula él.": [
 "juego/menus_clasificaciones.py"
+],
+"De dónde salen las enfermedades crónicas": [
+"juego/enfermedades_cronicas.py"
 ],
 "De dónde salen sus camiones": [
 "editor/esquema_imperio.py"
@@ -38230,6 +38361,12 @@
 ],
 "De menos diez a diez. Solo afecta a la voz de Windows; si usas un lector de pantalla, la velocidad se cambia en el lector.": [
 "juego/menus_opciones.py"
+],
+"De menos diez a diez. Solo con el GPS en su propia voz de Windows. Al cambiarla, el GPS dice una frase de muestra.": [
+"juego/voz_canales.py"
+],
+"De menos diez a diez. Solo con la radio de la policía en su propia voz de Windows. Al cambiarla, la radio dice una frase de muestra.": [
+"juego/voz_canales.py"
 ],
 "De menos diez, más grave, a diez, más agudo. Solo afecta a la voz de Windows.": [
 "juego/menus_opciones.py"
@@ -40506,6 +40643,9 @@
 ],
 "Deprisa, para acabar cuanto antes": [
 "data/datos/evolucion.json"
+],
+"Deprisa, por cuánto se multiplica": [
+"editor/esquema_prestigio_cronicas.py"
 ],
 "Depósito de agua lleno.": [
 "data/datos/vehiculos_calle.json"
@@ -44183,6 +44323,7 @@
 "editor/esquema_policia_equipo.py",
 "editor/esquema_policia_golpes.py",
 "editor/esquema_portatil.py",
+"editor/esquema_prestigio_cronicas.py",
 "editor/esquema_relaciones.py",
 "editor/esquema_servidor_social.py",
 "editor/esquema_social_foro.py",
@@ -44633,6 +44774,9 @@
 ],
 "Días entre los que se puede elegir la fecha": [
 "editor/esquema_iglesias.py"
+],
+"Días entre síntomas, si no se ha diagnosticado": [
+"editor/esquema_prestigio_cronicas.py"
 ],
 "Días entre un asalto al almacén de pruebas y el siguiente": [
 "editor/esquema_evolucion.py"
@@ -45098,6 +45242,9 @@
 "Días que no quiere volver a quedar contigo tras un plantón": [
 "editor/esquema.py"
 ],
+"Días que no se nota y solo la ve un chequeo": [
+"editor/esquema_prestigio_cronicas.py"
+],
 "Días que no te dejan volver tras echarte": [
 "editor/esquema_evolucion.py"
 ],
@@ -45319,6 +45466,9 @@
 ],
 "Días sin atenderlo tras los que se resiente": [
 "editor/esquema_locales.py"
+],
+"Días sin buenas obras antes de empezar a olvidar": [
+"editor/esquema_prestigio_cronicas.py"
 ],
 "Días sin cobrar, de media: {e}.": [
 "juego/mercado_precios.py"
@@ -45853,6 +46003,9 @@
 "Edad con la que empieza": [
 "editor/esquema_familia.py"
 ],
+"Edad con la que pesa del todo": [
+"editor/esquema_prestigio_cronicas.py"
+],
 "Edad de la primera frase de la madurez": [
 "editor/esquema_mente_vida.py"
 ],
@@ -45861,6 +46014,9 @@
 ],
 "Edad desde la que nadie se pelea": [
 "editor/esquema_caos.py"
+],
+"Edad desde la que pesa": [
+"editor/esquema_prestigio_cronicas.py"
 ],
 "Edad desde la que vas aún más despacio": [
 "editor/esquema_mente_vida.py"
@@ -46825,6 +46981,9 @@
 "El aire se calma.": [
 "juego/vuelo.py",
 "data/datos/vida.json"
+],
+"El aire sucio": [
+"editor/esquema_prestigio_cronicas.py"
 ],
 "El ajedrez se juega en un tablero de ocho por ocho: las columnas van de la a a la h, de izquierda a derecha desde las blancas, y las filas del uno al ocho. Las blancas mueven primero. El rey va una casilla en cualquier dirección; la dama, en línea recta o en diagonal lo que quiera; la torre, en línea recta; el alfil, en diagonal; el caballo salta en forma de L, dos casillas en una dirección y una de lado; el peón avanza una casilla, o dos desde su sitio, y come en diagonal hacia delante. Se come ocupando la casilla de la pieza contraria. No se puede dejar al propio rey en jaque. El enroque mueve el rey dos casillas hacia una torre, y la torre salta al otro lado del rey: corto hacia la torre más cercana, largo hacia la otra; solo si ni el rey ni esa torre se han movido, no hay piezas en medio y el rey no está en jaque ni pasa por casillas atacadas. Captura al paso: si un peón contrario avanza dos casillas y queda al lado de un peón tuyo, puedes comerlo como si hubiera avanzado una, pero solo en la jugada siguiente. Un peón que llega a la última fila corona: se cambia por una dama, una torre, un alfil o un caballo. Gana quien da jaque mate: el rey contrario está en jaque y no tiene forma de salir. Son tablas el rey ahogado (no puede mover y no está en jaque), no tener material para dar mate, cincuenta jugadas sin mover un peón ni comer y la misma posición tres veces. También te puedes rendir.": [
 "data/datos/ocio_mesa.json"
@@ -49540,6 +49699,9 @@
 "El estanque de los patos, en mitad del Parque de la Alameda. Bancos de madera y sombra de álamos.": [
 "data/datos/ciudad.json"
 ],
+"El estrés": [
+"editor/esquema_prestigio_cronicas.py"
+],
 "El estrés sube con lo duro (tiros, persecuciones, detenciones, la cárcel, una ruptura, un funeral, las facturas) y baja con el tiempo, la familia y los desahogos: una copa, el gimnasio, la iglesia, una cita. No se dice con números: se oye en un latido y una respiración sutiles y en frases. Si pasa de cierto punto, llega una crisis y eliges cómo afrontarla: una copa, el gimnasio, la iglesia, llamar a alguien, salir al mar o pedir hora en terapia, en la Clínica La Colina. Lo que eliges a menudo se queda como hábito, con su ventaja y su lastre. Una crisis puede dejarte las manos temblando (apuntas peor unos días), insomnio o, a veces, sangre fría. Con suave, que es lo de serie, sube despacio; con fuerte, más deprisa; con no, no hay estrés. En un servidor en línea no hay estrés.": [
 "juego/menus_opciones.py"
 ],
@@ -51626,6 +51788,14 @@
 "El médico hace el parte. Quede como quede, todo está documentado.": [
 "data/datos/evolucion.json"
 ],
+"El médico no te ve nada urgente, pero algo no le acaba de cuadrar. Te aconseja un chequeo completo en el hospital.": [
+"juego/enfermedades_cronicas.py",
+"data/datos/evolucion.json"
+],
+"El médico te escucha con calma y lo ve claro: {enf}. Necesitas su medicación cada semana; la tienes en la farmacia.": [
+"juego/enfermedades_cronicas.py",
+"data/datos/evolucion.json"
+],
 "El médico te mira de arriba abajo: estás como un roble.": [
 "juego/salud.py"
 ],
@@ -52298,6 +52468,9 @@
 "El pescado, del día y a la plancha. No hay más secreto.": [
 "juego/respuestas_datos1.py"
 ],
+"El peso": [
+"editor/esquema_prestigio_cronicas.py"
+],
 "El peso de la carga": [
 "juego/vehiculos_mas.py"
 ],
@@ -52356,6 +52529,7 @@
 "juego/piloto_vehiculos.py"
 ],
 "El piloto parará en ella.": [
+"juego/carretera_trayecto.py",
 "juego/carretera_viaje.py"
 ],
 "El piloto parará en {parada}.": [
@@ -52651,6 +52825,12 @@
 ],
 "El prestigio entre los vecinos sube con el trabajo honrado, los estudios, los donativos, el voluntariado y las buenas acciones. Baja con los delitos que te ven cometer y con las detenciones.": [
 "juego/menus_honrado.py"
+],
+"El prestigio pasa de 100": [
+"juego/prestigio_vivo.py"
+],
+"El prestigio por encima de 100 y el olvido: números y frases": [
+"editor/esquema_prestigio_cronicas.py"
 ],
 "El prestigio sube con el trabajo honrado, los cursos, los donativos y ayudando en los sucesos. Baja con los delitos. Con buen prestigio cobras más y la policía es más comprensiva.": [
 "juego/menus_vida.py",
@@ -54467,6 +54647,9 @@
 "El vehículo sale a la calle, aparcado junto a la casa. Sigue siendo tuyo: no se pierde aunque te alejes.": [
 "juego/menus_lugar.py"
 ],
+"El vehículo te lleva solo, como en el autobús o el taxi, e Intro llega ya con el tiempo y el combustible de lo que falta.": [
+"juego/carretera_viaje.py"
+],
 "El vehículo ya no puede más": [
 "editor/esquema.py"
 ],
@@ -54517,6 +54700,10 @@
 "El viaje ha sido movido: te descuentan {extra} euros.": [
 "juego/vuelo.py",
 "data/datos/vida.json"
+],
+"El viaje se adelanta hasta {parada}: con el tráiler cargado hay que pasar por ella antes de llegar.": [
+"juego/carretera.py",
+"data/datos/carreteras.json"
 ],
 "El viejo Tomás": [
 "data/datos/misiones_historias.json",
@@ -60760,6 +60947,9 @@
 "Enfermedad": [
 "editor/esquema_evolucion.py"
 ],
+"Enfermedad crónica": [
+"editor/esquema_prestigio_cronicas.py"
+],
 "Enfermedades comunes": [
 "juego/salud.py"
 ],
@@ -62844,6 +63034,9 @@
 ],
 "Esas manchas con fiebre y nuca rígida son una urgencia de primer orden. Vuelve de madrugada muy grave.": [
 "data/datos/evolucion.json"
+],
+"Escala por encima de 100": [
+"editor/esquema_prestigio_cronicas.py"
 ],
 "Escalón de la seguridad contratada": [
 "editor/esquema_evolucion.py"
@@ -65541,6 +65734,9 @@
 "Estrés con el que llega una crisis": [
 "editor/esquema_mente_vida.py"
 ],
+"Estrés desde el que pesa, sobre 100": [
+"editor/esquema_prestigio_cronicas.py"
+],
 "Estrés desde el que se oye el latido y se avisa": [
 "editor/esquema_mente_vida.py"
 ],
@@ -65972,6 +66168,10 @@
 ],
 "Estás bajo tierra: el goteo, el aire de la ventilación y martillos muy lejos.": [
 "juego/catalogo_sonidos.py"
+],
+"Estás bien, pero hay algo que vigilar: {consejo}": [
+"juego/enfermedades_cronicas.py",
+"data/datos/evolucion.json"
 ],
 "Estás buceando: un rumor sordo con burbujas.": [
 "juego/catalogo_sonidos.py"
@@ -69034,6 +69234,9 @@
 "Forma física al empezar, sobre cien": [
 "editor/esquema_vida_protagonista.py"
 ],
+"Forma física por debajo de la que pesa, sobre 100": [
+"editor/esquema_prestigio_cronicas.py"
+],
 "Forma física que da ganar, si es deportivo": [
 "editor/esquema.py"
 ],
@@ -69687,7 +69890,8 @@
 ],
 "Frases: ": [
 "editor/esquema_evolucion.py",
-"editor/esquema_funeraria.py"
+"editor/esquema_funeraria.py",
+"editor/esquema_prestigio_cronicas.py"
 ],
 "Fraude": [
 "editor/esquema_golpes_oficios.py"
@@ -73270,6 +73474,10 @@
 "juego/estilos.py",
 "data/datos/estilos.json"
 ],
+"Hace días que no haces nada por los vecinos, y se van olvidando de lo bueno que hiciste. Cualquier buena obra lo para.": [
+"juego/prestigio_vivo.py",
+"data/datos/evolucion.json"
+],
 "Hace días que no jugabas. ": [
 "juego/partida.py"
 ],
@@ -73511,6 +73719,9 @@
 ],
 "Hacer el trabajo, entregarle a alguien de tu banda o negarte. Tienes hasta el {dia}.": [
 "juego/tratos_hampa.py"
+],
+"Hacer el viaje hasta {nombre} sin conducir: {km} kilómetros, con Intro para llegar ya": [
+"juego/menus_lugares.py"
 ],
 "Hacer explotar el vehículo fijado": [
 "data/datos/trucos.json"
@@ -74345,6 +74556,10 @@
 "Has pagado la última pensión a {n}. Esa etapa queda cerrada.": [
 "juego/divorcio.py",
 "data/datos/mejoras_foro.json"
+],
+"Has pasado de 100 de prestigio: eres un ejemplo en el barrio. Las buenas obras siguen contando, aunque cada punto más cuesta más.": [
+"juego/prestigio_vivo.py",
+"data/datos/evolucion.json"
 ],
 "Has pasado de largo {parada}.": [
 "juego/carretera.py",
@@ -75617,6 +75832,9 @@
 ],
 "Herida en {z}": [
 "juego/heridas.py"
+],
+"Heridas graves para que pese del todo": [
+"editor/esquema_prestigio_cronicas.py"
 ],
 "Heridas y combate realista": [
 "servidor/opciones.py"
@@ -78617,6 +78835,8 @@
 "editor/esquema_policia_golpes.py",
 "editor/esquema_portatil.py",
 "editor/esquema_portatil.py",
+"editor/esquema_prestigio_cronicas.py",
+"editor/esquema_prestigio_cronicas.py",
 "editor/esquema_relaciones.py",
 "editor/esquema_relaciones.py",
 "editor/esquema_relaciones.py",
@@ -81831,6 +82051,10 @@
 "Kilómetro {km} de {total}: faltan {falta} para {destino}.": [
 "juego/carretera_viaje.py"
 ],
+"Kilómetro {km}: quedan {falta} hasta {destino}, unos {tiempo}.": [
+"juego/carretera.py",
+"data/datos/carreteras.json"
+],
 "Kilómetros a los que avisa el pitido": [
 "editor/esquema_carretera.py"
 ],
@@ -81853,6 +82077,9 @@
 "editor/esquema_carretera.py"
 ],
 "Kilómetros a los que ya chocas": [
+"editor/esquema_carretera.py"
+],
+"Kilómetros antes del destino a los que se avisa de que ya llegas": [
 "editor/esquema_carretera.py"
 ],
 "Kilómetros de aviso de un suceso": [
@@ -84488,6 +84715,9 @@
 "juego/astillero.py",
 "data/datos/foro_183.json"
 ],
+"La edad": [
+"editor/esquema_prestigio_cronicas.py"
+],
 "La edad está en la cabeza, dicen. Pues en la cabeza tengo veinte.": [
 "juego/respuestas_datos1.py"
 ],
@@ -84628,6 +84858,10 @@
 "La espalda": [
 "data/datos/vida_protagonista.json",
 "data/datos/vida_protagonista.json"
+],
+"La espalda te da un latigazo al agacharte y no te deja en paz.": [
+"juego/enfermedades_cronicas.py",
+"data/datos/evolucion.json"
 ],
 "La especialidad de {l}": [
 "juego/negocios_vida.py"
@@ -86941,6 +87175,9 @@
 ],
 "La plaza se vacía": [
 "editor/esquema_mundo_cuenta.py"
+],
+"La poca forma física": [
+"editor/esquema_prestigio_cronicas.py"
 ],
 "La policía": [
 "editor/esquema_estilos.py",
@@ -89648,6 +89885,9 @@
 "Las dos últimas veces, el juego se cerró mientras cargaba el generador de voces, así que se ha desactivado en este equipo.": [
 "juego/vozgen.py"
 ],
+"Las drogas": [
+"editor/esquema_prestigio_cronicas.py"
+],
 "Las duchas, de diez. El de recepción, un encanto.": [
 "data/datos/golpes_oficios.json"
 ],
@@ -89665,6 +89905,12 @@
 ],
 "Las enfermedades": [
 "editor/esquema_evolucion.py"
+],
+"Las enfermedades crónicas": [
+"editor/esquema_prestigio_cronicas.py"
+],
+"Las enfermedades crónicas y sus causas: números y frases": [
+"editor/esquema_prestigio_cronicas.py"
 ],
 "Las escenas": [
 "editor/esquema_justicia.py"
@@ -89813,6 +90059,9 @@
 ],
 "Las heridas en común con combate entre jugadores y policía común son lo más arriesgado: cada golpe entre jugadores deja sus heridas en la víctima. Piénsatelo.": [
 "servidor/opciones.py"
+],
+"Las heridas graves": [
+"editor/esquema_prestigio_cronicas.py"
 ],
 "Las heridas por zonas, la hemorragia, la munición, la supresión y los rebotes contra la gente del juego; en común, también los golpes entre jugadores que ya ha arbitrado el servidor.": [
 "juego/menus_contenido.py"
@@ -90601,6 +90850,9 @@
 ],
 "Las teclas del taller": [
 "juego/menus_taller.py"
+],
+"Las teclas del viaje": [
+"juego/carretera_viaje.py"
 ],
 "Las teclas del viaje.": [
 "juego/carretera_viaje.py"
@@ -94031,7 +94283,8 @@
 ],
 "Listas y frases": [
 "editor/esquema_evolucion.py",
-"editor/esquema_funeraria.py"
+"editor/esquema_funeraria.py",
+"editor/esquema_prestigio_cronicas.py"
 ],
 "Listo": [
 "juego/portatil.py"
@@ -94831,6 +95084,9 @@
 ],
 "Llegar al millón": [
 "juego/metas.py"
+],
+"Llegar ya a {destino}": [
+"juego/carretera_viaje.py"
 ],
 "Llegar. O aterrizas en el campo, con la torre guiándote, o entras volando bajo sobre la localidad y te posas donde quieras. Con el aterrizaje asistido, que viene puesto, el aparato baja y se encara solo. A mano, baja a la altitud que dice la torre y mantén en el centro los chasquidos de alineación.": [
 "juego/vuelo_pantalla.py"
@@ -97006,6 +97262,9 @@
 ],
 "Lo mismo que Escape. El plano se guarda solo.": [
 "juego/menus_constructor.py"
+],
+"Lo mismo que F1 en el viaje.": [
+"juego/carretera_viaje.py"
 ],
 "Lo mismo que Re Pág.": [
 "juego/menus_constructor.py"
@@ -99636,6 +99895,12 @@
 "Lo que pesa cada brusquedad con la opción exigente": [
 "editor/esquema_funeraria.py"
 ],
+"Lo que pesa cada causa": [
+"editor/esquema_prestigio_cronicas.py"
+],
+"Lo que pesa cada causa: la edad, el peso, la poca forma, el estrés, el alcohol, las drogas, las heridas y el aire.": [
+"editor/esquema_prestigio_cronicas.py"
+],
 "Lo que pesa cada cosa en los cuatro lados": [
 "editor/esquema_accesibilidad.py"
 ],
@@ -100544,9 +100809,18 @@
 "Lo que se narra al completarlo": [
 "editor/esquema_evolucion.py"
 ],
+"Lo que se nota cuando da síntomas": [
+"editor/esquema_prestigio_cronicas.py"
+],
 "Lo que se olvida cada día": [
 "editor/esquema_evolucion.py",
 "editor/esquema_talleres.py"
+],
+"Lo que se olvida cada día de esas heridas": [
+"editor/esquema_prestigio_cronicas.py"
+],
+"Lo que se olvida cada día de esas noches": [
+"editor/esquema_prestigio_cronicas.py"
 ],
 "Lo que se olvida cada día del dinero sin justificar, por ciento": [
 "editor/esquema_honrado.py"
@@ -104610,6 +104884,9 @@
 ],
 "Los vecinos no saben qué era.": [
 "editor/esquema_mejoras.py"
+],
+"Los vecinos olvidan tus buenas obras": [
+"juego/prestigio_vivo.py"
 ],
 "Los vecinos piden recados algunas mañanas.": [
 "juego/recados.py"
@@ -112349,6 +112626,9 @@
 "Más de 1.": [
 "editor/esquema_vida_honrada.py"
 ],
+"Más de 100: se dice en cómo te ven.": [
+"editor/esquema_prestigio_cronicas.py"
+],
 "Más de 14, o sales del agua en el acto.": [
 "editor/esquema_accesibilidad.py"
 ],
@@ -114436,6 +114716,9 @@
 ],
 "Nivel de los rivales de mesa": [
 "juego/menus_opciones.py"
+],
+"Nivel de una causa desde el que el médico avisa": [
+"editor/esquema_prestigio_cronicas.py"
 ],
 "Nivel del negocio para especializarlo": [
 "editor/esquema_evolucion.py"
@@ -118483,6 +118766,9 @@
 "editor/esquema_noches.py",
 "editor/esquema_noches.py"
 ],
+"Noches de excesos con el alcohol para que pese del todo": [
+"editor/esquema_prestigio_cronicas.py"
+],
 "Noches de neón": [
 "data/mods/noches_de_neon.json",
 "data/mods/noches_de_neon.json"
@@ -118918,6 +119204,9 @@
 "editor/esquema_trabajos_mundo.py",
 "editor/esquema_vehiculos.py",
 "editor/esquema_vehiculos.py"
+],
+"Nombre, con su artículo si lo lleva": [
+"editor/esquema_prestigio_cronicas.py"
 ],
 "Nombre, con su tratamiento": [
 "editor/esquema_justicia.py"
@@ -119693,6 +119982,7 @@
 "editor/esquema_mente_vida.py",
 "editor/esquema_museos.py",
 "editor/esquema_naturaleza.py",
+"editor/esquema_prestigio_cronicas.py",
 "editor/esquema_vida_civica.py",
 "editor/esquema_vida_honrada.py"
 ],
@@ -124434,6 +124724,9 @@
 "Pasarlo delante de todo y ponerte ya": [
 "juego/menus_taller.py"
 ],
+"Pasarte con el alcohol": [
+"editor/esquema_prestigio_cronicas.py"
+],
 "Pasas": [
 "juego/ocio_poquer.py"
 ],
@@ -126301,6 +126594,9 @@
 ],
 "Peso del tiempo en la marca": [
 "editor/esquema_mejoras.py"
+],
+"Peso desde el que pesa, sobre 100": [
+"editor/esquema_prestigio_cronicas.py"
 ],
 "Peso desde el que se te ve rellenito": [
 "editor/esquema_vida_protagonista.py"
@@ -128451,6 +128747,9 @@
 "Por ciento del cuidado que hace tu pareja si vivís juntos": [
 "editor/esquema_familia.py"
 ],
+"Por ciento del depósito o de la batería. Con cero, nunca para solo.": [
+"editor/esquema_carretera.py"
+],
 "Por ciento del efecto que pasa bajando": [
 "editor/esquema_sustancias.py"
 ],
@@ -128535,6 +128834,7 @@
 "editor/esquema_funeraria.py",
 "editor/esquema_inquilinos.py",
 "editor/esquema_marli.py",
+"editor/esquema_prestigio_cronicas.py",
 "editor/esquema_relaciones.py",
 "editor/esquema_suenos_noche.py",
 "editor/esquema_suplantacion.py",
@@ -128575,6 +128875,9 @@
 ],
 "Por ciento. Impugnado, hay juicio.": [
 "editor/esquema_mejoras.py"
+],
+"Por ciento. Se multiplica por la suma de cada causa por lo que pesa en la enfermedad.": [
+"editor/esquema_prestigio_cronicas.py"
 ],
 "Por ciento. Se suma a lo que ya resta cada prueba de la causa.": [
 "editor/esquema_crimen_memoria.py"
@@ -128737,6 +129040,9 @@
 ],
 "Por debajo de la mesa, tu compañero te avisa: {sena}.": [
 "data/datos/ocio_mesa.json"
+],
+"Por debajo de qué combustible para el piloto en la gasolinera": [
+"editor/esquema_carretera.py"
 ],
 "Por debajo de su velocidad con que el piloto lo quita": [
 "editor/esquema_carretera.py"
@@ -129166,6 +129472,9 @@
 ],
 "Por mí, quien trajo el libro. Me ha tratado con honor desde el primer día. Si se sienta en la cabecera, yo firmo.": [
 "data/mods/new_calder.json"
+],
+"Por olvido nunca baja de": [
+"editor/esquema_prestigio_cronicas.py"
 ],
 "Por orden: el primero es el de ahora y, cuando lo cumpla, vienen los demás. Sin ninguno, le tocan uno o dos de los que puede soñar cualquiera.": [
 "editor/esquema_social_foro.py"
@@ -130792,6 +131101,9 @@
 "Prestigio del premio": [
 "editor/esquema_evolucion.py"
 ],
+"Prestigio desde el que eres un referente para el barrio": [
+"editor/esquema_prestigio_cronicas.py"
+],
 "Prestigio desde el que gana valores": [
 "editor/esquema_familia_vida.py"
 ],
@@ -130819,7 +131131,7 @@
 "Prestigio entre los vecinos que se pierde si te pillan": [
 "editor/esquema_imperio.py"
 ],
-"Prestigio entre los vecinos: {n} de 100.": [
+"Prestigio entre los vecinos: {cifra}.": [
 "juego/negocios_vida.py"
 ],
 "Prestigio inicial entre los vecinos, de 0 a 100": [
@@ -131413,6 +131725,9 @@
 "Probabilidad al día de una detención por cada diez de los tuyos, por ciento": [
 "editor/esquema_banda_propia.py"
 ],
+"Probabilidad al día por cada punto de causa": [
+"editor/esquema_prestigio_cronicas.py"
+],
 "Probabilidad base de aceptar, por ciento": [
 "editor/esquema_relaciones.py"
 ],
@@ -131598,9 +131913,6 @@
 "editor/esquema_crimen_memoria.py"
 ],
 "Probabilidad de despistarles": [
-"editor/esquema_evolucion.py"
-],
-"Probabilidad de encontrar algo crónico": [
 "editor/esquema_evolucion.py"
 ],
 "Probabilidad de encontrar algo en el archivo": [
@@ -131873,6 +132185,9 @@
 ],
 "Probabilidad de que el chantaje funcione, por ciento": [
 "editor/esquema_locales.py"
+],
+"Probabilidad de que el chequeo encuentre algo crónico al azar": [
+"editor/esquema_evolucion.py"
 ],
 "Probabilidad de que el cliente note que le cobras de más, por ciento": [
 "editor/esquema_locales.py"
@@ -133566,6 +133881,7 @@
 "juego/ferrocarril.py"
 ],
 "Próxima parada: {parada}, a {km}.": [
+"juego/carretera_trayecto.py",
 "juego/carretera_viaje.py"
 ],
 "Próximas elecciones: dentro de {d} días": [
@@ -134628,6 +134944,9 @@
 "Puntos que quita un semáforo": [
 "editor/esquema.py"
 ],
+"Puntos que se olvidan cada medianoche, a ritmo normal": [
+"editor/esquema_prestigio_cronicas.py"
+],
 "Puntos que se pierden cada día": [
 "editor/esquema_imperio.py",
 "editor/esquema_imperio.py"
@@ -135207,6 +135526,10 @@
 "Queda poca batería.": [
 "juego/vehiculos_electricos.py",
 "data/datos/aliento_motos.json"
+],
+"Queda poco combustible: el piloto parará en {parada}.": [
+"juego/carretera.py",
+"data/datos/carreteras.json"
 ],
 "Queda poco combustible: un {pct} por ciento.": [
 "juego/vuelo.py",
@@ -137067,6 +137390,9 @@
 "Radio: ": [
 "juego/persecucion.py",
 "juego/persecucion.py"
+],
+"Radio: así suena la radio de la policía.": [
+"juego/voz_canales.py"
 ],
 "Radio: dentro, controlando a la gente.": [
 "juego/golpes_red.py"
@@ -139473,6 +139799,10 @@
 ],
 "Repasan las líneas y sombrean. Ya casi está.": [
 "juego/menus_vida_prot.py"
+],
+"Repasan tu historial: lo de {enf} de un chequeo anterior fue un error. No tienes nada crónico y ya no necesitas esa medicación.": [
+"juego/enfermedades_cronicas.py",
+"data/datos/evolucion.json"
 ],
 "Repasar el día entero hasta encontrar el fallo": [
 "data/datos/vida.json"
@@ -146518,6 +146848,7 @@
 "data/datos/suenos_noche.json"
 ],
 "Seguir el viaje": [
+"juego/carretera_viaje.py",
 "juego/carretera_viaje.py"
 ],
 "Seguir en el banco": [
@@ -150034,6 +150365,13 @@
 "Sigues con tu vida y tu oficio, y de vez en cuando la comisaría te llama con un encargo especial: un seguimiento, una vigilancia, una detención o proteger a un testigo, con su paga y tu placa especial. Hace falta un rango en la policía o muy buena fama entre los vecinos, y no tener antecedentes.": [
 "juego/reserva_policia.py"
 ],
+"Sigues con {enf}. Con tu medicación de cada semana lo llevas bien; sin ella, se nota.": [
+"juego/enfermedades_cronicas.py",
+"data/datos/evolucion.json"
+],
+"Sigues conduciendo tú desde aquí, con el piloto automático puesto: las flechas conducen y el Tabulador lo quita.": [
+"juego/carretera_viaje.py"
+],
 "Sigues detrás, quizás anota otra cosa": [
 "data/datos/evolucion.json"
 ],
@@ -151409,6 +151747,9 @@
 "Solo con la opción de horarios. Sin valor, la del local, o la de serie.": [
 "editor/esquema.py"
 ],
+"Solo con la opción de las crónicas al azar, como antes.": [
+"editor/esquema_evolucion.py"
+],
 "Solo con la opción de las unidades especiales.": [
 "editor/esquema_policia_golpes.py"
 ],
@@ -152081,6 +152422,9 @@
 ],
 "Soltar el tubo de admisión": [
 "data/datos/talleres.json"
+],
+"Soltar el volante y seguir como un viaje": [
+"juego/carretera_viaje.py"
 ],
 "Soltar la eslinga": [
 "data/datos/talleres.json"
@@ -153842,6 +154186,13 @@
 "Sueltas el rodillo {n}.": [
 "juego/tragaperras.py"
 ],
+"Sueltas el volante y el vehículo sigue solo, como un viaje: quedan unos {tiempo}. Intro llega ya.": [
+"juego/carretera.py",
+"data/datos/carreteras.json"
+],
+"Sueltas el volante y sigues como un viaje": [
+"editor/esquema_carretera.py"
+],
 "Sueltas la pieza.": [
 "juego/mesa_ajedrez.py",
 "juego/mesa_ajedrez.py"
@@ -154319,6 +154670,9 @@
 ],
 "Sus camiones salen de: {lista}": [
 "juego/menus_extra.py"
+],
+"Sus causas": [
+"editor/esquema_prestigio_cronicas.py"
 ],
 "Sus consejos": [
 "editor/esquema_iglesias.py"
@@ -157167,6 +157521,10 @@
 "Te falta concentración: {int} por ciento. Se recupera sola.": [
 "juego/partida.py"
 ],
+"Te falta el aire al menor esfuerzo y te silba el pecho al respirar.": [
+"juego/enfermedades_cronicas.py",
+"data/datos/evolucion.json"
+],
 "Te falta el aire.": [
 "data/datos/suenos_noche.json"
 ],
@@ -157744,6 +158102,10 @@
 "Te las traen al armero, para que las gasten los tuyos. Mayúsculas Intro compra varias cajas de una vez.": [
 "juego/arsenal_banda.py"
 ],
+"Te late la cabeza y notas el pulso en las sienes.": [
+"juego/enfermedades_cronicas.py",
+"data/datos/evolucion.json"
+],
 "Te lavas bien y sigues trabajando, no ha sido nada": [
 "data/datos/evolucion.json"
 ],
@@ -157968,6 +158330,9 @@
 ],
 "Te llaman de {local}: han pillado a {n} metiendo la mano en la caja, {euros}. En el móvil, Sisas en tus negocios, decides qué hacer.": [
 "juego/banda_negocios.py"
+],
+"Te llaman del hospital: repasando tu historial, lo de {enf} de un chequeo anterior fue un error. No tienes nada crónico y ya no necesitas esa medicación.": [
+"juego/enfermedades_cronicas.py"
 ],
 "Te llaman del hospital: {n} ha ingresado esta noche. Se recuperará, pero el cuerpo le ha dado un aviso serio.": [
 "juego/adicciones_pareja.py",
@@ -158471,12 +158836,12 @@
 "Te miraba con miedo. ¿Es eso lo que querías?": [
 "data/datos/caos.json"
 ],
+"Te miran de arriba abajo y encuentran lo que tengas, aunque todavía no se note; si no tienes nada, sale bien.": [
+"juego/vida_mas.py"
+],
 "Te miran de arriba abajo y la entrevista dura tres minutos. Con {que}, para este puesto no te ven. Prueba en unos días.": [
 "juego/vida_protagonista.py",
 "data/datos/vida_protagonista.json"
-],
-"Te miran de arriba abajo. A veces encuentran algo que hay que tratar.": [
-"juego/vida_mas.py"
 ],
 "Te miran, se miran, y te dan ciento veinte euros. «Tú no has pasado por aquí».": [
 "data/datos/vida.json"
@@ -161258,6 +161623,10 @@
 "Tienes rivales o una banda va a por ti": [
 "editor/esquema_marli.py"
 ],
+"Tienes sed a todas horas y te notas sin fuerzas.": [
+"juego/enfermedades_cronicas.py",
+"data/datos/evolucion.json"
+],
 "Tienes sed.": [
 "juego/necesidades.py"
 ],
@@ -162759,6 +163128,9 @@
 "Tomar el ayuntamiento sin elecciones está apagado en Opciones.": [
 "juego/alcaldia.py"
 ],
+"Tomar el volante y conducir tú": [
+"juego/carretera_viaje.py"
+],
 "Tomar hierba": [
 "juego/catalogo_sonidos.py"
 ],
@@ -162864,6 +163236,10 @@
 "Tomas el mando: el piloto se quita. La Y lo vuelve a poner.": [
 "juego/piloto_vehiculos.py"
 ],
+"Tomas el volante. El piloto automático sigue puesto: las flechas conducen, el Tabulador lo quita, Intro dice cómo vas y Escape abre el menú del viaje.": [
+"juego/carretera.py",
+"data/datos/carreteras.json"
+],
 "Tomas keta: un tapón que salta y un vacío hueco que se aleja.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -162892,6 +163268,10 @@
 ],
 "Tomas una pastilla: el blíster y un trago.": [
 "juego/catalogo_sonidos.py"
+],
+"Tomas {carretera} hacia {destino} y dejas que el vehículo vaya solo: {km}, unos {tiempo} de viaje. Pulsa Intro si quieres llegar ya; cualquier otra tecla dice cómo vas.": [
+"juego/carretera.py",
+"data/datos/carreteras.json"
 ],
 "Tomas {carretera} hacia {destino}: {km}. {tramo}": [
 "juego/carretera.py",
@@ -166135,6 +166515,9 @@
 ],
 "Tu vehículo queda revisado y sin averías, como si lo hubieras llevado al taller.": [
 "data/datos/trucos.json"
+],
+"Tu vehículo te lleva solo hasta {destino}, como un viaje en autobús o en taxi: se oyen el motor, el camino y el tráfico, y el juego dice los tramos, las paradas, los kilómetros y el tiempo que queda. Intro llega ya, con el tiempo y el combustible de lo que falta, salvo con la policía buscándote; una báscula abierta con el tráiler cargado o un retén te paran antes. La N acelera el viaje, la P pide parar en la próxima parada, la F se aparta al arcén para bajarte a explorar, Mayúsculas P sube y baja las ventanillas y la H es la bocina. El Tabulador te da el volante para conducir tú. Escape abre el menú del viaje, y cualquier otra tecla dice cómo vas.": [
+"juego/carretera_trayecto.py"
 ],
 "Tu vehículo vuelve al suelo después de un salto: el golpe de los amortiguadores y un chirrido de ruedas.": [
 "juego/catalogo_sonidos.py"
@@ -174602,6 +174985,9 @@
 "Una por línea. {banda}, {barrio} y {euros}.": [
 "editor/esquema.py"
 ],
+"Una por línea. {consejo} es lo que hay que vigilar, de las listas de consejos.": [
+"editor/esquema_prestigio_cronicas.py"
+],
 "Una por línea. {cosas} es lo que se tira.": [
 "editor/esquema.py"
 ],
@@ -174639,6 +175025,9 @@
 ],
 "Una por línea. {segundos} son los segundos de ventaja.": [
 "editor/esquema.py"
+],
+"Una por línea. {sintoma} es lo que se nota de esa enfermedad.": [
+"editor/esquema_prestigio_cronicas.py"
 ],
 "Una por línea. {total} es lo que suma la cesta, ya con la palabra euros.": [
 "editor/esquema.py"
@@ -174785,6 +175174,7 @@
 "editor/esquema_naturaleza.py",
 "editor/esquema_policia.py",
 "editor/esquema_policia.py",
+"editor/esquema_prestigio_cronicas.py",
 "editor/esquema_relaciones.py",
 "editor/esquema_vida_honrada.py"
 ],
@@ -178601,6 +178991,12 @@
 "juego/asistente.py",
 "juego/menus_opciones.py"
 ],
+"Velocidad de la voz de la radio de la policía": [
+"juego/voz_canales.py"
+],
+"Velocidad de la voz del GPS": [
+"juego/voz_canales.py"
+],
 "Velocidad de los agentes de refuerzo, en metros por segundo": [
 "editor/esquema.py"
 ],
@@ -179197,9 +179593,11 @@
 "editor/esquema_constructor.py"
 ],
 "Ventanillas bajadas: entra el aire de fuera.": [
+"juego/carretera_trayecto.py",
 "juego/carretera_viaje.py"
 ],
 "Ventanillas subidas.": [
+"juego/carretera_trayecto.py",
 "juego/carretera_viaje.py"
 ],
 "Ventas": [
@@ -179454,6 +179852,7 @@
 "juego/carretera_viaje.py"
 ],
 "Viaje acelerado.": [
+"juego/carretera_trayecto.py",
 "juego/carretera_viaje.py"
 ],
 "Viaje de {quien}, flete {euros}.": [
@@ -180280,6 +180679,12 @@
 "Volumen de la voz de Windows": [
 "juego/menus_opciones.py"
 ],
+"Volumen de la voz de la radio de la policía": [
+"juego/voz_canales.py"
+],
+"Volumen de la voz del GPS": [
+"juego/voz_canales.py"
+],
 "Volumen de las demás balizas": [
 "editor/esquema_accesibilidad.py"
 ],
@@ -180938,6 +181343,12 @@
 "editor/esquema.py",
 "editor/esquema_reparto.py"
 ],
+"Voz de la radio de la policía": [
+"juego/voz_canales.py"
+],
+"Voz del GPS": [
+"juego/voz_canales.py"
+],
 "Voz grabada: nombre base de los archivos": [
 "editor/esquema_museos.py"
 ],
@@ -181514,6 +181925,7 @@
 "juego/carretera_viaje.py"
 ],
 "Vuelves a la carretera. También con Escape.": [
+"juego/carretera_viaje.py",
 "juego/carretera_viaje.py"
 ],
 "Vuelves a la caseta del coto.": [
@@ -182015,6 +182427,9 @@
 "Y dale. ": [
 "juego/respuestas.py"
 ],
+"Y de lo que pasa de 100, por ciento": [
+"editor/esquema_prestigio_cronicas.py"
+],
 "Y de más con el ánimo bajo": [
 "editor/esquema_evolucion.py"
 ],
@@ -182483,6 +182898,10 @@
 ],
 "Ya casi estás.": [
 "juego/pantallas.py"
+],
+"Ya casi estás: {destino} queda a {falta}.": [
+"juego/carretera.py",
+"data/datos/carreteras.json"
 ],
 "Ya casi no hace efecto": [
 "editor/esquema_vida_cotidiana.py"
@@ -184479,6 +184898,9 @@
 "data/datos/marli.json",
 "data/datos/marli.json"
 ],
+"a ritmo normal": [
+"juego/prestigio_vivo.py"
+],
 "a salvo en un aparcamiento vigilado": [
 "juego/robo_vehiculos.py"
 ],
@@ -184868,6 +185290,9 @@
 "juego/menus_opciones.py",
 "juego/mercado_semana.py",
 "data/datos/crimen_memoria.json"
+],
+"al azar en el chequeo, como antes": [
+"juego/enfermedades_cronicas.py"
 ],
 "al cabo de un mes": [
 "juego/menus_opciones.py"
@@ -185370,6 +185795,7 @@
 "juego/menus_opciones.py"
 ],
 "asma": [
+"juego/enfermedades_cronicas.py",
 "juego/vida_mas.py"
 ],
 "atacar con un adiestramiento de {n}": [
@@ -187135,6 +187561,9 @@
 "con su número: día 22": [
 "juego/menus_opciones.py"
 ],
+"con su propia voz de Windows, a la vez que el lector": [
+"juego/voz_canales.py"
+],
 "con su semana": [
 "juego/menus_opciones.py"
 ],
@@ -187851,6 +188280,9 @@
 "juego/iglesias.py",
 "juego/partida.py"
 ],
+"de lo que vive tu personaje": [
+"juego/enfermedades_cronicas.py"
+],
 "de los Almendros": [
 "data/datos/constructor.json"
 ],
@@ -188185,7 +188617,8 @@
 "juego/vida_protagonista.py"
 ],
 "deprisa": [
-"juego/menus_opciones.py"
+"juego/menus_opciones.py",
+"juego/prestigio_vivo.py"
 ],
 "depósito de tu encargo en la lonja": [
 "servidor/social.py"
@@ -189065,6 +189498,10 @@
 "el aguante que os queda a los dos": [
 "juego/ayuda.py"
 ],
+"el aire de la ciudad está muy sucio y te carga los pulmones.": [
+"juego/enfermedades_cronicas.py",
+"data/datos/evolucion.json"
+],
 "el ala nueva del hospital": [
 "data/datos/alcaldia.json",
 "data/datos/alcaldia.json"
@@ -189161,7 +189598,9 @@
 "data/mods/costa_dorada.json"
 ],
 "el azúcar alto": [
-"juego/vida_mas.py"
+"juego/enfermedades_cronicas.py",
+"juego/vida_mas.py",
+"data/datos/evolucion.json"
 ],
 "el banco de frenos": [
 "data/datos/vida.json",
@@ -189729,6 +190168,10 @@
 ],
 "el doble": [
 "juego/tragaperras.py",
+"data/datos/evolucion.json"
+],
+"el dolor de espalda crónico": [
+"juego/enfermedades_cronicas.py",
 "data/datos/evolucion.json"
 ],
 "el dolor de muelas": [
@@ -191507,6 +191950,9 @@
 "juego/menus_opciones.py"
 ],
 "eres [un ciudadano|una ciudadana] ejemplar": [
+"juego/vida.py"
+],
+"eres [un referente|una referente] para todo el barrio": [
 "juego/vida.py"
 ],
 "eres [un vecino|una vecina] más": [
@@ -195246,7 +195692,9 @@
 "juego/menus_clasificaciones.py"
 ],
 "la tensión alta": [
-"juego/vida_mas.py"
+"juego/enfermedades_cronicas.py",
+"juego/vida_mas.py",
+"data/datos/evolucion.json"
 ],
 "la tercera boya": [
 "data/datos/vida.json"
@@ -196280,6 +196728,10 @@
 "lo que toca: el coche siguiente, el presupuesto, el paso siguiente de desmontar o de montar, probarlo y entregarlo, o la tarea de entre coches": [
 "juego/ayuda.py"
 ],
+"lo que tomas te está pasando factura.": [
+"juego/enfermedades_cronicas.py",
+"data/datos/evolucion.json"
+],
 "lo que traen los encargos de tu banda de {encargo}": [
 "juego/estilos.py",
 "editor/esquema_estilos.py"
@@ -196358,6 +196810,10 @@
 ],
 "los avisos de los vecinos que te conocen": [
 "juego/estilos.py"
+],
+"los años no perdonan; un chequeo de vez en cuando.": [
+"juego/enfermedades_cronicas.py",
+"data/datos/evolucion.json"
 ],
 "los bancos de espera": [
 "juego/sistemas.py"
@@ -197496,6 +197952,7 @@
 "juego/menus_poder.py",
 "juego/tragaperras.py",
 "editor/esquema_evolucion.py",
+"editor/esquema_prestigio_cronicas.py",
 "servidor/liquidacion.py"
 ],
 "nada de armas a la vista": [
@@ -198108,6 +198565,9 @@
 "no, como de día": [
 "juego/defensa.py"
 ],
+"no, como siempre": [
+"juego/prestigio_vivo.py"
+],
 "no, código fuente": [
 "juego/registro.py"
 ],
@@ -198132,6 +198592,9 @@
 "no, nunca": [
 "juego/menus_registro.py",
 "juego/portatil.py"
+],
+"no, se queda en 100 como siempre": [
+"juego/prestigio_vivo.py"
 ],
 "no, sin compañía": [
 "juego/policia_equipo.py"
@@ -199098,6 +199561,9 @@
 "editor/esquema_accesibilidad.py",
 "editor/esquema_accesibilidad.py"
 ],
+"poco a poco": [
+"juego/prestigio_vivo.py"
+],
 "poco combustible": [
 "juego/torre.py",
 "data/datos/vida.json"
@@ -199247,6 +199713,9 @@
 "por el centro": [
 "juego/emergencias.py",
 "juego/ocio_juegos.py"
+],
+"por el lector de pantalla": [
+"juego/voz_canales.py"
 ],
 "por explosión, en el centro": [
 "juego/combate.py"
@@ -200824,6 +201293,9 @@
 "siempre a las malas, y más difícil": [
 "juego/menus_opciones.py"
 ],
+"siempre como un viaje, sin conducir": [
+"juego/carretera.py"
+],
 "siempre llega tarde cuando hay redada.": [
 "juego/bajos_fondos.py"
 ],
@@ -201670,6 +202142,9 @@
 "sí, tu cuerpo va solo un rato": [
 "juego/voluntad.py"
 ],
+"sí, y cada punto cuesta más": [
+"juego/prestigio_vivo.py"
+],
 "sí, y nadie te espera": [
 "juego/calle_ausencia.py"
 ],
@@ -201750,6 +202225,10 @@
 ],
 "tandas": [
 "juego/laboratorio.py"
+],
+"tantas heridas graves te van a dejar secuelas.": [
+"juego/enfermedades_cronicas.py",
+"data/datos/evolucion.json"
 ],
 "tapó, cuando era comisario, las palizas de dos agentes en los calabozos": [
 "juego/poder.py",
@@ -201894,6 +202373,10 @@
 "te mira con desconfianza": [
 "juego/charla.py"
 ],
+"te mueves muy poco: andar, nadar o el gimnasio te vendrían bien.": [
+"juego/enfermedades_cronicas.py",
+"data/datos/evolucion.json"
+],
 "te negaste": [
 "juego/tratos_hampa.py"
 ],
@@ -201906,6 +202389,10 @@
 ],
 "te pagan para que no vayas a por ellos": [
 "juego/policia_bandas.py"
+],
+"te pasas a menudo con el alcohol.": [
+"juego/enfermedades_cronicas.py",
+"data/datos/evolucion.json"
 ],
 "te pregunta si te apuntas": [
 "juego/golpes_red.py"
@@ -201946,6 +202433,10 @@
 ],
 "te sigue a {get} metros; la patrulla tarda {get2} segundos": [
 "editor/esquema_defensa.py"
+],
+"te sobran unos kilos, y eso acaba en la tensión o el azúcar.": [
+"juego/enfermedades_cronicas.py",
+"data/datos/evolucion.json"
 ],
 "te temen": [
 "juego/adultos.py"
@@ -205414,6 +205905,10 @@
 ],
 "vas de pasajero": [
 "juego/golpes.py"
+],
+"vas muy estresado; descansa, o acabarás con la tensión alta.": [
+"juego/enfermedades_cronicas.py",
+"data/datos/evolucion.json"
 ],
 "ve allí en persona, la defensa empieza al entrar en el barrio; el móvil, en Territorios, te marca el camino.": [
 "juego/sistemas.py"
@@ -211601,6 +212096,9 @@
 "juego/coche_pareja.py",
 "data/datos/social_foro.json"
 ],
+"{n} de 100": [
+"juego/prestigio_vivo.py"
+],
 "{n} de base": [
 "juego/trabajos_mundo.py"
 ],
@@ -215393,6 +215891,9 @@
 "{n}, {m} minutos": [
 "editor/esquema_servidor_social.py"
 ],
+"{n}, {m} por encima de 100": [
+"juego/prestigio_vivo.py"
+],
 "{n}, {papel}": [
 "juego/golpes_red.py"
 ],
@@ -216269,11 +216770,23 @@
 "{paga} y {destino}": [
 "editor/esquema_vuelo.py"
 ],
+"{parada} a quinientos metros. El piloto se pone a la derecha para entrar.": [
+"juego/carretera.py",
+"data/datos/carreteras.json"
+],
 "{parada} a quinientos metros. Para entrar, ponte en el carril derecho y baja de {vel} por hora.": [
 "juego/carretera.py",
 "data/datos/carreteras.json"
 ],
+"{parada} a quinientos metros. Si quieres parar, pulsa la P.": [
+"juego/carretera.py",
+"data/datos/carreteras.json"
+],
 "{parada} a {km}, por la derecha.": [
+"juego/carretera.py",
+"data/datos/carreteras.json"
+],
+"{parada} está abierta y llevas el tráiler cargado: el piloto parará para pasar por ella.": [
 "juego/carretera.py",
 "data/datos/carreteras.json"
 ],
@@ -217888,6 +218401,10 @@
 "{semana}, día {dia}": [
 "juego/partida.py"
 ],
+"{sintoma} Algo no va bien: quizá deberías ir al médico.": [
+"juego/enfermedades_cronicas.py",
+"data/datos/evolucion.json"
+],
 "{sitio}, para la {que}: ahora {v}": [
 "juego/banda_tareas.py"
 ],
@@ -218215,6 +218732,9 @@
 ],
 "{trabajo}. {sintoma}": [
 "juego/menus_taller.py"
+],
+"{tramo}, a {vel} por hora.": [
+"juego/carretera_trayecto.py"
 ],
 "{tramo}, {carriles}, límite {limite}.": [
 "juego/carretera_viaje.py"
