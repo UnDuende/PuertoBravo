@@ -1017,13 +1017,14 @@ class CarreraCaballos(JuegoSonoro):
 
     def intro(self):
         cab = self._mio()
-        donde = tr("Estás en la grada del hipódromo.") if self.ctx.get("directo") else tr("En la casa de apuestas ponen la radio de las carreras.")
+        donde = tr("Estás en la grada del hipódromo.") if self.ctx.get("directo") else \
+            tr("En la sala de apuestas del casino la dan en las pantallas, con el locutor.") if self.ctx.get("pantallas") else tr("En la casa de apuestas ponen la radio de las carreras.")
         return donde + " " + tr("Has apostado {v} a {c}, a {t}. Intro dice cómo van; Escape deja de oírla y te dicen el resultado.").format(
             v=ocio.euros(self.ctx["apuesta"]), c=cab, t=tr("ganador") if self.ctx["tipo"] == "ganador" else tr("colocado"))
 
     def al_entrar(self):
         super().al_entrar()
-        if not self.ctx.get("directo"):
+        if not self.ctx.get("directo") and not self.ctx.get("pantallas"):
             self.son("radio_cambio", vol=0.6)
         self.despues(5.0, self._salida)
 

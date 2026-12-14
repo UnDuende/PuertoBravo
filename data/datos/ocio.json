@@ -102,7 +102,7 @@
      "ayuda": "Una vuelta por los hoyos del campo. En cada golpe eliges palo, apuntas con el tono hacia la bandera y fijas la fuerza. El viento desvía la bola: la N te dice cuánto y cómo compensarlo."},
     {"id": "tenis", "nombre": "Tenis", "tipos": ["club_deportivo"], "precio": 15, "apuestas": [0, 20, 100], "desafio": false,
      "ayuda": "Un partido corto. La pelota se oye venir: el golpe del rival, el bote y, justo después, tu golpe. Pulsa la flecha del lado por el que llega: izquierda, revés; derecha, derechazo; arriba, volea por el centro."},
-    {"id": "caballos", "nombre": "Apuestas de caballos", "tipos": ["apuestas"], "precio": 0, "apuestas": [5, 20, 100, 500], "desafio": false,
+    {"id": "caballos", "nombre": "Apuestas de caballos", "tipos": ["apuestas", "casino"], "precio": 0, "apuestas": [5, 20, 100, 500], "desafio": false,
      "ayuda": "Las carreras del día con sus cuotas. Apuestas a ganador o a colocado, entre los dos primeros, y la oyes en directo en el hipódromo o por la radio en la casa de apuestas."},
     {"id": "caza", "nombre": "Caza", "tipos": ["coto"], "precio": 0, "apuestas": [], "desafio": false,
      "ayuda": "Una jornada de caza de oído: crujidos, pasos y reclamos. Con licencia y en temporada; si no, el guarda te multa."},

@@ -3216,6 +3216,290 @@
           "bote": true
         }
       ]
+    },
+    {
+      "id": "capitan_brea",
+      "nombre": "El tesoro del capitán Brea",
+      "modo": "historia",
+      "apuestas": [
+        2,
+        10,
+        25
+      ],
+      "dobles": 2,
+      "sitios": [
+        "casino",
+        "recreativo"
+      ],
+      "desc": "Tres rodillos con historia de piratas. Tres iguales pagan y dos iguales doblan; cada trozo de mapa que sale hace avanzar la historia, y al juntar cuatro se cuenta un capítulo, con su premio.",
+      "pista": "trozos de mapa",
+      "pasos": 4,
+      "prologo": "Dicen en el puerto que el capitán Brea, el pirata más temido de esta costa, escondió su tesoro antes de que lo ahorcaran. Su mapa se rompió en mil trozos, y los trozos andan perdidos por las tabernas. Hoy has encontrado el primero en el fondo de una jarra.",
+      "simbolos": [
+        {
+          "id": "ancla",
+          "nombre": "ancla",
+          "peso": 30,
+          "paga": 4
+        },
+        {
+          "id": "loro",
+          "nombre": "loro",
+          "peso": 24,
+          "paga": 8
+        },
+        {
+          "id": "catalejo",
+          "nombre": "catalejo",
+          "peso": 18,
+          "paga": 15
+        },
+        {
+          "id": "sable",
+          "nombre": "sable",
+          "peso": 12,
+          "paga": 30
+        },
+        {
+          "id": "calavera",
+          "nombre": "calavera",
+          "peso": 6,
+          "paga": 80
+        },
+        {
+          "id": "mapa",
+          "nombre": "trozo de mapa",
+          "peso": 12,
+          "paga": 0,
+          "avanza": true
+        }
+      ],
+      "cofres": [
+        "el cofre de madera",
+        "el cofre de hierro",
+        "el cofre forrado de terciopelo"
+      ],
+      "capitulos": [
+        {
+          "titulo": "El mapa roto",
+          "bonus": "cofres",
+          "premios": [
+            "3",
+            "6",
+            "15"
+          ],
+          "texto": "Juntas los trozos sobre la mesa de la taberna. Las líneas dibujan la costa, una cruz junto a la Cueva de las Gaviotas y una frase en la esquina: «Quien llegue, que no se fíe del agua». El tabernero te mira de reojo y saca tres cofrecillos que guardaba el viejo Brea: «Uno es tuyo, elige»."
+        },
+        {
+          "titulo": "La Cueva de las Gaviotas",
+          "bonus": "giros",
+          "giros": 6,
+          "multiplica": 2,
+          "texto": "Entras en la cueva con la marea baja. El agua te llega a las rodillas y las gaviotas chillan sobre tu cabeza. En la pared, a la luz de la linterna, alguien grabó una brújula que apunta mar adentro. Cada paso que das suena a monedas bajo tus pies: ¡giros gratis!"
+        },
+        {
+          "titulo": "El barco hundido",
+          "bonus": "cofres",
+          "premios": [
+            "5",
+            "10",
+            "30"
+          ],
+          "texto": "Un pescador te lleva en su barca hasta donde apunta la brújula. Bajo el agua, entre las algas, asoma el casco del Gaviota Negra, el barco de Brea. Bajas aguantando el aire y en la bodega te esperan tres arcones cerrados. Solo te da tiempo a abrir uno."
+        }
+      ],
+      "final": "En el último arcón, envuelta en una bandera negra, está la carta del capitán: «A quien encuentre esto: el tesoro nunca fue el oro, sino el camino. Pero por si acaso, ahí tienes el oro». Debajo de la carta brillan cientos de monedas.",
+      "premio_final": 60
+    },
+    {
+      "id": "noche_faro",
+      "nombre": "La noche del faro",
+      "modo": "historia",
+      "apuestas": [
+        1,
+        5,
+        20
+      ],
+      "dobles": 2,
+      "sitios": [
+        "casino",
+        "bar",
+        "taberna"
+      ],
+      "desc": "Tres rodillos con una historia de misterio. Tres iguales pagan y dos iguales doblan; cada pista que sale hace avanzar la historia, y al juntar tres se cuenta un capítulo, con su premio.",
+      "pista": "pistas",
+      "pasos": 3,
+      "prologo": "Una noche de temporal, el faro de Punta Brava se apagó, y Clotilde, la farera, no volvió a aparecer. Nadie en el pueblo quiere hablar de ello. Tú sí quieres saber qué pasó.",
+      "simbolos": [
+        {
+          "id": "farol",
+          "nombre": "farol",
+          "peso": 30,
+          "paga": 3
+        },
+        {
+          "id": "gaviota",
+          "nombre": "gaviota",
+          "peso": 26,
+          "paga": 6
+        },
+        {
+          "id": "reloj",
+          "nombre": "reloj de bolsillo",
+          "peso": 18,
+          "paga": 12
+        },
+        {
+          "id": "llave",
+          "nombre": "llave oxidada",
+          "peso": 12,
+          "paga": 25
+        },
+        {
+          "id": "ojo",
+          "nombre": "ojo del faro",
+          "peso": 6,
+          "paga": 70
+        },
+        {
+          "id": "pista",
+          "nombre": "pista",
+          "peso": 14,
+          "paga": 0,
+          "avanza": true
+        }
+      ],
+      "cofres": [
+        "la puerta de la izquierda",
+        "la puerta del centro",
+        "la puerta de la derecha"
+      ],
+      "capitulos": [
+        {
+          "titulo": "La última anotación",
+          "bonus": "cofres",
+          "premios": [
+            "2",
+            "5",
+            "12"
+          ],
+          "texto": "En el cuaderno del faro, la última línea está escrita con prisa: «Luces en el agua a las tres. No son barcos. Bajo a mirar». La escalera de caracol baja hasta tres puertas que nunca habías visto."
+        },
+        {
+          "titulo": "Las luces en el agua",
+          "bonus": "giros",
+          "giros": 5,
+          "multiplica": 3,
+          "texto": "A las tres en punto, desde la roca, ves las luces: son farolillos atados a boyas, marcando un camino entre los arrecifes. Alguien usa el faro apagado para pasar mercancía sin que lo vea nadie. Contienes la respiración y cuentas cada luz que pasa."
+        },
+        {
+          "titulo": "La farera",
+          "bonus": "cofres",
+          "premios": [
+            "4",
+            "8",
+            "25"
+          ],
+          "texto": "Sigues el camino de luces hasta una cala escondida. Allí está Clotilde, viva, cuidando de los farolillos. «No me fui», te dice, «me escondí. Vieron lo que no debían ver, y yo con ellos». Te señala tres cajas: «Lo que dejaron atrás. Coge una y no digas que me has visto»."
+        }
+      ],
+      "final": "Al amanecer el faro vuelve a encenderse. En el pueblo dicen que fue el viento. Tú sabes que fue Clotilde, y que esa noche los contrabandistas encontraron el paso cerrado para siempre.",
+      "premio_final": 40
+    },
+    {
+      "id": "fiebre_filon",
+      "nombre": "La fiebre del filón",
+      "modo": "historia",
+      "apuestas": [
+        5,
+        20,
+        50
+      ],
+      "dobles": 2,
+      "sitios": [
+        "casino",
+        "recreativo",
+        "feria"
+      ],
+      "desc": "Tres rodillos con una historia de mineros. Tres iguales pagan y dos iguales doblan; cada veta que sale hace avanzar la historia, y al juntar cinco se cuenta un capítulo, con su premio.",
+      "pista": "vetas",
+      "pasos": 5,
+      "prologo": "En los montes de Monteferro corre la voz: alguien ha visto brillar oro en la mina vieja, la que cerraron hace cuarenta años. Coges un pico, una lámpara y te unes a la cuadrilla de Asun la Barrenera.",
+      "simbolos": [
+        {
+          "id": "pico",
+          "nombre": "pico",
+          "peso": 30,
+          "paga": 4
+        },
+        {
+          "id": "lampara",
+          "nombre": "lámpara",
+          "peso": 24,
+          "paga": 7
+        },
+        {
+          "id": "vagoneta",
+          "nombre": "vagoneta",
+          "peso": 18,
+          "paga": 14
+        },
+        {
+          "id": "dinamita",
+          "nombre": "dinamita",
+          "peso": 12,
+          "paga": 28
+        },
+        {
+          "id": "pepita",
+          "nombre": "pepita de oro",
+          "peso": 6,
+          "paga": 90
+        },
+        {
+          "id": "veta",
+          "nombre": "veta",
+          "peso": 14,
+          "paga": 0,
+          "avanza": true
+        }
+      ],
+      "cofres": [
+        "la galería norte",
+        "el pozo viejo",
+        "la galería del río"
+      ],
+      "capitulos": [
+        {
+          "titulo": "La galería tapiada",
+          "bonus": "cofres",
+          "premios": [
+            "3",
+            "6",
+            "14"
+          ],
+          "texto": "Asun golpea la pared con el mango del pico y suena hueca. Detrás hay una galería que no sale en ningún plano. «De aquí salen tres caminos», dice, «y no nos da la lámpara para los tres. Elige»."
+        },
+        {
+          "titulo": "El derrumbe",
+          "bonus": "giros",
+          "giros": 7,
+          "multiplica": 2,
+          "texto": "Un crujido, polvo, y la salida se cierra a vuestra espalda. La cuadrilla cava sin parar, turnándose el pico, mientras Asun canta para que nadie se desanime. Con cada palada aparece algo que brilla."
+        },
+        {
+          "titulo": "El filón",
+          "bonus": "cofres",
+          "premios": [
+            "6",
+            "12",
+            "35"
+          ],
+          "texto": "Al otro lado del derrumbe, la lámpara ilumina una pared entera surcada de oro. Asun se queda callada un buen rato. «Cuarenta años», susurra, «y estaba aquí». Hay que sacarlo por uno de los tres pozos antes de que vuelva a temblar el monte."
+        }
+      ],
+      "final": "Salís a la luz con las vagonetas cargadas. La cuadrilla reparte a partes iguales, como manda la costumbre de la mina, y esa noche en Monteferro no queda una botella sin abrir.",
+      "premio_final": 80
     }
   ],
   "oficios_jugados": [

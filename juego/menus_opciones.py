@@ -20,7 +20,7 @@ from . import opciones_propias      # las opciones de juego propias de cada part
 from . import suenos_noche, tiempo_real, voluntad      # los sueños al dormir, el tiempo real y las sustancias que quitan la voluntad
 from . import marli      # Marli, la curandera de Fuentefría, y su historia
 from . import vida_honrada      # la Oficina de Empleo, las licitaciones, lo que se oye trabajando y el puesto del mercado
-from . import vida_civica, estilos, gestion_locales      # los rescates graves, los juicios orales y el informante del periódico; los estilos de juego
+from . import vida_civica, estilos, gestion_locales, casino_juegos      # los rescates graves, los juicios orales y el informante del periódico; los estilos de juego
 from . import adicciones_pareja, conocidos_mas, padrinos, pareja_complice      # las relaciones que se tuercen o se estrechan (foro)
 from . import radio_propia, taxi_alquilado      # Mi música como una emisora más y las noticias a pie; el taxi alquilado con sus llaves
 from .config import OPCIONES
@@ -1723,16 +1723,17 @@ def opciones(app, abrir=True, construir=False):
             si_no("mesa_ajedrez", tr("Ajedrez"),
                   tr("Con sí, que es lo de serie, se juega al ajedrez en los casinos, las tabernas y en casa, con el tablero recorrido de oído con las flechas y cada jugada dicha, "
                      "como caballo de g1 a f3. Con no, el ajedrez no sale.")),
+            *casino_juegos.opciones(lista_p, si_no, D),
             lista_p("mesa_dificultad", tr("Nivel de los rivales de mesa"),
                     {"rival": tr("el de cada rival"), "facil": tr("todos fáciles"), "normal": tr("todos normales"), "dificil": tr("todos difíciles")},
                     tr("Cada rival de los juegos de mesa tiene su nivel: fácil se equivoca a menudo, normal de vez en cuando y difícil casi nunca, y en el ajedrez piensa más jugadas. "
                        "Con el de cada rival, que es lo de serie, juega cada uno con el suyo: lo dice al retarle. Con los otros valores, todos juegan con ese nivel, "
                        "también tu pareja, tus hijos y tus amigos en casa y los rivales de los torneos."),
-                    depende=D("mesa_brisca", "mesa_tute", "mesa_mus", "mesa_parchis", "mesa_ajedrez", cuando=lambda c: any(c[k] for k in ("mesa_brisca", "mesa_tute", "mesa_mus", "mesa_parchis", "mesa_ajedrez")), cadena=False)),
+                    depende=D(*casino_juegos.MESA, cuando=casino_juegos.alguna_mesa, cadena=False)),
             si_no("mesa_apuestas", tr("Apostar dinero en los juegos de mesa"),
                   tr("Con sí, que es lo de serie, en los bares, las tabernas y los casinos se puede apostar antes de cada partida: cada uno pone lo mismo y quien gana se lo lleva; "
                      "en un empate cada uno recupera lo suyo, y si la dejas a medias lo pierdes. En casa y en los torneos nunca se apuesta. Con no, se juega siempre sin dinero."),
-                  depende=D("mesa_brisca", "mesa_tute", "mesa_mus", "mesa_parchis", "mesa_ajedrez", cuando=lambda c: any(c[k] for k in ("mesa_brisca", "mesa_tute", "mesa_mus", "mesa_parchis", "mesa_ajedrez")), cadena=False)),
+                  depende=D(*casino_juegos.MESA, cuando=casino_juegos.alguna_mesa, cadena=False)),
             si_no("mus_senas", tr("Mus: tu compañero te dice sus señas"),
                   tr("En el mus, los compañeros se avisan por señas de lo mejor que llevan: dos reyes, duples, la treinta y una. Con sí, que es lo de serie, al empezar los lances "
                      "el juego te dice la seña que te hace tu compañero, y está en el menú de la partida. Con no, juegas sin saber lo que lleva."),
@@ -1747,7 +1748,8 @@ def opciones(app, abrir=True, construir=False):
                        "del día que toca y el tablón de los bares, las tabernas y los casinos dice los próximos, los campeones y tus récords; te inscribes allí, y el día y a la hora, "
                        "en el sitio, juegas las rondas a eliminatoria contra rivales cada vez más fuertes. El campeón y el finalista se llevan su premio. Con de vez en cuando, que es lo de serie, "
                        "cada torneo se celebra cada semana o cada dos; con pocos, la mitad de veces; con muchos, el doble; con no, no hay torneos. En un servidor en línea no hay torneos.")),
-        ], tr("Brisca, tute, mus, parchís y ajedrez, el karaoke de los bares y los torneos con calendario.")),
+        ], tr("Brisca, tute, mus, parchís, ajedrez, truco, chinchón, escoba y la guerra, el bingo, las tragaperras con historia y los caballos del casino, "
+              "el karaoke de los bares y los torneos con calendario.")),
         seccion(tr("El tiempo, las noticias y las fiestas"), [
             *apagones.opciones(si_no),      # tus negocios notan el mundo, y los apagones (1.8.5)
             lista_p("narrador_sucesos", tr("Cómo vienen los sucesos"),

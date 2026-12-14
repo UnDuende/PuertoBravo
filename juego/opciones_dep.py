@@ -303,7 +303,7 @@ FOTO = ("dificultad", "velocidad_juego", "tiempo_extra", "reflejos_solos", "punt
         "voces_interiores", "estres", "diario_personal", "gustos_cumples", "ropa_olor", "envejecer", "muerte_permanente", "muerte_permanente_relevo", "fans_prensa",
         "testigos", "rivales", "pruebas_crimen", "rumores_calle", "conspiraciones", "familia_peligro", "secuestro_hijos", "precios_receptador", "localizador_receptadores", "vigilancia_fondo", "grupos_ciudad",
         "secretos_favores", "politica_municipal", "alcaldia", "alcaldia_campana", "alcaldia_crisis", "alcaldia_asuntos", "alcaldia_corrupcion", "alcaldia_sin_elecciones", "aparatos_reparto", "portatil_bateria", "portatil_perdida",
-        "mesa_brisca", "mesa_tute", "mesa_mus", "mesa_parchis", "mesa_ajedrez", "mesa_dificultad", "mesa_apuestas", "mus_senas", "karaoke", "torneos", "modo_guardar", "exploracion",
+        "mesa_brisca", "mesa_tute", "mesa_mus", "mesa_parchis", "mesa_ajedrez", "mesa_truco", "mesa_chinchon", "mesa_escoba", "mesa_guerra", "bingo", "tragaperras_historia", "casino_caballos", "mesa_dificultad", "mesa_apuestas", "mus_senas", "karaoke", "torneos", "modo_guardar", "exploracion",
         "narrador_sucesos", "narrador_buenos_dias", "calma_peligro", "periodico_manana", "tertulia_radio", "cronica_ciudad", "tiempo_variado", "temporales",
         "niebla_radar", "estaciones_ciudad", "fiestas_calendario", "nochevieja_plaza", "mision_al_entrar", "protector_bordes", "avisos_amenaza",
         "caos_peatones", "caos_vehiculos", "caos_reacciones", "caos_consecuencias",

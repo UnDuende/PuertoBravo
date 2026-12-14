@@ -1,14 +1,15 @@
-"""Los juegos de mesa (1.8.3): brisca, tute, mus, parchís y ajedrez, contra rivales del juego con nombre, carácter y
-nivel, en los bares, las tabernas y los casinos, o en casa con tu pareja, tus hijos o tus amigos.
+"""Los juegos de mesa: brisca, tute, mus, truco, chinchón, escoba, la guerra, parchís y ajedrez, contra rivales del juego
+con nombre, carácter y nivel, en los bares, las tabernas y los casinos, o en casa con tu pareja, tus hijos o tus amigos.
 
 Se juegan con menús, como el póquer y el dominó: cada opción es una jugada posible y el lector cuenta lo que hacen los
 demás; el ajedrez tiene su pantalla, con el tablero recorrido con las flechas (mesa_ajedrez.py). En cada juego se lee la
 mano o el tablero, se apuesta dinero si el sitio lo admite, los rivales comentan según su carácter, se dice el marcador y
 quién gana, y la opción «Explicar las reglas» las cuenta enteras. Las reglas y la inteligencia están en mesa_reglas.py,
-parchis.py y ajedrez.py.
+parchis.py y ajedrez.py; el truco, el chinchón, la escoba y la guerra, cada uno en su módulo (mesa_truco.py, mesa_chinchon.py,
+mesa_escoba.py y mesa_guerra.py), con su menú.
 
 Opciones (Opciones, Juegos de mesa, karaoke y torneos): cada juego se activa o no (mesa_brisca, mesa_tute, mesa_mus,
-mesa_parchis, mesa_ajedrez), el nivel de los rivales (mesa_dificultad: el de cada rival o uno fijo para todos), si se
+mesa_parchis, mesa_ajedrez, mesa_truco, mesa_chinchon, mesa_escoba, mesa_guerra), el nivel de los rivales (mesa_dificultad: el de cada rival o uno fijo para todos), si se
 apuesta dinero (mesa_apuestas) y las señas del mus dichas por tu compañero (mus_senas).
 
 Todo el contenido está en data/datos/ocio_mesa.json: los números y frases (ocio_mesa), los juegos y dónde se juegan con
@@ -31,6 +32,9 @@ AJ = Ajustes("ocio_mesa", {
     "ajedrez_error_facil": 25, "ajedrez_error_normal": 5, "ajedrez_error_dificil": 0, "ajedrez_pausa": 0.9,
     "horas_brisca": 0.5, "horas_tute": 0.75, "horas_mus": 1.5, "horas_parchis": 1, "horas_ajedrez": 1,
     "animo_gana": 3, "animo_familia": 2, "afinidad": 2, "amistad": 3, "carino_hijo": 4, "comenta_prob": 35, "rivales_dia": 4,
+    "truco_tantos": 30, "truco_simulaciones": 40, "chinchon_limite": 100, "chinchon_cierre": 5, "chinchon_menos_diez": 10, "chinchon_gana": 1,
+    "chinchon_colocar": 1, "escoba_tantos": 21, "guerra_as_alto": 1, "guerra_boca_abajo": 1, "guerra_manos": 400,
+    "horas_truco": 1, "horas_chinchon": 1, "horas_escoba": 0.75, "horas_guerra": 0.5,
 }, {
     "frases_hijo_gana": [tr("{n} da un salto en la silla: «¡Te he ganado, te he ganado!»")],
     "frases_hijo_pierde": [tr("{n} se cruza de brazos: «La próxima te gano yo»")],
@@ -42,9 +46,13 @@ AJ = Ajustes("ocio_mesa", {
     "frases_sin_sena": [tr("Tu compañero no te hace ninguna seña.")],
 }, cero=("error_facil", "error_normal", "error_dificil", "ajedrez_error_facil", "ajedrez_error_normal", "ajedrez_error_dificil",
          "animo_gana", "animo_familia", "afinidad", "amistad", "carino_hijo", "comenta_prob", "horas_brisca", "horas_tute", "horas_mus",
-         "horas_parchis", "horas_ajedrez", "ajedrez_pausa", "parchis_seis_siete", "parchis_comer", "parchis_meta"))
+         "horas_parchis", "horas_ajedrez", "ajedrez_pausa", "parchis_seis_siete", "parchis_comer", "parchis_meta",
+         "chinchon_menos_diez", "chinchon_gana", "chinchon_colocar", "guerra_as_alto", "guerra_boca_abajo", "horas_truco", "horas_chinchon", "horas_escoba", "horas_guerra"))
 
-JUEGOS = ("brisca", "tute", "mus", "parchis", "ajedrez")
+JUEGOS = ("brisca", "tute", "mus", "parchis", "ajedrez", "truco", "chinchon", "escoba", "guerra")
+FUERA_DE_SERVIDOR = ("truco", "chinchon", "escoba", "guerra")         # en un servidor en línea no salen
+# Cuántos pueden jugar a cada uno, para elegirlo antes de empezar; los que no están aquí, a dos (el mus, a cuatro).
+JUGADORES = {"brisca": [2, 4], "parchis": [2, 3, 4], "chinchon": [2, 3, 4], "escoba": [2, 3, 4], "guerra": [2, 3, 4]}
 NIVELES = ("facil", "normal", "dificil")
 NOMBRE_NIVEL = {"facil": tr("fácil"), "normal": tr("normal"), "dificil": tr("difícil")}
 # Lo de serie si faltan los datos: los juegos, dónde se juegan y unos pocos rivales y caracteres.
@@ -54,7 +62,14 @@ JUEGOS_SERIE = [
     {"id": "mus", "nombre": tr("Mus"), "tipos": ["bar", "taberna", "casino"], "apuestas": [0, 20, 100], "casa": False, "ayuda": tr("El mus a cuatro, por parejas."), "reglas": ""},
     {"id": "parchis", "nombre": tr("Parchís"), "tipos": ["bar", "casino"], "apuestas": [0, 5, 20], "casa": True, "ayuda": tr("El parchís de dos a cuatro."), "reglas": ""},
     {"id": "ajedrez", "nombre": tr("Ajedrez"), "tipos": ["casino", "taberna"], "apuestas": [0, 20, 100], "casa": True, "ayuda": tr("Una partida de ajedrez."), "reglas": ""},
+    {"id": "truco", "nombre": tr("Truco"), "tipos": ["bar", "taberna", "casino"], "apuestas": [0, 10, 50], "casa": True, "ayuda": tr("El truco a dos, sin flor."), "reglas": ""},
+    {"id": "chinchon", "nombre": tr("Chinchón"), "tipos": ["bar", "taberna", "casino"], "apuestas": [0, 10, 50], "casa": True, "ayuda": tr("El chinchón, de dos a cuatro."), "reglas": ""},
+    {"id": "escoba", "nombre": tr("Escoba"), "tipos": ["bar", "taberna", "casino"], "apuestas": [0, 10, 50], "casa": True, "ayuda": tr("La escoba del quince, de dos a cuatro."), "reglas": ""},
+    {"id": "guerra", "nombre": tr("La guerra"), "tipos": ["bar", "casino"], "apuestas": [0, 5, 20], "casa": True, "ayuda": tr("La guerra, de dos a cuatro."), "reglas": ""},
 ]
+# Cómo se dice la opción de cada juego en el menú de un sitio.
+TITULOS = {"brisca": tr("Jugar a la brisca"), "tute": tr("Jugar al tute"), "mus": tr("Jugar al mus"), "parchis": tr("Jugar al parchís"), "ajedrez": tr("Jugar al ajedrez"),
+           "truco": tr("Jugar al truco"), "chinchon": tr("Jugar al chinchón"), "escoba": tr("Jugar a la escoba"), "guerra": tr("Jugar a la guerra")}
 RIVALES_SERIE = [
     {"id": "remedios", "nombre": "Remedios", "genero": "m", "nivel": "dificil", "caracter": "veterano", "juegos": [], "saludo": ""},
     {"id": "anselmo", "nombre": "Anselmo", "genero": "h", "nivel": "normal", "caracter": "charlatan", "juegos": [], "saludo": ""},
@@ -78,7 +93,15 @@ def configurar(d):
 
 # ===================================================================== qué hay y dónde
 def juego_activo(p, ident):
+    if ident in FUERA_DE_SERVIDOR and getattr(p, "en_servidor", False):
+        return False
     return bool(p.cfg[f"mesa_{ident}"])
+
+
+def sonar(app, nombre, respaldo, **kw):
+    """Un sonido que puede no estar todavía en el pack: si falta, suena el de respaldo."""
+    kw.setdefault("cat", "interfaz")
+    return app.son(nombre if nombre in getattr(app.mez, "sonidos", {}) else respaldo, **kw)
 
 
 def juego_def(p, ident):
@@ -202,8 +225,7 @@ def opciones_lugar(p, l):
     from . import karaoke, torneos
     ops = []
     for g in juegos_en(p, l):
-        ops.append(Opcion(tr("Jugar al {v}").format(v=g["nombre"].lower()) if g["id"] != "brisca" else tr("Jugar a la brisca"),
-                          (lambda g=g: menu_preparar(p, l, g)), ayuda=g.get("ayuda", "")))
+        ops.append(Opcion(TITULOS.get(g["id"]) or g["nombre"], (lambda g=g: menu_preparar(p, l, g)), ayuda=g.get("ayuda", "")))
     ops += karaoke.opciones_lugar(p, l)
     ops += torneos.opciones_lugar(p, l)
     return ops
@@ -215,7 +237,8 @@ def opciones_casa(p, l):
     if not juegos:
         return []
     return [Opcion(tr("Juegos de mesa en casa"), lambda: menu_casa(p, l),
-                   ayuda=tr("Brisca, tute, parchís o ajedrez con tu pareja, tus hijos o un amigo al que llamas. Sin dinero de por medio: os acerca, ganes o pierdas."))]
+                   ayuda=tr("Brisca, tute, parchís, ajedrez, truco, chinchón, escoba o la guerra con tu pareja, tus hijos o un amigo al que llamas. "
+                            "Sin dinero de por medio: os acerca, ganes o pierdas."))]
 
 
 def candidatos_casa(p, l):
@@ -273,8 +296,8 @@ def menu_preparar(p, l, g, en_casa=False, al_terminar=None, rivales=None, torneo
     apuestas = [int(x) for x in (g.get("apuestas") or [0])] or [0]
     con_dinero = bool(p.cfg["mesa_apuestas"]) and not en_casa and not torneo and len(apuestas) > 1
     sel = {"rival": cands[0] if rivales else None, "apuesta": min(1, len(apuestas) - 1) if con_dinero else 0,
-           "jugadores": 2 if ident in ("brisca", "parchis") else 4 if ident == "mus" else 2, "color": "azar", "companero": None}
-    if ident == "parchis" and len(cands) >= 3 and en_casa:
+           "jugadores": 4 if ident == "mus" else 2, "color": "azar", "companero": None}
+    if ident in ("parchis", "chinchon", "escoba", "guerra") and len(cands) >= 3 and en_casa:
         sel["jugadores"] = min(4, len(cands) + 1)
 
     def elegir(r):
@@ -346,12 +369,12 @@ def menu_preparar(p, l, g, en_casa=False, al_terminar=None, rivales=None, torneo
             for c in ocio.amigos(p)[:5]:
                 o.append(Opcion(tr("Llamar a {n} para echar una partida").format(n=c["nombre"]), llamar_amigo(c),
                                 ayuda=tr("Un amigo que te dio su número. Si puede, viene en un rato; jugar juntos os hace más amigos.")))
-        if ident in ("brisca", "parchis") and not rivales:
-            maximo = 4
-            opciones_n = [2, 4] if ident == "brisca" else [2, 3, 4]
+        if ident in JUGADORES and not rivales:
+            opciones_n = JUGADORES[ident]
             o.append(Opcion(lambda: tr("Jugadores: {n}").format(n=sel["jugadores"]) + (tr(", por parejas") if ident == "brisca" and sel["jugadores"] == 4 else ""), None,
                             ajuste=lambda d: sel.update(jugadores=opciones_n[(opciones_n.index(sel["jugadores"]) + d) % len(opciones_n)] if sel["jugadores"] in opciones_n else 2),
-                            ayuda=tr("Con izquierda y derecha. En la brisca, dos o cuatro por parejas: tu compañero se sienta enfrente. En el parchís, de dos a {n}: los que faltan los pone el local.").format(n=maximo)))
+                            ayuda=tr("Con izquierda y derecha. En la brisca, dos o cuatro por parejas: tu compañero se sienta enfrente. En los demás, de dos a {n}, "
+                                     "cada uno por su cuenta: los que faltan los pone el local.").format(n=max(opciones_n))))
         if (ident == "mus" or (ident == "brisca" and sel["jugadores"] == 4)) and not rivales:
             posibles = [x for x in cands if x is not sel["rival"]]
             if posibles:
@@ -394,8 +417,11 @@ def reglas(p, ident):
 def lanzar(p, ctx):
     """Abre la partida preparada."""
     ident = ctx["juego"]
-    if ident in ("brisca", "tute", "mus"):
+    if ident in ("brisca", "tute", "mus", "truco", "chinchon", "escoba", "guerra"):
         p.app.son("mesa_barajar", vol=0.7)
+    if ident in FUERA_DE_SERVIDOR:
+        from . import mesa_chinchon, mesa_escoba, mesa_guerra, mesa_truco          # importan este módulo: aquí se cerraría el ciclo
+        return {"truco": mesa_truco, "chinchon": mesa_chinchon, "escoba": mesa_escoba, "guerra": mesa_guerra}[ident].jugar(p, ctx)
     if ident in ("brisca", "tute"):
         return jugar_bazas(p, ctx)
     if ident == "mus":

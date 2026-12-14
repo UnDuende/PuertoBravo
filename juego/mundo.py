@@ -156,7 +156,8 @@ SECCIONES_AGENDA_AYUDAS = ("agenda", "ideas_ahora", "marcadores_personales", "ay
 SECCIONES_FAMILIA = ("familia", "etapas_familia", "momentos_familia")
 # Los juegos de mesa, el karaoke, los torneos y el modo de guardar (ocio_mesa.json, 1.8.3): ocio_mesa.py, mesa_ajedrez.py,
 # karaoke.py, torneos.py y guardar_escaso.py
-SECCIONES_OCIO_MESA = ("ocio_mesa", "juegos_mesa", "rivales_mesa", "caracteres_mesa", "karaoke", "canciones_karaoke", "ajustes_torneos", "torneos", "guardar_partida")
+SECCIONES_OCIO_MESA = ("ocio_mesa", "juegos_mesa", "rivales_mesa", "caracteres_mesa", "karaoke", "canciones_karaoke", "ajustes_torneos", "torneos", "guardar_partida",
+                      "bingo")       # el bingo de los casinos (bingo.py)
 # El crimen tiene memoria (crimen_memoria.json, 1.8.3): los testigos que corren, los rivales y sus apodos, las pruebas y los
 # sucesos, los rumores de la calle, las conspiraciones de las bandas, la semana de los receptadores, la vigilancia de fondo
 # y los grupos de la ciudad (crimen_memoria.py y sus módulos)
