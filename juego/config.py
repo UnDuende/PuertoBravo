@@ -90,6 +90,12 @@ POR_DEFECTO = {
     "voz_velocidad": 0,            # con la voz de Windows: de -10 a 10
     "voz_tono": 0,                 # de -10 a 10
     "voz_volumen": 100,            # de 0 a 100
+    "voz_canal_policia": "lector", # la radio de la policía: por el lector (lector) o por una voz de Windows aparte (windows), voz.py
+    "voz_canal_policia_velocidad": 0,
+    "voz_canal_policia_volumen": 100,
+    "voz_canal_gps": "lector",     # el GPS (indicaciones, cruces, llegada y piloto): lector o windows, como la radio
+    "voz_canal_gps_velocidad": 0,
+    "voz_canal_gps_volumen": 100,
     "detalle_voz": "normal",       # cuánto explica el juego al hablar: mucho, normal o poco
     "opciones_todas": False,       # en Opciones, ver también las opciones que ahora no tienen efecto (1.8.3, opciones_dep.py)
     "opciones_partida": "avisar",  # al cargar una partida, sus opciones de juego: avisar | recuperar (ponerlas) | no (1.8.3, opciones_dep.py)
@@ -674,6 +680,8 @@ POR_DEFECTO = {
 }
 
 OPCIONES = {
+    "voz_canal_policia": ["lector", "windows"],
+    "voz_canal_gps": ["lector", "windows"],
     "movimiento": ["brujula", "giro"],
     "conduccion": ["asistida", "libre"],
     "piloto_estilo": ["normal", "prisa", "mucha_prisa", "temerario"],

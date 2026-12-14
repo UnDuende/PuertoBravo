@@ -156,7 +156,7 @@ class PruebasCrimen:
                     self.objetos.remove(o)
             if self.cfg["radio_policia"] and self.pol_radio_oye():
                 self.son("emisora", cat="interfaz", vol=0.7)
-                self.decir(AJ.frase("radio_" + pr["tipo"], donde=pr.get("donde", ""), vehiculo=pr.get("vehiculo", "")))
+                self.decir(AJ.frase("radio_" + pr["tipo"], donde=pr.get("donde", ""), vehiculo=pr.get("vehiculo", "")), canal="policia")
             from . import justicia
             if not justicia.activo(self) and AJ("vigilancia_hallada"):
                 self.vg_subir(AJ("vigilancia_hallada"))
