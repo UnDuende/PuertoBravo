@@ -58,3 +58,7 @@ PUERTO BRAVO: LEY DEL ASFALTO（布拉沃港·沥青法则）
 
 系统要求
   Windows 10 或 11，以及立体声耳机。
+
+  在 Mac 上玩？Urh2006 自己维护着一个适用于 macOS 和 VoiceOver 的社区版本，
+  提供 Apple Silicon 和 Intel 的下载：https://github.com/Urh2006/PuertoBravo
+  它不是官方版本。非常感谢这份工作和长期的维护。

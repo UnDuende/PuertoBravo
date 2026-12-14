@@ -61,3 +61,7 @@ DỮ LIỆU CỦA BẠN
 
 YÊU CẦU HỆ THỐNG
   Windows 10 hoặc 11 và tai nghe âm thanh nổi (stereo).
+
+  Bạn chơi trên máy Mac? Urh2006 duy trì một phiên bản cộng đồng cho macOS và VoiceOver,
+  có bản tải cho Apple Silicon và Intel: https://github.com/Urh2006/PuertoBravo
+  Đây không phải phiên bản chính thức. Xin chân thành cảm ơn công sức và việc duy trì phiên bản này.

@@ -63,3 +63,7 @@ SUAS COISAS
 
 REQUISITOS
   Windows 10 ou 11 e fones de ouvido estéreo.
+
+  Joga no Mac? Urh2006 mantém uma versão comunitária para macOS e VoiceOver,
+  com downloads para Apple Silicon e Intel: https://github.com/Urh2006/PuertoBravo
+  Não é a versão oficial. Muito obrigado pelo trabalho e por mantê-la.

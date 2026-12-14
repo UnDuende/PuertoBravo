@@ -63,3 +63,7 @@ PUERTO BRAVO: LEY DEL ASFALTO (ЗАКОН АСФАЛЬТА)
 
 СИСТЕМНЫЕ ТРЕБОВАНИЯ
   Windows 10 или 11 и стереонаушники.
+
+  Играете на Mac? Urh2006 поддерживает версию сообщества для macOS и VoiceOver,
+  с загрузками для Apple Silicon и Intel: https://github.com/Urh2006/PuertoBravo
+  Это не официальная версия. Большое спасибо за работу и за её поддержку.

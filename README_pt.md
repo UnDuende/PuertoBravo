@@ -105,6 +105,8 @@ Tudo o que acontece tem um som próprio, colocado ao seu redor: o que soa à dir
 - Fones de ouvido estéreo.
 - Um leitor de tela em execução, como NVDA ou JAWS. Se não houver, o jogo fala com a voz Windows.
 
+Joga no Mac? [Urh2006](https://github.com/Urh2006) mantém por conta própria uma versão comunitária para macOS e VoiceOver no seu repositório, [Urh2006/PuertoBravo](https://github.com/Urh2006/PuertoBravo), com [downloads para Mac](https://github.com/Urh2006/PuertoBravo/releases) com Apple Silicon e Intel. Não é a versão oficial, e as dúvidas sobre ela vão para lá. Muito obrigado pelo trabalho e por mantê-la.
+
 Baixe a versão mais recente, descompacte a pasta onde quiser e execute `PuertoBravo.exe`. Não instala nada: é portátil. Dentro do jogo, `F1` informa as teclas a qualquer momento, e o menu principal abre o manual completo, que está em `data\docs\manual_pt.html` (e em espanhol, `manual_es.html`) e pode ser navegado por títulos. O jogo usa o idioma do Windows, espanhol, inglês, vietnamita ou português do Brasil, e você pode escolher em Opções, Idioma. As novidades de cada versão são escritas em espanhol, em inglês e em chinês simplificado: com o jogo em espanhol ou em chinês você as lê nesse idioma, e com qualquer outro idioma, como o português, em inglês (`data\docs\novedades_en.html`).
 
 Se algo der errado, o jogo mantém um log de cada sessão em `data\logs`, sem dados pessoais: compacte a pasta da sessão e anexe-a a um [issue](https://github.com/hxebolax/PuertoBravo/issues), ou envie em Mastodon para [@HXeBoLaX](https://comunidad.nvda.es/@HXeBoLaX). O manual explica como.

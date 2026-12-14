@@ -60,3 +60,7 @@ TWOJE RZECZY
 
 WYMAGANIA
   Windows 10 lub 11 i słuchawki stereo.
+
+  Grasz na Macu? Urh2006 prowadzi społecznościową wersję dla macOS i VoiceOver,
+  z plikami do pobrania dla Apple Silicon i Intel: https://github.com/Urh2006/PuertoBravo
+  To nie jest wersja oficjalna. Serdeczne dzięki za pracę i za jej utrzymywanie.
