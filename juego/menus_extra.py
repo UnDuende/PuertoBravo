@@ -635,7 +635,7 @@ def como_funcionan_territorios(p):
         + tr('Vienen a por ti {oleadas} oleadas de pandilleros, cada una más dura. Si tienes banda, acude a ayudarte. Si caes o te vas, no pierdes nada más que la ocasión: puedes volver a intentarlo. Lleva un arma de fuego, munición de sobra y botiquines. La tecla O dice cómo va la pelea.').format(oleadas=(oleadas)),
         tr("Otra manera, sin pegar un tiro: en Negociar con las bandas puedes comprarles un barrio, devolverles uno tuyo a cambio de dinero o cobrarles un tributo por dejarles estar. Depende de tu fuerza y de cómo te lleves con ellos."),
         tr("Cómo se defiende. De vez en cuando una banda ataca un barrio tuyo: suena un aviso de tambores y te lo dice el juego. Tienes hasta la medianoche: arriba del todo en este menú aparece la opción de defenderlo, "
-        "en persona o enviando a tu banda. Si no haces nada, lo pierdes y deja de pagarte."),
+        "en persona o poniendo a los tuyos a defenderlo desde el móvil. Si no hay nadie que lo defienda, lo pierdes y deja de pagarte."),
         (tr("Reconquista. La tienes activada: cuando tienes muchos barrios, o una ciudad entera, las bandas vencidas se rehacen e intentan recuperarlos, con aviso y con plazo. "
          "En Defensa de tus barrios ves la amenaza, la lealtad y la defensa de cada uno, y pones guardias, refuerzos, informantes y treguas. Dentro, la primera opción lo explica con detalle.")
          if p.rec_nivel() else
@@ -732,7 +732,7 @@ def territorios(p):
                                         "y la amenaza dice si se prepara algo contra él. Todo se maneja más abajo, en Defensa de tus barrios.")))
                 continue
             ops.append(Opcion(tr('{nombre}: es tuyo. Te da {precio} euros al día').format(nombre=(b['nombre']), precio=(p.prot_tributo(b['id']))),
-                              ayuda=tr("Te paga cada medianoche sin hacer nada. Si una banda lo ataca, tienes hasta la medianoche para defenderlo o lo pierdes.")))
+                              ayuda=tr("Te paga cada medianoche sin hacer nada. Si una banda lo ataca, tienes hasta la medianoche para defenderlo; si no vas, lo intentan salvar los que tengas defendiendo el barrio.")))
         elif guerra:
             ops.append(Opcion(lambda b=b: tr('{nombre}: de {banda_de_barrio}. ').format(nombre=(b['nombre']), banda_de_barrio=(p.banda_de_barrio(b))) + (tr("Estás aquí: plantarles cara") if p.mundo.barrio(*p.pos())["id"] == b["id"] else tr("Se conquista en la calle: marcar en el GPS")),
                               en_la_calle(b), ayuda=tr('Tienes activado el modo de guerra de barrios en la calle: los barrios no se conquistan desde el móvil. Ve al barrio y planta cara a la banda allí: vienen a por ti en oleadas, cada una más dura, y tu banda acude a ayudarte. Si ganas, el barrio te paga {precio} euros cada medianoche.').format(precio=(p.precio('tributo_territorio', 300)))))

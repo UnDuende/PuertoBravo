@@ -1022,7 +1022,7 @@ def sucesos_territorio(p, azar=None):
         j.amenaza = {"territorio": t, "banda": banda, "dia": p.dia}
         p.son("notificacion", cat="interfaz")
         p.decir(tr('{banda} está atacando {nombre}. Tienes hasta la próxima medianoche para defenderlo: ').format(banda=(banda), nombre=(nombre))
-                + (tr("ve allí en persona, la defensa empieza al entrar en el barrio; el móvil, en Territorios, te marca el camino.") if p.guerra_activa() else tr("en el móvil, Territorios.")) + tr(" Si no vas, lo pierdes."))
+                + (tr("ve allí en persona, la defensa empieza al entrar en el barrio; el móvil, en Territorios, te marca el camino.") if p.guerra_activa() else tr("en el móvil, Territorios.")) + tr(" Si no vas, lo intentan salvar los que tengas defendiendo el barrio; si no hay nadie, lo pierdes."))
     elif tipo == "pacto":
         j.oferta_pacto = {"banda": banda, "precio": p.precio("pacto_territorio", 500) * n, "dia": p.dia}
         p.son("notificacion", cat="interfaz")
@@ -1098,7 +1098,7 @@ def opciones_sucesos(p, Menu, Opcion):
                 return
             defender(p)
         ops.append(Opcion(tr('Defender {v}: lo ataca {banda}').format(v=(_nombre_barrio(p, a['territorio'])[0]), banda=(a['banda'])), ir,
-                          ayuda=tr("Dos grupos de pandilleros. Si los echas, el barrio sigue siendo tuyo. Si llega la medianoche sin haber ido, lo pierdes. Tu banda pelea a tu lado. "
+                          ayuda=tr("Dos grupos de pandilleros. Si los echas, el barrio sigue siendo tuyo. Si llega la medianoche sin haber ido, lo intentan salvar los que tengas defendiendo el barrio; si no hay nadie, lo pierdes. Tu banda pelea a tu lado. "
                                 "Con el modo de guerra de barrios en la calle, se defiende yendo allí: el GPS te lleva y la pelea empieza al entrar en el barrio.")))
     if j.oferta_pacto:
         o = j.oferta_pacto
