@@ -233,6 +233,13 @@ def _cuantos(n, uno, varios):
     return _ile_pl(n, uno, varios) if _pl() else f"{n} {tr(uno) if n == 1 else tr(varios)}"       # la unidad, traducida (issue 121, B8e3)
 
 
+def _unidades():
+    """No se llama: está para que el extractor de textos recoja las unidades que se pasan a _cuantos, que no salen como
+    tr("...") en ningún otro sitio y por eso no llegaban a los catálogos («You store 3 raciones»)."""
+    return (tr("ración"), tr("raciones"), tr("cosa"), tr("cosas"), tr("día"), tr("días"), tr("pasillo"), tr("pasillos"),
+            tr("producto"), tr("productos"), tr("receta"), tr("recetas"))
+
+
 def _junta(nombres):
     nombres = list(nombres)
     return nombres[0] if len(nombres) == 1 else ", ".join(nombres[:-1]) + tr(" y ") + nombres[-1] if nombres else tr("nada")
