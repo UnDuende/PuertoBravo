@@ -182,6 +182,10 @@ _NUM_CON = {
                      tr("El que hayas robado y aparcado así de cerca se puede meter en la exposición; si está más lejos, el juego dice a cuántos metros."), 5, 200),
     "robado_riesgo": (tr("Probabilidad de que descubran que era robado, por ciento"), tr("Pruebas y robados"), "", 0, 100),
     "robado_delito": (tr("Puntos de búsqueda si lo descubren"), tr("Pruebas y robados"), "", 0, 20),
+    "encargado_intentos": (tr("Compradores que atiende el encargado cada noche, por empleado"), tr("El encargado vende"),
+                           tr("Con los coches restaurados que le dejas: cada uno es un comprador con su presupuesto, que se lleva el primero que puede pagar a precio de lista."), 0, 20),
+    "encargado_comision_pct": (tr("Comisión del encargado, por ciento del precio"), tr("El encargado vende"),
+                               tr("Lo que se queda de cada coche que vende. Que sea más que lo que se pierde regateando, para que en persona se gane más."), 0, 100),
 }
 _FRA_CON = {
     "frases_inicio": (tr("Abres la exposición"), tr("Frases"), "{lugar}"),
@@ -196,6 +200,13 @@ _FRA_CON = {
     "frases_venta": (tr("Venta cerrada"), tr("Frases"), "{coche}, {euros}"),
     "frases_robado_pillado": (tr("Descubren que era robado"), tr("Frases"), "{coche}"),
     "frases_fin": (tr("Cierras la exposición"), tr("Frases"), "{lugar}, {ventas}, {euros}, {hora}"),
+    "frases_encargado_vende_banco": (tr("El encargado vende un coche y te lo ingresa en el banco"), tr("El encargado vende"), "{local}, {coche}, {precio}, {comision}, {neto}"),
+    "frases_encargado_vende_mano": (tr("El encargado vende un coche y te lo trae en mano"), tr("El encargado vende"), "{local}, {coche}, {precio}, {comision}, {neto}"),
+    "frases_encargado_vende_caja": (tr("El encargado vende un coche y lo deja en la caja del negocio"), tr("El encargado vende"), "{local}, {coche}, {precio}, {comision}, {neto}"),
+    "frases_encargado_no_puede": (tr("No hay quien venda por ti: falta encargado o empleados"), tr("El encargado vende"), "{local}"),
+    "frases_encargado_parado": (tr("A medianoche, los coches del encargado siguen sin vender porque falta gente"), tr("El encargado vende"), "{local}"),
+    "frases_encargado_dejar": (tr("Le dejas un coche al encargado"), tr("El encargado vende"), "{coche}, {local}, {pct}"),
+    "frases_encargado_quitar": (tr("Le quitas un coche al encargado"), tr("El encargado vende"), "{coche}"),
 }
 
 

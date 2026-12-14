@@ -467,6 +467,7 @@ POR_DEFECTO = {
     "taller_chapuzas": "normal",   # chapuzas que te piden los vecinos: normal, a_menudo, pocas o nunca
     "taller_orden": "normal",      # la revisión del jefe de las herramientas al acabar: normal, estricto, relajado o no
     "taller_desgaste": "normal",   # el desgaste de las herramientas de tu caja: normal, rapido, lento o no
+    "encargado_vende_restaurados": True,   # el encargado de tu concesionario vende los coches que restauras (taller_restaurar.py, locales.py)
     "taller_pista": "aprendiz",    # decir la herramienta de cada paso en el taller: aprendiz (mientras aprendes) | siempre | nunca (1.8.6, issue 133, taller_pistas.py)
     "justicia_carcel": False,      # el juicio y la cárcel (1.8.1): fianza, abogado, juicio vivido, la vida en Monteferro, fugas y contactos; con no, la detención de siempre
     "ceder_negocios": True,        # ceder un negocio tuyo y devolverlo a como estaba, con su recompensa (issue 74, 1.8.2, ceder.py)

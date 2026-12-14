@@ -1,98 +1,158 @@
-from types import SimpleNamespace as D
-from unittest import TestCase
-from unittest.mock import Mock, patch
+"""El encargado de tu concesionario vende los coches que restauras en tu taller (taller_restaurar.py y locales.py).
+
+Al acabar una restauración: llevarlo a la exposición para venderlo tú, o que lo venda el encargado. Cada medianoche el
+encargado intenta venderlo (unos intentos por empleado) a precio de lista, con su comisión, y el dinero llega según la
+forma de cobro de tus negocios. Sin empleados no vende y lo dice; desde la exposición se le puede quitar el coche."""
+from random import Random
+
+from ayudas import partida
+from ayudas.menus import elegir
 from juego import locales
+from juego import menus_taller as MT
 
 
-class PruebaVentaEncargado(TestCase):
-    def setUp(self):
-        self.l = D(id='motos', nombre='Motos')
-        self.manual = {'modelo':'gt', 'robado':False}
-        self.encargo = {'modelo':'gt', 'robado':False,'venta_encargado': True}
-        self.e = {'coches':[self.manual,self.encargo], 'modo':'propio', 'emp':3, 'encargado':True, 'margen':'alto'}
-        self.j = D(locales={'motos':self.e}, propiedades=[], empresa={}, dinero=1, banco=2, stats={}, cobro_negocios='banco')
-        self.p = D(j=self.j, dia=7, lug=lambda _:self.l, en_servidor=False, modelos={'gt':{'precio':1000, 'nombre':'GT'}}, decir=Mock())
-        self.rng = Mock()
-        self.rng.choices.return_value = [{'presupuesto_min':900, 'presupuesto_max':1600}]
-        self.rng.randint.return_value = 1300
-        for parche in (patch.object(locales, 'clase_de', return_value={'concesionario': True}),
-                       patch.object(locales, 'compradores', return_value=self.rng.choices.return_value)):
-            parche.start()
-            self.addCleanup(parche.stop)
-
-    def test_margen_banco_y_una_sola_venta(self):
-        locales.vender_coches_encargados(self.p, self.rng)
-        locales.vender_coches_encargados(self.p, self.rng)
-        self.assertEqual(self.e['coches'], [self.manual])
-        self.assertEqual((self.j.banco,self.j.dinero,self.j.stats['coches_vendidos_propios']), (1302,1,1))
-        self.assertIn('banco',self.p.decir.call_args.args[0])
-
-    def test_oportunidades_compartidas_y_margen_sin_regateo(self):
-        self.e['coches'].append(dict(self.encargo))
-        self.rng.randint.return_value = 1299
-        locales.vender_coches_encargados(self.p, self.rng)
-        locales.vender_coches_encargados(self.p, self.rng)
-        self.assertEqual(self.rng.choices.call_count,6)
-        self.assertEqual(len(self.e['coches']),3)
-        self.assertEqual(self.j.banco,2)
-
-    def test_no_interfiere_con_turno_personal_y_paga_en_mano(self):
-        self.p._exposicion_en_persona='motos'
-        self.j.cobro_negocios='mano'
-        locales.vender_coches_encargados(self.p,self.rng)
-        self.assertEqual(len(self.e['coches']),2)
-        self.assertEqual(self.rng.choices.call_count,0)
-        self.p._exposicion_en_persona=None
-        self.p.dia+=1
-        locales.vender_coches_encargados(self.p,self.rng)
-        self.assertEqual((self.j.dinero,self.j.banco),(1301,2))
-
-    def test_caja_no_recorta_importe_ni_lo_paga_dos_veces(self):
-        self.j.cobro_negocios='recoger'
-        locales.vender_coches_encargados(self.p,self.rng)
-        self.assertEqual((self.e['caja_exposicion'],self.j.dinero),(1300,1))
-        locales.retirar_caja_exposicion(self.p,self.e)
-        locales.retirar_caja_exposicion(self.p,self.e)
-        self.assertEqual((self.e['caja_exposicion'],self.j.dinero),(0,1301))
-        self.assertEqual(self.j.stats['dinero_ganado'],1300)
-
-    def test_sin_encargado_o_empleados_no_se_ofrece(self):
-        self.e['encargado']=False
-        locales.vender_coches_encargados(self.p,self.rng)
-        self.e.update(encargado=True,emp=0)
-        locales.vender_coches_encargados(self.p,self.rng)
-        self.assertEqual(self.rng.choices.call_count,0)
-        self.assertEqual(self.e['coches'], [self.manual,self.encargo])
+def _textos(robot):
+    return [o.texto() if callable(o.texto) else o.texto for o in robot.app.pila[-1].opciones]
 
 
-def test_del_taller_al_cierre_del_concesionario_con_teclado(robot):
-    from random import Random
-    from ayudas.menus import elegir
-    from juego import menus_taller
+def _concesionario_tomado(p, emp=1, encargado=True):
+    c = p.lug("concesionario")
+    locales.tomar(p, c, "sin_dueno", elegir=False)
+    locales.cambiar_modo(p, c, "propio")
+    e = locales.estado(p, c)
+    e.update(encargado=encargado, emp=emp)
+    return c, e
 
-    p = robot.nueva_partida()
-    taller, destino = p.lug('taller_chispas'), p.lug('concesionario')
-    p.j.propiedades.append(destino.id)
-    plantilla = p.hon_emp(destino)
-    plantilla.update(encargado=True, emp=1)
-    e = locales.estado_comprado(p, destino)
-    manual = {'modelo': 'sedan', 'robado': False}
-    e['coches'].append(manual)
-    p.j.cobro_negocios = 'banco'
-    restauraciones = p.tal_mio(taller)['restauraciones']
-    restauraciones.append({'modelo': 'utilitario', 'fases': []})
-    saldo = p.j.banco
-    menus_taller.menu_restaurar(p, taller)
-    opciones = [o.texto for o in robot.app.pila[-1].opciones]
-    assert any('venderlo por' in t for t in opciones)
-    assert any('para venderlo yo' in t for t in opciones)
-    elegir(robot, next(t for t in opciones if 'que lo venda el encargado' in t))
-    assert not restauraciones and p.j.banco == saldo
-    assert e['coches'][1]['venta_encargado'] is True
-    precio = locales.precio_coche(p, e['coches'][1], e)
-    p.datos['compradores_coches'] = [{'id': 'comprador_de_prueba', 'peso': 1,
-                                     'presupuesto_min': precio, 'presupuesto_max': precio}]
-    locales.dia(p, Random(1))
-    locales.dia(p, Random(2))
-    assert e['coches'] == [manual]
-    assert p.j.banco == saldo + precio and p.j.stats['coches_vendidos_propios'] == 1
+
+def _restaurado(p):
+    taller = p.lug("taller_chispas")
+    restauraciones = p.tal_mio(taller)["restauraciones"]
+    restauraciones.append({"modelo": "utilitario", "fases": []})
+    return taller, restauraciones
+
+
+def _comprador_justo(p, precio):
+    p.datos["compradores_coches"] = [{"id": "comprador_de_prueba", "peso": 1, "presupuesto_min": precio, "presupuesto_max": precio}]
+
+
+def _neto(precio):
+    return precio - int(precio * locales.AJC("encargado_comision_pct") / 100.0)
+
+
+def test_restaurado_al_encargado_y_vendido_a_medianoche_al_banco(robot):
+    p = partida(robot)
+    c, e = _concesionario_tomado(p)
+    taller, restauraciones = _restaurado(p)
+    MT.menu_restaurar(p, taller)
+    menu = robot.app.pila[-1]
+    textos = _textos(robot)
+    assert any("venderlo por" in t for t in textos)
+    tu = next(o for o in menu.opciones if "para venderlo tú" in o.texto)
+    enc = next(o for o in menu.opciones if "que lo venda el encargado" in o.texto)
+    assert tu.ayuda and enc.ayuda and tu.ayuda != enc.ayuda          # cada una, su ayuda F1
+    elegir(robot, enc.texto)
+    assert not restauraciones
+    coche = e["coches"][-1]
+    assert coche["venta_encargado"] is True and coche["restaurado"] is True
+    assert "a cargo del encargado" in robot.dicho()
+    precio = locales.precio_coche(p, coche, e)
+    _comprador_justo(p, precio)
+    p.j.cobro_negocios = "banco"
+    banco, vendidos = p.j.banco, p.j.stats.get("coches_vendidos_propios", 0)
+    p.reloj = 23 * 60 + 30
+    p.pasar_horas(1)                                              # pasa la medianoche jugando
+    assert coche not in e["coches"]
+    assert p.j.stats["coches_vendidos_propios"] == vendidos + 1
+    assert p.j.banco - banco >= _neto(precio)
+    assert "comisión" in robot.dicho() and "en el banco" in robot.dicho()
+
+
+def test_el_encargado_gana_menos_que_tu_y_paga_en_mano(robot):
+    p = partida(robot)
+    c, e = _concesionario_tomado(p, emp=2)
+    coche = {"modelo": "utilitario", "robado": False, "dano": 0, "restaurado": True, "venta_encargado": True}
+    e["coches"].append(coche)
+    precio = locales.precio_coche(p, coche, e)
+    _comprador_justo(p, precio)
+    p.j.cobro_negocios = "mano"
+    dinero = p.j.dinero
+    locales.vender_coches_encargados(p, Random(1))
+    assert coche not in e["coches"]
+    assert p.j.dinero - dinero == _neto(precio) < precio              # con su comisión: tú, en persona, vendes a precio de lista o cerca
+    locales.vender_coches_encargados(p, Random(1))                     # una tanda por noche
+    assert p.j.dinero - dinero == _neto(precio)
+
+
+def test_el_dia_que_atiendes_tu_la_exposicion_el_encargado_no_vende(robot):
+    p = partida(robot)
+    c, e = _concesionario_tomado(p)
+    coche = {"modelo": "utilitario", "robado": False, "dano": 0, "restaurado": True, "venta_encargado": True}
+    e["coches"].append(coche)
+    _comprador_justo(p, locales.precio_coche(p, coche, e))
+    e["en_persona"] = p.dia - 1                                      # ayer la llevaste tú: la medianoche de hoy no vende
+    locales.vender_coches_encargados(p, Random(1))
+    assert coche in e["coches"]
+
+
+def test_negocio_comprado_con_cobro_recoger_va_a_su_caja(robot):
+    p = partida(robot)
+    neg = next(l for l in p.lugares.values() if l.tipo == "negocio")
+    clase = next(dict(x) for x in locales.clases(p) if x.get("concesionario"))
+    clase["lugares"] = [neg.id]
+    p.datos["locales_propios"] = [clase] + [x for x in locales.clases(p) if not x.get("concesionario")]
+    p.j.propiedades.append(neg.id)
+    p.hon_emp(neg).update(encargado=True, emp=1)
+    assert any("La exposición" in o.texto for o in locales.opciones_negocio(p, neg, lambda: None))     # se llega a la exposición
+    e = locales.estado_comprado(p, neg)
+    coche = {"modelo": "utilitario", "robado": False, "dano": 0, "restaurado": True, "venta_encargado": True}
+    e["coches"].append(coche)
+    precio = locales.precio_coche(p, coche, e)
+    _comprador_justo(p, precio)
+    p.j.cobro_negocios = "recoger"
+    p.j.cajas.pop(neg.id, None)
+    dinero = p.j.dinero
+    locales.vender_coches_encargados(p, Random(1))
+    assert coche not in e["coches"] and p.j.dinero == dinero
+    assert p.j.cajas[neg.id] == _neto(precio)
+    assert p.recoger_caja(neg) >= _neto(precio) and p.j.cajas[neg.id] == 0
+
+
+def test_sin_empleados_no_se_ofrece_avisa_y_se_recupera_el_coche(robot):
+    p = partida(robot)
+    c, e = _concesionario_tomado(p, emp=0)
+    taller, restauraciones = _restaurado(p)
+    MT.menu_restaurar(p, taller)
+    textos = _textos(robot)
+    assert not any("que lo venda el encargado" in t for t in textos)
+    elegir(robot, next(t for t in textos if "no puede venderlo" in t))
+    assert restauraciones and "al menos un empleado" in robot.dicho()
+    robot.app.cerrar(robot.app.pila[-1])
+    coche = {"modelo": "utilitario", "robado": False, "dano": 0, "restaurado": True, "venta_encargado": True}
+    e["coches"].append(coche)
+    _comprador_justo(p, locales.precio_coche(p, coche, e))
+    locales.vender_coches_encargados(p, Random(1))
+    assert coche in e["coches"] and "siguen sin vender" in robot.dicho()
+    locales.menu_concesionario(p, c)
+    elegir(robot, "Quitarle al encargado el")
+    assert coche["venta_encargado"] is False
+    elegir(robot, "Dejarle al encargado el")                         # sin empleados, no se lo deja
+    assert coche["venta_encargado"] is False
+    e["emp"] = 1
+    elegir(robot, "Dejarle al encargado el")
+    assert coche["venta_encargado"] is True
+
+
+def test_con_la_opcion_apagada_lo_vendes_siempre_tu(robot):
+    p = partida(robot)
+    p.cfg["encargado_vende_restaurados"] = False
+    c, e = _concesionario_tomado(p)
+    taller, _ = _restaurado(p)
+    MT.menu_restaurar(p, taller)
+    textos = _textos(robot)
+    assert any("para venderlo tú" in t for t in textos)
+    assert not any("encargado" in t for t in textos)
+    coche = {"modelo": "utilitario", "robado": False, "dano": 0, "restaurado": True, "venta_encargado": True}
+    e["coches"].append(coche)
+    _comprador_justo(p, locales.precio_coche(p, coche, e))
+    locales.vender_coches_encargados(p, Random(1))
+    assert coche in e["coches"]

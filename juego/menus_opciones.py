@@ -7,6 +7,7 @@ from . import banda_chofer, banda_negocios, banda_romance, banda_viva, alquilere
 from . import carretera, contrabando_pesado, parque_rampas, piloto_vehiculos, palmares, torre      # carreteras, tráileres y su contrabando, piloto en todo, parque de rampas, palmarés y la radio con la torre
 from . import llamar_encargado, banda_encargos, proteccion_vecinos      # llamar a tus encargados; los encargos de tu banda; lo que hacen los vecinos según lo que cobras
 from . import afluencia      # cuánta gente entra en tus negocios y los eventos
+from . import taller_restaurar      # el encargado vende los coches restaurados
 from . import tratos_hampa      # el infiltrado en la comisaría, el abogado de la banda, el casino y los golpes a la policía
 from . import coche_funebre, sepulturero, carpinteria_ataudes, funeraria_propia, funeraria_comun      # noqa: F401  el trabajo en la funeraria (issue 168)
 from . import mercado_precios       # el mercado de casas, negocios, armas y vehículos (issue 171)
@@ -1583,6 +1584,7 @@ def opciones(app, abrir=True, construir=False):
                        "con más práctica solo te da una pista, para qué sirve la herramienta; y de oficial ya no te dice nada, como a quien se sabe el oficio. Con siempre, "
                        "te lo dice entero siempre; con nunca, como antes: lo averiguas tú."),
                     depende=D("vida_talleres", cuando=lambda c: c["vida_talleres"])),
+            *taller_restaurar.opciones(si_no, D),        # el encargado de tu concesionario vende los coches restaurados
             si_no("mercado_negro", tr("Mercado negro: encargos de suministro, receptadores y reventa por barrio"),
                   tr("Con sí, que es lo de serie, en el móvil hay una sección Mercado negro. Cada día, unos contactos piden una cantidad de una mercancía con un plazo: tú decides si asaltas "
                      "el local que la guarda, si la compras o si la produces en un sitio tuyo, y la entregas en persona. Tras unos cuantos coches robados te llaman los receptadores: "
