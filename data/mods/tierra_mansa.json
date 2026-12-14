@@ -1450,7 +1450,7 @@
    "id": "tm03",
    "titulo": "Los pájaros de La Enramada",
    "capitulo": 79,
-   "contacto": "Lucía, la guarda del monte",
+   "contacto": "Jara, la guarda del monte",
    "lugar": "tm_enramada",
    "requiere": [
     "m01"
@@ -1461,11 +1461,11 @@
      "tipo": "dialogo",
      "lineas": [
       [
-       "Lucía, la guarda del monte",
+       "Jara, la guarda del monte",
        "Cada primavera contamos los pájaros de La Espesura. Yo me quedo aquí con el libro; tú ve a los tres sitios y escucha."
       ],
       [
-       "Lucía, la guarda del monte",
+       "Jara, la guarda del monte",
        "El sendero de los helechos, el salto del río y la ceiba grande. No hace falta verlos: aquí se cuentan de oído."
       ]
      ]
@@ -1490,7 +1490,7 @@
      "lineas": [
       [
        "Narrador",
-       "Vuelves con la cabeza llena de cantos. Lucía apunta todo en su libro, te paga lo acordado y te dice que vuelvas a observar cuando quieras."
+       "Vuelves con la cabeza llena de cantos. Jara apunta todo en su libro, te paga lo acordado y te dice que vuelvas a observar cuando quieras."
       ]
      ]
     }
