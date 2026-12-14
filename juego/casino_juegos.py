@@ -17,7 +17,7 @@ def alguna_mesa(c):
 
 def opciones(lista_p, si_no, D):
     return [
-        si_no("mesa_truco", tr("Truco"),
+        si_no("mesa_truco", tr("Truco (juego de cartas)"),
               tr("Con sí, que es lo de serie, en los bares, las tabernas, los casinos y en casa se juega al truco a dos, sin flor, a treinta tantos: tres cartas, tres bazas, "
                  "el envido, el real envido y la falta envido, y el truco, el retruco y el vale cuatro. Cada canto y cada baza se dicen en voz alta. Con no, el truco no sale.")),
         si_no("mesa_chinchon", tr("Chinchón"),

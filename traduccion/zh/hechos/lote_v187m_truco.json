@@ -4,5 +4,6 @@
  "Te llevas {n} tantos: tu rival se va al mazo.": "你拿到 {n} 分：对手弃牌认输。",
  "{q} se lleva {n} tantos del envido.": "{q} 从叫分中拿到 {n} 分。",
  "{q} se lleva {n} tantos por la mano.": "{q} 凭这一局拿到 {n} 分。",
- "{q} se lleva {n} tantos: te vas al mazo.": "{q} 拿到 {n} 分：你弃牌认输。"
+ "{q} se lleva {n} tantos: te vas al mazo.": "{q} 拿到 {n} 分：你弃牌认输。",
+ "Truco (juego de cartas)": "特鲁科（纸牌游戏）"
 }

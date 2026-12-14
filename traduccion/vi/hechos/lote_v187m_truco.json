@@ -4,5 +4,6 @@
  "Te llevas {n} tantos: tu rival se va al mazo.": "Bạn được {n} điểm: đối thủ bỏ ván (irse al mazo).",
  "{q} se lleva {n} tantos del envido.": "{q} được {n} điểm từ envido.",
  "{q} se lleva {n} tantos por la mano.": "{q} được {n} điểm từ ván này.",
- "{q} se lleva {n} tantos: te vas al mazo.": "{q} được {n} điểm: bạn bỏ ván (irse al mazo)."
+ "{q} se lleva {n} tantos: te vas al mazo.": "{q} được {n} điểm: bạn bỏ ván (irse al mazo).",
+ "Truco (juego de cartas)": "Truco (trò chơi bài)"
 }

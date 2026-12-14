@@ -174,7 +174,7 @@ def _campos(aj, numeros, frases=None, listas=None):
 
 
 JUEGOS = [("brisca", tr("Brisca")), ("tute", tr("Tute")), ("mus", tr("Mus")), ("parchis", tr("Parchís")), ("ajedrez", tr("Ajedrez")),
-          ("truco", tr("Truco")), ("chinchon", tr("Chinchón")), ("escoba", tr("Escoba")), ("guerra", tr("La guerra"))]
+          ("truco", tr("Truco (juego de cartas)")), ("chinchon", tr("Chinchón")), ("escoba", tr("Escoba")), ("guerra", tr("La guerra"))]
 JUEGOS_TORNEO_BASE = JUEGOS[:5]
 NIVELES = [("facil", tr("Fácil")), ("normal", tr("Normal")), ("dificil", tr("Difícil"))]
 JUEGOS_TORNEO = JUEGOS_TORNEO_BASE + [("billar", tr("Billar")), ("dardos", tr("Dardos")), ("pesca", tr("Pesca"))]

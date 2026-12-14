@@ -163047,10 +163047,12 @@
 "data/mods/valdeolmos.json"
 ],
 "Truco": [
+"editor/esquema_trucos.py"
+],
+"Truco (juego de cartas)": [
 "juego/casino_juegos.py",
 "juego/ocio_mesa.py",
 "editor/esquema_ocio_mesa.py",
-"editor/esquema_trucos.py",
 "data/datos/ocio_mesa.json"
 ],
 "Truco al momento": [

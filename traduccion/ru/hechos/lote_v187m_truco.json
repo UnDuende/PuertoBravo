@@ -4,5 +4,6 @@
  "Te llevas {n} tantos: tu rival se va al mazo.": "Вы получаете очки: {n}. Соперник сдаётся.",
  "{q} se lleva {n} tantos del envido.": "{q} получает очки за энвидо: {n}.",
  "{q} se lleva {n} tantos por la mano.": "{q} получает очки за раздачу: {n}.",
- "{q} se lleva {n} tantos: te vas al mazo.": "{q} получает очки: {n}. Вы сдаётесь."
+ "{q} se lleva {n} tantos: te vas al mazo.": "{q} получает очки: {n}. Вы сдаётесь.",
+ "Truco (juego de cartas)": "Труко (карточная игра)"
 }

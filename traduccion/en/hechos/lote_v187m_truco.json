@@ -4,5 +4,6 @@
  "Te llevas {n} tantos: tu rival se va al mazo.": "You take {n} points: your opponent goes to the deck.",
  "{q} se lleva {n} tantos del envido.": "{q} takes {n} points from the envido.",
  "{q} se lleva {n} tantos por la mano.": "{q} takes {n} points for the hand.",
- "{q} se lleva {n} tantos: te vas al mazo.": "{q} takes {n} points: you go to the deck."
+ "{q} se lleva {n} tantos: te vas al mazo.": "{q} takes {n} points: you go to the deck.",
+ "Truco (juego de cartas)": "Truco (card game)"
 }

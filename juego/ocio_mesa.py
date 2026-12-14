@@ -62,7 +62,7 @@ JUEGOS_SERIE = [
     {"id": "mus", "nombre": tr("Mus"), "tipos": ["bar", "taberna", "casino"], "apuestas": [0, 20, 100], "casa": False, "ayuda": tr("El mus a cuatro, por parejas."), "reglas": ""},
     {"id": "parchis", "nombre": tr("Parchís"), "tipos": ["bar", "casino"], "apuestas": [0, 5, 20], "casa": True, "ayuda": tr("El parchís de dos a cuatro."), "reglas": ""},
     {"id": "ajedrez", "nombre": tr("Ajedrez"), "tipos": ["casino", "taberna"], "apuestas": [0, 20, 100], "casa": True, "ayuda": tr("Una partida de ajedrez."), "reglas": ""},
-    {"id": "truco", "nombre": tr("Truco"), "tipos": ["bar", "taberna", "casino"], "apuestas": [0, 10, 50], "casa": True, "ayuda": tr("El truco a dos, sin flor."), "reglas": ""},
+    {"id": "truco", "nombre": tr("Truco (juego de cartas)"), "tipos": ["bar", "taberna", "casino"], "apuestas": [0, 10, 50], "casa": True, "ayuda": tr("El truco a dos, sin flor."), "reglas": ""},
     {"id": "chinchon", "nombre": tr("Chinchón"), "tipos": ["bar", "taberna", "casino"], "apuestas": [0, 10, 50], "casa": True, "ayuda": tr("El chinchón, de dos a cuatro."), "reglas": ""},
     {"id": "escoba", "nombre": tr("Escoba"), "tipos": ["bar", "taberna", "casino"], "apuestas": [0, 10, 50], "casa": True, "ayuda": tr("La escoba del quince, de dos a cuatro."), "reglas": ""},
     {"id": "guerra", "nombre": tr("La guerra"), "tipos": ["bar", "casino"], "apuestas": [0, 5, 20], "casa": True, "ayuda": tr("La guerra, de dos a cuatro."), "reglas": ""},
