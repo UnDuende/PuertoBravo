@@ -22,4 +22,4 @@ def test_mandar_el_mundo_al_servidor_no_deja_el_juego_en_espanol():
 
 def test_el_mundo_del_servidor_sigue_saliendo_en_espanol_y_con_la_misma_huella():
     out = enlinea.mundo_servidor()
-    assert out["huella"] == "21e5180c8c8c943a"
+    assert out["huella"] == "1d0b33876ae40ff3"

@@ -4,7 +4,9 @@
   activada, igual que uno de gasolina, pero lo que lleva es una batería: su «deposito» son kilovatios hora. Se carga en
   el punto de carga de cualquier gasolinera (se paga por kilovatio hora), con la asistencia en carretera o, con la opción
   «carga_en_casa», durmiendo en una casa tuya con el vehículo en su garaje. Un bidón de gasolina no le sirve.
-- Los eléctricos de serie (el taxi, el turismo y el autobús) salen por la calle con la opción «electricos_calle». El taxi
+- Los eléctricos de serie (el taxi, el turismo y el autobús) son solo sin conexión: en un servidor no salen en el tráfico,
+  ni en los concesionarios, las paradas o las estaciones, y no cambian la huella del mundo. Sin conexión salen por la
+  calle con la opción «electricos_calle». El taxi
   eléctrico se alquila en las paradas de taxis y el autobús eléctrico se coge en las estaciones de autobuses: los dos
   van en el campo «vehiculos_oficio» del local (trabajos.py).
 - La puerta del autobús (opción «puerta_autobus»): en todos los autobuses, los modelos con el trabajo de autobús, se oye
@@ -59,9 +61,15 @@ def frase(clave, **kw):
     return AJ.frase(clave, **kw)
 
 
-def en_calle(cfg, ident):
-    """¿Puede salir este modelo en el tráfico o aparcado? Los eléctricos nuevos, solo con su opción."""
-    return bool(cfg["electricos_calle"]) or ident not in AJ.lista("modelos_nuevos")
+def fuera_de_linea(p, ident):
+    """¿Es un vehículo marcado «solo_sin_conexion» y se juega en un servidor? Entonces no existe: los eléctricos nuevos
+    quedan fuera de la huella del mundo, para que un servidor de la versión anterior siga valiendo."""
+    return bool(getattr(p, "en_servidor", False)) and str(ident) in set(((p.datos.get("solo_sin_conexion") or {}).get("vehiculos")) or ())
+
+
+def en_calle(p, ident):
+    """¿Puede salir este modelo en el tráfico o aparcado? Los eléctricos nuevos, solo con su opción y sin conexión."""
+    return (bool(p.cfg["electricos_calle"]) or ident not in AJ.lista("modelos_nuevos")) and not fuera_de_linea(p, ident)
 
 
 def es_autobus(modelo):
@@ -101,7 +109,7 @@ def opciones(si_no):
     """Las opciones de Movimiento y conducción: los eléctricos por la calle, la carga en casa y la puerta del autobús."""
     return [si_no("electricos_calle", tr("Los vehículos eléctricos también por la calle"),
                   tr("Con sí, que es lo de serie, el taxi eléctrico, el turismo eléctrico Voltio Sereno y el autobús urbano eléctrico circulan en el tráfico "
-                     "y aparecen aparcados por los barrios, como los demás. Con no, el Voltio Sereno solo se compra en los concesionarios, el taxi eléctrico "
+                     "y aparecen aparcados por los barrios, como los demás. Son solo para jugar sin conexión: en un servidor no salen. Con no, el Voltio Sereno solo se compra en los concesionarios, el taxi eléctrico "
                      "se alquila en las paradas de taxis y el autobús eléctrico se coge en las estaciones de autobuses, pero no salen por la calle.")),
             si_no("carga_en_casa", tr("Los eléctricos se cargan en el garaje de casa"),
                   tr("Con el combustible activado, los vehículos eléctricos llevan batería en vez de depósito: gastan al rodar, la tecla V dice cuánta queda "

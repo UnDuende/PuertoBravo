@@ -136,7 +136,7 @@ def test_las_historias_de_serie_y_new_calder_dicen_sus_capacidades():
     assert req.get("hc1") == ["historias"] and req.get("ur1") == ["historias"]
     assert any(c == ["epocas"] for c in req.values())                    # New Calder, 1929: una escena narrativa privada
     assert {"hc1", "ur1"} <= set(M.solo_sin_conexion(d, "misiones"))      # siguen fuera de la huella
-    assert enlinea.huella_datos(d) == "21e5180c8c8c943a"
+    assert enlinea.huella_datos(d) == "1d0b33876ae40ff3"
 
 
 # ------------------------------------------------------------------ la lista de la issue 155 y el 80 por ciento
@@ -194,7 +194,7 @@ def test_cada_oleada_se_enciende_sin_las_siguientes():
 def test_cada_fuente_tiene_su_techo_y_el_mundo_del_servidor_no_cambia_de_huella():
     m = enlinea.mundo_servidor()
     t = m["techos"]
-    assert m["huella"] == "21e5180c8c8c943a"
+    assert m["huella"] == "1d0b33876ae40ff3"
     assert set(t["fuentes"]) == set(contenido.FUENTES) and all(int(v) > 0 for v in t["fuentes"].values())
     assert set(t["instancias"]) == set(contenido_red.TIPOS_INSTANCIA)
     assert set(t["tragaperras"]["maquinas"]) == {x["id"] for x in TG.maquinas()}

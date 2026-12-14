@@ -4,6 +4,7 @@ import math
 import random
 
 from . import mundo as M
+from . import vehiculos_electricos as EL
 
 NOMBRE_TRABAJO = {"taxi": tr("taxista"), "ambulancia": tr("conductor[|a] de ambulancia"), "autobus": tr("conductor[|a] de autobús"),
                   "vigilante": tr("vigilante"), "camion": tr("transportista"), "helados": tr("helader[o|a]"), "mensajeria": tr("mensajer[o|a] del mar"),
@@ -85,7 +86,7 @@ class Trabajos:
     def otros_vehiculos_oficio(self, l, trabajo=None):
         """Los modelos de oficio que el local ofrece además del de la puerta (el taxi o el autobús eléctricos, issue 169)."""
         ms = [self.vehiculo_oficio_del_lugar(l, mod) for mod in (l.get("vehiculos_oficio") or []) if isinstance(mod, str)] if l is not None else []
-        return [m for m in ms if m is not None and (trabajo is None or m.get("trabajo") == trabajo)]
+        return [m for m in ms if m is not None and (trabajo is None or m.get("trabajo") == trabajo) and not EL.fuera_de_linea(self, m["id"])]
 
     def opciones_vehiculo_oficio(self, l, Opcion, cerrar, otros=True, puerta=True):
         """Las opciones del menú del local para coger un vehículo de oficio y empezar a trabajar: el de la puerta («vehiculo_texto»

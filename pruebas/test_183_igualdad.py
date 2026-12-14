@@ -547,7 +547,7 @@ def test_los_mods_mezclan_la_estetica_y_las_personas_por_id(app):
 def test_la_huella_del_mundo_del_servidor_no_cambia(robot):
     from juego import enlinea
     p = _partida(robot)
-    assert enlinea.huella_datos(p.datos) == "21e5180c8c8c943a"
+    assert enlinea.huella_datos(p.datos) == "1d0b33876ae40ff3"
 
 
 def test_las_opciones_y_su_ayuda_siguen(robot):

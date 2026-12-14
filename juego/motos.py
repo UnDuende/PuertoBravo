@@ -109,7 +109,7 @@ class Motos:
 
     def mt_en_calle(self, ident):
         """¿Puede salir este modelo en el tráfico o aparcado? Las motos nuevas y los eléctricos nuevos, solo con su opción."""
-        return (self.cfg["motos_calle"] or ident not in AJ.lista("modelos_nuevos")) and vehiculos_electricos.en_calle(self.cfg, ident)
+        return (self.cfg["motos_calle"] or ident not in AJ.lista("modelos_nuevos")) and vehiculos_electricos.en_calle(self, ident)
 
     def mt_tiene_casco(self):
         return self.j.objetos.get(id_casco(), 0) > 0

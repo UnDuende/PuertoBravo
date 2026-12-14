@@ -74,7 +74,7 @@ def test_las_opciones_del_servidor_tienen_su_seccion_y_el_perfil_lo_dice():
     t = mundo()["techos"]
     assert t["taller_armas"]["modelos"]["pistola"] == {"material": 2, "horas": 2} and t["taller_armas"]["balas"] > 0
     assert t["golpes"]["locales"]["banco"]["maximo"] >= t["golpes"]["locales"]["banco"]["minimo"] > 0 and "vigilante" in t["golpes"]["papeles"]
-    assert mundo()["huella"] == "21e5180c8c8c943a"                                 # el mundo exportado de nuevo no cambia de huella
+    assert mundo()["huella"] == "1d0b33876ae40ff3"                                 # el mundo exportado de nuevo no cambia de huella
     assert contenido.SISTEMAS["golpes_grandes"] == "delitos" and contenido.FUENTES["golpes"] == "delitos"
 
 

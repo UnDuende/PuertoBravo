@@ -436,4 +436,4 @@ def test_la_joyeria_no_cambia_la_huella_del_servidor():
     from juego import enlinea, mundo as M
     d = M.cargar_datos(traducir=False)
     assert "joyeria_pb" in M.solo_sin_conexion(d, "lugares")
-    assert enlinea.huella_datos(d) == "21e5180c8c8c943a"
+    assert enlinea.huella_datos(d) == "1d0b33876ae40ff3"

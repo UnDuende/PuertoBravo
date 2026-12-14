@@ -6,6 +6,7 @@ import pygame
 from juego import ficha_vehiculo, menus_juego, motos, vehiculos_calle as VC, vehiculos_electricos as EL
 from juego import combustible as C
 from juego.config import POR_DEFECTO
+from juego.menus import Opcion
 from ayudas import al_juego, elegir, partida, texto
 
 NUEVOS = ("taxi_electrico", "coche_electrico", "autobus_electrico")
@@ -42,8 +43,6 @@ def test_los_tres_existen_con_sus_marcas(robot):
     assert not p.modelos["taxi_electrico"].get("precio") and not p.modelos["autobus_electrico"].get("precio")      # de oficio, como el taxi y el autobús
     assert VC.clase_de(p.modelos["autobus_electrico"])["id"] == "pesado" and VC.clase_de(p.modelos["coche_electrico"])["id"] == "turismo"
     assert EL.electrico(p.modelos["moto_electrica"]) and motos.dos_ruedas(p.modelos["moto_electrica"])     # la moto eléctrica sigue siendo una moto
-    from servidor import nucleo
-    assert nucleo.CLASE_ATROPELLO["autobus_electrico"] == "pesado"
     # las opciones nuevas, de serie
     for k in ("electricos_calle", "carga_en_casa", "puerta_autobus"):
         assert POR_DEFECTO[k] is True
@@ -210,3 +209,29 @@ def test_se_cargan_en_el_garaje_de_casa(robot):
     elegir(robot, "Descansar ocho horas")
     assert p.j.garajes[casa][0]["litros"] == 10.0
     al_juego(robot)
+
+
+def test_solo_sin_conexion_y_la_huella_no_cambia(robot):
+    """En un servidor no existen: ni en el tráfico, ni en el concesionario, la parada o la estación, ni en el mundo que
+    se manda al servidor; la huella del mundo es la de antes."""
+    import json
+    import os
+    from juego import enlinea, epocas, mundo as M, rutas
+    p = partida(robot)
+    assert all(p.modelos[m].get("solo_sin_conexion") for m in NUEVOS)
+    assert all(epocas.se_vende_aqui(p, p.modelos[m], "vehiculo") for m in NUEVOS) and p.otros_vehiculos_oficio(p.lugares["estacion_pb"])
+    p.en_servidor = True
+    try:
+        assert not any(p.mt_en_calle(m) for m in NUEVOS) and p.mt_en_calle("taxi") and p.mt_en_calle("autobus")
+        assert not epocas.se_vende_aqui(p, p.modelos["coche_electrico"], "vehiculo") and epocas.se_vende_aqui(p, p.modelos["sedan"], "vehiculo")
+        assert p.otros_vehiculos_oficio(p.lugares["estacion_pb"]) == [] and p.otros_vehiculos_oficio(p.lugares["parada_taxi"]) == []
+        assert not any(t.startswith("Coger autobús urbano eléctrico") for t in
+                       [texto(o) for o in p.opciones_vehiculo_oficio(p.lugares["estacion_pb"], Opcion, lambda: None)])
+    finally:
+        p.en_servidor = False
+    d = M.cargar_datos(traducir=False)
+    assert enlinea.huella_datos(d) == "1d0b33876ae40ff3"
+    with open(os.path.join(rutas.base(), "servidor", "mundo.json"), encoding="utf-8") as f:
+        mundo = json.load(f)
+    assert mundo["huella"] == "1d0b33876ae40ff3"
+    assert not any(m in c.get("coches", []) for c in mundo["mapas"].values() for m in NUEVOS)

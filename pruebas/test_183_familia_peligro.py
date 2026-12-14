@@ -547,7 +547,7 @@ def test_en_el_servidor_no_hace_nada(robot):
 def test_la_huella_del_servidor_no_cambia(robot):
     from juego import enlinea
     _partida(robot)
-    assert enlinea.huella_datos(robot.app.datos) == "21e5180c8c8c943a"
+    assert enlinea.huella_datos(robot.app.datos) == "1d0b33876ae40ff3"
 
 
 def test_partida_antigua_y_guardar(robot):

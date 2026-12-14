@@ -72,8 +72,8 @@ def test_los_datos_y_el_servidor_dicen_las_mismas_tablas_y_salones():
 
 
 def test_la_huella_del_mundo_y_el_protocolo_no_cambian():
-    assert mundo()["huella"] == "21e5180c8c8c943a"
-    assert enlinea.huella_datos(M.cargar_datos(traducir=False)) == "21e5180c8c8c943a"
+    assert mundo()["huella"] == "1d0b33876ae40ff3"
+    assert enlinea.huella_datos(M.cargar_datos(traducir=False)) == "1d0b33876ae40ff3"
     assert enlinea.VERSION_RED == nucleo.VERSION_RED == 2
     assert "clasificaciones" in nucleo.FUNCIONES
 

@@ -110,7 +110,7 @@ def _mundo_servidor():
             "nx": int(getattr(m, "NX", 0)) if m.tipo != "mar" else 0, "ny": int(getattr(m, "NY", 0)) if m.tipo != "mar" else 0,
             "trafico": int(getattr(m, "trafico", 0)) if m.tipo != "mar" else 0,
             "peatones": int(getattr(m, "peatones", 0)) if m.tipo != "mar" else 0, **policia_mapa.para_servidor(m),
-            "coches": sorted({v for b in c.get("barrios", []) for v in b.get("vehiculos", [])}),
+            "coches": sorted({v for b in c.get("barrios", []) for v in b.get("vehiculos", []) if v not in fuera["vehiculos"]}),
             # para los agentes a pie: las manzanas por las que se puede andar (parques, plazas, descampados)
             "abiertos": sorted([int(k[0]), int(k[1])] for k, v in getattr(m, "bloques", {}).items() if v != "pared") if m.tipo != "mar" else [],
             "barrios": [{"id": b["id"], "nombre": b.get("nombre", b["id"])} for b in c.get("barrios", [])]}

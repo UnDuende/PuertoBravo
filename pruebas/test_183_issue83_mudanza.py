@@ -88,7 +88,7 @@ def test_la_huella_del_servidor_no_cambia(robot):
     antes = enlinea.huella_datos(robot.app.datos)
     pers, pid, _ = _pareja(p)
     _vivir_alli(p, pers)
-    assert enlinea.huella_datos(robot.app.datos) == antes == "21e5180c8c8c943a"
+    assert enlinea.huella_datos(robot.app.datos) == antes == "1d0b33876ae40ff3"
     assert not any(MU.es_suya(l.get("id")) for m in robot.app.datos["mapas"] for l in m.get("lugares", []))
 
 

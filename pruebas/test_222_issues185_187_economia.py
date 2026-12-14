@@ -103,7 +103,7 @@ def test_un_mapa_de_un_mod_con_su_moneda(robot, con_mod):
 def test_la_moneda_no_cambia_el_mundo_del_servidor(con_mod):
     ambito.reiniciar()
     d = M.cargar_datos(traducir=False)
-    assert huella_datos(d) == "21e5180c8c8c943a"
+    assert huella_datos(d) == "1d0b33876ae40ff3"
 
 
 @pytest.mark.unit

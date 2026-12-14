@@ -406,7 +406,7 @@ def test_los_datos_y_el_editor(robot):
     assert all(s in [x[0] for x in E.SECCIONES] for s in M.SECCIONES_FORO_183)
     # la huella del mundo del servidor no cambia: no hay lugares nuevos
     from juego import enlinea
-    assert enlinea.huella_datos(d) == "21e5180c8c8c943a"
+    assert enlinea.huella_datos(d) == "1d0b33876ae40ff3"
 
 
 def test_los_sonidos_nuevos_en_todos_los_packs(robot):

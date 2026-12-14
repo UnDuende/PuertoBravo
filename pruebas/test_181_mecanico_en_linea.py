@@ -74,7 +74,7 @@ def _taller(c, **filtro):
 # ====================================================================== el mundo y las opciones
 def test_el_mundo_lleva_los_talleres_sin_cambiar_la_huella():
     m = mundo()
-    assert m["huella"] == "21e5180c8c8c943a"
+    assert m["huella"] == "1d0b33876ae40ff3"
     d = ST.talleres_validos(m)
     assert d is not None and TALLER in d["lugares"] and "taller_poligono" in d["lugares"]
     assert d["lugares"][TALLER]["m"] == "puerto_bravo"

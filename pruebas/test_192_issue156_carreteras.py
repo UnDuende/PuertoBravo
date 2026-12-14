@@ -82,7 +82,7 @@ def _tramo(vj, tipo):
 # ====================================================================== lo que no cambia
 def test_la_huella_del_servidor_no_cambia_y_lo_nuevo_es_sin_conexion():
     d = M.cargar_datos(traducir=False)
-    assert huella_datos(d) == "21e5180c8c8c943a"
+    assert huella_datos(d) == "1d0b33876ae40ff3"
     assert "trailer" in M.solo_sin_conexion(d, "vehiculos")
     assert {"pb_cargas", "mf_cargas", "sl_cargas", "pb_parque_rampas"} <= M.solo_sin_conexion(d, "lugares")
     assert next(m for m in d["mapas"] if m["id"] == "parque_rampas")["tipo"] == "recinto"     # los recintos no entran en la huella

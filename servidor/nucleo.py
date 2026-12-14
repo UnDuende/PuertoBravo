@@ -114,7 +114,7 @@ VUELVE = {"actualizacion": 120, "reinicio": 60}      # segundos que se calcula q
 AVISOS_PARADA = (60, 30, 10)                          # se repite la cuenta atrás cuando queda esto
 CODIGO_VUELVE = 75                                    # código con el que termina el programa cuando se ha parado para volver
 # La clase de masa de los vehículos que atropellan a otro jugador (como data/datos/vehiculos_calle.json); los demás, un coche
-CLASE_ATROPELLO = {**{m: "pesado" for m in ("camion", "autobus", "bomberos", "grua", "blindado", "monster", "tractor", "autobus_electrico")},
+CLASE_ATROPELLO = {**{m: "pesado" for m in ("camion", "autobus", "bomberos", "grua", "blindado", "monster", "tractor")},
                    **{m: "furgoneta" for m in ("furgoneta", "todoterreno", "pickup", "ambulancia", "furgon_asalto", "caravana", "heladero", "limusina")},
                    **{m: "moto" for m in ("moto", "cross", "scooter", "quad", "buggy", "moto_rayo", "chopper", "trail", "ciclomotor", "moto_electrica")}, "bici": "bici"}
 MUNDO_VACIO = {"version": "0", "huella": "", "mapas": {}, "armas": {}, "modelos": {}, "misiones": {}}

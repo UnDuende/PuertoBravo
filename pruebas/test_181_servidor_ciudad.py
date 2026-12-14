@@ -48,7 +48,7 @@ def _ganadora(b, k, a, bb):
 # ====================================================================== el mundo y las opciones
 def test_el_mundo_lleva_la_liga_y_los_museos_sin_cambiar_la_huella():
     m = mundo()
-    assert m["huella"] == "21e5180c8c8c943a"
+    assert m["huella"] == "1d0b33876ae40ff3"
     d = ciudad.liga_valida(m)
     assert d is not None and d["nombre"] == "Atlético Bravo" and len(d["ligas"]) == 4 and d["aj"]["hora"] == 18
     assert [x["id"] for x in d["ligas"]] == [x["id"] for x in estadio.LIGAS]

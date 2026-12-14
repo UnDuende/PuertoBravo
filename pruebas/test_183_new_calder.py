@@ -17,7 +17,7 @@ from juego import voces as V
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = os.path.join(RAIZ, "componentes_extra", "mod_new_calder")
 MOD = os.path.join(RAIZ, "data", "mods", "new_calder.json")
-HUELLA = "21e5180c8c8c943a"
+HUELLA = "1d0b33876ae40ff3"
 LLEGADA = ("nc00", "nc01", "nc02", "nc03", "nc04", "nc05", "nc06", "nc07")
 RAMAS = {1: ("nv1", "nv2", "nv3", "nv4", "nv5"), 2: ("ns1", "ns2", "ns3", "ns4", "ns5"), 3: ("nk1", "nk2", "nk3", "nk4", "nk5")}
 TRATO = {1: "nc_trato_v", 2: "nc_trato_s", 3: "nc_trato_k"}
