@@ -1155,7 +1155,10 @@ def lista_mis_vehiculos(p):
                            texto=f"{nombre_completo(p, nombre, d['modelo'])}. {donde}. {_estado_txt(d.get('salud', smax), smax).capitalize()}. {_mejoras_txt(d.get('mejoras'))}"))
 
     def en_calle(v):
-        return tr('En la calle: {describir}, {v}').format(describir=(p.mundo.describir(v.x, v.y)), v=(p.situar(v.x, v.y, 'está').split(', ', 1)[-1]))
+        px, py = p.pos()
+        d = math.hypot(v.x - px, v.y - py)
+        lejos = tr("aquí mismo") if d < 1.5 else f"{M.metros(d)}, {p.direccion_txt(v.x, v.y)}"
+        return tr('En la calle: {describir}, {v}').format(describir=(p.mundo.describir(v.x, v.y)), v=lejos)
 
     if getattr(p, "en_servidor", False):
         for d, v in p.sv_mis_vehiculos():

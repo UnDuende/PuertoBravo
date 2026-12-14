@@ -99,6 +99,19 @@ def de_los_datos():
                 for v in o:
                     puestos(v)
         puestos(d)
+
+        def con_femenino(o):                                             # lo que tiene nombre y nombre_f (oficios jugados,
+            if isinstance(o, dict):                                      # rangos de la banda, papeles del juicio...): una
+                if isinstance(o.get("nombre_f"), str):                   # palabra en minúscula, como un identificador, pero se lee
+                    for clave in ("nombre", "nombre_f"):
+                        if isinstance(o.get(clave), str) and o[clave].strip():
+                            r.setdefault(o[clave], []).append(rel)
+                for v in o.values():
+                    con_femenino(v)
+            elif isinstance(o, list):
+                for v in o:
+                    con_femenino(v)
+        con_femenino(d)
     packs_json = glob.glob(os.path.join(RAIZ, "data", "sonidos", "*", "pack.json"))
     packs_json += glob.glob(os.path.join(RAIZ, "componentes_extra", "sonidos_*", "pack", "pack.json"))   # y los que solo llegan como componente
     for f in sorted(packs_json):     # el nombre y la descripción de cada pack

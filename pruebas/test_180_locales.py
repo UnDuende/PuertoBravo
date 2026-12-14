@@ -262,6 +262,29 @@ def test_tareas_entre_clientes(robot):
     assert t.tareas_mal == 0 and t.tareas_hechas >= 2 + len(malos) and not t.tareas
 
 
+class _NadaCaducado(random.Random):
+    """Un azar que nunca pone fechas pasadas: así el juego tiene que elegir él qué lote caduca hoy."""
+    def choice(self, seq):
+        return 7 if tuple(seq) == (-1, 0, 2, 4, 7) else super().choice(seq)
+
+
+def test_lo_que_caduca_no_sale_siempre_lo_primero_del_estante(robot):
+    p = _empezar(robot)
+    l = p.lug("tienda_centro")
+    t = D.Turno(p, l, D.mostrador_de(p, l), rng=_NadaCaducado(4))
+    t.tareas_ok = ["caduca"]
+    puestos = set()
+    for _ in range(40):
+        t._nueva_tarea()
+        lotes = t.tarea("caduca")["lotes"]
+        caducan = [k for k, x in enumerate(lotes) if x["dias"] <= 0]
+        if len(lotes) > 1:
+            assert len(caducan) == 1
+            puestos.add(caducan[0])
+        t.tareas = []
+    assert len(puestos) > 1
+
+
 def test_la_pantalla_con_teclas_y_la_jornada_rapida(robot):
     p = _empezar(robot)
     l = p.lug("tienda_centro")

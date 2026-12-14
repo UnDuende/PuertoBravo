@@ -43,7 +43,7 @@ def menu(app):
         def aj(d):
             cfg["en_linea_" + cap] = not cfg["en_linea_" + cap]
         return aj
-    ops = [Opcion((lambda cap=cap: contenido.nombre_cap(cap).split(":")[0].capitalize() + ": " + (tr("sí") if cfg["en_linea_" + cap] else tr("no"))),
+    ops = [Opcion((lambda cap=cap: contenido.nombre_cap_corto(cap).capitalize() + ": " + (tr("sí") if cfg["en_linea_" + cap] else tr("no"))),
                   ajuste=cambiar(cap), ayuda=AYUDA_CAP[cap] + " " + tr("Con no, aunque el servidor lo tenga, en línea juegas sin ello. Solo cuenta con «a tu medida»."))
            for cap in contenido.CAPACIDADES]
     m = Menu(app, tr("Lo que juegas en línea, a tu medida"), ops + [Opcion(tr("Volver"), lambda: app.cerrar(m), ayuda=tr("Vuelve a las opciones. También sirve Escape."))],
