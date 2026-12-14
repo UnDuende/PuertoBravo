@@ -182,3 +182,14 @@ def test_la_rueda_de_la_fortuna(robot):
     p = _empezar(robot)
     j = TG.Jugada(p, TG.maquina("rueda"), random.Random(5))
     assert "La rueda frena" in j.tirar()
+
+
+def test_las_mesas_de_poquer_del_gran_casino_se_abren(robot):
+    """Issue 212: desde el casino de un negocio, «Mesas de póquer» cerraba el juego (la ficha del juego llegaba vacía)."""
+    p = _empezar(robot)
+    l = p.lug("pb_gran_casino")
+    op = p.sis.negocios_mas._juego(l, "poquer")
+    m = op.accion()
+    assert m is not None and m is robot.app.pila[-1]
+    assert any("ciegas" in (o.texto if isinstance(o.texto, str) else o.texto()) for o in m.opciones)
+    robot.app.cerrar(m)

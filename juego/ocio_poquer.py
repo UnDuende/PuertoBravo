@@ -394,6 +394,8 @@ class Mesa:
 
 # ======================================================================== menús
 def menu_mesas(p, l, g):
+    """Las mesas de póquer de un lugar. g es la ficha del juego en ocio, o None desde el casino de un negocio
+    (negocios_mas): entonces la ayuda es solo la de cada mesa (issue 212)."""
     from .menus import Menu, Opcion
     app = p.app
     tipos_l = {l.tipo} | ({"casino"} if l.get("casino") else set())          # el gran casino es un negocio con mesas de casino (1.8.6)
@@ -413,7 +415,7 @@ def menu_mesas(p, l, g):
         return f
     mm = Menu(app, lambda: tr("Póquer. Tienes {v}").format(v=ocio.euros(p.j.dinero)),
               [Opcion(tr("{n}: ciegas de {a} y {b}, entrada de {e}").format(n=m["nombre"], a=m.get("ciega", 5), b=int(m.get("ciega", 5)) * 2, e=ocio.euros(m.get("entrada", 200))),
-                      sentarse(m), ayuda=(m.get("desc", "") + " " + g.get("ayuda", "")).strip()) for m in mesas] + [Opcion(tr("Volver"), lambda: app.cerrar(mm))])
+                      sentarse(m), ayuda=(m.get("desc", "") + " " + (g or {}).get("ayuda", "")).strip()) for m in mesas] + [Opcion(tr("Volver"), lambda: app.cerrar(mm))])
     app.abrir(mm)
     return mm
 
