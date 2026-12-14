@@ -30,7 +30,7 @@ import pygame
 
 from .i18n import tr
 from .ajustes import Ajustes
-from . import mundo as M
+from . import mundo as M, salida_agua
 
 AJ = Ajustes("orientacion", {
     "frente_grados": 20, "frente_retraso": 0.14, "frente_vol": 0.7,
@@ -380,20 +380,8 @@ class Orientacion:
         return b if b in AJB.lista("bloques_agua") else None
 
     def _borde_salida_mar(self):
-        """El embarcadero de esta localidad que da al mar más cercano, y su sitio en el mar: (lugar, destino) o None."""
-        x, y = self.pos()
-        mejor = None
-        for l in self.mundo.lugares_todos.values():
-            mapa = l.get("a_mapa")
-            if mapa not in self.mapas or self.mapas[mapa].tipo != "mar":
-                continue
-            dest = self.lug(l.get("a_lugar"))
-            if dest is None:
-                continue
-            d = math.hypot(l.x - x, l.y - y)
-            if mejor is None or d < mejor[0]:
-                mejor = (d, l, dest)
-        return (mejor[1], mejor[2]) if mejor else None
+        """La salida al mar de esta localidad: (embarcadero o None, el lugar del mar junto al que caes) o None (salida_agua.py)."""
+        return salida_agua.salida(self)
 
     def _borde_insiste(self, que):
         """¿Has empujado ya las veces que hacen falta hacia ese borde? Cuenta cada pulsación nueva de una flecha."""
@@ -508,7 +496,7 @@ class Orientacion:
         vx, vy = cx - dest.x, cy - dest.y
         n = math.hypot(vx, vy) or 1.0
         dist = max(15.0, AJB("nado_metros"))
-        x, y = dest.x + vx / n * dist, dest.y + vy / n * dist
+        x, y = mar.punto_libre(dest.x + vx / n * dist, dest.y + vy / n * dist)
         self.j.stats["caidas_agua"] = self.j.stats.get("caidas_agua", 0) + 1
         self.son("salpicadura", vol=0.9)
         self.app.vibrar(0.8, 0.4, 300)

@@ -178,7 +178,8 @@ class ProteccionBarrios:
         cerrados = int((self.prot()["barrios"].get(bid) or {}).get("cerrados", 0) or 0)
         return (self.prot_pct(bid) / 100.0 * max(0.0, 1.0 - cerrados * AJ("cierre_pct") / 100.0)
                 * self.sis.proteccion_vecinos.factor(bid)       # con la prensa hablando de lo que cobras, se vende menos
-                * self.sis.estilos.factor("proteccion_dinero"))  # y lo que cambia el estilo de tu banda (estilos.py)
+                * self.sis.estilos.factor("proteccion_dinero")   # y lo que cambia el estilo de tu banda (estilos.py)
+                * self.sis.asociacion.factor_proteccion())       # y un reparto de zonas de la asociación de bandas
 
     def prot_tributo(self, bid):
         """Lo que te paga ese barrio cada medianoche."""
@@ -321,7 +322,8 @@ class ProteccionBarrios:
     def _prot_alianza(self, bid, barrio, azar):
         from . import gente
         from . import epocas                                     # las de la época del barrio (1.8.4)
-        bandas = [b for b in gente.nombres_bandas(epocas.epoca_barrio(self, bid)) if b != self.j.banda_nombre and b not in (self.j.tributos or {})]
+        bandas = [b for b in gente.nombres_bandas(epocas.epoca_barrio(self, bid), getattr(epocas.mapa_de_barrio(self, bid), "id", None))
+                  if b != self.j.banda_nombre and b not in (self.j.tributos or {})]
         if not bandas:
             return ""
         banda = azar.choice(bandas)

@@ -85,6 +85,9 @@ CLAVES = {
     "redada_presion": (tr("la presión de cada redada sobre una banda"), "x"),
     "ascenso": (tr("lo que cuenta cada aviso para ascender"), "x"),
     "ciudadania_aviso": (tr("el aprecio de los vecinos por cada aviso resuelto"), "x"),
+    "asociacion_cuota": (tr("la cuota de la asociación de bandas"), "x"),
+    "asociacion_acuerdos": (tr("las posibilidades de tus propuestas en los congresos de la asociación de bandas, en puntos"), "+"),
+    "asociacion_escandalo": (tr("lo fácil que sale a la luz el fondo de la asociación de bandas para la policía"), "x"),
 }
 
 AJ = Ajustes("ajuste_estilos", {

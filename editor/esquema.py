@@ -421,6 +421,9 @@ ESQUEMAS = {
           si=lambda d: d.get("tipo") != "mar", grupo=tr("Transporte")),
         c("transporte", tr("Poner el transporte público que falte"), "si_no", tr("Con sí, si la localidad no trae paradas de tranvía, estación de tren, aeropuerto o aeródromo, el juego se los pone al cargarla. "
           "Con no, la localidad tiene solo lo que tú le pongas."), defecto=True, si=lambda d: d.get("tipo") != "mar", grupo=tr("Transporte")),
+        c("salida_agua", tr("Dónde caes al tirarte al agua"), "ref", tr("Opcional. Un lugar de un mapa de mar, por ejemplo el muelle del mar que lleva a tu puerto: "
+          "al tirarte al agua desde un muelle o una playa de esta localidad apareces nadando junto a él, y al llegar a él sales a tierra por donde diga. "
+          "Vacío, el juego usa tu embarcadero cuyo muelle del mar vuelve aquí, o el muelle del mar que lleva aquí."), ref="lugar", si=lambda d: d.get("tipo") != "mar", grupo=tr("Transporte")),
         c("epoca", tr("Año de otra época"), "entero", tr("Para una localidad de otro tiempo, como New Calder en 1929. Vacío, la de hoy. Con un año, no se llega volando "
           "ni aparece en el mapa de la comarca: solo se entra por sus salidas, por ejemplo una salida a pie."), minimo=1000, maximo=2100, si=lambda d: d.get("tipo") != "mar", grupo=tr("Transporte")),
         c("lugares", tr("Lugares incluidos en el propio mapa"), "lista", tr("También puedes crearlos en la sección Lugares eligiendo esta localidad."), sub="lugar", grupo=tr("Vida")),

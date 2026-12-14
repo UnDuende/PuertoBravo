@@ -11,7 +11,7 @@ import math
 import os
 import random
 
-from . import ambito, campos_mods, categorias_lugar, choques_mods, ficha_mod, formato, policia_mapa, registro, reparto, rutas, tipos_lugar, venta_lugares
+from . import ambito, campos_mods, categorias_lugar, choques_mods, ficha_mod, formato, policia_mapa, registro, reparto, rutas, salida_agua, tipos_lugar, venta_lugares
 
 B = 90.0          # separación entre vías
 CALZADA = 6.0     # media anchura de la calzada
@@ -242,6 +242,7 @@ SECCIONES_EVOLUCION = ("joyas_puestas", "arsenal_banda", "taller_modelos", "mode
                        "negocios_mas", "tipos_negocio_mas", "tragaperras", "maquinas_tragaperras",
                        "banda_negocios", "banda_viva", "banda_tareas", "banda_romance", "banda_chofer", "salud_vida", "enfermedades", "movil_vivo", "fiestas_mas", "carnes", "oficios_jugados", "oficios_jugados_aj", "deportes", "metas_vida", "metas_aj", "alquileres", "familia_protagonista", "familia_prota_aj", "reglas", "robo_casas", "bajos_fondos", "heridas", "combate_mas", "vehiculos_mas", "negocios_vivos", "pesca_mas", "ciudad_mas", "vida_mas", "mundo_vida", "sonido_mas", "historia_mas", "adultos_ciudad", "cruces", "perfiles_casa",
                        "calle_ausencia",
+                       "coaliciones_bandas", "asociacion_bandas",      # las coaliciones de bandas contra ti y la asociación de bandas
                        "coche_funebre", "sepulturero", "tareas_cementerio", "carpinteria", "maderas_ataud", "pasos_carpinteria", "piezas_carpinteria",
                        "funeraria_propia",      # el trabajo en la funeraria (issue 168)      # los negocios nuevos y las tragaperras (issue 135)         # la niñera, la guardería y la ropa de los hijos (issue 114)         # el mundo que se abre (mundo_abierto.py) y las ayudas para novatos (novatos.py) de la banda en el mapa (sedes_banda.py)
                        "moneda",      # cómo se dice el dinero, en cada localidad o época (formato.py, issue 186)
@@ -1004,6 +1005,7 @@ def cargar_datos(con_mods=True, traducir=True):
     venta_lugares.revisar(d)                                   # los lugares de compra sin precio o sin lo que dan: no se venden, y se avisa (issue 178)
     d["errores_mods"] += tipos_lugar.revisar(d)                  # un menú que no existe, un tipo que nadie conoce (issue 174)
     d["errores_mods"] += categorias_lugar.revisar(d)             # un grupo de la lista de lugares que no existe (issues 188 y 189)
+    d["errores_mods"] += salida_agua.revisar(d)                  # un embarcadero que lleva al muelle de otra localidad
     if traducir:
         from . import i18n
         i18n.traducir_datos(d)
@@ -1110,7 +1112,7 @@ def configurar_modulos(d):
     avisos_juego.configurar(d)                                 # los retos de la semana (1.8.5)
     from . import seguridad_privada
     seguridad_privada.configurar(d)                            # los escalones de la seguridad contratada (1.8.5)
-    from . import habilidades_mas, negocios_vida, mascotas_mas, desgaste, mercado_vivo, mercado_precios, afluencia, tratos_hampa      # noqa: F401
+    from . import habilidades_mas, negocios_vida, mascotas_mas, desgaste, mercado_vivo, mercado_precios, afluencia, tratos_hampa, coaliciones, asociacion_bandas      # noqa: F401
     habilidades_mas.configurar(d)                              # los talentos (1.8.5)
     negocios_vida.configurar(d)                                # las especialidades de los negocios (1.8.5)
     from . import vida_honrada, plantilla_oficina, licitaciones, charla_pasajeros, puesto_mercado      # noqa: F401  (apuntan sus ajustes al cargarse)
@@ -1388,6 +1390,7 @@ class Mundo:
             self.epoca = None
         # self.epoca: el año de una localidad de otro tiempo (New Calder, 1929): no se llega volando, solo por sus salidas
         self.perfil = str(c.get("perfil") or "").strip() or None      # el perfil de los datos con ámbito que usa esta localidad (ambito.py)
+        self.salida_agua = str(c.get("salida_agua") or "").strip() or None      # el lugar del mar junto al que caes al tirarte al agua (salida_agua.py)
         self.guia_llegada = str(c.get("guia_llegada") or "")      # lo que el diario cuenta al llegar a otra época: qué se puede hacer allí (epocas.py, 1.8.4)
         self.sucesos = [] if c.get("sin_sucesos") else c.get("sucesos") if isinstance(c.get("sucesos"), list) else None    # los sucesos callejeros que admite; None, todos
         self.nombre_objeto = c.get("nombre_objeto", tr("Cinta de casete"))

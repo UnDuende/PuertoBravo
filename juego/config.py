@@ -362,6 +362,11 @@ POR_DEFECTO = {
     "banda_negocios": "cuenta",    # los tuyos llevan tus negocios: cuenta (lo hecho a tu banco) | caja (a la caja de la banda) | no (1.8.6, issue 140)
     "banda_tope": "sedes",         # el tope de tu banda: sedes (crece con cada sede de más) | fijo | sin (1.8.6, foro 1066, banda_propia.tope)
     "asaltos_sede": "raros",       # asaltos a tus sedes: raros | normales | frecuentes | no (sedes_banda.py)
+    "sedes_barrio": "elegir",      # en qué barrio está cada sede: elegir | trasladar | auto (sedes_banda.py)
+    "coaliciones_bandas": "normales",      # bandas que se alían contra ti cuantos más barrios tienes: normales | raras | frecuentes | no (coaliciones.py)
+    "llamada_excepcional": True,   # en un asalto a gran escala acuden más de los tuyos (coaliciones.py)
+    "asociacion_bandas": True,     # la asociación de bandas: cuota, congresos y acuerdos (asociacion_bandas.py)
+    "asociacion_fondo": True,      # su fondo común para sobornar a la policía (asociacion_bandas.py)
     "seguridad_privada": True,     # seguridad contratada en casas y negocios, y almacenes que se amplían (1.8.5, seguridad_privada.py)
     "ritmo_experiencia": "normal", # lo deprisa que suben las habilidades: normal | lento | rapido (1.8.5, habilidades_mas.py)
     "mascotas_mas": True,          # el perro espera y vigila el coche, su salud, y un gato en casa (mascotas_mas.py)
@@ -880,6 +885,8 @@ OPCIONES = {
     "autoguardado_minutos": ["no", "10", "20", "30"],
     "confirmar_robo": ["preguntar", "no"],
     "asaltos_sede": ["raros", "normales", "frecuentes", "no"],
+    "sedes_barrio": ["elegir", "trasladar", "auto"],
+    "coaliciones_bandas": ["normales", "raras", "frecuentes", "no"],
     "banda_tope": ["sedes", "fijo", "sin"],
     "banda_negocios": ["cuenta", "caja", "no"],
     "llamadas_banda": ["todas", "pocas", "no"],

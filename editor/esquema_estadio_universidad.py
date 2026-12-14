@@ -123,7 +123,7 @@ _NUM_UNI = {
 }
 _ENT_UNI = ("abre", "cierra", "clase_desde", "clase_hasta", "preguntas_examen", "recuperar_dias", "beca_renta", "fiesta_dia", "fiesta_hora", "atajo_ascenso")
 _FR_UNI = {
-    "lugares": (tr("Lugares que son la universidad"), tr("identificadores de lugar")), "frases_entrar": (tr("Al entrar"), ""),
+    "lugares": (tr("Lugares que son la universidad"), tr("identificadores de lugar")), "frases_entrar": (tr("Al entrar"), "{lugar}"),
     "frases_cerrada": (tr("Está cerrada"), "{abre}"),
     "frases_fuera_horario": (tr("Ahora no hay clase (fuera de horario)"), "{desde}, {ultima} (la hora a la que empieza la última clase) y {acaba}"), "frases_clase_entra": (tr("Empieza la clase"), "{profesor} y {asignatura}"),
     "frases_clase_fin": (tr("Acaba la clase"), "{profesor}"), "frases_apuntes": (tr("Tomas apuntes"), ""), "frases_preguntar": (tr("Preguntas"), "{profesor}"),

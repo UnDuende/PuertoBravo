@@ -70,7 +70,7 @@ class Guerra:
         if not self.guerra_activa() or b["id"] in self.j.territorios:
             return ""
         mapa = next((m for m in self.mapas.values() if any(x is b for x in m.barrios)), None)
-        bandas = G.nombres_bandas(getattr(mapa, "epoca", None) or None)      # las de la época de ese barrio: en 1929, las de 1929 (1.8.4)
+        bandas = G.nombres_bandas(getattr(mapa, "epoca", None) or None, getattr(mapa, "id", None))      # las de la época y la localidad de ese barrio
         if mapa is None or mapa.tipo != "ciudad" or not bandas:
             return ""
         return bandas[zlib.crc32(f"{self.j.semilla}:{mapa.id}:{b['id']}".encode("utf-8")) % len(bandas)]
@@ -148,6 +148,8 @@ class Guerra:
         banda = banda or self.banda_de_barrio(b) or random.choice(G.nombres_bandas())
         if not rec and not defensa and hasattr(self, "romper_tregua"):
             self.romper_tregua(banda)                            # ir a quitarles un barrio rompe la tregua que tuvieras con ellos
+        if not rec and not defensa:
+            self.sis.asociacion.al_conquistar(banda)             # y un acuerdo de la asociación de bandas que lo prohíba
         n = max(1, int(rec["oleadas"] if rec else aj("defensa_oleadas" if defensa else "oleadas")))
         self.guerra = {"tipo": "defensa" if defensa else "conquista", "barrio": b["id"], "nombre": b["nombre"], "banda": banda, "oleada": 0, "total": n,
                        "vivos": [], "veh": [], "t": random.uniform(3.0, 5.0), "fuera": 0.0, "quedan": None, "limpia": True, "avisado": False,

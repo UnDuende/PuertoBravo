@@ -42,7 +42,8 @@ class _Medio(_Azar):
 
 def _empezar(robot, nivel="normal", **opciones):
     p = robot.nueva_partida()
-    for k, v in dict(sucesos=False, patrullas_calle=False, ambulancias=False, charla_peatones="nada", reconquista=nivel, **opciones).items():
+    for k, v in dict(sucesos=False, patrullas_calle=False, ambulancias=False, charla_peatones="nada", reconquista=nivel,
+                     coaliciones_bandas="no", **opciones).items():      # las coaliciones, en test_238
         p.cfg[k] = v
     p.t_evento = 1e9
     _vaciar(p)
