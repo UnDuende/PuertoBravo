@@ -104,6 +104,10 @@
         "Minuto {minuto}. Entrada dura en el centro del campo. Silbato y tarjeta amarilla. La grada pita al árbitro.",
         "Minuto {minuto}. {arbitro} saca la amarilla tras una protesta. Desde la grada le dicen de todo, con cariño."
       ],
+      "frases_tarjeta_rival": [
+        "Minuto {minuto}. Entrada por detrás de un jugador del {rival}. {arbitro} saca la amarilla y la grada lo jalea: «¡Fuera, fuera!».",
+        "Minuto {minuto}. Tarjeta para el {rival} por perder tiempo. Aplausos irónicos en todo el Municipal."
+      ],
       "frases_relleno": [
         "El balón no sale del centro del campo. Un vendedor sube por las gradas: «¡Pipas, agua, cervezas!».",
         "El Atlético mueve el balón con paciencia. Detrás de ti, un señor da instrucciones al entrenador como si le oyera.",
@@ -231,6 +235,117 @@
         "Una aficionada te enseña el carné de socia número 12: «Mi padre ya venía al viejo campo de tierra. Esto se lleva en la sangre».",
         "Dos chavales discuten si el Chino Ruiz es el mejor delantero de la historia del club o solo de esta temporada.",
         "El de la taquilla, sin levantar la vista: «Si el Atlético sube, invito a churros a todo el barrio». Lleva veinte años diciéndolo."
+      ]
+    }
+  ],
+  "grada_estadio": [
+    {
+      "id": "general",
+      "aficion_apoyo": 0.25,
+      "aficion_animo": 2,
+      "calle_cada_min": 120,
+      "calle_pct": 30,
+      "vuvuzela_precio": 8,
+      "vuvuzela_molestia": 1,
+      "vuvuzela_baja": 0.5,
+      "vuvuzela_queja": 3,
+      "vuvuzela_aviso": 5,
+      "vuvuzela_quitar": 7,
+      "vuvuzela_tolerante": 2.0,
+      "vuvuzela_estricta": 0.5,
+      "vuvuzela_animo": 1,
+      "vuvuzela_afinidad": 2,
+      "lanzar_pillado_pct": 35,
+      "grave_pillado_pct": 25,
+      "altercado_pillado_pct": 55,
+      "altercado_pelea_pct": 50,
+      "altercado_salud": 10,
+      "veto_dias": 7,
+      "veto_dias_duras": 21,
+      "multa_lanzar": 250,
+      "multa_altercado": 500,
+      "afinidad_bronca": 5,
+      "animo_bronca": 3,
+      "objetos_lanzar": [
+        "1=la almohadilla del asiento",
+        "1=un puñado de cáscaras de pipas",
+        "2=la botella de agua",
+        "2=un mechero"
+      ],
+      "altercados": [
+        "1=Discutir a gritos con el de la fila de atrás",
+        "2=Encararte con los aficionados del {rival}",
+        "2=Saltar a la valla e insultar al árbitro"
+      ],
+      "frases_aficion_grada": [
+        "Con los colores del Atlético encima, la peña te hace sitio y te canta como a uno más.",
+        "Un señor de la peña te ve con lo del Atlético y te da una palmada: «¡Así se viene al campo!»."
+      ],
+      "frases_aficion_comp": [
+        "{n} te mira de arriba abajo con los colores del equipo y se ríe: «Hoy vienes de gala».",
+        "{n} te coloca bien lo del Atlético antes de sentaros: «Ahora sí, que se note de quién somos»."
+      ],
+      "frases_aficion_charla": [
+        "Al verte con los colores del equipo, te tratan como si fueras de la peña de toda la vida."
+      ],
+      "frases_aficion_calle": [
+        "Un vecino te ve con lo del Atlético y levanta el puño: «¡Aúpa Atlético!».",
+        "Una señora con el carro de la compra te mira los colores y sonríe: «Este año subimos, ¿eh?».",
+        "Un chaval te señala desde la otra acera: «¡Atlético, Atlético!»."
+      ],
+      "frases_aficion_calle_partido": [
+        "Hoy hay partido y vas con los colores del Atlético: un grupo de aficionados te saluda camino del Municipal."
+      ],
+      "frases_vuvuzela_compra": [
+        "El vendedor de la puerta te da una vuvuzela con los colores del Atlético: «Que se oiga desde el puerto»."
+      ],
+      "frases_vuvuzela": [
+        "Soplas la vuvuzela con todas tus fuerzas: un bocinazo largo que se oye en todo el fondo.",
+        "Un trompetazo de vuvuzela. Medio fondo se vuelve a mirarte."
+      ],
+      "frases_vuvuzela_gol": [
+        "Soplas la vuvuzela celebrando el gol y nadie se queja: hoy todo vale."
+      ],
+      "frases_vuvuzela_queja": [
+        "La señora de al lado se tapa los oídos: «¿Quieres parar ya con el cacharro ese?».",
+        "Desde la fila de atrás: «¡Que no dejas oír ni el silbato!»."
+      ],
+      "frases_vuvuzela_aviso": [
+        "Un chico de seguridad sube por las escaleras y te avisa: «Para con la vuvuzela, que hay quejas. Otra más y te la quito»."
+      ],
+      "frases_vuvuzela_quitada": [
+        "El de seguridad vuelve y te quita la vuvuzela sin decir nada. La gente de alrededor aplaude."
+      ],
+      "frases_vuvuzela_comp": [
+        "{n} te sujeta la mano: «Ya está bien, que nos van a echar».",
+        "{n} se tapa los oídos y se aparta un poco de ti."
+      ],
+      "frases_lanzar_libre": [
+        "Lanzas {objeto} al campo. Cae cerca del banderín de córner; unos pitan, otros aplauden. Nadie te ha visto.",
+        "Tiras {objeto} hacia el césped. Un recogepelotas lo aparta y el partido sigue. Parece que nadie se ha fijado en ti."
+      ],
+      "frases_altercado_libre": [
+        "{que}. Se monta un buen lío de gritos y empujones, hasta que alguien os separa y todo se calma sin más."
+      ],
+      "frases_altercado_pelea": [
+        "En el lío te llevas un empujón contra el asiento y un golpe en la cara."
+      ],
+      "frases_pillado": [
+        "Dos de seguridad suben por la grada, te cogen del brazo y te sacan del estadio entre los pitos de la gente.",
+        "Seguridad lo ha visto todo por las cámaras: te acompañan a la salida y te dejan en la calle."
+      ],
+      "frases_veto": [
+        "En la puerta te toman los datos: tienes prohibida la entrada al Municipal durante {dias} días."
+      ],
+      "frases_multa": [
+        "Los agentes de la puerta te ponen una multa de {euros} por alterar el orden en el estadio."
+      ],
+      "frases_vetado": [
+        "En la taquilla miran tu nombre en la lista: tienes prohibida la entrada al Municipal hasta el día {dia}."
+      ],
+      "frases_bronca_comp": [
+        "{n} se muere de vergüenza y no te dirige la palabra en un buen rato.",
+        "{n} te mira muy en serio: «¿Pero tú qué haces? Así no se viene al fútbol»."
       ]
     }
   ],

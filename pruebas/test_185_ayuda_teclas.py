@@ -66,7 +66,7 @@ def test_ninguna_tecla_se_pierde_ni_queda_sin_categoria(robot):
         assert sum(len(t) for _titulo, _que, t in bloques) == sum(len(ayuda.TECLAS[g]) for g in grupos), ctx
         assert "Otras teclas" not in [t for t, _q, _l in bloques], ctx            # cada tecla en su subcategoría
     pantallas = ayuda_teclas.otras_pantallas()
-    assert len(pantallas) == 10 and all(dentro for _t, _e, dentro in pantallas)
+    assert len(pantallas) == 11 and all(dentro for _t, _e, dentro in pantallas)
 
 
 def test_las_teclas_cambiadas_se_dicen_con_la_tuya(robot):

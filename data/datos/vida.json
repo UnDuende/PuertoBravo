@@ -38,7 +38,8 @@
     {"id": "gabardina", "nombre": "Gabardina", "precio": 220, "estilo": "abrigo", "desc": "De las de detective. Le sienta bien a la lluvia."},
     {"id": "chubasquero", "nombre": "Chubasquero", "precio": 50, "estilo": "abrigo", "desc": "Amarillo, con capucha. Ni una gota."},
     {"id": "tactica", "nombre": "Ropa táctica", "precio": 520, "estilo": "tactica", "desc": "Pantalón de bolsillos, camiseta técnica y refuerzos cosidos.", "blindaje": 40},
-    {"id": "camuflaje", "nombre": "Uniforme de camuflaje", "precio": 460, "estilo": "tactica", "desc": "Verde, marrón y negro. Con protecciones en el pecho.", "blindaje": 30}
+    {"id": "camuflaje", "nombre": "Uniforme de camuflaje", "precio": 460, "estilo": "tactica", "desc": "Verde, marrón y negro. Con protecciones en el pecho.", "blindaje": 30},
+    {"id": "camiseta_atletico", "nombre": "Camiseta del Atlético Bravo", "precio": 55, "estilo": "deporte", "aficion": true, "tiendas": ["ropa_pb", "boutique"], "desc": "La de esta temporada, con el escudo del ancla bordado y el dorsal que tú quieras. Con vaqueros, para ir al Municipal."}
   ],
   "calzado": [
     {"id": "zap_calle", "nombre": "Zapatillas de calle", "precio": 45, "estilo": "calle", "animo": 1, "desc": "Las de todos los días."},
@@ -92,7 +93,9 @@
     {"id": "pajarita", "clase": "corbata", "nombre": "Pajarita", "precio": 45, "animo": 2},
     {"id": "colonia", "clase": "perfume", "nombre": "Colonia fresca", "precio": 40, "animo": 2},
     {"id": "perfume_caro", "clase": "perfume", "nombre": "Perfume caro", "precio": 180, "animo": 4},
-    {"id": "piercing", "clase": "piercing", "nombre": "Piercing en la oreja", "precio": 50, "animo": 2}
+    {"id": "piercing", "clase": "piercing", "nombre": "Piercing en la oreja", "precio": 50, "animo": 2},
+    {"id": "bufanda_atletico", "clase": "bufanda", "nombre": "Bufanda del Atlético Bravo", "precio": 18, "animo": 2, "aficion": true, "tiendas": ["ropa_pb", "boutique"], "desc": "De punto, con los colores del equipo y el lema de la peña. Para levantarla al salir los jugadores."},
+    {"id": "gorra_atletico", "clase": "gorra", "nombre": "Gorra del Atlético Bravo", "precio": 20, "animo": 1, "aficion": true, "tiendas": ["ropa_pb", "boutique"], "desc": "Con el escudo del ancla en la visera. Para el sol de la grada."}
   ],
   "protecciones": [
     {"id": "pechera", "nombre": "Pechera táctica", "precio": 1400, "blindaje": 150, "desc": "Placas rígidas por delante y por detrás, sobre el chaleco. Deja el blindaje en 150: aguanta la mitad más que el chaleco solo."},

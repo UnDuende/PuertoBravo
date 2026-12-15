@@ -1,6 +1,6 @@
 ﻿PACK DE SONIDOS «GENNY» PARA PUERTO BRAVO
 
-Los 869 sonidos del juego, todos generados con genny, un generador de sonidos por síntesis.
+Los 876 sonidos del juego, todos generados con genny, un generador de sonidos por síntesis.
 No hay grabaciones ni sonidos del juego: cada uno sale de una receta de genny (herramientas\pack_genny.py).
 
 INSTALAR PARA PROBARLO

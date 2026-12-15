@@ -20,6 +20,7 @@ from .estado_estilos import EstadoEstilos
 from .estado_relaciones import EstadoAdicciones, EstadoComplices, EstadoPadrinos
 from .estado_naturaleza import EstadoNaturaleza
 from .estado_prestigio import EstadoPrestigio
+from .estado_grada import EstadoGrada
 from .estado_asociacion import EstadoAsociacion
 from .estado_almacenes import EstadoAlmacenes
 from .estado_policia_equipo import EstadoPoliciaEquipo
@@ -78,6 +79,7 @@ class Jugador:
         self.familia_prota = EstadoFamiliaProta()     # tu madre, tus hermanos y tus primos (familia_prota.py, issue 141)
         self.alquiler = EstadoAlquiler()              # lo que tienes alquilado (alquileres.py, issue 141)
         self.metas = EstadoMetas()                    # metas de vida y resúmenes (metas.py, issue 141)
+        self.grada = EstadoGrada()                    # la vuvuzela y el veto del estadio (grada.py)
         self.deportes = EstadoDeportes()              # fútbol, surf y tu caballo (deportes.py, issue 141)
         self.oficios_jugados = EstadoOficiosJugados()   # las jornadas de cada oficio que se juega (oficios_jugados.py, issue 141)
         self.carnes = EstadoCarnes()                  # el carné de moto, el de coche y la licencia de armas (carnes.py, issue 141)

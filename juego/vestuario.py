@@ -15,6 +15,7 @@ from .i18n import tr
 import random
 
 from .ajustes import Ajustes
+from . import grada
 
 _ESTILOS = [tr("calle=de calle"), tr("deporte=deportivo"), tr("elegante=elegante"), tr("trabajo=de trabajo"), tr("fiesta=de fiesta"),
             tr("playa=de playa"), tr("abrigo=abrigado"), tr("tactica=táctico")]
@@ -221,13 +222,22 @@ def menu_tienda(p, l, Menu, Opcion, menu_lugar):
     def lista(cosas, tipo):
         def abrir():
             def ops():
-                return [Opcion(lambda c=c: texto(c, tipo), comprar(c, tipo, lambda: m.refrescar(False)), ayuda=ayuda(c, tipo)) for c in cosas] + [
-                    Opcion(lambda: p.aspecto_txt(), ayuda=tr("Cómo vas vestido ahora mismo."))]
+                return [Opcion(lambda c=c, t=tipo or c["_tipo"]: texto(c, t), comprar(c, tipo or c["_tipo"], lambda: m.refrescar(False)), ayuda=ayuda(c, tipo or c["_tipo"]))
+                        for c in cosas] + [Opcion(lambda: p.aspecto_txt(), ayuda=tr("Cómo vas vestido ahora mismo."))]
             m = menu_lugar(p, l, ops)
         return abrir
 
-    prendas = _datos(p, "prendas")
+    # Lo que se vende aquí (el campo «tiendas» de los datos; sin él, en todas). La ropa del Atlético va en su apartado, con su opción.
+    def aqui(seccion):
+        return [x for x in _datos(p, seccion) if grada.en_tienda(x, l) and not grada.es_de_aficion(x)]
+    del_equipo = [dict(x, _tipo=t) for s_, t in (("prendas", "prenda"), ("complementos", "complemento"))
+                  for x in _datos(p, s_) if grada.es_de_aficion(x) and grada.en_tienda(x, l)] if grada.aficion(p) else []
+    prendas = aqui("prendas")
     ops = []
+    if del_equipo:
+        ops.append(Opcion(tr("Lo del {equipo}: {n}").format(equipo=grada.estadio.nombre_propio(), n=len(del_equipo)), lista(del_equipo, None),
+                          ayuda=tr("La camiseta, la bufanda y la gorra del equipo de la ciudad. Puestas, en el estadio te hacen sitio en la grada, tu apoyo cuenta algo más, "
+                                   "y por la calle alguien te lo dirá de vez en cuando.")))
     for e, nombre in ESTILOS.items():
         de_este = [x for x in prendas if x.get("estilo", "calle") == e]
         if de_este:
@@ -237,10 +247,10 @@ def menu_tienda(p, l, Menu, Opcion, menu_lugar):
     if sueltas:
         ops.append(Opcion(tr('Otra ropa: {len}').format(len=(len(sueltas))), lista(sueltas, "prenda"),
                           ayuda=tr("Prendas sin un estilo concreto, con su precio. Lo que ya es tuyo te lo pones gratis.")))
-    cal = _datos(p, "calzado")
+    cal = aqui("calzado")
     if cal:
         ops.append(Opcion(tr('Calzado: {len} pares').format(len=(len(cal))), lista(cal, "calzado"), ayuda=tr("Zapatillas, botas, zapatos de vestir, tacones, sandalias... Si va con el estilo de la ropa, vas conjuntado.")))
-    com = _datos(p, "complementos")
+    com = aqui("complementos")
     if com:
         ops.append(Opcion(tr('Complementos: {len}').format(len=(len(com))), lista(com, "complemento"), ayuda=tr("Gafas, cadenas, anillos, relojes, gorras, bolsos, cinturones, pulseras, bufandas, corbatas, perfumes... Uno de cada clase.")))
     ops.append(Opcion(tr("Quitarte todos los complementos"), lambda: (j.accesorios.clear(), app.decir(tr("Te quitas todos los complementos y los guardas en casa."), True)),

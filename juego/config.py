@@ -495,6 +495,10 @@ POR_DEFECTO = {
     "astillero": True,             # el astillero (1.8.3): mejoras para tu barco en las náuticas (astillero.py)
     "espectaculos": True,          # teatro y conciertos (1.8.3): cartelera, funciones vividas y planes de Vida social (espectaculos.py)
     "vida_estadio": True,          # el estadio y el Atlético Bravo (1.8.1): partidos vividos, apuestas y una temporada con ascensos (estadio.py)
+    "estadio_lados": True,         # la grada suena distinto con el Atlético y con el rival (grada.py)
+    "estadio_aficion": True,       # la camiseta, la bufanda y la gorra del Atlético en las tiendas de ropa, y que se note (grada.py)
+    "estadio_vuvuzela": "normal",  # la vuvuzela en la grada: normal | tolerante | estricta | no (grada.py)
+    "estadio_broncas": "normales", # lanzar cosas al campo y los altercados en la grada: normales | leves | duras | no (grada.py)
     "vida_universidad": True,      # la universidad (1.8.1): carreras, clases, exámenes y títulos que abren mejores trabajos (universidad.py)
     "vida_biblioteca": True,       # la biblioteca (1.8.1): audiolibros, libros para aprender y préstamos (biblioteca.py)
     "vida_museos": True,           # los museos y el cementerio (1.8.1): audioguía, planetario, citas, el oficio de conservador y la tumba del padre con sus recuerdos
@@ -771,6 +775,8 @@ OPCIONES = {
     "pareja_se_entera": ["realista", "al_momento", "dificil"],
     "noche_casa_pareja": ["nunca", "riesgo"],
     "cafeina": ["normal", "suave", "fuerte", "apagado"],
+    "estadio_vuvuzela": ["normal", "tolerante", "estricta", "no"],
+    "estadio_broncas": ["normales", "leves", "duras", "no"],
     "venta_casas": ["normal", "barata", "cara", "no"],
     "inquilinos_trato": ["normal", "tranquilo", "animado", "apagado"],
     "mando_nombres": ["auto", "xbox", "ps", "nintendo", "posicion"],
