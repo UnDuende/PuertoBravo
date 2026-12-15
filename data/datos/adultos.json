@@ -37,7 +37,7 @@
      "suenos": ["casa_reformada", "moto_propia"], "orgullo": 70,
      "vivienda": "padres", "normas": ["policia"],
      "despedida": "Sole se aparta el pelo de la nuca para que quepa tu brazo. «Ven, que al taller ya voy yo sola.» Acomoda la cabeza en el hueco y por fin deja descansar los hombros."},
-    {"id": "ruben", "temperamento": "apasionado", "complice": "prudente", "encanta": ["dar_control", "rol_medico"], "curiosidad": ["masaje", "esposas"], "no_quiere": ["pies"], "ritmo": "intenso", "genero": "h", "estilo": "elegante", "nombre": "Rubén", "apellido": "Olmedo", "edad": 33, "lugar": "restaurante", "gustos": ["cena", "museo", "teatro"], "regalo": "vino",
+    {"id": "ruben", "temperamento": "apasionado", "complice": "prudente", "encanta": ["dar_control", "rol_medico"], "curiosidad": ["masaje", "esposas"], "no_quiere": ["pies"], "ritmo": "intenso", "genero": "h", "estilo": "elegante", "nombre": "Rubén", "apellido": "Saavedra", "edad": 33, "lugar": "restaurante", "gustos": ["cena", "museo", "teatro"], "regalo": "vino",
      "desc": "Jefe de cocina del Restaurante Sibarita. Perfeccionista, canta mientras emplata y prueba todo dos veces. Habla de salsas como otros hablan de amores.",
      "fisico": "Un hombre alto y delgado, con el pelo negro, ondulado y peinado hacia atrás. Tiene los ojos negros, un bigote bien cuidado, la cara alargada y unas manos finas, con alguna quemadura pequeña de la cocina.",
      "suenos": ["restaurante", "viaje_japon"], "orgullo": 45,

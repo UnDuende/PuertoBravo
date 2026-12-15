@@ -13,6 +13,7 @@
 import math
 
 from .i18n import tr
+from . import foro_183c, mochila
 
 
 def es_botin(o):
@@ -26,7 +27,6 @@ def puede_guardar(p, o):
     if o.tipo == "dinero":
         return True
     if o.tipo == "valor":
-        from . import mochila
         cosa = mochila.CATALOGO.get(getattr(o, "item", ""))
         return bool(cosa and cosa["peso"] <= p.moc_libre())
     a = p.armas_d.get(getattr(o, "arma", ""))
@@ -157,7 +157,6 @@ def _texto_cosa(p, o):
     if o.tipo == "dinero":
         return tr("una cartera con {n} euros").format(n=int(o.valor))
     if o.tipo == "valor":
-        from . import mochila
         cosa = mochila.CATALOGO.get(o.item, {"nombre": o.nombre})
         return cosa["nombre"]
     a = p.armas_d.get(getattr(o, "arma", ""), {"nombre": o.nombre})
@@ -196,7 +195,6 @@ def recoger_objeto(p, actor, o):
         p.objetos.remove(o)
     o.recogido = True
     p.son("recoger", cat="interfaz", vol=0.5)
-    from . import foro_183c
     if es_mascota(actor):
         p.decir(foro_183c.AJ.frase("frases_mascota_botin_coge", nombre=_nombre(actor), cosa=cosa))
     else:
@@ -208,7 +206,6 @@ def paso_aliado(p, a, dt):
     """Un paso de un aliado que va a por el botín en el suelo. Devuelve True si está ocupado con eso (no te sigue)."""
     if not getattr(p, "orden_recoge_botin", False) or not _disponible(p, a):
         return False
-    from . import foro_183c
     o = buscar(p, a, foro_183c.AJ("botin_radio"))
     if o is None:
         return False
@@ -243,7 +240,6 @@ def paso_acompanante(p, dt):
     a = getattr(p, "acompanante", None)
     if not a or not getattr(p, "orden_recoge_botin", False) or not _disponible(p, a):
         return False
-    from . import foro_183c
     o = buscar(p, a, foro_183c.AJ("botin_radio"))
     if o is None:
         return False
@@ -266,7 +262,6 @@ def paso_mascota(p, actor, dt):
     """Un paso de cualquier mascota que va a por lo del suelo. Devuelve True si está ocupado con eso (no te sigue)."""
     if not getattr(p, "orden_mascotas_botin", False) or not es_mascota(actor) or not _disponible(p, actor):
         return False
-    from . import foro_183c
     o = buscar(p, actor, foro_183c.AJ("mascotas_botin_radio"))
     if o is None:
         return False
@@ -281,7 +276,6 @@ def alternar_tuyos(p, activo=None):
     """La orden a tu banda, tus guardaespaldas y tu pareja o acompañante: recoger el botín o dejar de hacerlo."""
     nuevo = (not getattr(p, "orden_recoge_botin", False)) if activo is None else bool(activo)
     p.orden_recoge_botin = nuevo
-    from . import foro_183c
     lista = foro_183c.aliados_contigo(p)
     if lista:
         nombre = _nombre(lista[0])
@@ -300,7 +294,6 @@ def alternar_mascotas(p, activo=None):
     """La orden a tus mascotas: traer lo que haya en el suelo o dejar de hacerlo. Devuelve el estado nuevo."""
     nuevo = (not getattr(p, "orden_mascotas_botin", False)) if activo is None else bool(activo)
     p.orden_mascotas_botin = nuevo
-    from . import foro_183c
     mascota = next((q for q in p.personas if es_mascota(q) and not getattr(q, "muerto", False)), None)
     if mascota is not None:
         nombre = _nombre(mascota)

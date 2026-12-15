@@ -299,6 +299,10 @@ def html_teclas(nivel=3):
     if escena:
         partes.append(f"<{h}>" + tr("En un partido del estadio, una clase o un examen de la universidad y un audiolibro de la biblioteca") + f"</{h}>")
         partes.append(_lista(escena))
+    grada = getattr(ayuda, "TECLAS_GRADA", None)
+    if grada:
+        partes.append(f"<{h}>" + tr("En un partido, desde la grada del Estadio Municipal: las mismas teclas y, además") + f"</{h}>")
+        partes.append(_lista(grada[len(escena or []):]))
     faena = getattr(ayuda, "TECLAS_FAENA", None)
     if faena:
         partes.append(f"<{h}>" + tr("En los trabajos de la mina, el campo y el ferry") + f"</{h}>")

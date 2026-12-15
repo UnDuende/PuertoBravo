@@ -23,6 +23,7 @@ bomberos que acuden a los incendios, la manguera del camión de bomberos y la gr
 Los números, las frases, las clases de masa y las lesiones están en data/datos/vehiculos_calle.json, que un mod cambia.
 """
 from .i18n import tr
+from . import epocas, mochila
 import math
 import random
 
@@ -1146,7 +1147,6 @@ class VehiculosCalle:
             self.objetos.append(o)
             nombres.append(tr("una cartera con {n} euros").format(n=o.valor))
         if not getattr(self, "en_servidor", False) and p.tipo != "policia" and random.random() * 100 < AJ("botin_objeto_pct") * factor:
-            from . import epocas, mochila
             cosa = mochila.de("caido", epocas.actual(self))
             if cosa is not None:
                 ox, oy = self.mundo.punto_libre(x + random.uniform(-1.2, 1.2), y + random.uniform(-1.2, 1.2))

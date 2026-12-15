@@ -7,6 +7,7 @@
 - Interior de las casas: en una casa tuya puedes recorrer las habitaciones y hacer en cada una lo suyo.
 """
 from .i18n import tr
+from . import botin_companeros
 from .formato import euros
 from . import coaliciones, robo_vehiculos
 from . import vehiculos_electricos
@@ -1258,7 +1259,6 @@ def paso_acompanante(p, dt):
     if j.veh:
         a["x"], a["y"] = x, y
     else:
-        from . import botin_companeros
         if not botin_companeros.paso_acompanante(p, dt) and d > 3.0:
             paso = min(d - 2.5, (6.5 if d > 12 else 4.0) * dt)
             a["x"] += (x - a["x"]) / d * paso
