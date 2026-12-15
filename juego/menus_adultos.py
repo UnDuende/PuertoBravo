@@ -3,6 +3,7 @@ from .i18n import tr
 import random
 
 from . import aspecto_gente
+from . import encuentros
 from .adultos import FASES
 from .menus import Dialogo, Menu, Opcion
 
@@ -47,7 +48,6 @@ def vida_social(p, directo=None):
     def ficha(pers):
         pid = pers["id"]
         nuevo = pid not in j.relaciones
-        from . import encuentros
 
         def en_persona():
             return encuentros.cara_a_cara(p, pers)
@@ -548,22 +548,109 @@ def vida_social(p, directo=None):
         app.abrir(mo)
 
     m_social = None
+    filtro = {"mapa": p.mundo.id, "barrio": None}
+
+    def zona_de(pers):
+        """El lugar de la persona, su localidad y su barrio, o None si el lugar ya no existe."""
+        l = p.lug(pers.get("lugar"))
+        m = p.mapas.get(getattr(l, "mapa", None)) if l is not None else None
+        if m is None:
+            return None
+        barras = getattr(m, "barrios", None) or []
+        b = m.barrio(l.x, l.y) if barras else None
+        return l, m, (b or {}).get("id")
+
+    def zona_txt(m, barrio_id=None):
+        if barrio_id:
+            b = next((x for x in (getattr(m, "barrios", None) or []) if x["id"] == barrio_id), None)
+            if b is not None:
+                return tr("{ciudad}, {barrio}").format(ciudad=m.nombre, barrio=b["nombre"])
+        if m.id == p.mundo.id:
+            return tr("Aquí, en {ciudad}").format(ciudad=m.nombre)
+        return m.nombre
+
+    def por_conocer(pers):
+        """Alguien con quien aún no tienes relación y a quien la lista puede ofrecerte."""
+        return pers["id"] not in j.relaciones and pers["id"] not in j.ocultos_social and te_atrae(p, pers)
+
+    def cuenta(mid, barrio_id=None):
+        n = 0
+        for pers in p.dato_adulto("personas"):
+            z = zona_de(pers)
+            if z is None or z[1].id != mid:
+                continue
+            if barrio_id and z[2] != barrio_id:
+                continue
+            if not por_conocer(pers) or not encuentros.sale_en_vida_social(p, pers["id"]):
+                continue
+            n += 1
+        return n
+
+    def mapas_con_gente():
+        return [m for m in p.mapas.values() if m.tipo != "mar" and cuenta(m.id)]
+
+    def aplicar(mid, barrio_id=None, menus=()):
+        filtro["mapa"], filtro["barrio"] = mid, barrio_id
+        for menu in menus:
+            if menu in app.pila:
+                app.cerrar(menu)
+        if m_social in app.pila:
+            m_social.refrescar(False)
+
+    def abrir_barrios(m, mz):
+        barras = [(b, cuenta(m.id, b["id"])) for b in (getattr(m, "barrios", None) or [])]
+        barras = [(b, n) for b, n in barras if n]
+        if len(barras) <= 1:
+            aplicar(m.id, None, (mz,))
+            return
+
+        def opciones_barrios():
+            lista = [Opcion(tr("Toda la ciudad: {n} por conocer").format(n=cuenta(m.id)),
+                            lambda: aplicar(m.id, None, (mz, mb)),
+                            ayuda=tr("Gente nueva de cualquier barrio de {ciudad}.").format(ciudad=m.nombre))]
+            for b, n in barras:
+                lista.append(Opcion(tr("{barrio}: {n} por conocer").format(barrio=b["nombre"], n=n),
+                                    (lambda b=b: aplicar(m.id, b["id"], (mz, mb))),
+                                    ayuda=tr("Gente nueva de {barrio}, en {ciudad}.").format(barrio=b["nombre"], ciudad=m.nombre)))
+            return lista
+        mb = Menu(app, tr("{ciudad}: elige el barrio").format(ciudad=m.nombre), opciones_barrios)
+        app.abrir(mb)
+
+    def elegir_zona():
+        def opciones_ciudades():
+            lista = [Opcion(tr("Aquí, donde estás: {ciudad}").format(ciudad=p.mundo.nombre),
+                            lambda: aplicar(p.mundo.id, None, (mz,)),
+                            ayuda=tr("La gente nueva que hay ahora mismo en tu localidad."))]
+            for m in mapas_con_gente():
+                if m.id == p.mundo.id:
+                    continue
+                lista.append(Opcion(tr("{ciudad}: {n} por conocer").format(ciudad=m.nombre, n=cuenta(m.id)),
+                                    (lambda m=m: abrir_barrios(m, mz)),
+                                    ayuda=tr("Mira quién hay por conocer en {ciudad}. Si tiene varios barrios, podrás elegir uno.").format(ciudad=m.nombre)))
+            return lista
+        mz = Menu(app, tr("¿Dónde buscas?"), opciones_ciudades)
+        app.abrir(mz)
 
     def ops():
         lista = []
         ocultas = 0
+        m_actual = p.mapas.get(filtro["mapa"]) or p.mundo
+        lista.append(Opcion(lambda: tr("Ciudad y barrio: {zona}").format(zona=zona_txt(m_actual, filtro["barrio"])), elegir_zona,
+                            ayuda=tr("La lista muestra a quien aún no conoces en esta zona. Intro cambia de ciudad o de barrio; tus contactos siguen siempre en el móvil.")))
         for pers in p.dato_adulto("personas"):
-            l = p.lug(pers["lugar"])
-            if l is None:
+            z = zona_de(pers)
+            if z is None:
                 continue
+            l, m, barrio_id = z
             if pers["id"] in j.ocultos_social:
                 ocultas += 1
                 continue
             r = j.relaciones.get(pers["id"])
-            from . import encuentros
             if r is None and not te_atrae(p, pers):              # a quien no conoces y no te atrae no se te ofrece como relación
                 continue
             if not encuentros.sale_en_vida_social(p, pers["id"]):      # con En Vida social, solo quien me atrae, tampoco a quien ya conoces
+                continue
+            if r is None and (m.id != filtro["mapa"] or (filtro["barrio"] and filtro["barrio"] != barrio_id)):
                 continue
             if r is None:
                 if aqui is not None and aqui.id == pers["lugar"]:
@@ -574,16 +661,16 @@ def vida_social(p, directo=None):
                                         ayuda=tr("Abre lo que sabes de esa persona. Para conoceros, ve a ese lugar y preséntate desde este menú.")))
             else:
                 marca = tr(", tu pareja") if j.pareja == pers["id"] else tr(", ex") if r["estado"] == "ex" else ""
-                lista.append(Opcion(f"{pers['nombre']}{marca}: {p.afinidad_txt(r)}", (lambda pers=pers: ficha(pers)),
+                sitio = tr(", en {ciudad}").format(ciudad=m.nombre) if m.id != filtro["mapa"] else ""
+                lista.append(Opcion(f"{pers['nombre']}{marca}: {p.afinidad_txt(r)}{sitio}", (lambda pers=pers: ficha(pers)),
                                     ayuda=tr("Abre su ficha: cómo va lo vuestro y lo que podéis hacer, en persona o por teléfono.")))
-                from . import encuentros
                 plan = encuentros.invitacion_valida(p, r)       # te ha invitado a salir y no has contestado (1.7.7)
                 detalle = encuentros.texto_invitacion(p, plan) if plan else ""
                 if detalle and not p.en_servidor:
                     lista.append(Opcion(tr("Invitación de {n}").format(n=pers["nombre"]) + ": " + detalle,
                                         (lambda pers=pers: encuentros.atender_invitacion(p, pers)),
                                         ayuda=tr("Intro para contestar: aceptar el plan o decirle que mejor otro día.")))
-        from . import encuentros, menus_familia
+        from . import menus_familia
         lista += menus_familia.opcion_social(p)                  # tu familia (familia.py, 1.8.3)
         if encuentros.quedadas(p):
             lista.append(Opcion(tr('Tus quedadas: {len}').format(len=(len(encuentros.quedadas(p)))), lambda: encuentros.menu_quedadas(p),
@@ -600,7 +687,8 @@ def vida_social(p, directo=None):
         if pers is not None:
             ficha(pers)
         return
-    m_social = Menu(app, tr("Vida social") if p.modo_adulto() else tr("Vida sentimental"), ops, intro=tr("Aquí están las personas con las que puedes tener una relación"))
+    m_social = Menu(app, tr("Vida social") if p.modo_adulto() else tr("Vida sentimental"), ops,
+                    intro=tr("Aquí están las personas con las que puedes tener una relación"))
     m_social.es_vida_social = True
     app.abrir(m_social)
 
