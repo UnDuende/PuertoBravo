@@ -66,6 +66,8 @@ AJ = Ajustes("vida_estadio", {
                              tr("Minuto {minuto}. Mano a mano del {rival}... ¡y para nuestro portero! La grada lo corea.")],
     "frases_tarjeta": [tr("Minuto {minuto}. Entrada dura en el centro del campo. Silbato y tarjeta amarilla. La grada pita al árbitro."),
                        tr("Minuto {minuto}. {arbitro} saca la amarilla tras una protesta. Desde la grada le dicen de todo, con cariño.")],
+    "frases_tarjeta_rival": [tr("Minuto {minuto}. Entrada por detrás de un jugador del {rival}. {arbitro} saca la amarilla y la grada lo jalea: «¡Fuera, fuera!»."),
+                             tr("Minuto {minuto}. Tarjeta para el {rival} por perder tiempo. Aplausos irónicos en todo el Municipal.")],
     "frases_relleno": [tr("El balón no sale del centro del campo. Un vendedor sube por las gradas: «¡Pipas, agua, cervezas!»."),
                        tr("El Atlético mueve el balón con paciencia. Detrás de ti, un señor da instrucciones al entrenador como si le oyera."),
                        tr("La peña del fondo canta sin parar, con el bombo y una trompeta desafinada."),

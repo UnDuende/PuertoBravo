@@ -348,6 +348,11 @@ TECLAS_ESCENA = [
     ("F1", tr("estas teclas")),
     (tr("Escape"), tr("salir antes de que acabe. En un momento de elegir, Escape es no hacer nada y todo sigue")),
 ]
+# En un partido desde la grada del Estadio Municipal (menus_grada.py): las de la escena y, además, las de la grada.
+TECLAS_GRADA = TECLAS_ESCENA + [
+    ("V", tr("tocar la vuvuzela, si la has comprado en la puerta del estadio")),
+    ("G", tr("el menú de la grada: tocar la vuvuzela, lanzar algo al campo o montar un altercado")),
+]
 # Las teclas de los trabajos de la mina, el campo y el ferry (issue 68, faenas.py), y de la travesía en el ferry. Dentro, F1
 # dice las de ese trabajo.
 TECLAS_FAENA = [

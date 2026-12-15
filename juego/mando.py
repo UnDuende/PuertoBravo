@@ -220,6 +220,8 @@ PANTALLA = {"a": K.K_RETURN, "b": K.K_ESCAPE, "start": K.K_ESCAPE, "x": K.K_TAB,
 # Pantallas con teclas propias (1.8.4): las de siempre y, en los botones que allí quedan libres, las suyas.
 # Las faenas de la mina, el campo y el ferry (faenas.py): R descansa, H la bocina, A la megafonía, W cómo vas.
 FAENA = dict(PANTALLA, lt=K.K_r, lb=K.K_h, rb=K.K_a, r3=K.K_w)
+# Un partido desde la grada del estadio (menus_grada.py): la V toca la vuvuzela y la G abre el menú de la grada.
+GRADA = dict(PANTALLA, lt=K.K_v, rb=K.K_g)
 # Una casa, un local o una tienda por dentro (sistemas.py): el móvil, el estado, la hora, el cuerpo y el portátil.
 INTERIOR = dict(PANTALLA, lt=K.K_m, lb=K.K_v, rb=K.K_t, l3=(K.K_v, S), r3=(K.K_m, S))
 # La lista de lugares (menus_juego.py): F2, el horario del sitio elegido.

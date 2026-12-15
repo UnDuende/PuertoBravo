@@ -1467,6 +1467,32 @@ r("motor_autobus_electrico", [sfx("tram", dur=2.9, speed=0.3, seed=303, gain=0.6
 r("carga_electrica", [sfx("switch", state="on", seed=305), sfx("click", tone=2300, at=0.045), sfx("beep", freq=1320, dur=0.1, at=0.25, gain=0.5),
                       sfx("beep", freq=1760, dur=0.1, at=0.37, gain=0.5), sfx("forcefield", dur=1.0, seed=306, at=0.5, gain=0.4, fx=[lp(2500), fade(0.25, 0.3)])], dur=1.5)
 
+# ================================================================== la grada del estadio: cada lado, la vuvuzela y las broncas
+# El fallo del Atlético es un «uuuh» de coro que cae (lo malo baja); el del rival, la grada que suelta el aire y pita; el gol
+# del rival, un murmullo apagado con los visitantes lejos (muf); la tarjeta al rival, «fue-ra» con palmas.
+r("estadio_ocasion_propia", [sfx("crowd", mood="cheer", size=1.0, dur=1.0, lang="es", seed=281, gain=0.5, fx=[fade(0.3, 0.3)]),
+                             seq("choir", "E4:0.5 C4:0.6 A3:1.0", vel=0.6, vowel="u", gain=0.8, fx=[fade(0.2, 0.5)]),
+                             drum("clap", at=1.9, gain=0.35), drum("clap", at=2.05, gain=0.35), drum("clap", at=2.2, gain=0.35)], fx=[rev(0.3, 0.9)], dur=2.6)
+r("estadio_ocasion_rival", [sfx("crowd", mood="murmur", size=1.0, dur=0.6, lang="es", seed=282, gain=0.6),
+                            sfx("noise", dur=1.4, color="pink", at=0.55, gain=0.6, fx=[bp(900, 0.6), fade(0.02, 1.0)]),
+                            sfx("applause", size=0.4, dur=1.4, seed=283, at=0.9, gain=0.4)]
+  + [nota("whistle", n, 0.35, at=t, vel=0.7, gain=0.25) for n, t in (("C7", 1.0), ("A6", 1.3), ("B6", 1.6))], fx=[rev(0.3, 0.9)], dur=2.3)
+r("estadio_gol_rival", [sfx("crowd", mood="murmur", size=1.0, dur=3.0, lang="es", seed=284, gain=0.5, fx=[lp(900), fade(0.0, 0.8)]),
+                        sfx("crowd", mood="cheer", size=0.3, dur=2.6, lang="es", seed=285, at=0.4, gain=0.35, fx=[muf(0.8)])]
+  + [drum("taiko", tune=60, at=t, gain=0.25, fx=[muf(0.8)]) for t in (0.8, 1.25, 1.7, 2.15)], fx=[rev(0.3, 0.9)], dur=3.2)
+r("estadio_tarjeta_rival", [voz("fue ra", lang="es", voice="male", rate=0.8, at=0.15, gain=0.6), voz("fue ra", lang="es", voice="female", rate=0.8, at=0.17, gain=0.4),
+                            voz("fue ra", lang="es", voice="male", rate=0.8, at=1.05, gain=0.6), voz("fue ra", lang="es", voice="female", rate=0.8, at=1.07, gain=0.4),
+                            sfx("crowd", mood="cheer", size=0.8, dur=2.4, lang="es", seed=286, gain=0.25)]
+  + [drum("clap", at=0.15 + 0.3 * k, gain=0.4) for k in range(8)], fx=[rev(0.3, 0.9)], dur=2.6)
+r("vuvuzela", [nota("kazoo", "C4", 1.5, vel=1.0, gain=0.7, fx=[vib(5.5, 0.15), trem(3.0, 0.15)]), nota("trumpet", "C4", 1.5, vel=1.0, gain=0.5, mute=0.6)], dur=1.6)
+r("estadio_lanzamiento", [sfx("whoosh", dur=0.55, low=500, high=3500, direction="down", gain=0.6), sfx("hit", dur=0.2, tone=90, crunch=0.2, at=0.62, gain=0.7, fx=[lp(800)]),
+                          sfx("crowd", mood="boo", size=0.7, dur=1.6, lang="es", seed=287, at=0.75, gain=0.45)]
+  + [nota("whistle", n, 0.3, at=t, vel=0.7, gain=0.2) for n, t in (("B6", 1.0), ("C7", 1.4))], fx=[rev(0.25, 0.8)], dur=2.4)
+r("estadio_altercado", [sfx("scream", voice="male", fear=0.2, dur=0.5, vowel="e", seed=288, gain=0.6), sfx("scream", voice="male", fear=0.35, dur=0.55, vowel="a", seed=289, at=0.5, gain=0.6),
+                        sfx("scream", voice="female", fear=0.3, dur=0.45, vowel="e", seed=290, at=1.4, gain=0.45),
+                        sfx("punch", dur=0.2, at=0.55, gain=0.7), sfx("punch", dur=0.2, at=1.15, gain=0.6), sfx("hit", dur=0.25, tone=140, crunch=0.6, at=1.7, gain=0.5),
+                        sfx("crowd", mood="murmur", size=0.8, dur=2.6, lang="es", seed=291, gain=0.35)], fx=[rev(0.25, 0.8)], dur=2.8)
+
 # ================================================================== colas recortadas
 # El eco y la reverberación alargan algunos sonidos mucho más que el original del juego: se cortan donde la cola baja
 # de este nivel (dB), para que duren lo que deben y no se pisen al repetirse.

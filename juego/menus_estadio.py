@@ -9,7 +9,7 @@ un servidor que lleva la liga, el resultado lo da el servidor al empezar el part
 from .i18n import tr
 import random
 
-from . import estadio as E
+from . import estadio as E, grada as G, menus_grada as MG
 from .ciudad_viva import Escena
 from .estadio import AJ, euros, cuota_txt, puesto_txt, hora_txt
 from .menus import Menu, Opcion
@@ -65,7 +65,7 @@ def partido(p, l, k, a, b, compania=None, radio=False, cita=None, tele=False):
         if clave not in st["vistos"]:
             st["vistos"].append(clave)
             if not radio:
-                st["apoyo"] = float(st.get("apoyo", 0.0)) + 1.0          # la grada cuenta: el equipo será algo más fuerte la temporada que viene
+                st["apoyo"] = float(st.get("apoyo", 0.0)) + 1.0 + G.apoyo_extra(p)      # la grada cuenta, y más con los colores del equipo
                 p.est_sv_visto(k)                                        # en un servidor, la grada de todos
         mp, mr = marcador["p"], marcador["r"]
         if p.est_una_vez("animo_partido"):
@@ -94,7 +94,7 @@ def partido(p, l, k, a, b, compania=None, radio=False, cita=None, tele=False):
 
     def antes():
         p.pasar_horas(AJ("partido_horas") * max(0.1, c.hechos / max(1, c.total)))
-    c = Escena(p, titulo, al_acabar=fin)
+    c = Escena(p, titulo, al_acabar=fin) if radio or tele else MG.Grada(p, titulo, compania, rival, al_acabar=fin)
     c.al_salir = lambda: (antes(), setattr(c, "final", tr("Te vas antes de que acabe. El resultado lo sabrás por la radio o en el móvil.")))
     c.bucle("estadio_publico", 0.12 if radio else 0.3)
 
@@ -112,7 +112,7 @@ def partido(p, l, k, a, b, compania=None, radio=False, cita=None, tele=False):
                 c.decir(AJ.frase("frases_cantar"))
                 if p.est_una_vez("cantar"):
                     p.cambiar_animo(2)
-            c.elegir(AJ.frase("frases_salida") + " " + tr("¿Qué haces?"), [
+            c.elegir(AJ.frase("frases_salida") + G.al_salir_equipos(p, n_comp) + " " + tr("¿Qué haces?"), [
                 (tr("Cantar con la grada"), tr("A pleno pulmón, con la bufanda al aire. Sube el ánimo."), cantar),
                 (tr("Aplaudir a los jugadores"), tr("Un aplauso para el equipo."), lambda: c.decir(tr("Aplaudes con los demás mientras los jugadores saludan."))),
                 (tr("Seguir sentad[o|a] en tu asiento"), tr("Cada uno vive el fútbol a su manera."), lambda: c.decir(tr("Te quedas sentad[o|a], mirando el césped.")))])
@@ -124,6 +124,7 @@ def partido(p, l, k, a, b, compania=None, radio=False, cita=None, tele=False):
     def evento(minuto, tipo, lado):
         def f():
             jugador = rng.choice(jugadores)
+            c.ultimo_momento = (tipo, lado)                      # para la vuvuzela: en un gol del Atlético no molesta a nadie
             if tipo == "gol" and lado == "p":
                 marcador["p"] += 1
                 c.son("estadio_gol", vol=0.4 if radio else 0.9)
@@ -137,18 +138,19 @@ def partido(p, l, k, a, b, compania=None, radio=False, cita=None, tele=False):
                     ])
             elif tipo == "gol":
                 marcador["r"] += 1
-                c.son("estadio_pitos", vol=0.3 if radio else 0.6)
+                c.son(G.sonido(p, "estadio_gol_rival", "estadio_pitos"), vol=0.3 if radio else 0.6)
                 c.decir(AJ.frase("frases_gol_rival", minuto=minuto, rival=rival) + " " + marcador_txt() + ".")
                 comp("frases_comp_rival")
             elif tipo == "ocasion":
                 if rng.random() < 0.3:
                     c.son("balon_poste", vol=0.6)
-                c.son("estadio_ocasion", vol=0.4 if radio else 0.8)
+                c.son(G.sonido(p, "estadio_ocasion_propia" if lado == "p" else "estadio_ocasion_rival", "estadio_ocasion"), vol=0.4 if radio else 0.8)
                 c.decir(AJ.frase("frases_ocasion_propia" if lado == "p" else "frases_ocasion_rival", minuto=minuto, jugador=jugador, rival=rival))
             elif tipo == "tarjeta":
+                a_quien = "" if radio else MG.lado_tarjeta(p, rng)     # en la grada: al rival lo jalea; al Atlético, pita al árbitro
                 c.son("silbato_arbitro", vol=0.6)
-                c.son("estadio_pitos", vol=0.3 if radio else 0.5)
-                c.decir(AJ.frase("frases_tarjeta", minuto=minuto, arbitro=arbitro))
+                c.son(G.sonido(p, "estadio_tarjeta_rival", "estadio_pitos") if a_quien == "r" else "estadio_pitos", vol=0.3 if radio else 0.5)
+                c.decir(AJ.frase("frases_tarjeta_rival" if a_quien == "r" else "frases_tarjeta", minuto=minuto, arbitro=arbitro, rival=rival))
             else:
                 c.son("estadio_canticos", vol=0.25 if radio else 0.5)
                 c.decir(AJ.frase("frases_relleno"))
@@ -215,6 +217,8 @@ def _candidatos(p):
 def entrar_al_partido(p, l, k, a, b, previo=None):
     """La taquilla: con quién vas, pagar las entradas y, si es pronto, esperar en la grada."""
     app = p.app
+    if MG.vetado(p):
+        return None
     precio = 0 if p.est_gratis() else int(p.est_liga()["precio"])
 
     def ir(cand):
@@ -272,6 +276,8 @@ def cita(p, pers, act, lugar=None, al_confirmar=None):
     if hoy is None:
         app.son("error")
         app.decir(p.est_sin_partido_txt(), True)
+        return True
+    if MG.vetado(p):
         return True
     k, a, b = hoy
     from .iglesias import hora_dicha
@@ -335,6 +341,9 @@ def menu_lugar(p, l):
             visto = f"{st['temporada']}:{k}" in st["vistos"]
             if visto:
                 ops.insert(0, Opcion(tr("Ya has visto el partido de hoy"), ayuda=tr("El resultado está en la clasificación.")))
+            elif G.vetado(p) is not None:
+                ops.insert(0, Opcion(tr("Tienes prohibida la entrada al estadio hasta el día {dia}").format(dia=G.vetado(p)),
+                                     ayuda=tr("Te echaron por una bronca en la grada. Mientras tanto, el partido se oye por la radio o se sigue en el móvil.")))
             else:
                 precio = 0 if p.est_gratis() else int(p.est_liga()["precio"])
                 txt = tr("Comprar entrada y ver el partido: {partido}, a las {hora}. {euros} la entrada").format(partido=p.est_partido_txt(k, a, b), hora=hora_txt(p.est_minuto()), euros=euros(precio)) \
@@ -362,7 +371,8 @@ def menu_lugar(p, l):
         ops.append(Opcion(tr("Los partidos del Atlético: resultados y calendario"), lambda: menu_calendario(p),
                           ayuda=tr("Cada jornada, con el resultado si ya se ha jugado o el día y la hora si no.")))
         ops += opciones_apostar(p)
-        ops.append(Opcion(tr("Hablar con los aficionados"), lambda: app.decir(AJ.frase("frases_aficion"), True), ayuda=tr("Lo que se dice en la grada del equipo.")))
+        ops += MG.opciones_estadio(p, lambda: m.refrescar(False))
+        ops.append(Opcion(tr("Hablar con los aficionados"), lambda: app.decir(AJ.frase("frases_aficion") + G.charla(p), True), ayuda=tr("Lo que se dice en la grada del equipo.")))
         if st["historial"]:
             ops.append(Opcion(tr("La historia reciente del club"), lambda: menu_historial(p), ayuda=tr("Cómo acabó cada temporada que has vivido.")))
         return ops

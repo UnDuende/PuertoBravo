@@ -144,6 +144,8 @@ def otras_pantallas():
          f(ayuda.TECLAS_CEREMONIA)),
         (tr("En un partido, una clase, un examen o un audiolibro"), tr("El fútbol en el estadio o por la radio, las clases y los exámenes de la universidad y los libros de la biblioteca. Dentro, F1 dice estas teclas."),
          f(ayuda.TECLAS_ESCENA)),
+        (tr("En un partido desde la grada del estadio"), tr("Además de las de un partido: la vuvuzela y el menú de la grada. Con el mando, {lt} toca la vuvuzela y {rb} abre el menú de la grada.").format(lt=mando_.boton_txt("lt"), rb=mando_.boton_txt("rb")),
+         f(ayuda.TECLAS_GRADA[len(ayuda.TECLAS_ESCENA):])),
         (tr("En la mina, el campo y el ferry"), tr("Los turnos de la mina, las faenas del campo y los trabajos del ferry. Dentro, F1 dice las teclas de cada uno."), f(ayuda.TECLAS_FAENA)),
         (tr("En un turno en el taller"), tr("El oficio de mecánico, tu propio taller, las mejoras que montas tú y las restauraciones. Dentro, F1 dice estas teclas."), f(ayuda.TECLAS_TALLER)),
     ]

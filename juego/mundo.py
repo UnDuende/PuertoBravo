@@ -106,7 +106,7 @@ SECCIONES_VEHICULOS_CALLE = ("vehiculos_calle", "masas_vehiculo", "lesiones")
 SECCIONES_IGLESIAS = ("vida_iglesia", "iglesias", "sermones", "pecados", "penitencias", "congregaciones")
 # El estadio, la universidad y la biblioteca (estadio_universidad.json, estadio.py, universidad.py y biblioteca.py, 1.8.1): los
 # números y las frases de cada uno, las ligas del Atlético Bravo, las carreras y los libros
-SECCIONES_ESTADIO = ("vida_estadio", "ligas", "vida_universidad", "carreras_universidad", "vida_biblioteca", "libros_biblioteca")
+SECCIONES_ESTADIO = ("vida_estadio", "grada_estadio", "ligas", "vida_universidad", "carreras_universidad", "vida_biblioteca", "libros_biblioteca")
 # Los trabajos de los que el mundo ya habla (trabajos_mundo.json, trabajos_mundo.py, issue 68): los números y las frases, las
 # minas, las cooperativas del campo, sus faenas, lo que se siembra en la parcela y las líneas del ferry
 SECCIONES_TRABAJOS_MUNDO = ("trabajos_mundo", "minas", "campos", "faenas_campo", "cultivos", "lineas_ferry")
@@ -1125,7 +1125,7 @@ def configurar_modulos(d):
     from . import banda_heridos, ninera, ropa_hijos, carretera, carretera_a_pie, parque_rampas, suenos_noche, voluntad, tiempo_real, coche_funebre, sepulturero, carpinteria_ataudes, funeraria_propia, marli, vida_civica, estilos, produccion_legal, adicciones_pareja, pareja_complice, conocidos_mas, padrinos, naturaleza, casa_encargo      # noqa: F401  (apuntan sus ajustes al cargarse; vida_civica, los de emergencias, juicios_orales e informante)
     from . import clientela, negocios_mas, tragaperras, banda_negocios, banda_viva, banda_tareas, banda_romance, banda_chofer, salud, movil_vivo, fiestas_mas, carnes, oficios_jugados, deportes, metas, alquileres, familia_prota, reglas, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, ciudad_mas, vida_mas, mundo_vida, sonido_mas, historia_mas      # noqa: F401  (adultos_ciudad y cruces llegan con oficios_jugados)  (1.8.6: issues 134, 135, 139, 140 y 141)
     salud.configurar(d)                                        # las enfermedades (1.8.6, issue 141)
-    from . import prestigio_vivo, enfermedades_cronicas        # noqa: F401  (prestigio_vivo apunta sus ajustes al cargarse)
+    from . import prestigio_vivo, enfermedades_cronicas, grada        # noqa: F401  (prestigio_vivo y grada apuntan sus ajustes al cargarse)
     enfermedades_cronicas.configurar(d)                        # las enfermedades crónicas y lo que pesa cada causa
     oficios_jugados.configurar(d)                              # los oficios que se juegan (1.8.6, issue 141)
     metas.configurar(d)                                        # las metas de vida (1.8.6, issue 141)

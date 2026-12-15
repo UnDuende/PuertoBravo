@@ -497,6 +497,8 @@ ESQUEMAS = {
         c("blindaje", tr("Blindaje que da"), "entero", tr("Vacío, es ropa corriente. Con un número, al ponértela el blindaje sube hasta ese valor si llevabas menos."), minimo=0, maximo=300),
         c("estilo", tr("Estilo"), "texto", tr("El identificador de uno de los estilos de El vestuario: calle, deporte, elegante, trabajo, fiesta, playa, abrigo, tactica o uno que hayas añadido allí. "
           "La tienda agrupa la ropa por estilos. A cada persona de la vida social le gusta uno: ir así a una cita se nota. Elegante, además, ayuda a vender coches.")),
+        c("aficion", tr("Es del Atlético Bravo"), "si_no", tr("Con sí, va en el apartado del Atlético de la tienda y, puesto, se nota en el estadio y por la calle. Necesita la opción de la ropa del Atlético."), defecto=False),
+        c("tiendas", tr("Tiendas de ropa que lo venden"), "refs", tr("Sin marcar ninguna, todas."), ref="lugar"),
         c("desc", tr("Descripción"), "largo", tr("La dice F1 en la tienda."))]},
     "calzado": {"titulo": tr("Calzado de la tienda de ropa"), "resumen": lambda d: tr('{get}: {get2} euros').format(get=(d.get('nombre', '?')), get2=(d.get('precio', '?'))), "campos": [
         c("id", tr("Identificador"), req=True),
@@ -523,7 +525,10 @@ ESQUEMAS = {
         c("clase", tr("Clase"), req=True, ayuda=tr("De cada clase se lleva uno solo: gafas, cadena, anillo, reloj, gorra, pendiente, bolso, cinturón, pulsera, bufanda, corbata, perfume, piercing o la que tú inventes. "
           "Comprar otro de la misma clase sustituye al que se llevaba, y el anterior sigue siendo tuyo.")),
         c("precio", tr("Precio"), "entero", req=True, minimo=0),
-        c("animo", tr("Ánimo que da estrenarlo"), "entero", minimo=0, maximo=30)]},
+        c("animo", tr("Ánimo que da estrenarlo"), "entero", minimo=0, maximo=30),
+        c("aficion", tr("Es del Atlético Bravo"), "si_no", tr("Con sí, va en el apartado del Atlético de la tienda y, puesto, se nota en el estadio y por la calle. Necesita la opción de la ropa del Atlético."), defecto=False),
+        c("tiendas", tr("Tiendas de ropa que lo venden"), "refs", tr("Sin marcar ninguna, todas."), ref="lugar"),
+        c("desc", tr("Descripción"), "largo", tr("La dice F1 en la tienda."))]},
     "proteccion": {"titulo": tr("Protección de la armería"), "resumen": lambda d: tr('{get}: blindaje {get2}').format(get=(d.get('nombre', '?')), get2=(d.get('blindaje', '?'))), "campos": [
         c("id", tr("Identificador"), req=True),
         c("nombre", tr("Nombre"), req=True),

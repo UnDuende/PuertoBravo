@@ -2,7 +2,7 @@
 juego/estadio.py, juego/universidad.py y juego/biblioteca.py): los números y las frases de cada uno, las ligas del
 Atlético Bravo con sus equipos, las carreras con sus asignaturas y sus preguntas de examen, y los libros con sus capítulos."""
 from juego.i18n import tr
-from juego import biblioteca, estadio, universidad
+from juego import biblioteca, estadio, grada, universidad
 
 
 def c(k, e, t="texto", ayuda="", **kw):
@@ -67,7 +67,8 @@ _FR_ESTADIO = {
     "frases_megafonia": (tr("La megafonía antes del partido"), "{local}, {visitante} y {rival}"), "frases_salida": (tr("Salen los equipos"), ""),
     "frases_inicio": (tr("Empieza el partido"), "{arbitro}"), "frases_gol_propio": (tr("Gol del Atlético"), "{minuto} y {jugador}"),
     "frases_gol_rival": (tr("Gol del rival"), "{minuto} y {rival}"), "frases_ocasion_propia": (tr("Ocasión del Atlético"), "{minuto} y {jugador}"),
-    "frases_ocasion_rival": (tr("Ocasión del rival"), "{minuto} y {rival}"), "frases_tarjeta": (tr("Tarjeta"), "{minuto} y {arbitro}"),
+    "frases_ocasion_rival": (tr("Ocasión del rival"), "{minuto} y {rival}"), "frases_tarjeta": (tr("Tarjeta al Atlético, o a nadie en concreto"), "{minuto} y {arbitro}"),
+    "frases_tarjeta_rival": (tr("Tarjeta al rival"), "{minuto}, {arbitro} y {rival}"),
     "frases_relleno": (tr("Juego sin nada especial"), ""), "frases_descanso": (tr("El descanso"), "{marcador}"), "frases_segunda": (tr("La segunda parte"), ""),
     "frases_final_gana": (tr("Final: gana el Atlético"), "{marcador}"), "frases_final_empata": (tr("Final: empate"), "{marcador}"),
     "frases_final_pierde": (tr("Final: pierde el Atlético"), "{marcador}"), "frases_clasificacion": (tr("Cómo queda en la tabla"), "{puesto}, {total} y {puntos}"),
@@ -89,6 +90,56 @@ _FR_ESTADIO = {
     "frases_descenso": (tr("Baja de categoría"), "{puesto} y {liga}"), "frases_sigue": (tr("Acaba la temporada sin subir ni bajar"), "{puesto} y {liga}"),
     "frases_nueva_temporada": (tr("Empieza una temporada"), "{n}, {liga} y {dia}"), "frases_apuesta_gana": (tr("Ganas una apuesta"), "{rival} y {euros}"),
     "frases_apuesta_pierde": (tr("Pierdes una apuesta"), "{rival} y {goles}"), "frases_aficion": (tr("Lo que dicen los aficionados"), ""),
+}
+
+# ---------------------------------------------------------------------- la grada: la ropa del equipo, la vuvuzela y las broncas
+_G_AFI = tr("La ropa del equipo")
+_G_VUV = tr("La vuvuzela")
+_G_BRO = tr("Las broncas")
+_NUM_GRADA = {
+    "aficion_apoyo": (tr("Apoyo de más por cada prenda del Atlético que llevas a un partido"), _G_AFI, tr("Cada partido al que vas suma uno; esto, por prenda. Se nota la temporada siguiente."), 0, 10),
+    "aficion_animo": (tr("Ánimo que da ir con los colores, una vez al día"), _G_AFI, "", 0, 100),
+    "calle_cada_min": (tr("Minutos de juego, como poco, entre un comentario por la calle y otro"), _G_AFI, "", 1, 10000),
+    "calle_pct": (tr("Probabilidad de que te digan algo por la calle cada vez, por ciento"), _G_AFI, "", 0, 100),
+    "vuvuzela_precio": (tr("Precio de la vuvuzela"), _G_VUV, tr("En un servidor en línea sin liga, gratis."), 0, 10000),
+    "vuvuzela_molestia": (tr("Molestia que da cada toque"), _G_VUV, "", 0.1, 100),
+    "vuvuzela_baja": (tr("Molestia que se pasa con cada momento del partido"), _G_VUV, "", 0, 100),
+    "vuvuzela_queja": (tr("Molestia con la que se quejan los de al lado"), _G_VUV, "", 0.1, 1000),
+    "vuvuzela_aviso": (tr("Molestia con la que te avisa seguridad"), _G_VUV, "", 0.1, 1000),
+    "vuvuzela_quitar": (tr("Molestia con la que te la quitan"), _G_VUV, "", 0.1, 1000),
+    "vuvuzela_tolerante": (tr("Con la gente que aguanta más, por cuánto se multiplican esos límites"), _G_VUV, "", 0.05, 100),
+    "vuvuzela_estricta": (tr("Con la gente que se queja enseguida, por cuánto se multiplican"), _G_VUV, "", 0.05, 100),
+    "vuvuzela_animo": (tr("Ánimo que da tocarla en un gol del Atlético, una vez al día"), _G_VUV, "", 0, 100),
+    "vuvuzela_afinidad": (tr("Afinidad que pierde quien va contigo si molestas"), _G_VUV, "", 0, 100),
+    "lanzar_pillado_pct": (tr("Probabilidad de que seguridad te vea lanzar algo leve, por ciento"), _G_BRO, "", 0, 100),
+    "grave_pillado_pct": (tr("Y lo que sube si es grave, por ciento"), _G_BRO, tr("Vale para lanzar y para los altercados."), 0, 100),
+    "altercado_pillado_pct": (tr("Probabilidad de que te vean en un altercado leve, por ciento"), _G_BRO, "", 0, 100),
+    "altercado_pelea_pct": (tr("Probabilidad de llevarte un golpe en un altercado, por ciento"), _G_BRO, "", 0, 100),
+    "altercado_salud": (tr("Salud que quita ese golpe"), _G_BRO, "", 0, 100),
+    "veto_dias": (tr("Días sin poder entrar al estadio, con consecuencias normales"), _G_BRO, "", 0, 365),
+    "veto_dias_duras": (tr("Días sin poder entrar, con consecuencias duras"), _G_BRO, "", 0, 365),
+    "multa_lanzar": (tr("Multa por lanzar algo al campo"), _G_BRO, tr("Con consecuencias normales, solo si es grave; con duras, siempre. En un servidor en línea no hay multa."), 0, 100000),
+    "multa_altercado": (tr("Multa por un altercado"), _G_BRO, "", 0, 100000),
+    "afinidad_bronca": (tr("Afinidad que pierde quien va contigo en una bronca"), _G_BRO, "", 0, 100),
+    "animo_bronca": (tr("Ánimo que se pierde en una bronca"), _G_BRO, "", 0, 100),
+}
+_ENT_GRADA = ("aficion_animo", "calle_cada_min", "calle_pct", "vuvuzela_precio", "vuvuzela_animo", "vuvuzela_afinidad", "lanzar_pillado_pct", "grave_pillado_pct",
+              "altercado_pillado_pct", "altercado_pelea_pct", "altercado_salud", "veto_dias", "veto_dias_duras", "multa_lanzar", "multa_altercado", "afinidad_bronca",
+              "animo_bronca")
+_FR_GRADA = {
+    "objetos_lanzar": (tr("Lo que se puede lanzar al campo"), tr("cada uno con su gravedad delante, 1 leve o 2 grave, y un igual: 2=la botella de agua")),
+    "altercados": (tr("Los altercados que se pueden montar"), tr("cada uno con su gravedad delante, 1 leve o 2 grave, y un igual. Hueco: {rival}")),
+    "frases_aficion_grada": (tr("La grada te ve con los colores del Atlético"), ""), "frases_aficion_comp": (tr("Quien va contigo te ve con los colores"), "{n}"),
+    "frases_aficion_charla": (tr("Los aficionados te ven con los colores"), ""), "frases_aficion_calle": (tr("Por la calle con los colores"), ""),
+    "frases_aficion_calle_partido": (tr("Por la calle con los colores, el día de partido"), ""),
+    "frases_vuvuzela_compra": (tr("Compras la vuvuzela"), ""), "frases_vuvuzela": (tr("Tocas la vuvuzela"), ""),
+    "frases_vuvuzela_gol": (tr("Tocas la vuvuzela en un gol del Atlético"), ""), "frases_vuvuzela_queja": (tr("Se quejan los de al lado"), ""),
+    "frases_vuvuzela_aviso": (tr("Te avisa seguridad"), ""), "frases_vuvuzela_quitada": (tr("Te quitan la vuvuzela"), ""),
+    "frases_vuvuzela_comp": (tr("Quien va contigo se cansa de la vuvuzela"), "{n}"),
+    "frases_lanzar_libre": (tr("Lanzas algo y nadie te ve"), "{objeto}"), "frases_altercado_libre": (tr("Un altercado que nadie ve"), "{que}"),
+    "frases_altercado_pelea": (tr("Te llevas un golpe en el altercado"), ""), "frases_pillado": (tr("Seguridad te echa del estadio"), ""),
+    "frases_veto": (tr("Te prohíben la entrada"), "{dias}"), "frases_multa": (tr("La multa"), "{euros}"),
+    "frases_vetado": (tr("La taquilla no te deja entrar"), "{dia}"), "frases_bronca_comp": (tr("Quien va contigo, en una bronca"), "{n}"),
 }
 
 # ---------------------------------------------------------------------- la universidad
@@ -192,6 +243,9 @@ ESQUEMAS = {
     "ajuste_estadio": {"titulo": tr("El estadio y el Atlético Bravo: números y frases"),
                        "resumen": lambda d: tr('una jornada cada {get} días, a las {get2}').format(get=d.get("cada_dias", 3), get2=d.get("hora", 18)),
                        "campos": _campos_ajuste(estadio.AJ, _NUM_ESTADIO, _ENT_ESTADIO, _FR_ESTADIO)},
+    "ajuste_grada": {"titulo": tr("La grada del estadio: la ropa del equipo, la vuvuzela y las broncas"),
+                     "resumen": lambda d: tr('vuvuzela a {get} euros, {get2} días sin entrar si te echan').format(get=d.get("vuvuzela_precio", 8), get2=d.get("veto_dias", 7)),
+                     "campos": _campos_ajuste(grada.AJ, _NUM_GRADA, _ENT_GRADA, _FR_GRADA)},
     "liga": {"titulo": tr("Liga del Atlético Bravo"), "resumen": lambda d: tr('{get}: {get2} equipos').format(get=d.get("nombre", "?"), get2=len(d.get("equipos") or [])), "campos": [
         c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre de la categoría"), req=True),
         c("nivel", tr("Nivel"), "entero", tr("De la más baja, 1, a la más alta. El Atlético empieza en la más baja."), minimo=1, maximo=50, defecto=1, req=True),
@@ -241,7 +295,8 @@ ESQUEMAS = {
     "capitulo_libro": {"titulo": tr("Capítulo o lección"), "resumen": lambda d: str(d.get("titulo", "?")), "campos": [
         c("titulo", tr("Título")), c("partes", tr("El texto, por partes"), "textos", tr("Una parte por línea: el lector las lee en orden, con una pausa entre una y otra."), req=True)]},
 }
-SECCIONES = [("vida_estadio", tr("El estadio y el Atlético Bravo: números y frases"), "ajuste_estadio"), ("ligas", tr("Ligas del Atlético Bravo"), "liga"),
+SECCIONES = [("vida_estadio", tr("El estadio y el Atlético Bravo: números y frases"), "ajuste_estadio"),
+             ("grada_estadio", tr("La grada del estadio: la ropa del equipo, la vuvuzela y las broncas"), "ajuste_grada"), ("ligas", tr("Ligas del Atlético Bravo"), "liga"),
              ("vida_universidad", tr("La universidad: números y frases"), "ajuste_universidad"), ("carreras_universidad", tr("Carreras de la universidad"), "carrera_universidad"),
              ("vida_biblioteca", tr("La biblioteca: números y frases"), "ajuste_biblioteca"), ("libros_biblioteca", tr("Libros de la biblioteca"), "libro_biblioteca")]
 
