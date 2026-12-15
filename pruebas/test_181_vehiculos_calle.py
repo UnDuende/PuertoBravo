@@ -320,6 +320,17 @@ def test_el_fuego_quema_y_se_apaga_solo(robot):
     assert f not in p.vc_fuegos
 
 
+def test_un_coche_aparcado_que_revienta_no_vuelve_a_su_plaza(robot):
+    p = _partida(robot)
+    x, y = p.pos()
+    v = p.crear_vehiculo("sedan", x + 40, y, 0, "aparcado")
+    v.plaza = "P:prueba"
+    p.plazas_activas[v.plaza] = v
+    p.explotar(v)
+    assert v.plaza in p.plazas_usadas and v.plaza not in p.plazas_activas
+    assert v not in p.vehiculos
+
+
 def test_sin_la_opcion_o_en_un_servidor_no_arde_nada(robot):
     p = _partida(robot, bomberos_acuden=False)
     x, y = p.pos()

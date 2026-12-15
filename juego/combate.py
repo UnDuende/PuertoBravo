@@ -759,6 +759,10 @@ class Combate:
             self.decir(tr("¡El furgón blindado revienta y las sacas de dinero quedan en el suelo! Toda la policía viene hacia aquí."))
             if self.mundo.policia:
                 self.poner_busqueda(3)
+        if getattr(v, "plaza", None) is not None:
+            # Un coche de la calle que revienta deja su plaza vacía el resto del día: antes se borraba de plazas_activas
+            # pero no se recordaba, y el siguiente reparto la volvía a llenar al momento.
+            self.plazas_usadas.add(v.plaza)
         self.quitar_vehiculo(v)
 
     # ---------------------------------------------------------------- delitos
