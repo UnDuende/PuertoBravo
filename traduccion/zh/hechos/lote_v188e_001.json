@@ -1,0 +1,23 @@
+{
+"Te lo has perdido y el furgón sale mañana": "你错过了，囚车明天出发",
+". Cada día +{suma} de lealtad.": "。每天忠诚度+{suma}。",
+". Cada día +{suma} de lealtad; sin mando, el descontrol resta {retiene} en vez de {normal}.": "。每天忠诚度+{suma}；没人管的手下，失管只扣{retiene}点，而不是{normal}点。",
+". La paga baja resta {n} de lealtad al día.": "。低薪每天扣{n}点忠诚度。",
+"Cuesta más; la paga alta retiene parte del descontrol.": "开销更大；高薪能抵消一部分失管的损失。",
+"La escena privada anterior no se puede reabrir: sales de ella. Ya puedes volver a moverte con normalidad.": "之前的私密场景无法重新打开：你已退出。现在可以正常行动了。",
+"La escena privada anterior no se puede reabrir: se cierra y se reconoce el último punto de control. Ya puedes volver a moverte con normalidad.": "之前的私密场景无法重新打开：场景已结束，最后一个检查点仍然算数。现在可以正常行动了。",
+"Has estado fuera y te has perdido el día del traslado de {n}. El furgón sale mañana de {comisaria}: todavía puedes cortarle el paso.": "你不在的时候错过了{n}转押的日子。囚车明天从{comisaria}出发：你还能半路拦截。",
+"Vuelves y te enteras de que el traslado de {n} era mientras no estabas. El furgón sale mañana de {comisaria}; aún llegas a tiempo.": "你回来才得知{n}的转押定在你不在的时候。囚车明天从{comisaria}出发；你还来得及。",
+"Con los jugadores en línea de tu grupo o banda que tengas al lado, {n} como poco contándote a ti, cada uno con su papel. Va en una escena privada: nadie más entra. El botín lo valora y lo reparte el servidor a partes iguales, y la búsqueda os cae a todos. El local, y cada uno, quedan en espera un rato después.": "和你身边小队或帮派里的在线玩家一起，算上你至少{n}人，每人各有分工。在私密场景中进行：其他人进不来。赃款由服务器估价并平分，通缉也落到你们每个人头上。之后该场所和每个人都要等一段时间。",
+"En un servidor en línea, un jugador en línea de tu grupo o banda que esté a tu lado puede proponerte un golpe grande en un local con caja, con tu papel. Con te pregunta si te apuntas, que es lo de serie, se abre un menú con Sí y No. Con te apuntas siempre, entras sin preguntar. Con no te apuntas nunca, se le dice que no. Dentro, el botín lo reparte el servidor a partes iguales y la búsqueda os cae a todos.": "在在线服务器上，你身边小队或帮派里的在线玩家可以邀请你在有收银台的场所干一票大案，并给你分配角色。选择“询问你是否参加”（默认）时，会打开一个有“是”和“否”的菜单。选择“总是参加”时，你不经询问直接加入。选择“从不参加”时，会直接拒绝对方。案子里，赃款由服务器平分，通缉也落到你们每个人头上。",
+"Para un golpe grande necesitas a otro jugador en línea de tu grupo o banda a tu lado. Invítale a tu grupo desde En línea.": "干大案需要你身边有小队或帮派里的另一名在线玩家。可以在“在线”里邀请他加入你的小队。",
+"Preparar un golpe grande con los jugadores en línea de tu grupo o banda": "和小队或帮派里的在线玩家策划一票大案",
+"Preparar un golpe grande con los jugadores en línea de tu grupo o banda: no se juega en este servidor": "和小队或帮派里的在线玩家策划一票大案：本服务器没有此玩法",
+"Tú lo llevas: entras, acabas con los guardias, coges la caja y te llevas a todos en la huida. Cada jugador de tu grupo o banda tiene su papel y oye las fases por la radio. Se propone a todos y cada jugador dice si se apunta. El botín lo valora el servidor y lo reparte a partes iguales, también a quien se caiga por el camino; si os cogen, si caéis o si se pierde la caja, no hay botín y la búsqueda os cae a todos.": "由你带头：进去，解决保安，拿走收银箱，带所有人一起逃跑。小队或帮派里的每名玩家都有自己的分工，并通过对讲机听到每个阶段。邀请发给所有人，每名玩家自己决定是否参加。赃款由服务器估价并平分，中途倒下的人也有份；如果你们被抓、倒下或丢了收银箱，就没有赃款，通缉也落到你们每个人头上。",
+"te apuntas siempre con los jugadores en línea de tu grupo o banda": "总是和小队或帮派里的在线玩家一起参加",
+"Las tareas, desde la ficha de cada uno. Vigilar un barrio frustra ataques y cuida su lealtad. Defenderlo suma defensa y planta cara a los ataques, con heridos y alguna baja, pero solo cuenta cuando atacan el barrio a medianoche: no es un guardaespaldas en la calle. Cobrar protección llena la caja, pero al barrio no le gusta y la policía puede detenerle. Con el contenido para adultos, también vender y cocinar.": "任务：在每个人的档案里安排。看守街区能挫败袭击并维护街区的忠诚度。防守街区能增加防御并迎击袭击，会有人受伤、偶尔有人阵亡，但只在午夜街区遭袭时起作用：不是街上的保镖。收保护费能充实金库，但街区不喜欢，警察也可能抓人。开启成人内容后，还能贩卖和制毒。",
+"Suma defensa ante un asalto y planta cara a los ataques, pero solo cuando atacan el barrio a medianoche: no te protege en la calle. En la pelea puede salir herido o caer.": "遇袭时能增加街区防御力并迎击敌人，但只在午夜街区遭袭时起作用：不会在街上保护你。战斗中可能会受伤甚至阵亡。",
+"Dirección del negocio: no disponible en un servidor": "生意经营：服务器上不可用",
+"En un servidor en línea la dirección del negocio la lleva el servidor.": "在在线服务器上，生意经营由服务器负责。",
+"{nombre}. Hoy hay huelga de transporte: no sale ningún autobús.": "{nombre}。今天交通罢工：没有公交车发车。"
+}

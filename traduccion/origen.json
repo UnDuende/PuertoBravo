@@ -3260,6 +3260,12 @@
 ". Caben {k} más": [
 "juego/menus_banda.py"
 ],
+". Cada día +{suma} de lealtad.": [
+"juego/capo.py"
+],
+". Cada día +{suma} de lealtad; sin mando, el descontrol resta {retiene} en vez de {normal}.": [
+"juego/capo.py"
+],
 ". Cada noche, {h} horas de trabajo.": [
 "juego/taller_modelos.py"
 ],
@@ -3447,6 +3453,9 @@
 ],
 ". Jugadores: {v}": [
 "juego/menus_online.py"
+],
+". La paga baja resta {n} de lealtad al día.": [
+"juego/capo.py"
 ],
 ". La primera es la que tienes en curso: Intro vuelve a su objetivo de ahora": [
 "juego/menus_movil.py"
@@ -28964,9 +28973,6 @@
 "Con los de Kinnane": [
 "data/mods/new_calder.json"
 ],
-"Con los de tu grupo o tu banda que tengas al lado, {n} como poco contándote a ti, cada uno con su papel. Va en una escena privada: nadie más entra. El botín lo valora y lo reparte el servidor a partes iguales, y la búsqueda os cae a todos. El local, y cada uno, quedan en espera un rato después.": [
-"juego/golpes_red.py"
-],
 "Con los dedos todavía en tu espalda, te cuenta de quién era el anillo. No todo. Lo suficiente.": [
 "data/datos/relatos_privados.json",
 "data/datos/relatos_privados.json"
@@ -28984,6 +28990,9 @@
 ],
 "Con los italianos de los limones. Que Dios te dé suerte y a mí paciencia. La bodega sigue siendo tuya, eso no cambia.": [
 "data/mods/new_calder.json"
+],
+"Con los jugadores en línea de tu grupo o banda que tengas al lado, {n} como poco contándote a ti, cada uno con su papel. Va en una escena privada: nadie más entra. El botín lo valora y lo reparte el servidor a partes iguales, y la búsqueda os cae a todos. El local, y cada uno, quedan en espera un rato después.": [
+"juego/golpes_red.py"
 ],
 "Con los libros no basta: necesito al contable declarando. Está escondido en el Gran Hotel y no se fía de mis agentes.": [
 "data/datos/misiones_extra2.json"
@@ -34469,12 +34478,12 @@
 "Cuesta más ganar, pero si ganas cobras más.": [
 "juego/licitaciones.py"
 ],
-"Cuesta más, pero cada día te son algo más leales.": [
-"juego/capo.py"
-],
 "Cuesta más, pero lo traen enseguida.": [
 "juego/clientela.py",
 "juego/llamar_encargado.py"
+],
+"Cuesta más; la paga alta retiene parte del descontrol.": [
+"juego/capo.py"
 ],
 "Cuesta {euros} y los tuyos lo notan": [
 "juego/estilos_menus.py"
@@ -43067,6 +43076,9 @@
 "Dirección de personas": [
 "data/datos/estadio_universidad.json",
 "data/datos/estadio_universidad.json"
+],
+"Dirección del negocio: no disponible en un servidor": [
+"juego/menus_honrado.py"
 ],
 "Dirección del otro servicio: {v}": [
 "juego/menus_charla.py"
@@ -59662,6 +59674,9 @@
 "En un servidor en línea la cooperativa no paga: el dinero lo lleva el servidor. Puedes dejarla sin cobrar y sube tu prestigio.": [
 "juego/limpieza.py"
 ],
+"En un servidor en línea la dirección del negocio la lleva el servidor.": [
+"juego/menus_honrado.py"
+],
 "En un servidor en línea la entrada es gratis.": [
 "juego/menus_estadio.py",
 "juego/menus_estadio.py"
@@ -59835,9 +59850,6 @@
 "En un servidor en línea y jugando con amigos no se trabaja en la mina, en el campo ni en el ferry: mientras trabajas el mundo se para, y eso no se puede hacer con más gente.": [
 "juego/trabajos_mundo.py"
 ],
-"En un servidor en línea, alguien de tu grupo o de tu banda que esté a tu lado puede proponerte un golpe grande en un local con caja, con tu papel. Con te pregunta si te apuntas, que es lo de serie, se abre un menú con Sí y No. Con te apuntas siempre, entras sin preguntar. Con no te apuntas nunca, se le dice que no. Dentro, el botín lo reparte el servidor a partes iguales y la búsqueda os cae a todos.": [
-"juego/golpes_red.py"
-],
 "En un servidor en línea, el taller de armas de tu banda de jugadores trabaja aunque no lo mires. Con sí, que es lo de serie, te dice al momento cuántas armas ha sacado y cuándo se para por falta de material. Con no, solo lo ves en En línea, Tu banda, El armero y el taller de armas de la banda.": [
 "juego/arsenal_red.py"
 ],
@@ -59846,6 +59858,9 @@
 ],
 "En un servidor en línea, tu taller y tu concesionario son solo sin conexión.": [
 "juego/taller_restaurar.py"
+],
+"En un servidor en línea, un jugador en línea de tu grupo o banda que esté a tu lado puede proponerte un golpe grande en un local con caja, con tu papel. Con te pregunta si te apuntas, que es lo de serie, se abre un menú con Sí y No. Con te apuntas siempre, entras sin preguntar. Con no te apuntas nunca, se le dice que no. Dentro, el botín lo reparte el servidor a partes iguales y la búsqueda os cae a todos.": [
+"juego/golpes_red.py"
 ],
 "En un servidor la banda la lleva el servidor: se disuelve en el menú de la banda en línea.": [
 "juego/banda_propia.py"
@@ -74542,6 +74557,10 @@
 "Has entrado en el sistema de alarmas de una joyería de El Centro. Ves que podrías desactivar todas las de la calle. ¿Qué haces?": [
 "data/datos/evolucion.json"
 ],
+"Has estado fuera y te has perdido el día del traslado de {n}. El furgón sale mañana de {comisaria}: todavía puedes cortarle el paso.": [
+"juego/detenidos.py",
+"data/datos/foro_183.json"
+],
 "Has estado {dias} {v} del servidor sin entrar.": [
 "juego/enlinea.py"
 ],
@@ -84979,6 +84998,12 @@
 "La escena privada %d (%s) ha caducado: se reconoce su último punto, %d euros.": [
 "servidor/instancias.py"
 ],
+"La escena privada anterior no se puede reabrir: sales de ella. Ya puedes volver a moverte con normalidad.": [
+"juego/contenido_red.py"
+],
+"La escena privada anterior no se puede reabrir: se cierra y se reconoce el último punto de control. Ya puedes volver a moverte con normalidad.": [
+"juego/contenido_red.py"
+],
 "La escena privada ha acabado: te toca {e}.": [
 "juego/contenido_red.py"
 ],
@@ -90972,7 +90997,7 @@
 "Las tareas de vender y cocinar necesitan el contenido para adultos, y no hay en un servidor": [
 "juego/golpes.py"
 ],
-"Las tareas, desde la ficha de cada uno. Vigilar un barrio frustra ataques y cuida su lealtad. Defenderlo suma defensa y planta cara a los ataques, con heridos y alguna baja. Cobrar protección llena la caja, pero al barrio no le gusta y la policía puede detenerle. Con el contenido para adultos, también vender y cocinar.": [
+"Las tareas, desde la ficha de cada uno. Vigilar un barrio frustra ataques y cuida su lealtad. Defenderlo suma defensa y planta cara a los ataques, con heridos y alguna baja, pero solo cuenta cuando atacan el barrio a medianoche: no es un guardaespaldas en la calle. Cobrar protección llena la caja, pero al barrio no le gusta y la policía puede detenerle. Con el contenido para adultos, también vender y cocinar.": [
 "juego/menus_banda.py"
 ],
 "Las tarifas de las reparaciones y de la asistencia en carretera entre jugadores salen de los datos del juego, según el daño del coche. Con 100 se cobra eso; con 50, la mitad; con 200, el doble.": [
@@ -123689,7 +123714,7 @@
 "Para un golpe grande hacen falta %d personas como poco, de tu grupo o de tu banda, a tu lado.": [
 "servidor/golpes_grandes.py"
 ],
-"Para un golpe grande necesitas a alguien de tu grupo o de tu banda a tu lado. Invítale a tu grupo desde En línea.": [
+"Para un golpe grande necesitas a otro jugador en línea de tu grupo o banda a tu lado. Invítale a tu grupo desde En línea.": [
 "juego/golpes_red.py"
 ],
 "Para un hijo se celebra una sola de las suyas; para tu pareja, cuando estáis casados.": [
@@ -131028,10 +131053,10 @@
 "Preparar el terreno y los cimientos.": [
 "editor/esquema_constructor.py"
 ],
-"Preparar un golpe grande con tu grupo o tu banda": [
+"Preparar un golpe grande con los jugadores en línea de tu grupo o banda": [
 "juego/golpes_red.py"
 ],
-"Preparar un golpe grande con tu grupo: no se juega en este servidor": [
+"Preparar un golpe grande con los jugadores en línea de tu grupo o banda: no se juega en este servidor": [
 "juego/golpes_red.py"
 ],
 "Preparar un informe de fallo": [
@@ -154774,7 +154799,7 @@
 "Suma al momento esa cantidad a lo que tienes en el banco.": [
 "data/datos/trucos.json"
 ],
-"Suma defensa ante un asalto y planta cara a los ataques. En la pelea puede salir herido o caer.": [
+"Suma defensa ante un asalto y planta cara a los ataques, pero solo cuando atacan el barrio a medianoche: no te protege en la calle. En la pelea puede salir herido o caer.": [
 "juego/menus_banda.py"
 ],
 "Suma lo que vale cada cosa. Si cobras de menos, faltará en la caja; si cobras de más, puede que se dé cuenta.": [
@@ -158924,6 +158949,9 @@
 "Te lo han robado. Intro para denunciarlo, buscarlo por tu cuenta o, con localizador, saber dónde está.": [
 "juego/robo_vehiculos.py"
 ],
+"Te lo has perdido y el furgón sale mañana": [
+"editor/esquema_foro_183.py"
+],
 "Te lo ingresan en el banco": [
 "juego/extras3.py"
 ],
@@ -160998,9 +161026,6 @@
 ],
 "Tenías seis años y te dejaba ir delante en las carreras cortas, con el cinturón puesto y prohibido tocar la radio.": [
 "data/datos/museos.json"
-],
-"Tenías una escena privada a medias: sigue donde la dejaste.": [
-"juego/contenido_red.py"
 ],
 "Teo": [
 "data/datos/adultos.json",
@@ -167526,7 +167551,7 @@
 "Tú eres quien sube a ver a la del monte. No me mires así: yo también subí, de noche, cuando se llevaron a Nico.": [
 "data/datos/misiones_marli.json"
 ],
-"Tú lo llevas: entras, acabas con los guardias, coges la caja y te llevas a todos en la huida. Cada uno de los tuyos tiene su papel y oye las fases por la radio. Se propone a todos y cada uno dice si se apunta. El botín lo valora el servidor y lo reparte a partes iguales, también a quien se caiga por el camino; si os cogen, si caéis o si se pierde la caja, no hay botín y la búsqueda os cae a todos.": [
+"Tú lo llevas: entras, acabas con los guardias, coges la caja y te llevas a todos en la huida. Cada jugador de tu grupo o banda tiene su papel y oye las fases por la radio. Se propone a todos y cada jugador dice si se apunta. El botín lo valora el servidor y lo reparte a partes iguales, también a quien se caiga por el camino; si os cogen, si caéis o si se pierde la caja, no hay botín y la búsqueda os cae a todos.": [
 "juego/golpes_red.py"
 ],
 "Tú me hiciste jefe al cargarte al mío en {donde}. Gracias. Ahora te toca a ti.": [
@@ -182363,6 +182388,10 @@
 "Vuelves en ti, de golpe, con la boca seca.": [
 "juego/voluntad.py",
 "data/datos/suenos_noche.json"
+],
+"Vuelves y te enteras de que el traslado de {n} era mientras no estabas. El furgón sale mañana de {comisaria}; aún llegas a tiempo.": [
+"juego/detenidos.py",
+"data/datos/foro_183.json"
 ],
 "Vuelvo a probar dentro de {max} segundos. ": [
 "juego/reconexion.py"
@@ -202864,7 +202893,7 @@
 "te aprecian": [
 "juego/grupos_ciudad.py"
 ],
-"te apuntas siempre con tu grupo o tu banda": [
+"te apuntas siempre con los jugadores en línea de tu grupo o banda": [
 "juego/golpes_red.py"
 ],
 "te ataca": [
@@ -211565,6 +211594,9 @@
 ],
 "{nombre}. Estás {donde}.": [
 "juego/emergencias.py"
+],
+"{nombre}. Hoy hay huelga de transporte: no sale ningún autobús.": [
+"juego/menus_lugares.py"
 ],
 "{nombre}. Hoy hay huelga de transporte: no sale ningún tren.": [
 "juego/menus_lugares.py"
