@@ -81,6 +81,17 @@ def bajadas(v):
     return bool(getattr(v, "ventanillas", False))
 
 
+def a_dict(v, d):
+    """Con el vehículo se guarda cómo llevas las ventanillas: siguen igual al aparcarlo, al cambiar de localidad o al cargar."""
+    if bajadas(v):
+        d["ventanillas"] = True
+    return d
+
+
+def de_dict(v, d):
+    v.ventanillas = d.get("ventanillas") is True
+
+
 def tintado(v):
     from . import sistemas
     return v is not None and sistemas.nivel_efecto(v, "tintados") > 0
