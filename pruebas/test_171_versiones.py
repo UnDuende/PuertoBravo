@@ -1189,7 +1189,8 @@ def test_conectado_las_tiendas_tratan_segun_el_prestigio_si_el_servidor_quiere_y
     p.actualizar_honrado(1.0)
     assert p.hon().get("negro", 0) == 0 and not p.hon_fiar(99999)
     from juego import menus_honrado as MH
-    assert MH.opciones_negocio(p, next(l for l in p.mundo.lugares.values() if l.tipo == "negocio"), lambda: None) == []
+    ops = MH.opciones_negocio(p, next(l for l in p.mundo.lugares.values() if l.tipo == "negocio"), lambda: None)
+    assert len(ops) == 1 and ops[0].texto.startswith("Dirección del negocio: no disponible en un servidor")
     MH.menu_vida(p)
     textos = " ".join(o.texto() if callable(o.texto) else o.texto for o in robot.app.pila[-1].opciones)
     assert "lo decide el servidor, igual para todos" in textos and "El buen camino: es una historia para jugar sin conexión" in textos
