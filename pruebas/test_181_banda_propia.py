@@ -188,13 +188,16 @@ def test_la_paga_alta_compensa_parte_del_descontrol(robot):
     p.j.banda_paga = "normal"
     p._lealtad_del_dia()
     p._bp_mando([])
-    assert all(f["lealtad"] == 48 for f in fichas)                 # sin mando, -2 y la paga normal no compensa
+    sueltos = 12 - BP.AJ.entero("jefe_a_cargo")
+    assert sum(1 for f in fichas if f["lealtad"] == 48) == sueltos
+    assert sum(1 for f in fichas if f["lealtad"] == 50) == 12 - sueltos
     for f in fichas:
         f["lealtad"] = 50
     p.j.banda_paga = "alta"
     p._lealtad_del_dia()
     p._bp_mando([])
-    assert all(f["lealtad"] == 51 for f in fichas)                 # +2 de paga alta, -1 de descontrol con paga alta
+    assert sum(1 for f in fichas if f["lealtad"] == 51) == sueltos
+    assert sum(1 for f in fichas if f["lealtad"] == 50) == 12 - sueltos
     assert "descontrol resta 1 en vez de 2" in p.banda_paga_txt()
 
 
