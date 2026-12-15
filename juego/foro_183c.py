@@ -38,6 +38,10 @@ AJ = Ajustes("foro_183c", {
     "cubrir_radio": 22, "atacar_radio": 40, "normal_radio": 28, "atacar_acierto": 60, "normal_acierto": 50,
     "agachados_punteria": 80,    # por ciento de puntería que les queda a los enemigos con los tuyos agachados
     "recoger_metros": 25,        # a cuántos metros tienen que estar los que esperan para volver a subir
+    "botin_radio": 25,           # metros a tu alrededor en los que tu banda, tus guardaespaldas y quien te acompaña buscan botín
+    "botin_recoger": 1.4,        # metros a los que se agachan a cogerlo
+    "mascotas_botin_radio": 18,  # lo mismo para cualquier mascota que te acompañe
+    "mascotas_botin_recoger": 1.3,
     # tus aliados y la policía
     "policia_defensa_pct": 40,   # por ciento de la búsqueda que te cae cuando tus aliados se defienden de la policía
     "policia_cada": 15,          # segundos entre un aviso y otro de que los tuyos disparan a la policía
@@ -69,6 +73,14 @@ AJ = Ajustes("foro_183c", {
     "frases_policia_si": [tr("{n}: «Entendido: a la policía también.»")],
     "frases_policia_no": [tr("{n}: «A la policía ni tocarla, entendido.»")],
     "frases_normal": [tr("{n}: «Como siempre: si nos atacan, respondemos.»")],
+    "frases_botin_si": [tr("{n}: «Vale, iremos recogiendo lo que se caiga por el suelo.»")],
+    "frases_botin_si_uno": [tr("{n}: «Vale, iré recogiendo lo que se caiga por el suelo.»")],
+    "frases_botin_no": [tr("{n}: «Dejamos el botín del suelo para ti.»")],
+    "frases_botin_no_uno": [tr("{n}: «Vale, dejo el botín del suelo para ti.»")],
+    "frases_botin_coge": [tr("{n} te trae {cosa}."), tr("{n} recoge {cosa} del suelo.")],
+    "frases_mascota_botin_si": [tr("{nombre} se pone a rebuscar por el suelo: algo ha visto."), tr("{nombre} agacha la cabeza y empieza a buscar entre los charcos.")],
+    "frases_mascota_botin_no": [tr("{nombre} deja de rebuscar por el suelo y vuelve a tu lado."), tr("Fuera, al lado tuyo: {nombre} no coge nada más del suelo.")],
+    "frases_mascota_botin_coge": [tr("{nombre} te trae {cosa}."), tr("{nombre} rebusca un momento y saca {cosa}.")],
     # las mismas órdenes a pie, por la calle (1.8.4, foro)
     "frases_atacar_pie": [tr("{n} saca el arma: «A por ellos.»"), tr("{n}: «Entendido. Al que veamos, le damos.»")],
     "frases_esperar_pie": [tr("{n}: «Aquí te esperamos.» Se quedan donde están."), tr("{n}: «Vale, nos quedamos aquí. Avísanos.»")],
@@ -198,6 +210,11 @@ def _orden(p, modo, clave):
     p.decir(AJ.frase(clave, n=_nombre(lista[0]) if lista else tr("Los tuyos")), True)
 
 
+def _botin(p, activo):
+    from . import botin_companeros
+    botin_companeros.alternar_tuyos(p, activo)
+
+
 def orden_policia(p, si):
     p.orden_policia = bool(si)
     lista = aliados_contigo(p) or aliados_esperando(p)
@@ -324,6 +341,17 @@ def menu_viaje(p):
             else:
                 lista.append(Opcion(tr("Disparad también a la policía"), cerrar_y(lambda: orden_policia(p, True)),
                                     ayuda=tr("Atacan a los agentes que tengan a tiro. Lo que hagan por orden tuya cuenta para tu búsqueda como si lo hicieras tú.")))
+        if a_pie and (va or getattr(p, "acompanante", None)):
+            if getattr(p, "orden_recoge_botin", False):
+                texto = tr("Deja de recoger lo que se caiga por el suelo") if not va else tr("Dejad de recoger lo que se caiga por el suelo")
+                ayuda = tr("Vuelve a seguirte sin desviarse a por el botín. Lo que ya se haya echado al bolsillo, tuyo es.") if not va else \
+                        tr("Vuelven a seguirte sin desviarse a por el botín. Lo que ya se hayan echado al bolsillo, tuyo es.")
+                lista.append(Opcion(texto, cerrar_y(lambda: _botin(p, False)), ayuda=ayuda))
+            else:
+                texto = tr("Recoge lo que se caiga por el suelo") if not va else tr("Recoged lo que se caiga por el suelo")
+                lista.append(Opcion(texto, cerrar_y(lambda: _botin(p, True)),
+                                    ayuda=tr("A pie, tu pareja o quien te acompañe, y la gente de tu banda y tus guardaespaldas, recogen el dinero, la munición, las armas y los objetos de valor que haya cerca de ti. La munición solo si ya llevas el arma, y las armas solo si no las tenías. "
+                                             "En un servidor en línea siguen las reglas del servidor: no aparecen armas ni objetos de valor caídos.")))
         esperan = aliados_esperando(p)
         if esperan and a_pie:
             lista.append(Opcion(tr("Venid conmigo: {k} de los tuyos te esperan").format(k=len(esperan)), cerrar_y(lambda: subir(p)),

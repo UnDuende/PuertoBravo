@@ -34,6 +34,10 @@ _NUM = {
     "normal_acierto": (tr("Acierto de serie, por ciento"), _G_ORD, "", 0, 100),
     "agachados_punteria": (tr("Puntería que les queda a los enemigos con los tuyos agachados, por ciento"), _G_ORD, tr("100 es la de siempre."), 1, 100),
     "recoger_metros": (tr("Metros a los que tienen que estar los que esperan para volver a subir"), _G_ORD, "", 2, 300),
+    "botin_radio": (tr("Metros a tu alrededor en los que tu pareja, tu banda y tus guardaespaldas recogen el botín del suelo"), _G_ORD, tr("Con la orden de recoger lo que se caiga."), 3, 200),
+    "botin_recoger": (tr("Metros a los que se agachan a coger cada objeto"), _G_ORD, "", 0.5, 10),
+    "mascotas_botin_radio": (tr("Metros a tu alrededor en los que tus mascotas recogen el botín del suelo"), _G_ORD, tr("Vale para cualquier mascota que te acompañe."), 3, 200),
+    "mascotas_botin_recoger": (tr("Metros a los que tu mascota se agacha a coger cada objeto"), _G_ORD, "", 0.5, 10),
     "policia_defensa_pct": (tr("Búsqueda que te cae cuando tus aliados se defienden de la policía, por ciento"), _G_POL, tr("Lo que les mandas tú te cuenta entero."), 0, 100),
     "policia_cada": (tr("Segundos entre un aviso y otro de que disparan a la policía"), _G_POL, "", 1, 600),
     "lab_relaciona_pct": (tr("Probabilidad de que la policía te relacione con el laboratorio, por ciento"), _G_LAB, tr("Con la opción «si te relacionan», que es la de serie."), 0, 100),
@@ -49,7 +53,7 @@ _NUM = {
     "boda_religiosa_horas": (tr("Horas que pasan"), _G_BOD, "", 0, 24),
 }
 _ENTEROS = ("retraso_minutos", "lab_relaciona_pct", "lab_desleal_pct", "policia_defensa_pct", "atacar_acierto", "normal_acierto", "agachados_punteria",
-            "boda_religiosa_afinidad")
+            "boda_religiosa_afinidad", "botin_radio", "mascotas_botin_radio")
 
 _FRASES = {
     "frases_atasco": (tr("Tu pareja comenta el atasco"), "{n}"), "frases_tiroteo": (tr("Tu pareja se asusta con un tiroteo y acelera"), "{n}"),
@@ -61,6 +65,12 @@ _FRASES = {
     "frases_normal": (tr("Orden: como siempre"), "{n}"),
     "frases_atacar_pie": (tr("Orden a pie: disparad a los enemigos"), "{n}"), "frases_esperar_pie": (tr("Orden a pie: esperad aquí"), "{n}"),
     "frases_venir_pie": (tr("Orden a pie: venid conmigo"), "{n}"),
+    "frases_botin_si": (tr("Orden: recoged el botín del suelo"), "{n}"), "frases_botin_no": (tr("Orden: dejad el botín del suelo"), "{n}"),
+    "frases_botin_si_uno": (tr("Orden a tu pareja o acompañante: recoge el botín del suelo"), "{n}"),
+    "frases_botin_no_uno": (tr("Orden a tu pareja o acompañante: deja el botín del suelo"), "{n}"),
+    "frases_botin_coge": (tr("Uno de los tuyos recoge algo del suelo y te lo da"), "{n} y {cosa}"),
+    "frases_mascota_botin_si": (tr("Orden: tu mascota busca el botín del suelo"), "{nombre}"), "frases_mascota_botin_no": (tr("Orden: tu mascota deja el botín del suelo"), "{nombre}"),
+    "frases_mascota_botin_coge": (tr("Tu mascota recoge algo del suelo y te lo da"), "{nombre} y {cosa}"),
     "frases_aliado_policia": (tr("Uno de los tuyos dispara a la policía"), "{n} y {por}, quién carga con la búsqueda"),
     "frases_lab_investiga": (tr("La policía investiga y no te relaciona"), "{casa}"), "frases_lab_relaciona": (tr("La policía te relaciona con el laboratorio"), "{casa}"),
     "frases_bomberos_llegas": (tr("Llegas al incendio de tu aviso"), "{lugar}"), "frases_bomberos_aviso": (tr("Un fuego de la calle, para ti que vas en el camión"), "{nombre} y {situar}"),

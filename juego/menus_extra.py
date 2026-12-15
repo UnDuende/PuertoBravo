@@ -366,7 +366,7 @@ def menu_perro(p):
         if p.perro() is None:
             return [Opcion(tr('{perro} no está aquí ahora mismo: vuelve contigo en cuanto pises tierra').format(perro=(j.perro)),
                            ayuda=tr("Mientras no esté a tu lado no puedes acariciarlo, darle de comer ni mandarlo a buscar."))]
-        from . import perros
+        from . import perros, botin_companeros
         defensa = []
         if perros.defensa_activa(p):                             # la orden de atacar a quien te agrede (1.8.4, foro)
             if perros.atacando(p):
@@ -385,6 +385,10 @@ def menu_perro(p):
                 Opcion(tr("Acariciar"), lambda: (p.acariciar_perro(), m.refrescar(False)), ayuda=tr("Le sube la confianza poco a poco. Si le has hecho daño, así hacéis las paces.")),
                 Opcion(lambda: tr('Dar de comer: te quedan {get} raciones de pienso').format(get=(j.objetos.get('pienso', 0))), lambda: (p.alimentar_perro(), m.refrescar(False)),
                        ayuda=tr("Una ración le quita el hambre de casi un día y le sube mucho la confianza. El pienso se compra en la protectora de animales y en las tiendas.")),
+                Opcion(tr("Deja de recoger lo que haya por el suelo") if getattr(p, "orden_mascotas_botin", False) else tr("Tráeme lo que haya por el suelo"),
+                       lambda: (botin_companeros.alternar_mascotas(p), m.refrescar(False)),
+                       ayuda=tr("Mientras vais a pie, recoge el dinero, la munición, las armas y los objetos de valor que haya cerca de ti. La munición solo si ya llevas el arma, y las armas solo si no las tenías. "
+                                "No lo hace si está asustado, enfermo o con hambre. En un servidor en línea siguen las reglas del servidor.")),
                 Opcion(tr("Buscar por el olfato el objeto más cercano"), buscar, ayuda=tr("Lo mismo que la tecla Y.")),
                 Opcion(tr("Mandar a casa"), volver_y(p.mandar_perro_a_casa), ayuda=tr("Se va a tu vivienda y te espera allí, con comida y agua. Hace falta tener una casa. Para que vuelva, lo llamas desde este mismo menú."))]
     def renombrar():
