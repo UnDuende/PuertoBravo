@@ -18,6 +18,7 @@ from . import arsenal_red, golpes_red      # el armero, el taller de armas y los
 from . import accesibilidad, alcaldia, apagones, prestigio_vivo, arsenal_banda, ascensos, asistente, avisos_juego, banco_intereses, banda_heridos, bano, cafeina, caos, constructor, defensa, desarme, desgaste, epocas, gestor_mods, golpes_oficios, habilidades_mas, inquilinos_trato, joyas_puestas, mascotas_mas, menus_actualizar, menus_charla, menus_registro, menus_trucos, mercado_vivo, mision_al_entrar, mundo_abierto, musica, negocios_vida, ninera, nochevieja, novatos, pareja_se_entera, policia_golpes, portatil, ropa_hijos, sedes_banda, seguridad_privada, suplantacion, taller_modelos, venta_casa, ventanillas, votar, vozgen      # las opciones de la 1.8.5
 from . import agente_servicio, clasificaciones, menus_contenido, policia_equipo, reserva_policia
 from . import opciones_propias      # las opciones de juego propias de cada partida
+from . import opciones_serie as serie      # si cada opción es nueva, está cambiada o de serie
 from . import suenos_noche, tiempo_real, voluntad      # los sueños al dormir, el tiempo real y las sustancias que quitan la voluntad
 from . import marli      # Marli, la curandera de Fuentefría, y su historia
 from . import vida_honrada      # la Oficina de Empleo, las licitaciones, lo que se oye trabajando y el puesto del mercado
@@ -295,7 +296,8 @@ def opciones(app, abrir=True, construir=False):
                  "las del contenido para adultos, si está activado. Con no, que es lo de serie, esas opciones no se ven mientras no tienen efecto, y aparecen al momento "
                  "en cuanto cambias la opción de la que dependen; el menú dice cuántas aparecen o se ocultan, y no pierden lo que tenías elegido. "
                  "Con sí, se ven todas, y las que ahora no tienen efecto lo dicen. La ayuda F1 de cada opción dice de cuál depende o cuáles dependen de ella.")),
-        *asistente.entradas_opciones(app),     # el asistente, los perfiles y tus opciones (1.8.3), tras el idioma
+        serie.opcion(lista_p),      # decir en cada opción si es nueva, cambiada o de serie
+        *asistente.entradas_opciones(app, reg),     # el asistente, los perfiles, las opciones nuevas y tus opciones, tras el idioma
         seccion(tr("Voz"), [
             si_no("voz_sapi", tr("Usar la voz de Windows en lugar del lector de pantalla"),
                   tr("Con sí, el juego habla con la voz de Windows, que se ajusta justo debajo. Con no, habla tu lector de pantalla, y si no tienes ninguno abierto, la voz de Windows. Se aplica al momento."), al_cambiar=lambda: app.voz.cambiar(cfg["voz_sapi"])),
@@ -367,11 +369,11 @@ def opciones(app, abrir=True, construir=False):
                     muestra=lambda: musica.poner_igualar(cfg["musica_igualar"])),
             si_no("musica_ambiente", tr("Música de ambiente"), tr("Música de fondo que cambia con la situación. Se calla sola cuando pones la radio en un vehículo y vuelve cuando la apagas o te bajas.")),
             vol("vol_ambiente_musical", tr("Volumen de la música de ambiente"), tr("Respecto a la radio. Cámbialo con las flechas izquierda y derecha."), depende="musica_ambiente"),
-            Opcion(lambda: tr('La radio, al bajarte del vehículo: {v}').format(v=(tr('se queda en pausa y sigue luego por donde iba') if cfg['radio_pausa'] else tr('sigue sonando sin ti, como una emisora de verdad'))),
+            _clave(Opcion(lambda: tr('La radio, al bajarte del vehículo: {v}').format(v=(tr('se queda en pausa y sigue luego por donde iba') if cfg['radio_pausa'] else tr('sigue sonando sin ti, como una emisora de verdad'))),
                    ajuste=lambda d: (cfg.__setitem__("radio_pausa", not cfg["radio_pausa"]), setattr(app.radio, "pausa", bool(cfg["radio_pausa"]))),
                    ayuda=tr("Vale para todas las emisoras y para Mi música. En pausa: al bajarte, la canción se detiene, y al subir a cualquier vehículo sigue justo donde se quedó; "
                          "cada emisora recuerda la suya, así que al volver a una que dejaste, sigue con su canción. Sin pausa: la emisora sigue su curso aunque no la oigas, "
-                         "y al volver te la encuentras más adelante. Las canciones de menos de un minuto y medio empiezan siempre desde el principio.")),
+                         "y al volver te la encuentras más adelante. Las canciones de menos de un minuto y medio empiezan siempre desde el principio.")), "radio_pausa"),
             *radio_propia.opciones(si_no, lista_p),      # Mi música, una sola parada en la R, y las noticias a pie (foro)
             si_no("radio_coches", tr("En un servidor, oír la radio de los vehículos de otros jugadores"),
                   tr("Con sí, cuando tienes cerca el vehículo de otro jugador que lleva puesta una emisora del juego, la oyes floja y apagada, desde donde está su vehículo, "
@@ -397,12 +399,12 @@ def opciones(app, abrir=True, construir=False):
             si_no("pasos_alternos", tr("Tus pasos, uno a cada lado"),
                   tr("Con sí, que es como viene, tus pasos suenan uno un poco a la izquierda y el siguiente un poco a la derecha, como los dos pies. "
                   "Con no, todos suenan al centro, delante de ti. Vale con los dos motores de sonido.")),
-            Opcion(lambda: tr('Cambio de marchas al acelerar: {v}').format(v={"marchas": tr("con marchas, como un coche de verdad"), "sin_golpe": tr("con marchas, sin el golpe de la palanca"),
+            _clave(Opcion(lambda: tr('Cambio de marchas al acelerar: {v}').format(v={"marchas": tr("con marchas, como un coche de verdad"), "sin_golpe": tr("con marchas, sin el golpe de la palanca"),
                                                                               "continuo": tr("automático suave, sin marchas")}.get(cfg["sonido_marchas"], tr("con marchas, como un coche de verdad"))),
                    ajuste=lambda d: cfg.__setitem__("sonido_marchas", OPCIONES["sonido_marchas"][(OPCIONES["sonido_marchas"].index(cfg["sonido_marchas"]) + d) % 3]),
                    ayuda=tr("Al acelerar, tu vehículo mete las marchas como uno de verdad: el motor sube de vueltas, suena el golpe de la palanca y baja, varias veces, hasta que llega a la velocidad que lleva. "
                          "No es que algo vaya mal: es el cambio de marchas, y al frenar las baja. Con marchas, sin el golpe de la palanca, el motor sube y baja igual pero no suena el golpe. "
-                         "Con automático suave no hay marchas: el motor sube de tono poco a poco con la velocidad, sin subidas ni bajadas. Solo cambia cómo suena: el vehículo va igual. Las flechas izquierda y derecha lo cambian.")),
+                         "Con automático suave no hay marchas: el motor sube de tono poco a poco con la velocidad, sin subidas ni bajadas. Solo cambia cómo suena: el vehículo va igual. Las flechas izquierda y derecha lo cambian.")), "sonido_marchas"),
             si_no("tinnitus", tr("Oído amortiguado tras disparos y explosiones"),
                   tr("Los impactos cercanos apagan brevemente los sonidos del mundo. Las voces y las señales de orientación siguen claras."),
                   al_cambiar=app.aplicar_volumenes),
@@ -472,12 +474,12 @@ def opciones(app, abrir=True, construir=False):
                        "con no, nunca. Suena uno a la vez. Va aparte de Oído amortiguado, que apaga el mundo un momento."),
                     depende=D("pack_extendido", cuando=lambda c: packs.es_extendido(c["pack_sonidos"]) and c["pack_extendido"])),
             si_no("igualar_volumen", tr("Igualar el volumen de los sonidos cambiados"), tr("Lleva cada sonido de un pack, o que hayas sustituido a mano, al mismo nivel que tenía el original, para que ninguno quede demasiado fuerte ni demasiado flojo."), al_cambiar=app.recargar_sonidos),
-            Opcion(tr("Ajustar el volumen de cada sonido"), lambda: volumen_sonidos(app), ayuda=tr("Todos los sonidos del juego, por los mismos grupos que en Aprender los sonidos, y con un buscador. Intro los hace sonar y las flechas izquierda y derecha suben o bajan ese sonido en concreto, del 30 al 200 por ciento. Se suma a los volúmenes generales de arriba: primero se aplica el de cada sonido y encima el de efectos, ambiente o avisos. Dice cuántos tienes cambiados y deja restablecer uno, un grupo o todos.")),
+            serie.contiene(Opcion(tr("Ajustar el volumen de cada sonido"), lambda: volumen_sonidos(app), ayuda=tr("Todos los sonidos del juego, por los mismos grupos que en Aprender los sonidos, y con un buscador. Intro los hace sonar y las flechas izquierda y derecha suben o bajan ese sonido en concreto, del 30 al 200 por ciento. Se suma a los volúmenes generales de arriba: primero se aplica el de cada sonido y encima el de efectos, ambiente o avisos. Dice cuántos tienes cambiados y deja restablecer uno, un grupo o todos.")), ("vol_sonidos",)),
             *sonido_mas.opciones(si_no),         # enciclopedia, subtítulos, silbar, grabadora y oído (1.8.6, issue 144)
         ], tr("Volúmenes, música de ambiente y packs de sonidos.")),
-        Opcion(tr("Teclas y mando"), lambda: teclas_y_mando(app, mando),
+        serie.contiene(Opcion(tr("Teclas y mando"), lambda: teclas_y_mando(app, mando),
                ayuda=tr("El teclado y el mando: cambiar las teclas por categorías, cambiar los botones por funciones o botón a botón, la vibración y los nombres de los botones, "
-                        "y consultar todas las teclas y los botones que tienes ahora.")),
+                        "y consultar todas las teclas y los botones que tienes ahora.")), serie.EN_TECLAS_Y_MANDO),
         seccion(tr("Movimiento y conducción"), [
             lista("movimiento", tr("Movimiento a pie"), tr("En modo brújula el oído mira siempre al norte. Con giros, el sonido gira contigo.")),
             si_no("correr_alternar", tr("Correr con una pulsación, sin mantener la tecla"),
@@ -833,9 +835,9 @@ def opciones(app, abrir=True, construir=False):
             *bajos_fondos.opciones(si_no),               # cara nueva, condena por otro, recursos, cárcel e infiltrados (issue 143)
             *contrabando_pesado.opciones(si_no, lista_p, D),      # la mercancía escondida en los tráileres, los retenes, el avión y las trastiendas
             *tratos_hampa.opciones(lista_p, si_no),      # el infiltrado en la comisaría, el abogado de la banda, el casino y los golpes a la policía
-            dep.marcar(Opcion(tr("Qué sucesos callejeros salen"), lambda: menu_sucesos(app),
+            serie.contiene(dep.marcar(Opcion(tr("Qué sucesos callejeros salen"), lambda: menu_sucesos(app),
                               ayuda=tr("Cada suceso, del juego y de tus mods, con sí o no: por ejemplo, los maletines sí y los atracos no. Algunas localidades solo admiten unos cuantos.")),
-                       None, tr("Qué sucesos callejeros salen"), "sucesos"),
+                       None, tr("Qué sucesos callejeros salen"), "sucesos"), ("sucesos_apagados",)),
             *defensa.opciones(lista_p, D),      # de noche, armas pesadas (1.8.5, foro 976)
             tragaperras.opcion(None, lista_p=lista_p),      # cada sitio con sus máquinas (1.8.6, issue 135)
             si_no("defensa_propia", tr("Defensa propia: defenderte de quien te ataca primero no es delito"),
@@ -1843,8 +1845,8 @@ def opciones(app, abrir=True, construir=False):
             *nochevieja.opciones(lista_p, D),     # la Nochevieja vivida en la plaza con los tuyos (1.8.4, foro)
             *fiestas_mas.opciones(si_no),         # Navidad, enamorados, Todos los Santos... (1.8.6, issue 141)
         ], tr("El narrador de los sucesos, la calma después del peligro, el periódico, la tertulia, la crónica, el tiempo, las estaciones y las fiestas.")),
-        Opcion(tr("Personas e inteligencia artificial"), lambda: menus_charla.opciones_ia(app),
-               ayuda=tr("Cómo contestan las personas de la calle cuando les escribes lo que quieres: con el motor del juego o con una inteligencia artificial.")),
+        serie.contiene(Opcion(tr("Personas e inteligencia artificial"), lambda: menus_charla.opciones_ia(app),
+               ayuda=tr("Cómo contestan las personas de la calle cuando les escribes lo que quieres: con el motor del juego o con una inteligencia artificial.")), serie.EN_IA),
         seccion(tr("Partidas guardadas"), [
             *mundo_abierto.opciones(lista_p, si_no),      # el mundo que se abre, guardar cada poco y mientras no estabas (1.8.5)
             si_no("guardado_por_ranura", tr("Cada partida en su ranura, con su guardado automático y el rápido"),
@@ -1946,15 +1948,15 @@ def opciones(app, abrir=True, construir=False):
                     tr("Un servidor puede dejar jugar en línea lo que el juego tiene sin conexión: tus negocios, la vida diaria, los oficios, los robos, las historias, "
                        "las fiestas y más, cada cosa con el dinero que justifica él. Con todo, que es lo de serie, juegas todo lo que tenga encendido el servidor; con "
                        "lo básico, en cualquier servidor juegas como siempre; con a tu medida, eliges cada cosa en la opción de debajo. Sin conexión no cambia nada.")),
-            Opcion(tr("Lo que juegas en línea, a tu medida"), lambda: menus_contenido.menu(app),
-                   ayuda=tr("Un sí o no para cada cosa de lo que hay sin conexión que se puede jugar en un servidor. Solo cuenta con la opción de arriba en a tu medida.")),
+            serie.contiene(Opcion(tr("Lo que juegas en línea, a tu medida"), lambda: menus_contenido.menu(app),
+                   ayuda=tr("Un sí o no para cada cosa de lo que hay sin conexión que se puede jugar en un servidor. Solo cuenta con la opción de arriba en a tu medida.")), menus_contenido.CLAVES),
             *clasificaciones.opciones(si_no, lista_p),      # la clasificación local, el Salón de la Fama y cómo apareces en las de un servidor (issue 165)
             *alcaldia_red.opciones(lista_p),                # las noticias de la alcaldía de un servidor (issue 171)
         ], tr("Qué hace el juego cuando el servidor en el que juegas se reinicia o se corta la conexión, lo que se oye de la calle entre jugadores, lo que juegas en un servidor de lo que hay sin conexión y las clasificaciones.")),
-        Opcion(tr("Actualizaciones"), lambda: menus_actualizar.opciones(app),
-               ayuda=tr("Buscar una versión nueva del juego e instalarla, y elegir de dónde se actualiza: el servidor del juego, GitHub, los dos o una dirección tuya.")),
-        Opcion(tr("Registro para informar de fallos"), lambda: menus_registro.opciones(app),
-               ayuda=tr("El juego anota lo que pasa en cada sesión para poder encontrar los fallos. Aquí ves dónde está, qué contiene y cómo enviarlo.")),
+        serie.contiene(Opcion(tr("Actualizaciones"), lambda: menus_actualizar.opciones(app),
+               ayuda=tr("Buscar una versión nueva del juego e instalarla, y elegir de dónde se actualiza: el servidor del juego, GitHub, los dos o una dirección tuya.")), serie.EN_ACTUALIZACIONES),
+        serie.contiene(Opcion(tr("Registro para informar de fallos"), lambda: menus_registro.opciones(app),
+               ayuda=tr("El juego anota lo que pasa en cada sesión para poder encontrar los fallos. Aquí ves dónde está, qué contiene y cómo enviarlo.")), serie.EN_REGISTRO),
     ]
     if construir:
         return secciones
@@ -1983,6 +1985,8 @@ def opciones(app, abrir=True, construir=False):
                       al_cerrar=cfg.guardar, intro=tr("Las opciones están agrupadas por secciones. Pulsa Intro para entrar en una"))
     reg.preparar(secciones)
     opciones_propias.marcar_ayudas(app, reg)              # F1 dice si cada opción es de esta partida o general
+    if abrir:                                             # dice si es nueva, cambiada o de serie (sin abrir, se leen tal cual)
+        serie.marcar_registro(app, reg)
     principal_.registro = reg
     if abrir:
         app.abrir(principal_)

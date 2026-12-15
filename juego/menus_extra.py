@@ -8,6 +8,7 @@ from . import combustible as C
 from . import mundo as M
 from .extras2 import HABILIDADES, LOGROS
 from .menus import Menu, Opcion
+from . import opciones_serie as serie      # si cada opción es nueva, está cambiada o de serie
 from . import ayuda_teclas, mando_funciones          # Teclas y mando: el mando por categorías y por funciones (1.8.5)
 
 ROJOS = {1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36}
@@ -839,20 +840,20 @@ def opciones_mando(app):
         Opcion(tr("Cambiar los botones por funciones"), lambda: mando_funciones.abrir(app),
                ayuda=tr("Por lo que quieres hacer: entras en una categoría, eliges la acción, dónde (a pie, al volante o con la combinación) y con qué botón. "
                         "Lo que hacía ese botón pasa al que queda libre, para que ninguna acción se pierda. Se guarda al momento.")),
-        Opcion(lambda: tr('Nombres de los botones del mando: {v}').format(v=NOMENCLATURAS.get(cfg["mando_nombres"], NOMENCLATURAS["auto"])), ajuste=tipo,
+        serie.marcar(app, Opcion(lambda: tr('Nombres de los botones del mando: {v}').format(v=NOMENCLATURAS.get(cfg["mando_nombres"], NOMENCLATURAS["auto"])), ajuste=tipo,
                ayuda=tr("Cómo dice el juego los botones del mando, en lo que cuenta, en las ayudas y en las listas de botones. Automático, el de serie, usa los nombres del mando que se detecta: "
                         "Xbox o PlayStation. Xbox: A, B, X e Y. PlayStation: Equis, Círculo, Cuadrado y Triángulo. Nintendo: las mismas letras que Xbox en otro sitio, la B abajo, la A a la derecha, "
                         "la Y a la izquierda y la X arriba. Por posición, que vale para cualquier mando: botón de acción inferior, derecho, izquierdo y superior; botones superiores izquierdo y derecho; "
                         "gatillos, palancas, cruceta y los botones de menú y de vista o compartir. Solo cambia el nombre: cada botón sigue haciendo lo mismo según dónde está. "
-                        "Izquierda y derecha pasan de una a otra.")),
-        Opcion(lambda: tr('Decir los botones del mando en lugar de las teclas: {v}').format(v=(tr('sí') if cfg['mando_textos'] else tr('no'))),
+                        "Izquierda y derecha pasan de una a otra.")), "mando_nombres"),
+        serie.marcar(app, Opcion(lambda: tr('Decir los botones del mando en lugar de las teclas: {v}').format(v=(tr('sí') if cfg['mando_textos'] else tr('no'))),
                ajuste=lambda d: cfg.__setitem__("mando_textos", not cfg["mando_textos"]),
                ayuda=tr("Con un mando conectado, lo que el juego cuenta mientras juegas y lo que explican los tutoriales y las escenas nombra el botón que hace cada cosa: "
                      "pulsa el gatillo izquierdo, en vez de pulsa Q. Lo que va en una combinación se dice con ella. Lo que no tiene botón se sigue diciendo con su tecla, y está en el menú de acciones. Sin mando conectado no cambia nada. "
-                     "Las frases que cambian las lee tu lector de pantalla, no la voz grabada.")),
-        Opcion(lambda: tr('Vibración: {v}').format(v=(tr('sí') if cfg['mando_vibracion'] else tr('no'))), ajuste=vib, ayuda=tr("El mando vibra con los golpes, los disparos que recibes, las explosiones y cuando pica un pez.")),
-        Opcion(lambda: tr('Fuerza de la vibración: {int} por ciento').format(int=(int(cfg['vibracion_fuerza'] * 100))), ajuste=fuerza,
-               ayuda=tr("Izquierda y derecha la bajan y la suben, del veinte al cien por cien. Cada cambio hace vibrar el mando para que la notes.")),
+                     "Las frases que cambian las lee tu lector de pantalla, no la voz grabada.")), "mando_textos"),
+        serie.marcar(app, Opcion(lambda: tr('Vibración: {v}').format(v=(tr('sí') if cfg['mando_vibracion'] else tr('no'))), ajuste=vib, ayuda=tr("El mando vibra con los golpes, los disparos que recibes, las explosiones y cuando pica un pez.")), "mando_vibracion"),
+        serie.marcar(app, Opcion(lambda: tr('Fuerza de la vibración: {int} por ciento').format(int=(int(cfg['vibracion_fuerza'] * 100))), ajuste=fuerza,
+               ayuda=tr("Izquierda y derecha la bajan y la suben, del veinte al cien por cien. Cada cambio hace vibrar el mando para que la notes.")), "vibracion_fuerza"),
         Opcion(tr("Probar la vibración"), probar, ayuda=tr("El mando vibra un momento para que compruebes que la nota. Hace falta tenerlo conectado.")),
         Opcion(tr("Reasignar los botones a pie"), lambda: reasignar("pie", tr("Botones a pie")),
                ayuda=tr("Eliges qué hace cada botón cuando vas andando. Los cambios se guardan al momento.")),
