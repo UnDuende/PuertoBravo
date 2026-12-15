@@ -137,5 +137,6 @@ def aplicar(esquemas, secciones):
     suceso[fin:fin] = [dict(cp) for cp in CAMPOS_SUCESO[1:]]
     buena = esquemas["buena_accion"]["campos"]
     buena.insert(next((k for k, cp in enumerate(buena) if cp["k"] == "texto"), 1), dict(CAMPO_BUENA))
-    pos = next((k for k, x in enumerate(secciones) if x[0] == "sucesos"), len(secciones) - 1) + 1
+    claves = [x[0] for x in secciones]                           # junto a los sucesos callejeros, detrás de su gas pimienta
+    pos = claves.index("defensa") + 1 if "defensa" in claves else claves.index("sucesos") + 1 if "sucesos" in claves else len(secciones)
     secciones[pos:pos] = SECCIONES
