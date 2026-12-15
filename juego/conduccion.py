@@ -1124,6 +1124,8 @@ class Conduccion:
         """Asistente: frena solo para no embestir al vehículo que va delante en tu carril."""
         dx, dy = M.DIRS[v.dir]
         mejor = None
+        # cuanto más rápido, más lejos mira: con mucha prisa no le daba tiempo a frenar en 40 metros (issue 228)
+        alcance = max(40.0, v.vel * v.vel / max(1.0, 2.0 * freno * 1.6) + 12.0)
         for o in self.vehiculos:
             # las patrullas que te persiguen no cuentan; las que van de ronda son un coche más, y se frena tras ellas
             # una patrulla parada con los agentes fuera sí es un obstáculo, te busquen o no: antes el piloto la embestía una y otra vez
@@ -1133,15 +1135,24 @@ class Conduccion:
                 continue
             a = (o.x - v.x) * dx + (o.y - v.y) * dy
             lat = abs((o.x - v.x) * dy - (o.y - v.y) * dx)
-            if 0 < a < 40 and lat < 2.3 and (mejor is None or a < mejor[0]):
+            if 0 < a < alcance and lat < 2.3 and (mejor is None or a < mejor[0]):
                 vel_o = o.vel * (1 if o.ia not in ("aparcado", None) and o.dir == v.dir else 0)
                 mejor = (a, max(0.0, vel_o), o)
+            elif 0 < a < alcance and o.dir % 2 != v.dir % 2 and abs(o.vel) > 1.0 and v.vel > 1.0:
+                # el que cruza por delante: si va a llegar al cruce cuando llegas tú, se frena como ante uno parado. Con prisa
+                # el piloto se salta los semáforos y antes embestía de lado a quien cruzaba con su verde, policía incluida (issue 228)
+                odx, ody = M.DIRS[o.dir]
+                falta = ((v.x + dx * a) - o.x) * odx + ((v.y + dy * a) - o.y) * ody
+                if -3.0 < falta < 60.0 and abs(falta / abs(o.vel) - a / v.vel) < 1.5 and (mejor is None or a < mejor[0]):
+                    mejor = (a, 0.0, o)
         if mejor is None:
             self.t_atasco = 0.0
             return
         a, vel_o, delante = mejor
         hueco = a - 5.5
-        seguro = vel_o + max(0.0, hueco) * 0.9
+        # lo que da para parar en ese hueco con la frenada del coche (con margen); la regla de antes, 0,9 por metro, dejaba ir
+        # demasiado rápido de lejos: con 64 metros permitía 58 m/s, que necesitan más de cien para parar (issue 228)
+        seguro = vel_o + min(max(0.0, hueco) * 0.9, math.sqrt(2.0 * freno * 1.6 * 0.8 * max(0.0, hueco)))
         if v.vel > seguro:
             v.vel = max(seguro if hueco > 0 else 0.0, v.vel - freno * 1.6 * dt)
         if v.vel < 0.5 and vel_o < 0.5:
