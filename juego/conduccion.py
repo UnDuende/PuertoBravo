@@ -1317,9 +1317,7 @@ class Conduccion:
         if abs(v.vel) > 3:
             for p in self.personas:
                 if not p.muerto and p.tipo not in ("aliado", "perro") and abs(p.x - v.x) < 3 and abs(p.y - v.y) < 3 and p.dist(v.x, v.y) < 2.3:
-                    self.son("golpe", xy=(p.x, p.y))
-                    self.danar_persona(p, abs(v.vel) * 8, atropello=True)
-                    v.vel *= 0.8
+                    self.vc_atropellar(v, p)
 
     # ------------------------------------------------- vehículos del mundo
     def _obstaculo(self, v, alcance=13.0):

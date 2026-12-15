@@ -1540,7 +1540,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         sx, sy = math.sin(rad), math.cos(rad)
         cosas = []
         cand = [(l.x, l.y, l.nombre) for l in self.mundo.lugares.values()]
-        cand += [(p.x, p.y, p.nombre) for p in self.personas if not p.muerto]
+        cand += [(p.x, p.y, p.nombre + (tr(", herido en el suelo") if getattr(p, "atrop_suelo", 0.0) > 0 else tr(", cadáver") if p.muerto else "")) for p in self.personas if not p.muerto or getattr(p, "queda", False)]
         cand += [(v.x, v.y, v.nombre) for v in self.vehiculos if v is not self.j.veh and not v.muerto]
         cand += [(o.x, o.y, o.nombre) for o in self.objetos]
         lugares = len(self.mundo.lugares)
@@ -1594,7 +1594,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
             lista += [(v.nombre + (tr(", vehículo aparcado") if v.ia == "aparcado" else tr(", policía") if v.ia == "policia" else tr(", en marcha") if v.ia else tr(", vehículo parado")), v.x, v.y, v)
                       for v in self.vehiculos if v is not self.j.veh and not v.muerto and v.dist(x, y) <= 70 * k]
         if f in ("todo", "personas"):
-            lista += [(_opis_radar(p) + (tr(" hostil") if p.hostil else ""), p.x, p.y, p) for p in self.personas if not p.muerto and p.dist(x, y) <= 60 * k]
+            lista += [(_opis_radar(p) + (tr(", herido en el suelo") if getattr(p, "atrop_suelo", 0.0) > 0 else tr(", cadáver") if p.muerto else tr(" hostil") if p.hostil else ""), p.x, p.y, p) for p in self.personas if p.dist(x, y) <= 60 * k and (not p.muerto or getattr(p, "queda", False))]
             lista += [(tr("{n}, tu amigo, {como}").format(n=r.nombre, como=self.como_va(r)), r.x, r.y, r) for r in getattr(self, "remotos", {}).values()
                       if r.mapa == self.mundo.id and r.visto and r.dist(x, y) <= 200]
         if f in ("todo", "objetos"):
@@ -2912,7 +2912,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
             d = p.dist(x, y)
             if p.tipo in ("aliado", "perro") and not p.muerto:
                 continue
-            if d > 110 or (p.muerto and (d > 50 or self.t - p.t_estado > 25)):
+            if self.vc_poblar_persona(p, d):
                 self.personas.remove(p)
         if m.tipo == "mar":
             for v in list(self.vehiculos):

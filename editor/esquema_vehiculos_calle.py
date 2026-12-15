@@ -23,6 +23,23 @@ _G_X = tr("Acciones con la X en un vehículo")
 _NUMEROS = {
     "vel_minima": (tr("Metros por segundo desde los que un vehículo te atropella"), _G_ATRO, tr("Más despacio, solo te roza."), 0.5, 50),
     "dano_min": (tr("Daño mínimo de un atropello"), _G_ATRO, "", 0.5, 200),
+    "vuelo_min": (tr("Metros que vuela el peatón al darle el coche, como poco"), _G_ATRO, "", 0, 30),
+    "vuelo_max": (tr("Y como mucho"), _G_ATRO, "", 0, 30),
+    "vuelo_por_vel": (tr("Metros de vuelo por cada metro por segundo del coche"), _G_ATRO, "", 0, 5),
+    "atropello_frena": (tr("Lo que le queda a la velocidad del coche tras atropellar"), _G_ATRO, tr("0,8 es un ochenta por ciento."), 0.1, 1),
+    "suelo_min": (tr("Segundos que el herido se queda en el suelo, como poco"), _G_ATRO, "", 0, 60),
+    "suelo_max": (tr("Y como mucho"), _G_ATRO, "", 0, 120),
+    "suelo_por_dano": (tr("Segundos de más en el suelo por cada punto de daño"), _G_ATRO, "", 0, 5),
+    "gemido_metros": (tr("Metros a los que se oye gemir al herido"), _G_ATRO, "", 0, 100),
+    "gemido_cada": (tr("Segundos entre un gemido y el siguiente"), _G_ATRO, "", 0.2, 30),
+    "levanta_metros": (tr("Metros a los que se dice que el herido se levanta"), _G_ATRO, "", 0, 100),
+    "botin_dinero_pct": (tr("Probabilidad de que se le caiga la cartera al atropellarlo"), _G_ATRO, tr("De 0 a 100, por ciento."), 0, 100),
+    "botin_dinero_min": (tr("Euros de la cartera, como poco"), _G_ATRO, "", 0, 10000),
+    "botin_dinero_max": (tr("Y como mucho"), _G_ATRO, "", 0, 10000),
+    "botin_objeto_pct": (tr("Probabilidad de que se le caiga un objeto de valor"), _G_ATRO, tr("Si es policía no se le cae."), 0, 100),
+    "botin_herido_pct": (tr("Lo que se multiplican esas probabilidades si solo queda herido"), _G_ATRO, tr("De 0 a 100, por ciento."), 0, 100),
+    "escena_metros": (tr("Metros a los que se queda la escena de un atropello con muerto"), _G_ATRO, tr("Más lejos, se retira el cuerpo."), 50, 1000),
+    "escena_seg": (tr("Segundos que se queda la escena de un atropello con muerto"), _G_ATRO, "", 10, 3600),
     "sangra_aviso": (tr("Segundos entre un aviso de que sangras y el siguiente"), _G_ATRO, "", 0, 600),
     "hospital_horas": (tr("Horas que pasas en el hospital para curarte una lesión"), _G_ATRO, "", 0.25, 72),
     "aviso_metros": (tr("Metros por delante a los que avisa un coche parado"), _G_PIE, "", 0.3, 10),
@@ -78,7 +95,13 @@ _NUMEROS = {
                      tr("Más cerca, primero da media vuelta para salir por donde ha venido."), 10, 500),
 }
 _FRASES = {
-    "frases_atropello": (tr("Te atropellan"), "{vehiculo} o {Vehiculo}"), "frases_mortal": (tr("Un atropello mortal"), "{vehiculo} o {Vehiculo}"),
+    "frases_atropello": (tr("Te atropellan"), "{vehiculo} o {Vehiculo}"),
+    "frases_atropello_muerto": (tr("Un peatón muerto por el coche"), "{metros} y {botin}"),
+    "frases_atropello_herido": (tr("Un peatón herido por el coche"), "{metros} y {botin}"),
+    "frases_botin_suelo": (tr("Lo que se le cae al suelo"), "{lista}"),
+    "frases_sin_botin": (tr("Un muerto sin nada encima"), ""),
+    "frases_herido_se_levanta": (tr("El herido se levanta"), ""),
+    "frases_mortal": (tr("Un atropello mortal"), "{vehiculo} o {Vehiculo}"),
     "frases_leve": (tr("Sin nada roto"), ""), "frases_curada": (tr("Una lesión curada"), "{lesion} o {Lesion}"),
     "frases_sangras": (tr("Sigues sangrando"), ""), "frases_hospital": (tr("Te atienden en el hospital"), "{lesion} y {horas}"),
     "frases_ambulancia": (tr("La ambulancia del móvil te lleva al hospital por una lesión"), "{hospital}, {lesion}, {horas}, {euros} y {hora}"),
@@ -107,7 +130,7 @@ _FRASES = {
     "frases_atasco_aparta": (tr("En un atasco, el coche que estorba se aparta"), "{quien}, {vehiculo} o {Vehiculo}"),
     "frases_atasco_rodea": (tr("En un atasco, quien conduce rodea el vehículo que no se mueve"), "{quien}, {vehiculo} o {Vehiculo}"),
 }
-_ENTEROS = ("grua_taller", "apagar_paga", "grua_lista")
+_ENTEROS = ("grua_taller", "apagar_paga", "grua_lista", "botin_dinero_min", "botin_dinero_max")
 
 
 def _campos_ajuste():
