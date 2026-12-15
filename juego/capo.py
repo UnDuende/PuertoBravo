@@ -92,14 +92,26 @@ class Capo:
     def banda_paga_txt(self):
         paga = getattr(self.j, "banda_paga", "normal")
         sueldo = int(self.precio("sueldo_banda", 60) * self.banda_paga_factor())
-        return tr('Paga de la banda: {paga}, {sueldo} euros cada uno cada medianoche').format(paga=(paga), sueldo=(sueldo))
+        texto = tr('Paga de la banda: {paga}, {sueldo} euros cada uno cada medianoche').format(paga=(paga), sueldo=(sueldo))
+        if paga == "baja":
+            texto += tr(". La paga baja resta {n} de lealtad al día.").format(n=AJ.entero("lealtad_baja_resta"))
+        elif paga == "alta":
+            from .banda_propia import AJ as BPAJ
+            normal = BPAJ.entero("descontrol_resta")
+            retiene = self.bp_descontrol_resta()
+            if normal:
+                texto += tr(". Cada día +{suma} de lealtad; sin mando, el descontrol resta {retiene} en vez de {normal}.").format(
+                    suma=AJ.entero("lealtad_alta_suma"), retiene=retiene, normal=normal)
+            else:
+                texto += tr(". Cada día +{suma} de lealtad.").format(suma=AJ.entero("lealtad_alta_suma"))
+        return texto
 
     def banda_cambiar_paga(self):
         j = self.j
         actual = getattr(j, "banda_paga", "normal")
         j.banda_paga = PAGAS[(PAGAS.index(actual) + 1) % 3] if actual in PAGAS else "normal"
         efecto = {"baja": tr("Ahorras, pero se te irán enfriando."), "normal": tr("Lo justo: si les haces caso, ni ganan ni pierden lealtad."),
-                  "alta": tr("Cuesta más, pero cada día te son algo más leales.")}[j.banda_paga]
+                  "alta": tr("Cuesta más; la paga alta retiene parte del descontrol.")}[j.banda_paga]
         return self.banda_paga_txt() + ". " + efecto
 
     def estado_animo_banda(self, f):

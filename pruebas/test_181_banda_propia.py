@@ -180,6 +180,24 @@ def test_sin_mandos_una_banda_grande_se_enfria_y_con_ellos_no(robot):
     assert p.bp_cubiertos() >= 20 and all(f["lealtad"] >= 70 for f in fichas) and not avisos
 
 
+def test_la_paga_alta_compensa_parte_del_descontrol(robot):
+    p = _partida(robot)
+    fichas = _banda(p, 12, barrios=12)
+    for f in fichas:
+        f.update(rango="soldado", lealtad=50, alta=p.dia)
+    p.j.banda_paga = "normal"
+    p._lealtad_del_dia()
+    p._bp_mando([])
+    assert all(f["lealtad"] == 48 for f in fichas)                 # sin mando, -2 y la paga normal no compensa
+    for f in fichas:
+        f["lealtad"] = 50
+    p.j.banda_paga = "alta"
+    p._lealtad_del_dia()
+    p._bp_mando([])
+    assert all(f["lealtad"] == 51 for f in fichas)                 # +2 de paga alta, -1 de descontrol con paga alta
+    assert "descontrol resta 1 en vez de 2" in p.banda_paga_txt()
+
+
 def test_quien_merece_ascender_y_no_asciende_se_queja(robot):
     p = _partida(robot)
     f = _banda(p, 3)[0]
