@@ -47,6 +47,21 @@ def test_la_sociedad(robot):
     assert mv.huelga_transporte()
 
 
+def test_la_huelga_para_el_autobus_y_el_tren_y_cada_uno_lo_dice_bien(robot):
+    from juego import menus_lugares
+    p = robot.nueva_partida()
+    p.j.mundo_vida.huelga = True
+    bus = next(x for x in p.lugares.values() if x.tipo == "estacion")
+    tren = next(x for x in p.lugares.values() if x.tipo == "tren")
+    n = len(robot.app.voz.registro)
+    menus_lugares.estacion(p, bus)
+    dicho = " | ".join(robot.app.voz.registro[n:])
+    assert "no sale ningún autobús" in dicho and "tren" not in dicho
+    n = len(robot.app.voz.registro)
+    menus_lugares.tren(p, tren)
+    assert "no sale ningún tren" in " | ".join(robot.app.voz.registro[n:])
+
+
 def test_una_catastrofe_en_cuatro_fases(robot):
     p = robot.nueva_partida()
     p.cfg["rescates_graves"] = "no"                  # el rescate de siempre; el que se juega de oído, en test_236_rescates_juicios.py

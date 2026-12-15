@@ -369,7 +369,8 @@ def menu_negocios(p):
 def opciones_negocio(p, l, refrescar):
     """Las opciones de dirección de un negocio tuyo, para su menú."""
     if p.en_servidor:
-        return []
+        motivo = p.hon_bloqueo() or tr("En un servidor en línea la dirección del negocio la lleva el servidor.")
+        return [Opcion(tr("Dirección del negocio: no disponible en un servidor"), lambda: p.decir(motivo, True), ayuda=motivo)]
     e = p.hon_emp(l)
     p.hon_visitar(l)
 

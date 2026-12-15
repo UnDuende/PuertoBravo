@@ -152,7 +152,7 @@ def estacion(p, l):
     app = p.app
     if p.sis.mundo_vida.huelga_transporte():                     # huelga de transporte (mundo_vida.py, 1.8.6)
         app.son("error")
-        return app.decir(tr("{nombre}. Hoy hay huelga de transporte: no sale ningún tren.").format(nombre=l.nombre), True)
+        return app.decir(tr("{nombre}. Hoy hay huelga de transporte: no sale ningún autobús.").format(nombre=l.nombre), True)
     if p.j.veh:
         if p.trabajo and p.trabajo.get("tipo") == "camion" and p.trabajo.get("veh") is p.j.veh:
             app.decir(tr('{nombre}. La carga no viaja en autobús: se lleva con el camión, por carretera. Pulsa G y el GPS te guía hasta la salida.').format(nombre=(l.nombre)), True)
@@ -253,6 +253,9 @@ def tranvia(p, l):
 # ------------------------------------------------------------------ tren: para ir a otras localidades por tierra
 def tren(p, l):
     app = p.app
+    if p.sis.mundo_vida.huelga_transporte():                     # huelga de transporte (mundo_vida.py, 1.8.6)
+        app.son("error")
+        return app.decir(tr("{nombre}. Hoy hay huelga de transporte: no sale ningún tren.").format(nombre=l.nombre), True)
     if p.j.veh:
         app.decir(tr('{nombre}. Bájate del vehículo para coger el tren.').format(nombre=(l.nombre)), True)
         return

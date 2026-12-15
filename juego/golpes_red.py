@@ -2,10 +2,10 @@
 decide el servidor (servidor/golpes_grandes.py), con el contrato de las escenas privadas; aquí se prepara, se juega y se
 dice lo que contesta.
 
-- En la puerta de un local con caja (y en el banco), «Preparar un golpe grande con tu grupo o tu banda»: eliges a quién de
-  tu grupo o tu banda que tengas al lado te llevas y su papel (conductor, vigilante, escolta, el de la caja, tirador), y se
+- En la puerta de un local con caja (y en el banco), «Preparar un golpe grande con los jugadores en línea de tu grupo o banda»: eliges a quién de
+  esos jugadores tengas al lado te llevas y su papel (conductor, vigilante, escolta, el de la caja, tirador), y se
   lo propones. Cada uno dice si se apunta, según su opción «Cuando te proponen un golpe grande en línea»: preguntar, que es
-  lo de serie, apuntarse siempre con su grupo o su banda, o no apuntarse nunca.
+  lo de serie, apuntarse siempre con los jugadores en línea de su grupo o banda, o no apuntarse nunca.
 - Cuando todos dicen que sí, el servidor abre la escena: nadie más entra y nadie de fuera os puede herir. Quien lo prepara
   juega el golpe (los guardias, la caja y la huida) y su juego va diciendo al servidor cada fase; los demás la oyen por la
   radio, con su papel. El botín lo valora el servidor y lo reparte a partes iguales; la búsqueda la pone él.
@@ -39,8 +39,8 @@ def modo(p):
 
 def opciones(lista_p):
     return [lista_p("golpes_en_linea", tr("Cuando te proponen un golpe grande en línea"),
-                    {"preguntar": tr("te pregunta si te apuntas"), "aceptar": tr("te apuntas siempre con tu grupo o tu banda"), "no": tr("no te apuntas nunca")},
-                    tr("En un servidor en línea, alguien de tu grupo o de tu banda que esté a tu lado puede proponerte un golpe grande en un local con caja, "
+                    {"preguntar": tr("te pregunta si te apuntas"), "aceptar": tr("te apuntas siempre con los jugadores en línea de tu grupo o banda"), "no": tr("no te apuntas nunca")},
+                    tr("En un servidor en línea, un jugador en línea de tu grupo o banda que esté a tu lado puede proponerte un golpe grande en un local con caja, "
                        "con tu papel. Con te pregunta si te apuntas, que es lo de serie, se abre un menú con Sí y No. Con te apuntas siempre, entras sin "
                        "preguntar. Con no te apuntas nunca, se le dice que no. Dentro, el botín lo reparte el servidor a partes iguales y la búsqueda os "
                        "cae a todos."))]
@@ -98,10 +98,10 @@ class GolpesRed(Subsistema):
             return []
         texto = self.motivo()
         if texto:
-            return [Opcion_(tr("Preparar un golpe grande con tu grupo: no se juega en este servidor"), lambda: self._no(texto), ayuda=texto)]
+            return [Opcion_(tr("Preparar un golpe grande con los jugadores en línea de tu grupo o banda: no se juega en este servidor"), lambda: self._no(texto), ayuda=texto)]
         minimo = int(((contenido.perfil(self.p) or {}).get("bandas") or {}).get("grupo_min", 2))
-        return [Opcion_(tr("Preparar un golpe grande con tu grupo o tu banda"), lambda: self.preparar(l),
-                        ayuda=tr("Con los de tu grupo o tu banda que tengas al lado, {n} como poco contándote a ti, cada uno con su papel. Va en una escena "
+        return [Opcion_(tr("Preparar un golpe grande con los jugadores en línea de tu grupo o banda"), lambda: self.preparar(l),
+                        ayuda=tr("Con los jugadores en línea de tu grupo o banda que tengas al lado, {n} como poco contándote a ti, cada uno con su papel. Va en una escena "
                                  "privada: nadie más entra. El botín lo valora y lo reparte el servidor a partes iguales, y la búsqueda os cae a todos. El "
                                  "local, y cada uno, quedan en espera un rato después.").format(n=minimo))]
 
@@ -114,7 +114,7 @@ class GolpesRed(Subsistema):
 
     # ------------------------------------------------------------------ prepararlo
     def candidatos(self):
-        """Los de tu grupo o tu banda que tienes al lado."""
+        """Los jugadores en línea de tu grupo o banda que tienes al lado."""
         p = self.p
         x, y = p.pos()
         mapa = getattr(p.mundo, "id", None)
@@ -136,7 +136,7 @@ class GolpesRed(Subsistema):
             return self._no(tr("Termina antes lo que tienes entre manos."))
         gente = self.candidatos()
         if not gente:
-            return self._no(tr("Para un golpe grande necesitas a alguien de tu grupo o de tu banda a tu lado. Invítale a tu grupo desde En línea."))
+            return self._no(tr("Para un golpe grande necesitas a otro jugador en línea de tu grupo o banda a tu lado. Invítale a tu grupo desde En línea."))
         lista = papeles()
         plan = {r.id: lista[k % len(lista)] for k, r in enumerate(gente)}
 
@@ -159,8 +159,8 @@ class GolpesRed(Subsistema):
 
         def ops():
             out = [Opcion(tr("Cómo va un golpe grande en línea"), lambda: p.decir(tr(
-                "Tú lo llevas: entras, acabas con los guardias, coges la caja y te llevas a todos en la huida. Cada uno de los tuyos tiene su papel y oye las "
-                "fases por la radio. Se propone a todos y cada uno dice si se apunta. El botín lo valora el servidor y lo reparte a partes iguales, también a "
+                "Tú lo llevas: entras, acabas con los guardias, coges la caja y te llevas a todos en la huida. Cada jugador de tu grupo o banda tiene su papel y oye las "
+                "fases por la radio. Se propone a todos y cada jugador dice si se apunta. El botín lo valora el servidor y lo reparte a partes iguales, también a "
                 "quien se caiga por el camino; si os cogen, si caéis o si se pierde la caja, no hay botín y la búsqueda os cae a todos."), True),
                           ayuda=tr("Intro para oírlo entero."))]
             for r in gente:
