@@ -1467,6 +1467,26 @@ r("motor_autobus_electrico", [sfx("tram", dur=2.9, speed=0.3, seed=303, gain=0.6
 r("carga_electrica", [sfx("switch", state="on", seed=305), sfx("click", tone=2300, at=0.045), sfx("beep", freq=1320, dur=0.1, at=0.25, gain=0.5),
                       sfx("beep", freq=1760, dur=0.1, at=0.37, gain=0.5), sfx("forcefield", dur=1.0, seed=306, at=0.5, gain=0.4, fx=[lp(2500), fade(0.25, 0.3)])], dur=1.5)
 
+# ================================================================== el trabajo de periodista y el furgón blindado robado
+# La redacción es gente y teclados con un teléfono al fondo; el tecleo de la crónica, largo, con la barra y el punto y aparte;
+# la grabadora, su botón, la cinta y una voz. La radial chilla y muerde en bucle; la caja cede con metal y bisagras; la tinta, petardo y spray.
+_tec = [0.0, 0.1, 0.19, 0.3, 0.4, 0.72, 0.8, 0.9, 1.0, 1.1, 1.18, 1.5, 1.6, 1.7, 1.78, 1.9]
+r("pr_redaccion", [sfx("crowd", mood="murmur", size=0.35, dur=3.2, lang="es", seed=307, gain=0.6)]
+  + [sfx("keyboard", seed=308 + i, at=0.2 + t, gain=0.35) for i, t in enumerate(_tec[:10])]
+  + [sfx("phone_ring", dur=0.9, pattern="single", seed=320, at=0.9, gain=0.2, fx=LEJOS), sfx("paper", action="turn", seed=321, at=1.6, gain=0.3)], dur=3.2)
+r("pr_teclear", [sfx("keyboard", seed=322 + i, at=t, gain=0.8) for i, t in enumerate(_tec)]
+  + [sfx("keyboard", key="space", seed=340, at=0.55), sfx("keyboard", key="space", seed=341, at=1.32), sfx("keyboard", key="enter", seed=342, at=2.15)], dur=2.4)
+r("pr_entrevista", [sfx("switch", state="on", seed=343), sfx("noise", dur=1.8, color="white", at=0.08, gain=0.05, fx=[hp(3000), fade(0.05, 0.1)]),
+                    sfx("crowd", mood="murmur", size=0.02, dur=1.4, lang="es", seed=344, at=0.3, gain=0.8, fx=[bp(1200, 0.7)]),
+                    sfx("switch", state="off", seed=345, at=1.9, gain=0.6)], dur=2.0)
+r("fb_radial", [sfx("engine", rpm=180, dur=2.4, gain=0.4, fx=[lp(3000)]), sfx("noise", dur=2.4, color="white", gain=0.6, fx=[hp(2500), trem(1.8, 0.4)]),
+                sfx("tone", freq=3400, dur=2.4, wave="sine", gain=0.12, fx=[vib(1.8, 0.1)]),
+                rep(sfx("click", tone=9000, gain=0.25), 30, 0.07)], dur=2.0, loop=0.2)
+r("fb_abrir", [sfx("hit", dur=0.4, tone=140, crunch=0.6), sfx("cell_door", size=0.9, seed=346, at=0.5, gain=0.8),
+               sfx("creak", dur=1.1, pitch=0.9, seed=347, at=0.8, gain=0.6), sfx("hit", dur=0.5, tone=95, crunch=0.3, at=1.95, gain=0.9)], dur=2.6)
+r("fb_tinta", [sfx("pop", freq=300), sfx("spray", dur=1.2, shake=0.2, seed=348, at=0.03, gain=0.6),
+               rep(sfx("water_drip", pitch=1.2, seed=349, gain=0.25), 6, 0.2)], dur=1.8)
+
 # ================================================================== colas recortadas
 # El eco y la reverberación alargan algunos sonidos mucho más que el original del juego: se cortan donde la cola baja
 # de este nivel (dB), para que duren lo que deben y no se pisen al repetirse.

@@ -1,6 +1,6 @@
 PACK DE SONIDOS «MODELADO FÍSICO» PARA PUERTO BRAVO
 
-Los 869 sonidos del juego, más 182 variaciones de los que más se repiten y 32 sonidos
+Los 875 sonidos del juego, más 182 variaciones de los que más se repiten y 32 sonidos
 extendidos (disparos y explosiones de lejos y desde dentro, pitidos de oídos), generados por
 modelado físico con el programa de la carpeta generador (Python y numpy). No hay ni una grabación ni un sonido
 descargado: cada motor sale de sus cilindros, su encendido y su tubo de escape; cada golpe, de los modos de
