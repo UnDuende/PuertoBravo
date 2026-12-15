@@ -189,9 +189,28 @@ def test_el_traslado_y_asaltar_el_furgon(robot):
     # al día siguiente del traslado ya está en Monteferro: ni furgón ni comisaría
     g = p.banda_fichas()[1]
     p.det_detener(g)
-    p.dia = g["det"]["traslado"] + 1
+    p.dia = g["det"]["traslado"]
+    p.dia_detenidos()                                                  # sigue en el calabozo y ve el aviso del furgón
+    p.dia += 1
     p.dia_detenidos()
     assert g["det"]["prision"] and p.det_puede_asaltar(g, "comisaria") and p.det_fianza(g) > g["det"]["fianza"]
+
+
+def test_si_vuelves_despues_del_traslado_te_dan_otro_dia(robot):
+    p = _partida(robot)
+    f = _banda(p)[0]
+    p.det_detener(f)
+    p.dia = f["det"]["traslado"] + 3                                  # estabas fuera cuando salía el furgón
+    p.dia_detenidos()
+    assert not f["det"]["prision"]
+    assert f["det"]["traslado"] == p.dia + 1
+    assert "mañana" in robot.dicho()
+    p.dia = f["det"]["traslado"]
+    p.dia_detenidos()
+    assert not f["det"]["prision"] and p.det_puede_asaltar(f, "furgon") == ""
+    p.dia += 1
+    p.dia_detenidos()
+    assert f["det"]["prision"]
 
 
 def test_detenidos_con_la_opcion_apagada_y_en_un_servidor(robot):
