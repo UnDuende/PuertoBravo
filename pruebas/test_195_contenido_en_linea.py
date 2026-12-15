@@ -280,3 +280,22 @@ def test_lo_privado_del_personaje_sobrevive_a_un_juego_anterior_y_su_suma_cuadra
     otra = EstadoContenido()
     otra.de_dict(fundida["jugador"])
     assert otra.seq == 5 and otra.activos == ["pb_cine"] and fundida["jugador"]["dinero"] == 10
+
+
+@pytest.mark.parametrize("lider, op", [(True, "fin"), (False, "salir")])
+def test_una_escena_privada_sin_interfaz_se_cierra_al_volver(lider, op):
+    """El cliente no puede reconstruir la escena local: no debe dejar al jugador marcado como «a salvo» sin salida."""
+    from types import SimpleNamespace
+    c = object.__new__(contenido_red.ContenidoRed)
+    dichos, enviados = [], []
+    j = SimpleNamespace(contenido=SimpleNamespace(ins=None))
+    c.p = SimpleNamespace(j=j, decir=lambda texto, *a, **k: dichos.append(texto))
+    c.enviar = lambda que, **mas: enviados.append((que, mas))
+    c.mensaje({"que": "recuperar", "id": 7, "tipo": "turbio", "punto": 123, "lider": lider})
+    assert c.j.contenido.ins is None
+    assert enviados and enviados[0][0] == "ins" and enviados[0][1]["op"] == op
+    if lider:
+        assert enviados[0][1] == {"op": "fin", "id": 7, "valor": 123, "delito": 0, "res": "cortado"}
+    else:
+        assert enviados[0][1] == {"op": "salir", "id": 7}
+    assert "no se puede reabrir" in dichos[-1]
