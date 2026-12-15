@@ -15,6 +15,10 @@
       "normal_acierto": 50,
       "agachados_punteria": 80,
       "recoger_metros": 25,
+      "botin_radio": 25,
+      "botin_recoger": 1.4,
+      "mascotas_botin_radio": 18,
+      "mascotas_botin_recoger": 1.3,
       "policia_defensa_pct": 40,
       "policia_cada": 15,
       "lab_relaciona_pct": 25,
@@ -87,6 +91,34 @@
       "frases_venir_pie": [
         "{n}: «Vamos contigo.» Vuelven a tu lado.",
         "{n}: «Ya vamos.» Echan a andar hacia ti."
+      ],
+      "frases_botin_si": [
+        "{n}: «Vale, iremos recogiendo lo que se caiga por el suelo.»"
+      ],
+      "frases_botin_si_uno": [
+        "{n}: «Vale, iré recogiendo lo que se caiga por el suelo.»"
+      ],
+      "frases_botin_no": [
+        "{n}: «Dejamos el botín del suelo para ti.»"
+      ],
+      "frases_botin_no_uno": [
+        "{n}: «Vale, dejo el botín del suelo para ti.»"
+      ],
+      "frases_botin_coge": [
+        "{n} te trae {cosa}.",
+        "{n} recoge {cosa} del suelo."
+      ],
+      "frases_mascota_botin_si": [
+        "{nombre} se pone a rebuscar por el suelo: algo ha visto.",
+        "{nombre} agacha la cabeza y empieza a buscar entre los charcos."
+      ],
+      "frases_mascota_botin_no": [
+        "{nombre} deja de rebuscar por el suelo y vuelve a tu lado.",
+        "Fuera, al lado tuyo: {nombre} no coge nada más del suelo."
+      ],
+      "frases_mascota_botin_coge": [
+        "{nombre} te trae {cosa}.",
+        "{nombre} rebusca un momento y saca {cosa}."
       ],
       "frases_aliado_policia": [
         "¡{n} abre fuego contra la policía! {por}",

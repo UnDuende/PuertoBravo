@@ -208,7 +208,7 @@ class Extras3:
 
     def actualizar_perro(self, d, dt):
         j = self.j
-        from . import perros
+        from . import perros, botin_companeros
         if perros.actualizar(self, d, dt) or self.sis.mascotas.perro_quieto(d, dt):     # atacar (1.8.4, foro); esperar o vigilar el coche (mascotas_mas.py)
             return
         px, py = self.pos()
@@ -222,6 +222,8 @@ class Extras3:
             elif asustado:                                       # con miedo te sigue de lejos, sin arrimarse
                 if dist > 14:
                     self._andar_hacia(d, px, py, 5.0, dt)
+            elif botin_companeros.paso_mascota(self, d, dt):
+                pass
             elif dist > 2.5:
                 self._andar_hacia(d, px, py, 6.5 if dist > 8 else 3.2, dt)
                 d.t_paso -= dt
