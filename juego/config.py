@@ -658,6 +658,10 @@ POR_DEFECTO = {
     "policia_rango": True,         # lo que da el rango: patrulla fija, equipo, escuadrón, detenidos vivos e informe (policia_equipo.py)
     "policia_camara": False,       # la cámara corporal y las denuncias (policia_equipo.py)
     "policia_denuncias": "normal", # con la cámara: cada cuánto te denuncian: pocas | normal | muchas
+    "policia_ordenes": True,       # de agente, dar órdenes por la emisora a quien patrulla contigo (patrulla_ordenes.py)
+    "policia_conductor_marcha": True,  # de agente, el conductor multado o avisado se va con su coche (agente_servicio.py)
+    "policia_academia": "normal",  # cómo se entra en la policía: directo | corta | normal | larga (academia_policia.py)
+    "policia_dureza": "normal",    # lo dura que es la policía cuando te dispara: suave | normal | dura | implacable (policia_dureza.py)
     "policia_bandas": True,        # de agente, operaciones contra las bandas: infiltrarte, redadas y cabecillas (1.8.4, foro, policia_bandas.py)
     "policia_sobornos": "normal",  # de agente, sobornos de las bandas y el compañero corrupto: normal | pocos | muchos | nunca
     "policia_represalias": "normal",  # de agente, represalias contra ti y los tuyos: normal | pocas | muchas | nunca
@@ -743,6 +747,8 @@ OPCIONES = {
     "policia_traslado": ["unidad", "tu"],
     "policia_companero": ["no", "al_azar", "companero", "companera"],
     "policia_denuncias": ["pocas", "normal", "muchas"],
+    "policia_academia": ["directo", "corta", "normal", "larga"],
+    "policia_dureza": ["suave", "normal", "dura", "implacable"],
     "policia_sobornos": ["normal", "pocos", "muchos", "nunca"],
     "policia_represalias": ["normal", "pocas", "muchas", "nunca"],
     "robo_vehiculos": ["moderado", "bajo", "alto", "no"],

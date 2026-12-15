@@ -1256,6 +1256,7 @@ def test_ingresar_en_la_policia_y_empezar_el_turno(robot, datos_de_serie):
     _cerrar_menus(robot)
     assert not p.policia_activa() and not p.es_agente() and "desactivado" in p.ingreso_motivo()
     p.cfg["oficio_policia"] = True
+    p.cfg["policia_academia"] = "directo"                          # el ingreso de antes, sin academia (la academia: test_policia_ordenes_academia.py)
     j.dinero = 1000
     # hace falta que los vecinos te aprecien, y que no te busquen
     j.ciudadania = 5.0

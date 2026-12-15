@@ -33,7 +33,7 @@ y se añade el módulo a MODULOS, aquí abajo, para que la partida lo cargue.
 MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano", "muelle_gente", "esquiva",
            "joyas_puestas", "arsenal_banda", "taller_modelos", "ascensos", "avisos_juego", "apagones", "sedes_banda", "seguridad_privada",
            "habilidades_mas", "mascotas_mas", "desgaste", "mercado_vivo", "negocios_vida", "mundo_abierto", "novatos", "banda_heridos", "ninera", "ropa_hijos", "clientela", "afluencia", "negocios_mas", "banda_negocios", "banda_viva", "banda_tareas", "banda_encargos", "proteccion_vecinos", "banda_romance", "banda_chofer", "salud", "movil_vivo", "fiestas_mas", "carnes", "oficios_jugados", "deportes", "metas", "alquileres", "familia_prota", "vigia", "reglas", "robo_casas", "bajos_fondos", "tratos_hampa", "heridas", "combate_mas", "vehiculos_mas", "negocios_vivos", "pesca_mas", "ciudad_mas", "vida_mas", "mundo_vida", "sonido_mas", "historia_mas", "adultos_ciudad", "noqueo",
-           "calle_ausencia", "agente_servicio", "policia_equipo", "carretera", "contrabando_pesado", "parque_rampas", "contenido_red",
+           "calle_ausencia", "agente_servicio", "policia_equipo", "patrulla_ordenes", "academia_policia", "policia_dureza", "carretera", "contrabando_pesado", "parque_rampas", "contenido_red",
            "suenos_noche", "voluntad", "tiempo_real", "palmares", "clasif_partida", "llamar_encargado", "torre",
            "coche_funebre", "sepulturero", "carpinteria_ataudes", "funeraria_propia", "mercado_precios", "alcaldia_red",
            "arsenal_red", "golpes_red", "jurisdiccion", "marli",

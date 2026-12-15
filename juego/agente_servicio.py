@@ -57,6 +57,11 @@ def opciones(lista_p, si_no):
                  "al darle el alto y cada aviso se paga un {paga} por ciento más. Con no, no hay taquilla ni dotación. Solo jugando en solitario.").format(
                   alto=AJ.entero("uniforme_alto"), paga=AJ.entero("uniforme_paga")),
               depende="oficio_policia"),
+        si_no("policia_conductor_marcha", tr("De agente, el conductor se va tras la multa o el aviso"),
+              tr("Con sí, que es lo de serie, cuando pones una multa a un conductor o le dejas en un aviso, arranca y se va con su coche: oyes el motor que se aleja "
+                 "calle abajo. Si el coche ha quedado muy destrozado en la persecución, no puede: se queda donde está, como antes. Si le detienes, el coche se queda. "
+                 "Con no, como antes: el coche se queda parado donde lo paraste. Solo jugando en solitario."),
+              depende="oficio_policia"),
     ]
 
 
@@ -225,11 +230,27 @@ class PoliciaServicio(Subsistema):
         if self.refuerzos_activos(a):
             tope *= AJ("refuerzos_perder_mult")
             d = min([d] + [ag.dist(s.x, s.y) for ag in r.get("agentes", []) if not ag.muerto])
+        d = min(d, self.p.sis.patrulla_ordenes.distancia_a(s))      # quien patrulla contigo le persigue por orden tuya
         return d > tope
 
     def sostiene(self, a):
-        """Con los refuerzos en el aviso, alejarte de él no es abandonarlo: ellos siguen."""
-        return self.refuerzos_activos(a)
+        """Con los refuerzos en el aviso, o con quien patrulla contigo detrás de un sospechoso, alejarte de él no es abandonarlo."""
+        return self.refuerzos_activos(a) or self.p.sis.patrulla_ordenes.persigue()
+
+    def conductor_se_va(self, v):
+        """Tras la multa o el aviso, el conductor arranca y se va con su coche, que vuelve al tráfico y se aleja. Devuelve
+        lo que se dice, o cadena vacía si se queda (sin la opción, o con el coche destrozado)."""
+        p = self.p
+        if not p.cfg["policia_conductor_marcha"] or v.muerto or v.ardiendo >= 0 or v not in p.vehiculos \
+                or v.salud < v.salud_max * EQ("conductor_salud_min") / 100.0:
+            return ""
+        v.tag, v.hostil, v.no_embestir = None, False, False
+        v.ia, v.ocupado, v.vel, v.t_parado = "trafico", True, 0.0, 0.0
+        v.vel_obj = EQ.entre("conductor_vel_min", "conductor_vel_max")
+        if p.objetivo is v:
+            p.objetivo = None
+        p.son("arranque", xy=(v.x, v.y), ref=6, maxd=90)
+        return EQ.frase("frases_conductor_marcha")
 
     def limpiar_aviso(self, a):
         """Al cerrarse el aviso: los agentes de refuerzo se suben a su patrulla y se van."""

@@ -203,20 +203,23 @@ class Agente:
             return tr("No te admiten: tienes antecedentes penales en vigor. Espera a que caduquen, o atenúalos con servicios a la comunidad o con un abogado; lo tienes en el móvil, en Vida, reputación y consecuencias.")
         return ""
 
-    def ingresar_policia(self):
+    def ingresar_policia(self, jura=None):
+        """Te haces agente. Directamente, pagando el curso de unas horas; o, al acabar la academia (academia_policia.py),
+        con lo que se dice en la jura y sin pagar más."""
         motivo = self.ingreso_motivo()
         if motivo:
             self.app.son("error")
             self.decir(motivo, True)
             return False
-        if not self.pagar(self.precio("academia_policia", 400)):
+        if jura is None and not self.pagar(self.precio("academia_policia", 400)):
             return False
         j = self.j
         j.policia = {"alta": self.dia, "apercibimientos": 0, "detenciones": 0, "multas": 0, "bajas": 0, "avisos": 0}
-        self.pasar_horas(AJ("curso_horas"))
-        self.son("diploma", cat="interfaz")
+        if jura is None:
+            self.pasar_horas(AJ("curso_horas"))
+        self.son("diploma" if jura is None else "titulo", cat="interfaz")
         self.cambiar_ciudadania(3.0)
-        self.decir(AJ.frase("frases_ingreso") + tr(' Son las {hora_txt}. Para trabajar, empieza el turno en una comisaría.').format(hora_txt=(self.hora_txt()))
+        self.decir((AJ.frase("frases_ingreso") if jura is None else jura) + tr(' Son las {hora_txt}. Para trabajar, empieza el turno en una comisaría.').format(hora_txt=(self.hora_txt()))
                    + self.sis.policia_servicio.al_ingresar(), True)
         return True
 
@@ -790,24 +793,28 @@ class Agente:
         huyo = a["tipo"] == "persecucion" or a.get("huyo")
         euros = AJ.entero("multa_importe") * (2 if huyo else 1)
 
-        def cerrar(texto, **cambios):
+        def cerrar(texto, marcha=False, **cambios):
             app.cerrar(m)
             for k, n in cambios.items():
                 a[k] = a.get(k, 0) + n
             v = a.get("veh")
-            if v is not None:                                    # el coche se queda ahí, como uno más: no desaparece delante de ti
-                v.tag, v.ocupado, v.hostil = None, False, False
+            if v is not None:
                 a["veh"] = None
+                se_va = self.sis.policia_servicio.conductor_se_va(v) if marcha else ""      # multado o avisado, arranca y se va
+                if se_va:
+                    texto += " " + se_va
+                else:                                            # el coche se queda ahí, como uno más: no desaparece delante de ti
+                    v.tag, v.ocupado, v.hostil = None, False, False
             self._aviso_fin(texto)
 
         def multar():
             self.j.policia["multas"] = int(self.j.policia.get("multas", 0)) + 1
             self.son("multa", cat="interfaz")
-            cerrar(AJ.frase("frases_multa", euros=euros), detenidos=1, extra=int(euros * AJ("multa_comision") / 100.0))
+            cerrar(AJ.frase("frases_multa", euros=euros), marcha=True, detenidos=1, extra=int(euros * AJ("multa_comision") / 100.0))
 
         def avisar():
             self.cambiar_ciudadania(1.0)
-            cerrar(AJ.frase("frases_aviso"), detenidos=1)
+            cerrar(AJ.frase("frases_aviso"), marcha=True, detenidos=1)
 
         def detener():
             self.son("esposas", cat="interfaz")
@@ -934,6 +941,7 @@ class Agente:
                 if s in self.personas:
                     self.personas.remove(s)
                 a["escapados"] += 1
+                s.perdido = True                                 # para quien patrulla contigo, si le perseguía (patrulla_ordenes.py)
                 self.decir(tr('{nombre} se ha perdido de vista.').format(nombre=(s.nombre)))
         self._seguir_huidos(a, x, y, dt)
         if not a["sospechosos"]:
@@ -1191,6 +1199,10 @@ def opciones_comisaria(p, l, Menu, Opcion, refrescar=None):
     j = p.j
     pol = j.policia
     if not pol.get("alta"):
+        academia = p.sis.academia_policia.opciones_comisaria(Opcion, refrescar)      # la academia antes de la placa (academia_policia.py)
+        if academia is not None:
+            return academia
+
         def ingreso_txt():
             txt = tr('Ingresar en la policía: curso de {precio} euros y {entero} horas').format(precio=(p.precio('academia_policia', 400)), entero=(AJ.entero('curso_horas')))
             if int(pol.get("expulsado", 0)) >= p.dia:            # 1.8.4, foro: por qué te quitaron la placa y cuándo puedes volver, sin tener que probar

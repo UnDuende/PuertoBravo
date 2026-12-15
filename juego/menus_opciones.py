@@ -16,7 +16,7 @@ from . import decisiones_pendientes
 from . import vehiculos_electricos
 from . import arsenal_red, golpes_red      # el armero, el taller de armas y los golpes grandes de las bandas en línea (issue 171)
 from . import accesibilidad, alcaldia, apagones, prestigio_vivo, arsenal_banda, ascensos, asistente, avisos_juego, banco_intereses, banda_heridos, bano, cafeina, caos, constructor, defensa, desarme, desgaste, epocas, gestor_mods, golpes_oficios, habilidades_mas, inquilinos_trato, joyas_puestas, mascotas_mas, menus_actualizar, menus_charla, menus_registro, menus_trucos, mercado_vivo, mision_al_entrar, mundo_abierto, musica, negocios_vida, ninera, nochevieja, novatos, pareja_se_entera, policia_golpes, portatil, ropa_hijos, sedes_banda, seguridad_privada, suplantacion, taller_modelos, venta_casa, ventanillas, votar, vozgen      # las opciones de la 1.8.5
-from . import agente_servicio, clasificaciones, menus_contenido, policia_equipo, reserva_policia
+from . import academia_policia, agente_servicio, clasificaciones, menus_contenido, patrulla_ordenes, policia_dureza, policia_equipo, reserva_policia
 from . import opciones_propias      # las opciones de juego propias de cada partida
 from . import opciones_serie as serie      # si cada opción es nueva, está cambiada o de serie
 from . import suenos_noche, tiempo_real, voluntad      # los sueños al dormir, el tiempo real y las sustancias que quitan la voluntad
@@ -928,7 +928,7 @@ def opciones(app, abrir=True, construir=False):
             si_no("ventaja_mision", tr("Ventaja al volver a una misión tras ser detenido o caer"),
                   tr("Con sí, que es lo de serie, si te detienen o caes en una misión y al reintentarla vuelves al tramo de despistar a la policía, tienes unos segundos de ventaja antes de que te busquen, "
                   "y el juego te lo dice. Al volver a un punto de control por otro motivo no hay ventaja. Con no, la policía te busca en cuanto empieza ese tramo. Los segundos se cambian en el editor de mods."), depende=CON_POLICIA),
-            *policia_golpes.opciones(lista_p, si_no, D, depende=CON_POLICIA),      # la policía en los golpes (1.8.4, issue 90)
+            *policia_golpes.opciones(lista_p, si_no, D, depende=CON_POLICIA), *policia_dureza.opciones(lista_p, CON_POLICIA),      # la policía en los golpes (issue 90) y lo dura que es cuando te dispara
             *contratos.opciones(lista_p, depende=CON_POLICIA),                     # redadas sorpresa en agencias clandestinas
             *calle_ausencia.opciones(lista_p),      # al pasar horas dentro, quien te atacaba se va (1.8.6, foro)
             *suplantacion.opciones(lista_p, si_no, D, depende=CON_POLICIA),      # el disfraz de policía y la placa de un agente muerto (1.8.4, foro)
@@ -975,7 +975,7 @@ def opciones(app, abrir=True, construir=False):
                        "Con sí, poco a poco, que es lo de serie, como está en los datos; con más despacio, la mitad de rápido; con no, todos los avisos son iguales, como antes. "
                        "Las cifras se cambian en el editor de mods."), depende="oficio_policia"),
             *agente_servicio.opciones(lista_p, si_no),          # refuerzos, traslado de los detenidos y la taquilla
-            *policia_equipo.opciones(lista_p, si_no),           # el compañero de patrulla, lo que da el rango y la cámara corporal
+            *policia_equipo.opciones(lista_p, si_no), *patrulla_ordenes.opciones(lista_p, si_no), *academia_policia.opciones(lista_p, si_no),      # el compañero de patrulla y sus órdenes, el rango, la cámara y la academia
             si_no("policia_bandas", tr("De agente, operaciones contra las bandas"),
                   tr("Con sí, que es lo de serie, en cualquier comisaría tienes la unidad contra las bandas: con rango, te infiltras en una banda para sacar información, "
                      "entras en uno de sus puntos en una redada, que la debilita en su territorio, y, sabiendo bastante de ellos, detienes a su cabecilla: la banda queda "

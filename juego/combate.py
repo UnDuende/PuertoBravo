@@ -1151,7 +1151,7 @@ class Combate:
             p.amartillado = False
             self.marcar_agresor(p)                               # te ataca sin que tú le hayas tocado: lo tuyo ya es defensa propia
             p.ha_resistido = True
-            p.t_disparo = (0.45 if a.get("automatica") else max(1.2, a["cadencia"] * 2.5)) + random.uniform(0, 0.6)
+            p.t_disparo = ((0.45 if a.get("automatica") else max(1.2, a["cadencia"] * 2.5)) + random.uniform(0, 0.6)) * self.sis.policia_dureza.cadencia(p)      # lo dura que es la policía (policia_dureza.py)
             if cuerpo:
                 self.son(a["sonido"], xy=(p.x, p.y), ref=4)
                 if self.amen_esquivado(p):                       # te has agachado a tiempo: el golpe pasa por encima (amenazas.py)
@@ -1169,7 +1169,8 @@ class Combate:
                 continue
             if self.sis.heridos.disparo_a_los_tuyos(p, a, d, alcance):      # a veces apunta a uno de los tuyos (banda_heridos.py, foro 1047)
                 continue
-            prob = getattr(p, "punteria", G.PUNTERIA) * (1.0 - 0.6 * d / alcance) * self.sis.heridas.supresion(p) * self.sis.combate_mas.punteria_policia(p) * self.sis.marli.esquiva()      # bajo tu fuego, o con un rehén, apunta peor; y El Instinto del Superviviente
+            dura = self.sis.policia_dureza
+            prob = getattr(p, "punteria", G.PUNTERIA) * dura.punteria(p) * (1.0 - dura.caida(p) * d / alcance) * self.sis.heridas.supresion(p) * self.sis.combate_mas.punteria_policia(p) * self.sis.marli.esquiva()      # bajo tu fuego, o con un rehén, apunta peor; y El Instinto del Superviviente
             if j.agachado:
                 prob *= 0.45
             if j.veh:
@@ -1178,15 +1179,16 @@ class Combate:
                                                                             and getattr(e, "espera", None) is None for e in self.personas):
                     from .foro_183c import AJ as F                # los tuyos, agachados: el vehículo es peor blanco (1.8.3)
                     prob *= F("agachados_punteria") / 100.0
-            if random.random() < prob:
+            if random.random() < dura.tope(prob, p):
+                fd = dura.dano(p)
                 if j.veh:
                     self.son("bala_impacto", vol=0.6)
-                    self.danar_vehiculo(j.veh, a["dano"] * 0.4)
+                    self.danar_vehiculo(j.veh, a["dano"] * 0.4 * fd)
                     self.tiro_a_ruedas(j.veh)                    # a veces revienta una rueda, salvo con neumáticos a prueba de balas (tuneo.py)
                     if random.random() < 0.3:
-                        self.danar_jugador(a["dano"] * 0.2, (p.x, p.y))
+                        self.danar_jugador(a["dano"] * 0.2 * fd, (p.x, p.y))
                 else:
-                    self.danar_jugador(a["dano"] * 0.4, (p.x, p.y))
+                    self.danar_jugador(a["dano"] * 0.4 * fd, (p.x, p.y))
             else:
                 self.son("bala_silbido", pan=random.uniform(-0.9, 0.9), vol=0.5)
 

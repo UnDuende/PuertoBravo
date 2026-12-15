@@ -704,7 +704,7 @@ SONIDOS = {
         ("estadio_pitos", tr("Pitos de la grada"), tr("Silbidos de dedos por toda la grada y un abucheo grave: un gol del rival o una decisión del árbitro que no gusta.")),
         ("balon_poste", tr("Balón al larguero"), tr("Un golpe seco y el metal de la portería que vibra: un disparo al palo.")),
         ("megafonia_estadio", tr("Megafonía del estadio"), tr("Dos notas de aviso por los altavoces, con el eco de la grada: la megafonía va a hablar. También en la graduación.")),
-        ("aula_clase", tr("Dentro de un aula"), tr("El murmullo de una clase: sillas, una tos y bolígrafos. Estás en la universidad.")),
+        ("aula_clase", tr("Dentro de un aula"), tr("El murmullo de una clase: sillas, una tos y bolígrafos. Estás en la universidad o en la academia de policía.")),
         ("tiza_pizarra", tr("Tiza en la pizarra"), tr("Trazos ásperos de tiza y el golpe del punto final: el profesor explica en la pizarra.")),
         ("timbre_clase", tr("Timbre de clase"), tr("Una campana eléctrica que repica un segundo: empieza o acaba una clase.")),
         ("examen_aprobado", tr("Aprobado"), tr("Cuatro notas que suben, limpias: has aprobado un examen.")),
