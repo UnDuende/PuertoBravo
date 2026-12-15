@@ -83,7 +83,9 @@ def test_tierra_mansa_se_carga_con_sus_zonas_y_sus_sitios(robot):
     assert all(l.get("agua") == "rio" for l in tm.lugares.values() if l.tipo == "pesca")
     assert any(pz["nombre"] == "un bagre de la Espesura" for pz in p.datos["peces"])
     assert {"liebre", "codorniz"} <= {x["id"] for x in p.datos["presas_caza"] if "tierra_mansa" in (x.get("mapas") or [])}
-    assert all(m["id"] != "tierra_mansa" or m.get("sin_sucesos") for m in p.datos["mapas"])      # un sitio tranquilo: sin sucesos callejeros
+    tm_suc = next(m.get("sucesos") for m in p.datos["mapas"] if m["id"] == "tierra_mansa")      # un sitio tranquilo: solo los sucesos del campo
+    clases = {s["id"]: s.get("clase") for s in p.datos["sucesos"]}
+    assert tm_suc and all(clases.get(i) in ("animal", "auxilio") for i in tm_suc)
 
 
 def test_el_mod_pasa_el_revisor_del_editor():

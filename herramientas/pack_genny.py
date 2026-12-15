@@ -1493,6 +1493,36 @@ r("estadio_altercado", [sfx("scream", voice="male", fear=0.2, dur=0.5, vowel="e"
                         sfx("punch", dur=0.2, at=0.55, gain=0.7), sfx("punch", dur=0.2, at=1.15, gain=0.6), sfx("hit", dur=0.25, tone=140, crunch=0.6, at=1.7, gain=0.5),
                         sfx("crowd", mood="murmur", size=0.8, dur=2.6, lang="es", seed=291, gain=0.35)], fx=[rev(0.25, 0.8)], dur=2.8)
 
+# ================================================================== los sucesos del campo y del mar
+# Los animales extraviados (genny no tiene oveja, gallina, caballo ni cerdo: se hacen con voces de otros, cambiadas de tono
+# y con el temblor de cada uno) y lo que suena en el mar: la radio que pide socorro, el silbato del náufrago, el casco a la
+# deriva y los garfios del abordaje.
+def tono(semitonos):
+    return {"type": "pitch", "semitones": semitonos}
+
+
+r("oveja", [sfx("moo", dur=0.75, pitch=1.3, seed=310, fx=[tono(14), trem(7.5, 0.5)]),
+            sfx("moo", dur=0.85, pitch=1.25, seed=311, at=1.05, fx=[tono(13), trem(7.5, 0.5)])], dur=2.0)
+r("gallina", [sfx("quack", quacks=4, seed=312, fx=[tono(6), bp(1500, 0.7)]),
+              sfx("quack", quacks=1, seed=313, at=1.0, fx=[tono(9), vib(6.0, 0.6), bp(1700, 0.7)])], dur=1.9)
+r("caballo_relincho", [sfx("scream", voice="child", fear=1.0, dur=1.2, vowel="e", seed=314, fx=[vib(18.0, 0.9), lp(5000)]),
+                       sfx("sniff", count=2, seed=315, at=1.6, fx=[tono(-5)])], dur=2.3)
+r("cerdo", [sfx("grunt", voice="male", kind="effort", seed=316, fx=[tono(-6), trem(35.0, 0.4)]),
+            sfx("grunt", voice="male", kind="effort", seed=317, at=0.42, fx=[tono(-4), trem(35.0, 0.4)]),
+            sfx("grunt", voice="male", kind="pain", seed=318, at=0.8, fx=[tono(-7), trem(30.0, 0.4)]),
+            sfx("sniff", count=2, seed=319, at=1.1, gain=0.5, fx=[tono(-8)])], dur=1.5)
+r("mar_socorro", [sfx("static", dur=2.2, color="pink", gain=0.25, fx=[bp(1800, 0.6)]), sfx("click", tone=4000),
+                  sfx("alarm", freq=1300, freq2=2200, rate=3.7, dur=1.7, wave="square", at=0.15, gain=0.5, fx=[bp(1800, 0.8)]),
+                  sfx("click", tone=3500, at=2.1, gain=0.7)], dur=2.2)
+r("naufrago_silbato", [sfx("police_whistle", blasts=3, dur=0.38, seed=320, gain=0.8, fx=[lp(6000)]),
+                       sfx("waves", dur=2.2, size=0.2, period=2.0, seed=321, gain=0.35)], dur=2.2)
+r("barco_deriva", [sfx("creak", dur=0.9, pitch=0.3, seed=322, at=0.1), sfx("creak", dur=1.0, pitch=0.42, seed=323, at=1.3, gain=0.8),
+                   sfx("knock", count=1, surface="wood", force=0.5, seed=324, at=0.7, gain=0.6), sfx("knock", count=2, surface="wood", force=0.4, seed=325, at=1.9, gain=0.5),
+                   sfx("waves", dur=2.6, size=0.3, period=2.4, seed=326, gain=0.5)], dur=2.6)
+r("abordaje", [sfx("knock", count=1, surface="metal", force=1.0, seed=327), sfx("knock", count=1, surface="metal", force=0.9, seed=328, at=0.38),
+               sfx("creak", dur=0.3, pitch=1.6, seed=329, at=0.8, gain=0.5), sfx("creak", dur=0.3, pitch=1.8, seed=330, at=1.05, gain=0.5),
+               sfx("hit", dur=0.2, tone=80, crunch=0.6, at=1.45)], dur=2.0)
+
 # ================================================================== colas recortadas
 # El eco y la reverberación alargan algunos sonidos mucho más que el original del juego: se cortan donde la cola baja
 # de este nivel (dB), para que duren lo que deben y no se pisen al repetirse.

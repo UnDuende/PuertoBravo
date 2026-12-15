@@ -40,7 +40,7 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "plantilla_oficina", "licitaciones", "charla_pasajeros", "puesto_mercado",
            "emergencias", "juicios_orales", "informante", "vida_civica", "estilos", "gestion_locales", "produccion_legal",
            "adicciones_pareja", "pareja_complice", "conocidos_mas", "padrinos",
-           "radio_propia", "naturaleza", "casa_encargo", "coaliciones", "asociacion_bandas", "prestigio_vivo", "grada")
+           "radio_propia", "naturaleza", "casa_encargo", "coaliciones", "asociacion_bandas", "prestigio_vivo", "grada", "sucesos_entorno")
 
 _CLASES = []
 

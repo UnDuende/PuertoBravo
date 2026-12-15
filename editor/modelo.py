@@ -330,6 +330,7 @@ class Catalogo:
                  "categoria_lugar": ("categorias_lugar", b.get("categorias_lugar", [])),
                  "sala_espectaculo": ("salas_espectaculo", b.get("salas_espectaculo", [])), "personaje": ("personajes", b.get("personajes", [])),
                  "entorno_naturaleza": ("entornos_naturaleza", b.get("entornos_naturaleza", [])),
+                 "entorno_suceso": ("entornos_suceso", b.get("entornos_suceso", [])),
                  "plano_constructor": ("planos_constructor", b.get("planos_constructor", [])), "constructora": ("constructoras", b.get("constructoras", [])),
                  "sueno": ("suenos", b.get("suenos", [])), "peinado": ("peinados", b.get("peinados", [])), "barba": ("barbas", b.get("barbas", [])),
                  "tatuaje": ("tatuajes", b.get("tatuajes", [])), "zona_tatuaje": ("zonas_tatuaje", b.get("zonas_tatuaje", []))}

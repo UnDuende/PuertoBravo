@@ -6,7 +6,7 @@ import random
 
 from . import gente as G, vuelo
 from . import mundo as M
-from . import ambito, epocas, inicio_personaje, mochila, noqueo
+from . import ambito, epocas, inicio_personaje, mochila, noqueo, sucesos_entorno
 from .entidades import Objeto, Persona
 
 HABILIDADES = {
@@ -161,7 +161,7 @@ def _puntos_max():
 
 
 # Las clases de suceso callejero que sabe llevar el juego; cada suceso de los datos (sección sucesos) es de una.
-CLASES_SUCESO = ("objeto", "atraco", "banda", "acoso")      # acoso: de noche, alguien te sigue (defensa.py)
+CLASES_SUCESO = ("objeto", "atraco", "banda", "acoso") + sucesos_entorno.CLASES      # acoso: de noche, alguien te sigue (defensa.py)
 SUCESO_OBJETO = "suceso_objeto"  # lo que se encuentra en un suceso y va a lo que llevas encima (objeto_id del suceso)
 
 
@@ -356,6 +356,8 @@ class Extras2:
                 continue                                         # los que son de otras localidades, épocas o perfiles (ambito.py)
             if s.get("clase") == "acoso" and not self.acoso_posible():      # solo de noche y a pie
                 continue
+            if not self.sis.sucesos_entorno.vale(s):             # solo en sus entornos: la calle, el campo, el mar (sucesos_entorno.py)
+                continue
             out.append(s)
         return out
 
@@ -368,6 +370,9 @@ class Extras2:
             if ev.get("clase") == "acoso":                       # de noche, alguien te sigue: lo lleva defensa.py
                 self.acoso_paso(ev, dt)
                 return
+            if ev.get("clase") in sucesos_entorno.CLASES:        # un animal extraviado o una llamada de auxilio (sucesos_entorno.py)
+                self.sis.sucesos_entorno.paso(ev, dt)
+                return
             malos = [p for p in ev.get("personas", []) if p.tipo == "enemigo"]
             if ev.get("clase", ev["tipo"]) in ("atraco", "banda") and malos and all(p.muerto or noqueo.fuera_de_combate(p) for p in malos):
                 self._fin_evento(s.get("gracias") or tr("Los vecinos, agradecidos, hacen una colecta para ti."), ev["premio"])
@@ -379,7 +384,7 @@ class Extras2:
             elif ev["t"] <= 0:
                 self._fin_evento(s.get("pierdes") or tr("Ya no hay nada que hacer: el suceso ha terminado."))
             return
-        if self.mision or self.trabajo or self.guerra or j.estrellas or self.mundo.tipo in ("mar", "isla") or self.transicion or not self.cfg["sucesos"]:
+        if self.mision or self.trabajo or self.guerra or j.estrellas or self.transicion or not self.cfg["sucesos"]:
             return
         if self.volando() and self.vuelo_real() and self.vuelo_alt() >= vuelo.AJ("alt_alta"):
             return                                               # volando alto no te enteras de lo que pasa en la calle
@@ -393,7 +398,11 @@ class Extras2:
         if not posibles:
             self.t_evento = 60
             return
-        s = random.choices(posibles, weights=[self.nar_peso(x) for x in posibles])[0]      # el peso de los datos, o el que pone el narrador
+        s = random.choices(posibles, weights=[self.nar_peso(x) * self.sis.sucesos_entorno.peso(x) for x in posibles])[0]      # el peso de los datos, o el que pone el narrador
+        if s.get("clase") in sucesos_entorno.CLASES:            # los del campo y los del mar, con sus grados (sucesos_entorno.py)
+            if self.sis.sucesos_entorno.saltar(s) or not self.sis.sucesos_entorno.empezar(s):
+                self.t_evento = 30
+            return
         pos = self._punto_cercano(45, 80)
         if pos is None:
             self.t_evento = 20

@@ -1,12 +1,12 @@
 ﻿PACK DE SONIDOS «ALQUIMIA» PARA PUERTO BRAVO
 
-876 sonidos del juego, 225 tomas de los que más se repiten y 66 sonidos extendidos, todos generados por código
+884 sonidos del juego, 225 tomas de los que más se repiten y 66 sonidos extendidos, todos generados por código
 con el Generador de Sonidos Extendidos. No hay grabaciones.
 
 CÓMO SE HA HECHO
   724 con la receta física del pack Modelado físico, con el acabado nuevo del generador.
-  89 con un sonido del catálogo del generador, elegido a mano para cada uno.
-  63 a partir de una descripción corta, escrita a partir de la ficha del juego.
+  96 con un sonido del catálogo del generador, elegido a mano para cada uno.
+  64 a partir de una descripción corta, escrita a partir de la ficha del juego.
   Las 79 señales de orientación van también, con su receta física, como en el pack Modelado físico.
   Extendidos: cada disparo, explosión, trueno, sirena y claxon, oído de lejos (_lejos) y desde dentro de un local
   (_interior), y seis pitidos de oídos tras un estallido (pitido_oidos_1 a 6).
