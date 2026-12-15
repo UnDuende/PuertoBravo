@@ -32,6 +32,8 @@ AJ = Ajustes("detenidos_banda", {
                      tr("Un mensaje corto al móvil: «{n} está en {comisaria}. Fianza: {fianza}. Traslado a Monteferro el día {traslado}». Lo tienes en Tu banda, en los tuyos detenidos.")],
     "frases_traslado_hoy": [tr("Hoy trasladan a {n} de {comisaria} a la Prisión de Monteferro. Si vas a hacer algo con el furgón, es hoy."),
                             tr("Te avisan de que el furgón que lleva a {n} a Monteferro sale hoy de {comisaria}.")],
+    "frases_traslado_perdido": [tr("Has estado fuera y te has perdido el día del traslado de {n}. El furgón sale mañana de {comisaria}: todavía puedes cortarle el paso."),
+                                tr("Vuelves y te enteras de que el traslado de {n} era mientras no estabas. El furgón sale mañana de {comisaria}; aún llegas a tiempo.")],
     "frases_trasladado": [tr("{n} ya está en la Prisión de Monteferro. Desde allí, o un abogado o esperar."),
                           tr("Han trasladado a {n} a Monteferro. Ahora solo un abogado le saca antes de tiempo.")],
     "frases_fianza": [tr("Pagas la fianza en el mostrador. Al rato se abre la puerta de los calabozos y sale {n}, frotándose las muñecas: «Sabía que vendrías»."),
@@ -98,7 +100,8 @@ class Detenidos:
         espera = random.randint(*sorted((AJ.entero("espera_min"), AJ.entero("espera_max"))))
         fianza = int(round((AJ("fianza_base") + AJ("fianza_nivel") * rango_de(f)["nivel"]) / 10.0) * 10)
         f["det"] = {"dia": self.dia, "sale": self.dia + espera, "fianza": fianza, "traslado": self.dia + AJ.entero("traslado_dias"),
-                    "comisaria": c.id if c is not None else "", "motivo": str(motivo or ""), "ayuda": "", "prision": False}
+                    "comisaria": c.id if c is not None else "", "motivo": str(motivo or ""), "ayuda": "", "prision": False,
+                    "visto": self.dia}
         f["baja"] = self.dia + espera - 1
         f["detenido"] = True
         f["tarea"] = ""
@@ -274,6 +277,8 @@ class Detenidos:
         avisos = []
         for f in list(self.det_lista()):
             d = f["det"]
+            visto = int(d.get("visto", d.get("dia", self.dia)))
+            d["visto"] = self.dia
             if self.dia >= int(d["sale"]):
                 if d.get("ayuda") in ("abogado", "oficio"):
                     texto = self._det_libre(f, "abogado")
@@ -282,6 +287,11 @@ class Detenidos:
                     avisos.append(self._det_libre(f, "espera"))
                 continue
             if not d.get("prision") and self.dia > int(d["traslado"]) and d.get("ayuda") != "abogado":
+                if self.dia - visto > 1:
+                    # el jugador no estaba cuando salía el furgón: se le da un día más para poder asaltarlo
+                    d["traslado"] = self.dia + 1
+                    avisos.append(AJ.frase("frases_traslado_perdido", n=f["n"], comisaria=self.det_comisaria_nombre(f)))
+                    continue
                 d["prision"] = True
                 avisos.append(AJ.frase("frases_trasladado", n=f["n"]))
             elif not d.get("prision") and self.dia == int(d["traslado"]) and d.get("ayuda") != "abogado":
