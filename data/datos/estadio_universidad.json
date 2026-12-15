@@ -1233,6 +1233,137 @@
           ]
         }
       ]
+    },
+    {
+      "id": "grado_periodismo",
+      "nombre": "Grado en Periodismo",
+      "facultad": "Facultad de Ciencias de la Información",
+      "desc": "Contar lo que pasa: buscar la noticia, contrastarla, entrevistar y escribir claro. Y aguantar a quien no quiere que se sepa.",
+      "abre": "Con él te dan mesa en la redacción de El Faro: trabajas de periodista buscando noticias de verdad por la ciudad, y Radio Puerto y El Muelle te compran crónicas. En la Oficina de empleo, además, tienes jornadas de redacción.",
+      "precio": 280,
+      "clases": 3,
+      "prestigio": 10,
+      "equivale": [],
+      "empleos": [],
+      "jornada_nombre": "Jornada de redacción en El Faro",
+      "jornada_paga": 160,
+      "asignaturas": [
+        "Redacción periodística",
+        "Fuentes y entrevista",
+        "Ética e información",
+        "Periodismo de investigación"
+      ],
+      "profesores": [
+        "la profesora Valdés",
+        "el profesor Ibarra"
+      ],
+      "lecciones": [
+        "{profesor} lee un titular en voz alta: «Si hay que leerlo dos veces para entenderlo, está mal escrito».",
+        "{profesor} os manda a la cafetería a preguntar a tres personas lo mismo: «Volved con tres versiones. Así es el oficio».",
+        "{profesor} repasa una rectificación publicada en portada: «Equivocarse pasa. Lo que no se perdona es no corregirlo».",
+        "{profesor} cuenta cómo una investigación tardó un año: «La paciencia es la herramienta que no se enseña en ningún libro»."
+      ],
+      "preguntas": [
+        {
+          "pregunta": "¿Qué es contrastar una información?",
+          "opciones": [
+            "Comprobarla con más de una fuente",
+            "Publicarla en dos periódicos",
+            "Cambiarle el titular"
+          ],
+          "correcta": 0
+        },
+        {
+          "pregunta": "¿Qué preguntas debe responder el primer párrafo de una noticia?",
+          "opciones": [
+            "Qué, quién, cuándo, dónde, cómo y por qué",
+            "Solo qué ha pasado",
+            "La opinión del periodista"
+          ],
+          "correcta": 0
+        },
+        {
+          "pregunta": "¿Qué es una fuente anónima?",
+          "opciones": [
+            "Alguien que informa a cambio de que no se publique su nombre",
+            "Un rumor de la calle",
+            "Un periódico sin firma"
+          ],
+          "correcta": 0
+        },
+        {
+          "pregunta": "Si publicas algo falso sobre alguien, ¿qué debes hacer?",
+          "opciones": [
+            "Rectificar cuanto antes y en lugar visible",
+            "Esperar a que se olvide",
+            "Borrarlo sin decir nada"
+          ],
+          "correcta": 0
+        },
+        {
+          "pregunta": "Antes de publicar una acusación, ¿qué conviene hacer?",
+          "opciones": [
+            "Pedir su versión a la persona acusada",
+            "Publicarla rápido para que nadie se adelante",
+            "Exagerarla para que se lea"
+          ],
+          "correcta": 0
+        }
+      ],
+      "temas": [
+        {
+          "asignatura": "Redacción periodística",
+          "lecciones": [
+            "{profesor} explica la pirámide invertida: «Lo más importante, arriba. Si el lector se va en el segundo párrafo, que se vaya sabiendo lo esencial».",
+            "{profesor} habla de las frases cortas: «Sujeto, verbo y predicado. Cada adjetivo que pongas tiene que pagar alquiler».",
+            "{profesor} explica el titular: «Pocas palabras, un verbo y la verdad. Un titular que promete lo que el texto no da es una mentira pequeña».",
+            "{profesor} enseña a citar: «Entre comillas va lo que dijeron, palabra por palabra. Si no lo tienes exacto, se cuenta sin comillas».",
+            "{profesor} habla de la entradilla: «El primer párrafo responde a qué, quién, cuándo, dónde, cómo y por qué. Si falta uno, se nota».",
+            "{profesor} explica los géneros: «La noticia cuenta, la crónica cuenta y ambienta, el reportaje explica, la opinión opina. No los mezcléis sin avisar».",
+            "{profesor} propone escribir para la radio: «Se escucha una vez y no se puede volver atrás. Frases que se entiendan al oírlas, y los números, redondos».",
+            "{profesor} repasa la corrección: «Leed en voz alta lo que escribís. El oído encuentra los errores que el ojo se salta»."
+          ]
+        },
+        {
+          "asignatura": "Fuentes y entrevista",
+          "lecciones": [
+            "{profesor} explica los tipos de fuentes: «Oficiales, testigos, expertos y documentos. Cada una sabe una parte y tiene su interés».",
+            "{profesor} habla de preguntar: «Preguntas abiertas para que hablen, cerradas para fijar datos. Y escuchad la respuesta antes de pensar la siguiente».",
+            "{profesor} explica el silencio en una entrevista: «Si os quedáis callados, la otra persona suele llenar el hueco. A veces con lo mejor».",
+            "{profesor} habla del anonimato: «Si prometéis no publicar un nombre, se cumple siempre. Una fuente quemada no vuelve a hablar con nadie del periódico».",
+            "{profesor} explica cómo tratar a quien ha sufrido: «Con tacto y sin prisa. Nadie os debe su dolor para vuestra noticia».",
+            "{profesor} propone contrastar: «Lo que dice una sola persona es una versión. Con dos que no se conocen, empieza a ser información».",
+            "{profesor} habla de las grabaciones: «Avisad de que grabáis, y guardadlo todo. Si mañana os demandan, eso es lo que os salva».",
+            "{profesor} explica los documentos: «Un papel no tiene memoria selectiva. Cuando la gente se contradice, buscad el documento»."
+          ]
+        },
+        {
+          "asignatura": "Ética e información",
+          "lecciones": [
+            "{profesor} habla de la presunción de inocencia: «Un acusado no es un culpable. Escribidlo así aunque el titular pierda fuerza».",
+            "{profesor} explica el derecho de réplica: «Quien sale señalado tiene derecho a dar su versión. Pedídsela siempre antes de publicar».",
+            "{profesor} habla de los sobres: «Quien acepta un favor para callar ya no es periodista. Es otra cosa, con peor nombre».",
+            "{profesor} explica la rectificación: «Si os habéis equivocado, se corrige en el mismo sitio y con el mismo tamaño que el error».",
+            "{profesor} habla de la intimidad: «Que algo sea verdad no lo convierte en noticia. Pensad si de verdad le importa a alguien más que al cotilla».",
+            "{profesor} explica la difamación: «Acusar sin pruebas trae demandas, y las demandas se pierden. Lo que no podáis sostener, no lo publiquéis».",
+            "{profesor} habla del sensacionalismo: «Exagerar vende un día. Al siguiente, nadie se cree vuestra portada».",
+            "{profesor} explica la independencia: «Ni el anunciante ni el político os dicen qué contar. Si eso cambia, que lo sepan los lectores»."
+          ]
+        },
+        {
+          "asignatura": "Periodismo de investigación",
+          "lecciones": [
+            "{profesor} explica cómo empieza una investigación: «Con una pregunta que nadie quiere contestar. Apuntadla y no la soltéis».",
+            "{profesor} habla de seguir el dinero: «Contratos, facturas, cuentas. El dinero siempre deja rastro, aunque cueste encontrarlo».",
+            "{profesor} explica la seguridad: «Si investigáis a gente peligrosa, que alguien sepa siempre dónde estáis y qué tenéis».",
+            "{profesor} habla de las presiones: «Os llamarán para asustaros o para compraros. Las dos llamadas significan que vais por buen camino».",
+            "{profesor} explica cómo atar una historia: «Cada afirmación, con su prueba. Si una se cae, se cae todo el edificio».",
+            "{profesor} habla del tiempo: «Las grandes historias no salen en una tarde. Hay que volver al sitio, una y otra vez».",
+            "{profesor} explica cómo proteger a las fuentes: «Ni su nombre, ni nada que permita adivinarlo. Ni en el móvil, ni en un papel olvidado».",
+            "{profesor} habla del final: «Cuando lo publicáis, ya no es vuestro. Preparaos para defender cada línea»."
+          ]
+        }
+      ]
     }
   ],
   "vida_biblioteca": [

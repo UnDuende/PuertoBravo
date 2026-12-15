@@ -753,12 +753,7 @@ class Combate:
             self.mision["restos"] = (x, y)
         self.vc_restos(v)                                        # sus restos arden un rato y acuden los bomberos (vehiculos_calle.py)
         if v.modelo["id"] == "blindado" and not v.tag:
-            o = Objeto("dinero", tr("Sacas de dinero del furgón"), *self.mundo.punto_libre(x, y))
-            o.valor = random.randint(3000, 6000)
-            self.objetos.append(o)
-            self.decir(tr("¡El furgón blindado revienta y las sacas de dinero quedan en el suelo! Toda la policía viene hacia aquí."))
-            if self.mundo.policia:
-                self.poner_busqueda(3)
+            self.sis.furgon.al_reventar(v, x, y)                 # las sacas al suelo, con su tinta antirrobo (furgon_blindado.py)
         if getattr(v, "plaza", None) is not None:
             # Un coche de la calle que revienta deja su plaza vacía el resto del día: antes se borraba de plazas_activas
             # pero no se recordaba, y el siguiente reparto la volvía a llenar al momento.

@@ -1561,5 +1561,642 @@
     "Tu seguro te manda una carta: te suben la cuota sin explicación."
    ]
   }
+ ],
+ "ajuste_periodismo": [
+  {
+   "id": "general",
+   "temas_dia": 4,
+   "cronicas_dia": 2,
+   "radio_llegada": 30,
+   "entrevista_minutos": 20,
+   "observar_minutos": 15,
+   "escribir_minutos": 60,
+   "obs_datos": 1,
+   "tacto_datos": 0.8,
+   "tacto_negarse": 0.5,
+   "directo_datos": 1.4,
+   "directo_negarse": 1.6,
+   "anonimato_datos": 1,
+   "anonimato_negarse": 0.3,
+   "calidad_por_dato": 9,
+   "calidad_clase": 12,
+   "calidad_categoria": 5,
+   "calidad_azar": 10,
+   "nota_excelente": 80,
+   "nota_buena": 60,
+   "nota_floja": 35,
+   "paga_min_pct": 30,
+   "categoria_pct": 15,
+   "categoria_cronicas": 4,
+   "prestigio_buena": 1,
+   "demanda_datos": 6,
+   "demanda_euros": 900,
+   "demanda_gana": 60,
+   "demanda_dias": 2,
+   "presion_pct": 40,
+   "represalia_pct": 50,
+   "represalia_salud": 25,
+   "represalia_animo": 10,
+   "sobre_euros": 1500,
+   "sobre_prestigio": 3,
+   "debil_dias": 3,
+   "reconoce_pct": 15,
+   "compartir_seguidores": 5,
+   "jefa": [
+    "Clara Montes"
+   ],
+   "lugares": [
+    "periodico"
+   ],
+   "grados": [
+    "grado_periodismo"
+   ],
+   "categorias": [
+    "becari[o|a]",
+    "redactor[|a]",
+    "redactor[|a] con firma",
+    "jef[e|a] de sección"
+   ],
+   "frases_sin_titulo": [
+    "{jefa} hojea tu currículum y niega con la cabeza: «Aquí firmamos con el {grado}. Mientras lo sacas en la universidad, puedes echar jornadas de becari[o|a] en esta misma redacción.»"
+   ],
+   "frases_contratar": [
+    "{jefa}, la jefa de sección, te enseña una mesa junto a la ventana: «Es tuya. Aquí no se inventa nada: se va al sitio, se pregunta y se cuenta. Pídeme tema cuando quieras.» Radio Puerto y El Muelle también compran crónicas."
+   ],
+   "frases_entrar": [
+    "Teléfonos, teclados y alguien que grita un titular desde el fondo. {jefa} te saluda con la cabeza."
+   ],
+   "frases_temas": [
+    "{jefa} repasa la pizarra: «Hoy hay esto. Elige uno y vete al sitio.»"
+   ],
+   "frases_sin_temas": [
+    "Hoy no se mueve nada en la ciudad. Vuelve mañana o date una vuelta: las noticias salen de la calle."
+   ],
+   "frases_elegir": [
+    "Te quedas con el tema: {tema} Tienes el sitio en el GPS: {donde}."
+   ],
+   "frases_llegar": [
+    "Llegas a {donde}, el sitio de tu tema. Abre el móvil, Tu trabajo de periodista, para fijarte en todo y entrevistar a la gente."
+   ],
+   "frases_lejos": [
+    "Tienes que estar en el sitio del tema: {donde}. Está en tu GPS."
+   ],
+   "frases_observar": [
+    "Te fijas en todo y lo apuntas: {lo}"
+   ],
+   "frases_negarse": [
+    "{quien} no quiere hablar: «Déjeme en paz, que no quiero líos.»",
+    "{quien} te da la espalda: «Sin comentarios.»"
+   ],
+   "frases_entrevista": [
+    "Pones la grabadora. {quien}: «{dice}»"
+   ],
+   "frases_ya_hablaste": [
+    "Con esa persona ya has hablado."
+   ],
+   "frases_reconoce": [
+    "{quien} te mira de arriba abajo: «Oiga, usted se parece mucho a quien lo hizo...» y se va a buscar a un agente."
+   ],
+   "frases_sin_datos": [
+    "No tienes nada que contar todavía: ve al sitio y pregunta."
+   ],
+   "frases_escribir": [
+    "Te sientas a escribir. El teclado no para durante una hora."
+   ],
+   "frases_cronica": [
+    "Tu crónica para {medio}: «{titular}». Calidad: {nota}. Cobras {euros}."
+   ],
+   "frases_publicada": [
+    "Sale hoy en el Diario tu crónica: {titular}"
+   ],
+   "frases_sube": [
+    "{jefa} te para en el pasillo: «Lo estás haciendo bien.» Ahora eres {categoria}: cobrarás más."
+   ],
+   "frases_hoy_basta": [
+    "Hoy ya has entregado bastantes crónicas. Mañana más."
+   ],
+   "frases_dejar": [
+    "Dejas el tema. {jefa} se encoge de hombros: «Otro día será.»"
+   ],
+   "frases_demanda": [
+    "Te llega una demanda de {quien} por tu crónica «{titular}»."
+   ],
+   "frases_demanda_gana": [
+    "El juez archiva la demanda de {quien}: tu crónica estaba bien atada."
+   ],
+   "frases_demanda_pierde": [
+    "Pierdes la demanda de {quien}: pagas {euros} de costas y una rectificación."
+   ],
+   "frases_presion_banda": [
+    "Una llamada sin número: «Deja de preguntar por {tema}, o te vamos a tener que explicar las cosas en persona.»"
+   ],
+   "frases_presion_politico": [
+    "Te llama alguien del Ayuntamiento, muy amable: «Hay temas que no le convienen a nadie. Piénsalo. Y si te hace falta algo, aquí estamos.»"
+   ],
+   "frases_presion_empresario": [
+    "Un abogado te llama de parte de su cliente: «Si eso sale, lo demandaremos. Aunque quizá podamos llegar a un acuerdo.»"
+   ],
+   "frases_sobre": [
+    "Aceptas el sobre. Pesa: {euros}. El tema se queda en un cajón, y tú lo sabes."
+   ],
+   "frases_seguir": [
+    "Cuelgas sin contestar. El tema sigue en tu libreta."
+   ],
+   "frases_represalia_banda": [
+    "Al salir del portal te esperan dos tipos. No dicen nada: no hace falta. Te dejan dolorid[o|a] en el suelo."
+   ],
+   "frases_represalia_otro": [
+    "Tu crónica molesta: {quien} te lleva a los tribunales."
+   ],
+   "frases_tocado": [
+    "Tu denuncia contra {nombre} hace daño: unos días le costará mandar."
+   ],
+   "frases_compartir": [
+    "Mi crónica de hoy, en {medio}: {titular}"
+   ],
+   "frases_fuera_servidor": [
+    "En un servidor en línea no se trabaja de periodista: lo que se publica allí lo arbitra el servidor."
+   ],
+   "tema_delito": [
+    "{delito} en {barrio}: los testigos hablan de {desc}."
+   ],
+   "tema_rescate": [
+    "El rescate de {que}, en {barrio}: quién se salvó y quién no."
+   ],
+   "tema_juicio": [
+    "El juicio que sacó de la cárcel a {que}."
+   ],
+   "tema_fiesta": [
+    "Las fiestas en {barrio}: cómo las vive la gente."
+   ],
+   "tema_catastrofe": [
+    "{cat}: cómo está {barrio} y qué necesitan los vecinos."
+   ],
+   "tema_politica": [
+    "Lo que se dice en el Ayuntamiento: {que}"
+   ],
+   "tema_alcalde": [
+    "La gestión de {alcalde}, vista por los vecinos."
+   ],
+   "tema_deportes": [
+    "El Atlético Bravo: {que}"
+   ],
+   "observar": [
+    "cómo está el sitio, quién mira desde las ventanas, qué se ha quedado por el suelo.",
+    "los detalles: la hora, la luz, lo que se oye, quién va y viene."
+   ]
+  }
+ ],
+ "temas_prensa": [
+  {
+   "id": "banda_trapicheo",
+   "clase": "investigacion",
+   "turbio": true,
+   "quien": "banda",
+   "peso": 10,
+   "lugares": [],
+   "titulo": "Quién controla el trapicheo en {barrio}: en la calle dicen que es cosa de {banda}."
+  },
+  {
+   "id": "comisiones_licencias",
+   "clase": "investigacion",
+   "turbio": true,
+   "quien": "politico",
+   "peso": 10,
+   "lugares": [
+    "ayuntamiento"
+   ],
+   "titulo": "Las licencias de obra que solo salen pagando: el rastro llega al Ayuntamiento."
+  },
+  {
+   "id": "contratos_alcaldia",
+   "clase": "investigacion",
+   "turbio": true,
+   "quien": "politico",
+   "peso": 10,
+   "lugares": [
+    "ayuntamiento"
+   ],
+   "titulo": "Los contratos de {alcalde}: siempre ganan los mismos."
+  },
+  {
+   "id": "empresario_negro",
+   "clase": "investigacion",
+   "turbio": true,
+   "quien": "empresario",
+   "peso": 10,
+   "lugares": [],
+   "titulo": "Un empresario de {barrio} paga en negro y amenaza a quien se queja."
+  },
+  {
+   "id": "vertidos",
+   "clase": "investigacion",
+   "turbio": true,
+   "quien": "empresario",
+   "peso": 10,
+   "lugares": [],
+   "titulo": "Vertidos de noche en {barrio}: alguien cobra por mirar hacia otro lado."
+  },
+  {
+   "id": "reloj_plaza",
+   "clase": "sociedad",
+   "peso": 10,
+   "lugares": [
+    "ayuntamiento"
+   ],
+   "titulo": "El reloj de la plaza, otra vez parado: ¿quién lo arregla?"
+  },
+  {
+   "id": "mercadillo",
+   "clase": "sociedad",
+   "peso": 10,
+   "lugares": [],
+   "titulo": "El mercadillo de {barrio}: los puestos de siempre y los que ya no vuelven."
+  },
+  {
+   "id": "farolas",
+   "clase": "sociedad",
+   "peso": 10,
+   "lugares": [],
+   "titulo": "Los vecinos de {barrio} protestan por las farolas fundidas."
+  },
+  {
+   "id": "aparcamiento",
+   "clase": "sociedad",
+   "peso": 10,
+   "lugares": [],
+   "titulo": "En {barrio} no hay dónde aparcar: los vecinos, hartos."
+  },
+  {
+   "id": "obras",
+   "clase": "sociedad",
+   "peso": 10,
+   "lugares": [],
+   "titulo": "Las obras eternas de {barrio}: empezaron hace un año y no se acaban."
+  },
+  {
+   "id": "cruce_peligroso",
+   "clase": "sucesos",
+   "peso": 10,
+   "lugares": [],
+   "titulo": "Otro accidente en el mismo cruce de {barrio}: los vecinos piden un semáforo."
+  },
+  {
+   "id": "robos_portales",
+   "clase": "sucesos",
+   "peso": 10,
+   "lugares": [],
+   "titulo": "Robos en los portales de {barrio}: los vecinos se organizan."
+  }
+ ],
+ "fuentes_prensa": [
+  {
+   "id": "testigo",
+   "clases": [
+    "sucesos",
+    "catastrofe"
+   ],
+   "quien": "un testigo",
+   "quien_f": "una testigo",
+   "negarse": 30,
+   "datos": 3,
+   "desc": "Lo vio pasar. Si habla, da mucho.",
+   "frases": [
+    "Lo vi todo desde la ventana. Fue muy rápido, y luego nadie hizo nada.",
+    "Oí un ruido y salí. Había gente corriendo hacia {donde}, y luego sirenas."
+   ]
+  },
+  {
+   "id": "vecino",
+   "clases": [],
+   "quien": "un vecino de toda la vida",
+   "quien_f": "una vecina de toda la vida",
+   "negarse": 15,
+   "datos": 2,
+   "desc": "Conoce el barrio. Habla con casi cualquiera.",
+   "frases": [
+    "Aquí nos conocemos todos, y lo de {tema} se veía venir.",
+    "Llevamos años diciéndolo en {barrio} y nadie escucha."
+   ]
+  },
+  {
+   "id": "agente",
+   "clases": [
+    "sucesos",
+    "catastrofe",
+    "investigacion"
+   ],
+   "quien": "un agente de la patrulla",
+   "quien_f": "una agente de la patrulla",
+   "negarse": 40,
+   "datos": 3,
+   "desc": "Un agente de servicio: lo oficial, y a veces algo más.",
+   "frases": [
+    "No puedo darle detalles, pero estamos en ello. Hay una investigación abierta.",
+    "Oficialmente, nada. Extraoficialmente... pregunte en el bar de la esquina."
+   ],
+   "oficial": true
+  },
+  {
+   "id": "comerciante",
+   "clases": [
+    "sociedad",
+    "sucesos",
+    "investigacion"
+   ],
+   "quien": "el dueño de la tienda de la esquina",
+   "quien_f": "la dueña de la tienda de la esquina",
+   "negarse": 20,
+   "datos": 2,
+   "desc": "Ve pasar a todo el mundo desde el mostrador.",
+   "frases": [
+    "A mí ya me han venido a pedir dinero dos veces. No le digo más.",
+    "Desde que pasó lo de {tema}, aquí entra la mitad de gente."
+   ]
+  },
+  {
+   "id": "portavoz",
+   "clases": [
+    "politica",
+    "sociedad"
+   ],
+   "quien": "el portavoz del Ayuntamiento",
+   "quien_f": "la portavoz del Ayuntamiento",
+   "negarse": 25,
+   "datos": 2,
+   "desc": "La versión oficial. Sirve para contrastar.",
+   "frases": [
+    "El equipo de gobierno trabaja cada día por la ciudad. No vamos a entrar en polémicas.",
+    "Todo está en regla. Lo demás son rumores interesados."
+   ],
+   "oficial": true
+  },
+  {
+   "id": "oposicion",
+   "clases": [
+    "politica",
+    "investigacion"
+   ],
+   "quien": "un concejal de la oposición",
+   "quien_f": "una concejala de la oposición",
+   "negarse": 10,
+   "datos": 3,
+   "desc": "Le encanta hablar. Ojo: tiene su interés.",
+   "frases": [
+    "Esto lo venimos denunciando en cada pleno. Pida las actas y verá.",
+    "Si quiere saber de dónde sale el dinero, siga los contratos menores."
+   ]
+  },
+  {
+   "id": "funcionario",
+   "clases": [
+    "politica",
+    "investigacion"
+   ],
+   "quien": "un funcionario de urbanismo",
+   "quien_f": "una funcionaria de urbanismo",
+   "negarse": 50,
+   "datos": 5,
+   "desc": "Sabe mucho y arriesga su puesto: casi solo habla si le prometes el anonimato.",
+   "frases": [
+    "Si sale mi nombre, me echan. Pero sí: hay expedientes que se mueven más rápido que otros.",
+    "Mire quién firma los informes. Siempre la misma mano."
+   ]
+  },
+  {
+   "id": "extrabajador",
+   "clases": [
+    "investigacion"
+   ],
+   "quien": "un antiguo empleado",
+   "quien_f": "una antigua empleada",
+   "negarse": 40,
+   "datos": 5,
+   "desc": "Le despidieron. Sabe cosas y tiene ganas de contarlas.",
+   "frases": [
+    "Yo estuve dentro. Se pagaba en sobres, y a quien preguntaba, a la calle.",
+    "Hay una libreta con todo. No sé dónde la guardan ahora."
+   ]
+  },
+  {
+   "id": "calle",
+   "clases": [
+    "investigacion",
+    "sucesos"
+   ],
+   "quien": "un chaval que sabe de la calle",
+   "quien_f": "una chavala que sabe de la calle",
+   "negarse": 45,
+   "datos": 4,
+   "desc": "Sabe quién manda en cada esquina. Habla poco y mira mucho a los lados.",
+   "frases": [
+    "Aquí no se mueve nada sin que lo sepan los de siempre. Y tú no me has visto.",
+    "Por la noche paran dos coches en {donde}. Saca tus conclusiones."
+   ]
+  },
+  {
+   "id": "aficionado",
+   "clases": [
+    "deportes"
+   ],
+   "quien": "un aficionado de la peña",
+   "quien_f": "una aficionada de la peña",
+   "negarse": 5,
+   "datos": 2,
+   "desc": "Lo sabe todo del Atlético, y lo cuenta con pasión.",
+   "frases": [
+    "Este equipo tiene corazón, lo que le falta es gol.",
+    "Treinta años viniendo al campo, y así no se puede seguir."
+   ]
+  },
+  {
+   "id": "entrenador",
+   "clases": [
+    "deportes"
+   ],
+   "quien": "el entrenador del Atlético",
+   "quien_f": "la segunda entrenadora del Atlético",
+   "negarse": 35,
+   "datos": 3,
+   "desc": "La voz del banquillo. Medida, pero vale.",
+   "frases": [
+    "Vamos partido a partido. El vestuario está unido.",
+    "Hay que mejorar atrás. Lo sabemos y lo estamos trabajando."
+   ],
+   "oficial": true
+  },
+  {
+   "id": "bombero",
+   "clases": [
+    "catastrofe",
+    "sucesos"
+   ],
+   "quien": "un bombero",
+   "quien_f": "una bombera",
+   "negarse": 30,
+   "datos": 3,
+   "desc": "Estuvo allí. Cuenta lo que vio, sin dramas.",
+   "frases": [
+    "Hemos sacado a la gente que hemos podido. Lo demás, mejor no contarlo.",
+    "La estructura aguantó de milagro. Esto se tenía que haber revisado hace años."
+   ],
+   "oficial": true
+  },
+  {
+   "id": "afectado",
+   "clases": [
+    "sucesos",
+    "catastrofe",
+    "sociedad"
+   ],
+   "quien": "un familiar de los afectados",
+   "quien_f": "una familiar de los afectados",
+   "negarse": 35,
+   "datos": 3,
+   "desc": "Lo ha vivido de cerca. Con tacto, habla.",
+   "frases": [
+    "Nadie nos ha dicho nada todavía. Estamos esperando.",
+    "Solo pedimos que no se olvide. Que alguien dé la cara."
+   ]
+  },
+  {
+   "id": "comision_fiestas",
+   "clases": [
+    "sociedad"
+   ],
+   "quien": "el de la comisión de fiestas",
+   "quien_f": "la de la comisión de fiestas",
+   "negarse": 5,
+   "datos": 2,
+   "desc": "Organiza lo que se celebra en el barrio.",
+   "frases": [
+    "Este año hemos puesto más casetas que nunca, y la gente responde.",
+    "Sin voluntarios esto no saldría. Y cada año somos menos."
+   ]
+  }
+ ],
+ "enfoques_prensa": [
+  {
+   "id": "riguroso",
+   "nombre": "Riguroso: los hechos, contrastados",
+   "clases": [
+    "sucesos",
+    "politica",
+    "investigacion",
+    "deportes"
+   ],
+   "desc": "Lo que pasó, sin adornos y con tus fuentes. Se paga lo justo, sube tu prestigio y, con datos, nadie te puede demandar.",
+   "calidad": 1.1,
+   "paga": 1.0,
+   "prestigio": 2,
+   "fama": 0,
+   "demanda": 10,
+   "minimo_datos": 0,
+   "titulares": [
+    "{tema}",
+    "Lo que se sabe: {tema}"
+   ],
+   "medios_bien": [
+    "el_faro"
+   ]
+  },
+  {
+   "id": "humano",
+   "nombre": "Humano: la gente detrás de la noticia",
+   "clases": [
+    "sucesos",
+    "catastrofe",
+    "sociedad"
+   ],
+   "desc": "Cuentas cómo lo vive la gente. Le va bien a los sucesos, las catástrofes y la vida del barrio.",
+   "calidad": 1.05,
+   "paga": 1.0,
+   "prestigio": 1,
+   "fama": 0,
+   "demanda": 5,
+   "minimo_datos": 0,
+   "titulares": [
+    "Las voces de {tema}",
+    "Así lo viven: {tema}"
+   ],
+   "medios_bien": [
+    "radio_puerto"
+   ]
+  },
+  {
+   "id": "sensacionalista",
+   "nombre": "Sensacionalista: que se venda",
+   "clases": [],
+   "desc": "Exageras para que se lea. Pagan más, pero baja tu prestigio, la calidad se resiente y llueven las demandas.",
+   "calidad": 0.75,
+   "paga": 1.4,
+   "prestigio": -2,
+   "fama": 1,
+   "demanda": 60,
+   "minimo_datos": 0,
+   "titulares": [
+    "¡Escándalo! {tema}",
+    "Lo que nadie se atreve a contar: {tema}"
+   ],
+   "medios_bien": [
+    "el_muelle"
+   ]
+  },
+  {
+   "id": "denuncia",
+   "nombre": "De denuncia: señalar a quien lo hace",
+   "clases": [
+    "investigacion",
+    "politica"
+   ],
+   "denuncia": true,
+   "desc": "Señalas a quien está detrás. Hacen falta muchos datos, o se cae sola. Bien atada, deja tocado a quien manda; contra una banda, trae represalias, y contra un político o un empresario, demandas.",
+   "calidad": 1.0,
+   "paga": 1.2,
+   "prestigio": 3,
+   "fama": 0,
+   "demanda": 40,
+   "minimo_datos": 5,
+   "titulares": [
+    "Exclusiva: {tema}",
+    "Investigación: {tema}"
+   ],
+   "medios_bien": [
+    "el_faro"
+   ]
+  }
+ ],
+ "medios_prensa": [
+  {
+   "id": "el_faro",
+   "nombre": "El Faro",
+   "desc": "el último periódico independiente de la ciudad. Se escribe en su redacción.",
+   "lugares": [
+    "periodico"
+   ],
+   "tipos": [
+    "periodico"
+   ],
+   "a_distancia": false,
+   "paga": 180
+  },
+  {
+   "id": "radio_puerto",
+   "nombre": "Radio Puerto",
+   "desc": "la radio de las noticias. La crónica se manda por teléfono, desde donde estés.",
+   "lugares": [],
+   "tipos": [],
+   "a_distancia": true,
+   "paga": 120
+  },
+  {
+   "id": "el_muelle",
+   "nombre": "El Muelle",
+   "desc": "la red social de la ciudad: crónicas cortas que se leen en el móvil.",
+   "lugares": [],
+   "tipos": [],
+   "a_distancia": true,
+   "paga": 90
+  }
  ]
 }

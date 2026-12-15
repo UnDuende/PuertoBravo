@@ -22,6 +22,7 @@ import math
 import random
 
 from .ajustes import Ajustes
+from . import furgon_blindado
 
 AJ = Ajustes("desguace", {
     "plaza_vacia_prob": 12, "caro_valor": 4000, "caro_peso": 20,
@@ -171,6 +172,8 @@ def por_que_no(v):
     """Por qué no lo compran, cuando lo que pagan es cero."""
     if getattr(v, "alquilado", False):
         return AJ.frase("frases_alquilado", modelo=v.modelo["nombre"])
+    if furgon_blindado.frase_desguace(v):                     # el furgón blindado: lo que vale es lo de dentro
+        return furgon_blindado.frase_desguace(v)
     if oficial(v):
         nombre = v.modelo["nombre"]
         return AJ.frase("frases_oficial", modelo=nombre[:1].lower() + nombre[1:])     # «¿Un coche patrulla?», a media frase

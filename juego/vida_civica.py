@@ -10,7 +10,7 @@ periódico (informante.py), juntos donde se tocan con el resto del juego.
 Subsistema p.sis.civica, sin estado propio: lo de cada mecánica está en su Estado (estado_vida_civica.py). Los datos, en
 data/datos/vida_civica.json.
 """
-from . import emergencias, informante, juicios_orales
+from . import emergencias, informante, juicios_orales, periodismo, periodismo_menus
 from .i18n import tr
 from .menus import SALIDAS, Menu, Opcion
 from .subsistemas import Subsistema, registrar
@@ -18,7 +18,8 @@ from .subsistemas import Subsistema, registrar
 
 def opciones(lista_p, si_no, D):
     """Las opciones de las tres, en Vida, reputación y consecuencias (menus_opciones.py)."""
-    return emergencias.opciones(lista_p, si_no, D) + juicios_orales.opciones(lista_p, si_no, D) + informante.opciones(lista_p, si_no, D)
+    return (emergencias.opciones(lista_p, si_no, D) + juicios_orales.opciones(lista_p, si_no, D) + informante.opciones(lista_p, si_no, D)
+            + periodismo.opciones(lista_p))
 
 
 @registrar
@@ -27,7 +28,7 @@ class VidaCivica(Subsistema):
 
     def opciones_lugar(self, l):
         s = self.p.sis
-        return s.emergencias.opciones_lugar(l) + s.juicios.opciones_lugar(l) + s.informante.opciones_lugar(l)
+        return s.emergencias.opciones_lugar(l) + s.juicios.opciones_lugar(l) + s.informante.opciones_lugar(l) + periodismo_menus.opciones_lugar(self.p, l)
 
     def es_suyo(self, l):
         """Un sitio sin menú propio en el que hay algo de esto: abre el suyo."""
@@ -67,9 +68,10 @@ class VidaCivica(Subsistema):
         return s.emergencias.activo() or s.juicios.activo() or s.informante.activo()
 
     def opciones_movil(self, Opcion_=Opcion):
+        trabajo = periodismo_menus.opciones_movil(self.p, Opcion_)          # tu trabajo de periodista (periodismo.py)
         if not self.activa():
-            return []
-        return [Opcion_(tr("Vida cívica: rescates, juicios y la verdad"), self.menu_movil,
+            return trabajo
+        return trabajo + [Opcion_(tr("Vida cívica: rescates, juicios y la verdad"), self.menu_movil,
                         ayuda=tr("Cómo te va en las emergencias, en los juicios y con tu contacto de la redacción: las pruebas que llevas y cómo va cada expediente."))]
 
     def menu_movil(self):

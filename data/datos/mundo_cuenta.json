@@ -348,6 +348,16 @@
       ]
     },
     {
+      "id": "cronica_propia",
+      "seccion": "sociedad",
+      "fuente": "registro",
+      "tipo": "cronica_propia",
+      "minimo": 1,
+      "frases": [
+        "{que}"
+      ]
+    },
+    {
       "id": "juicio_revision",
       "seccion": "sociedad",
       "fuente": "registro",

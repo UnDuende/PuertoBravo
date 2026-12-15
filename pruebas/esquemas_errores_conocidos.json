@@ -1,18 +1,12 @@
 {
  "nota": "Errores que da hoy el comprobador del editor de mods (editor/modelo.py) con los datos de serie juntos. Son fallos de los datos o huecos del editor por arreglar; pruebas/test_esquemas_de_datos.py no deja que salgan más. Al arreglar uno, se quita de aquí.",
  "errores": [
-  "Localidades y mapas, «puerto_bravo», lugares incluidos en el propio mapa, elemento 36: «Qué vende además de comida» incluye «escaner», que no existe.",
-  "Localidades y mapas, «puerto_bravo», lugares incluidos en el propio mapa, elemento 83: «Qué vende además de comida» incluye «escaner», que no existe.",
-  "Localidades y mapas, «puerto_bravo», lugares incluidos en el propio mapa, elemento 98: «Qué vende además de comida» incluye «escaner», que no existe.",
   "Localidades y mapas, «puerto_bravo», lugares incluidos en el propio mapa, elemento 98: «Qué vende además de comida» incluye «gas_pimienta», que no existe.",
   "Localidades y mapas, «puerto_bravo», lugares incluidos en el propio mapa, elemento 99: «Qué vende además de comida» incluye «gas_pimienta», que no existe.",
-  "Localidades y mapas, «puerto_bravo», lugares incluidos en el propio mapa, elemento 99: «Qué vende además de comida» incluye «guantes», que no existe.",
   "Localidades y mapas, «arena», lugares incluidos en el propio mapa, elemento 1: «Tipo de lugar» tiene un valor desconocido: ring.",
   "Localidades y mapas, «fuentefria», lugares incluidos en el propio mapa, elemento 4: «Qué vende además de comida» incluye «gas_pimienta», que no existe.",
   "Localidades y mapas, «galeria_tiro», lugares incluidos en el propio mapa, elemento 1: «Tipo de lugar» tiene un valor desconocido: galeria.",
-  "Localidades y mapas, «monteferro», lugares incluidos en el propio mapa, elemento 11: «Qué vende además de comida» incluye «escaner», que no existe.",
   "Localidades y mapas, «monteferro», lugares incluidos en el propio mapa, elemento 11: «Qué vende además de comida» incluye «gas_pimienta», que no existe.",
-  "Localidades y mapas, «san_lucero», lugares incluidos en el propio mapa, elemento 27: «Qué vende además de comida» incluye «escaner», que no existe.",
   "Zonas de agua, «rio_olmedilla», dónde está, elemento 1: «Localidad» apunta a «valdeolmos», que no existe. Esa localidad está en otro mod, valdeolmos.json. Los lugares que llevan a ella tienen que ir en el mismo mod que la localidad: pásalos a ese mod, o la localidad a este.",
   "Zonas de agua, «rio_olmedilla», dónde está, elemento 1: «Lugar de la orilla» apunta a «vo_rio», que no existe.",
   "Zonas de agua, «lago_negro», dónde está, elemento 1: «Localidad» apunta a «penas_altas», que no existe. Esa localidad está en otro mod, penas_altas.json. Los lugares que llevan a ella tienen que ir en el mismo mod que la localidad: pásalos a ese mod, o la localidad a este.",

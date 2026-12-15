@@ -39,3 +39,20 @@ class EstadoInformante(Estado):
               ("publicadas", "inf_publicadas", 0),
               ("buscar_dia", "inf_buscar_dia", -1),
               ("calle_dia", "inf_calle_dia", -1))     # el último día que te comentaron algo por la calle
+
+
+class EstadoPeriodismo(Estado):
+    """j.periodismo: tu trabajo de periodista (periodismo.py): la mesa en la redacción, los temas de hoy, el que llevas, tus
+    crónicas y lo que viene detrás de ellas (demandas y represalias)."""
+    CAMPOS = (("contratado", "per_contratado", False),   # tienes mesa en la redacción
+              ("cronicas", "per_cronicas", 0),
+              ("buenas", "per_buenas", 0),            # las de nota buena o excelente: con ellas subes de categoría
+              ("ganado", "per_ganado", 0),
+              ("temas", "per_temas", []),             # los temas de hoy
+              ("temas_dia", "per_temas_dia", -1),
+              ("actual", "per_actual", None),         # el tema que llevas: {"tema", "datos", "hechas", "obs", "llegado", "anonimas", "presion", "dia"}
+              ("hoy", "per_hoy", {}),                 # {"dia", "n"}: las crónicas entregadas hoy
+              ("ultima", "per_ultima", None),         # la última crónica: {"titular", "medio", "calidad", "dia", "compartida"}
+              ("demandas", "per_demandas", []),       # [{"dia", "quien", "titular", "calidad"}]
+              ("represalias", "per_represalias", []),  # [{"dia", "quien"}]
+              ("sobres", "per_sobres", 0))            # los sobres que has aceptado para callar

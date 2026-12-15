@@ -19,7 +19,7 @@ el editor de mods (editor/esquema_golpes_oficios.py). En un servidor en línea n
 """
 from .i18n import tr
 from . import golpes_comun as C
-from . import vida_honrada
+from . import vida_honrada, furgon_blindado
 from . import reconocimiento, disfraces, duelos, grabaciones, sitios_abandonados, fraude_seguro, recados, rituales, asignaturas, carreras_ilegales
 from .reconocimiento import Reconocimiento
 from .disfraces import Disfraces
@@ -220,4 +220,4 @@ def opciones(lista_p, si_no, D):
                 tr("En cada punto de una carrera ilegal puede aparecer la policía: suena la sirena y te busca. Con normal, que es lo de serie, la probabilidad de los datos; "
                    "con mucho, el doble; con poco, menos de la mitad. ") + SERVIDOR,
                 depende=D("carreras_ilegales", cuando=lambda c: c["carreras_ilegales"] != "nunca")),
-    ] + __import__("juego.joyeria", fromlist=["x"]).opciones(lista_p, si_no, D)      # la joyería, el oro y las piedras preciosas (1.8.4, foro)
+    ] + __import__("juego.joyeria", fromlist=["x"]).opciones(lista_p, si_no, D) + furgon_blindado.opciones(lista_p)      # la joyería; el furgón blindado robado
