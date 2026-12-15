@@ -41,6 +41,19 @@ def test_elegir_personaje(robot):
     assert p3.j.dinero == 800 and p3.ciudadania_txt() == "los vecinos te aprecian"
 
 
+def test_un_personaje_de_mod_sin_apellido_conserva_su_nombre(robot):
+    """Un personaje de un mod puede venir solo con el nombre: no se le pega el Roca de Dani."""
+    pj = {"id": "zz_sin_apellido", "nombre": "石小莲", "apellido": "", "genero": "m",
+          "desc": "Personaje de prueba, sin apellido."}
+    robot.app.datos["personajes"].append(pj)
+    try:
+        p = robot.nueva_partida("石小莲")
+        assert (p.j.nombre, p.j.apellido) == ("石小莲", "")
+        assert p.txt("Dani Roca") == "石小莲"
+    finally:
+        robot.app.datos["personajes"][:] = [x for x in robot.app.datos["personajes"] if x["id"] != "zz_sin_apellido"]
+
+
 def test_vida_honrada(robot):
     p = robot.nueva_partida()
     j = p.j
