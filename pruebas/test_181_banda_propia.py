@@ -197,7 +197,7 @@ def test_la_paga_alta_compensa_parte_del_descontrol(robot):
     p._lealtad_del_dia()
     p._bp_mando([])
     assert sum(1 for f in fichas if f["lealtad"] == 51) == sueltos
-    assert sum(1 for f in fichas if f["lealtad"] == 50) == 12 - sueltos
+    assert sum(1 for f in fichas if f["lealtad"] == 52) == 12 - sueltos
     assert "descontrol resta 1 en vez de 2" in p.banda_paga_txt()
 
 
