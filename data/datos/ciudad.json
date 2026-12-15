@@ -115,13 +115,8 @@
     {"id": "aparcamiento", "nombre": "Aparcamiento Centro", "tipo": "negocio", "bloque": [6, 4], "lado": "N", "pos": 36, "precio": 35000, "ingresos": 1000, "sonido": "lugar_taxi", "desc": "Tres plantas de aparcamiento siempre llenas."},
     {"id": "asador", "nombre": "Asador El Fogón", "tipo": "comida", "carta": "asador", "bloque": [1, 7], "lado": "S", "pos": 36, "desc": "Carne a la brasa para camioneros hambrientos."},
     {"id": "cafeteria", "nombre": "Cafetería La Torre", "tipo": "comida", "carta": "cafeteria", "bloque": [7, 4], "lado": "S", "pos": 36, "desc": "Café rápido para oficinistas con prisa."},
-<<<<<<< HEAD
-    {"id": "bazar", "nombre": "Bazar Oriental", "tipo": "tienda", "vende": ["botiquin", "ganzua", "walkman", "pienso", "hacha", "escaner", "gas_pimienta"], "bloque": [7, 5], "lado": "S", "pos": 36, "desc": "Un bazar donde hay absolutamente de todo."},
-    {"id": "ferreteria", "nombre": "Ferretería Hierro", "tipo": "tienda", "vende": ["botiquin", "ganzua", "hacha", "gas_pimienta", "guantes", "radial"], "bloque": [2, 5], "lado": "N", "pos": 36, "desc": "Tornillos, cuerdas, ganzúas y botiquines."},
-=======
     {"id": "bazar", "nombre": "Bazar Oriental", "tipo": "tienda", "vende": ["botiquin", "ganzua", "walkman", "pienso", "hacha", "escaner", "gas_pimienta", "guitarra", "camara_fotos", "pinturas", "semillas"], "bloque": [7, 5], "lado": "S", "pos": 36, "desc": "Un bazar donde hay absolutamente de todo."},
-    {"id": "ferreteria", "nombre": "Ferretería Hierro", "tipo": "tienda", "vende": ["botiquin", "ganzua", "hacha", "gas_pimienta", "guantes", "pinturas", "semillas"], "bloque": [2, 5], "lado": "N", "pos": 36, "desc": "Tornillos, cuerdas, ganzúas y botiquines."},
->>>>>>> worktree-agent-a6f1d0ecc0a8906e5
+    {"id": "ferreteria", "nombre": "Ferretería Hierro", "tipo": "tienda", "vende": ["botiquin", "ganzua", "hacha", "gas_pimienta", "guantes", "radial", "pinturas", "semillas"], "bloque": [2, 5], "lado": "N", "pos": 36, "desc": "Tornillos, cuerdas, ganzúas y botiquines."},
     {"id": "banco_puerto", "nombre": "Banco del Puerto", "tipo": "banco", "bloque": [3, 1], "lado": "N", "pos": 20, "desc": "La sucursal de los estibadores. Tu cuenta es la misma en todas las oficinas."},
     {"id": "loteria_colina", "nombre": "Lotería El Trébol", "tipo": "loteria", "bloque": [6, 5], "lado": "S", "pos": 36, "desc": "La administración de lotería de La Colina."},
     {"id": "clinica", "nombre": "Clínica La Colina", "tipo": "hospital", "bloque": [8, 5], "lado": "N", "pos": 36, "vehiculo": "ambulancia", "desc": "Una clínica privada con moqueta y música ambiental."},
