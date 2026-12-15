@@ -530,8 +530,7 @@ class BandaPropia:
         from . import gente as G
         g = random.choice("hm")
         usados = {f.get("n") for f in self.banda_fichas()} | {c["n"] for c in bp["candidatos"]}
-        libres = [x for x in G.nombres(g) if x not in usados] or list(G.nombres(g))
-        c = {"n": random.choice(libres), "g": g, "nervios": random.randint(30, 85), "lealtad": random.randint(45, 75),
+        c = {"n": G.con_apellido(random.choice(G.nombres(g)), usados=usados), "g": g, "nervios": random.randint(30, 85), "lealtad": random.randint(45, 75),
              "hasta": self.dia + AJ.entero("candidato_dias")}
         bp["candidatos"].append(c)
         self.son("banda_candidato", cat="interfaz", vol=0.6)

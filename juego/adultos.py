@@ -10,7 +10,9 @@ from .i18n import tr
 import math
 import random
 
+from . import gente as G
 from . import mundo as M
+from . import vida_protagonista as VP
 from .ajustes import Ajustes
 
 CAPACIDAD = 100         # unidades de mercancía que caben en la mochila
@@ -44,7 +46,12 @@ def reparar_contacto(r):
     texto, o un diccionario sin identificador. Los datos rotos se quitan, pero el nombre que se pueda leer se queda en la
     relación, para que se la siga nombrando por su nombre y no por su identificador (Adultos.nombre_social)."""
     c = r.get("contacto")
-    if c is None or (isinstance(c, dict) and c.get("id")):
+    if isinstance(c, dict) and c.get("id"):
+        if c.get("perfil") and G.solo_nombre(c.get("nombre")):          # de Brava Cita, de antes de los apellidos: el de su perfil
+            pf = next((x for x in VP.PERFILES if x.get("id") == c["perfil"]), {})
+            c["nombre"] = G.con_apellido(c["nombre"], pf.get("apellido"), "perfil:{}".format(c["perfil"]))
+        return
+    if c is None:
         return
     nombre = c.get("nombre") if isinstance(c, dict) else c if isinstance(c, str) else ""
     r.pop("contacto")

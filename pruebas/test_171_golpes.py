@@ -131,7 +131,7 @@ def test_cada_uno_de_la_banda_tiene_nombre_y_aptitudes_que_se_guardan(robot, dat
     # una lista con basura en una partida guardada no rompe nada
     j.territorios, j.banda, j.banda_gente = ["x"], 2, [None, {"n": ""}, {"n": "Rosa", "punteria": "mucha"}, 7]
     fichas = p.banda_fichas()
-    assert len(fichas) == 2 and fichas[0]["n"] == "Rosa" and fichas[0]["punteria"] == 50
+    assert len(fichas) == 2 and fichas[0]["n"].startswith("Rosa ") and fichas[0]["punteria"] == 50
 
 
 def test_el_reclutado_de_la_calle_entra_con_su_nombre_y_su_caracter(robot, datos_de_serie):
@@ -147,7 +147,7 @@ def test_el_reclutado_de_la_calle_entra_con_su_nombre_y_su_caracter(robot, datos
     ok, frase = p.reclutar_persona(q)
     assert ok, frase
     mia = p.banda_fichas()[-1]
-    assert mia["n"] == f["nombre"] and q.bid == mia["id"] and mia["lealtad"] == 95 and mia["nervios"] == 81 and q.nombre.startswith(f["nombre"])
+    assert mia["n"] == f["nombre"] + " " + f["apellido"] and q.bid == mia["id"] and mia["lealtad"] == 95 and mia["nervios"] == 81 and q.nombre.startswith(f["nombre"])
     assert [e for e, x in p.banda_ligar() if x is mia] == [q]
 
 

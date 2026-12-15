@@ -108,7 +108,7 @@ def test_las_senales_llegan_y_te_lo_cuenta_si_hay_confianza(robot):
     elegir(robot, "Hablarle de lo que has notado")
     assert caso["sabida"] and "Bebo más de lo que debería" in robot.dicho()
     t = _textos(robot)
-    assert any(x.startswith("Lo que sabes: Teo tiene problemas con el alcohol") for x in t), t
+    assert any(x.startswith("Lo que sabes: Teo Barrios tiene problemas con el alcohol") for x in t), t
     assert "Acompañarle y apoyarle" in t and any(x.startswith("Invitarle a unas copas: 30 euros") for x in t)
 
 
@@ -147,7 +147,7 @@ def test_apoyarle_y_la_ayuda_profesional_le_sacan_de_ello(robot):
     assert caso["redimida"], (caso, robot.dicho())
     assert "Sigo aquí porque tú seguiste aquí" in robot.dicho()
     _ficha(robot, p, "valeria")
-    assert any(x.startswith("Valeria dejó atrás el juego") for x in _textos(robot))
+    assert any(x.startswith("Valeria Duarte dejó atrás el juego") for x in _textos(robot))
 
 
 def test_fomentarlo_la_hunde_y_si_es_tu_pareja_te_deja(robot):
@@ -186,7 +186,7 @@ def test_tu_pareja_acepta_y_lo_haceis_juntos(robot):
     p.sis.complices.azar = Fijo(0.0)
     _ficha(robot, p, "lucia")
     elegir(robot, "Proponerle algo al margen de la ley")
-    assert robot.app.pila[-1].titulo == "Lo que le propones a Lucía"
+    assert robot.app.pila[-1].titulo == "Lo que le propones a Lucía Ferrer"
     assert not any(x.startswith("Pedirle que te acompañe") for x in _textos(robot))     # aún no ha ido contigo
     p.sis.complices.azar = Fijo(0.0)                             # acepta
     elegir(robot, "Llevaros algo de una tienda")
@@ -201,7 +201,7 @@ def test_tu_pareja_acepta_y_lo_haceis_juntos(robot):
     elegir(robot, "Pedirle que te acompañe en tu próxima misión")
     assert p.j.complices.acompana["pid"] == "lucia"
     p.eventos.emitir("mision_empieza", mision="m1")
-    assert "Lucía va contigo en esto" in robot.dicho()
+    assert "Lucía Ferrer va contigo en esto" in robot.dicho()
     p.j.stats["misiones"] = p.j.stats.get("misiones", 0) + 1
     p.eventos.emitir("mision_acaba", mision="m1")
     assert "Lo hemos hecho. Juntos." in robot.dicho() and p.j.complices.acompana == {}
@@ -297,15 +297,15 @@ def test_los_padrinos_de_la_boda(robot):
     _ficha(robot, p, "ruben")
     elegir(robot, "Padrinos de la boda: sin elegir")
     t = _textos(robot)
-    assert "Marta: elegirle" in t and "Sole: elegirle" in t and not any(x.startswith("Rubén") for x in t)
+    assert "Marta: elegirle" in t and "Sole Navas: elegirle" in t and not any(x.startswith("Rubén") for x in t)
     elegir(robot, "Marta: elegirle")
     assert k["amistad"] == 50 and "Será un honor" in robot.dicho()
-    elegir(robot, "Sole: elegirle", refrescar=True)
-    assert [c["nombre"] for c in p.j.padrinos.elegidos["boda:ruben"]] == ["Marta", "Sole"]
+    elegir(robot, "Sole Navas: elegirle", refrescar=True)
+    assert [c["nombre"] for c in p.j.padrinos.elegidos["boda:ruben"]] == ["Marta", "Sole Navas"]
     al_juego(robot)
     r["compromiso"] = "casados"
     robot.frames(80)
-    assert "boda:ruben" in p.j.padrinos.celebradas and k["amistad"] == 58 and "a vuestro lado todo el día: Marta y Sole" in robot.dicho()
+    assert "boda:ruben" in p.j.padrinos.celebradas and k["amistad"] == 58 and "a vuestro lado todo el día: Marta y Sole Navas" in robot.dicho()
 
 
 def test_el_bautizo_de_un_hijo_con_sus_padrinos(robot):

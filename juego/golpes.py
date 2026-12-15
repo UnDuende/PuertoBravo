@@ -150,8 +150,8 @@ class Golpes:
         genero = genero or random.choice("hm")
         usados = {f.get("n") for f in j.banda_gente if isinstance(f, dict)}
         if not nombre:
-            libres = [n for n in G.nombres(genero) if n not in usados] or list(G.nombres(genero))
-            nombre = random.choice(libres)
+            nombre = random.choice(G.nombres(genero))
+        nombre = G.con_apellido(nombre, usados=usados)          # con apellido, para no confundir a dos que se llaman igual
         return {"id": max([int(f.get("id", 0)) for f in j.banda_gente if isinstance(f, dict)] or [0]) + 1, "n": nombre, "g": genero,
                 "punteria": random.randint(a, b), "conduccion": random.randint(a, b),
                 "nervios": int(nervios) if nervios is not None else random.randint(a, b),
@@ -177,6 +177,12 @@ class Golpes:
             f.setdefault("id", 0)
             f.setdefault("rango", "soldado")                     # una partida anterior, sin rangos: eran de la banda de verdad (banda_propia.py)
             f.setdefault("meritos", 0)
+        usados = {f["n"] for f in j.banda_gente}
+        for f in j.banda_gente:
+            if G.solo_nombre(f["n"]):                            # de una partida anterior, sin apellido: el suyo, siempre el mismo
+                usados.discard(f["n"])
+                f["n"] = G.con_apellido(f["n"], clave="{}:banda:{}".format(getattr(j, "semilla", 0), f["id"]), usados=usados)
+                usados.add(f["n"])
         n = max(0, int(j.banda))
         while len(j.banda_gente) < n:
             j.banda_gente.append(self._ficha_banda())
