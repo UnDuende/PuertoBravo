@@ -637,13 +637,16 @@ class Combate:
                 if not sin_guerra:
                     self.guerra_baja(p)
                 self.cm_suceso("abatido", p.x, p.y)              # la calle lo cuenta y los grupos lo opinan (crimen_memoria.py)
-            if p.tipo != "civil" and random.random() < 0.6 or random.random() < 0.2:
-                o = Objeto("dinero", tr("Dinero en el suelo"), p.x, p.y)
-                o.valor, o.tag = (random.randint(20, 120) if p.tipo != "civil" else random.randint(5, 50)), "botin"
-                self.objetos.append(o)
+            if atropello:
+                self.vc_botin_atropello(p)                   # lo que llevaba encima salta con el golpe (vehiculos_calle.py)
+            else:
+                if p.tipo != "civil" and random.random() < 0.6 or random.random() < 0.2:
+                    o = Objeto("dinero", tr("Dinero en el suelo"), p.x, p.y)
+                    o.valor, o.tag = (random.randint(20, 120) if p.tipo != "civil" else random.randint(5, 50)), "botin"
+                    self.objetos.append(o)
+                if p.tipo not in ("aliado", "perro", "policia"):
+                    self.moc_botin("caido", p.x, p.y)            # y alguna vez, algo de valor (mochila.py)
             self.soltar_botin(p)                                 # y la munición de su arma o, con la opción, el arma
-            if p.tipo not in ("aliado", "perro", "policia"):
-                self.moc_botin("caido", p.x, p.y)                # y alguna vez, algo de valor (mochila.py)
             if self.objetivo is p:
                 self.objetivo = None
                 if self.cfg["punteria"] == "completa":
@@ -995,6 +998,8 @@ class Combate:
         vel_j = abs(j.veh.vel) if j.veh else 0.0
         for p in list(self.personas):
             if p.muerto:
+                continue
+            if self.vc_atropellado_paso(p, dt):                  # herido por el coche: en el suelo un rato (vehiculos_calle.py)
                 continue
             if p.tipo == "aliado":
                 self.actualizar_aliado(p, dt)
