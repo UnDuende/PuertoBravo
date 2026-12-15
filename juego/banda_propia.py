@@ -464,6 +464,14 @@ class BandaPropia:
         from .capo import AJ as CAPO
         return CAPO(k)
 
+    def bp_descontrol_resta(self):
+        """Lo que pierde al día un miembro sin mando. La paga alta retiene uno de esos puntos: si no, el +2 diario
+        de la paga alta quedaba anulado por el -2 del descontrol y cobrar más no servía de nada."""
+        resta = AJ.entero("descontrol_resta")
+        if getattr(self.j, "banda_paga", "normal") == "alta":
+            resta = max(0, resta - 1)
+        return resta
+
     def _bp_mando(self, avisos):
         """Quien no tiene a nadie que se ocupe de él se enfría; quien está bajo un mando, se calienta algo. Y quien ya
         merece ascender y no asciende, se queja."""
@@ -476,9 +484,10 @@ class BandaPropia:
         tropa = sorted([f for f in fichas if not rango_de(f)["a_cargo"]], key=lambda f: (-rango_de(f)["nivel"], -int(f.get("lealtad", 0))))
         sueltos = tropa[max(0, cubiertos - len(mandos)):] if len(tropa) + len(mandos) > cubiertos else []
         grupo = sum(rango_de(f)["lealtad_grupo"] for f in mandos)
-        if sueltos and AJ("descontrol_resta"):
+        resta = self.bp_descontrol_resta()
+        if sueltos and resta:
             for f in sueltos:
-                f["lealtad"] = max(0, int(f["lealtad"]) - AJ.entero("descontrol_resta"))
+                f["lealtad"] = max(0, int(f["lealtad"]) - resta)
             avisos.append(AJ.frase("frases_descontrol", cuantos=len(sueltos)))
         if grupo:
             for f in tropa:
