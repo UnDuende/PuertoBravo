@@ -1061,6 +1061,7 @@
       "camuflado_max": 70,
       "camuflado_ve": 60,
       "camuflado_dura": 300,
+      "camuflado_agentes": 2,
       "niveles": [
         "La policía no se fija en ti.",
         "Hay quien empieza a fijarse en ti.",
@@ -1075,12 +1076,18 @@
         "Coche camuflado de la policía, con el motor al ralentí",
         "Coche aparcado con el motor al ralentí y dos agentes de paisano dentro"
       ],
+      "nombre_paisano": [
+        "Agente de paisano"
+      ],
       "frases_sube": [
         "Notas que te miran más de la cuenta: {nivel}"
       ],
       "frases_camuflado": [
         "Hay un coche aparcado con el motor al ralentí y dos personas dentro que no se bajan. Huele a policía.",
         "Un coche sin distintivos lleva rato parado cerca, con el motor encendido. Te están mirando."
+      ],
+      "frases_camuflado_forcejeo": [
+        "Al tocar la puerta del coche camuflado, los dos ocupantes se bajan con la placa en alto: «¡Policía! Aparta las manos de ese coche.»"
       ],
       "frases_soborno_ok": [
         "El sobre llega a quien tiene que llegar. Durante un tiempo, miran a otro lado."

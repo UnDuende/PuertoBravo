@@ -7,7 +7,8 @@ mueves mucha mercancía (la reventa y los encargos de suministro), con los delit
 pasan más patrullas por donde andas (se oyen sirenas a lo lejos) y, más alta aún, aparece un coche camuflado aparcado
 cerca, con el motor al ralentí, que sale en el radar del Tabulador: lo que hagas delante de él lo ve la policía. Baja
 cada medianoche, y más si ese día no has hecho nada; o sobornando a quien hay que sobornar, desde el móvil. La V dice
-cómo está, con palabras, cuando se fijan en ti. En un servidor en línea no hay vigilancia de fondo.
+cómo está, con palabras, cuando se fijan en ti. En un servidor en línea solo funciona si el servidor reparte la
+capacidad de delitos.
 
 Los números y las frases están en data/datos/crimen_memoria.json (sección vigilancia_fondo).
 """
@@ -22,14 +23,16 @@ AJ = Ajustes("vigilancia_fondo", {
     "suave": 0.5, "fuerte": 1.6, "sin_testigos": 2.0, "mercancia": 0.4, "baja_dia": 6, "baja_quieto": 15,
     "soborno_euros": 600, "soborno_baja": 35, "soborno_ok": 80, "umbral_mostrar": 10, "umbral_patrullas": 40, "umbral_camuflado": 65,
     "sirena_cada_min": 60, "sirena_cada_max": 150, "camuflado_cada": 120, "camuflado_prob": 35, "camuflado_min": 35, "camuflado_max": 70,
-    "camuflado_ve": 60, "camuflado_dura": 300,
+    "camuflado_ve": 60, "camuflado_dura": 300, "camuflado_agentes": 2,
 }, {
     "niveles": [tr("La policía no se fija en ti."), tr("Hay quien empieza a fijarse en ti."), tr("La policía te tiene vist[o|a]: pasan más patrullas por donde andas."),
                 tr("Te vigilan de cerca: hay coches camuflados siguiéndote los pasos.")],
     "modelos_camuflado": ["sedan", "utilitario"],
     "nombre_camuflado": [tr("Coche camuflado de la policía, con el motor al ralentí")],
+    "nombre_paisano": [tr("Agente de paisano")],
     "frases_sube": [tr("Notas que te miran más de la cuenta: {nivel}")],
     "frases_camuflado": [tr("Hay un coche aparcado con el motor al ralentí y dos personas dentro que no se bajan. Huele a policía.")],
+    "frases_camuflado_forcejeo": [tr("Al tocar la puerta del coche camuflado, los dos ocupantes se bajan con la placa en alto: «¡Policía! Aparta las manos de ese coche.»")],
     "frases_soborno_ok": [tr("El sobre llega a quien tiene que llegar. Durante un tiempo, miran a otro lado.")],
     "frases_soborno_no": [tr("Nadie quiere tu dinero: se lo guardan, y se fijan en ti todavía más.")],
 }, cero=("sin_testigos", "mercancia", "baja_dia", "baja_quieto", "soborno_baja", "camuflado_prob"))
@@ -95,7 +98,7 @@ class Vigilancia:
     # ------------------------------------------------------------------ el coche camuflado
     def vg_camuflado(self):
         v = getattr(self, "_vg_coche", None)
-        if v is not None and (v.muerto or v not in self.vehiculos):
+        if v is not None and (v.muerto or v not in self.vehiculos or v is self.j.veh or getattr(v, "propio", False) or v.tag != "camuflado"):
             self._vg_coche = v = None
         return v
 
@@ -104,11 +107,23 @@ class Vigilancia:
         v = self.vg_camuflado()
         return v is not None and v.dist(x, y) <= AJ("camuflado_ve")
 
+    def _vg_soltar(self, v):
+        """El coche camuflado deja de estarlo: se bajan los ocupantes, lo abandonas o te lo llevas tú."""
+        if v is None:
+            return
+        v.callar()
+        v.ocupado = False
+        if v.tag == "camuflado":
+            v.tag = None
+        v.nombre = v.modelo["nombre"]
+        if getattr(self, "_vg_coche", None) is v:
+            self._vg_coche = None
+
     def _vg_quitar(self):
         v = self.vg_camuflado()
         if v is not None:
-            v.callar()
-            if v in self.vehiculos:
+            self._vg_soltar(v)
+            if v in self.vehiculos and v is not self.j.veh and not getattr(v, "propio", False):
                 self.vehiculos.remove(v)
         self._vg_coche = None
 
@@ -127,11 +142,32 @@ class Vigilancia:
             return None
         v = self.crear_vehiculo(random.choice(ids), cx, cy, random.randint(0, 3), ia="aparcado", nombre=AJ.frase("nombre_camuflado"), tag="camuflado")
         v.cerrado = True
+        v.ocupado = True                                 # los dos ocupantes que dice la frase están dentro de verdad
         v.canal = self.son("motor_ralenti", bucle=True, xy=(cx, cy), ref=4, maxd=45, vol=0.6)
         self._vg_coche = v
         self._vg_hasta = self.t + AJ("camuflado_dura")
         self.decir(AJ.frase("frases_camuflado"))
         return v
+
+    def vg_forcejeo_camuflado(self, v):
+        """Intentas abrir el coche camuflado: sus ocupantes se bajan, dejan de vigilar y te encaran. Devuelve True si era el coche."""
+        if self.vg_camuflado() is not v:
+            return False
+        self._vg_soltar(v)
+        from . import gente as G
+        from .entidades import Persona
+        e = G.agentes_nivel(1)
+        n = max(1, AJ.entero("camuflado_agentes"))
+        for k in range(n):
+            x, y = self.mundo.punto_libre(v.x + (1.8 if k % 2 else -1.8) + random.uniform(-.5, .5), v.y + 1.4 + random.uniform(-.5, .5))
+            f = G.enemigo({"clase": e["clase"]}) if k and e["clase"] else e
+            p = G.vestir(Persona("policia", x, y, AJ.frase("nombre_paisano")), f)
+            p.hostil, p.estado, p.t_disparo = True, "ataca", random.uniform(0.5, 1.1)
+            self.personas.append(p)
+        self.son("puerta_coche", xy=(v.x, v.y))
+        self.decir(AJ.frase("frases_camuflado_forcejeo"))
+        self.delito(4, tr("forzar un coche de paisano"), siempre=True)
+        return True
 
     def vg_revisar(self):
         nv = nivel(self)

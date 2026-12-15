@@ -215,11 +215,14 @@ _NUM_VIGILANCIA = {
     "camuflado_prob": (tr("Probabilidad de que aparezca"), _GEF, _P, 0, 100), "camuflado_min": (tr("Metros a los que aparca, como poco"), _GEF, _M, 5, 300),
     "camuflado_max": (tr("Metros, como mucho"), _GEF, _M, 5, 300), "camuflado_ve": (tr("Metros a los que te ve"), _GEF, _M, 1, 300),
     "camuflado_dura": (tr("Segundos que se queda"), _GEF, _S, 10, 3600),
+    "camuflado_agentes": (tr("Agentes que se bajan del coche camuflado"), _GEF, tr("Los que lleva dentro cuando lo tocas."), 1, 4),
 }
 _FRASES_VIGILANCIA = {
     "niveles": (tr("Cómo se dice, de menos a más"), tr("Uno por línea, cuatro: nada, poco, patrullas y coche camuflado. Pueden llevar [o|a].")),
     "modelos_camuflado": (tr("Vehículos que hacen de coche camuflado"), tr("Identificadores de vehículo, uno por línea.")),
-    "nombre_camuflado": (tr("Cómo se llama en el radar"), ""), "frases_sube": (tr("Al subir de nivel"), "{nivel}"), "frases_camuflado": (tr("Aparece el coche camuflado"), ""),
+    "nombre_camuflado": (tr("Cómo se llama en el radar"), ""), "nombre_paisano": (tr("Cómo se llama a los agentes de paisano"), ""),
+    "frases_sube": (tr("Al subir de nivel"), "{nivel}"), "frases_camuflado": (tr("Aparece el coche camuflado"), ""),
+    "frases_camuflado_forcejeo": (tr("Tocas el coche camuflado"), ""),
     "frases_soborno_ok": (tr("El soborno sale bien"), ""), "frases_soborno_no": (tr("El soborno sale mal"), ""),
 }
 

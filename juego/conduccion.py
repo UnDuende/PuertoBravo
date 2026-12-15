@@ -342,6 +342,8 @@ class Conduccion:
             return
         if self.sv_pedir_vehiculo(v):                            # lo dejó ahí otro jugador: el servidor dice quién se lo lleva
             return
+        if self.vg_forcejeo_camuflado(v):                        # el coche camuflado lleva dos ocupantes de verdad (vigilancia.py)
+            return
         if v.ia == "policia" and not v.desplegado and v.ocupado:
             self.decir(tr("Ese coche patrulla está lleno de policías."), True)
             return
@@ -442,6 +444,8 @@ class Conduccion:
 
     def _subir(self, v, robado, callar=False):
         j = self.j
+        if getattr(v, "tag", None) == "camuflado":              # por cualquier otra vía: deja de ser un coche camuflado
+            self._vg_soltar(v)
         if getattr(self, "nadando", False):                  # sales del agua
             self._fin_agua()
             self.son("salpicadura", vol=0.6)
