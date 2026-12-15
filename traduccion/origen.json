@@ -12006,6 +12006,9 @@
 "Ante el altar, por quien quieras. Te deja un momento de calma.": [
 "juego/menus_iglesia.py"
 ],
+"Ante quién frena el piloto de tu coche": [
+"juego/menus_opciones.py"
+],
 "Ante una hemorragia en un brazo, ¿qué se hace primero?": [
 "data/datos/estadio_universidad.json"
 ],
@@ -126357,6 +126360,9 @@
 "Para el permiso de obra: {e}.": [
 "juego/constructor.py"
 ],
+"Para el piloto del GPS cuando lleva tu coche y para la frenada automática. Con ante todos, que es lo de serie, frena por el que va delante y por el que cruza. Con solo ante la policía, a los demás coches los embiste, con sus daños y sus consecuencias, pero no a un coche de policía. Con ante nadie, no frena por nadie, como el estilo temerario. Tu chófer y quien conduce por ti frenan siempre ante todos.": [
+"juego/menus_opciones.py"
+],
 "Para el radar, has desaparecido.": [
 "juego/vuelo.py",
 "data/datos/vida.json"
@@ -191133,6 +191139,12 @@
 "animado": [
 "juego/inquilinos_trato.py"
 ],
+"ante nadie": [
+"juego/menus_opciones.py"
+],
+"ante todos": [
+"juego/menus_opciones.py"
+],
 "antecedente": [
 "juego/honrado.py"
 ],
@@ -207780,6 +207792,9 @@
 ],
 "solo al usarlo": [
 "juego/menus_charla.py"
+],
+"solo ante la policía": [
+"juego/menus_opciones.py"
 ],
 "solo avisa": [
 "juego/movil_vivo.py"

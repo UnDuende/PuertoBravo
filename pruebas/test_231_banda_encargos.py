@@ -74,7 +74,7 @@ def test_mandar_a_un_encargo_por_los_menus_y_volver_con_el_dinero(robot):
     _al_encargo(robot, "Un trabajo de fachada", "Marta")
     assert "Marta" in robot.dicho() and "a un trabajo de fachada. " in robot.dicho()
     assert robot.app.pila[-1].titulo == "Encargos de tu banda"           # vuelve al menú de encargos, con Marta fuera
-    assert any(texto(o).startswith("Marta: un trabajo de fachada. Vuelve hacia las 14:00") for o in robot.app.pila[-1].opciones)
+    assert any(texto(o).startswith(marta["n"] + ": un trabajo de fachada. Vuelve hacia las 14:00") for o in robot.app.pila[-1].opciones)
     assert p.tarea_txt(marta).startswith("Fuera, de encargo")
     al_juego(robot)
     caja, negro = p.bp()["caja"], p.negro() if hasattr(p, "negro") else None
@@ -83,7 +83,7 @@ def test_mandar_a_un_encargo_por_los_menus_y_volver_con_el_dinero(robot):
     assert p.sis.banda_encargos.fuera(), "aún no ha vuelto"
     _pasa(robot, 4)
     assert not p.sis.banda_encargos.fuera()
-    assert "Marta vuelve de un trabajo de fachada con" in robot.dicho()
+    assert marta["n"] + " vuelve de un trabajo de fachada con" in robot.dicho()
     assert p.bp()["caja"] > caja and p.sis.banda_encargos.exp(marta) == 1
     assert marta["tarea"] == "vigilar:" + p.j.territorios[0], "al volver sigue con lo que hacía"
     if negro is not None:

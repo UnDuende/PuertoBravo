@@ -637,7 +637,7 @@ class Combate:
                 if not sin_guerra:
                     self.guerra_baja(p)
                 self.cm_suceso("abatido", p.x, p.y)              # la calle lo cuenta y los grupos lo opinan (crimen_memoria.py)
-            if atropello and self.cfg["atropello_escena"] != "no":
+            if atropello and self.cfg["atropello_escena"]:
                 self.vc_botin_atropello(p)                   # lo que llevaba encima salta con el golpe (vehiculos_calle.py)
             else:
                 if p.tipo != "civil" and random.random() < 0.6 or random.random() < 0.2:

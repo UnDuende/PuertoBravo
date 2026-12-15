@@ -48,9 +48,9 @@ def oido(monkeypatch):
     lo = []
     antes = registro.voz
 
-    def voz(t):
+    def voz(t, canal=None):                                     # el canal de la radio y el GPS con su voz (1.8.8)
         lo.append(str(t))
-        return antes(t)
+        return antes(t, canal)
     monkeypatch.setattr(registro, "voz", voz)
     return lo
 

@@ -1,0 +1,7 @@
+{
+ "Ante quién frena el piloto de tu coche": "你的车的自动驾驶为谁刹车",
+ "Para el piloto del GPS cuando lleva tu coche y para la frenada automática. Con ante todos, que es lo de serie, frena por el que va delante y por el que cruza. Con solo ante la policía, a los demás coches los embiste, con sus daños y sus consecuencias, pero no a un coche de policía. Con ante nadie, no frena por nadie, como el estilo temerario. Tu chófer y quien conduce por ti frenan siempre ante todos.": "适用于导航自动驾驶驾驶你的车时，以及自动刹车。选“为所有人刹车”（默认）时，会为前车和横穿的车刹车。选“只为警察刹车”时，会撞上其他车辆，承担损坏和后果，但不会撞警车。选“不为任何人刹车”时，不为任何人刹车，和鲁莽风格一样。你的司机和替你开车的人始终为所有人刹车。",
+ "ante nadie": "不为任何人刹车",
+ "ante todos": "为所有人刹车",
+ "solo ante la policía": "只为警察刹车"
+}

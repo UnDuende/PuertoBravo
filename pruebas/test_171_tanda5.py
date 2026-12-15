@@ -987,7 +987,7 @@ def test_reclutar_a_alguien_de_la_calle(robot, datos_de_serie):
     assert f"prima de {prima} euros" in _texto(o) and "territorio" in o.ayuda
     _elegir(robot, "Proponerle que se una a tu banda")
     assert robot.app.pila[-1] is p and j.banda == 1 and j.dinero == 5000 - prima and j.banda_nombre
-    assert q.tipo == "aliado" and q.de_banda and q.nombre == f"{f['nombre']}, de {j.banda_nombre}" and q in sistemas.miembros_presentes(p)
+    assert q.tipo == "aliado" and q.de_banda and q.nombre == f"{f['nombre']} {f['apellido']}, de {j.banda_nombre}" and q in sistemas.miembros_presentes(p)
     assert j.stats["reclutados_calle"] == 1
     # con la banda llena, no cabe nadie más
     q3, f3 = _vecino(p, "chulo", confianza=70)

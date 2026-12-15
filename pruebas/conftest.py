@@ -1,6 +1,7 @@
 import os
 import shutil
 import sys
+import threading
 
 os.environ["SDL_VIDEODRIVER"] = "dummy"
 os.environ["SDL_AUDIODRIVER"] = "dummy"
@@ -246,3 +247,12 @@ class Robot:
 @pytest.fixture
 def robot(app):
     return Robot(app)
+
+
+def pytest_unconfigure(config):
+    """Antes de cerrar Python, espera a los hilos que aún trabajan (la radio que decodifica música, las voces...).
+    Si se cierra con uno dentro de una biblioteca nativa, el proceso acaba con un error de acceso a memoria
+    (código 3221225477) aunque todas las pruebas hayan pasado: le pasaba a test_187_radio_recuerda en la CI."""
+    for hilo in threading.enumerate():
+        if hilo is not threading.main_thread() and hilo.is_alive():
+            hilo.join(timeout=10)

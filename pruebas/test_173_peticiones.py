@@ -42,6 +42,7 @@ def test_la_vida_social_respeta_la_atraccion_y_deja_quitar_personas(robot):
     personas = {x["id"]: x for x in p.dato_adulto("personas")}
     assert personas["andres"]["genero"] == "h" and personas["lucia"]["genero"] == "m"
     p.cfg["atraccion"] = "mujeres"
+    p.cfg["social_por_ciudad"] = "todas"                       # las de todas las localidades, no solo las de aquí (PR 223)
     MA.vida_social(p)
     m = app.pila[-1]
     textos = " | ".join(o.texto for o in m.opciones)
@@ -53,9 +54,9 @@ def test_la_vida_social_respeta_la_atraccion_y_deja_quitar_personas(robot):
     MA.vida_social(p, directo="andres")
     f = app.pila[-1]
     tf = [o.texto for o in f.opciones]
-    assert "Pedirle que sea tu pareja" not in tf and "Darle un beso" not in tf and "Quitar a Andrés de tu móvil" in tf
+    assert "Pedirle que sea tu pareja" not in tf and "Darle un beso" not in tf and "Quitar a Andrés Robledo de tu móvil" in tf
     # quitarlo del móvil, y recuperarlo al final de la lista
-    f.i = tf.index("Quitar a Andrés de tu móvil")
+    f.i = tf.index("Quitar a Andrés Robledo de tu móvil")
     robot.tecla(pygame.K_RETURN)
     assert "andres" in p.j.ocultos_social and "ya no sale en tu móvil" in robot.dicho()
     while len(app.pila) > 1 and app.pila[-1] is not p:

@@ -35,7 +35,7 @@ def _camuflado(robot, monkeypatch):
 def test_el_coche_camuflado_lleva_a_sus_dos_ocupantes_dentro(robot, monkeypatch):
     p, cam = _camuflado(robot, monkeypatch)
     assert cam.ocupado and cam.cerrado and cam.tag == "camuflado"
-    assert cam.nombre == VG.AJ.frase("nombre_camuflado")
+    assert cam.nombre in VG.AJ.lista("nombre_camuflado")      # sale una de sus frases, al azar
     assert cam.canal is not None
     # tocarlo no te deja subir a escondidas: se bajan los dos agentes y el coche deja de ser camuflado
     p.j.x, p.j.y = p.mundo.punto_libre(cam.x + 2.2, cam.y)

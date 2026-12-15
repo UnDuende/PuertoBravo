@@ -45,6 +45,7 @@ POR_DEFECTO = {
     "paseo_esperar": True,         # caminando solo (la U), esperar en la acera a que pasen los vehículos y el tren (1.8.3)
     "semaforos_coche": True,       # al conducir tú, el semáforo del próximo cruce: si está en rojo o en verde
     "frenada_auto": True,
+    "piloto_frena": "todos",       # ante quién frena el piloto de tu coche y la frenada automática: todos | policia | nadie (issue 228)
     "motor_al_subir": True,        # al subir a un vehículo, el motor arranca solo; con no, se arranca con Mayúsculas E (issue 61)
     "sucesos": True,
     "limpieza_agua": True,         # el agua limpia (issue 67): la basura que pescas va a una bolsa, el trabajo de limpieza y el agua que mejora o empeora
@@ -218,7 +219,7 @@ POR_DEFECTO = {
     "muelle_gente": True,          # tu pareja y tus conocidos también publican en El Muelle (1.8.5, foro 979, muelle_gente.py)
     "aspecto_gente": "completo",   # cómo es la gente: completo | breve | no (1.8.8, issue 213, aspecto_gente.py)
     "social_por_ciudad": "localidad",   # Vida social: gente por conocer de tu localidad | todas (1.8.8, PR 223, menus_adultos.py)
-    "atropello_escena": "si",   # el atropello deja escena: herido en el suelo, cadáver y botín (1.8.8, PR 226, vehiculos_calle.py)
+    "atropello_escena": True,   # el atropello deja escena: herido en el suelo, cadáver y botín (1.8.8, PR 226, vehiculos_calle.py)
     "persona_esquiva": "dificil",  # la persona que no se deja conquistar: dificil | muy_dificil | normal | no (1.8.5, foro 999 a 1001, esquiva.py)
     "joyas_puestas": "riesgo",     # las joyas que llevas puestas: riesgo | elegancia | adorno (1.8.5, foro 1012, joyas_puestas.py)
     "arsenal_banda": "municion",   # las armas de tu banda: municion | sin_municion | no (1.8.5, foro 1012, arsenal_banda.py)
@@ -719,6 +720,7 @@ OPCIONES = {
     "movimiento": ["brujula", "giro"],
     "conduccion": ["asistida", "libre"],
     "piloto_estilo": ["normal", "prisa", "mucha_prisa", "temerario"],
+    "piloto_frena": ["todos", "policia", "nadie"],
     "dia_semana": ["ambos", "numero", "nombre"],
     "orden_lugares": ["alfabetico", "cercania"],
     "punteria": ["completa", "manual", "a_mano"],
@@ -907,7 +909,6 @@ OPCIONES = {
     "persona_esquiva": ["dificil", "muy_dificil", "normal", "no"],
     "aspecto_gente": ["completo", "breve", "no"],
     "social_por_ciudad": ["localidad", "todas"],
-    "atropello_escena": ["si", "no"],
     "joyas_puestas": ["riesgo", "elegancia", "adorno"],
     "arsenal_banda": ["municion", "sin_municion", "no"],
     "golpes_en_linea": ["preguntar", "aceptar", "no"],

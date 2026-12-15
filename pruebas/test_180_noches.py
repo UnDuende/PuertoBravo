@@ -403,7 +403,7 @@ def test_a_veces_es_la_pareja_quien_propone_y_un_no_tuyo_tambien_vale(robot):
         noches.AJ.n["propone_pct"] = 100
         _noche(robot, p)
         primera = _textos(robot.app.pila[-1])[0]
-        assert primera.startswith("Lucía te propone algo para esta noche"), primera
+        assert primera.startswith("Lucía Ferrer te propone algo para esta noche"), primera
         antes = r["afinidad"]
         _elegir(robot, "te propone algo")
         _elegir(robot, "Hoy no te apetece")

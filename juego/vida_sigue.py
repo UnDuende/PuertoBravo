@@ -740,7 +740,11 @@ class VidaSigue:
             pid = relevo[2:]
             pers = self.persona_social(pid) or {}
             parentesco = "pareja"
-            nuevo = {"nombre": pers.get("nombre", tr("tu pareja")), "genero": pers.get("genero", "h")}
+            nombre_pila = str(pers.get("nombre", tr("tu pareja")))
+            apellido = str(pers.get("apellido") or "")
+            if apellido and nombre_pila.endswith(" " + apellido):          # «Lucía Ferrer» lleva ya el apellido: el nombre es «Lucía»
+                nombre_pila = nombre_pila[:-len(apellido) - 1]
+            nuevo = {"nombre": nombre_pila, "genero": pers.get("genero", "h")}
             edad = int(_num(pers.get("edad"), edad))
             aspecto = pers.get("aspecto") if isinstance(pers.get("aspecto"), dict) else {}
             j.relaciones.pop(pid, None)

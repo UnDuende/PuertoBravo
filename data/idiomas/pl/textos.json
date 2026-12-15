@@ -70422,6 +70422,11 @@
 "Ánimo que te baja si lo dejas": "Nastrój, który spada, jeśli zerwiesz",
 "Ánimo que te cambia cada día": "Nastrój, który zmienia się każdego dnia",
 "Ética e información": "Etyka i informacja",
-"Últimamente {clima}.": "Ostatnio {clima}."
+"Últimamente {clima}.": "Ostatnio {clima}.",
+"Ante quién frena el piloto de tu coche": "Przed kim hamuje autopilot twojego auta",
+"Para el piloto del GPS cuando lleva tu coche y para la frenada automática. Con ante todos, que es lo de serie, frena por el que va delante y por el que cruza. Con solo ante la policía, a los demás coches los embiste, con sus daños y sus consecuencias, pero no a un coche de policía. Con ante nadie, no frena por nadie, como el estilo temerario. Tu chófer y quien conduce por ti frenan siempre ante todos.": "Dla autopilota GPS, gdy prowadzi twoje auto, i dla automatycznego hamowania. Przy przed wszystkimi, co jest domyślne, hamuje przed autem z przodu i przed tym, kto przecina drogę. Przy tylko przed policją inne auta taranuje, z uszkodzeniami i konsekwencjami, ale radiowozu nie. Przy przed nikim nie hamuje przed nikim, jak w stylu brawurowym. Twój kierowca i ten, kto prowadzi za ciebie, zawsze hamują przed wszystkimi.",
+"ante nadie": "przed nikim",
+"ante todos": "przed wszystkimi",
+"solo ante la policía": "tylko przed policją"
 }
 }

@@ -135,6 +135,8 @@ def test_detenido_con_solo_la_escena_final_por_leer_en_todas_las_misiones(robot)
         pasos = m["pasos"]
         if pasos[-1]["tipo"] != "dialogo" or not any(q["tipo"] not in HABLADOS for q in pasos):
             continue
+        if pasos[-1].get("si_clave"):                             # la escena final depende de una decisión (mrl4): no siempre se llega
+            continue
         _limpiar(robot, p)
         _empezar(robot, p, m)
         en_final = False

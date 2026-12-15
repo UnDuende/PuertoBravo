@@ -57,7 +57,7 @@ def test_lejos_no_se_entera_al_momento_y_queda_apuntado(robot, sin_azar):
     assert p.celos("andres", "gesto") is False
     r = p.relacion(pers["id"])
     assert p.j.pareja == pers["id"] and r["afinidad"] == 80
-    assert len(r["secretos"]) == 1 and r["secretos"][0]["tipo"] == "gesto" and r["secretos"][0]["quien"] == "Andrés"
+    assert len(r["secretos"]) == 1 and r["secretos"][0]["tipo"] == "gesto" and r["secretos"][0]["quien"] == "Andrés Robledo"
 
 
 def test_si_te_ve_se_entera_en_el_acto(robot, sin_azar):
@@ -139,7 +139,7 @@ def test_dificil_vigila_menos_e_igual_para_cualquier_pareja(robot, sin_azar):
     p.cfg["pareja_se_entera"] = "realista"
     _lejos(p, pers)
     assert p.celos("lucia", "gesto") is False                  # una pareja hombre, con una mujer: lo mismo
-    assert p.relacion(pers["id"])["secretos"][0]["quien"] == "Lucía"
+    assert p.relacion(pers["id"])["secretos"][0]["quien"] == "Lucía Ferrer"
 
 
 def test_con_tu_pareja_no_hay_celos(robot):

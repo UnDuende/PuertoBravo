@@ -166,7 +166,10 @@ def test_despistar_a_la_policia_lo_decide_el_servidor_y_salir_no_la_borra(tmp_pa
         # sale del servidor con la policía encima y vuelve al momento: no se han olvidado de ella
         semilla = a.semilla
         a.cerrar()
-        time.sleep(0.5)
+        for _ in range(50):                                      # hasta 5 s: el servidor tarda en enterarse de la salida si el equipo va cargado
+            if not patrullas_de(b, a.id):
+                break
+            time.sleep(0.1)
         assert not patrullas_de(b, a.id)
         a = Cli(b, "Ana", semilla=semilla)
         assert a.leer("nivel_busqueda")["motivo"] == "vuelve"

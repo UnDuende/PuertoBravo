@@ -1685,12 +1685,12 @@ def test_una_relacion_sin_contenido_para_adultos_citas_compromiso_convivir_y_bod
     assert "Pedirle que os prometáis" in [o.texto for o in ficha.opciones] and not p.convivencia_activa()
     n = _marca(robot)
     _elegir(robot, "Pedirle que os prometáis")
-    assert not r.get("compromiso") and any(f.replace("{n}", "Lucía") in _desde(robot, n) for f in AJ.lista("frases_compromiso_pronto"))
+    assert not r.get("compromiso") and any(f.replace("{n}", "Lucía Ferrer") in _desde(robot, n) for f in AJ.lista("frases_compromiso_pronto"))
     r.update(afinidad=90, citas=6)
     _elegir(robot, "Pedirle que os prometáis")
     assert r["compromiso"] == "prometidos" and p.hon_estado_pareja() == "prometidos" and j.stats["compromisos"] == 1
     assert p.convivencia_activa()                                             # prometidos, ya podéis vivir juntos, sin la opción para adultos
-    assert "Estáis prometidos" in ficha.opciones[1].texto
+    assert any("Estáis prometidos" in o.texto for o in ficha.opciones[:3]), [o.texto for o in ficha.opciones[:3]]      # tras su estado y «Cómo es» (issue 213)
     n = _marca(robot)
     _elegir(robot, "Casaros", empieza=True)
     assert r["compromiso"] == "prometidos" and f"dentro de {AJ.entero('boda_dias')} días" in _desde(robot, n)
@@ -1708,7 +1708,7 @@ def test_una_relacion_sin_contenido_para_adultos_citas_compromiso_convivir_y_bod
     n = _marca(robot)
     p.hon_casarse(pers)
     assert r["compromiso"] == "casados" and j.stats["bodas"] == 1 and j.dinero == dinero - AJ.entero("boda_precio") and j.ciudadania == prestigio + AJ("boda_prestigio")
-    assert any(f.replace("{n}", "Lucía") in _desde(robot, n) for f in AJ.lista("frases_boda"))
+    assert any(f.replace("{n}", "Lucía Ferrer") in _desde(robot, n) for f in AJ.lista("frases_boda"))
     # la relación sigue viva día a día sin el contenido para adultos (sube el ánimo, y se resiente si la descuidas)
     r["ultimo"] = p.dia - 10
     af = r["afinidad"]

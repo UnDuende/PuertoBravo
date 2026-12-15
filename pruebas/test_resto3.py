@@ -148,7 +148,7 @@ def test_gente_de_la_vida_social_en_su_sitio(robot):
     assert app.cfg["pareja_familiar"] and [x["id"] for x in sistemas.personas_aqui(p, chiri)] == ["lucia"]
     menus_juego.lugar(p, chiri)
     textos = [o.texto for o in app.pila[-1].opciones]
-    assert not textos[0].startswith("Lucía") and any(t.startswith("Lucía está aquí") for t in textos[-4:])
+    assert not textos[0].startswith("Lucía") and any(t.startswith("Lucía Ferrer está aquí") for t in textos[-4:])
     _a_la_partida(app, p)
     app.cfg["pareja_familiar"] = False
     assert sistemas.personas_aqui(p, chiri) == []                             # sin el contenido para adultos y con esa opción quitada, nada cambia
@@ -161,10 +161,10 @@ def test_gente_de_la_vida_social_en_su_sitio(robot):
         assert [x["id"] for x in sistemas.personas_aqui(p, chiri)] == ["lucia"]
         menus_juego.lugar(p, chiri)
         m = app.pila[-1]
-        assert m.opciones[0].texto == "Lucía está aquí: acercarte a hablar"
+        assert m.opciones[0].texto == "Lucía Ferrer está aquí: acercarte a hablar"
         robot.tecla(pygame.K_RETURN)
         ficha = app.pila[-1]
-        assert ficha.titulo == "Lucía" and "lucia" in j.relaciones
+        assert ficha.titulo == "Lucía Ferrer" and "lucia" in j.relaciones
         ficha.i = next(k for k, o in enumerate(ficha.opciones) if o.texto.startswith("Proponerle salir contigo"))
         robot.tecla(pygame.K_RETURN)
         a = p.acompanante
@@ -195,7 +195,7 @@ def test_gente_de_la_vida_social_en_su_sitio(robot):
         p.teletransportar(chiri.x, chiri.y)
         robot.frames(2)
         menus_juego.lugar(p, chiri)
-        assert p.acompanante is None and "Dejas a Lucía donde estaba" in robot.dicho() and p.relacion("lucia").get("afinidad", 0) > af
+        assert p.acompanante is None and "Dejas a Lucía Ferrer donde estaba" in robot.dicho() and p.relacion("lucia").get("afinidad", 0) > af
         _a_la_partida(app, p)
         assert not sistemas.empezar_paseo(p, sistemas.personas_aqui(p, chiri)[0])      # una vez al día
         # dentro del local también está, como una sala más

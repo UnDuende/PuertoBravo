@@ -347,6 +347,9 @@ class AcademiaPolicia(Subsistema):
                 t = tr("Matricularte en la academia de policía: {precio} euros, {dias} días de clase y tres pruebas").format(
                     precio=p.precio("academia_policia", 400), dias=self.dias_curso())
                 motivo = self.matricula_motivo()
+                pol = p.j.policia
+                if motivo and pol.get("motivo") and int(pol.get("expulsado", 0)) >= p.dia:      # por qué te quitaron la placa (1.8.4, foro)
+                    motivo += " " + tr("Motivo: {motivo}.").format(motivo=pol["motivo"])
                 return t + (". " + motivo if motivo else "")
             return [Opcion_(txt, y_refrescar(self.matricularse),
                             ayuda=tr("Para ser agente, primero la academia. Hace falta que los vecinos te aprecien algo, que no te busquen y que no tengas antecedentes. "

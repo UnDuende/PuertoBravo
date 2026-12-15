@@ -608,7 +608,7 @@ def test_bolos_como_plan_de_cita(robot, monkeypatch):
     assert act["ocio"] == "bolos" and encuentros.sitio_para(p, act, p.lug(pers["lugar"])).tipo == "bolera"
     encuentros.iniciar_cita(p, pers, act, p.lug("bolera_pb"))
     t = robot.app.pila[-1]
-    assert isinstance(t, oj.Bolos) and t.rival["nombre"] == "Lucía" and t.rival["tipo"] == "cita"
+    assert isinstance(t, oj.Bolos) and t.rival["nombre"] == "Lucía Ferrer" and t.rival["tipo"] == "cita"
     for _ in range(3000):
         if robot.app.pila[-1] is not t:
             break

@@ -73,7 +73,8 @@ HIJAS_POLICIA = ("De servicio, guía para parar a un conductor", "De agente, al 
                  "De agente, los apercibimientos caducan", "De agente, el rigor de asuntos internos", "De agente, los avisos suben de dificultad y de paga",
                  "De servicio, pedir refuerzos por la emisora", "De agente, los detenidos", "De agente, tu taquilla: uniforme y dotación",
                  "De agente, patrullar con compañero", "De agente, el rango, los detenidos vivos y el informe", "De agente, la cámara corporal y las denuncias",
-                 "De agente, operaciones contra las bandas", "De agente, sobornos y compañeros corruptos", "De agente, represalias contra ti y los tuyos")
+                 "De agente, operaciones contra las bandas", "De agente, sobornos y compañeros corruptos", "De agente, represalias contra ti y los tuyos",
+                 "De agente, cómo se entra en la policía", "De agente, el conductor se va tras la multa o el aviso")      # 1.8.8, foro
 
 
 def test_el_policia_y_su_guia(robot):

@@ -493,6 +493,10 @@ def opciones(app, abrir=True, construir=False):
                   "Si te busca la policía, no se para nunca. Con no, sigues andando sin esperar, y tienes que estar atent[o|a] tú al tráfico.")),
             lista("conduccion", tr("Conducción"), tr("También se cambia durante el juego con F2.")),
             si_no("frenada_auto", tr("Frenada automática ante el tráfico"), tr("En conducción asistida, el coche frena solo para no chocar con el vehículo de delante. Mantén A para adelantarlo."), depende=ASISTIDA),
+            lista_p("piloto_frena", tr("Ante quién frena el piloto de tu coche"), {"todos": tr("ante todos"), "policia": tr("solo ante la policía"), "nadie": tr("ante nadie")},
+                    tr("Para el piloto del GPS cuando lleva tu coche y para la frenada automática. Con ante todos, que es lo de serie, frena por el que va delante y por el que cruza. "
+                       "Con solo ante la policía, a los demás coches los embiste, con sus daños y sus consecuencias, pero no a un coche de policía. Con ante nadie, no frena por nadie, "
+                       "como el estilo temerario. Tu chófer y quien conduce por ti frenan siempre ante todos.")),   # issue 228
             si_no("crucero", tr("Mantener la velocidad con una tecla"),
                   tr("En conducción asistida, la tecla Fin deja el coche a la velocidad que llevas, sin mantener la flecha arriba, y otra pulsación la suelta. "
                      "Mayúsculas Fin la fija al límite de la ciudad, y con la velocidad fija, Mayúsculas flecha arriba y Mayúsculas flecha abajo la suben y la bajan de diez en diez. "

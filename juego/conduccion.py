@@ -1126,19 +1126,28 @@ class Conduccion:
         mejor = None
         # cuanto más rápido, más lejos mira: con mucha prisa no le daba tiempo a frenar en 40 metros (issue 228)
         alcance = max(40.0, v.vel * v.vel / max(1.0, 2.0 * freno * 1.6) + 12.0)
+        # ante quién frena (Opciones, issue 228): tu chófer y quien conduce por ti, siempre ante todos
+        ante = "todos" if self.chofer_conduce() else self.cfg["piloto_frena"]
+        if ante == "nadie":
+            self.t_atasco = 0.0
+            return
+        # al que cruza solo se le mira si el piloto se salta el semáforo: si respeta los semáforos, el que cruza para en su
+        # rojo, y frenar por él en verde hacía que el de detrás te embistiera (test_181, rutas largas del piloto)
+        cruces = self.piloto_completo() and self.piloto_ritmo()[1]
         for o in self.vehiculos:
             # las patrullas que te persiguen no cuentan; las que van de ronda son un coche más, y se frena tras ellas
             # una patrulla parada con los agentes fuera sí es un obstáculo, te busquen o no: antes el piloto la embestía una y otra vez
             # el conductor temerario al que das el alto, o el que ya ha parado, sí cuenta: no hay que embestirle (1.8.3)
             if o is v or o.muerto or ((o.tag == "objetivo" or o.ia == "huida") and not getattr(o, "no_embestir", False)) \
-                    or (o.ia == "policia" and self.j.estrellas > 0 and not o.desplegado) or getattr(o, "volando", False):
+                    or (o.ia == "policia" and self.j.estrellas > 0 and not o.desplegado) or getattr(o, "volando", False) \
+                    or (ante == "policia" and o.ia != "policia"):
                 continue
             a = (o.x - v.x) * dx + (o.y - v.y) * dy
             lat = abs((o.x - v.x) * dy - (o.y - v.y) * dx)
             if 0 < a < alcance and lat < 2.3 and (mejor is None or a < mejor[0]):
                 vel_o = o.vel * (1 if o.ia not in ("aparcado", None) and o.dir == v.dir else 0)
                 mejor = (a, max(0.0, vel_o), o)
-            elif 0 < a < alcance and o.dir % 2 != v.dir % 2 and abs(o.vel) > 1.0 and v.vel > 1.0:
+            elif cruces and 0 < a < alcance and o.dir % 2 != v.dir % 2 and abs(o.vel) > 1.0 and v.vel > 1.0:
                 # el que cruza por delante: si va a llegar al cruce cuando llegas tú, se frena como ante uno parado. Con prisa
                 # el piloto se salta los semáforos y antes embestía de lado a quien cruzaba con su verde, policía incluida (issue 228)
                 odx, ody = M.DIRS[o.dir]
@@ -1328,7 +1337,7 @@ class Conduccion:
         if abs(v.vel) > 3:
             for p in self.personas:
                 if not p.muerto and p.tipo not in ("aliado", "perro") and abs(p.x - v.x) < 3 and abs(p.y - v.y) < 3 and p.dist(v.x, v.y) < 2.3:
-                    if self.cfg["atropello_escena"] == "no":        # el golpe de antes, sin escena (opción, PR 226)
+                    if not self.cfg["atropello_escena"]:        # el golpe de antes, sin escena (opción, PR 226)
                         self.son("golpe", xy=(p.x, p.y))
                         self.danar_persona(p, abs(v.vel) * 8, atropello=True)
                         v.vel *= 0.8

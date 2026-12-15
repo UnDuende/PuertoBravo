@@ -69,6 +69,7 @@ def test_cronica_y_aficiones(robot):
     assert p.j.salud < salud
     vm.medicacion()
     assert st.medicada >= p.dia + 6
+    p.cfg["aficiones_material"] = False                           # aquí se prueba vender la obra, no comprar las pinturas (issue 224)
     for _ in range(5):
         vm.practicar("pintura")
     dinero = p.j.dinero
