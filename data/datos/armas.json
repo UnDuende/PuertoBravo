@@ -39,7 +39,8 @@
     {"id": "chaleco", "nombre": "Chaleco antibalas", "precio": 350, "desc": "Cien puntos de blindaje que absorben los daños antes que tu salud."},
     {"id": "casco_moto", "nombre": "Casco de moto", "precio": 120, "desc": "Un casco integral. Te lo pones solo al subir a una moto, una bici, un quad o un scooter, y te lo quitas al bajar. Si te caes, el golpe hace mucho menos daño y es más difícil romperte algo. Se vende en las tiendas de motos."},
     {"id": "escaner", "nombre": "Escáner de frecuencias de la policía", "precio": 450, "desc": "Una radio de bolsillo que coge la frecuencia de la policía. Cuando te buscan, oyes lo que dicen de ti: tu vehículo y su color o tu ropa, hacia dónde vas y por qué calle, los controles, los pinchos, los refuerzos y cuando te pierden. Funciona solo, a pie y en cualquier vehículo; se quita en Opciones, La calle."},
-    {"id": "guantes", "nombre": "Guantes de trabajo", "precio": 15, "desc": "Unos guantes finos de nitrilo, de los de obra. Con ellos puestos no dejas huellas en lo que tocas: se llevan solos mientras los tengas. A veces se rompen en un golpe y hay que comprar otros. Se venden en la ferretería."}
+    {"id": "guantes", "nombre": "Guantes de trabajo", "precio": 15, "desc": "Unos guantes finos de nitrilo, de los de obra. Con ellos puestos no dejas huellas en lo que tocas: se llevan solos mientras los tengas. A veces se rompen en un golpe y hay que comprar otros. Se venden en la ferretería."},
+    {"id": "radial", "nombre": "Radial con discos de corte", "precio": 220, "desc": "Una amoladora con discos para cortar metal. Sirve para abrir la caja de un furgón blindado lejos de tu garaje, en un sitio apartado: hace un ruido que se oye de lejos. Se vende en la ferretería."}
   ],
   "comidas": [
     {"nombre": "Bocadillo", "precio": 8, "salud": 20},

@@ -1853,5 +1853,124 @@
       "coche": "un clásico restaurado que ruge como un barco",
       "velocidad": 24
     }
+  ],
+  "ajuste_furgon_blindado": [
+    {
+      "id": "general",
+      "sacas_min": 3,
+      "sacas_max": 6,
+      "saca_min": 800,
+      "saca_max": 1600,
+      "busqueda_robo": 2,
+      "delito_robo": 3,
+      "baliza_nivel": 2,
+      "baliza_cada": 20,
+      "baliza_segundos": 40,
+      "garaje_segundos": 25,
+      "apartado_segundos": 40,
+      "cerca": 8,
+      "radio_garaje": 30,
+      "apartado_civiles": 40,
+      "apartado_policia": 120,
+      "ruido_metros": 60,
+      "tinta_reventar": 50,
+      "tinta_apartado": 35,
+      "tinta_garaje": 10,
+      "manchado_pct": 25,
+      "busqueda_baliza": 3,
+      "busqueda_reventar": 3,
+      "antes_min": 3000,
+      "antes_max": 6000,
+      "herramienta": [
+        "radial"
+      ],
+      "frases_robo": [
+        "Te llevas un furgón blindado. Atrás, en la caja fuerte, van {sacas} sacas de dinero. Ningún desguace lo quiere: lo que vale es lo de dentro. Puedes reventarlo, con granadas o a golpes, y coger las sacas del suelo, o abrir la caja con calma: en el garaje de una casa tuya o en un sitio apartado, donde no te vea nadie, con una radial de la ferretería. {baliza}Todo, en el móvil: El furgón blindado."
+      ],
+      "frases_robo_baliza": [
+        "Lleva una baliza que chiva a la central dónde está: parad[o|a], se puede arrancar. "
+      ],
+      "frases_baliza": [
+        "Por la radio de la policía: «La baliza del furgón robado lo sitúa cerca de {calle}.»"
+      ],
+      "frases_baliza_empieza": [
+        "Te pones a arrancar la baliza: cables, tornillos y un plástico que no cede."
+      ],
+      "frases_baliza_fuera": [
+        "Arrancas la baliza y la tiras por la ventanilla. La central ya no sabe dónde está el furgón."
+      ],
+      "frases_abrir_garaje": [
+        "Metes el furgón en el garaje, bajas la persiana y te pones con las herramientas. Esto lleva un rato."
+      ],
+      "frases_abrir_apartado": [
+        "Enchufas la radial y te pones con la puerta de atrás. Chispas y un chirrido que se oye de lejos."
+      ],
+      "frases_mitad": [
+        "La puerta empieza a ceder: ya va por la mitad."
+      ],
+      "frases_abierto": [
+        "La puerta de la caja cede. Dentro, {sacas} sacas de dinero: {euros}."
+      ],
+      "frases_tinta": [
+        "{n} de las sacas revientan con la tinta antirrobo: esos billetes salen manchados y un perista solo te da {euros} por ellos."
+      ],
+      "frases_negro": [
+        "Es dinero que no puedes justificar: si Hacienda pregunta, tendrás que explicarlo."
+      ],
+      "frases_baliza_trae": [
+        "La baliza seguía encendida: la policía sabe dónde has abierto el furgón y viene hacia aquí."
+      ],
+      "frases_vacio": [
+        "El furgón está vacío: la caja ya está abierta."
+      ],
+      "frases_reventar": [
+        "¡El furgón blindado revienta y las sacas de dinero quedan en el suelo! Toda la policía viene hacia aquí."
+      ],
+      "frases_reventar_tinta": [
+        "{n} sacas revientan con la tinta antirrobo: lo que hay en el suelo vale menos."
+      ],
+      "frases_reventar_vacio": [
+        "El furgón revienta, pero dentro no queda nada: ya lo habías vaciado."
+      ],
+      "frases_parado": [
+        "Para el furgón primero."
+      ],
+      "frases_lejos": [
+        "Tienes que estar junto al furgón."
+      ],
+      "frases_busqueda": [
+        "Con la policía buscándote no te da tiempo: despístala antes."
+      ],
+      "frases_sin_sitio": [
+        "Aquí te ve demasiada gente: hay {n} cerca. Llévalo al garaje de una casa tuya o a un sitio apartado: un camino, el polígono de noche, un descampado."
+      ],
+      "frases_policia_cerca": [
+        "Hay policía cerca. Así no."
+      ],
+      "frases_sin_herramienta": [
+        "Fuera de tu garaje hace falta una radial para cortar la puerta: se compra en la ferretería."
+      ],
+      "frases_para": [
+        "Paras: {motivo}"
+      ],
+      "frases_motivo_policia": [
+        "viene la policía."
+      ],
+      "frases_motivo_lejos": [
+        "te has alejado del furgón."
+      ],
+      "frases_motivo_mueve": [
+        "el furgón se está moviendo."
+      ],
+      "frases_testigo": [
+        "Alguien te ha visto cortando el furgón."
+      ],
+      "frases_desguace": [
+        "¿Un furgón blindado? Eso no lo compra nadie: lo busca toda la policía. Lo que vale es lo de dentro: ábrelo tú, en tu garaje o donde no te vea nadie."
+      ],
+      "frases_como": [
+        "Dos formas de sacar el dinero. Reventarlo, con granadas o a golpes: rápido, pero la tinta mancha más sacas y toda la policía va hacia allí. O abrir la caja: en el garaje de una casa tuya, con tus herramientas, o en un sitio apartado con una radial de la ferretería. Antes, arranca la baliza, o la policía sabrá dónde estás. Y el dinero es negro."
+      ]
+    }
   ]
 }

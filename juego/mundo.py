@@ -182,11 +182,11 @@ SECCIONES_SERVIDOR_SOCIAL = ("notas_servidor", "notas_frases", "notas_causas", "
 # Golpes, oficios y encargos (golpes_oficios.json, 1.8.3): el reconocimiento antes del golpe, sus puntos, planes y objetivos;
 # los disfraces y uniformes; los duelos a navaja y sus rivales; las grabaciones por capas y los casos del detective; los
 # sitios abandonados y sus materiales; el fraude al seguro; los recados de los vecinos; los rituales del oficio; las
-# asignaturas sueltas; y las carreras ilegales y sus pilotos (golpes_oficios.py y sus módulos)
+# asignaturas sueltas; las carreras ilegales y sus pilotos (golpes_oficios.py y sus módulos); y el furgón blindado robado (furgon_blindado.py)
 SECCIONES_GOLPES_OFICIOS = ("reconocimiento_golpe", "puntos_golpe", "planes_golpe", "objetivos_golpe", "disfraces_uniformes", "uniformes", "duelos_navaja",
                             "rivales_navaja", "investigacion_grabaciones", "grabaciones_capas", "casos_detective", "sitios_recuperar", "sitios_abandonados",
                             "materiales_sitio", "fraude_seguro", "agencia_recados", "encargos_recados", "rituales_turno", "rituales_oficio",
-                            "asignaturas_cortas", "asignaturas_sueltas", "carreras_ilegales", "pilotos_ilegales")
+                            "asignaturas_cortas", "asignaturas_sueltas", "carreras_ilegales", "pilotos_ilegales", "ajuste_furgon_blindado")
 # Mudarte a casa de tu pareja (mudanza.json, 1.8.3, issue 83): los números y las frases, las viviendas de las parejas y las
 # normas de su casa (mudanza.py)
 SECCIONES_MUDANZA = ("mudanza", "viviendas_pareja", "normas_casa")
@@ -268,7 +268,7 @@ SECCIONES_VIDA_HONRADA = ("ajuste_plantilla_oficina", "rasgos_empleado", "ajuste
 # La vida cívica (vida_civica.json; emergencias.py, juicios_orales.py e informante.py): los rescates graves y los avisos de los
 # vecinos, los juicios orales con sus papeles y sus casos, y los corruptos a los que se investiga para el periódico
 SECCIONES_VIDA_CIVICA = ("ajuste_emergencias", "emergencias", "avisos_vecinos", "ajuste_juicios_orales", "roles_juicio", "juicios_orales",
-                         "ajuste_informante", "corruptos_prensa")
+                         "ajuste_informante", "corruptos_prensa", "ajuste_periodismo", "temas_prensa", "fuentes_prensa", "enfoques_prensa", "medios_prensa")
 # Los estilos de juego (estilos.json; estilos.py y estilos_menus.py): los números y las frases, y cada estilo de cada camino
 # (tu banda, la vida honrada y la policía) con sus textos y sus efectos
 SECCIONES_ESTILOS = ("ajuste_estilos", "estilos")

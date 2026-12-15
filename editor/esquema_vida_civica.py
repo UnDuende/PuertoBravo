@@ -1,8 +1,9 @@
 """Esquema del editor para la vida cívica (data/datos/vida_civica.json; juego/emergencias.py, juego/juicios_orales.py y
 juego/informante.py): los rescates graves con sus escenarios y los avisos de los vecinos, los juicios orales con sus papeles
-y sus casos, y el informante del periódico con los corruptos a los que se investiga."""
+y sus casos, el informante del periódico con los corruptos a los que se investiga, y el trabajo de periodista con sus temas,
+la gente a la que se entrevista, los enfoques y los medios."""
 from juego.i18n import tr
-from juego import emergencias, informante, juicios_orales
+from juego import emergencias, informante, juicios_orales, periodismo
 
 
 def c(k, e, t="texto", ayuda="", **kw):
@@ -108,11 +109,62 @@ _FRASES_INFORMANTE = {
     "frases_buscar_hoy": (tr("Si ya has buscado hoy"), ""), "frases_sin_corruptos": (tr("Si no queda nadie a quien investigar"), ""),
     "frases_llevas_muchas": (tr("Si llevas demasiadas"), ""), "frases_llamar": (tr("Al llamar a tu contacto"), "{contacto}, {estado}"),
 }
+_NUM_PERIODISMO = {
+    "temas_dia": (tr("Temas que hay cada día"), "", 1, 20), "cronicas_dia": (tr("Crónicas que se pueden entregar cada día"), "", 1, 20),
+    "radio_llegada": (tr("Metros del sitio del tema a los que ya estás allí"), "", 5, 300),
+    "entrevista_minutos": (tr("Minutos que dura una entrevista"), "", 0, 240), "observar_minutos": (tr("Minutos que se tarda en fijarse en el sitio"), "", 0, 240),
+    "escribir_minutos": (tr("Minutos que se tarda en escribir la crónica"), "", 0, 480), "obs_datos": (tr("Datos por fijarte en el sitio"), "", 0, 20),
+    "tacto_datos": (tr("Con tacto: por cuánto se multiplican los datos"), "", 0.1, 5), "tacto_negarse": (tr("Con tacto: por cuánto se multiplica la gente que se cierra"), "", 0, 5),
+    "directo_datos": (tr("Directo: por cuánto se multiplican los datos"), "", 0.1, 5), "directo_negarse": (tr("Directo: por cuánto se multiplica la gente que se cierra"), "", 0, 5),
+    "anonimato_datos": (tr("Con anonimato: por cuánto se multiplican los datos"), "", 0.1, 5),
+    "anonimato_negarse": (tr("Con anonimato: por cuánto se multiplica la gente que se cierra"), "", 0, 5),
+    "calidad_por_dato": (tr("Calidad por cada dato"), "", 1, 100), "calidad_clase": (tr("Calidad de más si el enfoque le va al tema"), "", 0, 100),
+    "calidad_categoria": (tr("Calidad de más por cada categoría"), "", 0, 100), "calidad_azar": (tr("Lo que la suerte sube o baja la calidad"), "", 0, 100),
+    "nota_excelente": (tr("Calidad para una crónica excelente"), "", 1, 100), "nota_buena": (tr("Calidad para una crónica buena"), tr("Las buenas suben de categoría."), 1, 100),
+    "nota_floja": (tr("Calidad para una crónica floja"), tr("Por debajo, mala."), 1, 100),
+    "paga_min_pct": (tr("Lo que se cobra aunque la calidad sea cero"), _PCT, 0, 100), "categoria_pct": (tr("Lo que sube la paga por cada categoría"), _PCT, 0, 100),
+    "categoria_cronicas": (tr("Crónicas buenas para subir de categoría"), "", 1, 100), "prestigio_buena": (tr("Prestigio por cada crónica buena"), "", 0, 100),
+    "demanda_datos": (tr("Datos con los que ya no prospera una demanda"), "", 1, 100), "demanda_euros": (tr("Euros que cuesta perder una demanda"), "", 0, 100000),
+    "demanda_gana": (tr("Calidad de la crónica para ganar la demanda"), "", 0, 100), "demanda_dias": (tr("Días hasta que se resuelve una demanda"), "", 1, 30),
+    "presion_pct": (tr("Probabilidad de que te presionen al investigar algo turbio"), _PCT, 0, 100),
+    "represalia_pct": (tr("Probabilidad de represalia tras una denuncia contra una banda"), _PCT, 0, 100),
+    "represalia_salud": (tr("Salud que quita una represalia"), "", 0, 100), "represalia_animo": (tr("Ánimo que quita una represalia"), "", 0, 100),
+    "sobre_euros": (tr("Euros del sobre para callar"), "", 0, 100000), "sobre_prestigio": (tr("Prestigio que quita aceptar el sobre"), "", 0, 100),
+    "debil_dias": (tr("Días que queda tocado quien manda tras una buena denuncia"), "", 0, 30),
+    "reconoce_pct": (tr("Probabilidad de que el testigo de tu propio delito te reconozca"), _PCT, 0, 100),
+    "compartir_seguidores": (tr("Seguidores de más al compartir una crónica en la red"), "", 0, 1000),
+}
+_FRASES_PERIODISMO = {
+    "frases_sin_titulo": (tr("Si pides trabajo sin el título"), "{jefa}, {grado}"), "frases_contratar": (tr("Al darte la mesa"), "{jefa}"),
+    "frases_entrar": (tr("Al sentarte a tu mesa"), "{jefa}"), "frases_temas": (tr("Al ver los temas"), "{jefa}"), "frases_sin_temas": (tr("Si no hay temas"), ""),
+    "frases_elegir": (tr("Al quedarte un tema"), "{tema}, {donde}"), "frases_llegar": (tr("Al llegar al sitio"), "{donde}"),
+    "frases_lejos": (tr("Si no estás en el sitio"), "{donde}"), "frases_observar": (tr("Al fijarte en el sitio"), "{lo}"),
+    "frases_negarse": (tr("Si no quieren hablar"), "{quien}"), "frases_entrevista": (tr("La entrevista"), "{quien}, {dice}"),
+    "frases_ya_hablaste": (tr("Si ya has hablado con esa persona"), ""), "frases_reconoce": (tr("Si un testigo de tu delito te reconoce"), "{quien}"),
+    "frases_sin_datos": (tr("Si no tienes nada que contar"), ""), "frases_escribir": (tr("Al escribir"), ""),
+    "frases_cronica": (tr("La crónica entregada"), "{medio}, {titular}, {nota}, {euros}"), "frases_publicada": (tr("El día que sale"), "{titular}"),
+    "frases_sube": (tr("Al subir de categoría"), "{jefa}, {categoria}"), "frases_hoy_basta": (tr("Si ya has entregado bastantes hoy"), ""),
+    "frases_dejar": (tr("Al dejar un tema"), "{jefa}"), "frases_demanda": (tr("Al llegar una demanda"), "{quien}, {titular}"),
+    "frases_demanda_gana": (tr("Si ganas la demanda"), "{quien}"), "frases_demanda_pierde": (tr("Si pierdes la demanda"), "{quien}, {euros}"),
+    "frases_presion_banda": (tr("La presión de una banda"), "{tema}"), "frases_presion_politico": (tr("La presión de un político"), "{tema}"),
+    "frases_presion_empresario": (tr("La presión de un empresario"), "{tema}"), "frases_sobre": (tr("Al aceptar el sobre"), "{euros}"),
+    "frases_seguir": (tr("Al seguir adelante pese a la presión"), ""), "frases_represalia_banda": (tr("La represalia de una banda"), ""),
+    "frases_represalia_otro": (tr("La represalia de otros"), "{quien}"), "frases_tocado": (tr("Cuando tu denuncia deja tocado a quien manda"), "{nombre}"),
+    "frases_compartir": (tr("Lo que publicas en la red"), "{medio}, {titular}"), "frases_fuera_servidor": (tr("En un servidor"), ""),
+    "tema_delito": (tr("Tema de un delito que alguien vio"), "{delito}, {barrio}, {desc}"), "tema_rescate": (tr("Tema de un rescate"), "{que}, {barrio}"),
+    "tema_juicio": (tr("Tema de un juicio"), "{que}"), "tema_fiesta": (tr("Tema de unas fiestas"), "{barrio}"),
+    "tema_catastrofe": (tr("Tema de una catástrofe"), "{cat}, {barrio}"), "tema_politica": (tr("Tema de la política"), "{que}"),
+    "tema_alcalde": (tr("Tema de quien manda"), "{alcalde}"), "tema_deportes": (tr("Tema del fútbol"), "{que}"),
+    "observar": (tr("Lo que apuntas al fijarte en el sitio"), ""),
+}
 _LISTAS = {
     "contacto": (tr("Nombre de tu contacto en la redacción"), tr("Uno por línea; se elige uno al azar cada vez: mejor solo uno.")),
     "lugares": (tr("Identificadores de los sitios"), tr("Uno por línea: los lugares donde se hace esto.")),
     "lugares_buscar": (tr("Sitios donde se buscan pruebas"), tr("Identificadores de lugares, uno por línea.")),
     "oficios": (tr("Oficios que pueden dar pruebas"), tr("Identificadores de los oficios que se juegan, uno por línea.")),
+    "jefa": (tr("Nombre de quien te da los temas en la redacción"), tr("Uno por línea; se elige uno al azar cada vez: mejor solo uno.")),
+    "grados": (tr("Títulos que valen para trabajar de periodista"), tr("Identificadores de títulos o carreras, uno por línea.")),
+    "categorias": (tr("Las categorías, de la primera a la última"), tr("Una por línea. [o|a] cambia con tu protagonista.")),
 }
 
 
@@ -225,6 +277,43 @@ ESQUEMAS = {
         c("pruebas", tr("Pruebas, en orden"), "lista", sub="prueba_corrupto"),
         c("titulares", tr("Titulares, en orden"), "textos", tr("Uno por portada. Hueco: {nombre}.")),
         c("cae", tr("Cuando cae"), "largo"), c("represalias", tr("Sus represalias"), "textos", tr("Una por línea."))]},
+    "ajuste_periodismo": {"titulo": tr("Trabajar de periodista: números y frases"), "campos": _campos(periodismo.AJ, _NUM_PERIODISMO, _FRASES_PERIODISMO)},
+    "tema_prensa": {"titulo": tr("Tema de la ciudad para la prensa"), "resumen": lambda d: (d.get("titulo") or d.get("id", "?"))[:70], "campos": [
+        c("id", tr("Identificador"), req=True),
+        c("titulo", tr("De qué va"), "largo", tr("Huecos: {barrio}, {banda}, {alcalde}, {ciudad}."), req=True),
+        c("clase", tr("Sección"), "opcion", ops=[(k, k) for k in periodismo.CLASES], defecto="sociedad"),
+        c("lugares", tr("Lugares donde pasa"), "textos", tr("Identificadores de lugares, uno por línea. Vacío: un sitio cualquiera de la localidad.")),
+        c("turbio", tr("Es una investigación turbia"), "si_no", tr("Sí: puede traer presiones y represalias."), defecto=False),
+        c("quien", tr("Quién puede presionar"), "opcion", ops=[("", tr("Nadie")), ("banda", tr("Una banda")), ("politico", tr("Un político")),
+                                                              ("empresario", tr("Un empresario"))], defecto=""),
+        c("peso", tr("Cuánto sale"), "entero", minimo=0, maximo=1000, defecto=10)]},
+    "fuente_prensa": {"titulo": tr("Persona a la que se entrevista"), "resumen": lambda d: d.get("quien", d.get("id", "?")), "campos": [
+        c("id", tr("Identificador"), req=True), c("quien", tr("Quién es, en masculino"), req=True, ayuda=tr("Como se dice: «un vecino de toda la vida».")),
+        c("quien_f", tr("Quién es, en femenino"), ayuda=tr("Vacío: siempre en masculino.")),
+        c("clases", tr("Secciones en las que sale"), "textos", tr("sucesos, politica, deportes, sociedad, catastrofe, investigacion; una por línea. Vacío: en todas.")),
+        c("desc", tr("Lo que se sabe de esta persona, para la ayuda de F1"), "largo"),
+        c("frases", tr("Lo que dice"), "textos", tr("Una por línea; se dice una al azar. Huecos: {barrio}, {tema}, {donde}.")),
+        c("datos", tr("Datos que da si habla"), "decimal", minimo=0, maximo=50, defecto=2),
+        c("negarse", tr("Probabilidad de que no quiera hablar"), "entero", _PCT, minimo=0, maximo=100, defecto=20),
+        c("oficial", tr("Es una fuente oficial"), "si_no", tr("Sí: un agente, un portavoz... Nunca reconoce a nadie."), defecto=False)]},
+    "enfoque_prensa": {"titulo": tr("Enfoque de una crónica"), "resumen": lambda d: d.get("nombre", d.get("id", "?")), "campos": [
+        c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre"), req=True), c("desc", tr("Lo que es, para la ayuda de F1"), "largo"),
+        c("clases", tr("Secciones a las que les va bien"), "textos", tr("Una por línea: suben la calidad.")),
+        c("calidad", tr("Por cuánto se multiplica la calidad"), "decimal", minimo=0.1, maximo=5, defecto=1),
+        c("paga", tr("Por cuánto se multiplica la paga"), "decimal", minimo=0.1, maximo=5, defecto=1),
+        c("prestigio", tr("Prestigio que da, con una crónica perfecta"), "decimal", tr("Puede ser negativo."), minimo=-20, maximo=20),
+        c("fama", tr("Fama que da"), "decimal", tr("Puede ser negativo."), minimo=-20, maximo=20),
+        c("demanda", tr("Probabilidad de demanda sin datos"), "entero", _PCT, minimo=0, maximo=100),
+        c("minimo_datos", tr("Datos que hacen falta para que no se caiga"), "decimal", minimo=0, maximo=100),
+        c("denuncia", tr("Es una denuncia"), "si_no", tr("Sí: toca a quien manda, y trae represalias y demandas."), defecto=False),
+        c("titulares", tr("Titulares"), "textos", tr("Uno por línea. Hueco: {tema}.")),
+        c("medios_bien", tr("Medios que lo pagan mejor"), "textos", tr("Identificadores de medios, uno por línea."))]},
+    "medio_prensa": {"titulo": tr("Medio de comunicación"), "resumen": lambda d: d.get("nombre", d.get("id", "?")), "campos": [
+        c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre"), req=True), c("desc", tr("Lo que es"), "largo"),
+        c("lugares", tr("Su redacción"), "textos", tr("Identificadores de lugares, uno por línea.")),
+        c("tipos", tr("Clases de sitio que son su redacción"), "textos", tr("periodico..., uno por línea.")),
+        c("a_distancia", tr("Compra crónicas a distancia, desde el móvil"), "si_no", defecto=False),
+        c("paga", tr("Paga de base por crónica"), "entero", minimo=0, maximo=100000, defecto=100)]},
 }
 SECCIONES = [("ajuste_emergencias", tr("La vida cívica: rescates graves, números y frases"), "ajuste_emergencias"),
              ("emergencias", tr("La vida cívica: escenarios de rescate"), "emergencia"),
@@ -233,7 +322,12 @@ SECCIONES = [("ajuste_emergencias", tr("La vida cívica: rescates graves, númer
              ("roles_juicio", tr("La vida cívica: papeles en un juicio"), "rol_juicio"),
              ("juicios_orales", tr("La vida cívica: casos de juicios orales"), "juicio_oral"),
              ("ajuste_informante", tr("La vida cívica: informante, números y frases"), "ajuste_informante"),
-             ("corruptos_prensa", tr("La vida cívica: los corruptos"), "corrupto_prensa")]
+             ("corruptos_prensa", tr("La vida cívica: los corruptos"), "corrupto_prensa"),
+             ("ajuste_periodismo", tr("La vida cívica: trabajar de periodista, números y frases"), "ajuste_periodismo"),
+             ("temas_prensa", tr("La vida cívica: temas de la ciudad para la prensa"), "tema_prensa"),
+             ("fuentes_prensa", tr("La vida cívica: gente a la que se entrevista"), "fuente_prensa"),
+             ("enfoques_prensa", tr("La vida cívica: enfoques de las crónicas"), "enfoque_prensa"),
+             ("medios_prensa", tr("La vida cívica: medios de comunicación"), "medio_prensa")]
 
 
 def aplicar(esquemas, secciones):

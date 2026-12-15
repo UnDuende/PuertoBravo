@@ -1,11 +1,11 @@
 """Esquema del editor para golpes, oficios y encargos (1.8.3; data/datos/golpes_oficios.json; juego/golpes_oficios.py y sus
 módulos): preparar el golpe escuchando, los disfraces y uniformes, los duelos a navaja, las grabaciones por capas y el
 detective privado, los sitios abandonados, el fraude al seguro, los recados de los vecinos, los rituales del oficio, las
-asignaturas sueltas y las carreras ilegales. Cada parte tiene sus números y frases, y sus catálogos."""
+asignaturas sueltas, las carreras ilegales y el furgón blindado robado. Cada parte tiene sus números y frases, y sus catálogos."""
 import re
 
 from juego.i18n import tr
-from juego import reconocimiento, disfraces, duelos, grabaciones, sitios_abandonados, fraude_seguro, recados, rituales, asignaturas, carreras_ilegales
+from juego import reconocimiento, disfraces, duelos, grabaciones, sitios_abandonados, fraude_seguro, recados, rituales, asignaturas, carreras_ilegales, furgon_blindado
 
 
 def c(k, e, t="texto", ayuda="", **kw):
@@ -273,6 +273,41 @@ _FR_CI = {"frases_mensaje": tr("El mensaje"), "frases_propuesta": tr("La propues
           "frases_abandona": tr("Al abandonar"), "frases_no": tr("Al decir que no")}
 _LI_CI = {"tipos_siempre": (tr("Tipos de lugar donde siempre hay pique de noche"), tr("Uno por línea: taller.")),
           "lugares_quedada": (tr("Lugares donde se convocan las carreras"), tr("Identificadores, uno por línea. Sin ninguno, talleres, concesionarios, monumentos, negocios y sitios de comida."))}
+_NUM_FB = {
+    "sacas_min": (tr("Sacas que lleva un furgón, como poco"), _G_NUM, "", 1, 50), "sacas_max": (tr("Sacas que lleva, como mucho"), _G_NUM, "", 1, 50),
+    "saca_min": (tr("Euros de una saca, como poco"), _G_NUM, "", 0, 1000000), "saca_max": (tr("Euros de una saca, como mucho"), _G_NUM, "", 0, 1000000),
+    "busqueda_robo": (tr("Nivel de búsqueda al robarlo"), _G_NUM, tr("De 0 a 5."), 0, 5), "delito_robo": (tr("Puntos de delito al robarlo"), _G_NUM, "", 0, 50),
+    "baliza_nivel": (tr("Nivel de búsqueda que mantiene la baliza mientras vas en él"), _G_OPC, tr("Con sí. Cero: la baliza no hace nada."), 0, 5),
+    "baliza_cada": (tr("Segundos entre aviso y aviso de la baliza"), _G_OPC, "", 1, 600),
+    "baliza_segundos": (tr("Segundos que se tarda en arrancar la baliza"), _G_NUM, "", 1, 600),
+    "garaje_segundos": (tr("Segundos para abrir la caja en tu garaje"), _G_NUM, "", 1, 600),
+    "apartado_segundos": (tr("Segundos para abrirla en un sitio apartado, con la radial"), _G_NUM, "", 1, 600),
+    "cerca": (tr("Metros del furgón a los que se puede trabajar en él"), _G_NUM, "", 1, 50),
+    "radio_garaje": (tr("Metros de la casa a los que cuenta como tu garaje"), _G_NUM, "", 1, 200),
+    "apartado_civiles": (tr("Metros sin nadie alrededor para que el sitio sea apartado"), _G_NUM, "", 0, 500),
+    "apartado_policia": (tr("Metros sin policía alrededor para poder abrirlo"), _G_NUM, "", 0, 1000),
+    "ruido_metros": (tr("Metros a los que se oye la radial"), _G_NUM, tr("Si alguien está así de cerca, te denuncian."), 0, 500),
+    "tinta_reventar": (tr("Por ciento de sacas que manchan la tinta al reventarlo"), _G_OPC, tr("Con sí."), 0, 100),
+    "tinta_apartado": (tr("Por ciento de sacas que manchan la tinta al abrirlo con la radial"), _G_OPC, "", 0, 100),
+    "tinta_garaje": (tr("Por ciento de sacas que manchan la tinta al abrirlo en tu garaje"), _G_OPC, "", 0, 100),
+    "manchado_pct": (tr("Lo que vale el dinero manchado"), _G_NUM, tr("Por ciento de lo que valía."), 0, 100),
+    "busqueda_baliza": (tr("Nivel de búsqueda si lo abres con la baliza puesta"), _G_OPC, "", 0, 5),
+    "busqueda_reventar": (tr("Nivel de búsqueda al reventarlo"), _G_NUM, "", 0, 5),
+    "antes_min": (tr("Con la opción en no: euros del suelo, como poco"), _G_OPC, "", 0, 1000000),
+    "antes_max": (tr("Con la opción en no: euros del suelo, como mucho"), _G_OPC, "", 0, 1000000),
+}
+_FR_FB = {"frases_robo": tr("Al robarlo"), "frases_robo_baliza": tr("Lo que se añade si lleva baliza"), "frases_baliza": tr("La radio, siguiendo la baliza"),
+          "frases_baliza_empieza": tr("Al empezar a arrancar la baliza"), "frases_baliza_fuera": tr("Al arrancarla"),
+          "frases_abrir_garaje": tr("Al empezar a abrirlo en tu garaje"), "frases_abrir_apartado": tr("Al empezar a abrirlo con la radial"),
+          "frases_mitad": tr("A la mitad"), "frases_abierto": tr("Al abrirlo"), "frases_tinta": tr("Las sacas con tinta"), "frases_negro": tr("Sobre el dinero negro"),
+          "frases_baliza_trae": tr("Si la baliza seguía puesta"), "frases_vacio": tr("Si ya está vacío"), "frases_reventar": tr("Al reventarlo"),
+          "frases_reventar_tinta": tr("Al reventarlo, las sacas con tinta"), "frases_reventar_vacio": tr("Al reventarlo vacío"), "frases_parado": tr("Si se mueve"),
+          "frases_lejos": tr("Si no estás junto al furgón"), "frases_busqueda": tr("Si te busca la policía"), "frases_sin_sitio": tr("Si hay gente cerca"),
+          "frases_policia_cerca": tr("Si hay policía cerca"), "frases_sin_herramienta": tr("Sin radial, fuera de tu garaje"), "frases_para": tr("Al parar"),
+          "frases_motivo_policia": tr("Por qué paras: la policía"), "frases_motivo_lejos": tr("Por qué paras: te alejas"), "frases_motivo_mueve": tr("Por qué paras: se mueve"),
+          "frases_testigo": tr("Si alguien oye la radial"), "frases_desguace": tr("Lo que dicen en el desguace"), "frases_como": tr("Cómo se saca el dinero")}
+_LI_FB = {"herramienta": (tr("Objetos que sirven para cortar la puerta fuera de tu garaje"), tr("Identificadores de objetos, uno por línea: radial."))}
+_ENT_FB = ("sacas_min", "sacas_max", "saca_min", "saca_max", "busqueda_robo", "baliza_nivel", "busqueda_baliza", "busqueda_reventar", "antes_min", "antes_max")
 _ENT_CI = ("desde", "hasta", "aviso", "puntos", "apuesta_min", "apuesta_max", "rivales_min", "rivales_max", "busqueda", "rechazo_min")
 
 
@@ -422,6 +457,7 @@ ESQUEMAS = {
         c("preguntas", tr("Preguntas"), "lista", tr("Salen hasta cinco al azar."), sub="pregunta_asignatura")]},
     "ajuste_carreras_ilegales": {"titulo": tr("Carreras ilegales: números y frases"), "resumen": lambda d: tr("De {a} a {b} horas").format(a=d.get("desde", 22), b=d.get("hasta", 4)),
                                  "campos": _campos(carreras_ilegales.AJ, _NUM_CI, _FR_CI, _LI_CI, enteros=_ENT_CI)},
+    "ajuste_furgon_blindado": {"titulo": tr("El furgón blindado robado: números y frases"), "campos": _campos(furgon_blindado.AJ, _NUM_FB, _FR_FB, _LI_FB, enteros=_ENT_FB)},
     "piloto_ilegal": {"titulo": tr("Piloto de las carreras ilegales"), "resumen": lambda d: tr("{n}, {a}").format(n=d.get("nombre", "?"), a=d.get("apodo", "")), "campos": [
         c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre"), req=True),
         c("genero", tr("Cómo se le habla"), "opcion", "", ops=_GENERO, defecto="h"), c("apodo", tr("Apodo")),
@@ -453,6 +489,7 @@ SECCIONES = [
     ("asignaturas_sueltas", tr("Asignaturas sueltas"), "asignatura_suelta"),
     ("carreras_ilegales", tr("Carreras ilegales: números y frases"), "ajuste_carreras_ilegales"),
     ("pilotos_ilegales", tr("Pilotos de las carreras ilegales"), "piloto_ilegal"),
+    ("ajuste_furgon_blindado", tr("El furgón blindado robado: números y frases"), "ajuste_furgon_blindado"),
 ]
 
 

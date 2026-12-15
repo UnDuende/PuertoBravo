@@ -28,6 +28,7 @@ from .sintesis_casino import _sonidos_casino  # noqa: F401
 from .sintesis_campo import _sonidos_campo  # noqa: F401
 from .sintesis_electricos import _sonidos_electricos  # noqa: F401
 from .sintesis_grada import _sonidos_grada  # noqa: F401
+from .sintesis_prensa import _sonidos_prensa  # noqa: F401
 
 VERSION_CACHE = 73
 
@@ -1072,6 +1073,7 @@ def generar(semilla=7):
     S.update(_sonidos_campo())                                  # Tierra Mansa: la espesura, las dunas, los monos aulladores y los cencerros
     S.update(_sonidos_electricos())                             # los vehículos eléctricos: la puerta del autobús, los motores y la carga
     S.update(_sonidos_grada())                                  # la grada del estadio: cada lado, la vuvuzela, lo que se lanza y los altercados
+    S.update(_sonidos_prensa())                                 # el trabajo de periodista y el furgón blindado robado
     return S
 
 

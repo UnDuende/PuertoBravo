@@ -15,7 +15,7 @@ from .estado_contenido import EstadoContenido
 from .estado_suenos_noche import EstadoSuenosNoche
 from .estado_funeraria import EstadoFuneraria
 from .estado_marli import EstadoMarli
-from .estado_vida_civica import EstadoEmergencias, EstadoInformante, EstadoJuicios
+from .estado_vida_civica import EstadoEmergencias, EstadoInformante, EstadoJuicios, EstadoPeriodismo
 from .estado_estilos import EstadoEstilos
 from .estado_relaciones import EstadoAdicciones, EstadoComplices, EstadoPadrinos
 from .estado_naturaleza import EstadoNaturaleza
@@ -110,6 +110,7 @@ class Jugador:
         self.emergencias = EstadoEmergencias()  # las guardias de emergencias y los barrios que te conocen (emergencias.py)
         self.juicios = EstadoJuicios()  # tu carrera en la sala: defensa, fiscal o juez (juicios_orales.py)
         self.informante = EstadoInformante()  # las pruebas que llevas a la redacción y los expedientes (informante.py)
+        self.periodismo = EstadoPeriodismo()  # tu trabajo de periodista: temas, crónicas, demandas (periodismo.py)
         self.estilos = EstadoEstilos()  # el estilo de tu banda, de tu vida honrada y de tu policía, y lo que lleva cada uno (estilos.py)
         self.adicciones = EstadoAdicciones()  # las adicciones de la gente de tu vida social: señales, apoyo, terapia (adicciones_pareja.py)
         self.complices = EstadoComplices()  # lo que has hecho con tu gente al margen de la ley (pareja_complice.py)
