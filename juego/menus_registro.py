@@ -4,6 +4,7 @@ import os
 
 from . import registro
 from .menus import Menu, Opcion
+from . import opciones_serie as serie      # si cada opción es nueva, está cambiada o de serie
 
 DONDE_ENVIAR = "https://github.com/hxebolax/PuertoBravo/issues"
 
@@ -67,14 +68,14 @@ def opciones(app):
         Opcion(tr("Preparar un informe de fallo"), lambda: informe_fallo.menu(app),
                ayuda=tr("Eliges la sesión en la que falló el juego y la comprime él solo en un ZIP, sin datos personales, en la carpeta data, informes_fallo. "
                         "Te dice el nombre, copia su ruta y abre en tu navegador la página para contar el fallo en GitHub y adjuntarlo. No envía nada por su cuenta.")),
-        Opcion(lambda: tr("Tras un cierre inesperado, ofrecer preparar el informe") + ": " + (tr("sí") if app.cfg["informe_tras_fallo"] else tr("no")), ajuste=tras_fallo,
+        serie.marcar(app, Opcion(lambda: tr("Tras un cierre inesperado, ofrecer preparar el informe") + ": " + (tr("sí") if app.cfg["informe_tras_fallo"] else tr("no")), ajuste=tras_fallo,
                ayuda=tr("Con sí, que es lo de serie, si el juego se cierra por un error, al volver a abrirlo te pregunta una vez si preparas el informe de aquel fallo. "
-                        "Con no, no pregunta: lo preparas cuando quieras desde aquí. Se cambia con las flechas izquierda y derecha.")),
-        Opcion(entrada_txt, ajuste=entrada,
+                        "Con no, no pregunta: lo preparas cuando quieras desde aquí. Se cambia con las flechas izquierda y derecha.")), "informe_tras_fallo"),
+        serie.marcar(app, Opcion(entrada_txt, ajuste=entrada,
                ayuda=tr("Para los equipos en los que el juego se cierra de golpe al leer el teclado o el mando. Con el modo compatible, el juego busca los mandos solo por las vías clásicas de Windows, "
                         "XInput y DirectInput, y no por las más nuevas, que en algún equipo chocan con el controlador de un aparato o con un antivirus. Los mandos de Xbox y de PlayStation siguen funcionando. "
                         "Con automático, que es lo de serie, se pone solo si la última vez el juego se cerró justo al leer el teclado o el mando, y se queda puesto. Con sí, siempre; con no, nunca. "
-                        "Se cambia con las flechas izquierda y derecha y se nota al volver a abrir el juego.")),
+                        "Se cambia con las flechas izquierda y derecha y se nota al volver a abrir el juego.")), "entrada_compatible"),
         Opcion(tr("Dónde está el registro de esta sesión"), donde,
                ayuda=tr("Te dice en qué carpeta se está guardando el registro de esta sesión y cuántas sesiones se conservan.")),
         Opcion(tr("Abrir la carpeta de esta sesión"), abrir(carpeta), ayuda=tr("Abre en el Explorador de Windows la carpeta con el registro de esta sesión.")),

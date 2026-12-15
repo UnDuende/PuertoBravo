@@ -4,7 +4,7 @@ import os
 import shutil
 import zlib
 
-from . import rutas
+from . import VERSION, rutas
 
 POR_DEFECTO = {
     "vol_maestro": 0.8,
@@ -99,6 +99,9 @@ POR_DEFECTO = {
     "detalle_voz": "normal",       # cuánto explica el juego al hablar: mucho, normal o poco
     "opciones_todas": False,       # en Opciones, ver también las opciones que ahora no tienen efecto (1.8.3, opciones_dep.py)
     "opciones_partida": "avisar",  # al cargar una partida, sus opciones de juego: avisar | recuperar (ponerlas) | no (1.8.3, opciones_dep.py)
+    "opciones_marcas": "nuevas",   # en Opciones, decir al final de cada opción si es nueva, si está cambiada o de serie: nuevas | cambiadas | todas | no (opciones_serie.py)
+    "opciones_nuevas": [],         # las claves de las opciones que no estaban en las opciones guardadas por la versión que jugabas antes (opciones_serie.py)
+    "opciones_version": "",        # la versión del juego con la que se apuntaron las opciones nuevas
     "opciones_propias": False,     # cada partida con sus propias opciones de juego, sin tocar las generales (opciones_propias.py)
     "guardado_por_ranura": True,
     "guardado_emergencia_aparte": True,      # el guardado de un cierre inesperado o de antes de actualizar va aparte, sin pisar la ranura (1.8.3, recuperado.py)
@@ -950,7 +953,13 @@ OPCIONES = {
     "pareja_complice": ["si", "sin_denuncias", "no"],             # el lado malo con tu pareja (pareja_complice.py)
     "naturaleza_sonidos": ["normales", "pocos", "muchos", "no"],   # los sonidos sueltos de la naturaleza (naturaleza.py)
     "naturaleza_avistamientos": ["normales", "faciles", "dificiles"],      # los animales que se dejan ver (naturaleza.py)
+    "opciones_marcas": ["nuevas", "cambiadas", "todas", "no"],      # lo que dice cada opción al final (opciones_serie.py)
 }
+
+# Lo que no es una preferencia: no sale en «Lo que has cambiado» ni entre las opciones nuevas, ni se exporta ni se importa.
+PRIVADAS = ("idioma", "servidores", "red_nombre", "red_ultima", "red_puerto", "act_url", "ia_url_otro", "ia_modelo_otro", "ia_servicio",
+            "tutorial_visto", "asistente_visto", "fallo_avisado", "comp_sin_interes", "emisora", "radar_filtro", "salida_sonido", "salida_extra",
+            "aprender_pack", "entrada_compatible_puesta", "opciones_nuevas", "opciones_version")
 
 
 class Config:
@@ -968,7 +977,8 @@ class Config:
             base = os.path.splitext(origen)[0]
             origen = next((base + e for e in (".json", rutas.EXT_CONFIG) if os.path.exists(base + e)), origen)
         if not os.path.exists(origen):
-            return                                    # la primera vez: las opciones de serie
+            self.v["opciones_version"] = VERSION      # la primera vez: las opciones de serie, y ninguna es nueva
+            return
         try:
             datos = cifrado.leer_json(origen)
             if not isinstance(datos, dict):                   # editado a mano y no es un objeto: como si no hubiera (1.8.3)
@@ -981,8 +991,20 @@ class Config:
             for k, ops in OPCIONES.items():
                 if self.v[k] not in ops:
                     self.v[k] = POR_DEFECTO[k]
+            self._apuntar_nuevas(datos)
         except (OSError, ValueError, zlib.error) as e:
             self._apartar_danado(origen, e)
+
+    def _apuntar_nuevas(self, datos):
+        """Las opciones que no estaban en el archivo son las que ha traído esta versión: el archivo se guarda siempre con
+        todas las que conocía la versión que lo escribió. Al cambiar de versión se apuntan esas; en la misma versión se
+        conservan las apuntadas (Opciones, Opciones nuevas de esta versión; opciones_serie.py)."""
+        faltan = [k for k in POR_DEFECTO if k not in datos and k not in PRIVADAS]
+        if self.v["opciones_version"] != VERSION:
+            self.v["opciones_nuevas"] = faltan
+            self.v["opciones_version"] = VERSION
+        else:
+            self.v["opciones_nuevas"] = list(self.v["opciones_nuevas"]) + [k for k in faltan if k not in self.v["opciones_nuevas"]]
 
     def _apartar_danado(self, origen, e):
         """El archivo de opciones existe pero no se puede leer: antes de que el guardado al salir lo pise con las opciones
@@ -1017,7 +1039,7 @@ class Config:
 
     # Lo que es tuyo y no una preferencia: no se toca al restablecer las opciones de serie.
     CONSERVAR = ("idioma", "servidores", "red_nombre", "red_ultima", "act_url", "ia_url_otro", "ia_modelo_otro", "ia_servicio", "tutorial_visto",
-                "asistente_visto", "fallo_avisado", "entrada_compatible_puesta")
+                "asistente_visto", "fallo_avisado", "entrada_compatible_puesta", "opciones_nuevas", "opciones_version")
 
     def restablecer(self):
         """Todas las opciones como vienen de serie, menos lo de CONSERVAR."""

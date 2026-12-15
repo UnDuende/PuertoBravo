@@ -5,6 +5,7 @@ from .i18n import tr
 import os
 from . import ayuda, i18n, packs, rutas
 from .menus import Menu, Opcion
+from . import opciones_serie as serie      # si cada opción es nueva, está cambiada o de serie
 from . import ayuda_teclas as _ayuda_teclas
 
 
@@ -267,9 +268,9 @@ def opciones_teclado(app):
             cfg.guardar()
         lista = [Opcion(lambda: tr('Teclas cambiadas: {len}').format(len=(len(teclado.cambios(cfg)))),
                         ayuda=tr("Cuántas funciones tienes ahora con una tecla distinta de la original. Debajo, cada función dice con qué tecla va.")),
-                 Opcion(lambda: tr('Usar también las teclas cambiadas en los menús y los diálogos: {v}').format(v=(tr('sí') if cfg['teclas_menus'] else tr('no'))), ajuste=en_menus,
+                 serie.marcar(app, Opcion(lambda: tr('Usar también las teclas cambiadas en los menús y los diálogos: {v}').format(v=(tr('sí') if cfg['teclas_menus'] else tr('no'))), ajuste=en_menus,
                         ayuda=tr("Con sí, si has puesto el movimiento en otras teclas, los menús también se recorren con ellas. Sirve, por ejemplo, si tu lector de pantalla se queda con las flechas. "
-                              "Al escribir un texto las teclas son siempre las normales. Si te lías, Restablecer las teclas originales lo deja todo como estaba."))]
+                              "Al escribir un texto las teclas son siempre las normales. Si te lías, Restablecer las teclas originales lo deja todo como estaba.")), "teclas_menus")]
         for cid, titulo, que, dentro in teclado.por_categorias():         # en bloques (1.8.5, foro 976): nada de una lista infinita
             lista.append(Opcion(tr('{titulo}: {n} teclas').format(titulo=titulo, n=len(dentro)), bloque(titulo, dentro),
                                 ayuda=que + " " + tr("Intro abre el bloque. Dentro, cada función dice con qué tecla va, y F1 la explica.")))

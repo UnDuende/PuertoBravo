@@ -11,6 +11,9 @@ from .i18n import tr
 from . import contenido, contenido_red, menus_alcaldia_red, paridad
 from .menus import Menu, Opcion
 from .formato import euros
+from . import opciones_serie as serie
+
+CLAVES = tuple("en_linea_" + c for c in contenido.CAPACIDADES)      # las opciones de «Lo que juegas en línea, a tu medida»
 
 AYUDA_CAP = {
     "vida": tr("La salud con sus resfriados y medicinas, el móvil vivo, los carnés, las metas, los alquileres, el deporte, tu familia, la mente, "
@@ -43,8 +46,9 @@ def menu(app):
         def aj(d):
             cfg["en_linea_" + cap] = not cfg["en_linea_" + cap]
         return aj
-    ops = [Opcion((lambda cap=cap: contenido.nombre_cap_corto(cap).capitalize() + ": " + (tr("sí") if cfg["en_linea_" + cap] else tr("no"))),
-                  ajuste=cambiar(cap), ayuda=AYUDA_CAP[cap] + " " + tr("Con no, aunque el servidor lo tenga, en línea juegas sin ello. Solo cuenta con «a tu medida»."))
+    ops = [serie.marcar(app, Opcion((lambda cap=cap: contenido.nombre_cap_corto(cap).capitalize() + ": " + (tr("sí") if cfg["en_linea_" + cap] else tr("no"))),
+                                    ajuste=cambiar(cap), ayuda=AYUDA_CAP[cap] + " " + tr("Con no, aunque el servidor lo tenga, en línea juegas sin ello. Solo cuenta con «a tu medida».")),
+                        "en_linea_" + cap)
            for cap in contenido.CAPACIDADES]
     m = Menu(app, tr("Lo que juegas en línea, a tu medida"), ops + [Opcion(tr("Volver"), lambda: app.cerrar(m), ayuda=tr("Vuelve a las opciones. También sirve Escape."))],
              al_cerrar=cfg.guardar, intro=tr("Cambia cada una con las flechas izquierda y derecha. F1 explica qué es"))

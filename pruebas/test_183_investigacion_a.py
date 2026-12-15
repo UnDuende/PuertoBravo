@@ -166,7 +166,9 @@ def test_en_opciones_al_principio(robot):
     app = robot.app
     menus_juego.opciones(app)
     textos = [o.texto for o in _cima(robot).opciones]
-    assert textos[3:7] == ["Asistente de configuración", "Aplicar un perfil de ayudas", "Lo que has cambiado", "Exportar e importar tus opciones"]
+    assert textos[3].startswith("Decir en cada opción si es nueva o está cambiada")
+    assert textos[4:9] == ["Opciones nuevas de esta versión: ninguna", "Asistente de configuración", "Aplicar un perfil de ayudas", "Lo que has cambiado",
+                           "Exportar e importar tus opciones"]
     _elegir(robot, "Aplicar un perfil")
     _elegir(robot, "Sin red")
     _elegir(robot, "Sí, ponerlo")

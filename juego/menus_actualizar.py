@@ -8,6 +8,7 @@ import pygame
 
 from . import VERSION, actualizador as A, registro
 from .menus import EntradaTexto, Menu, Opcion
+from . import opciones_serie as serie      # si cada opción es nueva, está cambiada o de serie
 
 TEXTO_FUENTE = {"servidor": tr("el servidor del juego"), "github": "GitHub", "ambas": tr("las dos, el servidor del juego y GitHub"), "personalizada": tr("una dirección personalizada")}
 
@@ -498,27 +499,27 @@ def opciones(app):
                ayuda=tr("La versión del juego que tienes ahora. Tras actualizar, aquí tiene que salir la nueva.")),
         Opcion(tr("Buscar actualizaciones ahora"), lambda: buscar(app),
                ayuda=tr("Mira en la fuente elegida si hay una versión más nueva. Si la hay, te ofrece leer las novedades e instalarla; si no, te dice que tienes la última. Hace falta conexión.")),
-        Opcion(lambda: tr('Buscar al arrancar el juego: {v}').format(v=(tr('sí') if cfg['act_auto'] else tr('no'))), ajuste=auto,
-               ayuda=tr("Al abrir el juego mira si hay una versión nueva y te avisa. No descarga ni instala nada sin que tú lo pidas, salvo que actives la opción de abajo.")),
-        Opcion(lambda: tr('Si hay una versión nueva al arrancar, instalarla sola: {v}').format(v=(tr('sí') if cfg['act_instalar_solo'] else tr('no'))),
+        serie.marcar(app, Opcion(lambda: tr('Buscar al arrancar el juego: {v}').format(v=(tr('sí') if cfg['act_auto'] else tr('no'))), ajuste=auto,
+               ayuda=tr("Al abrir el juego mira si hay una versión nueva y te avisa. No descarga ni instala nada sin que tú lo pidas, salvo que actives la opción de abajo.")), "act_auto"),
+        serie.marcar(app, Opcion(lambda: tr('Si hay una versión nueva al arrancar, instalarla sola: {v}').format(v=(tr('sí') if cfg['act_instalar_solo'] else tr('no'))),
                ajuste=lambda d: cfg.__setitem__("act_instalar_solo", not cfg["act_instalar_solo"]),
                ayuda=tr("Con sí, cuando al abrir el juego encuentra una versión nueva, la descarga, la comprueba y la instala sin preguntarte, en cuanto estás en el menú principal. "
-                     "Te lo dice antes de empezar, y Escape lo cancela. Hace falta tener activado Buscar al arrancar. Con no, que es como viene, solo te avisa.")),
-        Opcion(lambda: tr('Al reabrirse tras actualizar, el juego: {v}').format(v=(tr('solo avisa, sin quitarte el foco') if cfg['act_al_reabrir'] == 'avisar' else tr('se pone delante'))),
+                     "Te lo dice antes de empezar, y Escape lo cancela. Hace falta tener activado Buscar al arrancar. Con no, que es como viene, solo te avisa.")), "act_instalar_solo"),
+        serie.marcar(app, Opcion(lambda: tr('Al reabrirse tras actualizar, el juego: {v}').format(v=(tr('solo avisa, sin quitarte el foco') if cfg['act_al_reabrir'] == 'avisar' else tr('se pone delante'))),
                ajuste=lambda d: cfg.__setitem__("act_al_reabrir", "delante" if cfg["act_al_reabrir"] == "avisar" else "avisar"),
                ayuda=tr("Al terminar de instalar, el juego se vuelve a abrir solo. Con «se pone delante», que es como viene, su ventana pasa a primer plano para que puedas seguir "
                      "jugando sin buscarla. Con «solo avisa», no te quita el foco: si mientras tanto estás escribiendo en otro programa, tus teclas no van a parar al juego. "
                      "Su botón parpadea en la barra de tareas, suena un aviso y la voz dice que se ha actualizado; vuelves al juego con Alt Tabulador cuando quieras. "
-                     "Vale desde la próxima actualización.")),
-        Opcion(lambda: tr('Al actualizar, la música y la radio: {v}').format(v=(tr('las mías, sin tocarlas') if cfg['act_musica_radio'] == 'mias' else tr('las de la versión nueva'))),
+                     "Vale desde la próxima actualización.")), "act_al_reabrir"),
+        serie.marcar(app, Opcion(lambda: tr('Al actualizar, la música y la radio: {v}').format(v=(tr('las mías, sin tocarlas') if cfg['act_musica_radio'] == 'mias' else tr('las de la versión nueva'))),
                ajuste=lambda d: cfg.__setitem__("act_musica_radio", "nueva" if cfg["act_musica_radio"] == "mias" else "mias"),
                ayuda=tr("Cada versión trae siempre su música y su radio de serie, enteras. Con «las de la versión nueva», que es como viene, al instalarla sustituyen "
                      "a las que tengas. Con «las mías», la música y la radio que ya tienes en la carpeta del juego no se sobrescriben: de la versión nueva solo se añade "
                      "lo que te falte. Sirve si has cambiado alguna pieza por otra con el mismo nombre. Tu música propia, la de la carpeta mi_musica, nunca se toca. "
-                     "Vale a partir de la próxima actualización.")),
-        Opcion(lambda: tr('Actualizar desde: {v}').format(v=(TEXTO_FUENTE[cfg['act_fuente']])), ajuste=fuente,
+                     "Vale a partir de la próxima actualización.")), "act_musica_radio"),
+        serie.marcar(app, Opcion(lambda: tr('Actualizar desde: {v}').format(v=(TEXTO_FUENTE[cfg['act_fuente']])), ajuste=fuente,
                ayuda=tr("Con las flechas izquierda y derecha eliges de dónde se buscan y se descargan las versiones: el servidor del juego, GitHub, las dos o una dirección que escribas tú. "
-                     "Con las dos, se usa la versión más nueva y, si una falla, la otra. Venga de donde venga, solo se instala una versión firmada por quien publica el juego.")),
+                     "Con las dos, se usa la versión más nueva y, si una falla, la otra. Venga de donde venga, solo se instala una versión firmada por quien publica el juego.")), "act_fuente"),
         Opcion(lambda: tr("Dirección personalizada: ") + (cfg["act_url"] or "ninguna"), direccion, ayuda=tr("Solo se usa si eliges actualizar desde una dirección personalizada. Intro para escribirla.")),
         Opcion(tr("Componentes: idiomas, voces, documentación, sonidos y mods"), lambda: __import__("juego.menus_componentes", fromlist=["x"]).buscar(app),
                ayuda=tr("Lo que se publica aparte del juego, sin esperar a una versión nueva: un idioma, sus voces, la documentación corregida, un pack de sonidos o un mod. "
@@ -526,13 +527,13 @@ def opciones(app):
         Opcion(tr("Novedades de los componentes"), lambda: __import__("juego.menus_componentes", fromlist=["x"]).buscar_novedades(app),
                ayuda=tr("Qué ha traído cada versión de cada componente publicado, lo tengas o no: un idioma, unas voces, un pack de sonidos o un mod. "
                      "Intro abre uno y lees sus versiones, de la más nueva a la más antigua. Hace falta conexión.")),
-        Opcion(lambda: tr('Buscar componentes nuevos al arrancar: {v}').format(v=(tr('sí') if cfg['comp_auto'] else tr('no'))),
+        serie.marcar(app, Opcion(lambda: tr('Buscar componentes nuevos al arrancar: {v}').format(v=(tr('sí') if cfg['comp_auto'] else tr('no'))),
                ajuste=lambda d: cfg.__setitem__("comp_auto", not cfg["comp_auto"]),
-               ayuda=tr("Al abrir el juego mira si hay componentes nuevos o con versión nueva y te avisa. No instala nada sin que tú lo pidas, salvo que actives la opción de abajo.")),
-        Opcion(lambda: tr('Instalar solos los componentes nuevos de las categorías que te interesan: {v}').format(v=(tr('sí') if cfg['comp_instalar_solo'] else tr('no'))),
+               ayuda=tr("Al abrir el juego mira si hay componentes nuevos o con versión nueva y te avisa. No instala nada sin que tú lo pidas, salvo que actives la opción de abajo.")), "comp_auto"),
+        serie.marcar(app, Opcion(lambda: tr('Instalar solos los componentes nuevos de las categorías que te interesan: {v}').format(v=(tr('sí') if cfg['comp_instalar_solo'] else tr('no'))),
                ajuste=lambda d: cfg.__setitem__("comp_instalar_solo", not cfg["comp_instalar_solo"]),
                ayuda=tr("Con sí, al abrir el juego se instalan solos, sin preguntarte, los componentes nuevos o con versión nueva, pero solo de las categorías que marcaste en Componentes, "
-                     "Categorías que te interesan. Si no quieres mods, no se instala ninguno. Hace falta tener activado Buscar componentes nuevos al arrancar. Con no, que es como viene, solo te avisa.")),
+                     "Categorías que te interesan. Si no quieres mods, no se instala ninguno. Hace falta tener activado Buscar componentes nuevos al arrancar. Con no, que es como viene, solo te avisa.")), "comp_instalar_solo"),
         Opcion(tr("Actualizar a mano, si desde aquí no hay manera"), lambda: a_mano(app),
                ayuda=tr("Los pasos para poner la versión nueva tú mismo, descargándola con el navegador y descomprimiéndola encima de la carpeta del juego. Tus partidas y tus opciones se conservan.")),
         Opcion(tr("Volver"), lambda: app.cerrar(m)),
