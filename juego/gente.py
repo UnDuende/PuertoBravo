@@ -141,6 +141,7 @@ def configurar(datos):
     for c in datos.get("cajas_locales", []):
         if isinstance(c, dict) and c.get("id"):
             CAJAS[str(c["id"])] = c
+    completar_apellidos(datos)
 
 
 # ------------------------------------------------------------------ gente de la calle
@@ -152,6 +153,42 @@ def lista(cual):
 
 def nombres(genero):
     return lista("nombres_m" if genero == "m" else "nombres_h")
+
+
+# ------------------------------------------------------------------ los apellidos de quien solo tiene nombre
+# Los de tu banda, tu vida social y Brava Cita llevan nombre y apellido, como la gente de la calle: así se distingue a dos
+# que se llaman igual (foro, mensajes 1294 a 1296). Los apellidos salen de la lista «apellidos» (gente.json). Un nombre de
+# más de una palabra ya trae su apellido o es un apodo («el Gallego»), y se queda como está.
+def solo_nombre(nombre):
+    return len(str(nombre or "").split()) == 1
+
+
+def con_apellido(nombre, apellido="", clave=None, usados=()):
+    """«Nombre Apellido». Con `apellido`, ese; sin él, uno de la lista: siempre el mismo para la misma `clave` (una partida
+    antigua lo recibe al cargarse y no cambia), o al azar sin clave. Nunca uno que dé un nombre de `usados`."""
+    nombre = str(nombre or "").strip()
+    if not solo_nombre(nombre):
+        return nombre
+    if str(apellido or "").strip():
+        return "{} {}".format(nombre, str(apellido).strip())
+    orden = sorted(lista("apellidos"))
+    (random.Random("apellido:" + str(clave)) if clave is not None else random).shuffle(orden)
+    for a in orden:
+        if "{} {}".format(nombre, a) not in usados:
+            return "{} {}".format(nombre, a)
+    return "{} {}".format(nombre, orden[0]) if orden else nombre
+
+
+def completar_apellidos(datos):
+    """Las personas de tu vida social (adultos.personas) y los perfiles de Brava Cita (perfiles_citas), con su apellido:
+    el de su campo «apellido» en los datos o, si un mod no lo trae, uno fijo según su identificador. Se puede repetir:
+    un nombre que ya tiene apellido no se toca."""
+    adultos = datos.get("adultos")
+    personas = adultos.get("personas") if isinstance(adultos, dict) else None
+    for grupo, lista_p in (("persona", personas), ("perfil", datos.get("perfiles_citas"))):
+        for x in lista_p if isinstance(lista_p, list) else ():
+            if isinstance(x, dict) and x.get("nombre") and solo_nombre(x["nombre"]):
+                x["nombre"] = con_apellido(x["nombre"], x.get("apellido"), "{}:{}".format(grupo, x.get("id")))
 
 
 def oficio_para(edad, genero="h", rng=random):

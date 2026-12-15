@@ -584,6 +584,8 @@ class TareaSueno:
         app = self.p.app
         if app.partida is not self.p or not self.sis.activo():
             return True
+        if self.donde == "carcel" and not self.p.jus_preso():
+            return True          # te dormiste en la celda y esa mañana saliste: el sueño se queda dentro, no empieza en la puerta
         self.n += 1
         t = self.n / self.FPS
         if t < AJ("espera_inicio"):

@@ -362,8 +362,8 @@ def _moda_txt(p, d):
 def opciones_lugar(p, l, menu):
     """Desde un local de una empresa de la bolsa: sabotear uno de sus camiones o destrozar el local."""
     from . import bolsa as B
-    if not isinstance(menu, Menu) or menu is p or p.imp_motivo() or p.de_servicio():
-        return
+    if not isinstance(menu, Menu) or menu is p or p.imp_motivo() or p.de_servicio() or venta_lugares.es_tuyo(p, l):
+        return                                                   # el tuyo no se sabotea, aunque fuera de una empresa rival
     extra = []
     for e in B.con_camiones_en(l.id):
         extra.append(Opcion(tr('Sabotear un camión de {empresa}').format(empresa=e["nombre"]), _hacer(p, (lambda e=e: p.sabotear_camion(l, e["id"]))),

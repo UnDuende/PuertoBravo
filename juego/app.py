@@ -187,6 +187,7 @@ class App:
         self.voz.ajustar_sapi(self.cfg["voz_velocidad"], self.cfg["voz_tono"], self.cfg["voz_volumen"])
         self.mez.tinnitus = self.cfg["tinnitus"]
         self.mez.poner_limite(self.cfg["sonidos_a_la_vez"])        # cuántos sonidos a la vez (1.8.4, equipos modestos)
+        self.mez.prioridad_propios = bool(self.cfg["sonidos_propios"])      # y tus propios sonidos, por delante en ese tope
         if not self.mez.tinnitus:
             self.mez.oido_hasta = 0.
         for grupo in ("vehiculos", "combate", "dialogo"):

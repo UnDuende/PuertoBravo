@@ -16,6 +16,7 @@ import random
 from . import gente as G
 from .ajustes import Ajustes
 from .entidades import Persona
+from . import venta_lugares
 
 AJ = Ajustes("atracos", {
     "recuerdo_min": 2, "recuerdo_max": 4, "hostil_prob": 40, "hostil_busqueda": 1,
@@ -103,9 +104,12 @@ class Atracos:
 
     # ------------------------------------------------------------------ atracar un local
     def local_atracable(self, l):
-        return l is not None and l.tipo not in AJ.lista("no_atracables") and G.caja_local(l.tipo) is not None
+        return (l is not None and l.tipo not in AJ.lista("no_atracables") and G.caja_local(l.tipo) is not None
+                and not venta_lugares.es_tuyo(self, l))               # el tuyo no se atraca, aunque fuera de un rival
 
     def atraco_motivo(self, l, golpe=None):
+        if venta_lugares.es_tuyo(self, l):
+            return tr("Este negocio es tuyo: la caja ya es tuya, no hace falta atracarla.")
         if self.arma()["tipo"] != "fuego":
             return tr("Para atracar tienes que empuñar un arma de fuego.")
         if self.atracadas.get(l.id) == self.dia:
