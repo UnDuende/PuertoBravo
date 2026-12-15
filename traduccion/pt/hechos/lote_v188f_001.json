@@ -1,0 +1,20 @@
+{
+ "Aquí, donde estás: {ciudad}": "Aqui, onde você está: {ciudad}",
+ "Aquí, en {ciudad}": "Aqui, em {ciudad}",
+ "Ciudad y barrio: {zona}": "Cidade e bairro: {zona}",
+ "Gente nueva de cualquier barrio de {ciudad}.": "Gente nova de qualquer bairro de {ciudad}.",
+ "Gente nueva de {barrio}, en {ciudad}.": "Gente nova de {barrio}, em {ciudad}.",
+ "La gente nueva que hay ahora mismo en tu localidad.": "A gente nova que está agora na sua localidade.",
+ "La lista muestra a quien aún no conoces en esta zona. Intro cambia de ciudad o de barrio; tus contactos siguen siempre en el móvil.": "A lista mostra quem você ainda não conhece nesta zona. Enter muda de cidade ou de bairro; seus contatos continuam sempre no celular.",
+ "Mira quién hay por conocer en {ciudad}. Si tiene varios barrios, podrás elegir uno.": "Veja quem há para conhecer em {ciudad}. Se tiver vários bairros, você poderá escolher um.",
+ "Toda la ciudad: {n} por conocer": "A cidade toda: {n} para conhecer",
+ "{barrio}: {n} por conocer": "{barrio}: {n} para conhecer",
+ "{ciudad}, {barrio}": "{ciudad}, {barrio}",
+ "{ciudad}: elige el barrio": "{ciudad}: escolha o bairro",
+ "{ciudad}: {n} por conocer": "{ciudad}: {n} para conhecer",
+ "¿Dónde buscas?": "Onde você procura?",
+ "En la lista de Vida social del móvil, a quién aún no conoces. Con la de tu localidad, que es lo de serie, sale la gente de la ciudad o el pueblo donde estás, y la primera opción de la lista, Ciudad y barrio, te deja mirar otra localidad o un barrio. Con la de todas las localidades, sale toda la gente por conocer, como antes. Tus contactos, tu pareja y quien vive contigo salen siempre, estés donde estés.": "Na lista de Vida social do celular, quem você ainda não conhece. Com a da sua localidade, que é o padrão, aparece a gente da cidade ou do povoado onde você está, e a primeira opção da lista, Cidade e bairro, deixa ver outra localidade ou um bairro. Com a de todas as localidades, aparece toda a gente para conhecer, como antes. Seus contatos, seu par e quem mora com você aparecem sempre, esteja onde estiver.",
+ "Vida social: gente por conocer": "Vida social: gente para conhecer",
+ "la de todas las localidades": "a de todas as localidades",
+ "la de tu localidad": "a da sua localidade"
+}

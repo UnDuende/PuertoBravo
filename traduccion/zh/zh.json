@@ -68473,6 +68473,24 @@
 "Tú lo llevas: entras, acabas con los guardias, coges la caja y te llevas a todos en la huida. Cada jugador de tu grupo o banda tiene su papel y oye las fases por la radio. Se propone a todos y cada jugador dice si se apunta. El botín lo valora el servidor y lo reparte a partes iguales, también a quien se caiga por el camino; si os cogen, si caéis o si se pierde la caja, no hay botín y la búsqueda os cae a todos.": "由你带头：进去，解决保安，拿走收银箱，带所有人一起逃跑。小队或帮派里的每名玩家都有自己的分工，并通过对讲机听到每个阶段。邀请发给所有人，每名玩家自己决定是否参加。赃款由服务器估价并平分，中途倒下的人也有份；如果你们被抓、倒下或丢了收银箱，就没有赃款，通缉也落到你们每个人头上。",
 "Vuelves y te enteras de que el traslado de {n} era mientras no estabas. El furgón sale mañana de {comisaria}; aún llegas a tiempo.": "你回来才得知{n}的转押定在你不在的时候。囚车明天从{comisaria}出发；你还来得及。",
 "te apuntas siempre con los jugadores en línea de tu grupo o banda": "总是和小队或帮派里的在线玩家一起参加",
-"{nombre}. Hoy hay huelga de transporte: no sale ningún autobús.": "{nombre}。今天交通罢工：没有公交车发车。"
+"{nombre}. Hoy hay huelga de transporte: no sale ningún autobús.": "{nombre}。今天交通罢工：没有公交车发车。",
+"Aquí, donde estás: {ciudad}": "就在这里，你所在的：{ciudad}",
+"Aquí, en {ciudad}": "就在这里，{ciudad}",
+"Ciudad y barrio: {zona}": "城市和街区：{zona}",
+"En la lista de Vida social del móvil, a quién aún no conoces. Con la de tu localidad, que es lo de serie, sale la gente de la ciudad o el pueblo donde estás, y la primera opción de la lista, Ciudad y barrio, te deja mirar otra localidad o un barrio. Con la de todas las localidades, sale toda la gente por conocer, como antes. Tus contactos, tu pareja y quien vive contigo salen siempre, estés donde estés.": "手机“社交生活”列表里你还不认识的人。选“你所在地的”（默认）时，只显示你所在城市或城镇的人，列表的第一个选项“城市和街区”可以让你看看别的地方或某个街区。选“所有地方的”时，和以前一样显示所有还不认识的人。你的联系人、伴侣和与你同住的人无论你在哪里都会显示。",
+"Gente nueva de cualquier barrio de {ciudad}.": "{ciudad}任一街区的新面孔。",
+"Gente nueva de {barrio}, en {ciudad}.": "{ciudad}{barrio}的新面孔。",
+"La gente nueva que hay ahora mismo en tu localidad.": "此刻在你所在地的新面孔。",
+"La lista muestra a quien aún no conoces en esta zona. Intro cambia de ciudad o de barrio; tus contactos siguen siempre en el móvil.": "列表显示你在这个区域还不认识的人。按回车键切换城市或街区；你的联系人始终留在手机里。",
+"Mira quién hay por conocer en {ciudad}. Si tiene varios barrios, podrás elegir uno.": "看看{ciudad}有谁可以认识。如果那里有多个街区，你可以选一个。",
+"Toda la ciudad: {n} por conocer": "整座城市：{n}人可以认识",
+"Vida social: gente por conocer": "社交生活：可以认识的人",
+"la de todas las localidades": "所有地方的",
+"la de tu localidad": "你所在地的",
+"{barrio}: {n} por conocer": "{barrio}：{n}人可以认识",
+"{ciudad}, {barrio}": "{ciudad}，{barrio}",
+"{ciudad}: elige el barrio": "{ciudad}：选择街区",
+"{ciudad}: {n} por conocer": "{ciudad}：{n}人可以认识",
+"¿Dónde buscas?": "你想在哪里找？"
 }
 }

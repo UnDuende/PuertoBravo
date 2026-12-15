@@ -1,0 +1,20 @@
+{
+ "Aquí, donde estás: {ciudad}": "Здесь, где ты сейчас: {ciudad}",
+ "Aquí, en {ciudad}": "Здесь, в {ciudad}",
+ "Ciudad y barrio: {zona}": "Город и район: {zona}",
+ "Gente nueva de cualquier barrio de {ciudad}.": "Новые люди из любого района: {ciudad}.",
+ "Gente nueva de {barrio}, en {ciudad}.": "Новые люди из района {barrio}, {ciudad}.",
+ "La gente nueva que hay ahora mismo en tu localidad.": "Новые люди, которые сейчас есть в твоём населённом пункте.",
+ "La lista muestra a quien aún no conoces en esta zona. Intro cambia de ciudad o de barrio; tus contactos siguen siempre en el móvil.": "Список показывает тех, с кем ты ещё не знаком[|а] в этой местности. Enter меняет город или район; твои контакты всегда остаются в телефоне.",
+ "Mira quién hay por conocer en {ciudad}. Si tiene varios barrios, podrás elegir uno.": "Посмотреть, с кем можно познакомиться: {ciudad}. Если там несколько районов, можно выбрать один.",
+ "Toda la ciudad: {n} por conocer": "Весь город: {n} для знакомства",
+ "{barrio}: {n} por conocer": "{barrio}: {n} для знакомства",
+ "{ciudad}, {barrio}": "{ciudad}, {barrio}",
+ "{ciudad}: elige el barrio": "{ciudad}: выбери район",
+ "{ciudad}: {n} por conocer": "{ciudad}: {n} для знакомства",
+ "¿Dónde buscas?": "Где ищешь?",
+ "En la lista de Vida social del móvil, a quién aún no conoces. Con la de tu localidad, que es lo de serie, sale la gente de la ciudad o el pueblo donde estás, y la primera opción de la lista, Ciudad y barrio, te deja mirar otra localidad o un barrio. Con la de todas las localidades, sale toda la gente por conocer, como antes. Tus contactos, tu pareja y quien vive contigo salen siempre, estés donde estés.": "В списке «Социальная жизнь» в телефоне — те, с кем ты ещё не знаком[|а]. При «из твоего населённого пункта», это по умолчанию, видны люди из города или посёлка, где ты находишься, а первый пункт списка, «Город и район», позволяет посмотреть другое место или район. При «из всех населённых пунктов» видны все, с кем ты ещё не знаком[|а], как раньше. Твои контакты, пара и те, кто живёт с тобой, видны всегда, где бы ты ни был[|а].",
+ "Vida social: gente por conocer": "Социальная жизнь: с кем познакомиться",
+ "la de todas las localidades": "из всех населённых пунктов",
+ "la de tu localidad": "из твоего населённого пункта"
+}

@@ -212,6 +212,7 @@ POR_DEFECTO = {
     "ir_al_bano": "sin_apuros",    # con la vida realista, las ganas de ir al baño: sin_apuros | realista | no (bano.py)
     "muelle_gente": True,          # tu pareja y tus conocidos también publican en El Muelle (1.8.5, foro 979, muelle_gente.py)
     "aspecto_gente": "completo",   # cómo es la gente: completo | breve | no (1.8.8, issue 213, aspecto_gente.py)
+    "social_por_ciudad": "localidad",   # Vida social: gente por conocer de tu localidad | todas (1.8.8, PR 223, menus_adultos.py)
     "persona_esquiva": "dificil",  # la persona que no se deja conquistar: dificil | muy_dificil | normal | no (1.8.5, foro 999 a 1001, esquiva.py)
     "joyas_puestas": "riesgo",     # las joyas que llevas puestas: riesgo | elegancia | adorno (1.8.5, foro 1012, joyas_puestas.py)
     "arsenal_banda": "municion",   # las armas de tu banda: municion | sin_municion | no (1.8.5, foro 1012, arsenal_banda.py)
@@ -874,6 +875,7 @@ OPCIONES = {
     "ritmo_necesidades": ["suave", "muy_suave", "realista"],
     "persona_esquiva": ["dificil", "muy_dificil", "normal", "no"],
     "aspecto_gente": ["completo", "breve", "no"],
+    "social_por_ciudad": ["localidad", "todas"],
     "joyas_puestas": ["riesgo", "elegancia", "adorno"],
     "arsenal_banda": ["municion", "sin_municion", "no"],
     "golpes_en_linea": ["preguntar", "aceptar", "no"],

@@ -2728,6 +2728,7 @@
 "juego/destinos.py"
 ],
 ", en {ciudad}": [
+"juego/menus_adultos.py",
 "juego/reconquista.py",
 "juego/reconquista.py",
 "juego/reconquista.py",
@@ -13201,11 +13202,17 @@
 "Aquí, dando una vuelta. Hay que estirar las piernas.": [
 "juego/respuestas_datos2.py"
 ],
+"Aquí, donde estás: {ciudad}": [
+"juego/menus_adultos.py"
+],
 "Aquí, en el cuarto de la pensión donde escribía su diario, se cierra el libro y se vuelve al presente, a la notaría de Puerto Bravo.": [
 "data/mods/new_calder.json"
 ],
 "Aquí, en otra época, eso no toca.": [
 "juego/mudanza.py"
+],
+"Aquí, en {ciudad}": [
+"juego/menus_adultos.py"
 ],
 "Arar con el tractor": [
 "data/datos/trabajos_mundo.json",
@@ -24322,6 +24329,9 @@
 ],
 "Ciudad del tranvía": [
 "editor/esquema_tren.py"
+],
+"Ciudad y barrio: {zona}": [
+"juego/menus_adultos.py"
 ],
 "Ciudad: {c}": [
 "juego/menus_clasificaciones.py"
@@ -58304,6 +58314,9 @@
 "En la libreta están todos los taxis de la ciudad, y al final una matrícula subrayada dos veces.": [
 "data/mods/noches_de_neon.json"
 ],
+"En la lista de Vida social del móvil, a quién aún no conoces. Con la de tu localidad, que es lo de serie, sale la gente de la ciudad o el pueblo donde estás, y la primera opción de la lista, Ciudad y barrio, te deja mirar otra localidad o un barrio. Con la de todas las localidades, sale toda la gente por conocer, como antes. Tus contactos, tu pareja y quien vive contigo salen siempre, estés donde estés.": [
+"juego/menus_opciones.py"
+],
 "En la lista de desaparecidos está Álvaro, el hijo pequeño de un sargento de tu comisaría. Tus compañeros te miran de otra manera desde que llevas el caso.": [
 "data/datos/marli.json"
 ],
@@ -71329,6 +71342,12 @@
 ],
 "Gente esperando con papeles en la mano.": [
 "juego/sistemas.py"
+],
+"Gente nueva de cualquier barrio de {ciudad}.": [
+"juego/menus_adultos.py"
+],
+"Gente nueva de {barrio}, en {ciudad}.": [
+"juego/menus_adultos.py"
 ],
 "Gente para un golpe grande, como poco": [
 "servidor/opciones.py"
@@ -85514,6 +85533,9 @@
 "juego/calle.py",
 "data/datos/vida.json"
 ],
+"La gente nueva que hay ahora mismo en tu localidad.": [
+"juego/menus_adultos.py"
+],
 "La gente que busca la policía. Vivo se cobra más. F1 en cada uno lee cómo es.": [
 "juego/recompensas.py"
 ],
@@ -86123,6 +86145,9 @@
 ],
 "La lista entera, sistema a sistema: {r}": [
 "juego/menus_contenido.py"
+],
+"La lista muestra a quien aún no conoces en esta zona. Intro cambia de ciudad o de barrio; tus contactos siguen siempre en el móvil.": [
+"juego/menus_adultos.py"
 ],
 "La llama de las velas tiembla cada vez que pasáis cerca. La música se acaba y nadie se levanta a ponerla otra vez.": [
 "data/datos/noches.json"
@@ -110484,6 +110509,9 @@
 ],
 "Mira que te diga, ": [
 "juego/respuestas.py"
+],
+"Mira quién hay por conocer en {ciudad}. Si tiene varios barrios, podrás elegir uno.": [
+"juego/menus_adultos.py"
 ],
 "Mira quién viene a visitar a su amigo el bocazas. Dime una cosa: ¿cuánto vale para ti un chico de Puerto Bravo que no sabe callarse?": [
 "data/mods/new_calder.json"
@@ -162708,6 +162736,9 @@
 "Toda la ciudad lo sabe. Mañana la fundición se llena.": [
 "data/mods/rocaviva.json"
 ],
+"Toda la ciudad: {n} por conocer": [
+"juego/menus_adultos.py"
+],
 "Toda la comisaría os busca. Despista a la policía de Briggs con Chema.": [
 "data/mods/new_calder.json"
 ],
@@ -180306,6 +180337,9 @@
 "Vida social": [
 "juego/menus_adultos.py"
 ],
+"Vida social: gente por conocer": [
+"juego/menus_opciones.py"
+],
 "Vida social: relaciones": [
 "juego/menus_movil.py",
 "juego/menus_movil.py"
@@ -195140,6 +195174,12 @@
 "la de siempre en todas partes": [
 "juego/tragaperras.py"
 ],
+"la de todas las localidades": [
+"juego/menus_opciones.py"
+],
+"la de tu localidad": [
+"juego/menus_opciones.py"
+],
 "la de Álex": [
 "juego/vozgen.py"
 ],
@@ -208032,6 +208072,9 @@
 "{barrio}: {n} por ciento": [
 "juego/orientacion.py"
 ],
+"{barrio}: {n} por conocer": [
+"juego/menus_adultos.py"
+],
 "{base} El asalto a {nombre} sigue: vuelve y échalos, o envía a tu gente desde el móvil, en Territorios, antes de que se acabe el plazo.": [
 "juego/guerra.py"
 ],
@@ -208179,6 +208222,15 @@
 ],
 "{ciudad} tiene de todo: mar, bares y gente rara.": [
 "juego/respuestas_datos1.py"
+],
+"{ciudad}, {barrio}": [
+"juego/menus_adultos.py"
+],
+"{ciudad}: elige el barrio": [
+"juego/menus_adultos.py"
+],
+"{ciudad}: {n} por conocer": [
+"juego/menus_adultos.py"
 ],
 "{cliente} da una vuelta alrededor del {coche}.": [
 "data/datos/vida.json"
@@ -223847,6 +223899,9 @@
 ],
 "¿Disuelves {banda}? Se van {k} de los tuyos, devuelves {b} barrios, te quedas {c} euros de la caja y recuperas {d} de lo invertido": [
 "juego/menus_banda.py"
+],
+"¿Dónde buscas?": [
+"juego/menus_adultos.py"
 ],
 "¿Dónde cayó el meteorito?": [
 "data/datos/museos.json"

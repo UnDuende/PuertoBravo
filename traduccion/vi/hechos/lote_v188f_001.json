@@ -1,0 +1,20 @@
+{
+ "Aquí, donde estás: {ciudad}": "Tại đây, nơi bạn đang ở: {ciudad}",
+ "Aquí, en {ciudad}": "Tại đây, ở {ciudad}",
+ "Ciudad y barrio: {zona}": "Thành phố và khu phố: {zona}",
+ "Gente nueva de cualquier barrio de {ciudad}.": "Người mới ở bất kỳ khu phố nào của {ciudad}.",
+ "Gente nueva de {barrio}, en {ciudad}.": "Người mới ở {barrio}, tại {ciudad}.",
+ "La gente nueva que hay ahora mismo en tu localidad.": "Những người mới đang có mặt ở địa phương của bạn lúc này.",
+ "La lista muestra a quien aún no conoces en esta zona. Intro cambia de ciudad o de barrio; tus contactos siguen siempre en el móvil.": "Danh sách hiển thị những người bạn chưa quen ở khu vực này. Enter để đổi thành phố hoặc khu phố; danh bạ của bạn vẫn luôn ở trong điện thoại.",
+ "Mira quién hay por conocer en {ciudad}. Si tiene varios barrios, podrás elegir uno.": "Xem ở {ciudad} có ai để làm quen. Nếu nơi đó có nhiều khu phố, bạn có thể chọn một.",
+ "Toda la ciudad: {n} por conocer": "Cả thành phố: {n} người để làm quen",
+ "{barrio}: {n} por conocer": "{barrio}: {n} người để làm quen",
+ "{ciudad}, {barrio}": "{ciudad}, {barrio}",
+ "{ciudad}: elige el barrio": "{ciudad}: chọn khu phố",
+ "{ciudad}: {n} por conocer": "{ciudad}: {n} người để làm quen",
+ "¿Dónde buscas?": "Bạn tìm ở đâu?",
+ "En la lista de Vida social del móvil, a quién aún no conoces. Con la de tu localidad, que es lo de serie, sale la gente de la ciudad o el pueblo donde estás, y la primera opción de la lista, Ciudad y barrio, te deja mirar otra localidad o un barrio. Con la de todas las localidades, sale toda la gente por conocer, como antes. Tus contactos, tu pareja y quien vive contigo salen siempre, estés donde estés.": "Trong danh sách Đời sống xã hội của điện thoại, những người bạn chưa quen. Với ở địa phương của bạn, là mặc định, sẽ hiện người ở thành phố hoặc thị trấn nơi bạn đang ở, và tùy chọn đầu tiên của danh sách, Thành phố và khu phố, cho phép xem địa phương khác hoặc một khu phố. Với ở mọi địa phương, sẽ hiện tất cả những người chưa quen, như trước. Danh bạ, người yêu và người sống cùng bạn luôn hiện, dù bạn ở đâu.",
+ "Vida social: gente por conocer": "Đời sống xã hội: người để làm quen",
+ "la de todas las localidades": "ở mọi địa phương",
+ "la de tu localidad": "ở địa phương của bạn"
+}

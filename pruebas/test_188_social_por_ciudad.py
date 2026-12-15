@@ -89,3 +89,15 @@ def test_los_contactos_siguen_en_el_movil_aunque_estes_fuera(robot):
     _ir(p, "sl_bocateria")
     menus_adultos.vida_social(p)
     assert any("Lucía" in t and "en Puerto Bravo" in t for t in _textos(p))
+
+def test_con_la_opcion_todas_sale_toda_la_gente_como_antes(robot):
+    p = robot.nueva_partida()
+    _activar(robot)
+    p.cfg["vida_en_persona"] = False
+    p.cfg["social_por_ciudad"] = "todas"
+    _ir(p, "chiringuito")
+    menus_adultos.vida_social(p)
+    textos = _textos(p)
+    assert not any("Ciudad y barrio" in t for t in textos)
+    assert any("Bocatería Campus" in t for t in textos)              # San Lucero
+    assert any("Gimnasio El Yunque" in t for t in textos)            # Puerto Bravo

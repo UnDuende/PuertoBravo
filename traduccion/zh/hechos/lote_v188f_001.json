@@ -1,0 +1,20 @@
+{
+ "Aquí, donde estás: {ciudad}": "就在这里，你所在的：{ciudad}",
+ "Aquí, en {ciudad}": "就在这里，{ciudad}",
+ "Ciudad y barrio: {zona}": "城市和街区：{zona}",
+ "Gente nueva de cualquier barrio de {ciudad}.": "{ciudad}任一街区的新面孔。",
+ "Gente nueva de {barrio}, en {ciudad}.": "{ciudad}{barrio}的新面孔。",
+ "La gente nueva que hay ahora mismo en tu localidad.": "此刻在你所在地的新面孔。",
+ "La lista muestra a quien aún no conoces en esta zona. Intro cambia de ciudad o de barrio; tus contactos siguen siempre en el móvil.": "列表显示你在这个区域还不认识的人。按回车键切换城市或街区；你的联系人始终留在手机里。",
+ "Mira quién hay por conocer en {ciudad}. Si tiene varios barrios, podrás elegir uno.": "看看{ciudad}有谁可以认识。如果那里有多个街区，你可以选一个。",
+ "Toda la ciudad: {n} por conocer": "整座城市：{n}人可以认识",
+ "{barrio}: {n} por conocer": "{barrio}：{n}人可以认识",
+ "{ciudad}, {barrio}": "{ciudad}，{barrio}",
+ "{ciudad}: elige el barrio": "{ciudad}：选择街区",
+ "{ciudad}: {n} por conocer": "{ciudad}：{n}人可以认识",
+ "¿Dónde buscas?": "你想在哪里找？",
+ "En la lista de Vida social del móvil, a quién aún no conoces. Con la de tu localidad, que es lo de serie, sale la gente de la ciudad o el pueblo donde estás, y la primera opción de la lista, Ciudad y barrio, te deja mirar otra localidad o un barrio. Con la de todas las localidades, sale toda la gente por conocer, como antes. Tus contactos, tu pareja y quien vive contigo salen siempre, estés donde estés.": "手机“社交生活”列表里你还不认识的人。选“你所在地的”（默认）时，只显示你所在城市或城镇的人，列表的第一个选项“城市和街区”可以让你看看别的地方或某个街区。选“所有地方的”时，和以前一样显示所有还不认识的人。你的联系人、伴侣和与你同住的人无论你在哪里都会显示。",
+ "Vida social: gente por conocer": "社交生活：可以认识的人",
+ "la de todas las localidades": "所有地方的",
+ "la de tu localidad": "你所在地的"
+}

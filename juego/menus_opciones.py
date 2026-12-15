@@ -1374,6 +1374,12 @@ def opciones(app, abrir=True, construir=False):
                        "problemas y menos mal camino; con agitada, más, y cambia más deprisa; con no, solo se habla con él o con ella, como antes."),
                     depende=D("tener_hijos")),
             *aspecto_gente.opciones(lista_p),                     # cómo es la gente (issue 213)
+            lista_p("social_por_ciudad", tr("Vida social: gente por conocer"),
+                    {"localidad": tr("la de tu localidad"), "todas": tr("la de todas las localidades")},
+                    tr("En la lista de Vida social del móvil, a quién aún no conoces. Con la de tu localidad, que es lo de serie, sale la gente "
+                       "de la ciudad o el pueblo donde estás, y la primera opción de la lista, Ciudad y barrio, te deja mirar otra localidad o un "
+                       "barrio. Con la de todas las localidades, sale toda la gente por conocer, como antes. Tus contactos, tu pareja y quien vive "
+                       "contigo salen siempre, estés donde estés.")),   # PR 223
             si_no("red_social_movil", tr("La red social y la aplicación de citas del móvil"),
                   tr("Con sí, que es lo de serie, en el móvil está El Muelle, la red social de la ciudad: cotilleos, pistas de lo que pasa de verdad y lo que se dice de lo que has hecho; "
                      "publicas, ganas seguidores, fama o prestigio, y presumir de un delito lo lee también la policía. Y Brava Cita, para conocer gente: perfiles, coincidencias, "

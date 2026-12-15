@@ -1,0 +1,20 @@
+{
+ "Aquí, donde estás: {ciudad}": "Here, where you are: {ciudad}",
+ "Aquí, en {ciudad}": "Here, in {ciudad}",
+ "Ciudad y barrio: {zona}": "City and neighborhood: {zona}",
+ "Gente nueva de cualquier barrio de {ciudad}.": "New people from any neighborhood of {ciudad}.",
+ "Gente nueva de {barrio}, en {ciudad}.": "New people from {barrio}, in {ciudad}.",
+ "La gente nueva que hay ahora mismo en tu localidad.": "The new people who are in your town right now.",
+ "La lista muestra a quien aún no conoces en esta zona. Intro cambia de ciudad o de barrio; tus contactos siguen siempre en el móvil.": "The list shows the people you haven't met yet in this area. Enter changes the city or the neighborhood; your contacts always stay on the phone.",
+ "Mira quién hay por conocer en {ciudad}. Si tiene varios barrios, podrás elegir uno.": "See who there is to meet in {ciudad}. If it has several neighborhoods, you can choose one.",
+ "Toda la ciudad: {n} por conocer": "The whole city: {n} to meet",
+ "{barrio}: {n} por conocer": "{barrio}: {n} to meet",
+ "{ciudad}, {barrio}": "{ciudad}, {barrio}",
+ "{ciudad}: elige el barrio": "{ciudad}: choose the neighborhood",
+ "{ciudad}: {n} por conocer": "{ciudad}: {n} to meet",
+ "¿Dónde buscas?": "Where are you looking?",
+ "En la lista de Vida social del móvil, a quién aún no conoces. Con la de tu localidad, que es lo de serie, sale la gente de la ciudad o el pueblo donde estás, y la primera opción de la lista, Ciudad y barrio, te deja mirar otra localidad o un barrio. Con la de todas las localidades, sale toda la gente por conocer, como antes. Tus contactos, tu pareja y quien vive contigo salen siempre, estés donde estés.": "In the phone's Social life list, the people you haven't met yet. With the ones in your town, the default, it shows the people from the city or town where you are, and the first option in the list, City and neighborhood, lets you look at another town or a neighborhood. With the ones in every town, it shows everyone you haven't met, as before. Your contacts, your partner and whoever lives with you always show, wherever you are.",
+ "Vida social: gente por conocer": "Social life: people to meet",
+ "la de todas las localidades": "the ones in every town",
+ "la de tu localidad": "the ones in your town"
+}

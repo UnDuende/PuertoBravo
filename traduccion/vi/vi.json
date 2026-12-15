@@ -68473,6 +68473,24 @@
 "Tú lo llevas: entras, acabas con los guardias, coges la caja y te llevas a todos en la huida. Cada jugador de tu grupo o banda tiene su papel y oye las fases por la radio. Se propone a todos y cada jugador dice si se apunta. El botín lo valora el servidor y lo reparte a partes iguales, también a quien se caiga por el camino; si os cogen, si caéis o si se pierde la caja, no hay botín y la búsqueda os cae a todos.": "Bạn dẫn đầu: bạn vào, hạ bọn bảo vệ, lấy két tiền và đưa mọi người cùng tẩu thoát. Mỗi người chơi trong nhóm hoặc băng của bạn có vai trò riêng và nghe các giai đoạn qua bộ đàm. Lời đề nghị gửi đến mọi người và từng người chơi cho biết có tham gia không. Máy chủ định giá chiến lợi phẩm và chia đều, kể cả cho người gục giữa đường; nếu các bạn bị bắt, bị hạ hoặc mất két tiền, sẽ không có chiến lợi phẩm và mức truy nã đổ lên tất cả các bạn.",
 "Vuelves y te enteras de que el traslado de {n} era mientras no estabas. El furgón sale mañana de {comisaria}; aún llegas a tiempo.": "Bạn quay lại và biết rằng ngày chuyển {n} đi rơi vào lúc bạn vắng mặt. Xe tù sẽ rời {comisaria} vào ngày mai; bạn vẫn còn kịp.",
 "te apuntas siempre con los jugadores en línea de tu grupo o banda": "luôn tham gia với những người chơi trực tuyến trong nhóm hoặc băng của bạn",
-"{nombre}. Hoy hay huelga de transporte: no sale ningún autobús.": "{nombre}. Hôm nay có đình công giao thông: không có chuyến xe buýt nào chạy."
+"{nombre}. Hoy hay huelga de transporte: no sale ningún autobús.": "{nombre}. Hôm nay có đình công giao thông: không có chuyến xe buýt nào chạy.",
+"Aquí, donde estás: {ciudad}": "Tại đây, nơi bạn đang ở: {ciudad}",
+"Aquí, en {ciudad}": "Tại đây, ở {ciudad}",
+"Ciudad y barrio: {zona}": "Thành phố và khu phố: {zona}",
+"En la lista de Vida social del móvil, a quién aún no conoces. Con la de tu localidad, que es lo de serie, sale la gente de la ciudad o el pueblo donde estás, y la primera opción de la lista, Ciudad y barrio, te deja mirar otra localidad o un barrio. Con la de todas las localidades, sale toda la gente por conocer, como antes. Tus contactos, tu pareja y quien vive contigo salen siempre, estés donde estés.": "Trong danh sách Đời sống xã hội của điện thoại, những người bạn chưa quen. Với ở địa phương của bạn, là mặc định, sẽ hiện người ở thành phố hoặc thị trấn nơi bạn đang ở, và tùy chọn đầu tiên của danh sách, Thành phố và khu phố, cho phép xem địa phương khác hoặc một khu phố. Với ở mọi địa phương, sẽ hiện tất cả những người chưa quen, như trước. Danh bạ, người yêu và người sống cùng bạn luôn hiện, dù bạn ở đâu.",
+"Gente nueva de cualquier barrio de {ciudad}.": "Người mới ở bất kỳ khu phố nào của {ciudad}.",
+"Gente nueva de {barrio}, en {ciudad}.": "Người mới ở {barrio}, tại {ciudad}.",
+"La gente nueva que hay ahora mismo en tu localidad.": "Những người mới đang có mặt ở địa phương của bạn lúc này.",
+"La lista muestra a quien aún no conoces en esta zona. Intro cambia de ciudad o de barrio; tus contactos siguen siempre en el móvil.": "Danh sách hiển thị những người bạn chưa quen ở khu vực này. Enter để đổi thành phố hoặc khu phố; danh bạ của bạn vẫn luôn ở trong điện thoại.",
+"Mira quién hay por conocer en {ciudad}. Si tiene varios barrios, podrás elegir uno.": "Xem ở {ciudad} có ai để làm quen. Nếu nơi đó có nhiều khu phố, bạn có thể chọn một.",
+"Toda la ciudad: {n} por conocer": "Cả thành phố: {n} người để làm quen",
+"Vida social: gente por conocer": "Đời sống xã hội: người để làm quen",
+"la de todas las localidades": "ở mọi địa phương",
+"la de tu localidad": "ở địa phương của bạn",
+"{barrio}: {n} por conocer": "{barrio}: {n} người để làm quen",
+"{ciudad}, {barrio}": "{ciudad}, {barrio}",
+"{ciudad}: elige el barrio": "{ciudad}: chọn khu phố",
+"{ciudad}: {n} por conocer": "{ciudad}: {n} người để làm quen",
+"¿Dónde buscas?": "Bạn tìm ở đâu?"
 }
 }

@@ -549,6 +549,7 @@ def vida_social(p, directo=None):
 
     m_social = None
     filtro = {"mapa": p.mundo.id, "barrio": None}
+    por_ciudad = p.cfg["social_por_ciudad"] != "todas"   # opción en Opciones (PR 223)
 
     def zona_de(pers):
         """El lugar de la persona, su localidad y su barrio, o None si el lugar ya no existe."""
@@ -635,8 +636,9 @@ def vida_social(p, directo=None):
         lista = []
         ocultas = 0
         m_actual = p.mapas.get(filtro["mapa"]) or p.mundo
-        lista.append(Opcion(lambda: tr("Ciudad y barrio: {zona}").format(zona=zona_txt(m_actual, filtro["barrio"])), elegir_zona,
-                            ayuda=tr("La lista muestra a quien aún no conoces en esta zona. Intro cambia de ciudad o de barrio; tus contactos siguen siempre en el móvil.")))
+        if por_ciudad:
+            lista.append(Opcion(lambda: tr("Ciudad y barrio: {zona}").format(zona=zona_txt(m_actual, filtro["barrio"])), elegir_zona,
+                                ayuda=tr("La lista muestra a quien aún no conoces en esta zona. Intro cambia de ciudad o de barrio; tus contactos siguen siempre en el móvil.")))
         for pers in p.dato_adulto("personas"):
             z = zona_de(pers)
             if z is None:
@@ -650,7 +652,7 @@ def vida_social(p, directo=None):
                 continue
             if not encuentros.sale_en_vida_social(p, pers["id"]):      # con En Vida social, solo quien me atrae, tampoco a quien ya conoces
                 continue
-            if r is None and (m.id != filtro["mapa"] or (filtro["barrio"] and filtro["barrio"] != barrio_id)):
+            if r is None and por_ciudad and (m.id != filtro["mapa"] or (filtro["barrio"] and filtro["barrio"] != barrio_id)):
                 continue
             if r is None:
                 if aqui is not None and aqui.id == pers["lugar"]:
@@ -661,7 +663,7 @@ def vida_social(p, directo=None):
                                         ayuda=tr("Abre lo que sabes de esa persona. Para conoceros, ve a ese lugar y preséntate desde este menú.")))
             else:
                 marca = tr(", tu pareja") if j.pareja == pers["id"] else tr(", ex") if r["estado"] == "ex" else ""
-                sitio = tr(", en {ciudad}").format(ciudad=m.nombre) if m.id != filtro["mapa"] else ""
+                sitio = tr(", en {ciudad}").format(ciudad=m.nombre) if m.id != p.mundo.id else ""
                 lista.append(Opcion(f"{pers['nombre']}{marca}: {p.afinidad_txt(r)}{sitio}", (lambda pers=pers: ficha(pers)),
                                     ayuda=tr("Abre su ficha: cómo va lo vuestro y lo que podéis hacer, en persona o por teléfono.")))
                 plan = encuentros.invitacion_valida(p, r)       # te ha invitado a salir y no has contestado (1.7.7)
