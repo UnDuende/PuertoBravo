@@ -24,6 +24,7 @@ from . import vida_honrada      # la Oficina de Empleo, las licitaciones, lo que
 from . import vida_civica, estilos, gestion_locales, casino_juegos, naturaleza, casa_encargo, coaliciones, asociacion_bandas      # los rescates graves, los juicios orales y el informante del periódico; los estilos de juego
 from . import adicciones_pareja, conocidos_mas, padrinos, pareja_complice      # las relaciones que se tuercen o se estrechan (foro)
 from . import aspecto_gente      # cómo es la gente (issue 213)
+from . import vehiculos_calle    # el atropello con escena (PR 226)
 from . import radio_propia, taxi_alquilado, voz_canales      # Mi música como emisora y las noticias a pie; el taxi alquilado; la radio de la policía y el GPS con su voz
 from .config import OPCIONES
 from .menus import Menu, Opcion
@@ -866,6 +867,7 @@ def opciones(app, abrir=True, construir=False):
                   "una moto o una bicicleta te dejan malherido. Puedes quedarte con una pierna rota, que te hace cojear y no te deja correr, un brazo roto, que te hace apuntar peor, "
                   "costillas rotas o una herida que sangra hasta que la taponas con un botiquín. Todo se cura solo con los días, o en un hospital pagando. La tecla V dice lo que tienes. "
                   "Con no, un atropello solo quita algo de salud, como antes. Los números, las clases de vehículo y las lesiones están en los datos y en el editor de mods.")),
+            *vehiculos_calle.opciones(si_no),                     # el atropello con escena (PR 226)
             si_no("coches_obstaculo", tr("A pie, los vehículos parados no se atraviesan"),
                   tr("Con sí, que es lo de serie, un coche aparcado o parado es un obstáculo, como una pared: si andas contra él suena el golpe contra la chapa y no pasas; rodéalo. "
                   "Antes de llegar suena un aviso corto desde el coche, y el escáner, con W, A, S y D, también lo avisa. Los que circulan te atropellan, como siempre. Caminando solo, con la U, el personaje los rodea por su cuenta. "

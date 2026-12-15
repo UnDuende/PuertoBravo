@@ -118,3 +118,10 @@ def test_el_atropellado_no_se_vuelve_a_golpear_en_el_mismo_empujon(robot, monkey
     v.vel = 7.0
     p._choques_jugador(v)
     assert q.salud == salud                                     # el atropello tiene un margen de 0,8 s
+
+def test_con_la_opcion_en_no_el_atropello_es_el_de_antes(robot, monkeypatch):
+    p = _partida(robot, atropello_escena="no")
+    v, q, x, y = _atropellar(robot, monkeypatch, p, "sedan", 16.0)
+    assert q.muerto and not getattr(q, "queda", False)            # sin escena: el cuerpo no se queda
+    assert not getattr(q, "atrop_suelo", 0.0)
+    assert "cae tendido" not in robot.dicho() and "queda inmóvil" not in robot.dicho()

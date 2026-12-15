@@ -237,6 +237,14 @@ def margen_x(cfg):
     return max(1.0, AJ(claves[0])), max(1.0, AJ(claves[1]))
 
 
+def opciones(si_no):
+    """La opción del atropello con escena, junto a los atropellos realistas (menus_opciones.py, PR 226)."""
+    return [si_no("atropello_escena", tr("Cuando atropellas a alguien, queda la escena"),
+                  tr("Con sí, que es lo de serie, el golpe depende del peso de tu vehículo y lanza a la persona unos metros. Si muere, su cuerpo se queda en la calle "
+                     "un rato y sale en lo que hay alrededor como cadáver; si sobrevive, se queda en el suelo gimiendo, herido, hasta que se levanta y huye. Lo que llevaba "
+                     "encima, como la cartera o algo de valor, cae al suelo junto a él. Con no, un atropello solo quita salud y la persona desaparece pronto, como antes."))]
+
+
 class VehiculosCalle:
     """Mixin de Partida."""
 
