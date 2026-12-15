@@ -39,7 +39,11 @@
     {"id": "chaleco", "nombre": "Chaleco antibalas", "precio": 350, "desc": "Cien puntos de blindaje que absorben los daños antes que tu salud."},
     {"id": "casco_moto", "nombre": "Casco de moto", "precio": 120, "desc": "Un casco integral. Te lo pones solo al subir a una moto, una bici, un quad o un scooter, y te lo quitas al bajar. Si te caes, el golpe hace mucho menos daño y es más difícil romperte algo. Se vende en las tiendas de motos."},
     {"id": "escaner", "nombre": "Escáner de frecuencias de la policía", "precio": 450, "desc": "Una radio de bolsillo que coge la frecuencia de la policía. Cuando te buscan, oyes lo que dicen de ti: tu vehículo y su color o tu ropa, hacia dónde vas y por qué calle, los controles, los pinchos, los refuerzos y cuando te pierden. Funciona solo, a pie y en cualquier vehículo; se quita en Opciones, La calle."},
-    {"id": "guantes", "nombre": "Guantes de trabajo", "precio": 15, "desc": "Unos guantes finos de nitrilo, de los de obra. Con ellos puestos no dejas huellas en lo que tocas: se llevan solos mientras los tengas. A veces se rompen en un golpe y hay que comprar otros. Se venden en la ferretería."}
+    {"id": "guantes", "nombre": "Guantes de trabajo", "precio": 15, "desc": "Unos guantes finos de nitrilo, de los de obra. Con ellos puestos no dejas huellas en lo que tocas: se llevan solos mientras los tengas. A veces se rompen en un golpe y hay que comprar otros. Se venden en la ferretería."},
+    {"id": "guitarra", "nombre": "Guitarra española", "precio": 180, "desc": "Una guitarra de madera, con su funda. Hace falta para la afición de tocar la guitarra, en Tus aficiones del móvil. No se gasta."},
+    {"id": "camara_fotos", "nombre": "Cámara de fotos", "precio": 260, "desc": "Una cámara réflex de segunda mano, con su correa. Hace falta para la afición de la fotografía, en Tus aficiones del móvil. No se gasta."},
+    {"id": "pinturas", "nombre": "Pinturas y un lienzo", "precio": 18, "desc": "Unos tubos de óleo, un par de pinceles y un lienzo en blanco. Para la afición de pintar, en Tus aficiones del móvil: se gasta uno en cada rato."},
+    {"id": "semillas", "nombre": "Semillas y abono", "precio": 9, "desc": "Un sobre de semillas de temporada y una bolsa de abono. Para la afición de la jardinería, en Tus aficiones del móvil: se gasta uno en cada rato."}
   ],
   "comidas": [
     {"nombre": "Bocadillo", "precio": 8, "salud": 20},

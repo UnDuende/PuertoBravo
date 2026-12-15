@@ -11999,5 +11999,163 @@
         "sedentario": 0.3
       }
     }
+  ],
+  "instituto": [
+    {
+      "id": "general",
+      "manana_desde": 7,
+      "entrada": 9,
+      "recoger_desde": 14,
+      "salida": 15,
+      "despertar_minutos": 20,
+      "despertar_cuidado": 12,
+      "despertar_carino": 2,
+      "va_cuidado": 8,
+      "va_solo_pct": 85,
+      "novillos_cuidado": 6,
+      "novillos_carino": 2,
+      "estudios_va": 0.6,
+      "estudios_novillos": 2,
+      "valores_novillos": 0.5,
+      "recoger_minutos": 30,
+      "recoger_carino": 4,
+      "notas_dia": 4,
+      "notas_buenas": 7,
+      "notas_aprobado": 5,
+      "notas_carino": 3,
+      "notas_animo": 3,
+      "notas_azar": 1,
+      "permiso_desde": 17,
+      "permiso_hasta": 21,
+      "permiso_pct": 35,
+      "permiso_finde_pct": 70,
+      "vuelta_min": 21,
+      "vuelta_max": 23,
+      "si_carino": 4,
+      "si_confianza": 2,
+      "pronto_carino": 1,
+      "recoge_carino": 3,
+      "no_carino": 5,
+      "no_confianza": 2,
+      "tarde_pct": 20,
+      "tarde_cuidado": 6,
+      "tarde_carino": 2,
+      "rebelde_pct": 25,
+      "escapa_cuidado": 10,
+      "escapa_carino": 6,
+      "escapa_confianza": 4,
+      "escapa_valores": 2,
+      "olvido_carino": 6,
+      "vuelta_cuidado": 3,
+      "rebeldes_veces": 2,
+      "tranquilos_veces": 0.5,
+      "frases_aviso_manana": [
+        "Son las {hora}: {n} tiene instituto. Despiértal{lo} desde su menú, en casa, o tendrá que ir sol{o}... si le apetece."
+      ],
+      "frases_despertar": [
+        "Llamas tres veces a la puerta de {n}. Sale despeinad{o}, desayuna de pie y se va al instituto con la mochila a medio cerrar.",
+        "Subes la persiana del cuarto de {n}. Un gruñido, cinco minutos más y, al final, sale corriendo hacia el instituto."
+      ],
+      "frases_va_solo": [
+        "{n} se ha ido sol{o} al instituto."
+      ],
+      "frases_novillos": [
+        "Del instituto llaman: {n} no ha ido hoy a clase."
+      ],
+      "frases_vuelve": [
+        "{n} vuelve del instituto, deja la mochila en la entrada y se encierra en su cuarto."
+      ],
+      "frases_recoger": [
+        "Esperas a {n} en la puerta del instituto. Delante de sus amigos hace como que no te conoce, pero por el camino te lo cuenta todo."
+      ],
+      "frases_notas_buenas": [
+        "Llegan las notas de {n}: un {nota}, {nombre}. Te las enseña sin decir nada, pero se le nota orgullos{o}."
+      ],
+      "frases_notas_aprobado": [
+        "Llegan las notas de {n}: un {nota}, {nombre}. Aprueba, sin más."
+      ],
+      "frases_notas_malas": [
+        "Llegan las notas de {n}: un {nota}, {nombre}. Te las da mirando al suelo. Ayudarle con los deberes y que no falte a clase se notará."
+      ],
+      "notas_nombres": [
+        "0=muy deficiente",
+        "3=insuficiente",
+        "5=suficiente",
+        "6=bien",
+        "7=notable",
+        "9=sobresaliente"
+      ],
+      "frases_pide": [
+        "{n} asoma la cabeza: «¿Puedo salir esta noche con mis amigos? Vuelvo a las {hora}, de verdad».",
+        "{n} se te acerca con su mejor cara: «Han quedado todos. ¿Me dejas salir? A las {hora} estoy en casa»."
+      ],
+      "frases_pide_movil": [
+        "{n} te escribe al móvil: «¿Puedo salir esta noche con mis amigos? Vuelvo a las {hora}»."
+      ],
+      "frases_si": [
+        "«¡Gracias!». {n} sale por la puerta antes de que te lo pienses mejor."
+      ],
+      "frases_pronto": [
+        "{n} protesta por la hora, pero acepta: «Vale, a las {hora}»."
+      ],
+      "frases_recoge": [
+        "{n} pone los ojos en blanco: «¿Tienes que venir tú?». Pero acepta: le recoges a las {hora}."
+      ],
+      "frases_no": [
+        "{n} se encierra en su cuarto dando un portazo.",
+        "«¡Nunca me dejas hacer nada!». {n} se va a su cuarto y pone la música muy alta."
+      ],
+      "frases_escapa": [
+        "Vas a su cuarto y está vacío, con la ventana abierta: {n} se ha ido igualmente."
+      ],
+      "frases_vuelve_hora": [
+        "Se abre la puerta a las {hora} en punto: {n} vuelve a casa, cansad{o} y content{o}."
+      ],
+      "frases_vuelve_tarde": [
+        "{n} llega a las {hora}, una hora tarde y con el móvil sin batería. Ni una disculpa."
+      ],
+      "frases_vuelve_escapada": [
+        "A las {hora} oyes la ventana: {n} vuelve a escondidas. Habrá que hablar."
+      ],
+      "frases_recordar_recoge": [
+        "Son las {hora}: tienes que ir a recoger a {n}. Desde su menú, estés donde estés."
+      ],
+      "frases_recogido": [
+        "Recoges a {n} donde quedasteis. Se despide de sus amigos y, de vuelta, te cuenta más de lo que esperabas."
+      ],
+      "frases_recoge_olvido": [
+        "{n} te ha esperado y al final vuelve sol{o} y enfadad{o}: nadie fue a recogerl{lo}."
+      ]
+    }
+  ],
+  "aficiones_material": [
+    {
+      "id": "guitarra",
+      "aficion": "guitarra",
+      "objeto": "guitarra",
+      "gasta": false,
+      "sonido": "flamenco_palmas"
+    },
+    {
+      "id": "fotografia",
+      "aficion": "fotografía",
+      "objeto": "camara_fotos",
+      "gasta": false,
+      "sonido": "camara_foto"
+    },
+    {
+      "id": "pintura",
+      "aficion": "pintura",
+      "objeto": "pinturas",
+      "gasta": true,
+      "sonido": ""
+    },
+    {
+      "id": "jardineria",
+      "aficion": "jardinería",
+      "objeto": "semillas",
+      "gasta": true,
+      "sonido": ""
+    }
   ]
 }

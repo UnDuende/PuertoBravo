@@ -204,6 +204,8 @@
     {"id": "alquiler_lancha", "nombre": "Alquilar una lancha en un embarcadero", "precio": 60},
     {"id": "alquiler_taxi", "nombre": "Alquilar un taxi para trabajar de taxista", "precio": 40},
     {"id": "fianza_taxi", "nombre": "Fianza del taxi alquilado con sus llaves: te la devuelven al devolverlo en una parada", "precio": 60},
+    {"id": "alquiler_grua", "nombre": "Alquilar una grúa con sus llaves en un negocio de grúas", "precio": 60},
+    {"id": "fianza_grua", "nombre": "Fianza de la grúa alquilada con sus llaves: te la devuelven al devolverla en un negocio de grúas", "precio": 150},
     {"id": "taxi_base", "nombre": "Viaje en taxi: bajada de bandera, a la que se suma la distancia", "precio": 10},
     {"id": "hotel_noche", "nombre": "Noche de hotel, si el hotel no dice su precio", "precio": 70},
     {"id": "cura_punto", "nombre": "Hospital: cada punto de salud que te curan", "precio": 2},

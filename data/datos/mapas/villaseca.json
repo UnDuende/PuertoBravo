@@ -15,7 +15,7 @@
     {"id": "vs_salida_este", "nombre": "Salida este, carretera de San Lucero", "tipo": "salida", "bloque": [2, 1], "lado": "E", "pos": 36, "a_mapa": "san_lucero", "a_lugar": "sl_salida_sur", "km": 35, "horas": 0.8, "desc": "La carretera del interior hasta San Lucero."},
     {"id": "vs_estacion", "cajero": true, "nombre": "Parada del autobús de Villaseca", "tipo": "estacion", "bloque": [0, 0], "lado": "N", "pos": 36, "precio": 15, "desc": "Una marquesina y un banco. El autobús pasa cuando pasa."},
     {"id": "vs_bar", "nombre": "Bar El Cazador", "tipo": "taberna", "carta": "bar", "bloque": [0, 1], "lado": "E", "pos": 36, "desc": "El único bar del pueblo. Aquí se sabe todo antes de que ocurra."},
-    {"id": "vs_tienda", "nombre": "Colmado Anselma", "tipo": "tienda", "vende": ["botiquin", "pienso"], "bloque": [1, 0], "lado": "N", "pos": 36, "desc": "Pan, chorizo, pilas y cotilleos."},
+    {"id": "vs_tienda", "nombre": "Colmado Anselma", "tipo": "tienda", "vende": ["botiquin", "pienso", "semillas"], "bloque": [1, 0], "lado": "N", "pos": 36, "desc": "Pan, chorizo, pilas y cotilleos."},
     {"id": "vs_iglesia", "nombre": "Iglesia de San Isidro", "tipo": "monumento", "bloque": [1, 2], "lado": "S", "pos": 36, "sonido": "lugar_iglesia", "desc": "La iglesia del pueblo, con un nido de cigüeñas en el campanario."},
     {"id": "vs_fuente", "fuente": true, "nombre": "Fuente de la plaza de Villaseca", "tipo": "monumento", "bloque": [1, 1], "xy": [36, 36], "sonido": "lugar_fuente", "desc": ""},
     {"id": "vs_cooperativa", "nombre": "Cooperativa agrícola", "tipo": "monumento", "bloque": [0, 1], "lado": "N", "pos": 36, "vehiculo": "tractor", "desc": "La cooperativa del pueblo. La preside el tío Anselmo, que no se fía de nadie de la capital."},

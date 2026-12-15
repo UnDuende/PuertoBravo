@@ -484,7 +484,9 @@ def motivo_salida(p, h):
     hora = p.reloj / 60.0
     if not AJ("salida_desde") <= hora < AJ("salida_hasta"):
         return tr("ahora no es hora: se sale de {a} a {b}").format(a=AJ.entero("salida_desde"), b=AJ.entero("salida_hasta"))
-    if _etapa(p, h) in ("nino", "adolescente") and dia_semana(p) < 5 and hora < AJ("salida_lectivo_desde"):
+    if _etapa(p, h) == "adolescente":
+        return p.sis.instituto.motivo_salida(h)                 # en el instituto o con sus amigos; sin instituto, nada (instituto.py)
+    if _etapa(p, h) == "nino" and dia_semana(p) < 5 and hora < AJ("salida_lectivo_desde"):
         return tr("entre semana tiene clase: después de las {h}").format(h=AJ.entero("salida_lectivo_desde"))
     return ""
 

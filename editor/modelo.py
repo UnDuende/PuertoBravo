@@ -286,7 +286,7 @@ class Catalogo:
         if ref == "habilidad":
             return [("conduccion", tr("Conducción")), ("punteria", tr("Puntería")), ("resistencia", tr("Resistencia")), ("pesca", tr("Pesca"))]
         if ref == "vendible":                                    # lo que una tienda puede vender además de comida
-            out = {o["id"]: str(o.get("nombre", o["id"])) for o in b.get("objetos", []) if o.get("id") in ("botiquin", "ganzua", "walkman", "pienso")}
+            out = {o["id"]: str(o.get("nombre", o["id"])) for o in list(b.get("objetos", [])) + list(sec.get("objetos", [])) if o.get("id") and o.get("id") != "chaleco"}
             for a in list(b.get("armas", [])) + list(sec.get("armas", [])):
                 if a.get("id") and a.get("donde") == "tienda":
                     out[a["id"]] = str(a.get("nombre", a["id"]))
