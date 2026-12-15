@@ -239,7 +239,15 @@
    "trafico": 1,
    "peatones": 2,
    "aparcados": true,
-   "sin_sucesos": true,
+   "sucesos": [
+    "vaca_suelta",
+    "oveja_perdida",
+    "gallinas_sueltas",
+    "caballo_suelto",
+    "cerdo_escapado",
+    "tractor_atascado",
+    "fuego_rastrojo"
+   ],
    "transporte": false,
    "nombre_objeto": "Herradura de la suerte",
    "casetes": [

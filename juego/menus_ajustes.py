@@ -3,7 +3,7 @@
 Sale de juego/menus_juego.py (issue 102, 1.8.5). menus_juego lo vuelve a importar: todo se llama como antes."""
 from .i18n import tr
 import os
-from . import ayuda, i18n, packs, rutas
+from . import ayuda, i18n, packs, rutas, sucesos_entorno
 from .menus import Menu, Opcion
 from . import ayuda_teclas as _ayuda_teclas
 
@@ -460,6 +460,7 @@ def menu_sucesos(app):
         ayuda_ = str(s.get("ayuda") or "") or (tr("Con enemigos: hay que pelear.") if s.get("violento") else tr("Sin enemigos."))
         if s.get("mapas"):
             ayuda_ += " " + tr("Solo sale en algunas localidades.")
+        ayuda_ += " " + sucesos_entorno.ayuda_suceso(s)      # dónde sale, y si vale en un servidor
         return Opcion(lambda: f"{s.get('nombre', s['id'])}: {tr('no') if s['id'] in cfg['sucesos_apagados'] else tr('sí')}", ajuste=aj, ayuda=ayuda_)
     ops = [opcion(s) for s in sucesos] or [Opcion(tr("No hay sucesos callejeros en los datos."))]
     m = Menu(app, tr("Qué sucesos callejeros salen"), ops + [Opcion(tr("Volver"), lambda: app.cerrar(m), ayuda=tr("Vuelve al menú de opciones. También sirve Escape."))],

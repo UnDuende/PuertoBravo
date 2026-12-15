@@ -965,7 +965,8 @@ def test_las_opciones_estan_en_el_menu_con_su_ayuda(robot):
              "ventaja_mision": True,                                     # y la ventaja al volver a una misión tras la detención (aviso en GitHub)
              "proteccion_ayuda": True, "proteccion_prensa": True,        # y los vecinos según lo que cobras de protección (foro)
              "contrabando_trailer": True, "retenes": "normal", "contrabando_avion": True, "trastiendas": True, "banda_confianza": True,   # y el contrabando pesado (foro 1202)
-             "infiltrado_comisaria": "normal", "abogado_banda": "normal", "tratos_casino": "normal", "golpes_policia": True}      # y los tratos sucios (foro 1202)
+             "infiltrado_comisaria": "normal", "abogado_banda": "normal", "tratos_casino": "normal", "golpes_policia": True,      # y los tratos sucios (foro 1202)
+             "sucesos_entorno": True, "sucesos_campo": "normales", "sucesos_mar": "normales"}      # y cada suceso en su sitio, el campo y el mar (foro 1293)
     for k, v in serie.items():
         assert config.POR_DEFECTO[k] == v, k
     menus_juego.opciones(robot.app)

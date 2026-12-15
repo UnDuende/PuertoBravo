@@ -289,7 +289,7 @@ FOTO = ("dificultad", "velocidad_juego", "tiempo_extra", "reflejos_solos", "punt
         "plantilla_oficina", "licitaciones", "charla_pasajeros", "puesto_mercado",
         "rescates_graves", "rescates_reconocen", "juicios_orales", "juicios_revision", "informante_prensa", "informante_calle", "estilos_juego", "estilos_intensidad",
         "adicciones_pareja", "pareja_complice", "conocidos_mas", "padrinos",
-        "naturaleza", "naturaleza_sonidos", "naturaleza_avistamientos", "casas_encargo",
+        "naturaleza", "naturaleza_sonidos", "naturaleza_avistamientos", "casas_encargo", "sucesos_entorno", "sucesos_campo", "sucesos_mar",
         "prestigio_tope", "prestigio_olvido", "cronicas_origen",
         "consecuencias", "impuestos_facturas", "antecedentes", "justicia_carcel", "horarios", "cuerpo_cambia", "aspecto_personal",
         "varios_protagonistas", "pareja_familiar", "noche_casa_pareja", "vida_en_persona", "citas_interactivas", "separacion_divorcio", "contrato_boda", "juicio_divorcio", "mudanza_pareja", "mudanza_normas", "mudanza_gastos", "red_social_movil",

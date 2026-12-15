@@ -1655,7 +1655,7 @@ class Honrado:
 
     # ------------------------------------------------------------------ hacer el bien (y las tentaciones)
     def hon_buenas(self):
-        return [b for b in self.datos.get("buenas_acciones", []) if isinstance(b, dict) and b.get("opciones")]
+        return [b for b in self.datos.get("buenas_acciones", []) if isinstance(b, dict) and b.get("opciones") and self.sis.sucesos_entorno.vale_buena(b)]      # solo en sus entornos
 
     def _hon_buena_toca(self):
         """¿Toca cruzarse con algo? A pie, en la calle, sin nada entre manos, y solo de tarde en tarde."""

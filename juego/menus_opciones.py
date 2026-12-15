@@ -21,7 +21,7 @@ from . import opciones_propias      # las opciones de juego propias de cada part
 from . import suenos_noche, tiempo_real, voluntad      # los sueños al dormir, el tiempo real y las sustancias que quitan la voluntad
 from . import marli      # Marli, la curandera de Fuentefría, y su historia
 from . import vida_honrada      # la Oficina de Empleo, las licitaciones, lo que se oye trabajando y el puesto del mercado
-from . import vida_civica, estilos, gestion_locales, casino_juegos, naturaleza, casa_encargo, coaliciones, asociacion_bandas      # los rescates graves, los juicios orales y el informante del periódico; los estilos de juego
+from . import vida_civica, estilos, gestion_locales, casino_juegos, naturaleza, casa_encargo, coaliciones, asociacion_bandas, sucesos_entorno      # los rescates graves, los juicios orales y el informante del periódico; los estilos de juego
 from . import adicciones_pareja, conocidos_mas, padrinos, pareja_complice      # las relaciones que se tuercen o se estrechan (foro)
 from . import aspecto_gente      # cómo es la gente (issue 213)
 from . import radio_propia, taxi_alquilado, voz_canales      # Mi música como emisora y las noticias a pie; el taxi alquilado; la radio de la policía y el GPS con su voz
@@ -835,6 +835,7 @@ def opciones(app, abrir=True, construir=False):
             dep.marcar(Opcion(tr("Qué sucesos callejeros salen"), lambda: menu_sucesos(app),
                               ayuda=tr("Cada suceso, del juego y de tus mods, con sí o no: por ejemplo, los maletines sí y los atracos no. Algunas localidades solo admiten unos cuantos.")),
                        None, tr("Qué sucesos callejeros salen"), "sucesos"),
+            *sucesos_entorno.opciones(si_no, lista_p, D),      # cada suceso en su sitio, y los del campo y el mar (foro 1293)
             *defensa.opciones(lista_p, D),      # de noche, armas pesadas (1.8.5, foro 976)
             tragaperras.opcion(None, lista_p=lista_p),      # cada sitio con sus máquinas (1.8.6, issue 135)
             si_no("defensa_propia", tr("Defensa propia: defenderte de quien te ataca primero no es delito"),

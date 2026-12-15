@@ -360,6 +360,9 @@ POR_DEFECTO = {
     "naturaleza": True,            # pasear, observar animales y escuchar en los sitios de naturaleza (naturaleza.py, issue 203)
     "naturaleza_sonidos": "normales",  # los sonidos sueltos de las zonas de naturaleza: normales | pocos | muchos | no (naturaleza.py)
     "naturaleza_avistamientos": "normales",  # lo fácil que es ver un animal: normales | faciles | dificiles (naturaleza.py)
+    "sucesos_entorno": True,       # cada suceso callejero, solo en sus entornos (sucesos_entorno.py)
+    "sucesos_campo": "normales",   # los sucesos del campo: normales | pocos | muchos | nunca (sucesos_entorno.py)
+    "sucesos_mar": "normales",     # los sucesos del mar: normales | pocos | muchos | nunca (sucesos_entorno.py)
     "casas_encargo": True,         # encargar una casa llave en mano en una inmobiliaria o en urbanismo (casa_encargo.py, issue 203)
     "carnes": "realista",          # carnés y licencias: realista (moto y armas se sacan) | desde_cero (también el de coche) | no (carnes.py, issue 141)
     "fiestas_mas": True,           # lo que se vive en las fiestas: Navidad, enamorados, Todos los Santos... (fiestas_mas.py, issue 141)
@@ -950,6 +953,8 @@ OPCIONES = {
     "pareja_complice": ["si", "sin_denuncias", "no"],             # el lado malo con tu pareja (pareja_complice.py)
     "naturaleza_sonidos": ["normales", "pocos", "muchos", "no"],   # los sonidos sueltos de la naturaleza (naturaleza.py)
     "naturaleza_avistamientos": ["normales", "faciles", "dificiles"],      # los animales que se dejan ver (naturaleza.py)
+    "sucesos_campo": ["normales", "pocos", "muchos", "nunca"],      # los sucesos del campo (sucesos_entorno.py)
+    "sucesos_mar": ["normales", "pocos", "muchos", "nunca"],        # los sucesos del mar (sucesos_entorno.py)
 }
 
 
