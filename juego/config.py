@@ -189,6 +189,7 @@ POR_DEFECTO = {
     "sonido_interfaz_estereo": True,   # los sonidos de menús y avisos, en estéreo si su archivo lo es (issue 207, packs.py)
     "sonido_holgado": False,       # con el motor clásico, un búfer de sonido más grande: quita chasquidos y cortes en equipos justos
     "sonidos_a_la_vez": "normal",  # cuántos sonidos a la vez, con prioridad para lo importante: normal | reducido | minimo (1.8.4, audio.py)
+    "sonidos_propios": True,       # tus pasos, tus disparos y los golpes que recibes nunca se quedan sin sitio por el tope (audio.py)
     "atenuar_al_hablar": True,     # bajar ambiente y música mientras habla la voz
     "describir_zonas": True,       # la primera vez que entras en un barrio, lo describe
     "menu_posicion": False,        # decir «3 de 9» al moverse por los menús

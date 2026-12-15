@@ -439,6 +439,11 @@ def opciones(app, abrir=True, construir=False):
                        "con el motor clásico, además, solo se mezclan los más fuertes de cada momento. Siempre tienen prioridad las señales para orientarte, "
                        "los avisos, las voces, los disparos, las explosiones y las sirenas; lo primero que se deja de oír es el ambiente y lo que suena más flojo o más lejos. "
                        "Se aplica al momento."), muestra=lambda: app.mez.poner_limite(cfg["sonidos_a_la_vez"])),
+            si_no("sonidos_propios", tr("Tus propios sonidos, siempre por delante"),
+                  tr("Con sí, que es lo de serie, tus pasos, tus disparos, la recarga y los golpes que recibes nunca se quedan sin sonar por el tope de sonidos a la vez: "
+                     "en un tiroteo grande, con sirenas, helicóptero y explosiones, sigues oyendo por dónde andas y cuándo disparas, y lo que cede su sitio es lo de "
+                     "los demás que menos se oye. Con no, tus sonidos compiten con los demás como antes. Se aplica al momento."),
+                  al_cambiar=lambda: setattr(app.mez, "prioridad_propios", bool(cfg["sonidos_propios"]))),
             dep.marcar(Opcion(lambda: tr('Pack de sonidos: {nombre_pack}').format(nombre_pack=(nombre_pack())), ajuste=cambiar_pack,
                    ayuda=tr("Elige con las flechas izquierda y derecha entre los sonidos por defecto y los packs, que son las subcarpetas de data, sonidos. Se aplica al momento. Los sonidos que el pack no trae siguen sonando con el original. "
                          "El juego dice si el pack es normal, con los sonidos del juego, o extendido: uno que trae además disparos y explosiones oídos de lejos o desde dentro de un local, "
