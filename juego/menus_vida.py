@@ -45,7 +45,7 @@ def elegir_personaje(app):
     ops.append(Opcion(tr("Crear tu propio personaje"), lambda: crear_personaje(app),
                       ayuda=tr("Le pones nombre y apellido, eliges si te hablan en masculino o en femenino, repartes ocho niveles entre las cuatro habilidades y escoges con qué empiezas.")))
     ops.append(Opcion(tr("Volver"), lambda: app.cerrar(m)))
-    m = Menu(app, tr("Elige tu personaje"), ops, intro=tr("La historia es la misma para todos; cambian las ventajas con las que empiezas. La última opción te deja crear el tuyo"))
+    m = Menu(app, tr("Elige tu personaje"), ops, intro=tr("Cada personaje puede traer su propia historia y su propio sitio de inicio. Si no los trae, empiezas la historia de siempre. La última opción te deja crear el tuyo"))
     app.abrir(m)
 
 

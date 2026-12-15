@@ -6,7 +6,7 @@ import random
 
 from . import gente as G, vuelo
 from . import mundo as M
-from . import ambito, epocas, mochila, noqueo
+from . import ambito, epocas, inicio_personaje, mochila, noqueo
 from .entidades import Objeto, Persona
 
 HABILIDADES = {
@@ -57,6 +57,7 @@ def misiones_por_hacer(p):
         if m is None or mid in pila:
             return False
         ok = ((p.cfg["adultos"] or not m.get("adultos")) and m.get("lugar") in p.lugares and _decision_posible(p, m)
+              and inicio_personaje.vale_mision(p, m)
               and not (servidor and (mid in sin_conexion or m.get("honrada"))))
         ok = ok and all(posible(r, pila + (mid,)) for r in m.get("requiere", []))
         ok = ok and all(any(posible(r, pila + (mid,)) for r in g) for g in grupos_alguna(m.get("requiere_alguna")))
