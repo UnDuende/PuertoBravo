@@ -286,7 +286,11 @@ class Catalogo:
         if ref == "habilidad":
             return [("conduccion", tr("Conducción")), ("punteria", tr("Puntería")), ("resistencia", tr("Resistencia")), ("pesca", tr("Pesca"))]
         if ref == "vendible":                                    # lo que una tienda puede vender además de comida
+<<<<<<< HEAD
             out = {o["id"]: str(o.get("nombre", o["id"])) for o in list(b.get("objetos", [])) + list(sec.get("objetos", [])) if o.get("id")}      # la tienda vende cualquier objeto que diga
+=======
+            out = {o["id"]: str(o.get("nombre", o["id"])) for o in list(b.get("objetos", [])) + list(sec.get("objetos", [])) if o.get("id") and o.get("id") != "chaleco"}
+>>>>>>> worktree-agent-a6f1d0ecc0a8906e5
             for a in list(b.get("armas", [])) + list(sec.get("armas", [])):
                 if a.get("id") and a.get("donde") == "tienda":
                     out[a["id"]] = str(a.get("nombre", a["id"]))

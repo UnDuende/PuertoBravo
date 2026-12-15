@@ -34,7 +34,7 @@ from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
 from .menus import Menu, Opcion
 from .formato import euros
-from . import menus_extra, menus_lugar, ocio, ocio_poquer, tragaperras
+from . import menus_extra, menus_lugar, ocio, ocio_poquer, taxi_alquilado, tragaperras
 
 AJ = Ajustes("negocios_mas", {"suceso_pct": 6, "redada_multa_pct": 100, "redada_sospecha": 12, "venta_flota_pct": 50}, {
     "frases_redada": [tr("La policía entra de madrugada en {local}: se lleva lo que había, para la producción y te pone una multa de {euros}.")],
@@ -379,6 +379,7 @@ class NegociosMas(Subsistema):
         """Lo que se puede hacer como cliente en uno de estos negocios que no es tuyo."""
         t = tipo_de(l)
         extra = self.p.sis.funeraria_propia.opciones_lugar(l, False)     # el taller de ataúdes y el coche fúnebre (funeraria_propia.py)
+        extra = extra + taxi_alquilado.opciones_gruas(self.p, l, lambda: menus_extra._volver_al_juego(self.p))   # alquilar la grúa (issue 224)
         if not t or not self.activa():
             return extra
         ops = [Opcion(s["nombre"] + (": " + euros(int(_n(s, "precio"))) if _n(s, "precio") else ""), self._servicio(l, s, False), ayuda=s.get("texto") or None)

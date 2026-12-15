@@ -167,6 +167,7 @@ POR_DEFECTO = {
     "radio_una_parada": True,      # «Mi música» es una sola parada en la R; Alt punto y Alt coma pasan de canción (radio_propia.py)
     "noticias_a_pie": "movil",     # las noticias de la radio a pie: movil (si la dejaste en El Faro Noticias) | auriculares (solo con ellos)
     "taxi_llaves": True,           # alquilar un taxi en la parada: te dan las llaves, empiezas a trabajar y lo devuelves (taxi_alquilado.py)
+    "grua_llaves": True,           # alquilar una grúa con sus llaves en el negocio de grúas, para trabajar y devolverla (taxi_alquilado.py, issue 224)
     "cuadro_windows": "f2",        # escribir en el cuadro de texto de Windows: f2 (F2 lo abre) | siempre | no (cuadro_windows.py, foro 1052)
     "radio_pausa": True,           # al bajarte o cambiar de emisora, la canción se queda en pausa y sigue luego por donde iba;
                                    # con no, la emisora sigue «sonando» sin ti, como una radio de verdad
@@ -306,6 +307,7 @@ POR_DEFECTO = {
     "cronicas_origen": "causas",   # de dónde salen las crónicas: causas (hábitos, edad, heridas...; el chequeo solo encuentra lo que hay) | azar (enfermedades_cronicas.py)
     "tu_casa": True,        # vida_mas.py (1.8.6, issue 144)
     "aficiones": True,      # vida_mas.py (1.8.6, issue 144)
+    "aficiones_material": True,    # las aficiones piden su material: la guitarra, la cámara, pinturas, semillas (vida_mas.py, issue 224)
     "ciudad_gente": True,          # cruceros, ferias y barrios de moda (ciudad_mas.py, issue 144)
     "mercadillo": True,            # el mercadillo de los domingos (ciudad_mas.py)
     "contaminacion": True,         # la contaminación (ciudad_mas.py)
@@ -399,6 +401,8 @@ POR_DEFECTO = {
     "mascotas_mas": True,          # el perro espera y vigila el coche, su salud, y un gato en casa (mascotas_mas.py)
     "desgaste_armas": "suave",     # las armas se ensucian: suave | realista | no (desgaste.py)
     "ninera": "suave",             # la niñera y la guardería: suave | normal | no (ninera.py, issue 114)
+    "instituto": "normal",         # el instituto de tus hijos adolescentes: normal | suave | no (instituto.py, issue 224)
+    "permiso_salir": "normal",     # tus hijos adolescentes te piden permiso para salir: normal | rebeldes | tranquilos | no (instituto.py, issue 224)
     "ropa_hijos": True,            # ropa para tus hijos en las tiendas de ropa (ropa_hijos.py, issue 114)
     "banda_heridos": "noqueados",  # los tuyos reciben en los tiroteos: noqueados | realista | no (banda_heridos.py, foro 1047)
     "negocios_mas": True,          # los negocios nuevos con lo suyo: flota, programas, producción, servicios y juegos (negocios_mas.py, 1.8.6, issue 135)
@@ -928,6 +932,8 @@ OPCIONES = {
     "abogado_banda": ["normal", "exigente", "no"],
     "tratos_casino": ["normal", "traicionero", "no"],
     "ninera": ["suave", "normal", "no"],
+    "instituto": ["normal", "suave", "no"],
+    "permiso_salir": ["normal", "rebeldes", "tranquilos", "no"],
     "bolsa_ritmo": ["normal", "tranquila", "loca"],
     "mercado_precios": ["consulta", "vivo", "no"],
     "autoguardado_minutos": ["no", "10", "20", "30"],

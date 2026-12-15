@@ -27,6 +27,7 @@ from . import adicciones_pareja, conocidos_mas, padrinos, pareja_altibajos, pare
 from . import aspecto_gente      # cómo es la gente (issue 213)
 from . import vehiculos_calle    # el atropello con escena (PR 226)
 from . import radio_propia, taxi_alquilado, voz_canales      # Mi música como emisora y las noticias a pie; el taxi alquilado; la radio de la policía y el GPS con su voz
+from . import instituto      # el instituto y el permiso para salir de tus hijos adolescentes (issue 224)
 from .config import OPCIONES
 from .menus import Menu, Opcion
 
@@ -1302,6 +1303,7 @@ def opciones(app, abrir=True, construir=False):
             *metas.opciones(lista_p),                    # metas de vida y resumen (issue 141)
             *alquileres.opciones(si_no),                 # coche, bici, scooter y moto de agua de alquiler (issue 141)
             taxi_alquilado.opcion(si_no),                # el taxi alquilado, con sus llaves, para trabajar y devolverlo (foro)
+            taxi_alquilado.opcion_grua(si_no),           # la grúa alquilada, con sus llaves, en el negocio de grúas (issue 224)
             *familia_prota.opciones(si_no),              # tu madre, tus hermanos y tus primos (issue 141)
             *reglas.opciones(si_no),                     # las reglas del mundo de los datos y los mods (issues 146 a 148)
             *pareja_se_entera.opciones(lista_p, D),      # cómo se entera tu pareja (1.8.4, foro)
@@ -1360,6 +1362,7 @@ def opciones(app, abrir=True, construir=False):
                        "intervienen: los momentos con él siguen ahí, y criar sigue costando."),
                     depende=D("tener_hijos")),
             *ninera.opciones(lista_p, depende=D("tener_hijos")),      # la niñera y la guardería (1.8.5, issue 114)
+            *instituto.opciones(lista_p, depende=D("tener_hijos")),   # el instituto y el permiso para salir de los adolescentes (issue 224)
             *ropa_hijos.opciones(si_no, depende=D("tener_hijos")),      # la ropa de tus hijos (1.8.5, issue 114)
             lista_p("hijos_noches", tr("Buscar un hijo en la noche con tu pareja"),
                     {"noches": tr("se decide en cada noche"), "aparte": tr("llega solo con los días")},

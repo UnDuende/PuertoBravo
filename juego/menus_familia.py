@@ -352,6 +352,7 @@ def menu_hijo(p, h, l=None):
                                 ayuda=tr("En casa salen los momentos de cada día: comer, jugar, el baño, un cuento, el colegio. Recogerle del colegio se hace desde aquí, estés donde estés, "
                                          "y el médico, en el hospital.")))
         lista += p.sis.ninera.opciones_hijo(h, en_casa, lambda: mh.refrescar(False))          # la niñera y la guardería (issue 114)
+        lista += p.sis.instituto.opciones_hijo(h, en_casa, lambda: mh.refrescar(False))       # el instituto y el permiso para salir (issue 224)
         lista += p.sis.ropa_hijos.opciones_hijo(h, en_casa, lambda: mh.refrescar(False))      # vestirle con lo suyo (issue 114)
         lista += p.sis.padrinos.opciones_hijo(h, lambda: mh.refrescar(False))                  # sus padrinos y su bautizo o su fiesta de bienvenida (padrinos.py)
         lista += __import__("juego.familia_vida", fromlist=["x"]).opciones_hijo(p, h, l, lambda: mh.refrescar(False))     # salir juntos y su vida de adulto (issue 96)

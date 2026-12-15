@@ -16,7 +16,7 @@
     {"id": "cb_embarcadero", "nombre": "Muelle pesquero de Cala Brava", "tipo": "embarcadero", "bloque": [1, 0], "lado": "S", "pos": 36, "a_mapa": "mar", "a_lugar": "mar_cala", "desc": "El muelle de los pescadores. De aquí salen las barcas al amanecer."},
     {"id": "cb_taberna", "nombre": "Taberna del Capitán", "tipo": "taberna", "carta": "taberna", "bloque": [1, 1], "lado": "S", "pos": 36, "desc": "La taberna del capitán Mendoza, que conoce cada roca del Mar de Poniente."},
     {"id": "cb_cofradia", "nombre": "Cofradía de pescadores", "tipo": "pescaderia", "bloque": [1, 0], "lado": "N", "pos": 18, "desc": "Aquí se vende la pesca del día. Pagan bien el pescado grande."},
-    {"id": "cb_tienda", "nombre": "Ultramarinos La Red", "tipo": "tienda", "vende": ["botiquin", "pienso"], "bloque": [0, 1], "lado": "S", "pos": 36, "desc": "Conservas, aparejos y botiquines."},
+    {"id": "cb_tienda", "nombre": "Ultramarinos La Red", "tipo": "tienda", "vende": ["botiquin", "pienso", "semillas", "pinturas"], "bloque": [0, 1], "lado": "S", "pos": 36, "desc": "Conservas, aparejos y botiquines."},
     {"id": "cb_pension", "cajero": true, "nombre": "Pensión La Caracola", "tipo": "hotel", "bloque": [2, 1], "lado": "S", "pos": 36, "precio_noche": 35, "desc": "Cuatro habitaciones que dan al mar."},
     {"id": "cb_casa", "nombre": "Casita del acantilado", "tipo": "casa", "bloque": [0, 1], "lado": "N", "pos": 36, "precio": 8000, "garaje": 2, "desc": "Una casita blanca colgada sobre el mar, con sitio para dos vehículos."},
     {"id": "cb_faro", "nombre": "Faro de Cala Brava", "tipo": "monumento", "bloque": [0, 0], "xy": [15, 15], "desc": ""},

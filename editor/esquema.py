@@ -115,7 +115,7 @@ ESQUEMAS = {
         c("caro", tr("Precios triples"), "si_no", si=_es("comida")),
         c("carta", tr("Carta: lo que se come y se bebe aquí"), "ref", tr("Una de la sección Cartas de los locales: helados en una heladería, pizzas en una pizzería, tapas en un bar. "
           "Sin carta, un local de comidas sirve la lista general de comidas, y un bar o una taberna, solo la caña con tapa."), ref="carta", si=_es("comida", "pizzeria", "bar", "taberna")),
-        c("vende", tr("Qué vende además de comida"), "refs", tr("Botiquines, ganzúas, el reproductor con auriculares, pienso para tu perro o las armas que se venden en tiendas. "
+        c("vende", tr("Qué vende además de comida"), "refs", tr("Botiquines, ganzúas, el reproductor con auriculares, pienso para tu perro, el material de las aficiones (la guitarra, la cámara, pinturas, semillas), cualquier otro objeto de tienda o las armas que se venden en tiendas. "
           "Sin marcar ninguno, vende de todo, como en versiones anteriores."), ref="vendible", si=_es("tienda")),
         c("musica", tr("Suena la radio de fondo al entrar"), "si_no", tr("En tiendas, bares, restaurantes, gimnasios, talleres y otros locales ya suena sin marcar nada: "
           "cada local tiene su emisora, bajita. Márcalo para ponerla en un lugar de otro tipo.")),
@@ -308,7 +308,7 @@ ESQUEMAS = {
     "comida": {"titulo": tr("Comida"), "resumen": lambda d: tr('{get}: {get2} euros').format(get=(d.get('nombre', '?')), get2=(d.get('precio', '?'))), "campos": [
         c("nombre", tr("Nombre"), req=True), c("precio", tr("Precio"), "entero", req=True, defecto=10), c("salud", tr("Salud que recupera"), "entero", req=True, defecto=20)]},
     "objeto": {"titulo": tr("Objeto de tienda"), "resumen": lambda d: f"{d.get('nombre', '?')}", "campos": [
-        c("id", tr("Identificador"), req=True, ayuda=tr("El juego usa botiquin, ganzua, pienso, chaleco y walkman. Aquí puedes cambiarles nombre, precio y descripción.")),
+        c("id", tr("Identificador"), req=True, ayuda=tr("El juego usa botiquin, ganzua, pienso, chaleco y walkman, y para las aficiones guitarra, camara_fotos, pinturas y semillas. Aquí puedes cambiarles nombre, precio y descripción, o añadir otros para venderlos en las tiendas.")),
         c("nombre", tr("Nombre"), req=True), c("precio", tr("Precio"), "entero", req=True), c("desc", tr("Descripción"), "largo")]},
     "pez": {"titulo": tr("Pez"), "resumen": lambda d: tr('{get}: {get2} euros').format(get=(d.get('nombre', '?')), get2=(d.get('valor', '?'))), "campos": [
         c("nombre", tr("Nombre con artículo, por ejemplo: una merluza"), req=True), c("valor", tr("Valor"), "entero", req=True, defecto=20),
