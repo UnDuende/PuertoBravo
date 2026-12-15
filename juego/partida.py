@@ -6,7 +6,7 @@ import time
 
 import pygame
 
-from . import genero, gente, registro
+from . import genero, gente, inicio_personaje, registro
 from . import mundo as M
 from .combate import Combate
 from .conduccion import Conduccion
@@ -176,7 +176,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         __import__("juego.constructor", fromlist=["x"]).limpiar_mapas(self.mapas)  # las parcelas y edificios de otra partida, fuera (constructor.py, issue 91)
         self.lugares = {l.id: l for m in self.mapas.values() for l in m.lugares.values()}
         M.Lugar.cambiado = self.barrio_cambiado                 # los lugares que nombran a la banda del barrio preguntan si sigue mandando
-        self.mundo = app.mundo
+        self.mundo = inicio_personaje.mundo_inicio(self, personaje) or app.mundo
         __import__("juego.epocas", fromlist=["x"]).situar(self)      # las bandas y los datos con ámbito de donde estás (epocas.py, ambito.py)
         self.pesca = None
         self.interior = None
@@ -307,9 +307,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         if guardado:
             self.cargar_dict(guardado)
         else:
-            casa = self.mundo.lugares["bar_gaviota"]
-            self.j.x, self.j.y = casa.x - 25, casa.y
-            self.aplicar_personaje(personaje)
+            inicio_personaje.colocar(self, personaje)
         self.azar_iniciar()
         self._crear_casetes()
         self._hilo = False

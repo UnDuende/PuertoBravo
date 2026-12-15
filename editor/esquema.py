@@ -150,6 +150,7 @@ ESQUEMAS = {
         c("id", tr("Identificador"), req=True, ayuda=tr("Único. Otras misiones lo usan para exigir que esta esté completada.")),
         c("titulo", tr("Título"), req=True),
         c("capitulo", tr("Número de capítulo"), "entero", defecto=5),
+        c("historia", tr("Línea argumental"), ayuda=tr("Agrupa esta misión con las de una misma historia. Las misiones sin línea son de todos: tutoriales y encargos sueltos. Un personaje solo ve las misiones de su línea y las que no tienen línea.")),
         c("contacto", tr("Quién la encarga")),
         c("lugar", tr("Lugar donde empieza"), "ref", ref="lugar", req=True),
         c("requiere", tr("Misiones que hay que completar antes"), "refs", ref="mision"),
@@ -466,6 +467,12 @@ ESQUEMAS = {
         c("b", tr("Número de calle, desde el sur, empezando en cero"), "entero", req=True, defecto=0, minimo=0)]},
     "punto_xy": {"titulo": tr("Posición"), "resumen": lambda d: f"{d.get('a', '?')}, {d.get('b', '?')}", "campos": [
         c("a", tr("Metros al este"), "decimal", req=True, defecto=0), c("b", tr("Metros al norte"), "decimal", req=True, defecto=0)]},
+    "inicio_personaje": {"titulo": tr("Dónde empieza el personaje"), "resumen": lambda d: f"{d.get('lugar', '?')}", "campos": [
+        c("lugar", tr("Lugar de inicio"), "ref", ref="lugar", req=True, ayuda=tr("El sitio exacto donde aparece al empezar una partida nueva. Tiene que estar en una localidad del mod o del juego.")),
+        c("mapa", tr("Localidad"), "ref", ref="mapa", ayuda=tr("Vacío, la localidad del lugar de inicio. Solo hace falta si el lugar está en otra localidad.")),
+        c("mision", tr("Primera misión"), "ref", ref="mision", ayuda=tr("La que se marca en el móvil al empezar. Tiene que ser de la misma línea argumental que el personaje, o no tener línea.")),
+        c("intro", tr("Frase de bienvenida"), "largo", ayuda=tr("Lo primero que se dice al empezar. Vacío, la frase de siempre: estás en el lugar, camina con las flechas y pulsa Intro en la puerta.")),
+    ]},
     "personaje": {"titulo": tr("Personaje para elegir al empezar"), "resumen": lambda d: f"{d.get('nombre', '?')} {d.get('apellido', '')}", "campos": [
         c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre"), req=True, ayuda=tr("En los textos de la historia sustituye a Dani.")),
         c("apellido", tr("Apellido"), req=True),
@@ -473,6 +480,8 @@ ESQUEMAS = {
           "En los textos, lo que cambia se escribe entre corchetes con las dos formas: Bienvenid[o|a], [el sobrino|la sobrina]."),
           ops=[("h", tr("En masculino")), ("m", tr("En femenino"))]),
         c("desc", tr("Descripción"), "largo", tr("Se lee en el menú de elegir personaje. Cuenta sus ventajas."), req=True),
+        c("historia", tr("Historia propia"), ayuda=tr("Agrupa sus misiones con las de la misma línea argumental. Las misiones sin línea son de todos. Vacío, ve todas las misiones, como antes.")),
+        c("inicio", tr("Dónde empieza"), "objeto", sub="inicio_personaje", ayuda=tr("Su sitio de inicio y su primera misión. Vacío, empieza como siempre: a la puerta del bar donde arranca la historia de serie.")),
         c("dinero", tr("Dinero inicial"), "entero"), c("salud_max", tr("Salud máxima"), "entero", minimo=50, maximo=150),
         c("animo", tr("Ánimo inicial, de 0 a 100"), "entero", minimo=0, maximo=100), c("reputacion", tr("Fama inicial en la calle"), "entero"),
         c("ciudadania", tr("Prestigio inicial entre los vecinos, de 0 a 100"), "entero", minimo=0, maximo=100),

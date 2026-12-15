@@ -11,6 +11,7 @@
    "id": "m01",
    "titulo": "Bienvenida a casa",
    "capitulo": 1,
+   "historia": "base",
    "contacto": "Encarna",
    "lugar": "bar_gaviota",
    "requiere": [],
@@ -64,6 +65,7 @@
    "id": "m02",
    "titulo": "El recado",
    "capitulo": 1,
+   "historia": "base",
    "contacto": "Encarna",
    "lugar": "bar_gaviota",
    "requiere": [
@@ -122,6 +124,7 @@
    "id": "m03",
    "titulo": "Ruedas prestadas",
    "capitulo": 1,
+   "historia": "base",
    "contacto": "Chispas",
    "lugar": "taller_chispas",
    "requiere": [
@@ -180,6 +183,7 @@
    "id": "m04",
    "titulo": "Morosos",
    "capitulo": 1,
+   "historia": "base",
    "contacto": "Encarna",
    "lugar": "bar_gaviota",
    "requiere": [
@@ -269,6 +273,7 @@
    "id": "m05",
    "titulo": "Compras de hierro",
    "capitulo": 1,
+   "historia": "base",
    "contacto": "La Rusa",
    "lugar": "almacen_rusa",
    "requiere": [
@@ -345,6 +350,7 @@
    "titulo": "Entrega urgente",
    "vehiculo_libre": true,
    "capitulo": 2,
+   "historia": "base",
    "contacto": "Chispas",
    "lugar": "taller_chispas",
    "requiere": [
@@ -402,6 +408,7 @@
    "id": "m07",
    "titulo": "La periodista",
    "capitulo": 2,
+   "historia": "base",
    "contacto": "Marta",
    "lugar": "periodico",
    "requiere": [
@@ -469,6 +476,7 @@
    "id": "m08",
    "titulo": "Deportivo de encargo",
    "capitulo": 2,
+   "historia": "base",
    "contacto": "Chispas",
    "lugar": "taller_chispas",
    "requiere": [
@@ -530,6 +538,7 @@
    "id": "m09",
    "titulo": "Fuego en el muelle",
    "capitulo": 2,
+   "historia": "base",
    "contacto": "La Rusa",
    "lugar": "almacen_rusa",
    "requiere": [
@@ -631,6 +640,7 @@
    "id": "m10",
    "titulo": "El mensajero",
    "capitulo": 2,
+   "historia": "base",
    "contacto": "Marta",
    "lugar": "periodico",
    "requiere": [
@@ -697,6 +707,7 @@
    "id": "m11",
    "titulo": "La invitación",
    "capitulo": 3,
+   "historia": "base",
    "contacto": "Belmonte",
    "lugar": "casino",
    "requiere": [
@@ -762,6 +773,7 @@
    "id": "m12",
    "titulo": "Cobro pendiente",
    "capitulo": 3,
+   "historia": "base",
    "contacto": "Belmonte",
    "lugar": "casino",
    "requiere": [
@@ -865,6 +877,7 @@
    "id": "m13",
    "titulo": "El chivato",
    "capitulo": 3,
+   "historia": "base",
    "contacto": "Belmonte",
    "lugar": "casino",
    "requiere": [
@@ -948,6 +961,7 @@
    "id": "m14",
    "titulo": "El coche del comisario",
    "capitulo": 3,
+   "historia": "base",
    "contacto": "Marta",
    "lugar": "periodico",
    "requiere": [
@@ -1009,6 +1023,7 @@
    "id": "m15",
    "titulo": "Golpe al casino",
    "capitulo": 3,
+   "historia": "base",
    "contacto": "Encarna",
    "lugar": "bar_gaviota",
    "requiere": [
@@ -1094,6 +1109,7 @@
    "id": "m16",
    "titulo": "Represalia",
    "capitulo": 4,
+   "historia": "base",
    "contacto": "Encarna",
    "lugar": "casa_abuela",
    "requiere": [
@@ -1152,6 +1168,7 @@
    "id": "m17",
    "titulo": "Arsenal",
    "capitulo": 4,
+   "historia": "base",
    "contacto": "La Rusa",
    "lugar": "almacen_rusa",
    "requiere": [
@@ -1223,6 +1240,7 @@
    "id": "m18",
    "titulo": "La caída de Varela",
    "capitulo": 4,
+   "historia": "base",
    "contacto": "Marta",
    "lugar": "periodico",
    "requiere": [
@@ -1275,6 +1293,7 @@
    "id": "m19",
    "titulo": "Asalto a la mansión",
    "capitulo": 4,
+   "historia": "base",
    "contacto": "Encarna",
    "lugar": "bar_gaviota",
    "requiere": [
@@ -1349,6 +1368,7 @@
    "id": "m20",
    "titulo": "Ley del asfalto",
    "capitulo": 4,
+   "historia": "base",
    "contacto": "Chispas",
    "lugar": "torre",
    "requiere": [

@@ -10,6 +10,7 @@ import time
 import zlib
 
 from . import NOMBRE, VERSION, ayuda, categorias_lugar, cifrado, i18n, packs, rutas
+from . import inicio_personaje
 from . import mundo as M
 from .config import OPCIONES
 from .combate import ayuda_arma, ficha_corta
@@ -108,9 +109,13 @@ def intro(p):
     app = p.app
 
     def empezar():
-        bar = p.mundo.lugares["bar_gaviota"]
-        p.decir(tr('Estás en la {describir}. {situar}. Camina con las flechas y pulsa Intro ante la puerta. Pulsa F1 para ver las teclas.').format(describir=(p.mundo.describir(p.j.x, p.j.y)), situar=(p.situar(bar.x, bar.y, bar.nombre))))
-        p.gps_a_lugar(bar, callar=True)
+        ini = inicio_personaje.resolver(p)
+        lugar = ini["lugar"] if ini else p.mundo.lugares["bar_gaviota"]
+        if ini and ini["intro"]:
+            p.decir(p.txt(ini["intro"]))
+        else:
+            p.decir(tr('Estás en la {describir}. {situar}. Camina con las flechas y pulsa Intro ante la puerta. Pulsa F1 para ver las teclas.').format(describir=(p.mundo.describir(p.j.x, p.j.y)), situar=(p.situar(lugar.x, lugar.y, lugar.nombre))))
+        p.gps_a_lugar(lugar, callar=True)
 
     def tras_intro():
         def con():
@@ -121,7 +126,7 @@ def intro(p):
             app.cerrar(m)
             empezar()
         m = Menu(app, tr("¿Quieres escuchar el tutorial?"), [Opcion(tr("Sí, explícame cómo se juega"), con, ayuda=tr("Un narrador te explica cómo se juega: el sonido, el movimiento y las teclas básicas. Se puede saltar con Escape.")),
-                                                          Opcion(tr("No, ya sé jugar"), sin, ayuda=tr("Empiezas a jugar al momento, con el GPS marcando el bar donde empieza la historia. Las teclas están siempre en F1."))], escapable=False)
+                                                          Opcion(tr("No, ya sé jugar"), sin, ayuda=tr("Empiezas a jugar al momento, con el GPS marcando el sitio donde empieza tu historia. Las teclas están siempre en F1."))], escapable=False)
         app.abrir(m)
     app.abrir(Dialogo(app, [(q, p.txt(t)) for q, t in ayuda.INTRO], tras_intro))
 

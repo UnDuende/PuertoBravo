@@ -68445,6 +68445,22 @@
 "las rodillas siempre con alguna costra": "总带着结痂的膝盖",
 "bajit[o|a]": "个子偏矮",
 "Saca el pelo de su otra madre o su otro padre": "头发随另一位母亲或父亲",
-"de complexión normal": "体型普通"
+"de complexión normal": "体型普通",
+"Agrupa esta misión con las de una misma historia. Las misiones sin línea son de todos: tutoriales y encargos sueltos. Un personaje solo ve las misiones de su línea y las que no tienen línea.": "把这项任务归入同一条剧情线。没有剧情线的任务属于所有人：教程和零散委托。角色只会看到自己剧情线的任务和没有剧情线的任务。",
+"Agrupa sus misiones con las de la misma línea argumental. Las misiones sin línea son de todos. Vacío, ve todas las misiones, como antes.": "把角色的任务归入同一条剧情线。没有剧情线的任务属于所有人。留空则和以前一样，能看到全部任务。",
+"Dónde empieza": "从哪里开始",
+"Dónde empieza el personaje": "角色从哪里开始",
+"El sitio exacto donde aparece al empezar una partida nueva. Tiene que estar en una localidad del mod o del juego.": "开始新游戏时角色出现的准确地点。必须位于模组或游戏中的某个城镇。",
+"Frase de bienvenida": "开场白",
+"Historia propia": "自己的剧情",
+"La que se marca en el móvil al empezar. Tiene que ser de la misma línea argumental que el personaje, o no tener línea.": "开始时会标记在手机上的任务。必须与角色属于同一条剧情线，或者没有剧情线。",
+"Lo primero que se dice al empezar. Vacío, la frase de siempre: estás en el lugar, camina con las flechas y pulsa Intro en la puerta.": "开始游戏时最先说出的话。留空则使用原来的句子：你身处某地，用方向键行走，在门口按回车。",
+"Lugar de inicio": "出生地点",
+"Línea argumental": "剧情线",
+"Primera misión": "第一个任务",
+"Su sitio de inicio y su primera misión. Vacío, empieza como siempre: a la puerta del bar donde arranca la historia de serie.": "角色的出生地点和第一个任务。留空则照旧从主线开始的酒吧门口出发。",
+"Vacío, la localidad del lugar de inicio. Solo hace falta si el lugar está en otra localidad.": "留空则使用出生地点所在的城镇。只有地点位于另一个城镇时才需要填写。",
+"Empiezas a jugar al momento, con el GPS marcando el sitio donde empieza tu historia. Las teclas están siempre en F1.": "你马上开始游戏，GPS 会标出你的故事开始的地点。按键说明始终在 F1。",
+"Cada personaje puede traer su propia historia y su propio sitio de inicio. Si no los trae, empiezas la historia de siempre. La última opción te deja crear el tuyo": "每个角色都可以拥有自己的剧情线和出生地点。没有填写的，就按原来的故事开始。最后一个选项可以创建你自己的角色。"
 }
 }
