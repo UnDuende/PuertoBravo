@@ -149,7 +149,7 @@ def test_un_suceso_pequeno_mueve_la_chispa(robot):
     try:
         chispa = pa.chispa("andres")
         _dia(p)
-        assert pa.chispa("andres") > chispa + 10 and "Andrés te deja una nota de prueba." in robot.dicho()
+        assert pa.chispa("andres") > chispa + 10 and "Andrés Robledo te deja una nota de prueba." in robot.dicho()
     finally:
         del p.datos["sucesos_pareja"]
 
@@ -182,7 +182,7 @@ def test_te_es_infiel_notas_pistas_se_lo_preguntas_y_le_perdonas(robot):
     elegir(robot, "Preguntarle si hay alguien más")
     assert a["sabida"] and a["decidir"] and a["otro"] in robot.dicho() and "Teo" in robot.dicho()
     t = _textos(robot)
-    assert any(x.startswith("Decidir qué haces: Teo ha estado con") for x in t), t
+    assert any(x.startswith("Decidir qué haces: Teo Barrios ha estado con") for x in t), t
     assert "Preguntarle si hay alguien más" not in t
     antes = r["afinidad"]
     elegir(robot, "Decidir qué haces")
@@ -253,7 +253,7 @@ def test_quien_es_canalla_entra_en_tu_banda_y_se_va_si_rompeis(robot):
     _ficha(robot, p, "teo")
     elegir(robot, "Proponerle que entre en tu banda")
     f = pb.ficha("teo")
-    assert f is not None and f["n"] == "Teo" and f["pareja_pid"] == "teo" and p.j.banda == 4, robot.dicho()
+    assert f is not None and f["n"] == "Teo Barrios" and f["pareja_pid"] == "teo" and p.j.banda == 4, robot.dicho()
     assert "Pensaba que no me lo ibas a pedir" in robot.dicho() and "Pedirle que deje tu banda" in _textos(robot)
     assert "También está en tu banda." in p.relacion_ia_txt("teo")
     assert p.sis.banda_romance.opciones_ficha(f, lambda t: t) == [] or "es tu pareja" in texto(p.sis.banda_romance.opciones_ficha(f, lambda t: t)[0])
@@ -303,7 +303,7 @@ def test_tu_pareja_se_preocupa_por_tu_trabajo_de_policia_y_hablarlo_le_calma(rob
     _dia(p)
     assert pb.st.oficio.get("exige") == p.dia and "tener cuidado" in robot.dicho()
     _ficha(robot, p, "noa")
-    elegir(robot, "Hablar con Noa de tu trabajo")
+    elegir(robot, "Hablar con Noa Castell de tu trabajo")
     assert pb.st.oficio == {} and "más tranquila" in robot.dicho()
     p.eventos.emitir("caes")
     assert p.sis.pareja_altibajos.chispa("noa") < chispa + 10
