@@ -1,0 +1,18 @@
+{
+ "Agrupa esta misión con las de una misma historia. Las misiones sin línea son de todos: tutoriales y encargos sueltos. Un personaje solo ve las misiones de su línea y las que no tienen línea.": "Agrupa esta missão com as de uma mesma história. As missões sem linha são de todos: tutoriais e serviços avulsos. Um personagem só vê as missões da sua linha e as que não têm linha.",
+ "Agrupa sus misiones con las de la misma línea argumental. Las misiones sin línea son de todos. Vacío, ve todas las misiones, como antes.": "Agrupa as suas missões com as da mesma linha narrativa. As missões sem linha são de todos. Vazio, vê todas as missões, como antes.",
+ "Dónde empieza": "Onde começa",
+ "Dónde empieza el personaje": "Onde o personagem começa",
+ "El sitio exacto donde aparece al empezar una partida nueva. Tiene que estar en una localidad del mod o del juego.": "O lugar exato onde aparece ao começar um jogo novo. Tem que estar numa cidade do mod ou do jogo.",
+ "Frase de bienvenida": "Frase de boas-vindas",
+ "Historia propia": "História própria",
+ "La que se marca en el móvil al empezar. Tiene que ser de la misma línea argumental que el personaje, o no tener línea.": "A que fica marcada no celular ao começar. Tem que ser da mesma linha narrativa do personagem, ou não ter linha.",
+ "Lo primero que se dice al empezar. Vacío, la frase de siempre: estás en el lugar, camina con las flechas y pulsa Intro en la puerta.": "A primeira coisa que se diz ao começar. Vazio, a frase de sempre: você está no lugar, ande com as setas e aperte Enter na porta.",
+ "Lugar de inicio": "Lugar de início",
+ "Línea argumental": "Linha narrativa",
+ "Primera misión": "Primeira missão",
+ "Su sitio de inicio y su primera misión. Vacío, empieza como siempre: a la puerta del bar donde arranca la historia de serie.": "O seu lugar de início e a sua primeira missão. Vazio, começa como sempre: na porta do bar onde começa a história padrão.",
+ "Vacío, la localidad del lugar de inicio. Solo hace falta si el lugar está en otra localidad.": "Vazio, a cidade do lugar de início. Só faz falta se o lugar estiver em outra cidade.",
+ "Empiezas a jugar al momento, con el GPS marcando el sitio donde empieza tu historia. Las teclas están siempre en F1.": "Você começa a jogar na hora, com o GPS marcando o lugar onde começa a sua história. As teclas estão sempre no F1.",
+ "Cada personaje puede traer su propia historia y su propio sitio de inicio. Si no los trae, empiezas la historia de siempre. La última opción te deja crear el tuyo": "Cada personagem pode trazer a sua própria história e o seu próprio lugar de início. Se não trouxer, você começa a história de sempre. A última opção deixa você criar o seu"
+}

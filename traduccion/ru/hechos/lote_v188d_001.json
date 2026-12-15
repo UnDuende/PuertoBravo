@@ -1,0 +1,18 @@
+{
+ "Agrupa esta misión con las de una misma historia. Las misiones sin línea son de todos: tutoriales y encargos sueltos. Un personaje solo ve las misiones de su línea y las que no tienen línea.": "Объединяет эту миссию с миссиями той же истории. Миссии без сюжетной линии доступны всем: обучение и разовые поручения. Персонаж видит только миссии своей линии и миссии без линии.",
+ "Agrupa sus misiones con las de la misma línea argumental. Las misiones sin línea son de todos. Vacío, ve todas las misiones, como antes.": "Объединяет его миссии с миссиями той же сюжетной линии. Миссии без линии доступны всем. Пусто — видит все миссии, как раньше.",
+ "Dónde empieza": "Где начинает",
+ "Dónde empieza el personaje": "Где начинает персонаж",
+ "El sitio exacto donde aparece al empezar una partida nueva. Tiene que estar en una localidad del mod o del juego.": "Точное место, где персонаж появляется в начале новой игры. Оно должно быть в населённом пункте мода или игры.",
+ "Frase de bienvenida": "Приветственная фраза",
+ "Historia propia": "Своя история",
+ "La que se marca en el móvil al empezar. Tiene que ser de la misma línea argumental que el personaje, o no tener línea.": "Миссия, которая отмечается в телефоне в начале. Она должна быть из той же сюжетной линии, что и персонаж, или без линии.",
+ "Lo primero que se dice al empezar. Vacío, la frase de siempre: estás en el lugar, camina con las flechas y pulsa Intro en la puerta.": "Первое, что звучит в начале. Пусто — обычная фраза: вы на месте, идите стрелками и нажмите Enter у двери.",
+ "Lugar de inicio": "Место начала",
+ "Línea argumental": "Сюжетная линия",
+ "Primera misión": "Первая миссия",
+ "Su sitio de inicio y su primera misión. Vacío, empieza como siempre: a la puerta del bar donde arranca la historia de serie.": "Его место начала и первая миссия. Пусто — начинает как обычно: у дверей бара, где начинается основная история.",
+ "Vacío, la localidad del lugar de inicio. Solo hace falta si el lugar está en otra localidad.": "Пусто — населённый пункт места начала. Нужно, только если место в другом населённом пункте.",
+ "Empiezas a jugar al momento, con el GPS marcando el sitio donde empieza tu historia. Las teclas están siempre en F1.": "Вы начинаете играть сразу, а GPS отмечает место, где начинается ваша история. Клавиши всегда в F1.",
+ "Cada personaje puede traer su propia historia y su propio sitio de inicio. Si no los trae, empiezas la historia de siempre. La última opción te deja crear el tuyo": "У каждого персонажа может быть своя история и своё место начала. Если их нет, вы начинаете обычную историю. Последний пункт позволяет создать своего персонажа"
+}

@@ -7271,6 +7271,12 @@
 "Agresividad, de 0 a 100": [
 "editor/esquema_ocio.py"
 ],
+"Agrupa esta misión con las de una misma historia. Las misiones sin línea son de todos: tutoriales y encargos sueltos. Un personaje solo ve las misiones de su línea y las que no tienen línea.": [
+"editor/esquema.py"
+],
+"Agrupa sus misiones con las de la misma línea argumental. Las misiones sin línea son de todos. Vacío, ve todas las misiones, como antes.": [
+"editor/esquema.py"
+],
 "Agrícola": [
 "editor/esquema_constructor.py"
 ],
@@ -19195,6 +19201,9 @@
 ],
 "Cada persona tiene sus planes favoritos. Descúbrelos": [
 "juego/menus_adultos.py"
+],
+"Cada personaje puede traer su propia historia y su propio sitio de inicio. Si no los trae, empiezas la historia de siempre. La última opción te deja crear el tuyo": [
+"juego/menus_vida.py"
 ],
 "Cada pez tiene su gusto: la lombriz y la gamba para casi todo, el calamar para los de dientes, el pan para los de puerto. El cebo se cambia en cuanto deja de estar fresco: un pez listo no muerde lo que huele a viejo.": [
 "data/datos/estadio_universidad.json"
@@ -45653,6 +45662,12 @@
 "Dónde duermes": [
 "editor/esquema_suenos_noche.py"
 ],
+"Dónde empieza": [
+"editor/esquema.py"
+],
+"Dónde empieza el personaje": [
+"editor/esquema.py"
+],
 "Dónde estoy": [
 "juego/torre.py"
 ],
@@ -53793,6 +53808,9 @@
 "El sistema de seguridad sigue frenando.": [
 "juego/ferrocarril.py"
 ],
+"El sitio exacto donde aparece al empezar una partida nueva. Tiene que estar en una localidad del mod o del juego.": [
+"editor/esquema.py"
+],
 "El sitio, el vehículo o la persona que pide ahora la misión o el trabajo, con su nombre tal como sale en el mapa. Intro lo marca en el GPS, dejando cualquier desvío. Sin abrir esta lista se hace con Mayúsculas O.": [
 "juego/menus_juego.py"
 ],
@@ -56164,7 +56182,7 @@
 "Empiezas a jadear. Te queda poco para tener que andar.": [
 "data/datos/aliento_motos.json"
 ],
-"Empiezas a jugar al momento, con el GPS marcando el bar donde empieza la historia. Las teclas están siempre en F1.": [
+"Empiezas a jugar al momento, con el GPS marcando el sitio donde empieza tu historia. Las teclas están siempre en F1.": [
 "juego/menus_juego.py"
 ],
 "Empiezas a necesitar {lower}. Si pasas un día sin tomar, lo notarás: peor puntería, peor ánimo y más daño. En un hospital pueden desintoxicarte.": [
@@ -69433,6 +69451,9 @@
 "Frase cuando termina el tiempo": [
 "editor/esquema.py"
 ],
+"Frase de bienvenida": [
+"editor/esquema.py"
+],
 "Frase de un diálogo": [
 "juego/catalogo_sonidos.py"
 ],
@@ -76130,6 +76151,9 @@
 ],
 "Historia en curso: {t} {p}": [
 "juego/historia_mas.py"
+],
+"Historia propia": [
+"editor/esquema.py"
 ],
 "Historia y relaciones: origen, heredero, casos e historias": [
 "editor/esquema_evolucion.py"
@@ -85756,9 +85780,6 @@
 "La historia del protagonista y sus relaciones": [
 "data/datos/contenido_en_linea.json"
 ],
-"La historia es la misma para todos; cambian las ventajas con las que empiezas. La última opción te deja crear el tuyo": [
-"juego/menus_vida.py"
-],
 "La historia mueve algunas: belmonte y minas. Una empresa nueva va a su aire.": [
 "editor/esquema.py"
 ],
@@ -87963,6 +87984,9 @@
 ],
 "La que resta cada prueba y cada testigo firme": [
 "editor/esquema_justicia.py"
+],
+"La que se marca en el móvil al empezar. Tiene que ser de la misma línea argumental que el personaje, o no tener línea.": [
+"editor/esquema.py"
 ],
 "La que se suma si eres de una banda": [
 "editor/esquema_justicia.py"
@@ -97727,6 +97751,9 @@
 "Lo primero que mira el juego, después del campo Surtido del propio lugar.": [
 "editor/esquema.py"
 ],
+"Lo primero que se dice al empezar. Vacío, la frase de siempre: estás en el lugar, camina con las flechas y pulsa Intro en la puerta.": [
+"editor/esquema.py"
+],
 "Lo primero, la sartén bien caliente antes de echar nada: si el aceite no chisporrotea al meter la comida, la comida se queda pegada y suelta el agua. Una gota de agua que baila sobre la sartén te dice que ya está.": [
 "data/datos/estadio_universidad.json"
 ],
@@ -102464,6 +102491,7 @@
 "Localidad": [
 "editor/esquema.py",
 "editor/esquema.py",
+"editor/esquema.py",
 "editor/esquema_carretera.py",
 "editor/esquema_clasificaciones.py",
 "editor/esquema_constructor.py",
@@ -105430,6 +105458,9 @@
 "Lugar de destino": [
 "editor/esquema.py"
 ],
+"Lugar de inicio": [
+"editor/esquema.py"
+],
 "Lugar de la orilla": [
 "editor/esquema_limpieza.py"
 ],
@@ -105700,6 +105731,9 @@
 ],
 "Línea %d: no la entiendo, le falta el signo igual. No se le hace caso.": [
 "servidor/opciones.py"
+],
+"Línea argumental": [
+"editor/esquema.py"
 ],
 "Línea completa, prima": [
 "juego/trabajos.py"
@@ -131732,6 +131766,9 @@
 "Primera manzana, de sur a norte": [
 "editor/esquema.py"
 ],
+"Primera misión": [
+"editor/esquema.py"
+],
 "Primera pista": [
 "editor/esquema_crimen_memoria.py"
 ],
@@ -153491,6 +153528,9 @@
 ],
 "Su sitio": [
 "editor/esquema_mundo_cuenta.py"
+],
+"Su sitio de inicio y su primera misión. Vacío, empieza como siempre: a la puerta del bar donde arranca la historia de serie.": [
+"editor/esquema.py"
 ],
 "Su sitio es un punto de una acera del barrio, distinto cada vez.": [
 "editor/esquema_policia.py"
@@ -177710,6 +177750,9 @@
 ],
 "Vacío, la de su vivienda.": [
 "editor/esquema_mudanza.py"
+],
+"Vacío, la localidad del lugar de inicio. Solo hace falta si el lugar está en otra localidad.": [
+"editor/esquema.py"
 ],
 "Vacío, la misión aparece siempre. Si escribes el nombre de una decisión, solo aparece cuando se eligió la opción que indiques debajo. Sirve para que la historia se bifurque.": [
 "editor/esquema.py"
@@ -225346,53 +225389,5 @@
 ],
 "—¿Has visto la rueda de la mesa del fondo? Lleva días cayendo abajo. —Calla, que no lo arreglan hasta el lunes.": [
 "data/datos/vida_honrada.json"
-],
-"Agrupa esta misión con las de una misma historia. Las misiones sin línea son de todos: tutoriales y encargos sueltos. Un personaje solo ve las misiones de su línea y las que no tienen línea.": [
-"editor/esquema.py"
-],
-"Agrupa sus misiones con las de la misma línea argumental. Las misiones sin línea son de todos. Vacío, ve todas las misiones, como antes.": [
-"editor/esquema.py"
-],
-"Dónde empieza": [
-"editor/esquema.py"
-],
-"Dónde empieza el personaje": [
-"editor/esquema.py"
-],
-"El sitio exacto donde aparece al empezar una partida nueva. Tiene que estar en una localidad del mod o del juego.": [
-"editor/esquema.py"
-],
-"Frase de bienvenida": [
-"editor/esquema.py"
-],
-"Historia propia": [
-"editor/esquema.py"
-],
-"La que se marca en el móvil al empezar. Tiene que ser de la misma línea argumental que el personaje, o no tener línea.": [
-"editor/esquema.py"
-],
-"Lo primero que se dice al empezar. Vacío, la frase de siempre: estás en el lugar, camina con las flechas y pulsa Intro en la puerta.": [
-"editor/esquema.py"
-],
-"Lugar de inicio": [
-"editor/esquema.py"
-],
-"Línea argumental": [
-"editor/esquema.py"
-],
-"Primera misión": [
-"editor/esquema.py"
-],
-"Su sitio de inicio y su primera misión. Vacío, empieza como siempre: a la puerta del bar donde arranca la historia de serie.": [
-"editor/esquema.py"
-],
-"Vacío, la localidad del lugar de inicio. Solo hace falta si el lugar está en otra localidad.": [
-"editor/esquema.py"
-],
-"Empiezas a jugar al momento, con el GPS marcando el sitio donde empieza tu historia. Las teclas están siempre en F1.": [
-"juego/menus_juego.py"
-],
-"Cada personaje puede traer su propia historia y su propio sitio de inicio. Si no los trae, empiezas la historia de siempre. La última opción te deja crear el tuyo": [
-"juego/menus_vida.py"
 ]
 }

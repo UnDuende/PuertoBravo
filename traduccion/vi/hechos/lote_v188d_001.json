@@ -1,0 +1,18 @@
+{
+ "Agrupa esta misión con las de una misma historia. Las misiones sin línea son de todos: tutoriales y encargos sueltos. Un personaje solo ve las misiones de su línea y las que no tienen línea.": "Gộp nhiệm vụ này với các nhiệm vụ cùng một câu chuyện. Nhiệm vụ không có tuyến truyện là của mọi người: hướng dẫn và việc lẻ. Một nhân vật chỉ thấy nhiệm vụ thuộc tuyến của mình và những nhiệm vụ không có tuyến.",
+ "Agrupa sus misiones con las de la misma línea argumental. Las misiones sin línea son de todos. Vacío, ve todas las misiones, como antes.": "Gộp các nhiệm vụ của nhân vật với các nhiệm vụ cùng tuyến truyện. Nhiệm vụ không có tuyến là của mọi người. Để trống thì thấy mọi nhiệm vụ, như trước.",
+ "Dónde empieza": "Nơi bắt đầu",
+ "Dónde empieza el personaje": "Nơi nhân vật bắt đầu",
+ "El sitio exacto donde aparece al empezar una partida nueva. Tiene que estar en una localidad del mod o del juego.": "Chỗ chính xác nhân vật xuất hiện khi bắt đầu ván mới. Phải nằm ở một địa phương của mod hoặc của trò chơi.",
+ "Frase de bienvenida": "Câu chào mừng",
+ "Historia propia": "Câu chuyện riêng",
+ "La que se marca en el móvil al empezar. Tiene que ser de la misma línea argumental que el personaje, o no tener línea.": "Nhiệm vụ được đánh dấu trên điện thoại khi bắt đầu. Phải cùng tuyến truyện với nhân vật, hoặc không có tuyến.",
+ "Lo primero que se dice al empezar. Vacío, la frase de siempre: estás en el lugar, camina con las flechas y pulsa Intro en la puerta.": "Điều được nói đầu tiên khi bắt đầu. Để trống thì là câu quen thuộc: bạn đang ở chỗ đó, đi bằng các phím mũi tên và nhấn Enter trước cửa.",
+ "Lugar de inicio": "Nơi xuất phát",
+ "Línea argumental": "Tuyến truyện",
+ "Primera misión": "Nhiệm vụ đầu tiên",
+ "Su sitio de inicio y su primera misión. Vacío, empieza como siempre: a la puerta del bar donde arranca la historia de serie.": "Nơi xuất phát và nhiệm vụ đầu tiên của nhân vật. Để trống thì bắt đầu như mọi khi: trước cửa quán bar nơi câu chuyện gốc bắt đầu.",
+ "Vacío, la localidad del lugar de inicio. Solo hace falta si el lugar está en otra localidad.": "Để trống thì là địa phương của nơi xuất phát. Chỉ cần khi nơi đó ở một địa phương khác.",
+ "Empiezas a jugar al momento, con el GPS marcando el sitio donde empieza tu historia. Las teclas están siempre en F1.": "Bạn bắt đầu chơi ngay, GPS đánh dấu nơi câu chuyện của bạn bắt đầu. Các phím luôn có trong F1.",
+ "Cada personaje puede traer su propia historia y su propio sitio de inicio. Si no los trae, empiezas la historia de siempre. La última opción te deja crear el tuyo": "Mỗi nhân vật có thể có câu chuyện riêng và nơi xuất phát riêng. Nếu không có, bạn bắt đầu câu chuyện quen thuộc. Lựa chọn cuối cùng cho bạn tự tạo nhân vật của mình"
+}
