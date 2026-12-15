@@ -1136,7 +1136,7 @@ def test_la_paga_de_la_banda_y_la_lealtad_cada_dia(robot):
     j.banda_paga = "alta"
     f["lealtad"] = 50
     p._lealtad_del_dia()
-    assert f["lealtad"] == 51
+    assert f["lealtad"] == 50 + CA.AJ.entero("lealtad_alta_suma")
     antes = j.dinero
     sistemas.paga(p)
     assert antes - j.dinero == int(p.precio("sueldo_banda", sistemas.SUELDO) * CA.AJ("paga_alta_pct") / 100) * j.banda
@@ -1148,6 +1148,19 @@ def test_la_paga_de_la_banda_y_la_lealtad_cada_dia(robot):
     p._lealtad_del_dia()
     assert f["lealtad"] == 50 - CA.AJ.entero("olvido_resta")
     assert "contento" in p.estado_animo_banda({"lealtad": 70})
+
+
+def test_la_paga_alta_compensa_el_olvido(robot):
+    from juego import capo as CA
+    p = _con_banda(robot)
+    f = p.banda_fichas()[0]
+    f["lealtad"] = 0
+    f["trato"] = {}
+    f["alta"] = p.dia - 20
+    p.j.banda_paga = "alta"
+    p._lealtad_del_dia()
+    assert f["lealtad"] == max(0, CA.AJ.entero("lealtad_alta_suma") - CA.AJ.entero("olvido_resta"))
+    assert f["lealtad"] > 0
 
 
 def test_sin_dinero_para_la_paga_se_enfadan_y_se_va_el_menos_leal(robot):

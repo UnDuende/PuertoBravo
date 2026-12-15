@@ -28,8 +28,8 @@ import random
 from .ajustes import Ajustes
 
 AJ = Ajustes("capo", {
-    # tu gente
-    "paga_baja_pct": 50, "paga_alta_pct": 180, "lealtad_baja_resta": 2, "lealtad_alta_suma": 1, "olvido_dias": 5, "olvido_resta": 1,
+    # tu gente. La paga alta suma más que el olvido: quien la cobra no se queda igual aunque no se le hable.
+    "paga_baja_pct": 50, "paga_alta_pct": 180, "lealtad_baja_resta": 2, "lealtad_alta_suma": 2, "olvido_dias": 5, "olvido_resta": 1,
     "impago_resta": 15, "traicion_lealtad": 25, "traicion_prob": 8,
     # tareas
     "camello_min": 6, "camello_max": 14, "camello_comision": 30, "camello_detencion": 6, "camello_baja_dias": 3,
