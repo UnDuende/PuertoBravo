@@ -928,6 +928,8 @@ class VidaProtagonista:
             posts.append(tr("{autor}: {texto}").format(autor=self._vp_autor(rng), texto=t))
         for t in reversed(self.vs_cotilleos_muro()):             # la prensa del corazón: tus citas (vida_sigue.py)
             posts.insert(0, t)
+        for t in reversed(self.sis.marli.muro_historia()):       # lo que la historia de Marli dice que se ha publicado (marli.py)
+            posts.insert(0, t)
         for t in self.ru_muro(rng):                              # El Muelle también se hace eco de lo que se dice (rumores.py)
             posts.append(tr("{autor}: {texto}").format(autor=self._vp_autor(rng), texto=t))
         for t in self.po_muro(rng):                              # y de la campaña, el pleno y los escándalos (politica.py)

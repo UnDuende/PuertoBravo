@@ -52,6 +52,8 @@ _NUM = {
     "reconoce_pct": (tr("Probabilidad al día de que te reconozca un niño rescatado"), _G_VIDA, _PCT, 0, 100),
     "amistad_final": (tr("Amistad que da acabar la historia"), _G_VIDA, "", 0, 100),
     "prestigio_final": (tr("Prestigio que da acabar la historia"), _G_VIDA, "", 0, 100),
+    "muelle_dias": (tr("Días que se lee en El Muelle lo que publica la historia"), _G_VIDA, tr("Si la escena no dice los suyos."), 1, 365),
+    "muelle_max": (tr("Publicaciones de la historia que se guardan como mucho"), _G_VIDA, "", 1, 100),
 }
 _HUECOS_VIDA = tr("{pareja}, {ex}, {hijo}, {decision} (lo último que decidiste en una historia) y {nombre}; [o|a] cambia con tu protagonista")
 _FRASES = {
@@ -77,8 +79,10 @@ _FRASES = {
     "frases_aclara_cierto": (tr("Te aclara un rumor que es verdad"), "{aclaracion}"), "frases_aclara_falso": (tr("Te aclara un rumor que es mentira"), "{aclaracion}"),
     "frases_aclara_medias": (tr("Te aclara un rumor a medias"), "{aclaracion}"), "frases_amanecer": (tr("Lo raro de la madrugada en la cabaña"), ""),
     "frases_alojada": (tr("En El Muelle, mientras vive en tu casa"), ""), "frases_conocida_lejos": (tr("Lo que se dice de ella antes de conocerla"), ""),
+    "frases_muelle": (tr("Al publicarse algo de la historia en El Muelle, si la escena no dice lo suyo"), ""),
+    "frases_historia_sigue": (tr("Cuando acaba la espera entre dos misiones de la historia"), "{titulo}, {lugar}"),
 }
-_ENTEROS = ("consulta_precio", "interpretar_precio", "consejo_precio", "hierbas_hallazgos", "cafe_dias", "aniversario_dias", "vision_metros", "premonicion_metros")
+_ENTEROS = ("muelle_dias", "muelle_max", "consulta_precio", "interpretar_precio", "consejo_precio", "hierbas_hallazgos", "cafe_dias", "aniversario_dias", "vision_metros", "premonicion_metros")
 
 
 def _campos_ajuste():
@@ -104,7 +108,8 @@ _EFECTOS = [("animo", tr("Sube el ánimo")), ("salud", tr("Devuelve salud")), ("
     [(k, tr("Pone la protección {k}").format(k=k)) for k in marli.PROTECCIONES]
 _CLASES_ESCENA = [("aviso", tr("Aviso del contenido antes de empezar")), ("sueno", tr("Un sueño que queda en el diario")),
                   ("comentario", tr("Frases que dependen de tu vida")), ("turba", tr("La turba en la puerta")), ("grabacion", tr("Escuchar una grabación por capas")),
-                  ("madrugada", tr("Esperar a una hora")), ("rescate", tr("El rescate, sala a sala y contra el reloj")), ("soborno", tr("La llamada del soborno")),
+                  ("madrugada", tr("Esperar a una hora")), ("tiempo", tr("Pasan unas horas, y se cuenta qué pasa")),
+                  ("muelle", tr("Se publica algo en El Muelle")), ("rescate", tr("El rescate, sala a sala y contra el reloj")), ("soborno", tr("La llamada del soborno")),
                   ("juicio", tr("El juicio, según las pruebas")), ("final", tr("Lo que te da al acabar"))]
 
 
@@ -184,7 +189,17 @@ ESQUEMAS = {
         c("salva", tr("Personas que salen contigo"), "entero", minimo=0, maximo=100),
         c("riesgo", tr("Probabilidad de hacer ruido"), "decimal", _PCT, minimo=0, maximo=100),
         c("esperan", tr("Personas que se quedan esperando a que vuelvas"), "entero", minimo=0, maximo=100),
-        c("recoge", tr("Vuelves a por los que esperan"), "si_no", defecto=False)]},
+        c("recoge", tr("Vuelves a por los que esperan"), "si_no", defecto=False),
+        c("muelle_mal", tr("Si sale mal, lo que se publica al día siguiente en El Muelle"), "largo", tr("En la turba. Vacío: nada."))]},
+    "reloj_marli": {"titulo": tr("El tiempo que pasa"), "resumen": lambda d: (tr("{n} horas").format(n=d["horas"]) if d.get("horas") else tr("hasta las {h}").format(h=d.get("hasta", "?"))), "campos": [
+        c("horas", tr("Horas que pasan"), "decimal", tr("Pasan siempre. Si lo dejas en cero, cuenta «hasta las»."), minimo=0, maximo=72),
+        c("hasta", tr("Hasta las"), "entero", tr("La hora a la que se llega, de 0 a 23."), minimo=0, maximo=23),
+        c("desde", tr("Solo si son más de las"), "entero", tr("Con «hasta las», el reloj solo pasa si la hora de ahora está entre esta y aquella: "
+                                                            "de las 7 hasta las 21 es «si aún es de día, hasta que anochezca». Vacío: siempre."), minimo=0, maximo=23),
+        c("dormir", tr("Se pasa durmiendo"), "si_no", tr("Como al dormir: el hambre, la sed y el cansancio pasan como de noche."), defecto=False)]},
+    "publicacion_marli": {"titulo": tr("Publicación en El Muelle"), "resumen": lambda d: (d.get("texto") or "?")[:70], "campos": [
+        c("autor", tr("Quién lo publica"), ayuda=tr("Vacío: un vecino cualquiera, con un nombre al azar.")),
+        c("texto", tr("Lo que publica"), "largo", req=True)]},
     "sala_marli": {"titulo": tr("Sala del rescate"), "resumen": lambda d: (d.get("texto") or "?")[:70], "campos": [
         c("texto", tr("Lo que encuentras"), "largo", req=True), c("sonido", tr("Sonido"), "ref", ref="sonido"),
         c("opciones", tr("Lo que puedes hacer"), "lista", sub="opcion_escena_marli")]},
@@ -198,13 +213,18 @@ ESQUEMAS = {
     "escena_marli": {"titulo": tr("Escena de la historia de Marli"), "resumen": lambda d: f"{d.get('id', '?')} ({d.get('clase', '?')})", "campos": [
         c("id", tr("Identificador"), req=True, ayuda=tr("Un paso «dar» de una misión con «Escena de la historia de Marli» la abre.")),
         c("clase", tr("Clase"), "opcion", ops=_CLASES_ESCENA, req=True, defecto="comentario", recarga=True),
+        c("reloj", tr("El tiempo que pasa antes"), "objeto", tr("Lo que cuenta la historia que pasa antes de esta escena: el reloj del juego lo pasa también, "
+                                                              "según la opción «El reloj en la historia de Marli». Vacío: nada."), sub="reloj_marli"),
         c("clave", tr("Nombre de la decisión que deja"), ayuda=tr("Para que los pasos de después dependan de lo elegido (si_clave y si_opcion)."),
           si=_es("turba", "grabacion", "rescate", "soborno", "juicio")),
-        c("texto", tr("Lo que se cuenta"), "largo", si=_es("aviso", "turba", "madrugada", "rescate", "soborno", "juicio", "final")),
+        c("texto", tr("Lo que se cuenta"), "largo", si=_es("aviso", "turba", "madrugada", "tiempo", "muelle", "rescate", "soborno", "juicio", "final")),
         c("frase_saltar", tr("Al dejar la historia para otro momento"), "largo", si=_es("aviso")),
         c("nombre", tr("Nombre del sueño"), si=_es("sueno")), c("tono", tr("Tono del sueño"), si=_es("sueno")),
         c("resumen", tr("Lo que queda en el diario de sueños"), "largo", si=_es("sueno")),
         c("pasos", tr("Pasos del sueño"), "lista", tr("Como los de los sueños al dormir."), sub="paso_sueno", si=_es("sueno")),
+        c("despertar", tr("Hora de despertar"), "entero", tr("Mientras se sueña, el reloj pasa durmiendo hasta esta hora, de 0 a 23. Vacío: no pasa."),
+          minimo=0, maximo=23, si=_es("sueno")),
+        c("publicaciones", tr("Lo que se publica"), "lista", tr("Sale arriba del todo en El Muelle, en el móvil."), sub="publicacion_marli", si=_es("muelle")),
         c("variantes", tr("Variantes"), "lista", tr("Se dice la primera que se cumpla."), sub="variante_marli", si=_es("comentario")),
         c("sonido", tr("Sonido"), "ref", ref="sonido", si=_es("turba")),
         c("opciones", tr("Opciones"), "lista", sub="opcion_escena_marli", si=_es("turba", "soborno")),
@@ -224,7 +244,8 @@ ESQUEMAS = {
         c("frase_condena", tr("Si se le condena"), "largo", si=_es("juicio")), c("frase_parcial", tr("Si se condena a medias"), "largo", si=_es("juicio")),
         c("frase_absuelto", tr("Si sale absuelto"), "largo", si=_es("juicio")),
         c("receta", tr("Lo que te enseña"), ayuda=tr("El identificador de una de «Lo que enseña Marli»."), si=_es("final")),
-        c("dias", tr("Días hasta el aniversario"), "entero", minimo=1, maximo=3650, si=_es("final"))]},
+        c("dias", tr("Días"), "entero", tr("En el final, los que pasan desde la madrugada del rescate hasta la llamada del aniversario. En lo que se publica "
+                                           "en El Muelle, los que se lee; vacío, los de los números de Marli."), minimo=1, maximo=3650, si=_es("final", "muelle"))]},
     "grabacion_marli": {"titulo": tr("La grabación"), "campos": [
         c("id", tr("Identificador"), req=True), c("titulo", tr("Título"), req=True),
         c("oficios", tr("Oficios"), "textos", tr("Déjalo vacío: es de la historia.")),
@@ -250,6 +271,9 @@ _CAMPO_PASO = c("marli", tr("Escena de la historia de Marli"), ayuda=tr("En un p
                 si=lambda d: d.get("tipo") == "dar")
 _CAMPO_VIDA = c("marli_historia", tr("Poder jugar la historia de Marli"), "entero",
                 tr("Uno: haber conocido a Marli, tenerle algo de confianza y la opción «Historias con temas delicados» encendida."), minimo=0, maximo=1)
+_CAMPO_ESPERA = c("marli_dias", tr("Días de espera desde la misión anterior de la historia de Marli"), "entero",
+                  tr("Cuando la historia cuenta que pasan días, la misión espera esos días desde la última que acabaste. Con la opción «El reloj en "
+                     "la historia de Marli» en no, no se espera."), minimo=0, maximo=365)
 
 
 def aplicar(esquemas, secciones):
@@ -258,8 +282,9 @@ def aplicar(esquemas, secciones):
     if paso is not None and not any(x["k"] == "marli" for x in paso["campos"]):
         paso["campos"].append(dict(_CAMPO_PASO))
     vida = esquemas.get("requisitos_vida")
-    if vida is not None and not any(x["k"] == "marli_historia" for x in vida["campos"]):
-        vida["campos"].append(dict(_CAMPO_VIDA))
+    for campo in (_CAMPO_VIDA, _CAMPO_ESPERA):
+        if vida is not None and not any(x["k"] == campo["k"] for x in vida["campos"]):
+            vida["campos"].append(dict(campo))
     pos = next((k for k, x in enumerate(secciones) if x[0] == "ajuste_tiempo_real"), len(secciones) - 1) + 1
     secciones[pos:pos] = SECCIONES
 

@@ -143,6 +143,10 @@
      ]
     },
     {
+     "tipo": "dar",
+     "marli": "muelle_ropa"
+    },
+    {
      "tipo": "recoger",
      "aqui": true,
      "objeto": "Una zapatilla de niño y un camión de juguete",
@@ -242,9 +246,10 @@
     "mrl2"
    ],
    "requiere_vida": {
-    "marli_historia": 1
+    "marli_historia": 1,
+    "marli_dias": 2
    },
-   "resumen": "En el Mesón de la Trucha, Rosario, la madre de Nico, tiene algo que nadie ha querido escuchar.",
+   "resumen": "Unos días después, en el Mesón de la Trucha, Rosario, la de la panadería, la madre de Nico, tiene algo que nadie ha querido escuchar.",
    "pasos": [
     {
      "tipo": "dialogo",
@@ -332,7 +337,7 @@
       ],
       [
        "Marli",
-       "Y fue él quien dijo en el pleno, hace dos meses, que quizá habría que mirar quién vive sola en el monte."
+       "Y fue él quien dijo en el pleno, hace casi medio año, que quizá habría que mirar quién vive sola en el monte."
       ]
      ]
     }
@@ -449,6 +454,11 @@
      ]
     },
     {
+     "tipo": "ir",
+     "lugar": "ff_marli",
+     "texto": "Vuelve a Fuentefría. Esta noche se duerme poco en la cabaña de Marli."
+    },
+    {
      "tipo": "dialogo",
      "lineas": [
       [
@@ -462,11 +472,6 @@
      ],
      "si_clave": "mrl_plan",
      "si_opcion": 3
-    },
-    {
-     "tipo": "ir",
-     "lugar": "ff_marli",
-     "texto": "Vuelve a Fuentefría. Esta noche se duerme poco en la cabaña de Marli."
     }
    ]
   },
@@ -583,6 +588,10 @@
      ]
     },
     {
+     "tipo": "dar",
+     "marli": "amanecer_ermita"
+    },
+    {
      "tipo": "dialogo",
      "lineas": [
       [
@@ -629,7 +638,7 @@
    "requiere_vida": {
     "marli_historia": 1
    },
-   "resumen": "En la redacción de El Faro, en Puerto Bravo, saben que Valcárcel tiene abogados, amigos y prisa. Hay que juntar las pruebas antes que él.",
+   "resumen": "En la redacción de El Faro, en Puerto Bravo, saben que Valcárcel tiene abogados, amigos y prisa. Hay que juntar las pruebas antes que él, y que Lidia, la testigo, llegue a declarar.",
    "pasos": [
     {
      "tipo": "dialogo",
@@ -671,12 +680,40 @@
      ]
     },
     {
+     "tipo": "dar",
+     "marli": "muelle_prensa",
+     "si_clave": "mrl_prensa",
+     "si_opcion": 1
+    },
+    {
      "tipo": "escoltar",
      "lugar": "comisaria_puerto",
      "destino": "ayuntamiento",
      "persona": "Lidia, la testigo",
      "texto": "Lidia, una de las trabajadoras rescatadas, va a declarar. Acompáñala desde la Comisaría del Puerto hasta el ayuntamiento, donde están los juzgados. Que no se quede sola ni un momento."
     },
+    {
+     "tipo": "dar",
+     "marli": "declaracion"
+    }
+   ]
+  },
+  {
+   "id": "mrl7",
+   "titulo": "Café para dos",
+   "capitulo": 19,
+   "contacto": "El sargento Olmedo",
+   "lugar": "ayuntamiento",
+   "requiere": [
+    "mrl6"
+   ],
+   "requiere_vida": {
+    "marli_historia": 1,
+    "marli_dias": 3
+   },
+   "final": "Marli sigue en su cabaña del monte. Unos la buscan a escondidas y otros todavía la llaman bruja. Tú sabes lo que es: alguien que escuchó cuando nadie más quería hacerlo.",
+   "resumen": "Unos días después, el juicio contra don Aurelio Valcárcel en el ayuntamiento de Puerto Bravo. Y luego, Marli te espera en la cabaña con el café hecho.",
+   "pasos": [
     {
      "tipo": "dialogo",
      "lineas": [
@@ -719,24 +756,12 @@
      ],
      "si_clave": "mrl_juicio",
      "si_opcion": 3
-    }
-   ]
-  },
-  {
-   "id": "mrl7",
-   "titulo": "Café para dos",
-   "capitulo": 19,
-   "contacto": "Marli",
-   "lugar": "ff_marli",
-   "requiere": [
-    "mrl6"
-   ],
-   "requiere_vida": {
-    "marli_historia": 1
-   },
-   "final": "Marli sigue en su cabaña del monte. Unos la buscan a escondidas y otros todavía la llaman bruja. Tú sabes lo que es: alguien que escuchó cuando nadie más quería hacerlo.",
-   "resumen": "Marli te espera en la cabaña con el café hecho. Esta vez no hay nada que investigar.",
-   "pasos": [
+    },
+    {
+     "tipo": "ir",
+     "lugar": "ff_marli",
+     "texto": "Sube a la cabaña de Marli, en lo alto del monte de Fuentefría. Te espera con el café hecho."
+    },
     {
      "tipo": "dialogo",
      "lineas": [

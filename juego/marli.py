@@ -55,7 +55,7 @@ AJ = Ajustes("ajuste_marli", {
     "llamada_noche_pct": 10, "cafe_dias": 7, "cafe_animo": 30, "rumor_calle_pct": 25,
     "hierbas_minutos": 60, "hierbas_hallazgos": 3, "hierbas_raras_pct": 15, "aprender_minutos": 120, "preparar_minutos": 30,
     "suaves_pct": 50, "ultima_hora_salud": 8, "vision_metros": 70, "vision_cada": 6, "premonicion_metros": 60, "premonicion_cada": 20,
-    "aniversario_dias": 30, "reconoce_pct": 20, "amistad_final": 25, "prestigio_final": 6,
+    "aniversario_dias": 30, "reconoce_pct": 20, "amistad_final": 25, "prestigio_final": 6, "muelle_dias": 3, "muelle_max": 12,
 }, {
     "frases_primera": [tr("La puerta se abre antes de que llames. «Me llamo Marli. Siéntate, que el monte cansa.»")],
     "frases_saludo": [tr("Marli levanta la vista del caldero. «Pasa. El café está hecho.»")],
@@ -101,6 +101,8 @@ AJ = Ajustes("ajuste_marli", {
     "frases_amanecer": [tr("Al otro lado de la ventana algo suena tres veces.")],
     "frases_alojada": [tr("Marli sigue en tu casa mientras abajo se calman las cosas.")],
     "frases_conocida_lejos": [tr("Hay una mujer en el monte de Fuentefría a la que unos buscan a escondidas y otros llaman bruja.")],
+    "frases_muelle": [tr("Te vibra el móvil: algo nuevo en El Muelle. Lo lees en el móvil, en la red social.")],
+    "frases_historia_sigue": [tr("Han pasado los días que hacían falta. Nueva misión disponible: {titulo}, en {lugar}.")],
 }, cero=("amistad_visita", "amistad_charla", "amistad_consulta", "consulta_precio", "interpretar_precio", "consejo_precio", "historia_amistad",
          "coqueteo_amistad", "llamada_noche_pct", "rumor_calle_pct", "hierbas_raras_pct", "reconoce_pct", "amistad_final", "prestigio_final",
          "amistad_conocer", "suaves_pct"))
@@ -144,6 +146,36 @@ honrado.REQUISITOS_VIDA["marli_historia"] = (
     lambda p, v: tr("conocer a Marli, la curandera de Fuentefría, tenerle algo de confianza y la opción «Historias con temas delicados» encendida"))
 
 
+def ids_historia(p):
+    """Las misiones de «El secreto de los niños desaparecidos»: las que piden poder jugar la historia de Marli."""
+    return [m["id"] for m in (p.datos or {}).get("misiones", []) if isinstance(m.get("requiere_vida"), dict) and "marli_historia" in m["requiere_vida"]]
+
+
+def dias_desde_la_ultima(p):
+    """Los días desde que acabaste la última misión de la historia; None si aún no has hecho ninguna. Lo que se acaba de
+    completar y aún no está apuntado (Marli._apuntar_hechas lo apunta en el siguiente rato) es de hoy."""
+    ids = set(ids_historia(p))
+    ultima = next((m for m in reversed(p.completadas) if m in ids), None)
+    if ultima is None:
+        return None
+    hechas = (p.j.marli.historia or {}).get("hechas") or {}
+    return p.dia - int(num(hechas.get(ultima), p.dia))
+
+
+def _espera_cumplida(p, v):
+    """«Durante días...», «unos días después»: la misión espera esos días desde la anterior, si la opción marli_reloj deja."""
+    if p.cfg["marli_reloj"] == "no":
+        return True
+    n = dias_desde_la_ultima(p)
+    return n is None or n >= int(v)
+
+
+honrado.REQUISITOS_VIDA["marli_dias"] = (
+    _espera_cumplida,
+    lambda p, v: tr("que pasen {n} días desde lo último de la historia de Marli; faltan {faltan}").format(
+        n=int(v), faltan=max(1, int(v) - int(dias_desde_la_ultima(p) or 0))))
+
+
 def opciones(lista_p, si_no, D):
     """Las opciones de Marli y de su historia, en Vida, reputación y consecuencias (menus_opciones.py)."""
     dep = D("marli")
@@ -169,6 +201,13 @@ def opciones(lista_p, si_no, D):
               tr("Con sí, que es lo de serie, si te atraen las mujeres (Opciones, Contenido para adultos, Me atraen) y tienes la vida sentimental, puedes "
                  "coquetear con Marli cuando os conocéis lo bastante. Es adulta y decide ella: con prisas, te frena. Con el contenido para adultos, "
                  "con mucha confianza, alguna noche no bajas al pueblo, contado con un fundido. Con no, vuestra relación es de amistad."), depende=dep),
+        lista_p("marli_reloj", tr("El reloj en la historia de Marli"),
+                {"agenda": tr("sí, salvo si choca con tu agenda"), "siempre": tr("siempre"), "no": tr("no")},
+                tr("Cuando «El secreto de los niños desaparecidos» cuenta que pasan unas horas, el reloj del juego también las pasa: esperas a que "
+                   "anochezca, duermes de verdad para tener el sueño (con hambre, sed y cansancio, como al dormir), el rescate gasta los minutos que dura "
+                   "y, cuando dice que pasan días, la misión siguiente espera esos días. Con sí, salvo si choca con tu agenda, que es lo de serie, el reloj no salta "
+                   "por encima de una quedada, tu boda, tu juicio, un pedido o un recordatorio tuyo: te lo dice y sigue la historia sin adelantarlo. "
+                   "Con siempre, salta aunque te pierdas algo. Con no, el reloj no se mueve por la historia y no hay que esperar entre misiones."), depende=dep),
         si_no("historias_delicadas", tr("Historias con temas delicados: desapariciones y trata"),
               tr("Con sí, que es lo de serie, se puede jugar la historia de Marli «El secreto de los niños desaparecidos»: siete misiones sobre la desaparición de "
                  "niños y la trata de personas en Fuentefría, contadas como una investigación y un rescate, sin violencia contra los niños en escena ni nada explícito. "
@@ -288,6 +327,7 @@ class Marli(Subsistema):
         self._contados = set()
         self._llamada_hoy = None              # (día, hora) de la llamada de esta noche, si toca
         self._minuto = 0.0
+        self._n_hechas = None                 # cuántas misiones completadas había la última vez que se miró
 
     def conectar(self, eventos):
         eventos.escuchar("tiempo", self._al_tiempo)
@@ -372,6 +412,7 @@ class Marli(Subsistema):
     def _al_tiempo(self, minutos, dt):
         if not self.activo():
             return
+        self._apuntar_hechas()
         self._caducar()
         if self.activa("vision"):
             self._t_vision -= dt
@@ -385,6 +426,43 @@ class Marli(Subsistema):
         if self._minuto >= 10:                   # lo de cada rato: la llamada de la noche y el rumor de la calle
             self._minuto = 0.0
             self._cada_rato()
+
+    def _apuntar_hechas(self):
+        """El día en que acabas cada misión de la historia (j.marli.historia["hechas"]), para las esperas entre misiones. Las
+        que ya estaban hechas al cargar una partida de antes no hacen esperar."""
+        p = self.p
+        n = len(p.completadas)
+        if n == self._n_hechas:
+            return
+        primera = self._n_hechas is None
+        self._n_hechas = n
+        st = self.st
+        h = st.historia if isinstance(st.historia, dict) else {}
+        hechas = dict(h.get("hechas") or {})
+        nuevas = [m for m in ids_historia(p) if m in p.completadas and m not in hechas]
+        if not nuevas:
+            return
+        for m in nuevas:
+            hechas[m] = -100000 if primera else p.dia
+        h["hechas"] = hechas
+        ya = [m["id"] for m in p.misiones_disponibles() if m["id"] in ids_historia(p)]      # las que ya se han anunciado al completar
+        h["avisadas"] = list(dict.fromkeys(list(h.get("avisadas") or []) + ya))
+        st.historia = h
+
+    def _avisar_siguiente(self):
+        """Cuando acaba la espera de una misión de la historia, se dice que ya está, como al completar la anterior."""
+        p = self.p
+        h = self.st.historia if isinstance(self.st.historia, dict) else {}
+        avisadas = list(h.get("avisadas") or [])
+        for m in p.misiones_disponibles():
+            if m["id"] in avisadas or "marli_dias" not in (m.get("requiere_vida") or {}):
+                continue
+            h["avisadas"] = avisadas + [m["id"]]
+            self.st.historia = h
+            l = p.lugares.get(m["lugar"])
+            p.son("notificacion", cat="interfaz")
+            p.decir(AJ.frase("frases_historia_sigue", titulo=m.get("titulo", ""), lugar=p.nombre_lugar(l) if l is not None else ""))
+            return
 
     def _caducar(self):
         st = self.st
@@ -442,6 +520,8 @@ class Marli(Subsistema):
         p, st = self.p, self.st
         if not st.conocida or p.mision:
             return
+        if historia_activa(p):
+            self._avisar_siguiente()
         h = int(p.reloj // 60) % 24
         if self._llamada_hoy and self._llamada_hoy[0] == p.dia and h == self._llamada_hoy[1] and st.llamada_dia != p.dia:
             self._llamada_hoy = None
@@ -528,6 +608,15 @@ class Marli(Subsistema):
         if h.get("alojada") and "mrl5" not in self.p.completadas:
             out.append(AJ.frase("frases_alojada", rng=rng))
         return out
+
+    def muro_historia(self):
+        """Lo que la historia ha publicado en El Muelle y aún se lee estos días (vida_protagonista.vp_muro): arriba del todo."""
+        if not self.activo():
+            return []
+        h = self.st.historia if isinstance(self.st.historia, dict) else {}
+        d = self.p.dia
+        pubs = [x for x in (h.get("muelle") or []) if isinstance(x, dict) and int(num(x.get("dia"), d + 1)) <= d <= int(num(x.get("hasta"), -1))]
+        return [tr("{autor}: {texto}").format(autor=x.get("autor", ""), texto=x.get("texto", "")) for x in reversed(pubs)]
 
     def opciones_lugar(self, l):
         """En las tabernas y los bares, preguntar por la mujer del monte (golpes_oficios.con_lugar)."""

@@ -285,7 +285,7 @@ FOTO = ("dificultad", "velocidad_juego", "tiempo_extra", "reflejos_solos", "punt
         "tareas_en_grupo", "tareas_grupo_orden", "tareas_grupo_confirmar", "antiguo_dueno", "antiguo_dueno_denuncias",
         "agente_especial", "encargos_especiales", "reserva_cubre", "avisos_suben", "duracion_dia", "duracion_dia_minutos", "reloj_sistema", "viajes_reales",
         "suenos_noche", "suenos_modo", "suenos_mundo", "suenos_pesadillas", "suenos_sin_logica", "suenos_cortes", "suenos_ruidos", "suenos_huella", "suenos_diario",
-        "suenos_eroticos", "suenos_humedos", "drogas_voluntad", "marli", "marli_protecciones", "marli_llamadas", "marli_rumores", "marli_coqueteo", "historias_delicadas",
+        "suenos_eroticos", "suenos_humedos", "drogas_voluntad", "marli", "marli_protecciones", "marli_llamadas", "marli_rumores", "marli_coqueteo", "historias_delicadas", "marli_reloj",
         "plantilla_oficina", "licitaciones", "charla_pasajeros", "puesto_mercado",
         "rescates_graves", "rescates_reconocen", "juicios_orales", "juicios_revision", "informante_prensa", "informante_calle", "estilos_juego", "estilos_intensidad",
         "adicciones_pareja", "pareja_complice", "conocidos_mas", "padrinos",
