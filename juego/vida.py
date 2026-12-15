@@ -91,7 +91,7 @@ class Vida:
             pj["genero"] = fijo
         j.personaje = pj["id"]
         j.nombre = str(pj.get("nombre") or tr("Dani"))[:MAX_NOMBRE]
-        j.apellido = str(pj.get("apellido") or ("" if pj["id"] == PROPIO else tr("Roca")))[:MAX_NOMBRE]
+        j.apellido = str(pj.get("apellido") or (tr("Roca") if pj["id"] == "dani" else ""))[:MAX_NOMBRE]
         j.genero = genero.poner(pj.get("genero"))
         j.voz = pj.get("voz") if pj.get("voz") in ("dani", "alex", "sam", "cris") else "dani"
         j.nombre_dicho = limpiar_nombre(pj.get("dicho", "")) if pj["id"] == PROPIO else ""
