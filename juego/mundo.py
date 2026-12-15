@@ -278,7 +278,8 @@ SECCIONES_ALMACENES = ("ajuste_almacenes", "produccion_legal")
 # Las relaciones que se tuercen o se estrechan (relaciones.json; adicciones_pareja.py, pareja_complice.py, conocidos_mas.py y
 # padrinos.py): las adicciones, el lado malo con tu pareja, más formas de tratar a tus conocidos y los padrinos de tus ceremonias
 SECCIONES_RELACIONES = ("ajuste_adicciones", "adicciones", "ajuste_complices", "caracteres_complice", "planes_complice", "ajuste_conocidos_mas",
-                        "regalos_conocidos", "apuros_conocidos", "favores_conocidos", "ajuste_padrinos", "ceremonias")
+                        "regalos_conocidos", "apuros_conocidos", "favores_conocidos", "ajuste_padrinos", "ceremonias",
+                        "ajuste_pareja_altibajos", "climas_pareja", "temperamentos_pareja", "sucesos_pareja", "ajuste_pareja_banda", "oficios_riesgo_pareja")
 # La naturaleza (naturaleza.json, naturaleza.py, issue 203): los números y las frases, los entornos (el campo, la ribera, la
 # espesura, las dunas...) y los animales que se dejan ver
 SECCIONES_NATURALEZA = ("ajuste_naturaleza", "entornos_naturaleza", "animales_naturaleza")
@@ -1122,7 +1123,7 @@ def configurar_modulos(d):
     vida_honrada.configurar(d)                                 # los rasgos, los concursos, las empresas, las charlas y los datos
     from . import mundo_abierto, novatos, calle_ausencia       # noqa: F401  (calle_ausencia apunta sus ajustes al cargarse)
     mundo_abierto.configurar(d)                                # lo que abre cada localidad (1.8.5)
-    from . import banda_heridos, ninera, ropa_hijos, carretera, carretera_a_pie, parque_rampas, suenos_noche, voluntad, tiempo_real, coche_funebre, sepulturero, carpinteria_ataudes, funeraria_propia, marli, vida_civica, estilos, produccion_legal, adicciones_pareja, pareja_complice, conocidos_mas, padrinos, naturaleza, casa_encargo      # noqa: F401  (apuntan sus ajustes al cargarse; vida_civica, los de emergencias, juicios_orales e informante)
+    from . import banda_heridos, ninera, ropa_hijos, carretera, carretera_a_pie, parque_rampas, suenos_noche, voluntad, tiempo_real, coche_funebre, sepulturero, carpinteria_ataudes, funeraria_propia, marli, vida_civica, estilos, produccion_legal, adicciones_pareja, pareja_complice, conocidos_mas, padrinos, pareja_altibajos, pareja_banda, naturaleza, casa_encargo      # noqa: F401  (apuntan sus ajustes al cargarse; vida_civica, los de emergencias, juicios_orales e informante)
     from . import clientela, negocios_mas, tragaperras, banda_negocios, banda_viva, banda_tareas, banda_romance, banda_chofer, salud, movil_vivo, fiestas_mas, carnes, oficios_jugados, deportes, metas, alquileres, familia_prota, reglas, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, ciudad_mas, vida_mas, mundo_vida, sonido_mas, historia_mas      # noqa: F401  (adultos_ciudad y cruces llegan con oficios_jugados)  (1.8.6: issues 134, 135, 139, 140 y 141)
     salud.configurar(d)                                        # las enfermedades (1.8.6, issue 141)
     from . import prestigio_vivo, enfermedades_cronicas        # noqa: F401  (prestigio_vivo apunta sus ajustes al cargarse)

@@ -442,12 +442,14 @@ class Adultos:
                 partes.append(tr("No vivís juntos."))
             partes.append(self.fam_ia_txt(pid))                  # los hijos, el embarazo o la adopción (familia.py)
             partes.append(tr('Cómo os va ahora: {txt}.').format(txt=self.afinidad_txt(r)))
+            partes.append(self.sis.pareja_altibajos.ia_txt(pid))   # la racha en que estáis (pareja_altibajos.py)
+            partes.append(self.sis.pareja_banda.ia_txt(pid))       # si está en tu banda (pareja_banda.py)
         elif r.get("estado") == "ex":
             partes.append(tr('{yo} fue tu pareja, pero lo dejasteis.').format(yo=yo) +
                           (" " + tr('Rompisteis {hace}.').format(hace=hace(r["ruptura_dia"])) if r.get("ruptura_dia") is not None else ""))
         else:
             partes.append(tr('{yo} es alguien que conoces de tu vida: {txt}.').format(yo=yo, txt=self.afinidad_txt(r)))
-        return " ".join(partes)
+        return " ".join(x for x in partes if x)
 
     def hielo_ex(self, r):
         """Cuántos días le quedan a la expareja de resentimiento tras la ruptura (issue 41): mientras tanto corta al

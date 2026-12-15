@@ -409,6 +409,7 @@ def vida_social(p, directo=None):
                 estado = p.sep_estado_txt(r)
             herida = encuentros.desconfianza(p, pid) if j.pareja == pid else 0
             lista.append(Opcion(lambda: tr('{estado}. {capitalize}. Habéis tenido {get} citas').format(estado=(estado), capitalize=(p.afinidad_txt(p.relacion(pid)).capitalize()), get=(p.relacion(pid).get('citas', 0)))
+                                + p.sis.pareja_altibajos.estado_txt(pid)      # la racha en que estáis y si te ha sido infiel (pareja_altibajos.py)
                                 + (". " + encuentros.AJ.frase("frases_desconfia", d=encuentros.desconfianza(p, pid)) if j.pareja == pid and encuentros.desconfianza(p, pid) else ""),
                                 ayuda=tr("Cómo va vuestra relación y cuántas citas lleváis. Las charlas, las citas y los regalos os acercan; si pasas días sin dar señales, se resiente.")))
             from .intimidad import GESTOS
@@ -430,6 +431,8 @@ def vida_social(p, directo=None):
             lista += p.sis.joyas.opciones_ficha(pid)               # las joyas que le regalaste y lleva (joyas_puestas.py)
             lista += p.sis.adicciones.opciones_ficha(pid, pers, cara, lambda: mf.refrescar(False))     # su adicción, si la tiene (adicciones_pareja.py)
             lista += p.sis.complices.opciones_ficha(pid, pers, cara, lambda: mf.refrescar(False))      # proponerle el lado malo (pareja_complice.py)
+            lista += p.sis.pareja_altibajos.opciones_ficha(pid, pers, cara, lambda: mf.refrescar(False))      # hablar de lo vuestro, preguntarle, el detective (pareja_altibajos.py)
+            lista += p.sis.pareja_banda.opciones_ficha(pid, pers, cara, lambda: mf.refrescar(False))      # tu banda y tu oficio (pareja_banda.py)
             if herida:
                 lista.append(Opcion(tr("Pedirle perdón"), exige(lambda: (encuentros.pedir_perdon(p, pers), mf.refrescar(False))),
                                     ayuda=tr("En persona, una vez al día. Si te escucha, la herida se cierra antes; si no, insistir hoy no sirve.")))

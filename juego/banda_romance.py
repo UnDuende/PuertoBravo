@@ -100,6 +100,9 @@ class BandaRomance(Subsistema):
     def opciones_ficha(self, f, hablar):
         if not self.activo():
             return []
+        if f.get("pareja_pid"):                                  # tu pareja, que entró en tu banda (pareja_banda.py)
+            return [Opcion(tr("{n} es tu pareja: lo vuestro, en tu Vida social").format(n=f["n"]), lambda: hablar(tr("{n} es tu pareja: lo vuestro lo vivís desde tu Vida social.").format(n=f["n"])),
+                           ayuda=tr("Entró en tu banda siendo tu pareja. Citas, gestos y todo lo vuestro, desde su ficha de Vida social."))]
         if self.es_tuyo(f):
             return [Opcion(tr("Lo vuestro, en tu Vida social"), lambda: hablar(tr("{n} está en tu Vida social: desde allí quedáis, os veis y pasáis la noche.").format(n=f["n"])),
                            ayuda=tr("Citas, gestos, noches y pedirle que sea tu pareja, como con cualquiera de tu Vida social."))]

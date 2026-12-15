@@ -22,8 +22,9 @@ Lo que se añada aquí tiene que servir a más de un archivo y decir en su docst
 import pygame
 import pytest
 
-# Las opciones que apagan lo que mete ruido o azar en una prueba: sucesos, patrullas, ambulancias y la charla de la gente.
-TRANQUILA = {"sucesos": False, "patrullas_calle": False, "ambulancias": False, "charla_peatones": "nada"}
+# Las opciones que apagan lo que mete ruido o azar en una prueba: sucesos, patrullas, ambulancias, la charla de la gente y
+# los altibajos y la infidelidad de tu pareja (que cambian la relación cada día).
+TRANQUILA = {"sucesos": False, "patrullas_calle": False, "ambulancias": False, "charla_peatones": "nada", "pareja_altibajos": "no", "pareja_infiel": "no"}
 
 
 def texto(o):
