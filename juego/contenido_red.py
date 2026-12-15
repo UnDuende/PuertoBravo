@@ -309,8 +309,21 @@ class ContenidoRed(Subsistema):
         elif que == "recuperar" and m.get("tipo") == "golpe":
             p.sis.golpes_red.recuperar(m)                       # un golpe grande va por su cuenta (golpes_red.py)
         elif que == "recuperar":
-            self.j.contenido.ins = {"id": m.get("id"), "tipo": m.get("tipo")}
-            p.decir(tr("Tenías una escena privada a medias: sigue donde la dejaste."))
+            # La escena local no se puede reconstruir al volver: antes se marcaba como activa sin abrir su interfaz y el
+            # jugador quedaba «a salvo» para siempre (sin atacar, sin policía y sin salir). Se cierra por el mismo camino
+            # que una escena abandonada; si es la persona que la empezó, se reconoce el último punto de control.
+            self.j.contenido.ins = None
+            self.de = None
+            try:
+                punto = max(0, int(m.get("punto") or 0))
+            except (TypeError, ValueError):
+                punto = 0
+            if m.get("lider"):
+                self.enviar("ins", op="fin", id=m.get("id"), valor=punto, delito=0, res="cortado")
+                p.decir(tr("La escena privada anterior no se puede reabrir: se cierra y se reconoce el último punto de control. Ya puedes volver a moverte con normalidad."))
+            else:
+                self.enviar("ins", op="salir", id=m.get("id"))
+                p.decir(tr("La escena privada anterior no se puede reabrir: sales de ella. Ya puedes volver a moverte con normalidad."))
         elif que == "ins_fin" and self.j.contenido.ins and self.j.contenido.ins.get("id") == m.get("id") and int(m.get("reparto") or 0) > 0:
             n = int(m["reparto"])                               # la ha acabado otro de tu grupo: tu parte del botín
             self.j.dinero += n
