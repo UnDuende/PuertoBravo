@@ -179,17 +179,31 @@ def test_la_historia_entera_de_principio_a_fin(robot, datos_de_serie):
                 o["riesgo"] = 0
     prestigio = p.j.ciudadania
     dinero0 = p.j.dinero
+    p.reloj, dia = 10 * 60, p.dia                                 # por la mañana: el sueño es esa noche, y se duerme hasta las siete
     vistos = _jugar(robot, p, "mrl1")
     assert "Antes de empezar" in vistos
     diario = p.j.suenos_noche.diario
     assert diario and diario[-1]["id"] == MH.ID_SUENO and "todavía estoy aquí" in diario[-1]["texto"]
-    assert p.j.marli.historia.get("aviso_visto")
+    assert diario[-1]["dia"] == dia + 1 and len(diario) == 1      # el sueño de la historia, al despertar, y ningún otro esa noche
+    assert p.dia == dia + 1 and 7 * 60 <= p.reloj < 10 * 60, (p.dia, p.reloj)
+    assert "Duermes" in robot.dicho() and p.j.marli.historia.get("aviso_visto")
 
+    p.reloj = 11 * 60
     vistos = _jugar(robot, p, "mrl2")
     assert "La turba, en la puerta" in vistos
+    assert p.reloj >= 21 * 60 or p.reloj < 5 * 60                 # la turba sube de noche
     assert MH.opcion_de(p, "mrl_turba") == 4 and p.j.marli.historia.get("alojada")
     muro = p.sis.marli.muro(random.Random(1))
     assert any(t in muro for t in MR.AJ.lista("frases_alojada"))
+    en_el_muelle = p.vp_muro()                                    # lo que la historia dice que arde en El Muelle, de verdad en el móvil
+    assert any("puerta de la bruja" in t for t in en_el_muelle[:4]), en_el_muelle
+
+    robot.frames(30)                                              # «Durante días...»: Rosario espera unos días
+    assert "mrl3" not in [x["id"] for x in p.misiones_disponibles()]
+    assert any("días desde lo último de la historia de Marli" in t for t in p.falta_vida(next(x for x in p.datos["misiones"] if x["id"] == "mrl3")))
+    p.pasar_horas(48)
+    p.sis.marli._cada_rato()
+    assert "mrl3" in [x["id"] for x in p.misiones_disponibles()] and "Nueva misión disponible: Lo que dice el agua" in robot.dicho()
 
     _jugar(robot, p, "mrl3")
     assert MH.opcion_de(p, "mrl_grabacion") == 1
@@ -203,13 +217,21 @@ def test_la_historia_entera_de_principio_a_fin(robot, datos_de_serie):
     assert p.dia == dia + 1 and h["salvados"] == 9 and h["total"] == 9 and MH.opcion_de(p, "mrl_rescate") == 1
     assert h["pruebas_rescate"] == 2
 
+    assert h["rescate_dia"] == p.dia and p.reloj >= 7 * 60        # amanece en la ermita
+    rescate = p.dia
+
     _jugar(robot, p, "mrl6")
     assert MH.opcion_de(p, "mrl_soborno") == 3 and MH.opcion_de(p, "mrl_prensa") == 1
-    assert MH.opcion_de(p, "mrl_juicio") == 1 and p.j.dinero < dinero0 + 50000      # grabó la llamada: no cobró el soborno
+    assert p.j.dinero < dinero0 + 50000                           # grabó la llamada: no cobró el soborno
+    assert any(t.startswith("El Faro:") for t in p.vp_muro())      # la portada de El Faro, en El Muelle
+    robot.frames(30)
+    assert "mrl7" not in [x["id"] for x in p.misiones_disponibles()]      # el juicio, unos días después
+    p.pasar_horas(72)
 
     _jugar(robot, p, "mrl7")
+    assert MH.opcion_de(p, "mrl_juicio") == 1
     st = p.j.marli
-    assert h["fin"] == p.dia and h["aniversario"] == p.dia + 30
+    assert h["fin"] == p.dia and h["aniversario"] == rescate + 30   # un mes de aquella madrugada
     assert "amuleto_manantial" in st.sabe and st.preparados["amuleto_manantial"] == 1
     assert p.j.ciudadania > prestigio
     assert "Final de la historia" in robot.dicho()
@@ -299,3 +321,41 @@ def test_cada_frase_de_la_historia_y_de_marli_tiene_su_voz_en_espanol_y_en_ingle
     texto_ = MR.AJ.lista("frases_saludo_tormenta")[0]
     assert MR.voz(p, "saludo_tormenta", 0, 0, texto_) is not None
     assert voces.de_dialogo("mrl1", 1, next(x for x in p.datos["misiones"] if x["id"] == "mrl1")["pasos"][1]["lineas"], p.j)
+
+
+# ====================================================================== el reloj sigue a la historia (foro, mensaje 1293)
+def test_con_el_reloj_apagado_la_historia_no_mueve_la_hora_ni_hace_esperar(robot, datos_de_serie):
+    p = _p(robot)
+    p.cfg["marli_reloj"] = "no"
+    p.reloj, dia = 10 * 60, p.dia
+    _jugar(robot, p, "mrl1")
+    assert p.dia == dia and p.reloj < 14 * 60                     # el sueño se cuenta, pero el reloj apenas se mueve
+    _jugar(robot, p, "mrl2")
+    robot.frames(30)
+    assert "mrl3" in [x["id"] for x in p.misiones_disponibles()]  # sin esperar los días que cuenta la historia
+
+
+def test_el_reloj_no_salta_por_encima_de_tu_agenda(robot):
+    p = _p(robot)
+    p.reloj = 10 * 60
+    p.j.quedadas = [{"con": "x", "nombre": "Lucía", "min": p.dia * 1440 + 15 * 60, "estado": "pendiente"}]
+    e = MR.ficha(p, "marli_escenas", "turba")
+    minutos = MH.minutos_reloj(p, e["reloj"])
+    assert minutos == 11 * 60                                     # de las diez de la mañana a las nueve de la noche
+    dicho = MH.adelantar(p, minutos)
+    assert p.reloj == 10 * 60 and "Lucía" in dicho and "no se adelanta" in dicho
+    p.cfg["marli_reloj"] = "siempre"
+    assert "Son las" in MH.adelantar(p, minutos) and p.reloj == 21 * 60
+    assert MH.minutos_reloj(p, e["reloj"]) == 0                   # ya es de noche: no pasa nada
+
+
+def test_si_tu_banda_asusta_mal_al_dia_siguiente_sale_en_el_muelle(robot):
+    p = _p(robot)
+    e = MR.ficha(p, "marli_escenas", "turba")
+    banda = next(o for o in e["opciones"] if o["requiere"] == "banda")
+    MH.publicar(p, dict(e, id="turba_mal"), [{"texto": banda["muelle_mal"]}], desde=1)
+    assert not any("guardaespaldas" in t for t in p.vp_muro())
+    p.pasar_horas(24)
+    assert any("guardaespaldas" in t for t in p.vp_muro()[:3])
+    p.pasar_horas(24 * 5)
+    assert not any("guardaespaldas" in t for t in p.vp_muro())    # pasados sus días, ya no se lee

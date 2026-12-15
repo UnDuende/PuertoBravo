@@ -279,6 +279,7 @@ POR_DEFECTO = {
     "marli_rumores": True,         # se habla de ella en las tabernas, por la calle y en El Muelle
     "marli_coqueteo": True,        # coquetear con ella, si os atraéis
     "historias_delicadas": True,   # «El secreto de los niños desaparecidos»: desapariciones y trata (marli_historia.py)
+    "marli_reloj": "agenda",       # el reloj sigue a la historia de Marli: agenda | siempre | no (marli_historia.py)
     "plantilla_oficina": "normal",  # la Oficina de Empleo manda gente a tus negocios: normal | suave | dura | no (plantilla_oficina.py)
     "licitaciones": "normal",      # concursos grandes para tu empresa: normal | limpias | duras | no (licitaciones.py)
     "charla_pasajeros": "normal",  # lo que se oye de taxista o de repartidor: normal | pocas | muchas | no (charla_pasajeros.py)
@@ -972,6 +973,7 @@ OPCIONES = {
     "suenos_eroticos": ["a_veces", "a_menudo", "no"],
     "drogas_voluntad": ["suave", "completa", "no"],      # las sustancias que quitan la voluntad (voluntad.py)
     "marli_protecciones": ["normal", "suaves", "no"],      # las protecciones de Marli (marli.py)
+    "marli_reloj": ["agenda", "siempre", "no"],            # el reloj en la historia de Marli (marli_historia.py)
     "plantilla_oficina": ["normal", "suave", "dura", "no"],      # la gente de la Oficina de Empleo (plantilla_oficina.py)
     "licitaciones": ["normal", "limpias", "duras", "no"],        # los concursos de tu empresa (licitaciones.py)
     "charla_pasajeros": ["normal", "pocas", "muchas", "no"],     # lo que se oye trabajando (charla_pasajeros.py)

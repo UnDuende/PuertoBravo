@@ -33,6 +33,8 @@
    "reconoce_pct": 20,
    "amistad_final": 25,
    "prestigio_final": 6,
+   "muelle_dias": 3,
+   "muelle_max": 12,
    "frases_primera": [
     "La puerta se abre antes de que llames. Dentro huele a romero, a humo y a algo que hierve despacio.",
     "Una mujer de pelo gris recogido te mira sin prisa, como quien ya sabía tu nombre. «Me llamo Marli. Siéntate, que el monte cansa.»",
@@ -178,6 +180,12 @@
    ],
    "frases_conocida_lejos": [
     "Hay una mujer en el monte de Fuentefría a la que unos buscan a escondidas y otros llaman bruja. Su cabaña está al final de la Senda de la Cumbre."
+   ],
+   "frases_muelle": [
+    "Te vibra el móvil: algo nuevo en El Muelle. Lo lees en el móvil, en la red social."
+   ],
+   "frases_historia_sigue": [
+    "Han pasado los días que hacían falta. Nueva misión disponible: {titulo}, en {lugar}."
    ]
   }
  ],
@@ -957,6 +965,11 @@
   {
    "id": "sueno_ninos",
    "clase": "sueno",
+   "reloj": {
+    "desde": 7,
+    "hasta": 23
+   },
+   "despertar": 7,
    "nombre": "Los niños del agua",
    "tono": "pesadilla",
    "resumen": "Unos niños pedían ayuda entre una nana, agua que corría y un golpe metálico que se repetía. Uno decía: «Por favor, dile a mi madre que todavía estoy aquí».",
@@ -996,9 +1009,33 @@
    ]
   },
   {
+   "id": "muelle_ropa",
+   "clase": "muelle",
+   "dias": 3,
+   "texto": "Te vibra el móvil. En El Muelle, la red social, la ropa de los niños ya está en boca de todos. Lo puedes leer en el móvil, en la red social.",
+   "publicaciones": [
+    {
+     "autor": "",
+     "texto": "La ropa del hijo de Rosario, en la puerta de la bruja. Entre los helechos de su cabaña, en el monte de Fuentefría."
+    },
+    {
+     "autor": "",
+     "texto": "Ya lo decía mi abuela: a la del monte no se le acerca nadie por algo."
+    },
+    {
+     "autor": "",
+     "texto": "Esta noche se acaba. Quien sea del valle y tenga hijos, que suba a la cabaña de la bruja después de cenar."
+    }
+   ]
+  },
+  {
    "id": "turba",
    "clase": "turba",
    "clave": "mrl_turba",
+   "reloj": {
+    "desde": 7,
+    "hasta": 21
+   },
    "texto": "Por la senda suben treinta o cuarenta vecinos con linternas y palos. Delante, Fermín, el del aserradero, con una garrafa de gasolina. «¡Sal, bruja! ¡Devuélvenos a los críos!» Marli no se mueve de la puerta. Tú estás entre los dos.",
    "sonido": "multitud",
    "opciones": [
@@ -1039,7 +1076,8 @@
      "dice_mal": "Los tuyos llegan, pero alguien graba con el móvil. Mañana el vídeo estará en El Muelle: la bruja y su banda.",
      "prestigio": -2,
      "fama": 3,
-     "amistad": 3
+     "amistad": 3,
+     "muelle_mal": "Mirad esto: la bruja del monte tiene guardaespaldas. Dos coches de matones plantados en su puerta. ¿Quién la protege y por qué?"
     },
     {
      "texto": "Llevártela a una casa tuya",
@@ -1048,7 +1086,7 @@
      "exito_pct": 100,
      "bonus": "ninguno",
      "ayuda": "Solo si tienes una casa. Marli se queda en ella unos días, hasta que se calmen las cosas.",
-     "dice_bien": "Sacas a Marli por la puerta de atrás, con una bolsa de hierbas y un gato que no sabías que tenía. Esta noche dormirá bajo tu techo.",
+     "dice_bien": "Sacas a Marli por la puerta de atrás, con una bolsa de hierbas y un gato que no sabías que tenía. Esta noche dormirá bajo tu techo. Desde la curva de la carretera veis un resplandor entre los árboles: han quemado el cobertizo de las hierbas.",
      "dice_mal": "",
      "prestigio": 0,
      "fama": 0,
@@ -1195,8 +1233,8 @@
   {
    "id": "madrugada",
    "clase": "madrugada",
-   "hora": 4,
-   "texto": "Esperas en la cabaña con Marli, sin dormir, hasta las cuatro. Fuera, el monte calla como si también esperase."
+   "hora": 5,
+   "texto": "Esperas en la cabaña con Marli, sin dormir, hasta las cinco. Fuera, el monte calla como si también esperase."
   },
   {
    "id": "rescate",
@@ -1319,6 +1357,15 @@
    "frase_fin": "Fuera, en el prado, cuentas: {salvados} de {total}. Detrás de ti, la embotelladora sigue sonando, golpe a golpe, como en el sueño."
   },
   {
+   "id": "amanecer_ermita",
+   "clase": "tiempo",
+   "reloj": {
+    "desde": 2,
+    "hasta": 7
+   },
+   "texto": "Amanece sobre la ermita. Marli ha bajado del monte con mantas y un termo de café, y se sienta a tu lado en la grava."
+  },
+  {
    "id": "soborno",
    "clase": "soborno",
    "clave": "mrl_soborno",
@@ -1349,12 +1396,36 @@
    ]
   },
   {
+   "id": "muelle_prensa",
+   "clase": "muelle",
+   "dias": 4,
+   "texto": "Esa noche te vibra el móvil sin parar: la portada de El Faro corre por El Muelle.",
+   "publicaciones": [
+    {
+     "autor": "El Faro",
+     "texto": "Exclusiva: niños y trabajadores encerrados en la vieja embotelladora del manantial de Fuentefría. La furgoneta era de la Fundación Manantial. Las pruebas, en nuestra portada."
+    },
+    {
+     "autor": "",
+     "texto": "Y pensar que subimos con antorchas a la cabaña de la curandera. Que alguien le pida perdón."
+    }
+   ]
+  },
+  {
+   "id": "declaracion",
+   "clase": "tiempo",
+   "reloj": {
+    "horas": 3
+   },
+   "texto": "Lidia declara ante la jueza durante tres horas. Al salir te aprieta la mano sin decir nada. Olmedo te avisa: el juicio será dentro de unos días."
+  },
+  {
    "id": "juicio",
    "clase": "juicio",
    "clave": "mrl_juicio",
    "condena": 8,
    "parcial": 4,
-   "texto": "Tres semanas después, la sala de vistas del ayuntamiento está llena. En el banquillo, don Aurelio Valcárcel, dos concejales y un subinspector. Detrás, las familias.",
+   "texto": "El día del juicio, la sala de vistas del ayuntamiento está llena. En el banquillo, don Aurelio Valcárcel, dos concejales y un subinspector. Detrás, las familias.",
    "pruebas": {
     "grabacion": 2,
     "rescate_bien": 3,

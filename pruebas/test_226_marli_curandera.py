@@ -15,7 +15,7 @@ from juego.menus import Menu
 from ayudas import partida, elegir as _elegir, texto, al_juego
 from ayudas.menus import opciones_del_menu, secciones_del_menu, cambiar_opcion
 
-OPCIONES = ("marli", "marli_protecciones", "marli_llamadas", "marli_rumores", "marli_coqueteo", "historias_delicadas")
+OPCIONES = ("marli", "marli_protecciones", "marli_llamadas", "marli_rumores", "marli_coqueteo", "historias_delicadas", "marli_reloj")
 
 
 def elegir(robot, *a, **kw):

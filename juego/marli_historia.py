@@ -10,10 +10,17 @@ data/datos/marli.json. Cada escena es de una clase:
     turba       la turba que sube a la cabaña: cómo la paras (hablar, policía, tu banda, llevarte a Marli a tu casa)
     grabacion   escuchar una grabación por capas, como el detective (grabaciones.investigar)
     madrugada   esperar a la hora que diga, si no es ya
+    tiempo      lo que se cuenta mientras pasan unas horas (su «reloj»)
+    muelle      lo que se publica en El Muelle, la red social del móvil: sale arriba del todo en tu muro unos días
     rescate     el rescate de la madrugada, sala a sala, contra el reloj: cuentan los que salen contigo, no los que caen
     soborno     la llamada del benefactor: aceptar, colgar o grabarla
     juicio      el juicio, que sale de las pruebas que has juntado
     final       lo que te da Marli al acabar
+
+El reloj sigue a lo que se cuenta: cualquier escena puede llevar un «reloj» (pasan unas horas, o se llega a una hora si
+es de día), el sueño se duerme de verdad hasta la hora de despertar y el rescate gasta los minutos que se cuentan. Lo
+decide la opción «El reloj en la historia de Marli» (marli_reloj): con la agenda, que es lo de serie, el reloj no salta por
+encima de una quedada, tu boda, tu juicio, un pedido o un recordatorio tuyo; siempre; o nunca.
 
 Lo que se elige en la turba, la grabación, el rescate, el soborno y el juicio queda como una decisión de la historia (con su
 clave, como las del paso «decision»), así que los pasos de después pueden depender de ello con «si_clave» y «si_opcion».
@@ -21,13 +28,14 @@ Nada se dice con violencia contra los niños ni nada explícito: se cuenta lo ju
 """
 import random
 
-from . import grabaciones, registro, suenos_noche_escena
+from . import agenda, grabaciones, registro, suenos_noche_escena
 from . import marli as MR
 from .ajustes import quien_es
 from .i18n import tr
 from .menus import Dialogo, Menu, Opcion
 
-CLASES = ("aviso", "sueno", "comentario", "turba", "grabacion", "madrugada", "rescate", "soborno", "juicio", "final")
+CLASES = ("aviso", "sueno", "comentario", "turba", "grabacion", "madrugada", "tiempo", "muelle", "rescate", "soborno", "juicio", "final")
+COMPROMISOS = ("mio", "quedada", "boda", "juicio", "pedido")      # lo de la agenda por encima de lo que el reloj no salta
 REQUIERE_TURBA = ("ninguno", "banda", "casa")
 BONUS_TURBA = ("ninguno", "prestigio", "policia", "fama")
 ID_SUENO = "mrl_ninos"
@@ -67,14 +75,70 @@ def contar(p, ms, textos, seguir, voces=None):
 
 
 def escena(p, ident, ms, seguir):
-    """Abre la escena de un paso «dar» con «marli». True si la ha abierto (y llamará a seguir); False si la misión sigue."""
+    """Abre la escena de un paso «dar» con «marli». True si la ha abierto (y llamará a seguir); False si la misión sigue.
+    Antes, si la escena lleva «reloj», pasa el tiempo que cuenta la historia y se dice qué hora es."""
     e = MR.ficha(p, "marli_escenas", ident)
+    clase = (e or {}).get("clase")
     f = {"aviso": aviso, "sueno": sueno, "comentario": comentario, "turba": turba, "grabacion": grabacion, "madrugada": madrugada,
-         "rescate": rescate, "soborno": soborno, "juicio": juicio, "final": final}.get((e or {}).get("clase"))
-    if f is None:
+         "muelle": muelle, "rescate": rescate, "soborno": soborno, "juicio": juicio, "final": final}.get(clase)
+    if f is None and clase != "tiempo":
         registro.info("marli", "Escena que no existe o sin clase", escena=ident)
         return False
+    r = e.get("reloj") if isinstance(e.get("reloj"), dict) else {}
+    hecho = adelantar(p, minutos_reloj(p, r), dormir=bool(r.get("dormir")))
+    if clase == "tiempo":
+        return contar(p, ms, [e.get("texto", ""), hecho], seguir) is None
+    if hecho:
+        contar(p, ms, [hecho], lambda: f(p, e, ms, seguir) or seguir())
+        return True
     return f(p, e, ms, seguir)
+
+
+# ====================================================================== el reloj de la historia
+def reloj_activo(p):
+    """¿Mueve la historia el reloj? Con la opción marli_reloj en «no», nunca; en un servidor el reloj es de todos."""
+    return p.cfg["marli_reloj"] != "no" and not getattr(p, "en_servidor", False)
+
+
+def minutos_reloj(p, r):
+    """Los minutos que pasan con un «reloj»: {"horas": n}, o {"hasta": hora} (con «desde», solo si la hora de ahora está entre
+    «desde» y «hasta»: de día, para llegar a la noche). 0 si no pasa nada."""
+    if not isinstance(r, dict):
+        return 0.0
+    if MR.num(r.get("horas")) > 0:
+        return MR.num(r["horas"]) * 60.0
+    if r.get("hasta") is None:
+        return 0.0
+    hasta = int(MR.num(r["hasta"])) % 24
+    if r.get("desde") is not None:
+        desde, h = int(MR.num(r["desde"])) % 24, int(p.reloj // 60) % 24
+        if not (desde <= h < hasta if desde <= hasta else h >= desde or h < hasta):
+            return 0.0
+    return (hasta * 60 - p.reloj) % 1440
+
+
+def choque(p, minutos):
+    """Lo de tu agenda (una quedada, tu boda, tu juicio, un pedido o un recordatorio tuyo) que cae en esos minutos, o None."""
+    ya = agenda.ahora(p)
+    return next((x for x in p.agenda_entradas(hasta=ya + int(minutos), desde=ya + 1)
+                 if x["hora"] and str(x["clave"]).split(":")[0] in COMPROMISOS), None)
+
+
+def adelantar(p, minutos, dormir=False):
+    """Pasa el tiempo que cuenta la historia, si la opción lo deja. Devuelve lo que se dice: la hora, por qué el reloj no
+    salta (algo de tu agenda en ese rato) o "" si no pasa nada."""
+    if minutos < 1 or not reloj_activo(p):
+        return ""
+    if p.cfg["marli_reloj"] == "agenda":
+        x = choque(p, minutos)
+        if x is not None:
+            return tr("La historia cuenta que pasan unas horas, pero tienes en la agenda {cosa}, {cuando}: el reloj no se adelanta.").format(
+                cosa=x["texto"], cuando=agenda.cuando_txt(p, x["min"], x["hora"]))
+    p.pasar_horas(minutos / 60.0, dormir=dormir)
+    p.son("pasan_horas", cat="interfaz")
+    if dormir:
+        return tr("Duermes {n} horas. Son las {hora} del día {dia}.").format(n=max(1, round(minutos / 60.0)), hora=p.hora_txt(), dia=p.dia)
+    return tr("Pasan las horas. Son las {hora}.").format(hora=p.hora_txt())
 
 
 # ====================================================================== el aviso del contenido
@@ -130,11 +194,18 @@ def ficha_sueno(e):
 
 
 def sueno(p, e, ms, seguir):
+    """El sueño se duerme de verdad: con la pantalla del sueño abierta (y así no se sueña otro), el reloj pasa hasta la hora
+    de despertar («despertar»), y al despertar se dice qué hora es."""
     sis = p.sis.suenos_noche
     ficha = ficha_sueno(e)
     ctx = sis.contexto(ficha, "casa", random.Random())
     ctx.update(donde="casa", ultimo="")
-    _abrir(p, ms, PantallaSuenoHistoria(p.app, sis, ficha, ctx, modo="jugar", al_acabar=seguir))
+    pantalla = PantallaSuenoHistoria(p.app, sis, ficha, ctx, modo="jugar", al_acabar=seguir)
+    _abrir(p, ms, pantalla)
+    if e.get("despertar") is not None:
+        hecho = adelantar(p, minutos_reloj(p, {"hasta": e["despertar"]}), dormir=True)
+        if hecho and pantalla.al_acabar is seguir:
+            pantalla.al_acabar = lambda: contar(p, ms, [hecho], seguir)
     return True
 
 
@@ -189,6 +260,8 @@ def turba(p, e, ms, seguir, rng=random):
             if o.get("aloja"):
                 historia(p)["alojada"] = _tiene_casa(p)
             historia(p)["turba_bien"] = bien
+            if not bien and o.get("muelle_mal"):                  # lo que sale mal se publica mañana en El Muelle
+                publicar(p, dict(e, id=e.get("id", "") + "_mal"), [{"texto": o["muelle_mal"]}], desde=1)
             decidir(p, ms, e.get("clave"), n, o.get("texto", ""))
             contar(p, ms, [o.get("dice_bien") if bien else o.get("dice_mal")], seguir)
         return f
@@ -221,9 +294,32 @@ def grabacion(p, e, ms, seguir):
 def madrugada(p, e, ms, seguir):
     hora = int(MR.num(e.get("hora"), 4))
     h = int(p.reloj // 60) % 24
-    if not (hora - 1 <= h <= hora + 1):
-        p.pasar_horas(((hora * 60 - p.reloj) % 1440) / 60.0)
-    contar(p, ms, [e.get("texto", ""), tr("Son las {hora}.").format(hora=p.hora_txt())], seguir)
+    hecho = adelantar(p, (hora * 60 - p.reloj) % 1440) if not (hora - 1 <= h <= hora + 1) else ""
+    contar(p, ms, [e.get("texto", ""), hecho or tr("Son las {hora}.").format(hora=p.hora_txt())], seguir)
+    return True
+
+
+# ====================================================================== lo que se publica en El Muelle
+def publicar(p, e, publicaciones, desde=0, rng=None):
+    """Lo que la historia dice que se publica en El Muelle: queda en j.marli.historia["muelle"] y sale arriba del todo en tu
+    muro (Marli.muro_historia) desde el día de hoy (más «desde») durante los «dias» de la escena. Sin autor, uno al azar."""
+    rng = rng or random.Random()
+    h = historia(p)
+    lista = [x for x in (h.get("muelle") or []) if isinstance(x, dict) and x.get("escena") != e.get("id")]
+    dias = max(1, int(MR.num(e.get("dias"), MR.AJ("muelle_dias"))))
+    for x in publicaciones:
+        if isinstance(x, dict) and str(x.get("texto") or "").strip():
+            lista.append({"escena": e.get("id", ""), "dia": p.dia + desde, "hasta": p.dia + desde + dias - 1,
+                          "autor": str(x.get("autor") or "").strip() or p._vp_autor(rng), "texto": quien_es(p.txt(x["texto"]))})
+    h["muelle"] = lista[-max(1, int(MR.AJ("muelle_max"))):]
+
+
+def muelle(p, e, ms, seguir):
+    publicar(p, e, e.get("publicaciones") or [])
+    if not p.cfg["red_social_movil"]:
+        return False
+    p.son("red_notificacion", cat="interfaz", vol=0.6)
+    contar(p, ms, [e.get("texto") or MR.AJ.frase("frases_muelle")], seguir)
     return True
 
 
@@ -233,12 +329,13 @@ def rescate_inicio(p, e):
     plan = opcion_de(p, "mrl_plan")
     minutos = MR.num(e.get("minutos"), 35) + {1: 10, 2: 5}.get(plan, 0)
     riesgo = {1: 0.5, 2: 0.8}.get(plan, 1.0) * p.sis.marli.deteccion()      # con El Velo de las Sombras, menos riesgo de que te oigan
-    return {"quedan": minutos, "riesgo": riesgo, "salvados": 0, "esperan": 0, "pruebas": 0, "sala": 0, "ruido": False, "tiempo": False}
+    return {"quedan": minutos, "riesgo": riesgo, "salvados": 0, "esperan": 0, "pruebas": 0, "sala": 0, "ruido": False, "tiempo": False, "usados": 0}
 
 
 def rescate_elegir(r, o, rng=random):
     """Lo que pasa al elegir algo en una sala. Devuelve si ha habido ruido."""
     r["quedan"] -= MR.num(o.get("minutos"), 5)
+    r["usados"] += MR.num(o.get("minutos"), 5)
     salva = int(MR.num(o.get("salva"), 0))
     if o.get("recoge"):
         salva += r["esperan"]
@@ -274,9 +371,12 @@ def rescate(p, e, ms, seguir, rng=random):
         total = int(MR.num(e.get("total"), 9))
         n = rescate_resultado(e, r)
         h = historia(p)
+        hecho = adelantar(p, r["usados"])                          # el reloj gasta lo que ha durado el rescate
         h.update(salvados=r["salvados"], total=total, pruebas_rescate=r["pruebas"])
+        if not (ms or {}).get("repeticion"):
+            h["rescate_dia"] = p.dia                               # el día de aquella madrugada, para el aniversario
         decidir(p, ms, e.get("clave"), n, tr("{n} de {total}").format(n=r["salvados"], total=total))
-        textos = avisos + ([e.get("frase_tiempo")] if r["tiempo"] else []) + [str(e.get("frase_fin", "")).replace("{salvados}", str(r["salvados"])).replace("{total}", str(total))]
+        textos = avisos + ([e.get("frase_tiempo")] if r["tiempo"] else []) + [str(e.get("frase_fin", "")).replace("{salvados}", str(r["salvados"])).replace("{total}", str(total)), hecho]
         contar(p, ms, textos, seguir)
 
     def sala():
@@ -368,7 +468,8 @@ def final(p, e, ms, seguir):
     h = historia(p)
     if not (ms or {}).get("repeticion") and h.get("fin") is None:
         h["fin"] = p.dia
-        h["aniversario"] = p.dia + int(MR.num(e.get("dias"), MR.AJ("aniversario_dias")))
+        madrugada_dia = int(MR.num(h.get("rescate_dia"), p.dia))      # «hoy hace un mes de aquella madrugada»: la del rescate
+        h["aniversario"] = max(p.dia + 1, madrugada_dia + int(MR.num(e.get("dias"), MR.AJ("aniversario_dias"))))
         receta = e.get("receta")
         if receta and receta not in (st.sabe or []):
             st.sabe = list(st.sabe or []) + [receta]
