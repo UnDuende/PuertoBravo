@@ -463,6 +463,10 @@ class LlamarEncargado(Subsistema):
         if not self.permitido():
             motivo = contenido.motivo(p, "llamar_encargado")
             return [Opcion_(tr("Llamar a tus encargados: aquí no se puede"), lambda: p.app.decir(motivo, True), ayuda=motivo)]
+        if p.en_servidor:
+            # En línea, la dirección de negocios la bloquea el servidor: en el local tampoco salen esas opciones.
+            motivo = p.hon_bloqueo()
+            return [Opcion_(tr("Llamar a tus encargados: aquí no se puede"), lambda: p.app.decir(motivo, True), ayuda=motivo)]
         return [Opcion_(tr("Llamar a tus encargados"), self.menu,
                         ayuda=tr("Tus negocios con encargado o con alguien de tu banda llevándolos. Al llamar, le mandas género eligiendo cuánto, "
                                  "cambias precios y horario, cierras o abres hoy, mandas limpiar y preguntas cómo va, sin ir al local."))]

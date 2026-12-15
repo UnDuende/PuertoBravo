@@ -298,6 +298,17 @@ def test_en_linea_sin_la_capacidad_de_negocios_dice_por_que(robot, monkeypatch):
     assert LE.contenido.cap_de(p, "llamar_encargado") == "negocios"
 
 
+def test_en_linea_la_direccion_de_negocios_se_explica_en_el_movil(robot, monkeypatch):
+    p, l, e = _tienda(robot)
+    monkeypatch.setattr(LE.contenido, "permite", lambda p_, s: True)
+    p.en_servidor = True
+    ops = p.sis.llamar_encargado.opciones_movil(Opcion)
+    assert len(ops) == 1 and "no se puede" in texto(ops[0])
+    assert "servidor en línea" in ops[0].ayuda and "dirección de negocios" in ops[0].ayuda
+    ops[0].accion()
+    assert "dirección de negocios" in robot.dicho()
+
+
 def test_sus_avisos_y_limpiar_desde_la_llamada(robot):
     p, l, e = _tienda(robot)
     p.cfg["llamadas_plantilla"] = "todas"
