@@ -1827,7 +1827,9 @@ def test_en_un_servidor_en_linea_no_cuenta_lo_que_mueve_dinero_y_lo_dice(robot):
         assert p.hon_antecedente(3, "x") is None and p.hon_antecedentes() == []
         assert p.hon_firma_motivo(_empleo(p, "hosteleria")) == p.hon_bloqueo() and not p.hon_firmar(_empleo(p, "hosteleria"))
         assert p.hon_credito_motivo() == p.hon_bloqueo() and p.hon_credito_maximo() == 0 and not p.hon_pedir_credito(500)
-        assert MH.opciones_negocio(p, l, lambda: None) == [] and MH.opcion_hipoteca(p, p.lugares["piso_centro"], lambda: None) == []
+        ops = MH.opciones_negocio(p, l, lambda: None)
+        assert len(ops) == 1 and ops[0].texto.startswith("Dirección del negocio: no disponible en un servidor")
+        assert MH.opcion_hipoteca(p, p.lugares["piso_centro"], lambda: None) == []
         n = _marca(robot)
         MH.menu_empleos(p, p.lugares["empleo_pb"])
         assert robot.app.pila[-1] is p and "En un servidor en línea no hay contratos fijos" in _desde(robot, n)

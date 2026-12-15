@@ -222,7 +222,8 @@ def como_funciona(p, Menu, Opcion):
         tr('Contigo, pocos a la vez. Cuando llamas a los tuyos vienen como mucho {k}: primero los que tienen la tarea de acompañarte, luego los de más rango. Los que vigilan, defienden o cobran siguen a lo suyo.').format(k=aj.entero("acompanan_max")),
         tr("Los rangos. Se entra de novato y se sube a soldado, capo y lugarteniente con méritos y lealtad. Cada rango cobra más y rinde más. Si alguien se ha ganado el ascenso y no se lo das, se queja y se enfría; degradar duele mucho."),
         tr('El mando. Tú te ocupas de {k}; cada capo y el lugarteniente, de otros tantos. Quien se queda sin nadie que se ocupe de él pierde lealtad cada día.').format(k=aj.entero("jefe_a_cargo")),
-        tr("Las tareas, desde la ficha de cada uno. Vigilar un barrio frustra ataques y cuida su lealtad. Defenderlo suma defensa y planta cara a los ataques, con heridos y alguna baja. "
+        tr("Las tareas, desde la ficha de cada uno. Vigilar un barrio frustra ataques y cuida su lealtad. Defenderlo suma defensa y planta cara a los ataques, con heridos y alguna baja, "
+           "pero solo cuenta cuando atacan el barrio a medianoche: no es un guardaespaldas en la calle. "
            "Cobrar protección llena la caja, pero al barrio no le gusta y la policía puede detenerle. Con el contenido para adultos, también vender y cocinar."),
         tr("La policía. Con mucha gente tuya en la calle, de vez en cuando detienen a alguno unos días."),
         tr('La caja. Lo de la protección va a la caja, y la paga de cada medianoche sale primero de ahí. Hay {n} euros.').format(n=p.bp()["caja"]),
@@ -302,7 +303,7 @@ def opciones_tarea(p, f, Opcion, poner):
         ops.append(Opcion(tr('Vigilar {b}').format(b=nombre), poner("vigilar:" + bid, tr('{n} vigilará {b}: avisará si viene alguien y cuidará el barrio.').format(n=f["n"], b=nombre)),
                           ayuda=tr("Puede frustrar un ataque antes de que empiece, y el barrio se siente cuidado: su lealtad sube cada día.")))
         ops.append(Opcion(tr('Defender {b}').format(b=nombre), poner("defender:" + bid, tr('{n} defenderá {b}.').format(n=f["n"], b=nombre)),
-                          ayuda=tr("Suma defensa ante un asalto y planta cara a los ataques. En la pelea puede salir herido o caer.")))
+                          ayuda=tr("Suma defensa ante un asalto y planta cara a los ataques, pero solo cuando atacan el barrio a medianoche: no te protege en la calle. En la pelea puede salir herido o caer.")))
         ops.append(Opcion(tr('Cobrar protección en {b}').format(b=nombre), poner("proteccion:" + bid, tr('{n} cobrará protección a los negocios de {b}. Lo traerá a la caja.').format(n=f["n"], b=nombre)),
                           ayuda=tr("Cada medianoche deja dinero en la caja de la banda. Al barrio no le gusta, y pueden detenerle por extorsión.")))
     ops += p.sis.banda_negocios.opciones_tarea(f, poner)        # llevar un negocio tuyo, de día o de noche (issue 140)
