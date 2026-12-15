@@ -84,6 +84,7 @@ _FRASES = {
     "detenidos_banda": {
         "frases_aviso": (tr("El aviso al móvil al detenerle"), "{n}, {comisaria}, {fianza} y {traslado}"),
         "frases_traslado_hoy": (tr("Hoy le trasladan"), "{n} y {comisaria}"), "frases_trasladado": (tr("Ya está en la prisión"), "{n}"),
+        "frases_traslado_perdido": (tr("Te lo has perdido y el furgón sale mañana"), "{n} y {comisaria}"),
         "frases_fianza": (tr("Pagas la fianza y sale"), "{n}"), "frases_abogado": (tr("Un abogado de pago coge el caso"), "{n} y {abogado}"),
         "frases_oficio": (tr("La abogada de oficio coge el caso"), "{n}"), "frases_sale_espera": (tr("Sale sin que nadie hiciera nada"), "{n}"),
         "frases_sale_ayuda": (tr("Sale gracias a su abogado"), "{n}"), "frases_se_va": (tr("Sale tan quemado que se va"), "{n}"),
