@@ -10,7 +10,7 @@ Es un subsistema (p.sis.policia_equipo) al que llaman la calle (calle.py, con la
   manos arriba para siempre. Al llegar al nivel tres, cuando ya disparan, el juego dice cómo rendirse.
 - El compañero o la compañera de patrulla (opción «De agente, patrullar con compañero»). Va contigo en el coche y a pie
   te sigue. Si corres detrás de alguien y dejas lejos la patrulla, va a por ella y te la trae para subir al detenido.
-  Con patrulla fija, por el rango, es siempre la misma persona.
+  Con patrulla fija, por el rango, es siempre la misma persona. Por la emisora le das órdenes (patrulla_ordenes.py).
 - Lo que da el rango (opción «De agente, el rango, los detenidos vivos y el informe»). Con rango, patrulla fija (un coche
   reforzado y el mismo compañero), mejor equipo al empezar el turno (lo que diga equipo_armas y un chaleco) y, más
   arriba, un escuadrón que te acompaña en las redadas y contra los cabecillas de las bandas. Cada detenido vivo se paga
@@ -50,6 +50,11 @@ AJ = Ajustes("policia_equipo", {
     # la cámara corporal y las denuncias
     "denuncia_pct": 20, "denuncia_pocas": 50, "denuncia_muchas": 200, "denuncia_min": 15, "denuncia_max": 40,
     "chantaje_pct": 50, "chantaje_euros": 300, "denuncia_prospera": 40,
+    # las órdenes al compañero o la compañera por la emisora (patrulla_ordenes.py)
+    "orden_persigue_vel": 6.4, "orden_alcance": 1.8, "orden_forcejeo": 2.5, "orden_reduce_pct": 70, "orden_informe_cada": 10,
+    "orden_patrulla_metros": 18, "orden_patrulla_vel": 12,
+    # el conductor que se va tras la multa o el aviso (agente_servicio.py)
+    "conductor_vel_min": 8, "conductor_vel_max": 12, "conductor_salud_min": 20,
 }, {
     "companeros": [tr("Julián Ortega"), tr("Marcos Ibarra"), tr("Tomás Llorente"), tr("Rafael Montes")],
     "companeras": [tr("Lucía Benavides"), tr("Marta Quiroga"), tr("Elena Soto"), tr("Carmen Rius")],
@@ -99,8 +104,34 @@ AJ = Ajustes("policia_equipo", {
     "frases_denuncia_archivada": [tr("Sin grabación es tu palabra contra la suya. Esta vez asuntos internos la archiva por falta de pruebas.")],
     "motivo_denuncia": [tr("una denuncia por abuso que no pudiste rebatir sin grabación")],
     "motivo_investigacion": [tr("lo que grabó tu cámara corporal")],
+    "frases_orden_conmigo": [tr("{nombre}: «Voy contigo». Se pone a tu lado y te sigue a pie.")],
+    "frases_orden_patrulla": [tr("{nombre}: «Cojo el coche y voy detrás de ti». Se sube a la patrulla y arranca."),
+                              tr("{nombre}: «Te sigo con la patrulla, tú a lo tuyo». Arranca el coche.")],
+    "frases_orden_espera": [tr("{nombre}: «Aquí te espero». Se queda donde está.")],
+    "frases_orden_detener": [tr("{nombre}: «Voy a por {sospechoso}». Sale corriendo detrás."), tr("{nombre}: «{sospechoso} es mío. Tú a por los demás»."),
+                             tr("{nombre}, por la emisora: «Recibido, me encargo de {sospechoso}».")],
+    "frases_persigue_informe": [tr("{nombre}, por la emisora: «Sigo a {sospechoso}, a {metros} metros»."),
+                                tr("{nombre}, por la emisora: «Voy detrás de {sospechoso}; me saca {metros} metros»."),
+                                tr("{nombre}, jadeando por la emisora: «No le pierdo: {metros} metros».")],
+    "frases_forcejeo": [tr("{nombre}: «¡Quieto, policía!». Se le echa encima a {sospechoso} y forcejean."),
+                        tr("{nombre} alcanza a {sospechoso} y lo agarra del brazo: forcejean en el suelo.")],
+    "frases_se_suelta": [tr("{nombre}, por la emisora: «¡Se me ha soltado! Sigo detrás de {sospechoso}»."),
+                         tr("{sospechoso} se zafa de {nombre} y vuelve a correr.")],
+    "frases_companero_detiene": [tr("{nombre}, por la emisora: «Tengo a {sospechoso}, esposado. Una unidad se lo lleva»."),
+                                 tr("{nombre}, por la emisora: «{sospechoso} detenido. Lo entrego a la unidad y voy contigo».")],
+    "frases_companero_pierde": [tr("{nombre}, por la emisora: «Le he perdido. {sospechoso} se me ha escapado»."),
+                                tr("{nombre}, por la emisora: «Nada, {sospechoso} se ha esfumado. Vuelvo contigo».")],
+    "frases_objetivo_fuera": [tr("{nombre}, por la emisora: «Con {sospechoso} ya no hace falta. Vuelvo contigo».")],
+    "frases_estado_conmigo": [tr("{nombre}: «Aquí, a tu lado. Tú dirás».")],
+    "frases_estado_coche": [tr("{nombre}: «Aquí, en el coche contigo».")],
+    "frases_estado_patrulla": [tr("{nombre}, por la emisora: «Voy en la patrulla detrás de ti, a {metros} metros».")],
+    "frases_estado_espera": [tr("{nombre}, por la emisora: «Sigo donde me dejaste, a {metros} metros de ti».")],
+    "frases_estado_persigue": [tr("{nombre}, por la emisora: «Detrás de {sospechoso}, a {metros} metros. Le voy cogiendo».")],
+    "frases_estado_trae": [tr("{nombre}, por la emisora: «Voy con el coche, llego enseguida».")],
+    "frases_conductor_marcha": [tr("El conductor sube la ventanilla, pone el intermitente y se incorpora despacio a la calzada."),
+                                tr("Arranca, levanta una mano a modo de despedida y se aleja calle abajo, esta vez sin prisas.")],
 }, cero=("rango_patrulla_fija", "rango_equipo", "rango_escuadron", "vivo_extra", "denuncia_pct", "chantaje_pct", "denuncia_prospera", "recogida_paga",
-         "escuadron_n", "equipo_chaleco", "equipo_municion", "denuncia_min"))
+         "escuadron_n", "equipo_chaleco", "equipo_municion", "denuncia_min", "orden_reduce_pct", "conductor_salud_min"))
 
 
 def opciones(lista_p, si_no):
@@ -272,6 +303,23 @@ class PoliciaEquipo(Subsistema):
         if q is not None and q in self.p.personas:
             self.p.personas.remove(q)
         self.comp, self.trae = None, None
+        self.p.sis.patrulla_ordenes.reiniciar()                  # las órdenes que le dieras valen para este turno
+
+    def traer_patrulla(self):
+        """Que vaya a por la patrulla y te la traiga a donde estás. Devuelve False si no hay a quién ni qué traer."""
+        p = self.p
+        q, v = self.comp, p.sis.policia_servicio.patrulla()
+        if q is None or v is None or self.trae is not None or p.j.veh is v:
+            return False
+        self._ir_a_por_patrulla(q, v)
+        return True
+
+    def trayendo(self):
+        return self.trae is not None
+
+    def dejar_de_traer(self):
+        """Iba a por la patrulla y le das otra orden: el coche se queda donde estaba."""
+        self.trae = None
 
     def _hace_falta_patrulla(self):
         """¿Hay alguien a quien subir a la patrulla o detrás de quien corres a pie?"""
@@ -303,6 +351,8 @@ class PoliciaEquipo(Subsistema):
             return
         if self.trae is not None:
             self._traer(dt)
+            return
+        if p.sis.patrulla_ordenes.actualizar(q, dt):             # la orden que le has dado por la emisora (patrulla_ordenes.py)
             return
         j = p.j
         if j.veh is not None:                                    # va contigo en el coche
@@ -450,10 +500,15 @@ class PoliciaEquipo(Subsistema):
         return st.camara
 
     def opciones_emisora(self, Opcion_, cerrar_y):
+        ordenes = self.p.sis.patrulla_ordenes.opciones_emisora(Opcion_, cerrar_y)      # las órdenes a quien patrulla contigo
         if not self.p.cfg["policia_camara"]:
-            return []
-        return [Opcion_(lambda: self._camara_txt(), cerrar_y(self.cambiar_camara),
+            return ordenes
+        return ordenes + [Opcion_(lambda: self._camara_txt(), cerrar_y(self.cambiar_camara),
                         ayuda=tr("Encendida, graba todo el aviso: una denuncia falsa se desestima, pero lo que hagas mal también queda grabado y asuntos internos lo investiga."))]
+
+    def trato(self):
+        """«tu compañero» o «tu compañera», según quién patrulla contigo hoy."""
+        return self._trato(self.j.policia_equipo.companero or {})
 
     def _camara_aviso(self):
         a = (self.p.trabajo or {}).get("aviso")
