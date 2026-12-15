@@ -23,7 +23,7 @@ from . import suenos_noche, tiempo_real, voluntad      # los sueños al dormir, 
 from . import marli      # Marli, la curandera de Fuentefría, y su historia
 from . import vida_honrada      # la Oficina de Empleo, las licitaciones, lo que se oye trabajando y el puesto del mercado
 from . import vida_civica, estilos, gestion_locales, casino_juegos, naturaleza, casa_encargo, coaliciones, asociacion_bandas, sucesos_entorno      # los rescates graves, los juicios orales y el informante del periódico; los estilos de juego
-from . import adicciones_pareja, conocidos_mas, padrinos, pareja_complice      # las relaciones que se tuercen o se estrechan (foro)
+from . import adicciones_pareja, conocidos_mas, padrinos, pareja_altibajos, pareja_banda, pareja_complice      # las relaciones que se tuercen o se estrechan (foro)
 from . import aspecto_gente      # cómo es la gente (issue 213)
 from . import vehiculos_calle    # el atropello con escena (PR 226)
 from . import radio_propia, taxi_alquilado, voz_canales      # Mi música como emisora y las noticias a pie; el taxi alquilado; la radio de la policía y el GPS con su voz
@@ -1301,6 +1301,7 @@ def opciones(app, abrir=True, construir=False):
             *reglas.opciones(si_no),                     # las reglas del mundo de los datos y los mods (issues 146 a 148)
             *pareja_se_entera.opciones(lista_p, D),      # cómo se entera tu pareja (1.8.4, foro)
             *adicciones_pareja.opciones(lista_p, SENTIMENTAL), *pareja_complice.opciones(lista_p, SENTIMENTAL),     # adicciones y el lado malo (foro)
+            *pareja_altibajos.opciones(lista_p, SENTIMENTAL), *pareja_banda.opciones(lista_p, SENTIMENTAL),     # altibajos, infidelidad, tu banda y tu oficio (foro)
             *conocidos_mas.opciones(si_no), *padrinos.opciones(si_no, SENTIMENTAL),      # tus conocidos y los padrinos de tus ceremonias (foro)
             lista_p("noche_casa_pareja", tr("Pasar la noche con otra persona en la casa que compartes con tu pareja"),
                     {"nunca": tr("nunca"), "riesgo": tr("arriesgarse")},

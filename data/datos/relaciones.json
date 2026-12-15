@@ -1,5 +1,5 @@
 {
-  "nota": "Las relaciones que se tuercen o se estrechan (1.8.7, propuestas del foro): las adicciones de algunas personas de tu vida social (adicciones_pareja.py), proponerle a tu pareja el lado malo (pareja_complice.py), más formas de cuidar a tus conocidos (conocidos_mas.py) y los padrinos y madrinas de tus ceremonias (padrinos.py). En las frases, {n} es el nombre de la persona; {o} cambia a «a» si es mujer; {el} es «él» o «ella»; [o|a], según seas protagonista hombre o mujer. Qué persona tiene una adicción y cómo es ante la ley se pone en su ficha (adiccion y complice), en adultos.json y en los perfiles de Brava Cita.",
+  "nota": "Las relaciones que se tuercen o se estrechan (1.8.7, propuestas del foro): las adicciones de algunas personas de tu vida social (adicciones_pareja.py), proponerle a tu pareja el lado malo (pareja_complice.py), más formas de cuidar a tus conocidos (conocidos_mas.py) y los padrinos y madrinas de tus ceremonias (padrinos.py). En las frases, {n} es el nombre de la persona; {o} cambia a «a» si es mujer; {el} es «él» o «ella»; [o|a], según seas protagonista hombre o mujer. Qué persona tiene una adicción y cómo es ante la ley se pone en su ficha (adiccion y complice), en adultos.json y en los perfiles de Brava Cita. Y lo de tu pareja que cambia día a día (pareja_altibajos.py y pareja_banda.py, foro): los altibajos (los climas, de mejor a peor, y los sucesos pequeños), su temperamento en pareja (cuánto se mueve lo vuestro, cuánto se aburre, si te puede ser infiel, si lo confiesa y lo bien que lo esconde; en su ficha, temperamento), y su pareja en tu banda y ante tu oficio arriesgado (en cada carácter ante la ley y en los oficios). En las frases de la infidelidad, {otro} es con quién.",
   "ajuste_adicciones": [
     {
       "id": "general",
@@ -211,6 +211,30 @@
       "tope": 5,
       "deja": 35,
       "denuncia": 25,
+      "banda_acepta": 0,
+      "banda_tope": 2,
+      "banda_ofende": 12,
+      "banda_deja": 15,
+      "frases_banda_si": [
+        "{n} tarda mucho en contestar. «Si es la única forma de estar contigo...» Acepta, pero no le gusta."
+      ],
+      "frases_banda_no": [
+        "«¿Que entre en tu banda?», te dice {n} sin creérselo. «Métete tu banda donde te quepa. Yo no soy así, y pensaba que lo sabías.»",
+        "{n} se levanta. «Cuando dejes esa vida, me buscas. Hasta entonces, a mí no me metas.»"
+      ],
+      "oficio_chispa": 0.5,
+      "policia_chispa": 1,
+      "oficio_preocupa": 12,
+      "oficio_exige": false,
+      "frases_oficio": [
+        "{n} le cuenta a todo el mundo a qué te dedicas: está orgullos{o} de ti, aunque cada noche espera a oír la puerta."
+      ],
+      "frases_policia": [
+        "{n} te plancha el uniforme sin que se lo pidas. «Ten cuidado ahí fuera», te dice."
+      ],
+      "frases_oficio_cae": [
+        "{n} llega al hospital corriendo. No te suelta la mano en toda la tarde."
+      ],
       "frases_acepta": [
         "{n} cierra los ojos un momento. «Solo esta vez. Y no me lo vuelvas a pedir.»"
       ],
@@ -231,6 +255,27 @@
       "tope": 70,
       "deja": 8,
       "denuncia": 4,
+      "banda_acepta": 4,
+      "banda_tope": 15,
+      "banda_ofende": 7,
+      "banda_deja": 5,
+      "frases_banda_si": [
+        "{n} suspira: «Vale. Pero solo porque así sé dónde estás.»"
+      ],
+      "frases_banda_no": [
+        "{n} niega con la cabeza: «No. Cuando vuelvas, estaré en casa. Pero no me pidas eso.»",
+        "«¿Y si te pasa algo? ¿Y si me pasa a mí?», dice {n}. «No. Ni hablar.»"
+      ],
+      "oficio_chispa": -1,
+      "oficio_preocupa": 25,
+      "oficio_exige": true,
+      "frases_oficio": [
+        "{n} no ha dormido esperándote: cada sirena que oye por la noche piensa que eres tú.",
+        "{n} te pide que busques algo más tranquilo. Tu trabajo le quita el sueño."
+      ],
+      "frases_oficio_cae": [
+        "{n} llega al hospital pálid{o}: «Esto es lo que me daba miedo. Esto mismo.»"
+      ],
       "frases_acepta": [
         "{n} lo piensa mucho. «Me da miedo. Pero si vas tú, voy yo.»"
       ],
@@ -251,6 +296,25 @@
       "tope": 90,
       "deja": 2,
       "denuncia": 0,
+      "banda_acepta": 35,
+      "banda_tope": 85,
+      "banda_ofende": 2,
+      "banda_deja": 0,
+      "frases_banda_si": [
+        "A {n} le brillan los ojos: «¿Contigo? Cuenta conmigo.»"
+      ],
+      "frases_banda_no": [
+        "{n} se lo piensa y al final dice que no: «Me gusta el riesgo, pero no tanto. De momento.»"
+      ],
+      "oficio_chispa": 1,
+      "oficio_preocupa": 10,
+      "oficio_exige": false,
+      "frases_oficio": [
+        "A {n} le encanta que le cuentes tus guardias: le parecen de película."
+      ],
+      "frases_oficio_cae": [
+        "{n} se asusta de verdad al verte en el hospital. Por primera vez, tu trabajo no le parece una película."
+      ],
       "frases_acepta": [
         "A {n} le brillan los ojos: «¿Cuándo empezamos?»"
       ],
@@ -271,6 +335,30 @@
       "tope": 98,
       "deja": 0,
       "denuncia": 0,
+      "banda_acepta": 70,
+      "banda_tope": 98,
+      "banda_ofende": 0,
+      "banda_deja": 0,
+      "frases_banda_si": [
+        "{n} sonríe de medio lado: «Pensaba que no me lo ibas a pedir nunca.»"
+      ],
+      "frases_banda_no": [
+        "{n} se ríe: «¿Yo a tus órdenes? Ni loc{o}. Voy por libre.»"
+      ],
+      "oficio_chispa": 0.5,
+      "policia_chispa": -2,
+      "oficio_preocupa": 15,
+      "oficio_exige": false,
+      "frases_oficio": [
+        "{n} se ríe de lo que te arriesgas por un sueldo: «Con lo list[o|a] que eres...»"
+      ],
+      "frases_policia": [
+        "{n} se calla cuando hablas del trabajo. Que salgas con placa no le hace ninguna gracia.",
+        "«No me cuentes a quién has detenido hoy», te dice {n}. «Prefiero no saberlo.»"
+      ],
+      "frases_oficio_cae": [
+        "{n} aparece en el hospital y mira a tus compañeros como si la culpa fuera suya."
+      ],
       "frases_acepta": [
         "{n} sonríe de medio lado: «Pensaba que no me lo ibas a pedir nunca.»"
       ],
@@ -486,6 +574,428 @@
         "{n} dice sus votos de memoria, y los tuyos se te atragantan a la mitad. Nadie se ríe; casi todos lloran.",
         "Al final se levantan las copas, con {padrinos} a la cabeza: por lo que habéis aguantado juntos, y por lo que os queda."
       ]
+    }
+  ],
+  "ajuste_pareja_altibajos": [
+    {
+      "id": "general",
+      "objetivo_base": 20,
+      "objetivo_afinidad": 0.6,
+      "retorno_pct": 15,
+      "ruido": 6,
+      "suaves_factor": 0.5,
+      "suelo_suaves": 40,
+      "detalle_chispa": 0.6,
+      "detalle_tope": 8,
+      "rutina_dias": 6,
+      "rutina_desde": 50,
+      "rutina_chispa": 3,
+      "trato_dias": 3,
+      "descuido_chispa": 4,
+      "detenido_chispa": 10,
+      "hospital_chispa": 6,
+      "busqueda_chispa": 1,
+      "ingreso_chispa": 2,
+      "suceso_pct": 25,
+      "hablar_min": 2,
+      "hablar_max": 9,
+      "hablar_mal_pct": 20,
+      "hablar_mal_chispa": 5,
+      "rara_vez_factor": 0.35,
+      "descuido_infiel": 0.15,
+      "revancha_infiel": 1.6,
+      "arrepentido_infiel": 0.3,
+      "arrepentido_dias": 30,
+      "sigue_pct": 35,
+      "repite_pct": 40,
+      "aventura_dias": 12,
+      "pista_pct": 18,
+      "convive_pistas": 1.5,
+      "cuenta_pct": 4,
+      "preguntar_pista": 15,
+      "preguntar_ofende": 5,
+      "detective_precio": 600,
+      "detective_dias": 3,
+      "se_va_pct": 6,
+      "descubrir_animo": 15,
+      "descubrir_chispa": 25,
+      "perdon_afinidad": 20,
+      "tiempo_afinidad": 10,
+      "dejar_animo": 10,
+      "decidir_chispa": 2,
+      "frases_clima_mejor": [
+        "Con {n} las cosas mejoran: {clima}."
+      ],
+      "frases_clima_peor": [
+        "Con {n} las cosas se tuercen: {clima}."
+      ],
+      "frases_hablar_bien": [
+        "Os sentáis a hablar de lo vuestro sin prisas. {n} te escucha, y algo se arregla.",
+        "Le dices a {n} lo que te preocupa, y {el} te cuenta lo suyo. Hacía tiempo que no hablabais así.",
+        "Paseáis un buen rato hablando de vosotros. Al volver, {n} te coge de la mano."
+      ],
+      "frases_hablar_mal": [
+        "Queríais hablar de lo vuestro y ha acabado en discusión. {n} se va a dar una vuelta.",
+        "Una palabra lleva a otra, y {n} acaba dando un portazo. Hoy no era el día."
+      ],
+      "frases_hablar_hoy": [
+        "Hoy ya habéis hablado de lo vuestro. Dale tiempo."
+      ],
+      "frases_pista": [
+        "{n} llega tarde y no dice de dónde viene.",
+        "El móvil de {n} se ilumina con un mensaje, y lo pone boca abajo antes de que lo veas.",
+        "{n} huele a un perfume que no es el suyo.",
+        "{n} ha cambiado la contraseña del móvil, y no dice por qué.",
+        "{n} se pone nervios{o} cuando le preguntas qué tal el día."
+      ],
+      "frases_cuenta": [
+        "Alguien que os conoce te cuenta que vio a {n} con {otro}, y no parecían amigos.",
+        "Te llega un mensaje sin firma: «Pregúntale a {n} por {otro}». Atas cabos y lo sabes."
+      ],
+      "frases_confiesa": [
+        "{n} se queda callad{o} un rato largo. Al final te lo dice: ha estado viéndose con {otro}.",
+        "«No quiero mentirte», dice {n} sin mirarte. «Ha habido alguien: {otro}.»"
+      ],
+      "frases_confiesa_sola": [
+        "{n} te pide que os sentéis. Con la voz rota, te confiesa que ha estado con {otro}.",
+        "{n} no puede más con el secreto: te cuenta, llorando, lo que ha habido con {otro}."
+      ],
+      "frases_detective": [
+        "El detective te entrega su informe, con fotos: {n} se ha estado viendo con {otro}."
+      ],
+      "frases_detective_nada": [
+        "El detective te entrega su informe: {n} hace su vida de siempre. No hay nadie más."
+      ],
+      "frases_detective_sigue": [
+        "Has contratado a un detective para que siga a {n} unos días. Te avisará cuando tenga algo."
+      ],
+      "frases_niega": [
+        "«¿Cómo puedes pensar eso?», te dice {n}, dolid{o}. «No hay nadie más.»",
+        "{n} se ríe sin ganas: «¿Ahora desconfías de mí? Qué bien.» No dice nada más.",
+        "«No hay nadie», te contesta {n}. Te mira fijamente. No sabes si creerle."
+      ],
+      "frases_preguntar_hoy": [
+        "Hoy ya se lo has preguntado. Insistir solo lo empeoraría."
+      ],
+      "frases_decidir": [
+        "Lo que hagas, lo decides en su ficha de Vida social: perdonarle, pedirle tiempo o dejarlo."
+      ],
+      "frases_perdonas": [
+        "Le perdonas. {n} llora y te promete que no volverá a pasar. Lo vuestro tardará en curarse.",
+        "Decides perdonarle. {n} no sabe qué decir; solo te abraza. Va a costar volver a ser los de antes."
+      ],
+      "frases_tiempo": [
+        "Le pides tiempo. {n} asiente sin decir nada. Seguís juntos, pero algo se ha roto."
+      ],
+      "frases_dejas": [
+        "Lo dejas con {n}. No hay vuelta atrás."
+      ],
+      "frases_se_va": [
+        "{n} te dice que lo vuestro se acabó: se va con {otro}.",
+        "Llegas y {n} tiene la maleta hecha: «Lo siento. Me voy con {otro}.»"
+      ]
+    }
+  ],
+  "climas_pareja": [
+    {
+      "id": "racha",
+      "nombre": "pasáis una racha muy buena",
+      "desde": 78,
+      "afinidad": 1,
+      "animo": 1,
+      "infiel": 0.4,
+      "frases": [
+        "Con {n} estáis en una racha muy buena: os buscáis, os reís de todo y se os pasan las horas sin daros cuenta.",
+        "{n} te mira hoy de una manera que hacía tiempo que no veías. Lo vuestro está en su mejor momento."
+      ]
+    },
+    {
+      "id": "bien",
+      "nombre": "os va bien",
+      "desde": 55,
+      "afinidad": 0,
+      "animo": 0,
+      "infiel": 1.0,
+      "frases": [
+        "Con {n} las cosas vuelven a su sitio: os va bien.",
+        "Lo de {n} y tú se ha calmado. Ni fuegos artificiales ni nubes: os va bien."
+      ]
+    },
+    {
+      "id": "rutina",
+      "nombre": "estáis en la rutina, con algo de aburrimiento",
+      "desde": 40,
+      "afinidad": 0,
+      "animo": 0,
+      "infiel": 1.8,
+      "frases": [
+        "Con {n} cada día se parece al anterior: el mismo sofá, la misma cena. Os falta algo.",
+        "{n} bosteza mientras le cuentas tu día. Estáis en la rutina; un plan distinto os vendría bien."
+      ]
+    },
+    {
+      "id": "tension",
+      "nombre": "hay tensión entre vosotros",
+      "desde": 22,
+      "afinidad": -1,
+      "animo": -1,
+      "infiel": 2.5,
+      "frases": [
+        "Con {n} hay tensión: cualquier cosa acaba en reproche.",
+        "{n} te contesta con monosílabos. Algo no va bien entre vosotros."
+      ]
+    },
+    {
+      "id": "crisis",
+      "nombre": "estáis en crisis",
+      "desde": 0,
+      "afinidad": -2,
+      "animo": -2,
+      "infiel": 3.5,
+      "frases": [
+        "Lo vuestro está en crisis: {n} y tú apenas os habláis sin discutir.",
+        "{n} duerme hoy en el sofá. Estáis en crisis, y si no hacéis algo, se acabará."
+      ]
+    }
+  ],
+  "temperamentos_pareja": [
+    {
+      "id": "estable",
+      "nombre": "estable: lo vuestro cambia poco",
+      "volatil": 0.6,
+      "aburre": 0.8,
+      "infiel": 0.15,
+      "confiesa": 55,
+      "confiesa_sola": 2,
+      "discreto": 1.0
+    },
+    {
+      "id": "apasionado",
+      "nombre": "apasionado: todo lo vive a lo grande, lo bueno y lo malo",
+      "volatil": 1.5,
+      "aburre": 0.9,
+      "infiel": 0.45,
+      "confiesa": 60,
+      "confiesa_sola": 4,
+      "discreto": 0.8
+    },
+    {
+      "id": "inquieto",
+      "nombre": "inquieto: se aburre pronto de la rutina",
+      "volatil": 1.1,
+      "aburre": 1.7,
+      "infiel": 0.8,
+      "confiesa": 35,
+      "confiesa_sola": 1.5,
+      "discreto": 1.2
+    },
+    {
+      "id": "fiel",
+      "nombre": "fiel: casi nunca mira a otro lado",
+      "volatil": 0.9,
+      "aburre": 1.0,
+      "infiel": 0.03,
+      "confiesa": 90,
+      "confiesa_sola": 10,
+      "discreto": 0.7
+    },
+    {
+      "id": "independiente",
+      "nombre": "independiente: va a lo suyo y guarda bien sus secretos",
+      "volatil": 1.0,
+      "aburre": 1.2,
+      "infiel": 0.6,
+      "confiesa": 20,
+      "confiesa_sola": 1,
+      "discreto": 1.6
+    }
+  ],
+  "sucesos_pareja": [
+    {
+      "id": "nota",
+      "chispa": 6,
+      "desde": 0,
+      "hasta": 100,
+      "frases": [
+        "{n} te ha dejado una nota en el bolsillo de la chaqueta. Solo pone «te quiero», pero te arregla el día."
+      ]
+    },
+    {
+      "id": "recuerdo",
+      "chispa": 4,
+      "desde": 0,
+      "hasta": 100,
+      "frases": [
+        "{n} se acuerda hoy, riéndose, del día en que os conocisteis."
+      ]
+    },
+    {
+      "id": "desayuno",
+      "chispa": 3,
+      "desde": 0,
+      "hasta": 100,
+      "frases": [
+        "{n} te ha preparado tu desayuno favorito sin que se lo pidas."
+      ]
+    },
+    {
+      "id": "escapada",
+      "chispa": 5,
+      "desde": 30,
+      "hasta": 100,
+      "frases": [
+        "{n} te propone escaparos un fin de semana, aunque sea a un pueblo de la costa. Solo la idea ya os anima."
+      ]
+    },
+    {
+      "id": "abrazo",
+      "chispa": 7,
+      "desde": 0,
+      "hasta": 45,
+      "frases": [
+        "{n} se acerca y te dice que echa de menos cómo erais. Os dais un abrazo largo."
+      ]
+    },
+    {
+      "id": "discusion",
+      "chispa": -7,
+      "desde": 0,
+      "hasta": 100,
+      "frases": [
+        "Has discutido con {n} por una tontería: quién tenía que llamar a quién. Ya se pasará."
+      ]
+    },
+    {
+      "id": "morros",
+      "chispa": -5,
+      "desde": 0,
+      "hasta": 100,
+      "frases": [
+        "{n} está de morros todo el día y no te dice por qué."
+      ]
+    },
+    {
+      "id": "cansancio",
+      "chispa": -3,
+      "desde": 0,
+      "hasta": 100,
+      "frases": [
+        "{n} llega agotad{o} del trabajo y sin ganas de nada. Hoy no es el mejor día."
+      ]
+    },
+    {
+      "id": "mensajes",
+      "chispa": -4,
+      "desde": 0,
+      "hasta": 100,
+      "frases": [
+        "A {n} le ha sentado mal que no contestaras a sus mensajes en todo el día."
+      ]
+    },
+    {
+      "id": "nada_que_contar",
+      "chispa": -4,
+      "desde": 50,
+      "hasta": 100,
+      "frases": [
+        "Hoy {n} y tú no tenéis nada que contaros. Os hace falta algo nuevo."
+      ]
+    },
+    {
+      "id": "celos",
+      "chispa": -5,
+      "desde": 0,
+      "hasta": 100,
+      "frases": [
+        "{n} se ha puesto celos{o} porque alguien te ha saludado con demasiada confianza."
+      ]
+    }
+  ],
+  "ajuste_pareja_banda": [
+    {
+      "id": "general",
+      "afinidad_minima": 45,
+      "afinidad_factor": 0.5,
+      "lealtad_extra": 15,
+      "baja_chispa": 4,
+      "herida_chispa": 8,
+      "barrio_chispa": 3,
+      "momento_pct": 15,
+      "momento_chispa": 3,
+      "infiel_factor": 1.3,
+      "dejar_afinidad": 3,
+      "oficio_exige_dias": 3,
+      "oficio_ignora_chispa": 3,
+      "oficio_calma_chispa": 5,
+      "oficio_cae_chispa": 8,
+      "oficio_exige_pct": 40,
+      "frases_sin_banda": [
+        "Para eso tendrías que tener tu propia banda."
+      ],
+      "frases_sin_sitio": [
+        "En tu banda no queda sitio para nadie más."
+      ],
+      "frases_poca": [
+        "Lo vuestro todavía no está para pedirle algo así."
+      ],
+      "frases_ya_hoy": [
+        "Hoy ya se lo has propuesto. No insistas."
+      ],
+      "frases_entra": [
+        "{n} entra en tu banda. Desde hoy, lo vuestro también es eso."
+      ],
+      "frases_baja": [
+        "Otro de los tuyos ha caído. {n} no dice nada, pero esa noche no duerme.",
+        "La banda ha perdido a uno. {n} se pregunta en voz alta quién será el siguiente."
+      ],
+      "frases_herida": [
+        "Han herido a {n} en un trabajo de la banda. Te mira como si fuera culpa tuya."
+      ],
+      "frases_barrio": [
+        "Un barrio más es vuestro. {n} te abraza delante de todos."
+      ],
+      "frases_momento_bien": [
+        "Esta noche, con la banda, {n} se ríe como hacía tiempo. Este mundo le va.",
+        "{n} vuelve de un encargo con la adrenalina por las nubes y no para de contártelo."
+      ],
+      "frases_momento_mal": [
+        "{n} vuelve callad{o} de un encargo de la banda. Esto le pesa más de lo que dice.",
+        "{n} se despierta de madrugada sobresaltad{o}. La banda no le deja dormir."
+      ],
+      "frases_deja": [
+        "Le pides a {n} que deje la banda. Lo hace."
+      ],
+      "frases_ruptura": [
+        "Con lo vuestro roto, {n} deja también tu banda."
+      ],
+      "frases_oficio_exige": [
+        "{n} te pide que le prometas que vas a tener cuidado en el trabajo. Habla con {el} desde su ficha."
+      ],
+      "frases_oficio_calma": [
+        "Le cuentas a {n} cómo es de verdad tu trabajo y que tienes cuidado. Se queda más tranquil{o}."
+      ],
+      "frases_oficio_calma_hoy": [
+        "Ya lo habéis hablado hoy."
+      ]
+    }
+  ],
+  "oficios_riesgo_pareja": [
+    {
+      "id": "policia",
+      "como": "policia",
+      "nombre": "policía"
+    },
+    {
+      "id": "emergencias",
+      "como": "empleo",
+      "empleo": "emergencias",
+      "nombre": "emergencias y salvamento"
+    },
+    {
+      "id": "mineria",
+      "como": "empleo",
+      "empleo": "mineria",
+      "nombre": "la mina"
     }
   ]
 }

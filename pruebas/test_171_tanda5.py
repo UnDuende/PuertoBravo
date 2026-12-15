@@ -20,7 +20,7 @@ def _empezar(robot, adultos=False, **opciones):
         robot.app.cfg["adultos"] = True
         robot.app.aplicar_adultos()
     p = robot.nueva_partida()
-    for k, v in dict(sucesos=False, patrullas_calle=False, ambulancias=False, charla_peatones="nada", **opciones).items():
+    for k, v in dict(sucesos=False, patrullas_calle=False, ambulancias=False, charla_peatones="nada", pareja_altibajos="no", pareja_infiel="no", **opciones).items():
         p.cfg[k] = v
     p.t_evento = 1e9
     _vaciar(p)

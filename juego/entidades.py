@@ -17,7 +17,7 @@ from .estado_funeraria import EstadoFuneraria
 from .estado_marli import EstadoMarli
 from .estado_vida_civica import EstadoEmergencias, EstadoInformante, EstadoJuicios, EstadoPeriodismo
 from .estado_estilos import EstadoEstilos
-from .estado_relaciones import EstadoAdicciones, EstadoComplices, EstadoPadrinos
+from .estado_relaciones import EstadoAdicciones, EstadoComplices, EstadoPadrinos, EstadoParejaViva
 from .estado_naturaleza import EstadoNaturaleza
 from .estado_prestigio import EstadoPrestigio
 from .estado_grada import EstadoGrada
@@ -115,6 +115,7 @@ class Jugador:
         self.adicciones = EstadoAdicciones()  # las adicciones de la gente de tu vida social: señales, apoyo, terapia (adicciones_pareja.py)
         self.complices = EstadoComplices()  # lo que has hecho con tu gente al margen de la ley (pareja_complice.py)
         self.padrinos = EstadoPadrinos()  # los padrinos y madrinas de tus ceremonias (padrinos.py)
+        self.pareja_viva = EstadoParejaViva()  # los altibajos de tu pareja, si te es infiel, tu banda y tu oficio (pareja_altibajos.py, pareja_banda.py)
         self.naturaleza = EstadoNaturaleza()  # tu cuaderno de campo y tus paseos por la naturaleza (naturaleza.py)
         self.asociacion = EstadoAsociacion()  # tu banda en la asociación de bandas: cuota, acuerdos, fondo y congresos (asociacion_bandas.py)
         self.prestigio = EstadoPrestigio()  # lo que pasa de 100 de prestigio y tu última buena obra (prestigio_vivo.py)
