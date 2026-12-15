@@ -1401,7 +1401,7 @@ ESQUEMAS = {
         c("paga_baja_pct", tr("Paga baja de la banda, por ciento del sueldo"), "entero", minimo=0, maximo=100, defecto=50, grupo=tr("Tu gente")),
         c("paga_alta_pct", tr("Paga alta, por ciento del sueldo"), "entero", minimo=100, maximo=500, defecto=180, grupo=tr("Tu gente")),
         c("lealtad_baja_resta", tr("Lealtad que pierden al día con la paga baja"), "entero", minimo=0, maximo=20, defecto=2, grupo=tr("Tu gente")),
-        c("lealtad_alta_suma", tr("Lealtad que ganan al día con la paga alta"), "entero", minimo=0, maximo=20, defecto=1, grupo=tr("Tu gente")),
+        c("lealtad_alta_suma", tr("Lealtad que ganan al día con la paga alta"), "entero", minimo=0, maximo=20, defecto=2, grupo=tr("Tu gente")),
         c("olvido_dias", tr("Días sin hablarles, invitarles ni darles nada para que se sientan olvidados"), "entero", minimo=1, maximo=60, defecto=5, grupo=tr("Tu gente")),
         c("olvido_resta", tr("Lealtad que pierde cada día alguien olvidado"), "entero", minimo=0, maximo=20, defecto=1, grupo=tr("Tu gente")),
         c("impago_resta", tr("Si un día no les pagas, uno se va, el menos leal, y los demás pierden esta lealtad"), "entero", minimo=0, maximo=100, defecto=15, grupo=tr("Tu gente")),
