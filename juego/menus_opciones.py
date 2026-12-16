@@ -1188,7 +1188,7 @@ def opciones(app, abrir=True, construir=False):
             *negocios_vivos.opciones(si_no),             # reseñas, limpieza, críticos, plantilla, traspaso y premios (1.8.6, issue 144)
             *mercado_vivo.opciones(lista_p, si_no),      # el mercado nota lo que vendes y la bolsa (1.8.5)
             *mercado_precios.opciones(lista_p),          # el mercado de casas, negocios, armas y vehículos (issue 171)
-            *mascotas_mas.opciones(si_no),      # más con tu perro y un gato en casa (1.8.5)
+            *mascotas_mas.opciones(si_no, lista_p, D),      # tu perro, tu gato, dónde vive cada uno, varios perros que guardan y rastrean, y el vecino
             *desgaste.opciones(lista_p, si_no),      # armas que se ensucian y averías de tus locales (1.8.5)
             *habilidades_mas.opciones(lista_p),      # el ritmo de la experiencia y los talentos (1.8.5)
             *venta_casa.opciones(lista_p),      # vender tus casas (1.8.4, foro)

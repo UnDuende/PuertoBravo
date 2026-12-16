@@ -336,7 +336,7 @@ def movil(p, aparato="movil", enchufe=None):
                                lambda: __import__("juego.domicilio", fromlist=["x"]).menu_domicilio(p),
                                ayuda=tr("Solo desde una casa tuya, o en su puerta. Eliges de la carta, pagas el pedido y el envío, y al rato llaman al timbre. "
                                      "Lo que pidas quita el hambre y la sed de la vida realista y da algo de salud. Si no estás en casa cuando llegue, el repartidor espera un rato y se va."))]
-                       if (p.casa_aqui() is not None or j.pedido) else []) + ([Opcion(lambda: tr("Tu perro. ") + p.perro_txt(), lambda: mx.menu_perro(p), ayuda=tr("Acariciarlo, darle de comer, mandarlo a casa o llamarlo. A pie también se abre con Mayúsculas Y."))] if j.perro else []) + [
+                       if (p.casa_aqui() is not None or j.pedido) else []) + p.sis.mascotas.opcion_movil() + [
                   Opcion(lambda: tr("Jugar con amigos") + (tr(': conectado, {v} jugadores').format(v=(len(p.remotos) + 1)) if p.online_activo() else ""),
                          lambda: __import__("juego.menus_online", fromlist=["x"]).amigos(p),
                          ayuda=tr("Abre tu partida para que entren tus amigos, o únete a la de uno. Tu propio juego hace de servidor: no hace falta nada más.")),

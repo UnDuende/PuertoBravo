@@ -85,12 +85,17 @@ class EstadoTalentos(Estado):
 
 
 class EstadoMascotasMas(Estado):
-    """j.mascotas_mas (mascotas_mas.py): tu perro esperando o vigilando, su salud y tu gato."""
+    """j.mascotas_mas (mascotas_mas.py): tu perro esperando o vigilando, su salud, tu gato, dónde vive cada uno, los perros que
+    guardan tus sitios y el vecino que los cuida."""
     CAMPOS = (("espera", "mm_espera", None),          # [x, y] donde le has dicho que espere, o None
               ("vigila", "mm_vigila", False),         # espera vigilando tu coche
               ("enfermo", "mm_enfermo", False),
               ("vacuna", "mm_vacuna", -1),            # hasta qué día está vacunado
-              ("gato", "mm_gato", {}))                # {"nombre", "vinculo", "hambre"}, o vacío
+              ("gato", "mm_gato", {}),                # {"nombre", "vinculo", "hambre", "casa", "sexo"}, o vacío; "casa", la vivienda donde vive
+              ("perro_casa", "mm_perro_casa", ""),    # la vivienda donde espera tu perro cuando está en casa (vacío en las partidas de antes)
+              ("perro_sexo", "mm_perro_sexo", ""),    # "m" si es hembra; vacío o "h", macho
+              ("perros", "mm_perros", []),            # los otros perros, que guardan tus sitios (perros_guardia.py)
+              ("vecino", "mm_vecino", {}))            # {"nombre", "desde"}: el vecino que cuida de tus animales, o vacío
 
 
 class EstadoDesgaste(Estado):

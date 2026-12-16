@@ -595,10 +595,10 @@ def _casa(p, l):
                             ayuda=tr("Para guardar un vehículo, ven con él hasta la puerta y pulsa Intro sin bajarte, o déjalo aparcado cerca y entra: la opción de meterlo sale en este menú. "
                                   "También puedes mandarlo desde el móvil, en Mis vehículos o en Servicios. Para sacar uno, elige Sacar del garaje. "
                                   "Lo que sacas de aquí sigue siendo tuyo en la calle: no desaparece, y lo tienes en el móvil, en Mis vehículos.")))
-        if j.perro and j.perro_en_casa:
+        if j.perro and j.perro_en_casa and p.sis.mascotas.perro_vive_en(l):      # solo en la casa donde lo dejaste (foro, 1327)
             lista.append(Opcion(tr('{perro} te espera en casa: llévatelo contigo').format(perro=(j.perro)), lambda: (p.llamar_perro(), m.refrescar(False)),
                                 ayuda=tr("Sale de casa y vuelve a ir contigo.")))
-        elif j.perro and p.perro() is not None:
+        elif j.perro and not j.perro_en_casa and p.perro() is not None:
             lista.append(Opcion(tr('Dejar a {perro} en casa').format(perro=(j.perro)), lambda: (p.mandar_perro_a_casa(l), m.refrescar(False)), ayuda=tr("Se queda aquí, con comida y agua, hasta que vuelvas a por él o lo llames desde el móvil.")))
         from . import convivencia, domicilio, laboratorio, sistemas
         lista += convivencia.opciones_casa(p, l, Menu, Opcion)

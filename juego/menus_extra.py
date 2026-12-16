@@ -296,12 +296,16 @@ def protectora(p, l):
 
     from . import perros
 
-    def adoptar(nombre, rz=None):
+    def adoptar(nombre, rz=None, sexo="h"):
         def f():
+            if not p.sis.mascotas.cabe_otro_perro():             # los que guardan tus sitios cuentan (perros_guardia.py)
+                app.son("error")
+                p.decir(tr("Ya tienes todos los perros que deja la opción Cuántos perros puedes tener. En el móvil, Tus animales, te llevas contigo a uno de los que guardan."), True)
+                return
             if p.pagar(p.precio("adoptar_perro", 200)):
                 j.perro = nombre
                 j.perro_hambre, j.perro_confianza = 0.0, 100.0
-                perros.al_adoptar(p, (rz or perros.RAZAS[0])["id"])          # su raza, y sin adiestrar (1.8.4, foro)
+                perros.al_adoptar(p, (rz or perros.RAZAS[0])["id"], sexo)          # su raza y su sexo, y sin adiestrar
                 p.crear_perro()
                 _volver_al_juego(p)
                 p.son("ladrido")
@@ -318,6 +322,7 @@ def protectora(p, l):
         j.perro_en_casa = False
         j.perro_hambre, j.perro_confianza = 0.0, 100.0
         j.perro_raza, j.perro_adiestra = "", {}
+        j.mascotas_mas.perro_casa, j.mascotas_mas.perro_sexo = "", ""
         app.cerrar()
         app.decir(tr('Dejas a {nombre} en la protectora. Aquí lo cuidarán bien.').format(nombre=(nombre)), True)
     pienso = __import__("juego.menus_juego", fromlist=["x"])._comprar_objeto(p, "pienso")
@@ -334,8 +339,9 @@ def protectora(p, l):
     else:
         ops = []
         for n in random.sample(NOMBRES_PERRO, min(4, len(NOMBRES_PERRO))):
-            rz = perros.sortear_raza()
-            ops.append(Opcion(tr('Adoptar a {n}, {raza}: {precio} euros de donativo').format(n=n, raza=rz.get("nombre", ""), precio=p.precio('adoptar_perro', 200)), adoptar(n, rz),
+            rz, sx = perros.sortear_raza(), random.choice("hm")
+            ops.append(Opcion(tr('Adoptar a {n}, {sexo}, {raza}: {precio} euros de donativo').format(n=n, raza=rz.get("nombre", ""), sexo=tr("hembra") if sx == "m" else tr("macho"),
+                                                                                                       precio=p.precio('adoptar_perro', 200)), adoptar(n, rz, sx),
                               ayuda=str(rz.get("desc", "")) + " " + perros.raza_txt(rz) + " " +
                               tr("Un perro te acompaña a todas partes, avisa de los enemigos y encuentra objetos por el olfato. Si es guardián y lo adiestras, te defiende de quien te agrede.")))
     app.abrir(Menu(app, lambda: tr('{nombre}. Tienes {dinero} euros').format(nombre=(l.nombre), dinero=(j.dinero)), ops + p.sis.mascotas.opciones_protectora(Opcion)))      # el veterinario y el gato (mascotas_mas.py)

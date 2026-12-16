@@ -550,6 +550,11 @@ POR_DEFECTO = {
     "mascotas_perdidas": "normal", # las mascotas perdidas de El Muelle: normal, a_menudo, poco o nunca (1.8.3, issue 82, mascotas.py)
     "perro_defensa": "guardianes", # tu perro ataca a quien te agrede, si se lo ordenas: guardianes, todos o no (1.8.4, foro, perros.py)
     "perro_adiestramiento": "normal",  # lo que aprende tu perro en cada sesión: normal, rapido, lento o sin (ya lo sabe todo) (perros.py)
+    "animales_traslado": "preguntar",  # al alquilar una casa con animales: preguntar adónde van, o solo (mascotas_hogar.py)
+    "perros_max": 3,               # cuántos perros puedes tener: 3, 1 o 6 (perros_guardia.py)
+    "perros_guardan": "normal",    # tus perros guardan tus sitios: normal, fiero, ladra o no (perros_guardia.py)
+    "perro_rastreo": "normal",     # tu perro rastrea a personas: normal, fino o no (perros_guardia.py)
+    "vecino_animales": True,       # un vecino de confianza cuida de tus animales (mascotas_hogar.py)
     # la vida social del foro (1.8.3, social_foro.py y sus módulos)
     "llevar_conocidos": "amigos",  # quién te lleva en coche si se lo pides: amigos (tu pareja y tus amistades), pareja, conocidos o no (llevar_conocido.py)
     "llevar_confianza": "normal",  # la confianza que hace falta para pedírselo: normal, baja o alta (llevar_conocido.py)
@@ -836,6 +841,10 @@ OPCIONES = {
     "mascotas_perdidas": ["normal", "a_menudo", "poco", "nunca"],
     "perro_defensa": ["guardianes", "todos", "no"],
     "perro_adiestramiento": ["normal", "rapido", "lento", "sin"],
+    "animales_traslado": ["preguntar", "solo"],
+    "perros_max": [3, 1, 6],
+    "perros_guardan": ["normal", "fiero", "ladra", "no"],
+    "perro_rastreo": ["normal", "fino", "no"],
     "llevar_conocidos": ["amigos", "pareja", "conocidos", "no"],
     "llevar_confianza": ["normal", "baja", "alta"],
     "llevar_charla": ["normal", "poca", "mucha", "no"],

@@ -238,7 +238,8 @@ class Reconquista:
         st = self.rec_barrio(bid)
         return max(0.0, min(100.0, st["guardia"] * AJ("defensa_guardia") + st["refuerzo"] * AJ("defensa_refuerzo")
                             + st["lealtad"] / 100.0 * AJ("defensa_lealtad") + banda_propia.peso(self.j.banda) * AJ("defensa_banda")
-                            + (self.bp_defensores(bid) * banda_propia.AJ("defensa_por_defensor") if self.j.banda else 0)))
+                            + (self.bp_defensores(bid) * banda_propia.AJ("defensa_por_defensor") if self.j.banda else 0)
+                            + self.sis.mascotas.defensa("barrio", bid, "barrio_por_proteccion")))      # los perros que lo guardan (perros_guardia.py)
 
     def rec_renta(self, b, mapa):
         """Lo que te da un barrio al día: su tributo y lo que ingresan los negocios que tengas en él."""
@@ -574,6 +575,9 @@ class Reconquista:
             texto += " " + (self.sis.coaliciones.aviso(a["bandas"]) or AJ.frase("frases_alianza", banda=a["bandas"][0], aliada=a["bandas"][1]))
         if atraso > 30:
             texto += tr(" Empezó mientras no estabas, y tu gente ha aguantado como ha podido.")
+        ladra = self.sis.mascotas.aviso("barrio", a["barrio"])     # el perro que lo guarda avisa (perros_guardia.py)
+        if ladra:
+            texto += " " + ladra
         texto += (tr(' Tienes {_rato}: ve allí y defiéndelo en persona, la pelea empieza al entrar en el barrio, o abre el móvil, Territorios, y envía a tu gente. ').format(_rato=(_rato(a['quedan'])))
                   + (tr("Si no haces nada, defenderá sola la guardia del barrio.") if self.rec_barrio(a["barrio"])["guardia"] else tr("Si no haces nada, lo pierdes.")))
         self._rec_decir(texto, "amenaza_barrio")

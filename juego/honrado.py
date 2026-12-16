@@ -1509,9 +1509,9 @@ class Honrado:
         return random.Random(f"{self.j.semilla}-extorsion").choice(nombres) if nombres else tr("una banda")
 
     def _hon_extorsion_dano(self, negocios, banda, frase="frases_extorsion_dano"):
-        if not negocios:
+        l = random.choice(negocios) if negocios else None
+        if l is None or self.sis.mascotas.repele("lugar", l.id):      # un perro que guarda el negocio los espanta (perros_guardia.py)
             return
-        l = random.choice(negocios)
         e = self.hon_emp(l)
         e["dano"] = AJ.entero("extorsion_dano_dias")
         e["rep"] = max(0.0, e["rep"] - 8)

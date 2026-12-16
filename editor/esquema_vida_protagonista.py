@@ -265,6 +265,7 @@ def _campos_raza():
             c("inteligencia", tr("Inteligencia: lo que aprende en cada sesión"), "entero", _DE_DIEZ, minimo=1, maximo=10, defecto=5),
             c("lealtad", tr("Lealtad: lo poco que necesita fiarse de ti para lanzarse"), "entero", _DE_DIEZ, minimo=1, maximo=10, defecto=5),
             c("proteccion", tr("Protección: si es guardián"), "entero", tr("De 1 a 10. Desde la protección de guardián (de serie, 7), te defiende con la opción de serie."), minimo=1, maximo=10, defecto=5),
+            c("olfato", tr("Olfato: lo lejos que rastrea a una persona"), "entero", _DE_DIEZ, minimo=1, maximo=10, defecto=5),
             c("peso", tr("Lo que sale en la protectora"), "entero", tr("Cuanto más, más a menudo. Con cero, no sale."), minimo=0, maximo=100, defecto=2)]
 
 
