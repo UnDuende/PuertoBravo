@@ -6238,8 +6238,8 @@
 "Acariciarle despacio, sin prisa ninguna": [
 "juego/laboratorio.py"
 ],
-"Acariciarlo, darle de comer, mandarlo a casa o llamarlo. A pie también se abre con Mayúsculas Y.": [
-"juego/menus_movil.py"
+"Acariciarlo, darle de comer, adiestrarlo, mandarlo a casa o llamarlo. A pie también se abre con Mayúsculas Y.": [
+"juego/menus_animales.py"
 ],
 "Acceso y administración": [
 "servidor/opciones.py"
@@ -6991,11 +6991,15 @@
 "Adoptar": [
 "juego/menus_familia.py"
 ],
-"Adoptar a {n}, un gato para tu casa: {e} euros": [
+"Adoptar a {n}, un gato para tu casa, {sexo}: {e} euros": [
 "juego/mascotas_mas.py"
 ],
-"Adoptar a {n}, {raza}: {precio} euros de donativo": [
+"Adoptar a {n}, {sexo}, {raza}: {precio} euros de donativo": [
+"juego/menus_animales.py",
 "juego/menus_extra.py"
+],
+"Adoptar otro perro, para que guarde tus sitios": [
+"juego/menus_animales.py"
 ],
 "Adoptar un perro que ya te quiere": [
 "data/datos/trucos.json"
@@ -8453,6 +8457,9 @@
 ],
 "Al alquilar el puesto": [
 "editor/esquema_vida_honrada.py"
+],
+"Al alquilar o vender una casa con animales": [
+"juego/mascotas_mas.py"
 ],
 "Al alquilar una parcela": [
 "editor/esquema_constructor.py"
@@ -10682,6 +10689,18 @@
 ],
 "Alguien ha grabado en ella dos iniciales y un corazón.": [
 "data/datos/carreteras.json"
+],
+"Alguien ha intentado entrar en {sitio}. {animal} ha ladrado tanto que ha salido corriendo.": [
+"juego/mascotas_aj.py",
+"data/datos/evolucion.json"
+],
+"Alguien ha intentado entrar en {sitio}. {animal} le ha atacado y ya no se ha levantado.": [
+"juego/mascotas_aj.py",
+"data/datos/evolucion.json"
+],
+"Alguien ha intentado entrar en {sitio}. {animal} se le ha echado encima y le ha mordido: se ha ido herido.": [
+"juego/mascotas_aj.py",
+"data/datos/evolucion.json"
 ],
 "Alguien ha intentado llevarse {coche}, pero el inmovilizador no le ha dejado arrancarlo. Sigue en su sitio.": [
 "juego/robo_vehiculos.py",
@@ -18689,6 +18708,9 @@
 "Bujías gastadas: falla el encendido": [
 "data/datos/talleres.json"
 ],
+"Busca a los tuyos heridos o que se han quedado atrás, a quien buscas en una misión, al testigo o a la persona que sigues en un caso de detective y a la mascota perdida que buscas. Si hay varios, eliges a quién. Llega más lejos cuanto mejor olfato tiene su raza y más adiestrado está, y te lo marca en el GPS.": [
+"juego/mascotas_mas.py"
+],
 "Busca algo estable, cerca de casa.": [
 "data/datos/vida_honrada.json"
 ],
@@ -19426,6 +19448,9 @@
 ],
 "Cada día cuelgan encargos nuevos. Vuelve mañana.": [
 "juego/contratos.py"
+],
+"Cada día da de comer y de beber a tu gato, a tu perro si está en casa o tú en prisión, y a los perros que guardan tus sitios, y te avisa si alguno se pone malo. Cobra cada medianoche, del bolsillo o del banco; si no le llega, lo deja.": [
+"juego/menus_animales.py"
 ],
 "Cada día de peso": [
 "editor/esquema_vida_civica.py"
@@ -21043,6 +21068,9 @@
 "Cambiar el siete de triunfo por la muestra": [
 "juego/ocio_mesa.py"
 ],
+"Cambiar el sitio que guarda": [
+"juego/menus_animales.py"
+],
 "Cambiar el texto": [
 "juego/agenda.py"
 ],
@@ -21061,6 +21089,9 @@
 ],
 "Cambiar la capacidad": [
 "juego/menus_almacenes_locales.py"
+],
+"Cambiar la casa donde espera {n}": [
+"juego/menus_animales.py"
 ],
 "Cambiar la rueda pinchada con la de repuesto: llevas {get}": [
 "juego/menus_extra.py"
@@ -21672,6 +21703,9 @@
 "Cancelar los cambios": [
 "juego/ajustes_servidor.py"
 ],
+"Cancelar: no alquilar": [
+"juego/mascotas_hogar.py"
+],
 "Canciones que todo el mundo se sabe. Público de todas las edades.": [
 "data/datos/vida.json"
 ],
@@ -21687,7 +21721,7 @@
 "Canela": [
 "juego/deportes.py",
 "juego/gente.py",
-"juego/mascotas_mas.py",
+"juego/mascotas_aj.py",
 "data/datos/evolucion.json",
 "data/datos/gente.json",
 "data/datos/vida_protagonista.json",
@@ -22282,6 +22316,9 @@
 "editor/esquema_familia_vida.py"
 ],
 "Cariño que gana con buenas notas": [
+"editor/esquema_evolucion.py"
+],
+"Cariño que gana el gato cada día que lo cuida el vecino": [
 "editor/esquema_evolucion.py"
 ],
 "Cariño que gana si le das permiso": [
@@ -28990,6 +29027,9 @@
 "Con hambre avisa gimiendo, y sin fuerzas no busca. Si te tiene miedo, te sigue de lejos y no avisa de los enemigos ni busca.": [
 "juego/menus_extra.py"
 ],
+"Con hambre, enfermo o herido no guarda. Le da de comer el vecino, si lo has contratado, o tú en persona allí.": [
+"juego/menus_animales.py"
+],
 "Con hasta {n} estrellas de búsqueda. Pasan unas horas y dejan de buscarte.": [
 "juego/menus_constructor.py",
 "juego/menus_constructor.py"
@@ -30033,6 +30073,9 @@
 ],
 "Con más de cuatro puede tardar.": [
 "editor/esquema_ocio_mesa.py"
+],
+"Con más de uno, en la protectora adoptas otros perros además del que va contigo, cada uno con su nombre, su raza, su adiestramiento, su lealtad y su salud. Guardan tus sitios, y en el móvil, Tus animales, te llevas a otro contigo: el que iba contigo se queda en su lugar. Con tres, que es lo de serie, tres en total; con uno, solo el tuyo; con seis, seis.": [
+"juego/mascotas_mas.py"
 ],
 "Con más despacio, cuánto se nota": [
 "editor/esquema_foro_banda.py"
@@ -31300,7 +31343,7 @@
 "Con sí, que es lo de serie, en el menú de tareas de cada uno salen robar coches por encargo, seguir a alguien, cobrar deudas, buscar gente, carteles y pintadas, sacar a uno de la cárcel, vengarse de una banda, entrenar, trabajillos para la caja y escoltarte. Con no, solo las de antes.": [
 "juego/banda_viva.py"
 ],
-"Con sí, que es lo de serie, en el menú del perro, con Mayúsculas Y, está Quédate aquí, Ven y Vigila el coche: mientras vigila tu vehículo aparcado, no te lo roban. De vez en cuando se pone malo, menos si está vacunado: enfermo no busca ni defiende hasta que lo lleva el veterinario de la protectora. Allí también se adopta un gato, que vive en tu casa y te sube el ánimo al llegar si lo cuidas. Con no, nada de esto.": [
+"Con sí, que es lo de serie, en el menú del perro, con Mayúsculas Y, está Quédate aquí, Ven y Vigila el coche: mientras vigila tu vehículo aparcado, no te lo roban. De vez en cuando se pone malo, menos si está vacunado: enfermo no busca ni defiende hasta que lo lleva el veterinario de la protectora. Allí también se adopta un gato, que vive en una casa tuya y te sube el ánimo al llegar si lo cuidas. Cada animal se queda en la casa donde lo dejas, y en el móvil, Tus animales, ves dónde está cada uno y lo cambias de casa. Con no, nada de esto.": [
 "juego/mascotas_mas.py"
 ],
 "Con sí, que es lo de serie, en el menú principal, en Clasificaciones, y en el móvil están las clasificaciones de las partidas guardadas en este ordenador: historia, exploración, colección, fortuna, propiedades, carreras, trabajos, policía y combate, cada una con lo que mide y su desempate. Van marcadas como «Local, sin verificar» y nunca se suben a ningún sitio; una partida con trucos, o con la invulnerabilidad o sin policía, sale aparte. En la plaza central de Puerto Bravo, San Lucero y Monteferro, el Salón de la Fama dice los tres primeros, el récord de la semana y qué mide cada tabla. Son solo honor: no dan dinero ni ventajas. Con no, no hay clasificación local ni Salón sin conexión; las de los servidores se siguen viendo.": [
@@ -31335,6 +31378,9 @@
 ],
 "Con sí, que es lo de serie, en el móvil, Territorios, Tu banda, Encargos, mandas a uno de los tuyos a un trabajo por su cuenta: un trabajo de fachada, un recado, cobrar una deuda, robar a una banda rival, vaciar un almacén o asaltar un furgón. Vuelve al cabo de unas horas con el resultado. Cuentan su aptitud, su experiencia y su ánimo; si sale mal puede volver herido, no volver, caer detenido o delatarte. Con no, no hay encargos.": [
 "juego/banda_encargos.py"
+],
+"Con sí, que es lo de serie, en el móvil, Tus animales, pagas a un vecino de confianza que cada día da de comer y de beber a tu gato, a tu perro si está en casa o tú en prisión, y a los perros que guardan tus sitios, y te avisa si alguno se pone malo. Cobra cada medianoche; si no le llega, lo deja. Sin él, los perros que guardan tus sitios pasan hambre si no vas a darles de comer, y tu gato también. Con no, no hay vecino.": [
+"juego/mascotas_mas.py"
 ],
 "Con sí, que es lo de serie, en el móvil, en Bajos fondos, puedes bajar de vez en cuando a un sótano a cargar cajas de tabaco, teléfonos, relojes o tarjetas hasta una furgoneta: con calma o deprisa, que carga más pero puede traer una redada que se lo lleva todo. Al salir te pagan tu parte. En un servidor es una escena privada para ti y tu grupo, y lo que vale lo cargado lo calcula el servidor. Con no, no sale.": [
 "juego/bajos_fondos.py"
@@ -36683,6 +36729,9 @@
 "Cuántos peatones lleva el servidor, como mucho, por cada zona de una localidad en la que hay jugadores.": [
 "servidor/opciones.py"
 ],
+"Cuántos perros puedes tener": [
+"juego/mascotas_mas.py"
+],
 "Cuántos proyectos puede haber en obras al mismo tiempo.": [
 "servidor/opciones.py"
 ],
@@ -38171,6 +38220,9 @@
 "Dar de comer a {n}": [
 "juego/mascotas_mas.py"
 ],
+"Dar de comer a {n}: te quedan {k} raciones de pienso": [
+"juego/menus_animales.py"
+],
 "Dar de comer: te quedan {get} raciones de pienso": [
 "juego/menus_extra.py"
 ],
@@ -39070,6 +39122,8 @@
 "editor/esquema_accesibilidad.py"
 ],
 "De 1 a 10.": [
+"editor/esquema_evolucion.py",
+"editor/esquema_evolucion.py",
 "editor/esquema_vida_protagonista.py"
 ],
 "De 1 a 10. Desde la protección de guardián (de serie, 7), te defiende con la opción de serie.": [
@@ -40636,6 +40690,12 @@
 "Defensa de tus barrios. ": [
 "juego/reconquista.py"
 ],
+"Defensa de un barrio por cada punto de protección del perro que lo guarda": [
+"editor/esquema_evolucion.py"
+],
+"Defensa de una sede por cada punto de protección del perro que la guarda": [
+"editor/esquema_evolucion.py"
+],
 "Defensa de {nombre}": [
 "juego/sistemas.py"
 ],
@@ -40697,6 +40757,9 @@
 "Deja de atacar y vuelve a tu lado.": [
 "juego/menus_extra.py"
 ],
+"Deja de cobrar y de cuidarlos.": [
+"juego/menus_animales.py"
+],
 "Deja de diluviar. El agua de las calles empieza a bajar.": [
 "juego/clima.py",
 "data/datos/mundo_cuenta.json"
@@ -40707,6 +40770,9 @@
 ],
 "Deja de girarlo. «Hay cosas que se cuentan y cosas que se ganan.»": [
 "data/datos/vida_cotidiana.json"
+],
+"Deja de ir contigo y guarda una casa, un negocio, la sede de tu banda o un barrio tuyo. En una casa, es como dejarlo en casa.": [
+"juego/menus_animales.py"
 ],
 "Deja de llover": [
 "juego/vigia.py"
@@ -40823,6 +40889,12 @@
 ],
 "Dejar 1000 euros en el comedor social": [
 "data/datos/misiones_extra.json"
+],
+"Dejar a {n} en la protectora": [
+"juego/menus_animales.py"
+],
+"Dejar a {n} guardando un sitio": [
+"juego/menus_animales.py"
 ],
 "Dejar a {perro} en casa": [
 "juego/menus_lugar.py"
@@ -41188,6 +41260,9 @@
 "Dejas a {n} en la guardería. Te dice adiós con la mano desde los brazos de la educadora.": [
 "juego/ninera.py",
 "data/datos/evolucion.json"
+],
+"Dejas a {n} en la protectora. Aquí l{o} cuidarán bien.": [
+"juego/perros_guardia.py"
 ],
 "Dejas al grupo a medias. Tu jefe se enterará.": [
 "juego/menus_museo.py"
@@ -42600,7 +42675,8 @@
 "juego/combate.py"
 ],
 "Desde el vehículo, no: bájate primero.": [
-"juego/perros.py"
+"juego/perros.py",
+"juego/perros_guardia.py"
 ],
 "Desde entonces, al buscar hierbas por el monte, reconoces la flor de niebla y la corteza de tejo, que antes pisabas sin verlas.": [
 "data/datos/marli.json"
@@ -56506,8 +56582,11 @@
 "editor/esquema.py",
 "editor/esquema.py"
 ],
+"El veterinario cura a {n} y les pone la vacuna.": [
+"juego/menus_animales.py"
+],
 "El veterinario cura a {perro} y le pone la vacuna. Vuelve a mover el rabo.": [
-"juego/mascotas_mas.py",
+"juego/mascotas_aj.py",
 "data/datos/evolucion.json"
 ],
 "El viaje": [
@@ -58927,6 +59006,9 @@
 "En el menú de tu perro, Adiestrar es una sesión de una hora, unas pocas al día; en la protectora, el adiestrador da clases que enseñan más. Cada raza aprende según su inteligencia, y con el adiestramiento aprende órdenes nuevas, como atacar a quien te agrede. Con normal, que es lo de serie, hacen falta unas cuantas sesiones; con aprende deprisa, la mitad; con aprende despacio, el doble; con no hace falta, tu perro ya sabe todo desde que lo adoptas.": [
 "juego/menus_opciones.py"
 ],
+"En el menú de tu perro, Rastrear a una persona por el olfato: encuentra a los tuyos heridos o que se han quedado atrás, a quien buscas en una misión, también de policía, al testigo y a la persona que sigues en un caso de detective, también de desaparecidos, y a la mascota perdida que buscas, y te lo marca en el GPS. Llega más lejos cuanto mejor olfato tiene su raza, como el beagle, el labrador o el pastor alemán, y más adiestrado está. Con sí, con más alcance, llega más lejos; con no, la orden no sale.": [
+"juego/mascotas_mas.py"
+],
 "En el menú de tu perro, con Mayúsculas Y, está la orden Ataca a quien me está agrediendo: se lanza contra quien te ataca cerca de ti, le muerde según la fuerza de su raza, corre según su velocidad y le entorpece al disparar. A alguien de la calle solo lo derriba y lo espanta, y nunca va contra la policía. Hace falta que lo hayas adiestrado y que se fíe de ti; cuanto más leal es su raza, menos confianza necesita. Con solo los perros guardianes, que es lo de serie, lo hacen las razas de protección alta, como el pastor alemán, el rottweiler, el dóberman o el mastín; con todos los perros, cualquiera; con no, ninguno, y la orden no sale.": [
 "juego/menus_opciones.py"
 ],
@@ -59061,6 +59143,9 @@
 ],
 "En el móvil, Tu familia, y en los pueblos donde viven": [
 "data/datos/contenido_en_linea.json"
+],
+"En el móvil, Tus animales, cambias lo que guarda o te lo llevas contigo.": [
+"juego/menus_animales.py"
 ],
 "En el móvil, Tus metas de vida": [
 "data/datos/contenido_en_linea.json"
@@ -59319,6 +59404,9 @@
 ],
 "En ese coche ya no cabe nadie más.": [
 "servidor/talleres.py"
+],
+"En esta casa vive {n}. ¿Adónde se muda?": [
+"juego/mascotas_hogar.py"
 ],
 "En esta ciudad no hay línea de tranvía que puedas conducir.": [
 "juego/ferrocarril.py",
@@ -60262,6 +60350,9 @@
 "En la primera no cuenta. Sin valor, se sacan de la carretera.": [
 "editor/esquema_tren.py"
 ],
+"En la protectora se adoptan perros y gatos.": [
+"juego/menus_animales.py"
+],
 "En la protectora siempre hay perros buscando casa.": [
 "juego/respuestas_datos1.py"
 ],
@@ -60939,6 +61030,9 @@
 ],
 "En mitad del mar te quedarías nadando: hazlo en tierra.": [
 "juego/trucos.py"
+],
+"En mitad del mar, {n} no puede llegar hasta ti.": [
+"juego/perros_guardia.py"
 ],
 "En mitad del mar, {perro} no puede llegar hasta ti.": [
 "juego/extras3.py"
@@ -72587,6 +72681,12 @@
 "Fuerza del eco, de 0 a 1": [
 "editor/esquema_acustica.py"
 ],
+"Fuerza desde la que muerde al intruso": [
+"editor/esquema_evolucion.py"
+],
+"Fuerza desde la que puede matar al intruso": [
+"editor/esquema_evolucion.py"
+],
 "Fuerza desde la que traen una oleada más": [
 "editor/esquema.py"
 ],
@@ -73104,7 +73204,7 @@
 "editor/esquema_imperio.py"
 ],
 "Garbanzo": [
-"juego/mascotas_mas.py",
+"juego/mascotas_aj.py",
 "data/datos/evolucion.json"
 ],
 "Garbanzos, un bote": [
@@ -76400,8 +76500,14 @@
 "Hambre": [
 "editor/esquema_agenda_ayudas.py"
 ],
+"Hambre desde la que no guarda": [
+"editor/esquema_evolucion.py"
+],
 "Hambre desde la que no tiene fuerzas para pelear, de 0 a 100": [
 "editor/esquema_vida_protagonista.py"
+],
+"Hambre que coge cada día un perro que guarda, sin vecino": [
+"editor/esquema_evolucion.py"
 ],
 "Hambre que coge el gato cada día": [
 "editor/esquema_evolucion.py"
@@ -82634,6 +82740,9 @@
 "Intro lo acepta. Luego eliges cómo conseguirla: asaltando a quien la guarda, comprándola o produciéndola en un sitio tuyo.": [
 "juego/tactica.py"
 ],
+"Intro lo cambia de casa: elige una tuya sin alquilar. El traslado cuesta {e} euros. Allí le das de comer y le haces caso.": [
+"juego/menus_animales.py"
+],
 "Intro lo contrata o lo da de baja. Con seguro, un incendio solo te cuesta la franquicia: {e}.": [
 "juego/menus_constructor.py"
 ],
@@ -84420,6 +84529,10 @@
 ],
 "Julián se ata bien las zapatillas: «Yo a mi ritmo».": [
 "data/datos/ocio.json"
+],
+"Julián, el vecino del bajo": [
+"juego/mascotas_aj.py",
+"data/datos/evolucion.json"
 ],
 "Junta todo lo que llevas encima. Muy afectad[o|a], no puedes ligar, ni pasar la noche con nadie, ni pagar por compañía, ni hacer gestos de cariño: nadie da su consentimiento así. Sentirte despiert[o|a] no quiere decir que vayas bien.": [
 "juego/menus_adultos.py"
@@ -94417,6 +94530,9 @@
 "Le das largas hasta que se canse": [
 "data/datos/evolucion.json"
 ],
+"Le das las gracias a {v}: desde hoy ya no cuida de tus animales.": [
+"juego/mascotas_hogar.py"
+],
 "Le das las llaves a Remedios. Las mira como si quemaran.": [
 "data/datos/misiones_extra2.json"
 ],
@@ -96158,6 +96274,9 @@
 "editor/esquema_foro_banda.py"
 ],
 "Lealtad de un encargo de confianza": [
+"editor/esquema_evolucion.py"
+],
+"Lealtad de un perro recién adoptado para guardar": [
 "editor/esquema_evolucion.py"
 ],
 "Lealtad del barrio cada día": [
@@ -98851,6 +98970,9 @@
 "Llevarte a la chica y el cuaderno": [
 "data/datos/marli.json"
 ],
+"Llevarte a {n} contigo": [
+"juego/menus_animales.py"
+],
 "Llevarte el baúl a casa": [
 "juego/epocas.py"
 ],
@@ -100997,6 +101119,9 @@
 ],
 "Lo que cansa nadar con el equipo, por ciento del normal": [
 "editor/esquema_vehiculos.py"
+],
+"Lo que cobra al día el vecino que cuida de tus animales": [
+"editor/esquema_evolucion.py"
 ],
 "Lo que cobra cada concejal por firmar tu moción": [
 "editor/esquema_alcaldia.py"
@@ -106473,6 +106598,9 @@
 "Los cumpleaños, a partir de cierta edad, son un recuento.": [
 "juego/respuestas_datos2.py"
 ],
+"Los cura del todo y los vacuna. Te los traen y los devuelven a su sitio.": [
+"juego/menus_animales.py"
+],
 "Los códigos de invitación, los más nuevos primero: los libres y los que ya ha usado alguien. Sirven cuando la entrada del servidor es por invitación. Cada código vale para crear un solo personaje.": [
 "panel_servidor/ventana.py"
 ],
@@ -108789,7 +108917,7 @@
 ],
 "Luna": [
 "juego/gente.py",
-"juego/mascotas_mas.py",
+"juego/mascotas_aj.py",
 "data/datos/evolucion.json",
 "data/datos/gente.json",
 "data/datos/vida_protagonista.json",
@@ -112517,6 +112645,9 @@
 "Metros desde los que un coche del tráfico atascado se va sin más": [
 "editor/esquema_vehiculos_calle.py"
 ],
+"Metros desde los que uno de los tuyos se ha quedado atrás": [
+"editor/esquema_evolucion.py"
+],
 "Metros detrás de él a los que cuenta que le sigues con la sirena": [
 "editor/esquema.py"
 ],
@@ -112697,6 +112828,9 @@
 ],
 "Metros que mide una curva, como poco": [
 "editor/esquema_tren.py"
+],
+"Metros que rastrea un perro de olfato 5 sin adiestrar": [
+"editor/esquema_evolucion.py"
 ],
 "Metros que sales despedido": [
 "editor/esquema_aliento_motos.py"
@@ -114106,7 +114240,7 @@
 "data/datos/iglesias.json"
 ],
 "Mishi": [
-"juego/mascotas_mas.py",
+"juego/mascotas_aj.py",
 "juego/mascotas_mas.py",
 "data/datos/evolucion.json"
 ],
@@ -116150,9 +116284,6 @@
 ],
 "Más con su rango y su experiencia.": [
 "editor/esquema_banda_propia.py"
-],
-"Más con tu perro, y un gato en casa": [
-"editor/esquema_evolucion.py"
 ],
 "Más con {n}": [
 "juego/conocidos_mas.py"
@@ -118431,6 +118562,7 @@
 "juego/golpes_red.py",
 "juego/menus.py",
 "juego/menus_alcaldia.py",
+"juego/menus_animales.py",
 "juego/menus_banda.py",
 "juego/menus_constructor.py",
 "juego/menus_enlinea.py",
@@ -121552,7 +121684,8 @@
 "juego/online.py"
 ],
 "No te queda pienso. Lo venden en la protectora de animales y en las tiendas.": [
-"juego/extras3.py"
+"juego/extras3.py",
+"juego/perros_guardia.py"
 ],
 "No te queda {lower}.": [
 "juego/adultos.py"
@@ -121724,6 +121857,9 @@
 ],
 "No tienes almacén ni taller de los que traer nada": [
 "juego/menus_imperio.py"
+],
+"No tienes animales.": [
+"juego/menus_animales.py"
 ],
 "No tienes antecedentes penales en vigor.": [
 "juego/honrado.py"
@@ -121929,6 +122065,9 @@
 "No tienes ningún parte pendiente.": [
 "juego/clima.py"
 ],
+"No tienes ningún sitio que guardar: ni casas, ni negocios, ni sede, ni barrios.": [
+"juego/menus_animales.py"
+],
 "No tienes ningún sonido cambiado: todos están a su volumen de serie.": [
 "juego/menus_ajustes.py"
 ],
@@ -121968,6 +122107,9 @@
 "No tienes otra casa en la que vivir": [
 "juego/convivencia.py"
 ],
+"No tienes otra casa tuya libre, sin alquilar, donde pueda vivir.": [
+"juego/menus_animales.py"
+],
 "No tienes otro barrio adonde llevarla.": [
 "juego/sedes_banda.py"
 ],
@@ -121989,7 +122131,8 @@
 ],
 "No tienes perro.": [
 "juego/extras3.py",
-"juego/perros.py"
+"juego/perros.py",
+"juego/perros_guardia.py"
 ],
 "No tienes perro. Puedes adoptar uno en una protectora de animales.": [
 "juego/extras3.py",
@@ -123589,6 +123732,10 @@
 "Nuria Campos": [
 "data/datos/poder.json"
 ],
+"Nuria, la vecina del tercero": [
+"juego/mascotas_aj.py",
+"data/datos/evolucion.json"
+],
 "Nuria|m": [
 "data/datos/talleres.json"
 ],
@@ -124260,6 +124407,9 @@
 ],
 "Oleadas para defender un barrio tuyo": [
 "editor/esquema.py"
+],
+"Olfato: lo lejos que rastrea a una persona": [
+"editor/esquema_vida_protagonista.py"
 ],
 "Olga": [
 "data/datos/gente.json"
@@ -125183,6 +125333,9 @@
 "Otro peatón se mete por medio": [
 "editor/esquema_caos.py"
 ],
+"Otro perro para guardar tus sitios": [
+"juego/menus_animales.py"
+],
 "Otro protagonista en la misma ciudad, con su dinero, su casa y su historia: a tu gusto, con el creador del principio, o uno de la lista. Ni crearlo ni cambiar a su vida guardan tu partida por su cuenta.": [
 "juego/menus_vida_prot.py"
 ],
@@ -125689,6 +125842,9 @@
 ],
 "Pagar a un informante: {e} euros": [
 "juego/menus_poder.py"
+],
+"Pagar a un vecino de confianza que cuide de tus animales: {e} euros al día": [
+"juego/menus_animales.py"
 ],
 "Pagar a una gestoría por las que faltan: {e} euros": [
 "juego/menus_alcaldia.py"
@@ -127355,7 +127511,7 @@
 "Para un ejercicio de tutorial: el paso no se cumple al llegar si el jugador no ha hecho antes lo que se enseña. Sin valor, basta con llegar.": [
 "editor/esquema.py"
 ],
-"Para un gato hace falta una casa tuya.": [
+"Para un gato hace falta una casa tuya sin alquilar.": [
 "juego/mascotas_mas.py"
 ],
 "Para un golpe grande hacen falta %d personas como poco, de tu grupo o de tu banda, a tu lado.": [
@@ -129838,7 +129994,7 @@
 "editor/esquema_vida_protagonista.py"
 ],
 "Pelusa": [
-"juego/mascotas_mas.py",
+"juego/mascotas_aj.py",
 "data/datos/evolucion.json"
 ],
 "Película": [
@@ -134089,6 +134245,9 @@
 "Precio de limpiar cada arma en una armería": [
 "editor/esquema_evolucion.py"
 ],
+"Precio de llevar un animal a otra casa": [
+"editor/esquema_evolucion.py"
+],
 "Precio de los caramelos": [
 "editor/esquema_evolucion.py"
 ],
@@ -135862,6 +136021,9 @@
 "editor/esquema_social_foro.py",
 "editor/esquema_social_foro.py"
 ],
+"Probabilidad base de que un perro impida que entren": [
+"editor/esquema_evolucion.py"
+],
 "Probabilidad base de serte infiel cada día, por ciento": [
 "editor/esquema_relaciones.py"
 ],
@@ -135924,6 +136086,9 @@
 ],
 "Probabilidad como mucho": [
 "editor/esquema_ventanillas.py"
+],
+"Probabilidad como mucho de impedirlo": [
+"editor/esquema_evolucion.py"
 ],
 "Probabilidad como poco": [
 "editor/esquema_ventanillas.py"
@@ -136100,6 +136265,9 @@
 "Probabilidad de hallarla al buscar por el monte": [
 "editor/esquema_marli.py"
 ],
+"Probabilidad de herir al intruso si muerde": [
+"editor/esquema_evolucion.py"
+],
 "Probabilidad de huelga de transporte cada día": [
 "editor/esquema_evolucion.py"
 ],
@@ -136130,6 +136298,9 @@
 "Probabilidad de marearse con mala mar, por ciento": [
 "editor/esquema_trabajos_mundo.py"
 ],
+"Probabilidad de matarlo, un guardián fuerte y adiestrado": [
+"editor/esquema_evolucion.py"
+],
 "Probabilidad de multa": [
 "editor/esquema_evolucion.py"
 ],
@@ -136145,8 +136316,17 @@
 "Probabilidad de más por cada nivel de la habilidad de los dos": [
 "editor/esquema_vida_protagonista.py"
 ],
+"Probabilidad de más por cada otro perro que guarda el mismo sitio": [
+"editor/esquema_evolucion.py"
+],
+"Probabilidad de más por cada punto de adiestramiento": [
+"editor/esquema_evolucion.py"
+],
 "Probabilidad de más por cada punto de atractivo": [
 "editor/esquema_vida_protagonista.py"
+],
+"Probabilidad de más por cada punto de protección de su raza": [
+"editor/esquema_evolucion.py"
 ],
 "Probabilidad de más si el cocinero no te es leal, por ciento": [
 "editor/esquema_foro_183c.py"
@@ -141991,6 +142171,12 @@
 ],
 "Rasgueos de guitarra, palmas a compás y un golpe de cajón: suena el flamenco.": [
 "juego/catalogo_sonidos.py"
+],
+"Rastrear a una persona por el olfato": [
+"juego/mascotas_mas.py"
+],
+"Rastrear personas está desactivado. Se activa en Opciones, Vida: Tu perro rastrea a personas.": [
+"juego/perros_guardia.py"
 ],
 "Rastro de lo que buscas": [
 "juego/catalogo_sonidos.py"
@@ -147901,10 +148087,16 @@
 "Salud por debajo de la que entras en shock": [
 "editor/esquema_evolucion.py"
 ],
+"Salud por debajo de la que no guarda": [
+"editor/esquema_evolucion.py"
+],
 "Salud por debajo de la que se corta": [
 "editor/esquema_suenos_noche.py"
 ],
 "Salud por debajo de la que se dice que está herido, por ciento": [
+"editor/esquema_evolucion.py"
+],
+"Salud por debajo de la que uno de los tuyos cuenta como herido": [
 "editor/esquema_evolucion.py"
 ],
 "Salud que cambia": [
@@ -147936,6 +148128,9 @@
 ],
 "Salud que pierde el cultivo un día seco": [
 "editor/esquema_trabajos_mundo.py"
+],
+"Salud que pierde el perro en una pelea, como poco": [
+"editor/esquema_evolucion.py"
 ],
 "Salud que pierde un día fuera de su estación": [
 "editor/esquema_trabajos_mundo.py"
@@ -150139,6 +150334,12 @@
 "Se monta un control": [
 "editor/esquema_policia.py"
 ],
+"Se muda a esta casa tuya y vive aquí desde ahora.": [
+"juego/menus_animales.py"
+],
+"Se muda a otra casa tuya sin alquilar y te espera allí. El traslado cuesta {e} euros.": [
+"juego/menus_animales.py"
+],
 "Se multiplica por la fuerza entre cinco, y algo más con el adiestramiento.": [
 "editor/esquema_vida_protagonista.py"
 ],
@@ -150520,6 +150721,9 @@
 "Se queda a mano para el paso siguiente. Al acabar, lo que esté fuera de su sitio cuenta en contra.": [
 "juego/mecanico_mas.py"
 ],
+"Se queda allí y, si alguien intenta entrar, ladra y lo defiende según su raza y su adiestramiento.": [
+"juego/menus_animales.py"
+],
 "Se queda aquí, con comida y agua, hasta que vuelvas a por él o lo llames desde el móvil.": [
 "juego/menus_lugar.py"
 ],
@@ -150570,6 +150774,9 @@
 ],
 "Se queda en la caja de cada negocio hasta que pases a por él. Yendo en persona te llevas un diez por ciento más. En cada caja caben siete días: lo que pase de ahí se pierde.": [
 "juego/extras3.py"
+],
+"Se queda en la protectora para siempre. No se puede deshacer.": [
+"juego/menus_animales.py"
 ],
 "Se queda en la puerta al entrar en un edificio": [
 "editor/esquema_policia.py"
@@ -150985,6 +151192,9 @@
 ],
 "Se va a tu vivienda y te espera allí, con comida y agua. Hace falta tener una casa. Para que vuelva, lo llamas desde este mismo menú.": [
 "juego/menus_extra.py"
+],
+"Se va a vivir a esa casa tuya, y después se alquila esta.": [
+"juego/mascotas_hogar.py"
 ],
 "Se va algo refunfuñón pero con las cosas claras. A los dos días te manda recuerdos: ya se le pasó.": [
 "data/datos/evolucion.json"
@@ -153536,6 +153746,9 @@
 "Si algún rival hace trampas, lo denuncias y queda fuera; si no, afinas tu oferta.": [
 "juego/licitaciones.py"
 ],
+"Si alquilas una casa donde vive tu gato o donde te espera tu perro, con te pregunta adónde van, que es lo de serie, eliges a cuál de tus otras casas se mudan antes de firmar; con los lleva solo, van a otra casa tuya, la de la misma localidad si la hay, y se dice. Al vender, se van con tus cosas a la casa que elijas. Si una casa deja de ser tuya de otra forma, se mudan solos y se dice; sin otra casa, al gato lo cuidan en la protectora y el perro vuelve contigo.": [
+"juego/mascotas_mas.py"
+],
 "Si amenazan a tu pareja salen los de tu pareja y los de casa; si es a tu hijo, los de tu hijo y los de casa.": [
 "editor/esquema_familia_peligro.py"
 ],
@@ -155061,6 +155274,9 @@
 ],
 "Sigue siendo tuyo.": [
 "juego/negocios_vivos.py"
+],
+"Sigue su rastro y te lo marca en el GPS.": [
+"juego/mascotas_mas.py"
 ],
 "Sigue vivo. No sé si eso es una buena noticia para usted o una mala para mí.": [
 "data/mods/rocaviva.json"
@@ -159891,6 +160107,9 @@
 "Sí, dejarlo": [
 "juego/menus_familia.py"
 ],
+"Sí, dejarl{o} allí": [
+"juego/menus_animales.py"
+],
 "Sí, descartarlo": [
 "juego/recuperado.py"
 ],
@@ -162047,6 +162266,9 @@
 "Te deshaces de ella. Si ya te buscan por ella, la búsqueda especial se afloja; la de siempre sigue.": [
 "juego/suplantacion.py"
 ],
+"Te despides de este perro para siempre. Antes te pide que lo confirmes.": [
+"juego/menus_animales.py"
+],
 "Te despides de la directora del coro.": [
 "juego/menus_iglesia.py"
 ],
@@ -162463,6 +162685,9 @@
 ],
 "Te espera en la plaza, una sola persona": [
 "editor/esquema_mundo_cuenta.py"
+],
+"Te espera en {casa}": [
+"juego/extras3.py"
 ],
 "Te espera unos días más, una sola vez. Le sienta un poco mal, muy poco.": [
 "juego/mudanza.py"
@@ -166959,6 +167184,9 @@
 "Tienes {n} cambios sin aplicar: siguen ahí si vuelves a abrir los ajustes.": [
 "juego/ajustes_servidor.py"
 ],
+"Tienes {n} de {m} perros. El nuevo guarda tu casa y luego, en el móvil, Tus animales, eliges qué guarda o te lo llevas contigo.": [
+"juego/menus_animales.py"
+],
 "Tienes {n} de {t} pistas.": [
 "juego/grabaciones.py"
 ],
@@ -167576,7 +167804,7 @@
 "juego/catalogo_sonidos.py"
 ],
 "Tizón": [
-"juego/mascotas_mas.py",
+"juego/mascotas_aj.py",
 "juego/persecucion.py",
 "data/datos/evolucion.json",
 "data/datos/vida.json"
@@ -171477,7 +171705,7 @@
 "Tu perro": [
 "juego/mascotas_mas.py"
 ],
-"Tu perro busca por el olfato el objeto más cercano.": [
+"Tu perro busca por el olfato el objeto más cercano, o rastrea a una persona.": [
 "juego/catalogo_sonidos.py"
 ],
 "Tu perro habla": [
@@ -171486,17 +171714,23 @@
 "Tu perro la huele": [
 "editor/esquema_vida_protagonista.py"
 ],
+"Tu perro rastrea a personas": [
+"juego/mascotas_mas.py"
+],
 "Tu perro te defiende": [
 "juego/menus_opciones.py"
 ],
 "Tu perro viene a tu lado.": [
 "juego/menus_trucos.py"
 ],
+"Tu perro, tu gato y los perros que guardan tus sitios: dónde está cada uno, en qué casa vive y qué guarda. Desde aquí los cambias de casa o de sitio, te llevas a otro perro contigo y contratas a un vecino que los cuide. A pie, el menú de tu perro también se abre con Mayúsculas Y.": [
+"juego/menus_animales.py"
+],
 "Tu perro, {perro}": [
 "juego/menus_extra.py"
 ],
 "Tu perro. ": [
-"juego/menus_movil.py",
+"juego/menus_animales.py",
 "juego/menus_movil.py"
 ],
 "Tu perro: adiestramiento y defensa": [
@@ -172037,6 +172271,15 @@
 "Tus amigos te verán como {nombre_online}.": [
 "juego/menus_online.py"
 ],
+"Tus animales": [
+"juego/menus_animales.py"
+],
+"Tus animales: dónde está cada uno": [
+"juego/menus_animales.py"
+],
+"Tus animales: el perro, el gato, dónde viven, los que guardan, el rastreo y el vecino": [
+"editor/esquema_evolucion.py"
+],
 "Tus antecedentes penales no te dejan: espera a que caduquen.": [
 "juego/alcaldia.py"
 ],
@@ -172348,6 +172591,9 @@
 ],
 "Tus periódicos y las últimas noticias": [
 "data/datos/trucos.json"
+],
+"Tus perros guardan tus sitios": [
+"juego/mascotas_mas.py"
 ],
 "Tus piernas echan a andar solas.": [
 "juego/voluntad.py",
@@ -175885,6 +176131,9 @@
 "Un perro grande atado en el patio. Ladra a todo, pero se calla con comida.": [
 "data/datos/golpes_oficios.json"
 ],
+"Un perro guarda la casa donde lo dejas, y desde el móvil, Tus animales, lo dejas guardando una casa, un negocio, la sede de tu banda o un barrio tuyo. Si alguien intenta entrar a robar en casa o una banda va a por tu negocio, ladra y, según su raza, su fuerza y su adiestramiento, lo espanta, le muerde o, si es un guardián fuerte y bien adiestrado, acaba con él; en un asalto a tu sede o a tu barrio, suma a la defensa y avisa. Te llega al móvil. Enfermo, herido o con hambre no guarda, y puede salir herido. Con ladran y muerden, que es lo de serie, así; con fieros, lo impiden más a menudo y matan más; con solo ladran, espantan y nunca hieren; con no guardan, nada. En un servidor en línea no guardan: los robos y asaltos de allí los arbitra el servidor.": [
+"juego/mascotas_mas.py"
+],
 "Un perro ha mordido a un cartero en San Lucero, sin heridas graves. El jefe quiere titular: “Terror en las calles”. ¿Qué propones?": [
 "data/datos/evolucion.json"
 ],
@@ -175894,13 +176143,13 @@
 "Un perro ladra lejos. {n} te hace una señal: hay que darse prisa.": [
 "data/datos/vida_protagonista.json"
 ],
-"Un perro ladra. Si es el tuyo, avisa de un enemigo cercano o de que ha olfateado algo.": [
+"Un perro ladra. Si es el tuyo, avisa de un enemigo cercano, de que ha olfateado algo o de que alguien intenta entrar en un sitio que guarda.": [
 "juego/catalogo_sonidos.py"
 ],
 "Un perro olisquea las ruedas del tráiler y se sienta junto a las puertas de la caja. La agente te mira despacio.": [
 "data/datos/carreteras.json"
 ],
-"Un perro policía te alcanza: un gruñido y un mordisco. Te frena, o te tira al suelo un momento.": [
+"Un perro policía te alcanza: un gruñido y un mordisco. Te frena, o te tira al suelo un momento. También el de tu perro cuando muerde a quien te agrede o a quien intenta entrar en un sitio que guarda.": [
 "juego/catalogo_sonidos.py"
 ],
 "Un perro suelto se acerca moviendo la cola. {n} se pega a tus piernas.": [
@@ -175911,6 +176160,12 @@
 ],
 "Un perro te cambia la vida. Y los zapatos.": [
 "juego/respuestas_datos1.py"
+],
+"Un perro tuyo que guarda este sitio. Intro abre lo que puedes hacer con él.": [
+"juego/menus_animales.py"
+],
+"Un perro tuyo que guarda un sitio. Intro abre lo que puedes hacer con él.": [
+"juego/menus_animales.py"
 ],
 "Un perro.": [
 "juego/respuestas_datos1.py"
@@ -177095,6 +177350,9 @@
 "Un vecino mayor tiene que llegar al hospital y no se fía de ir solo.": [
 "data/datos/misiones_extra2.json"
 ],
+"Un vecino puede cuidar de tus animales": [
+"juego/mascotas_mas.py"
+],
 "Un vecino que pasaba": [
 "juego/policia_equipo.py",
 "data/datos/vida.json"
@@ -177920,6 +178178,9 @@
 ],
 "Una casa tuya y cuántos vehículos tienes en su garaje. Allí puedes guardar la partida, descansar y meter o sacar vehículos.": [
 "juego/menus_movil.py"
+],
+"Una casa, un negocio, la sede de tu banda o un barrio tuyo.": [
+"juego/menus_animales.py"
 ],
 "Una cascada donde el río cae entre rocas cubiertas de musgo. El agua levanta una nube fría.": [
 "data/mods/tierra_mansa.json"
@@ -180964,6 +181225,9 @@
 ],
 "Una ración le quita el hambre de casi un día y le sube mucho la confianza. El pienso se compra en la protectora de animales y en las tiendas.": [
 "juego/menus_extra.py"
+],
+"Una ración le quita el hambre de casi un día. Solo en el sitio que guarda.": [
+"juego/menus_animales.py"
 ],
 "Una ración que da para dos.": [
 "data/datos/vida.json"
@@ -184378,6 +184642,9 @@
 "Veces como mucho al día": [
 "editor/esquema_golpes_oficios.py"
 ],
+"Veces con perros que solo ladran": [
+"editor/esquema_evolucion.py"
+],
 "Veces detenido": [
 "editor/esquema_mente_vida.py"
 ],
@@ -184398,6 +184665,12 @@
 ],
 "Veces lo que enseña una clase frente a una sesión tuya": [
 "editor/esquema_vida_protagonista.py"
+],
+"Veces más con perros fieros": [
+"editor/esquema_evolucion.py"
+],
+"Veces más lejos con más alcance": [
+"editor/esquema_evolucion.py"
 ],
 "Veces más rápido que la realidad, para que una travesía no dure una hora.": [
 "editor/esquema_trabajos_mundo.py"
@@ -185582,6 +185855,9 @@
 "Veteranos que ayudan a los nuevos.": [
 "juego/comunidad_red.py"
 ],
+"Veterinario para tus perros guardianes enfermos o heridos: {e} euros": [
+"juego/menus_animales.py"
+],
 "Veterinario para {perro}: {e} euros": [
 "juego/mascotas_mas.py"
 ],
@@ -185815,6 +186091,9 @@
 ],
 "Viene con uno de ellos, al azar, cuando no le pides uno de tu garaje.": [
 "editor/esquema.py"
+],
+"Viene contigo y es tu perro de compañía: lo adiestras, te defiende y rastrea. El que iba contigo se queda guardando lo que guardaba este, o su casa.": [
+"juego/menus_animales.py"
 ],
 "Viene de un curso de la oficina.": [
 "data/datos/vida_honrada.json"
@@ -186214,7 +186493,7 @@
 "Vive en pareja": [
 "data/datos/familia_vida.json"
 ],
-"Vive en tu casa y no sale contigo. Si lo cuidas, te sube el ánimo al llegar a casa.": [
+"Vive en una casa tuya, la de esta localidad o la primera que tengas, y no sale contigo. Si lo cuidas, te sube el ánimo al llegar a esa casa.": [
 "juego/mascotas_mas.py"
 ],
 "Vive sin pareja": [
@@ -186645,6 +186924,7 @@
 "juego/marli_menus.py",
 "juego/marli_menus.py",
 "juego/marli_menus.py",
+"juego/mascotas_mas.py",
 "juego/menus.py",
 "juego/menus.py",
 "juego/menus_actualizar.py",
@@ -186677,6 +186957,9 @@
 "juego/menus_alcaldia.py",
 "juego/menus_alcaldia.py",
 "juego/menus_alcaldia.py",
+"juego/menus_animales.py",
+"juego/menus_animales.py",
+"juego/menus_animales.py",
 "juego/menus_banda.py",
 "juego/menus_banda.py",
 "juego/menus_banda.py",
@@ -188044,6 +188327,7 @@
 "editor/esquema_evolucion.py",
 "editor/esquema_evolucion.py",
 "editor/esquema_evolucion.py",
+"editor/esquema_evolucion.py",
 "editor/esquema_foro_183.py",
 "editor/esquema_funeraria.py",
 "editor/esquema_golpes.py",
@@ -188168,6 +188452,9 @@
 "editor/esquema_trabajos_mundo.py"
 ],
 "Y con mucho prestigio": [
+"editor/esquema_evolucion.py"
+],
+"Y con perros fieros": [
 "editor/esquema_evolucion.py"
 ],
 "Y con plantilla": [
@@ -189695,6 +189982,12 @@
 ],
 "Ya tienes todos los componentes al día.": [
 "juego/menus_componentes.py"
+],
+"Ya tienes todos los perros que deja la opción Cuántos perros puedes tener.": [
+"juego/menus_animales.py"
+],
+"Ya tienes todos los perros que deja la opción Cuántos perros puedes tener. En el móvil, Tus animales, te llevas contigo a uno de los que guardan.": [
+"juego/menus_extra.py"
 ],
 "Ya tienes todos los que caben: {n}.": [
 "juego/negocios_mas.py"
@@ -193259,7 +193552,8 @@
 ],
 "con algo de hambre": [
 "juego/extras3.py",
-"juego/necesidades.py"
+"juego/necesidades.py",
+"juego/perros_guardia.py"
 ],
 "con algo de sed": [
 "juego/necesidades.py"
@@ -193318,7 +193612,8 @@
 "juego/policia_equipo.py"
 ],
 "con el hambre saciada": [
-"juego/extras3.py"
+"juego/extras3.py",
+"juego/perros_guardia.py"
 ],
 "con el paracaídas, tras saltar de un aparato o desde lo alto de un sitio de salto: la S, Intro o Espacio lo abren; si no, se abre solo, más abajo, con una toma dura. Abierto, izquierda y derecha giran, flecha arriba avanza más y flecha abajo frena: frenar al llegar al suelo es tomar tierra con suavidad. La W dice la altura y dónde está la diana, que marca el GPS": [
 "juego/ayuda.py"
@@ -193419,7 +193714,8 @@
 ],
 "con mucha hambre": [
 "juego/extras3.py",
-"juego/necesidades.py"
+"juego/necesidades.py",
+"juego/perros_guardia.py"
 ],
 "con mucha prisa": [
 "juego/asistente.py"
@@ -195634,6 +195930,10 @@
 "juego/respuestas.py",
 "juego/respuestas.py"
 ],
+"el barrio {b}": [
+"juego/perros_guardia.py",
+"juego/perros_guardia.py"
+],
 "el baño": [
 "juego/constructor.py",
 "juego/sistemas.py",
@@ -197150,6 +197450,10 @@
 "el señor Ortega": [
 "data/datos/vida.json"
 ],
+"el señor Tomás, tu vecino": [
+"juego/mascotas_aj.py",
+"data/datos/evolucion.json"
+],
 "el señor del golpe de calor": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -197966,6 +198270,9 @@
 "enemigos que quieren atacarte": [
 "juego/trucos.py"
 ],
+"enferma": [
+"juego/perros_guardia.py"
+],
 "enfermera": [
 "data/datos/evolucion.json",
 "data/datos/gente.json",
@@ -197975,6 +198282,9 @@
 "data/datos/evolucion.json",
 "data/datos/gente.json",
 "data/datos/vida_protagonista.json"
+],
+"enfermo": [
+"juego/perros_guardia.py"
 ],
 "enorme": [
 "juego/opciones_pantalla.py"
@@ -198654,6 +198964,9 @@
 ],
 "fiel: casi nunca mira a otro lado": [
 "data/datos/relaciones.json"
+],
+"fieros: más eficaces y pueden matar": [
+"juego/mascotas_mas.py"
 ],
 "fiesta=de fiesta": [
 "juego/vestuario.py",
@@ -199413,6 +199726,10 @@
 ],
 "helader[o|a]": [
 "juego/trabajos.py"
+],
+"hembra": [
+"juego/mascotas_hogar.py",
+"juego/menus_extra.py"
 ],
 "herida es la que sale cuando no se rompe nada.": [
 "editor/esquema_vehiculos_calle.py"
@@ -201713,6 +202030,9 @@
 "la promoción que pagaste para la discoteca": [
 "juego/ceder.py"
 ],
+"la protectora, a la espera de que le digas qué guardar": [
+"juego/perros_guardia.py"
+],
 "la provocación": [
 "juego/menus_justicia.py",
 "juego/menus_justicia.py"
@@ -201885,6 +202205,13 @@
 "la secretaría": [
 "juego/sistemas.py"
 ],
+"la sede de tu banda": [
+"juego/perros_guardia.py"
+],
+"la sede de tu banda en {b}": [
+"juego/perros_guardia.py",
+"juego/perros_guardia.py"
+],
 "la sede pasa a {barrio}": [
 "juego/sedes_banda.py"
 ],
@@ -201922,6 +202249,10 @@
 ],
 "la señora Benítez, jubilada": [
 "data/datos/vida_civica.json"
+],
+"la señora Remedios, tu vecina": [
+"juego/mascotas_aj.py",
+"data/datos/evolucion.json"
 ],
 "la sierra de costilla": [
 "data/datos/evolucion.json"
@@ -202157,6 +202488,9 @@
 ],
 "ladra y gime de vez en cuando": [
 "juego/mascotas.py"
+],
+"ladran y muerden": [
+"juego/mascotas_mas.py"
 ],
 "ladrones de tumbas": [
 "data/datos/evolucion.json"
@@ -202890,6 +203224,9 @@
 "lo básico, como siempre": [
 "juego/menus_opciones.py"
 ],
+"lo cuidan en la protectora hasta que tengas una casa": [
+"juego/menus_animales.py"
+],
 "lo de siempre": [
 "juego/tactica.py"
 ],
@@ -203327,6 +203664,9 @@
 "los libros de cuentas": [
 "data/datos/misiones_extra2.json"
 ],
+"los lleva solo a otra casa tuya": [
+"juego/mascotas_mas.py"
+],
 "los llevas tú a comisaría": [
 "juego/agente_servicio.py"
 ],
@@ -203595,6 +203935,10 @@
 ],
 "m=madre": [
 "juego/rumores.py"
+],
+"macho": [
+"juego/mascotas_hogar.py",
+"juego/menus_extra.py"
 ],
 "madera de castaño": [
 "data/mods/rocaviva.json"
@@ -204640,6 +204984,7 @@
 "juego/marcadores.py",
 "juego/marli.py",
 "juego/marli.py",
+"juego/mascotas_mas.py",
 "juego/menus_actualizar.py",
 "juego/menus_actualizar.py",
 "juego/menus_actualizar.py",
@@ -204806,6 +205151,9 @@
 ],
 "no gobierna nadie": [
 "juego/alcaldia_red.py"
+],
+"no guardan": [
+"juego/mascotas_mas.py"
 ],
 "no ha contestado": [
 "panel_servidor/ventana.py"
@@ -205394,6 +205742,9 @@
 ],
 "ojo del faro": [
 "data/datos/evolucion.json"
+],
+"olfato": [
+"juego/perros.py"
 ],
 "olivos en la finca": [
 "data/datos/trabajos_mundo.json"
@@ -207464,6 +207815,9 @@
 "salud del cultivo {n} de 100": [
 "juego/trabajos_mundo.py"
 ],
+"salud {s} de 100": [
+"juego/perros_guardia.py"
+],
 "saluda con la mano": [
 "juego/gente.py",
 "data/datos/gente.json"
@@ -207696,6 +208050,7 @@
 "editor/esquema_evolucion.py"
 ],
 "seis": [
+"juego/mascotas_mas.py",
 "juego/mesa_reglas.py"
 ],
 "seleccionar todo": [
@@ -208223,6 +208578,9 @@
 "solo la velocidad y el límite": [
 "juego/ayuda.py"
 ],
+"solo ladran": [
+"juego/mascotas_mas.py"
+],
 "solo las armas y la munición": [
 "juego/menus_opciones.py"
 ],
@@ -208609,6 +208967,7 @@
 "juego/locales.py",
 "juego/locales.py",
 "juego/marcadores.py",
+"juego/mascotas_mas.py",
 "juego/menus_actualizar.py",
 "juego/menus_actualizar.py",
 "juego/menus_actualizar.py",
@@ -208656,6 +209015,9 @@
 ],
 "sí, con demandas y presiones": [
 "juego/periodismo.py"
+],
+"sí, con más alcance": [
+"juego/mascotas_mas.py"
 ],
 "sí, con reconocimiento y plan de entrada": [
 "juego/golpes_oficios.py"
@@ -208996,6 +209358,9 @@
 "te pasas a menudo con el alcohol.": [
 "juego/enfermedades_cronicas.py",
 "data/datos/evolucion.json"
+],
+"te pregunta adónde van": [
+"juego/mascotas_mas.py"
 ],
 "te pregunta si te apuntas": [
 "juego/golpes_red.py"
@@ -209534,6 +209899,7 @@
 "editor/esquema_vehiculos_calle.py"
 ],
 "tres": [
+"juego/mascotas_mas.py",
 "juego/menus_opciones.py",
 "juego/mesa_reglas.py"
 ],
@@ -209957,6 +210323,9 @@
 ],
 "tu títere": [
 "juego/menus_alcaldia.py"
+],
+"tu vecina": [
+"juego/mascotas_hogar.py"
 ],
 "tu vehículo": [
 "juego/agenda.py",
@@ -212421,6 +212790,9 @@
 "juego/familia.py",
 "data/datos/familia.json"
 ],
+"uno, como antes": [
+"juego/mascotas_mas.py"
+],
 "unos auriculares": [
 "juego/convivencia.py",
 "juego/familia.py",
@@ -212846,6 +213218,9 @@
 ],
 "vive contigo": [
 "juego/menus_familia.py"
+],
+"vive en {c}": [
+"juego/menus_animales.py"
 ],
 "vive por su cuenta": [
 "juego/menus_familia.py"
@@ -213449,6 +213824,18 @@
 "{animal} en mitad de las vías, a {distancia}.": [
 "data/datos/ferrocarril.json"
 ],
+"{animal} ha ladrado en {sitio}, pero no ha podido impedir que entraran.": [
+"juego/mascotas_aj.py",
+"data/datos/evolucion.json"
+],
+"{animal} ha salido herid{o} de la pelea: lléval{o} al veterinario de la protectora.": [
+"juego/mascotas_aj.py",
+"data/datos/evolucion.json"
+],
+"{animal} no ha sobrevivido a la pelea defendiendo {sitio}.": [
+"juego/mascotas_aj.py",
+"data/datos/evolucion.json"
+],
 "{animal} no se aparta: frena.": [
 "data/datos/ferrocarril.json"
 ],
@@ -213464,11 +213851,43 @@
 "{animal} se aparta de las vías.": [
 "data/datos/ferrocarril.json"
 ],
+"{animal} se muda a {casa}. Ahora vive allí.": [
+"juego/mascotas_aj.py",
+"data/datos/evolucion.json"
+],
+"{animal} se queda guardando {sitio}.": [
+"juego/mascotas_aj.py",
+"data/datos/evolucion.json"
+],
 "{animal} se queda mirando el tren, sin moverse.": [
 "data/datos/ferrocarril.json"
 ],
+"{animal} se queda sin casa donde esperarte: vuelve contigo.": [
+"juego/mascotas_aj.py",
+"data/datos/evolucion.json"
+],
+"{animal} se queda sin casa tuya donde vivir: l{o} cuidan en la protectora hasta que tengas otra.": [
+"juego/mascotas_aj.py",
+"data/datos/evolucion.json"
+],
 "{animal} sigue en las vías.": [
 "data/datos/ferrocarril.json"
+],
+"{animal} vivía en {antes}, que ya no es para ti: l{o} llevas a {casa}, y ahora vive allí.": [
+"juego/mascotas_aj.py",
+"data/datos/evolucion.json"
+],
+"{animal} ya no tiene nada que guardar en {antes}: espera en la protectora a que le digas adónde va.": [
+"juego/mascotas_aj.py",
+"data/datos/evolucion.json"
+],
+"{animal}, que guarda {sitio}, lleva sin comer: necesita que alguien le dé de comer.": [
+"juego/mascotas_aj.py",
+"data/datos/evolucion.json"
+],
+"{animal}, que guarda {sitio}, no para de ladrar: tu gente sabe que vienen.": [
+"juego/mascotas_aj.py",
+"data/datos/evolucion.json"
 ],
 "{animal}, {veces} veces": [
 "juego/naturaleza.py"
@@ -213737,6 +214156,7 @@
 ],
 "{a} y {b}": [
 "juego/coaliciones.py",
+"juego/mascotas_hogar.py",
 "juego/nochevieja.py",
 "juego/opciones_dep.py",
 "juego/vehiculos_calle.py"
@@ -215383,11 +215803,11 @@
 "juego/misvehiculos.py"
 ],
 "{gato} no sale a recibirte: lleva días sin que le hagas caso.": [
-"juego/mascotas_mas.py",
+"juego/mascotas_aj.py",
 "data/datos/evolucion.json"
 ],
 "{gato} sale a recibirte y se te enreda en las piernas.": [
-"juego/mascotas_mas.py",
+"juego/mascotas_aj.py",
 "data/datos/evolucion.json"
 ],
 "{gente} te reconoce al entrar: «Esto sigue en pie gracias a ti.»": [
@@ -219390,6 +219810,9 @@
 "juego/banda_propia.py",
 "data/datos/banda_propia.json"
 ],
+"{n} espera en la protectora a que le digas qué guardar.": [
+"juego/menus_animales.py"
+],
 "{n} espera tu respuesta: se queda en {lugar} si le pagas algo más, o se va al otro sitio.": [
 "data/datos/vida_honrada.json"
 ],
@@ -219728,6 +220151,9 @@
 "{n} huele a un perfume que no es el suyo.": [
 "data/datos/relaciones.json"
 ],
+"{n} huele el pienso y no lo quiere: no tiene hambre.": [
+"juego/perros_guardia.py"
+],
 "{n} huele lo que llevas encima: «Eso no entra en mi casa. Ni una vez más».": [
 "juego/mudanza.py",
 "data/datos/mudanza.json"
@@ -219890,6 +220316,9 @@
 ],
 "{n} llega con la furgoneta alquilada y una lista de cajas interminable.": [
 "data/datos/vida_protagonista.json"
+],
+"{n} llega corriendo y se pone a tu lado.": [
+"juego/perros_guardia.py"
 ],
 "{n} llega en un rato, frotándose las manos: «A ver qué sabes hacer».": [
 "data/datos/ocio.json"
@@ -220874,6 +221303,9 @@
 "{n} se calma.": [
 "juego/menus_trucos.py"
 ],
+"{n} se come la ración con ganas. Te quedan {k} raciones de pienso.": [
+"juego/perros_guardia.py"
+],
 "{n} se come sus palomitas y la mitad de las tuyas.": [
 "juego/convivencia.py",
 "data/datos/vida.json"
@@ -221468,6 +221900,9 @@
 "{n} se va a casa. Vuelve cuando llames a los tuyos.": [
 "juego/arsenal_banda.py"
 ],
+"{n} se va a guardar {c}.": [
+"juego/menus_animales.py"
+],
 "{n} se va al baño cada media hora y vuelve demasiado despiert{o}, hablando muy deprisa.": [
 "data/datos/relaciones.json"
 ],
@@ -221484,7 +221919,7 @@
 "juego/poder.py",
 "data/datos/poder.json"
 ],
-"{n} se viene a tu casa. Le darás de comer y le harás caso en el menú de tu casa.": [
+"{n} se viene a vivir a {c}. Allí le darás de comer y le harás caso, en el menú de la casa. En el móvil, Tus animales, l{o} cambias de casa.": [
 "juego/mascotas_mas.py"
 ],
 "{n} secretos, {f} favores": [
@@ -222903,6 +223338,9 @@
 "{n} {q}: {f}": [
 "juego/ocio_poquer.py"
 ],
+"{n}, a quien buscas": [
+"juego/perros_guardia.py"
+],
 "{n}, a {d} metros": [
 "juego/arsenal_banda.py"
 ],
@@ -222933,6 +223371,12 @@
 "{n}, de camino a la salida: «La próxima, otra vez juntos».": [
 "juego/estadio.py",
 "data/datos/estadio_universidad.json"
+],
+"{n}, de los tuyos, que se ha quedado atrás": [
+"juego/perros_guardia.py"
+],
+"{n}, de los tuyos: necesita ayuda": [
+"juego/perros_guardia.py"
 ],
 "{n}, de otro edificio": [
 "juego/menus_constructor.py"
@@ -223030,8 +223474,14 @@
 "{n}, tu amigo, {como}": [
 "juego/partida.py"
 ],
+"{n}, tu gato, {sexo}: {donde}": [
+"juego/menus_animales.py"
+],
 "{n}, tu gato: {e}, cariño {v} de 100": [
 "juego/mascotas_mas.py"
+],
+"{n}, tu perro guardián": [
+"juego/menus_animales.py"
 ],
 "{n}, turno de {t}, ánimo {a}": [
 "juego/negocios_vida.py"
@@ -223174,6 +223624,9 @@
 ],
 "{n}, {rango}: {exp}, {veces}{extra}. Posibilidades {pal}, {pct} por ciento": [
 "juego/banda_encargos.py"
+],
+"{n}, {sexo}, {raza}. Guarda {sitio}. {salud}, {hambre}; adiestramiento {a} de 100 y lealtad {c} de 100.": [
+"juego/perros_guardia.py"
 ],
 "{n}, {tipo}: {estado}": [
 "juego/nochevieja.py"
@@ -224123,13 +224576,19 @@
 "juego/perros.py"
 ],
 "{perro} está decaído y no come bien: necesita el veterinario de la protectora.": [
-"juego/mascotas_mas.py",
+"juego/mascotas_aj.py",
 "data/datos/evolucion.json"
 ],
-"{perro} está en casa. Pulsa Mayúsculas Y para llamarlo.": [
+"{perro} está en casa, en {casa}. Pulsa Mayúsculas Y para llamarl{lo}.": [
+"juego/extras3.py"
+],
+"{perro} está en casa. Pulsa Mayúsculas Y para llamarl{lo}.": [
 "juego/extras3.py"
 ],
 "{perro} está enfermo y no tiene fuerzas para buscar. Llévalo al veterinario de la protectora.": [
+"juego/perros_guardia.py"
+],
+"{perro} está enferm{o} y no tiene fuerzas para buscar. Lléval{lo} al veterinario de la protectora.": [
 "juego/extras3.py"
 ],
 "{perro} ha perdido tu rastro. Ya no le oyes.": [
@@ -224170,7 +224629,8 @@
 ],
 "{perro} no está a tu lado.": [
 "juego/perros.py",
-"juego/perros.py"
+"juego/perros.py",
+"juego/perros_guardia.py"
 ],
 "{perro} no está a tu lado. Llámalo desde «Tu perro», en el móvil, y dale de comer cuando llegue.": [
 "juego/menus_movil.py"
@@ -224183,6 +224643,17 @@
 ],
 "{perro} no se lanza contra la policía: eso acabaría muy mal.": [
 "juego/perros.py"
+],
+"{perro} no tiene fuerzas para buscar. Dale de comer, con Mayúsculas Y.": [
+"juego/perros_guardia.py"
+],
+"{perro} olfatea a un lado y a otro, pero no encuentra rastro de nadie a quien buscar.": [
+"juego/mascotas_aj.py",
+"data/datos/evolucion.json"
+],
+"{perro} pega el hocico al suelo y tira de ti: {quien}, {donde}. Te marca el camino.": [
+"juego/mascotas_aj.py",
+"data/datos/evolucion.json"
 ],
 "{perro} sale disparad{o} hacia {n}, gruñendo.": [
 "juego/perros.py",
@@ -224209,11 +224680,11 @@
 "data/datos/suenos_noche.json"
 ],
 "{perro} se sienta y te espera aquí.": [
-"juego/mascotas_mas.py",
+"juego/mascotas_aj.py",
 "data/datos/evolucion.json"
 ],
 "{perro} se tumba junto a tu vehículo. Nadie se acercará.": [
-"juego/mascotas_mas.py",
+"juego/mascotas_aj.py",
 "data/datos/evolucion.json"
 ],
 "{perro} se va trotando a {nombre_lugar}. Allí": [
@@ -224232,7 +224703,8 @@
 "juego/extras3.py"
 ],
 "{perro} te tiene miedo: primero haced las paces, con caricias o comida.": [
-"juego/perros.py"
+"juego/perros.py",
+"juego/perros_guardia.py"
 ],
 "{perro} tiene demasiada hambre para pelear. Dale de comer.": [
 "juego/perros.py"
@@ -224249,7 +224721,7 @@
 "data/datos/vida_protagonista.json"
 ],
 "{perro} vuelve corriendo a tu lado.": [
-"juego/mascotas_mas.py",
+"juego/mascotas_aj.py",
 "data/datos/evolucion.json"
 ],
 "{perro} ya está adiestrado del todo.": [
@@ -225390,6 +225862,9 @@
 "{quien} {como}, {donde}": [
 "juego/emergencias.py"
 ],
+"{quien}, a {m} metros": [
+"juego/mascotas_mas.py"
+],
 "{quien}, al pasar:": [
 "juego/calle.py",
 "data/datos/vida.json"
@@ -226222,11 +226697,19 @@
 "{v:.1f} gigas": [
 "juego/actualizador.py"
 ],
+"{vecino} deja de cuidar a tus animales: no le ha llegado el pago de hoy.": [
+"juego/mascotas_aj.py",
+"data/datos/evolucion.json"
+],
 "{vecino} mira el coche con cara larga.": [
 "juego/mecanico_mas.py"
 ],
 "{vecino} se lo cuenta a quien quiera oírlo: que de mecánica, poco.": [
 "data/datos/talleres.json"
+],
+"{vecino} se ocupará de tus animales: comida, agua y un paseo cada día, también si estás fuera o en prisión.": [
+"juego/mascotas_aj.py",
+"data/datos/evolucion.json"
 ],
 "{vecino} te abre el garaje: «Ahí lo tienes».": [
 "juego/mecanico_mas.py"
@@ -226243,6 +226726,10 @@
 ],
 "{vecino} te da {euros} en mano: «Eres un sol».": [
 "juego/mecanico_mas.py"
+],
+"{vecino} te escribe: {animal} está mal. Habría que llevarl{o} al veterinario de la protectora.": [
+"juego/mascotas_aj.py",
+"data/datos/evolucion.json"
 ],
 "{vecino} te escribe: «Al final lo he llevado al taller. ¡Otra vez será!».": [
 "data/datos/talleres.json"
@@ -226366,6 +226853,9 @@
 ],
 "{v} a {nombre}: {precio_de} euros": [
 "juego/menus_lugares.py"
+],
+"{v} cuida de tus animales por {e} euros al día. Intro: ya no hace falta": [
+"juego/menus_animales.py"
 ],
 "{v} de {nombre}. {situar}. Pulsa Q para fijar al más cercano.": [
 "juego/conduccion.py"
@@ -230336,6 +230826,9 @@
 "¿A quién mandas a {encargo}?": [
 "juego/banda_encargos.py"
 ],
+"¿A quién rastrea {perro}?": [
+"juego/mascotas_mas.py"
+],
 "¿A quién se lo pasas?": [
 "juego/marcadores.py"
 ],
@@ -230353,6 +230846,10 @@
 ],
 "¿A qué casa le pides a {nombre} que se venga?": [
 "juego/convivencia.py"
+],
+"¿A qué casa llevas a {n}?": [
+"juego/menus_animales.py",
+"juego/menus_animales.py"
 ],
 "¿A qué casa os mudáis {nombre} y tú?": [
 "juego/convivencia.py"
@@ -230652,6 +231149,9 @@
 ],
 "¿Dejar la partida? Lo pagado no se devuelve. Pulsa Escape otra vez para irte.": [
 "juego/bingo.py"
+],
+"¿Dejas a {n} en la protectora para siempre?": [
+"juego/menus_animales.py"
 ],
 "¿Dejas la academia? Lo pagado no se devuelve": [
 "juego/academia_policia.py"
@@ -231063,6 +231563,10 @@
 ],
 "¿Qué gas respiramos para vivir?": [
 "data/datos/vida_protagonista.json"
+],
+"¿Qué guarda {n}?": [
+"juego/menus_animales.py",
+"juego/menus_animales.py"
 ],
 "¿Qué hace que un cliente quiera volver?": [
 "data/datos/estadio_universidad.json"

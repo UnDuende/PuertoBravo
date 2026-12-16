@@ -1,0 +1,5 @@
+{
+ "{perro} está en casa, en {casa}. Pulsa Mayúsculas Y para llamarl{lo}.": "Собака {perro} дома: {casa}. Нажмите Shift Y, чтобы позвать её.",
+ "{perro} está en casa. Pulsa Mayúsculas Y para llamarl{lo}.": "Собака {perro} дома. Нажмите Shift Y, чтобы позвать её.",
+ "{perro} está enferm{o} y no tiene fuerzas para buscar. Lléval{lo} al veterinario de la protectora.": "Собака {perro} болеет, и у неё нет сил искать. Отведите её к ветеринару в приюте для животных."
+}

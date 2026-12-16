@@ -251,15 +251,15 @@ class Extras3:
     def perro_busca(self):
         if self.sis.mascotas.enfermo():                          # enfermo no busca (mascotas_mas.py)
             hembra = getattr(self.j.mascotas_mas, "perro_sexo", "") == "m"           # perro o perra (foro 1327)
-            self.decir(tr("{perro} está enferm{o} y no tiene fuerzas para buscar. Llév{lo} al veterinario de la protectora.").format(
-                perro=self.j.perro, o="a" if hembra else "o", lo="ala" if hembra else "alo"), True)
+            self.decir(tr("{perro} está enferm{o} y no tiene fuerzas para buscar. Lléval{lo} al veterinario de la protectora.").format(
+                perro=self.j.perro, o="a" if hembra else "o", lo="a" if hembra else "o"), True)
             return
         d = self.perro()
         if d is None:
             if self.j.perro and self.j.perro_en_casa:
                 casa = self.sis.mascotas.casa_perro()
-                self.decir(tr('{perro} está en casa, en {casa}. Pulsa Mayúsculas Y para llamar{lo}.').format(lo="la" if getattr(self.j.mascotas_mas, "perro_sexo", "") == "m" else "lo", perro=self.j.perro, casa=self.nombre_lugar(casa)) if casa is not None
-                           else tr('{perro} está en casa. Pulsa Mayúsculas Y para llamar{lo}.').format(lo="la" if getattr(self.j.mascotas_mas, "perro_sexo", "") == "m" else "lo", perro=self.j.perro), True)
+                self.decir(tr('{perro} está en casa, en {casa}. Pulsa Mayúsculas Y para llamarl{lo}.').format(lo="a" if getattr(self.j.mascotas_mas, "perro_sexo", "") == "m" else "o", perro=self.j.perro, casa=self.nombre_lugar(casa)) if casa is not None
+                           else tr('{perro} está en casa. Pulsa Mayúsculas Y para llamarl{lo}.').format(lo="a" if getattr(self.j.mascotas_mas, "perro_sexo", "") == "m" else "o", perro=self.j.perro), True)
             else:
                 self.decir(tr("No tienes perro. Puedes adoptar uno en una protectora de animales."), True)
             return
