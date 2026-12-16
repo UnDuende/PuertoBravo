@@ -42,6 +42,7 @@ POR_DEFECTO = {
     "piloto_huida": "con_prisa",   # con la policía detrás, el piloto no para en rojo: con_prisa (si va con prisa) | siempre | no (solo su modo)
     "piloto_avisos": "todo",       # con el piloto del GPS llevando el coche: todo (cruces, calles y barrios) | barrios | nada
     "paseo_sucesos": True,         # caminando solo (la U), pararse cuando pasa algo cerca (foro 1023); con no, solo se avisa (foro 1054)
+    "sucesos_volante": "despacio",  # en un vehículo, pararse cuando pasa algo cerca: despacio (con el piloto o yendo despacio) | piloto | no (sucesos_volante.py)
     "paseo_esperar": True,         # caminando solo (la U), esperar en la acera a que pasen los vehículos y el tren (1.8.3)
     "semaforos_coche": True,       # al conducir tú, el semáforo del próximo cruce: si está en rojo o en verde
     "frenada_auto": True,
@@ -419,6 +420,7 @@ POR_DEFECTO = {
     "produccion_legal": True,           # tus plantas producen cada noche para tus tiendas (produccion_legal.py)
     "clientela_escala": "realista",     # cuánta gente entra en tus negocios: realista (cada clase la suya) | antes (afluencia.py)
     "eventos_negocios": True,           # organizar eventos en tus negocios: conciertos, rebajas, el partido... (afluencia.py)
+    "paciencia_clientes": "normal",     # atendiendo tú detrás del mostrador, cuánto esperan los clientes: normal | poca | mucha | sin_prisa (dependiente.py)
     "llamar_encargados": True,     # llamar a tus encargados desde el móvil y mandarles cosas (llamar_encargado.py)
     "averias_locales": True,       # averías en tus casas y negocios (desgaste.py)
     "mercado_vivo": True,          # vender mucho de lo mismo baja su precio, y la bolsa nota tus compras (mercado_vivo.py)
@@ -754,6 +756,7 @@ OPCIONES = {
     "motor_sonido": ["clasico", "envolvente"],
     "sonido_marchas": ["marchas", "sin_golpe", "continuo"],
     "aguante_correr": ["normal", "poco", "mucho", "sin"],
+    "sucesos_volante": ["despacio", "piloto", "no"],
     "respiracion_volumen": ["normal", "baja", "alta", "apagada"],
     "respiracion_frecuencia": ["normal", "lenta", "rapida"],
     "caidas_moto": ["normal", "leve", "realista", "sin"],
@@ -930,6 +933,7 @@ OPCIONES = {
     "llamadas_plantilla": ["todas", "urgentes", "no"],
     "clientela_repone": ["pregunta", "solo", "nadie"],
     "clientela_escala": ["realista", "antes"],
+    "paciencia_clientes": ["normal", "poca", "mucha", "sin_prisa"],
     "infiltrado_comisaria": ["normal", "desconfiada", "confiada", "no"],
     "abogado_banda": ["normal", "exigente", "no"],
     "tratos_casino": ["normal", "traicionero", "no"],

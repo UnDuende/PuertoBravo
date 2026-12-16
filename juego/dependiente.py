@@ -35,7 +35,7 @@ AJ = Ajustes("dependiente", {
     "extra_contento": 5, "extra_caja": 15, "nota_buena": 70, "nota_mala": 40, "servicio_extra": 1, "horas": 8, "prob_tarea": 70,
     "prob_queja_precio": 60, "ladron_parar": 65, "ladron_dano": 12, "ladron_policia": 75, "ladron_pista": 70, "descuento_pct": 10,
     "prestigio_ayuda": 1, "prestigio_ladron": 1, "propina_max": 2, "en_persona_pct": 150, "margen_propio": 40, "genero_tope": 8,
-    "genero_coste": 45, "charla_minutos": 20,
+    "genero_coste": 45, "charla_minutos": 20, "paciencia_por_articulo": 2, "paciencia_recorrido_pct": 100, "paciencia_poca_pct": 60, "paciencia_mucha_pct": 200,
     "nota_inicio": 60, "nota_contento": 6, "nota_enfado": 8, "nota_error": 4, "nota_tarea": 4, "nota_pendiente": 3, "nota_ladron": 6,
 }, {
     "billetes": ["5", "10", "20", "50"],
@@ -52,6 +52,7 @@ AJ = Ajustes("dependiente", {
     "frases_cambio_menos": [tr("«Me faltan {euros}». Se los das.")],
     "frases_impaciente": [tr("El cliente resopla y mira el reloj.")],
     "frases_se_va": [tr("Se cansa de esperar y se va sin comprar.")],
+    "frases_ultimo_aviso": [tr("«¿Le falta mucho? Si no, me voy», avisa el cliente.")],
     "frases_tarea_reponer": [tr("Falta género en {seccion}.")],
     "frases_tarea_pedido": [tr("Ha llegado un pedido: hay cajas en el almacén para colocar.")],
     "frases_tarea_caduca": [tr("En {seccion} hay que revisar lo que caduca.")],
@@ -68,11 +69,29 @@ AJ = Ajustes("dependiente", {
     "frases_nota_buena": [tr("«Buena jornada», te dicen.")],
     "frases_nota_mala": [tr("«Mañana mejor, ¿eh?», te dicen al salir.")],
 }, cero=("extra_contento", "extra_caja", "servicio_extra", "prob_tarea", "prob_queja_precio", "ladron_dano", "ladron_pista", "descuento_pct", "prestigio_ayuda",
-         "prestigio_ladron", "propina_max", "en_persona_pct", "margen_propio", "genero_coste", "charla_minutos", "nota_contento", "nota_enfado", "nota_error",
+         "prestigio_ladron", "propina_max", "en_persona_pct", "margen_propio", "genero_coste", "charla_minutos", "paciencia_por_articulo", "paciencia_recorrido_pct", "nota_contento", "nota_enfado", "nota_error",
          "nota_tarea", "nota_pendiente", "nota_ladron"))
 
 CLASES = ("normal", "prisa", "charlatan", "maleducado", "descuento", "ladron", "mayor")
 TAREAS = ("reponer", "pedido", "caduca")
+SIN_PRISA = 10 ** 6                                              # los pasos de quien no se va nunca (paciencia_clientes «sin_prisa»)
+
+
+def paciencia_clientes(p):
+    """La opción «La paciencia de tus clientes»: normal, poca, mucha o sin_prisa."""
+    cfg = getattr(p, "cfg", None)
+    return cfg["paciencia_clientes"] if cfg is not None else "normal"
+
+
+def opciones(lista_p):
+    """La opción, en Opciones, Vida, reputación y consecuencias, junto a la gente que entra en tus negocios."""
+    return [lista_p("paciencia_clientes", tr("La paciencia de tus clientes detrás del mostrador"),
+                    {"normal": tr("normal"), "poca": tr("poca, se van antes"), "mucha": tr("mucha, esperan el doble"), "sin_prisa": tr("sin prisa, no se van nunca")},
+                    tr("Cuando atiendes tú en persona, de dependiente o en tu propio local, cada vez que vas de una sección a otra el cliente espera un paso. "
+                       "Con normal, que es lo de serie, espera lo que le hace falta para ir a la sección más lejana de lo que pide y volver, y algo más por cada cosa de más: "
+                       "quien pide una caña, unos calamares y un cortado espera más que quien pide solo un café. A mitad de su paciencia resopla, y en el último paso avisa "
+                       "de que se va; los dos avisos suenan con un tamborileo en el mostrador. Quien tiene prisa espera menos. Con poca, se van antes; con mucha, esperan el doble; "
+                       "con sin prisa, nadie se va ni se enfada por esperar, y no hay avisos."))]
 
 # ------------------------------------------------------------------ lo de serie, por si faltan los datos
 CLIENTES = [{"id": "normal", "nombre": tr("Un cliente de siempre"), "clase": "normal", "peso": 1, "entra": [tr("Entra un cliente.")],
@@ -227,13 +246,27 @@ class Turno:
         for _ in range(cuantos):
             aid = self.rng.choice(todos)
             pide[aid] = pide.get(aid, 0) + 1
-        paciencia = int(_n(tipo, "paciencia", AJ("paciencia_prisa") if clase == "prisa" else AJ("paciencia")))
-        self.cliente = {"tipo": tipo, "clase": clase, "pide": pide, "paciencia": max(2, paciencia), "pasos": 0, "fase": "pide", "errores": 0,
-                        "charla": None, "trato": None, "descuento": None, "ayudado": False, "sospecha": False, "robado": None, "aviso": False}
+        self.cliente = {"tipo": tipo, "clase": clase, "pide": pide, "paciencia": self.paciencia_de(tipo, clase, pide), "pasos": 0, "fase": "pide", "errores": 0,
+                        "charla": None, "trato": None, "descuento": None, "ayudado": False, "sospecha": False, "robado": None, "aviso": False,
+                        "ultimo_aviso": False}
         if clase == "ladron":
             self.cliente["robado"] = self.rng.choice(todos)
         self.llevas = {}
         return self._entra_txt()
+
+    def paciencia_de(self, tipo, clase, pide):
+        """Los pasos que espera un cliente: los suyos (o los de los números de la jornada), más los que hacen falta para ir
+        a la sección más lejana a por lo que pide y volver, más unos pocos por cada cosa de más; y todo, según la opción
+        «La paciencia de tus clientes». Sin prisa, no se va nunca."""
+        modo = paciencia_clientes(self.p)
+        if modo == "sin_prisa":
+            return SIN_PRISA
+        base = _n(tipo, "paciencia", AJ("paciencia_prisa") if clase == "prisa" else AJ("paciencia"))
+        orden = [s["id"] for s, _ in self.secciones]
+        lejos = max((orden.index(self.arts[aid][0]["id"]) + 1 for aid in pide if aid in self.arts), default=0)
+        base += 2 * lejos * AJ("paciencia_recorrido_pct") / 100.0 + AJ("paciencia_por_articulo") * max(0, sum(pide.values()) - 1)
+        base *= {"poca": AJ("paciencia_poca_pct"), "mucha": AJ("paciencia_mucha_pct")}.get(modo, 100) / 100.0
+        return max(2, int(round(base)))
 
     def cosas_txt(self, pide=None):
         pide = self.cliente["pide"] if pide is None else pide
@@ -287,9 +320,14 @@ class Turno:
             sec = self.arts[c["robado"]][0]["nombre"]
             partes.append(_frase(c["tipo"].get("extra") or [tr("Desde {seccion} oyes algo raro: alguien se ha guardado algo.")], self.rng, seccion=sec)
                           + " " + tr("Al volver al mostrador podrás pararle o llamar a la policía."))
-        if c["pasos"] == c["paciencia"] // 2 + 1 and not c["aviso"]:
+        if c["pasos"] >= c["paciencia"] // 2 + 1 and not c["aviso"]:
             c["aviso"] = True
+            self.p.son("cliente_impaciente", cat="interfaz", vol=0.6)
             partes.append(_frase(AJ.lista("frases_impaciente"), self.rng))
+        elif c["pasos"] == c["paciencia"] and not c["ultimo_aviso"] and c["paciencia"] >= 4:
+            c["ultimo_aviso"] = True                             # el último paso que aguanta: avisa antes de irse
+            self.p.son("cliente_impaciente", cat="interfaz", vol=0.8)
+            partes.append(_frase(AJ.lista("frases_ultimo_aviso"), self.rng))
         if c["pasos"] > c["paciencia"]:
             partes.append(self._se_va())
         return " ".join(partes)
@@ -744,7 +782,8 @@ class PantallaTurno(sistemas.Interior):
                 tr("ves lo que hay y coges lo que pide el cliente") if isinstance(que, tuple) else tr("colocas los pedidos que llegan"))
         return tr("Estás trabajando en {lugar}. Flechas izquierda y derecha para ir de una sección a otra, Intro para usar el sitio donde estás, {tecla} para oír qué pide el cliente, "
                   "qué llevas y las tareas pendientes, y Escape para terminar la jornada. Ahora estás en {sitio}: con Intro, {aqui}. En cada sección, Intro o flecha derecha coge un artículo y "
-                  "flecha izquierda lo devuelve. Cada paso que das, el cliente espera: no le hagas esperar demasiado.").format(lugar=self.l.nombre, tecla=self._tecla_pide(), sitio=nombre, aqui=aqui)
+                  "flecha izquierda lo devuelve. Cada paso que das, el cliente espera: cuanto más pide y más lejos está, más aguanta, pero si se impacienta lo oirás tamborilear en el mostrador. "
+                  "Su paciencia se cambia en Opciones, Vida, reputación y consecuencias.").format(lugar=self.l.nombre, tecla=self._tecla_pide(), sitio=nombre, aqui=aqui)
 
     def al_entrar(self):
         self.app.mez.entorno = "interior"
