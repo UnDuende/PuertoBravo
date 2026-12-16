@@ -754,6 +754,8 @@ r("agua_limpia", [sfx("splash", size=0.2, seed=31), seq("glass", "C6:0.08 E6:0.0
 r("ceder_llaves", [sfx("keys", dur=0.5, shakes=2, seed=61), sfx("applause", size=0.2, dur=1.4, seed=3, at=0.6)])
 r("cliente_contento", [seq("marimba", "G4:0.1 D5:0.3", vel=0.7)])
 r("cliente_enfadado", [sfx("grunt", voice="male", kind="effort", seed=22), sfx("sweep_down", start=300, end=120, dur=0.35, wave="saw", gain=0.3, fx=[lp(800)])])
+r("cliente_impaciente", [sfx("knock", count=4, surface="wood", force=0.5, seed=350), sfx("knock", count=4, surface="wood", force=0.6, seed=351, at=0.42),
+                         sfx("breath", kind="out", dur=0.35, at=0.85, gain=0.6)], dur=1.25)      # tamborilea en el mostrador y resopla
 r("firma_divorcio", [sfx("noise", dur=0.9, color="white", gain=0.4, fx=[bp(4000, 2.0), trem(9.0, 0.7)]), sfx("stamp", seed=21, at=1.1), sfx("stamp", seed=22, at=1.6)])
 r("separacion_maleta", [sfx("zipper", direction="down", dur=0.6, seed=61), sfx("footfall", surface="wood", steps=3, pace=0.35, weight=0.6, seed=61, at=0.7),
                         sfx("door", at=2.0), drum("kick", tune=55, at=2.0, gain=0.5)])

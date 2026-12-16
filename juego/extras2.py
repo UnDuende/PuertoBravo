@@ -415,6 +415,7 @@ class Extras2:
         self.son(s.get("sonido") or "evento", cat="interfaz")
         if self.cfg["paseo_sucesos"]:
             self.parar_paseo(tr("Dejas de caminar solo: pasa algo cerca."))      # no sigues de largo (foro 1023); con su opción (foro 1054)
+        self.sis.sucesos_volante.al_suceso(tipo)                 # y en un vehículo, el piloto se para o frenas, con su opción (sucesos_volante.py)
         lo, hi = _rango(s.get("premio"), 150, 400)
         aviso = str(s.get("aviso") or s.get("nombre") or "")
         if tipo == "objeto":

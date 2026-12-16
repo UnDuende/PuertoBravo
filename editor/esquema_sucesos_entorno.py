@@ -1,9 +1,10 @@
 """Esquema del editor para los sucesos según el entorno (sección ajuste_sucesos_entorno y entornos_suceso de vida.json;
 juego/sucesos_entorno.py): los números y las frases, los entornos (la ciudad, los pueblos, el campo, las granjas, el mar...)
 y lo que se añade a los sucesos callejeros (en qué entornos salen y las clases «animal» y «auxilio») y a las situaciones
-de la calle (en qué entornos salen)."""
+de la calle (en qué entornos salen). También los números y las frases de pararse al volante cuando pasa algo cerca
+(sección ajuste_sucesos_volante; juego/sucesos_volante.py)."""
 from juego.i18n import tr
-from juego import sucesos_entorno
+from juego import sucesos_entorno, sucesos_volante
 
 
 def c(k, e, t="texto", ayuda="", **kw):
@@ -68,6 +69,25 @@ def _campos():
     return campos
 
 
+def _campos_volante():
+    aj = sucesos_volante.AJ
+    numeros = {
+        "vel_despacio": (tr("Kilómetros por hora a los que aún se frena solo"), tr("Conduciendo tú, si vas a esta velocidad o menos cuando empieza un suceso cerca, el vehículo frena solo."), 1, 200),
+        "frenada": (tr("Cómo de fuerte frena, en metros por segundo cada segundo"), tr("Con 6, a 40 kilómetros por hora se para en unos dos segundos."), 1, 30),
+        "radar_alcance": (tr("Metros hasta los que el radar encuentra lo del suceso"), tr("Lo demás se ve en el radar más cerca."), 10, 1000),
+    }
+    frases = {
+        "frases_piloto": tr("El piloto se para"), "frases_frenas": tr("Frenas tú solo"), "frases_objeto": tr("Hay algo que recoger: bájate"),
+    }
+    campos = [c("id", tr("Identificador"), req=True, defecto="general", ayuda=tr("Déjalo en general: solo se usa el primero."))]
+    for k, serie in aj._n.items():
+        e, ayuda, minimo, maximo = numeros[k]
+        campos.append(c(k, e, "entero", ayuda, minimo=minimo, maximo=maximo, grupo=tr("Números"), defecto=int(serie)))
+    for k in aj._l:
+        campos.append(c(k, frases[k], "textos", tr("Una por línea; se dice una al azar."), grupo=tr("Frases")))
+    return campos
+
+
 def _es_clase(*clases):
     return lambda d: d.get("clase", "objeto") in clases
 
@@ -77,6 +97,7 @@ LLEVAR = [("dueno", tr("A su dueño: a un sitio al azar de los tipos de dueño, 
 
 ESQUEMAS = {
     "ajuste_sucesos_entorno": {"titulo": tr("Sucesos según el entorno: números y frases"), "campos": _campos()},
+    "ajuste_sucesos_volante": {"titulo": tr("Pararse al volante cuando pasa algo cerca: números y frases"), "campos": _campos_volante()},
     "entorno_suceso": {"titulo": tr("Entorno de los sucesos"), "resumen": lambda d: tr("{n} ({i})").format(n=d.get("nombre", "?"), i=d.get("id", "?")), "campos": [
         c("id", tr("Identificador"), req=True, ayuda=tr("Lo que se marca en «Entornos donde sale» de un suceso: ciudad, pueblo, rural, campo, granja, isla, mar...")),
         c("nombre", tr("Nombre"), req=True, ayuda=tr("Como se dice en Opciones: la ciudad, los pueblos del campo, el mar abierto.")),
@@ -90,6 +111,7 @@ ESQUEMAS = {
     "opcion_suceso": {"titulo": tr("Lo que puedes hacer"), "resumen": lambda d: d.get("texto", "")[:70], "campos": []},
 }
 SECCIONES = [("ajuste_sucesos_entorno", tr("Sucesos según el entorno: números y frases"), "ajuste_sucesos_entorno"),
+             ("ajuste_sucesos_volante", tr("Pararse al volante cuando pasa algo cerca: números y frases"), "ajuste_sucesos_volante"),
              ("entornos_suceso", tr("Sucesos según el entorno: los entornos"), "entorno_suceso")]
 
 CAMPOS_SUCESO = [

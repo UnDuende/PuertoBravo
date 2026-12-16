@@ -30,7 +30,7 @@ from .sintesis_electricos import _sonidos_electricos  # noqa: F401
 from .sintesis_grada import _sonidos_grada  # noqa: F401
 from .sintesis_prensa import _sonidos_prensa  # noqa: F401
 
-VERSION_CACHE = 73
+VERSION_CACHE = 74
 
 
 def _noqueado():

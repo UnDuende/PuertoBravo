@@ -80,7 +80,7 @@ def _es_dato(nombre):
     return nombre.lower().endswith((".json", rutas.EXT_DATOS))
 
 
-SECCIONES_VIDA = ("recogida_pareja", "sucesos", "ajuste_sucesos_entorno", "entornos_suceso", "prendas", "complementos", "protecciones", "jornadas", "combates", "combustible", "muebles", "mejoras", "realismo", "ambiente", "tarifas", "vehiculos_propios", "calle", "guerra_barrios",
+SECCIONES_VIDA = ("recogida_pareja", "sucesos", "ajuste_sucesos_entorno", "ajuste_sucesos_volante", "entornos_suceso", "prendas", "complementos", "protecciones", "jornadas", "combates", "combustible", "muebles", "mejoras", "realismo", "ambiente", "tarifas", "vehiculos_propios", "calle", "guerra_barrios",
                   "carta_domicilio", "cartas", "domicilio", "atracos", "pactos", "reconquista", "contratos", "reacciones", "planes_pareja", "convivencia", "alquiler", "desguace", "mochila", "objetos_valor", "encuentros", "horarios_locales", "calzado", "vestuario", "bolsa", "bolsa_empresas", "necesidades", "capo", "policia_oficio", "policia_equipo", "policia_academia", "policia_dureza", "avisos_policia", "policia_persecucion", "cazarrecompensas", "buscados",
                   "pasillos", "productos", "tipos_tienda", "tipos_lugar", "recetas", "cocina", "escolta_misiones", "persecuciones", "golpes", "papeles_golpe", "vuelo", "aeronaves", "mapa_aire", "torre",
                   "vida_honrada", "titulos", "empleos_fijos", "mejoras_negocio", "incidencias_trabajo", "buenas_acciones",

@@ -528,6 +528,7 @@ SONIDOS = {
         ("jornada", tr("Jornada de trabajo"), tr("Haces una jornada de trabajo: la sirena de la fábrica y pasan las horas.")),
         ("cliente_contento", tr("Cliente contento"), tr("Detrás del mostrador, un cliente se va contento: dos notas de marimba que suben.")),
         ("cliente_enfadado", tr("Cliente enfadado"), tr("Detrás del mostrador, un cliente se va enfadado o sin comprar: un gruñido grave que baja.")),
+        ("cliente_impaciente", tr("Cliente impaciente"), tr("Detrás del mostrador, el cliente tamborilea con los dedos en el mostrador y resopla: se está impacientando. La segunda vez, se irá al siguiente paso que des.")),
         ("ascenso", tr("Ascenso"), tr("Subes de rango en un oficio y cobras más, o te ascienden de puesto en tu contrato fijo.")),
         ("ceder_llaves", tr("Ceder un negocio"), tr("Unas llaves que pasan de mano y un aplauso corto: cedes un negocio tuyo y lo dejas como estaba, con su gente.")),
         ("tarea_cancelada", tr("Se cancela lo que tenías en marcha"), tr("Dos notas que bajan y un tachón: al ceder un negocio se cancela lo que tenías en marcha en él, como un encargo suyo o la extorsión de una banda.")),

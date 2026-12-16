@@ -201,6 +201,7 @@ class SucesosEntorno(Subsistema):
         p.son(str(s.get("sonido") or "evento"), cat="interfaz")
         if p.cfg["paseo_sucesos"]:
             p.parar_paseo(tr("Dejas de caminar solo: pasa algo cerca."))
+        p.sis.sucesos_volante.al_suceso(s.get("clase"))         # y en un vehículo, el piloto se para o frenas (sucesos_volante.py)
         x, y = centro
         aviso = str(s.get("aviso") or s.get("nombre") or "")
         p.decir(aviso.replace("{situar}", p.situar(x, y, str(s.get("situar") or tr("Está")))))

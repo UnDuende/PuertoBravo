@@ -320,6 +320,16 @@ def _ocio():
     gr = _filtro(_barrido(210, 140, 0.45, "sierra"), 90, 1200) * (0.7 + 0.3 * np.sin(PI2 * 13 * te)) * np.sin(np.pi * te / 0.45) ** 0.7
     gr += 0.25 * _filtro(np.random.default_rng(5502).standard_normal(len(te)), 200, 1500) * np.sin(np.pi * te / 0.45)
     S["cliente_enfadado"] = _norm(np.tanh(1.5 * gr), 0.45)
+    ri = np.random.default_rng(5509)                             # cliente impaciente: tamborilea con los dedos en el mostrador, dos veces, y resopla
+    ci = np.zeros(int(SR * 1.25))
+    for vuelta in (0.0, 0.42):
+        for k, t0 in enumerate((0.0, 0.07, 0.14, 0.24)):          # meñique, anular, corazón... y el índice, más fuerte
+            n = int(SR * 0.05)
+            dedo = _filtro(ri.standard_normal(n), 250, 1800) * _decae(0.05, 0.008, 0.0005) + 0.6 * _seno(190.0 + 12 * k, 0.05) * _decae(0.05, 0.012, 0.0005)
+            _poner(ci, dedo, vuelta + t0, 0.55 + (0.35 if k == 3 else 0.0))
+    tr_ = _t(0.42)                                               # el resoplido: aire por la nariz que sale de golpe y se apaga
+    _poner(ci, _filtro(ri.standard_normal(len(tr_)), 400, 2600) * np.minimum(1.0, tr_ / 0.03) * np.exp(-tr_ / 0.13), 0.8, 0.45)
+    S["cliente_impaciente"] = _norm(_bordes(ci, 4), 0.45)
     rr = np.random.default_rng(5503)                             # reponer: cajas de cartón que se dejan en el estante y unas latas que tintinean
     rp = np.zeros(int(SR * 0.85))
     for t0 in (0.0, 0.24, 0.5):

@@ -1596,11 +1596,11 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
             lista += [(v.nombre + (tr(", vehículo aparcado") if v.ia == "aparcado" else tr(", policía") if v.ia == "policia" else tr(", en marcha") if v.ia else tr(", vehículo parado")), v.x, v.y, v)
                       for v in self.vehiculos if v is not self.j.veh and not v.muerto and v.dist(x, y) <= 70 * k]
         if f in ("todo", "personas"):
-            lista += [(_opis_radar(p) + (tr(", herido en el suelo") if getattr(p, "atrop_suelo", 0.0) > 0 else tr(", cadáver") if p.muerto else tr(" hostil") if p.hostil else ""), p.x, p.y, p) for p in self.personas if p.dist(x, y) <= 60 * k and (not p.muerto or getattr(p, "queda", False))]
+            lista += [(_opis_radar(p) + (tr(", herido en el suelo") if getattr(p, "atrop_suelo", 0.0) > 0 else tr(", cadáver") if p.muerto else tr(" hostil") if p.hostil else ""), p.x, p.y, p) for p in self.personas if p.dist(x, y) <= self.sis.sucesos_volante.alcance(p, 60 * k) and (not p.muerto or getattr(p, "queda", False))]
             lista += [(tr("{n}, tu amigo, {como}").format(n=r.nombre, como=self.como_va(r)), r.x, r.y, r) for r in getattr(self, "remotos", {}).values()
                       if r.mapa == self.mundo.id and r.visto and r.dist(x, y) <= 200]
         if f in ("todo", "objetos"):
-            lista += [(o.nombre, o.x, o.y, o) for o in self.objetos if o.dist(x, y) <= 90 * k]
+            lista += [(o.nombre, o.x, o.y, o) for o in self.objetos if o.dist(x, y) <= self.sis.sucesos_volante.alcance(o, 90 * k)]      # lo del suceso, más lejos
         lista += self.marc_radar(x, y, f)                        # tus marcadores, con su sonido (marcadores.py)
         lista.sort(key=lambda e: math.hypot(e[1] - x, e[2] - y))
         return lista
