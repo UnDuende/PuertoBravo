@@ -201,7 +201,8 @@ class App:
         kw.setdefault("cat", "interfaz")
         return self.mez.sonar(nombre, **kw)
 
-    def decir(self, texto, interrumpir=False, guardar=True):
+    def decir(self, texto, interrumpir=False, guardar=True, entero=None):
+        """Con `entero`, lo que se dice siempre entero aunque la voz vaya con poco detalle (voz.resumir)."""
         self.voz.detalle = self.cfg["detalle_voz"]
         # En segundo plano, con la opción de serie, no habla: no interrumpe a tu lector en otra ventana. Lo dicho va igual
         # al historial, así que al volver lo repasas con Re Pág.
@@ -209,11 +210,14 @@ class App:
         md = getattr(self, "mando", None)
         if md is not None and isinstance(texto, str):
             texto = md.textos_fuera(texto)                       # en una pantalla aparte, con mando: sus botones en vez de las teclas (1.8.4)
-        self.voz.decir(texto, interrumpir, guardar, hablar=hablar)
+            if isinstance(entero, str):
+                entero = md.textos_fuera(entero)
+        self.voz.decir(texto, interrumpir, guardar, hablar=hablar, entero=entero)
 
-    def decir_menu(self, texto):
-        """Lo que se lee al abrir un menú o al moverse por él: se vuelve a oír volviendo, así que no llena el historial."""
-        self.decir(texto, True, guardar=bool(self.cfg["historial_menus"]))
+    def decir_menu(self, texto, entero=None):
+        """Lo que se lee al abrir un menú o al moverse por él: se vuelve a oír volviendo, así que no llena el historial.
+        `entero` es el nombre de la opción, que se dice siempre aunque empiece como una instrucción («Puedes...»)."""
+        self.decir(texto, True, guardar=bool(self.cfg["historial_menus"]), entero=entero)
 
     def recargar_sonidos(self):
         """Vuelve a cargar los sonidos: tras elegir otro pack o cambiar el igualado de volumen."""
