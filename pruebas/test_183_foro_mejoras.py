@@ -200,6 +200,7 @@ def test_si_vuelves_despues_del_traslado_te_dan_otro_dia(robot):
     p = _partida(robot)
     f = _banda(p)[0]
     p.det_detener(f)
+    f["det"]["sale"] = p.dia + 30                                     # que no salga solo antes (la espera es al azar, de seis a diez días)
     p.dia = f["det"]["traslado"] + 3                                  # estabas fuera cuando salía el furgón
     p.dia_detenidos()
     assert not f["det"]["prision"]
