@@ -146,6 +146,8 @@ class Mochila:
 
     def moc_recoger(self, ob):
         """Recoges del suelo un objeto de valor. Si no cabe, se queda donde estaba."""
+        if self.sis.policia_pruebas.recoger(ob):                 # de agente, lo de un caído es una prueba (policia_pruebas.py)
+            return True
         if not self.moc_meter(ob.item, getattr(ob, "robado", False)):
             ob.recogido = False
             self.objetos.append(ob)

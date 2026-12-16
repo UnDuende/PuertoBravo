@@ -4,7 +4,7 @@ pareja, los sueños de la gente y su catálogo, dormir en la calle y sus sitios,
 a la ficha de las personas y de los perfiles de Brava Cita sus sueños, su orgullo y su coche, y a la de los presos lo que
 cuentan de su vida fuera."""
 from juego.i18n import tr
-from juego import coche_pareja, contactos_carcel, dormir_calle, llevar_conocido, suenos
+from juego import agresion_social, coche_pareja, contactos_carcel, dormir_calle, llevar_conocido, suenos
 
 
 def c(k, e, t="texto", ayuda="", **kw):
@@ -49,6 +49,8 @@ _NUM_LLEVAR = {
     "charla_mucha_max": (tr("Segundos entre frase y frase con mucha charla, como mucho"), _G_VIAJE, "", 1, 3600),
     "afinidad_viaje": (tr("Relación que sube con la charla de un viaje"), _G_VIAJE, tr("Una vez por viaje."), 0, 100),
     "despedida_segundos": (tr("Segundos hasta que se despide al bajarte"), _G_VIAJE, "", 0, 60),
+    "metros_junto": (tr("Metros de su coche a los que se cuenta que estáis juntos"), _G_VIAJE,
+                     tr("Si vas en su coche, o a pie a esta distancia mientras te espera, su ficha de Vida social es como estar en persona."), 0, 50),
 }
 _FRASES_LLEVAR = {
     "frases_si": tr("Dice que sí, en persona"), "frases_si_telefono": (tr("Dice que sí, por teléfono"), "{n} y {cuanto}"),
@@ -60,6 +62,8 @@ _FRASES_LLEVAR = {
     "frases_parar": tr("Para donde le pides"), "frases_no_llega": tr("No encuentra cómo llegar"),
     "frases_charla": tr("La charla por el camino"), "frases_charla_pareja": tr("La charla, si es tu pareja"),
     "frases_charla_noche": tr("La charla, de noche"), "frases_charla_lluvia": tr("La charla, con lluvia"),
+    "frases_coche_gesto": tr("En el coche: un baile o un masaje, cuando bajéis"), "frases_coche_cita": tr("En el coche: la cita, que te lleve al sitio"),
+    "frases_coche_noche": tr("En el coche: la noche, en una casa o un hotel"), "frases_coche_otro": tr("En el coche: un plan o la boda, cuando bajéis"),
 }
 
 _NUM_COCHE = {
@@ -218,7 +222,26 @@ _FRASES_CARCEL = {
 }
 _LISTAS_CARCEL = {"tipos_quedar": (tr("Tipos de lugar donde se queda"), tr("Uno por línea: taberna, bar... Se queda en el más cercano."))}
 
-_ENTEROS = {"busqueda_max", "citas_minimas", "espera_dias", "pide_dias_min", "pide_dias_max", "rechazo_dias", "nuevo_rapido", "nuevo_normal", "nuevo_lento",
+_G_AG_CULPA = tr("Cuándo es cosa tuya")
+_G_AG_EFECTO = tr("Lo que pasa")
+_NUM_AGRESION = {
+    "culpa_segundos": (tr("Segundos desde tu último ataque en que un golpe a su coche es cosa tuya"), _G_AG_CULPA, tr("Un disparo o una granada tuya hace poco."), 0, 120),
+    "embestir_metros": (tr("Metros entre tu vehículo y el suyo para que el golpe sea una embestida tuya"), _G_AG_CULPA, "", 0, 50),
+    "afinidad_herida": (tr("Relación que baja si sobrevive"), _G_AG_EFECTO, tr("De 0 a 100."), 0, 100),
+    "miedo_dias": (tr("Días que te tiene miedo"), _G_AG_EFECTO, tr("0, para siempre."), 0, 3650),
+    "denuncia_pct": (tr("Probabilidad de que te denuncie si sobrevive, por ciento"), _G_AG_EFECTO, "", 0, 100),
+    "denuncia_puntos": (tr("Búsqueda que te cae por la denuncia"), _G_AG_EFECTO, "", 0, 10),
+    "muerte_puntos": (tr("Búsqueda que te cae si muere"), _G_AG_EFECTO, tr("Si alguien lo ve; como un homicidio."), 0, 10),
+    "animo_muerte": (tr("Ánimo que pierdes si muere"), _G_AG_EFECTO, "", 0, 100),
+    "animo_herida": (tr("Ánimo que pierdes si sobrevive"), _G_AG_EFECTO, "", 0, 100),
+}
+_FRASES_AGRESION = {
+    "frases_huye": tr("Huye en su coche"), "frases_huye_a_pie": tr("Sale malherido o malherida del coche y huye a pie"),
+    "frases_muere": (tr("Muere en su coche"), "{n}, {el} (él o ella)"), "frases_fin": tr("Se acaba lo vuestro"),
+    "frases_denuncia": tr("Te denuncia"), "frases_no_denuncia": tr("No te denuncia"), "frases_rechazo": tr("En su ficha y al pedirle algo: te tiene miedo"),
+}
+
+_ENTEROS = {"culpa_segundos", "miedo_dias", "denuncia_pct", "afinidad_herida", "animo_muerte", "animo_herida", "busqueda_max", "citas_minimas", "espera_dias", "pide_dias_min", "pide_dias_max", "rechazo_dias", "nuevo_rapido", "nuevo_normal", "nuevo_lento",
             "favor_min", "favor_max", "soplo_min", "soplo_max", "favor_dias", "olvido_dias", "multa"}
 
 
@@ -290,6 +313,9 @@ ESQUEMAS = {
     "ajuste_contactos_carcel": {"titulo": tr("Tus contactos de la cárcel, fuera: números y frases"),
                                 "resumen": lambda d: tr("Favores {a} por ciento, soplos {b}").format(a=d.get("favor_pct", 25), b=d.get("soplo_pct", 25)),
                                 "campos": _campos(contactos_carcel.AJ, _NUM_CARCEL, _FRASES_CARCEL, _LISTAS_CARCEL, huecos_base="{apodo}")},
+    "ajuste_agresion_social": {"titulo": tr("Si atacas a alguien de tu vida social: números y frases"),
+                               "resumen": lambda d: tr("Denuncia el {a} por ciento").format(a=d.get("denuncia_pct", 60)),
+                               "campos": _campos(agresion_social.AJ, _NUM_AGRESION, _FRASES_AGRESION)},
 }
 SECCIONES = [("llevar_conocido", tr("Que te lleve alguien que conoces: números y frases"), "ajuste_llevar_conocido"),
              ("coche_pareja", tr("El coche de tu pareja: números y frases"), "ajuste_coche_pareja"),
@@ -297,7 +323,8 @@ SECCIONES = [("llevar_conocido", tr("Que te lleve alguien que conoces: números 
              ("suenos", tr("Los sueños de la gente: sueños"), "sueno"),
              ("dormir_calle", tr("Dormir en la calle: números y frases"), "ajuste_dormir_calle"),
              ("sitios_dormir", tr("Dormir en la calle: sitios"), "sitio_dormir"),
-             ("contactos_carcel", tr("Tus contactos de la cárcel, fuera: números y frases"), "ajuste_contactos_carcel")]
+             ("contactos_carcel", tr("Tus contactos de la cárcel, fuera: números y frases"), "ajuste_contactos_carcel"),
+             ("agresion_social", tr("Si atacas a alguien de tu vida social: números y frases"), "ajuste_agresion_social")]
 
 _CAMPOS_PERSONA = [
     c("suenos", tr("Sus sueños"), "refs", tr("Por orden: el primero es el de ahora y, cuando lo cumpla, vienen los demás. Sin ninguno, le tocan uno o dos de los que puede soñar cualquiera."),

@@ -198,7 +198,7 @@ SECCIONES_FAMILIA_VIDA = ("familia_vida", "planes_hijos", "sucesos_salida", "cri
                           "consejos_hijo", "contactos_hijo")
 # La vida social del foro (social_foro.json, 1.8.3): que te lleve alguien que conoces, el coche de tu pareja, los sueños de
 # la gente (y su catálogo), dormir en la calle (y los sitios) y tus contactos de la cárcel (social_foro.py y sus módulos)
-SECCIONES_SOCIAL_FORO = ("llevar_conocido", "coche_pareja", "suenos_gente", "suenos", "dormir_calle", "sitios_dormir", "contactos_carcel")
+SECCIONES_SOCIAL_FORO = ("llevar_conocido", "coche_pareja", "suenos_gente", "suenos", "dormir_calle", "sitios_dormir", "contactos_carcel", "agresion_social")
 # Tu banda y tu placa, lo del foro (foro_banda.json, 1.8.3): el precio de la protección, prestar vehículos, tareas a varios,
 # el antiguo dueño de los locales, la reserva de la policía, los avisos que suben y la duración del día (foro_banda.py)
 SECCIONES_FORO_BANDA = ("proteccion_barrios", "niveles_proteccion", "prestamo_vehiculos", "clases_prestamo", "localidades_prestamo", "tareas_grupo",
@@ -1153,7 +1153,7 @@ def configurar_modulos(d):
     from . import portatil                                     # noqa: F401  (el ordenador portátil, 1.8.4: apunta sus ajustes al cargarse)
     from . import social_red                                   # noqa: F401  (la calle entre jugadores en un servidor, 1.8.3: apunta sus ajustes al cargarse)
     from . import familia_peligro                              # noqa: F401  (tu familia en peligro, issue 83: apunta sus ajustes al cargarse)
-    from . import llevar_conocido, coche_pareja, suenos, dormir_calle, contactos_carcel      # noqa: F401  (la vida social del foro, 1.8.3: apuntan sus ajustes al cargarse)
+    from . import llevar_conocido, coche_pareja, suenos, dormir_calle, contactos_carcel, agresion_social      # noqa: F401  (la vida social del foro, 1.8.3: apuntan sus ajustes al cargarse)
     from . import foro_banda, proteccion_barrios, prestamo_vehiculos, tareas_grupo, antiguo_dueno, reserva_policia, duracion_dia, policia_equipo, academia_policia, policia_dureza      # noqa: F401  (tu banda y tu placa, 1.8.3: apuntan sus ajustes al cargarse)
     from . import contrabando_pesado                           # noqa: F401  (el contrabando en los tráileres: apunta sus ajustes al cargarse)
     ajustes.configurar_todos(d)

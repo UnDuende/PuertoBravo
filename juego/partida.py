@@ -2326,7 +2326,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
             self.sup_coger_placa(o)
             return
         self.son("recoger", cat="interfaz")
-        if o.tipo == "dinero":
+        if o.tipo == "dinero" and not self.sis.policia_pruebas.recoger(o):      # de agente, el de un caído es una prueba
             self.dar_dinero(o.valor, tr("Recoges dinero"))
         elif o.tipo == "casete":
             j.casetes.append(o.tag)

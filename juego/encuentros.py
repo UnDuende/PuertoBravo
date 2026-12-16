@@ -20,7 +20,7 @@
 Los números, las frases, los horarios de los locales y las escenas de cada plan están en los datos (vida.json,
 secciones encuentros y horarios_locales; adultos.json, las actividades).
 """
-from . import contenido, foro_183c
+from . import contenido, foro_183c, llevar_conocido
 from .i18n import tr
 from . import presente_pausa
 import math
@@ -378,10 +378,8 @@ def juntos(p, pers):
         return False
     if p.acompanante and p.acompanante.get("pid") == pid:
         return True
-    from . import recogida
-    c = recogida.es_suyo(p)
-    if c and c.get("pareja") == pid and c.get("estado") == "contigo" and p.j.veh is c.get("veh"):
-        return True                                              # vais juntos en su coche (1.8.3)
+    if junto_a_su_coche(p, pers):
+        return True                                              # te lleva o te recoge en su coche, y vas en él o a su lado
     aqui = p.lugar_cercano(16)
     if aqui is None:
         return False
@@ -393,6 +391,35 @@ def juntos(p, pers):
         return True
     q = quedada_en_curso(p, pid)
     return q is not None and q.get("estado") == "juntos" and aqui.id == q["lugar"]
+
+
+def coche_social(p, pid):
+    """Quien te lleva (llevar_conocido.py) o pasa a buscarte (recogida.py), si es esta persona y ya ha llegado con su coche
+    (o conduce el tuyo): el chófer, o None."""
+    c = getattr(p, "chofer", None)
+    if not c or not pid or c.get("estado") == "espera" or c.get("veh") is None or pid not in (c.get("conocido"), c.get("pareja")):
+        return None
+    return c
+
+
+def en_su_coche(p, pers):
+    """¿Vas a su lado, en el coche que conduce?"""
+    c = coche_social(p, pers["id"])
+    return c is not None and p.j.veh is c["veh"]
+
+
+def junto_a_su_coche(p, pers):
+    """¿Estáis juntos por el coche: vas en él, o estás a pie junto a él mientras te espera?"""
+    c = coche_social(p, pers["id"])
+    if c is None:
+        return False
+    v = c["veh"]
+    return p.j.veh is v or (p.j.veh is None and v.dist(*p.pos()) <= llevar_conocido.AJ("metros_junto"))
+
+
+def coche_txt(p, pers, que):
+    """Lo que no se puede hacer en un coche, dicho por quien conduce: «gesto», «cita», «noche» u «otro»."""
+    return llevar_conocido.frase("frases_coche_" + que, pers)
 
 
 def lejos_txt(p, pers):

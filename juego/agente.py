@@ -1239,6 +1239,7 @@ def opciones_comisaria(p, l, Menu, Opcion, refrescar=None):
                                 "unos segundos y sin embestirle; cuando para, Intro a su lado para multarle. La O dice en todo momento cómo vas.")))
     ops += p.sis.policia_servicio.opciones_comisaria(l, Menu, Opcion, refrescar)      # tu taquilla y entregar a los detenidos
     ops += p.sis.policia_equipo.opciones_comisaria()             # tus informes de bajas y la cámara corporal
+    ops += p.sis.policia_pruebas.opciones_comisaria(Opcion, refrescar)      # entregar lo que soltaron los caídos (policia_pruebas.py)
     ops += p.sis.estilos.opciones_comisaria(Opcion)              # tu especialidad: patrulla, investigación, jefe o comunitario (estilos.py)
     ops.append(Opcion(tr("Dejar la policía"), dejar, ayuda=tr("Cuelgas la placa por tu cuenta, sin castigo. Antes te pide que lo confirmes. Para volver, hay que pagar otra vez el curso.")))
     return ops

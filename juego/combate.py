@@ -724,6 +724,7 @@ class Combate:
             v.fuego = self.son("fuego", bucle=True, xy=(v.x, v.y), ref=8, maxd=90)
             if v is self.j.veh:
                 self.decir(tr("¡El vehículo está ardiendo! ¡Pulsa F para salir, va a explotar!"), True)
+        self.sis.agresion_social.al_danar_vehiculo(v)            # el coche de alguien de tu vida social, con esa persona dentro (agresion_social.py)
 
     def explotar(self, v):
         j = self.j

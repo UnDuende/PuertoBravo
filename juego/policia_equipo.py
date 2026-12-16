@@ -60,6 +60,10 @@ AJ = Ajustes("policia_equipo", {
     # quien patrulla contigo te defiende y te ayuda a reducir a quien se resiste (patrulla_ordenes.py)
     "defiende_metros": 18, "defiende_cada": 1.6, "defiende_acierto": 45, "defiende_dano": 12, "defiende_aviso_cada": 15,
     "ayuda_metros": 8, "ayuda_forcejeo": 3.0, "ayuda_reduce_pct": 45, "ayuda_espera": 10,
+    # lo que sueltan los caídos y lo que quitas al desarmar, como pruebas para la comisaría (policia_pruebas.py)
+    "pruebas_max": 40, "pruebas_paga_arma": 40, "pruebas_paga_objeto": 15, "pruebas_dinero_pct": 10, "pruebas_por_servicio": 5,
+    # el coche patrulla de las operaciones contra las bandas (patrulla_operacion.py)
+    "operacion_devolver_metros": 45,
 }, {
     "companeros": [tr("Julián Ortega"), tr("Marcos Ibarra"), tr("Tomás Llorente"), tr("Rafael Montes")],
     "companeras": [tr("Lucía Benavides"), tr("Marta Quiroga"), tr("Elena Soto"), tr("Carmen Rius")],
@@ -149,9 +153,22 @@ AJ = Ajustes("policia_equipo", {
                             tr("{nombre} le retuerce el brazo a {sospechoso} y le deja de rodillas: «Tuyo». Acércate y pulsa Intro para esposarle.")],
     "frases_ayuda_suelta": [tr("{sospechoso} se zafa de {nombre}: «¡Se me ha soltado!»."),
                             tr("{nombre} no puede con {sospechoso}, que se suelta de un tirón.")],
+    "frases_prueba_arma": [tr("Guardas {arma} en una bolsa de pruebas, con su etiqueta. Llevas {n} para entregar en la comisaría."),
+                           tr("Recoges {arma} con guantes y la precintas como prueba. Llevas {n} para la comisaría.")],
+    "frases_prueba_objeto": [tr("Metes {objeto} en una bolsa de pruebas. Llevas {n} para entregar en la comisaría.")],
+    "frases_prueba_dinero": [tr("Cuentas {euros} y los precintas en un sobre de pruebas. Llevas {n} para entregar en la comisaría.")],
+    "frases_prueba_desarme": [tr("Pero estás de servicio: no es para ti, va a una bolsa de pruebas para entregarla en la comisaría.")],
+    "frases_pruebas_llena": [tr("No te caben más pruebas encima: entrega las que llevas en la comisaría.")],
+    "frases_pruebas_entrega": [tr("Entregas {n} en el depósito de pruebas de la comisaría. Te lo agradecen con {euros} de gratificación."),
+                               tr("El agente del depósito firma el recibo de {n}. Tienes {euros} de gratificación por la buena labor.")],
+    "frases_pruebas_merito": [tr("Queda en tu expediente: cuenta para ascender.")],
+    "frases_patrulla_operacion": [tr("La unidad te deja un coche patrulla para la operación: {situar}. Sube con F; la P enciende la sirena.")],
+    "frases_patrulla_volver": [tr("Central: operación cerrada. Deja el coche patrulla en cualquier comisaría cuando vuelvas.")],
+    "frases_patrulla_devuelta": [tr("Dejas el coche patrulla de la unidad en la comisaría. Un agente se queda con las llaves.")],
+    "frases_patrulla_recogida": [tr("Central: una grúa de la unidad ha recogido el coche patrulla que te prestaron.")],
 }, cero=("rango_patrulla_fija", "rango_equipo", "rango_escuadron", "vivo_extra", "denuncia_pct", "chantaje_pct", "denuncia_prospera", "recogida_paga",
          "escuadron_n", "equipo_chaleco", "equipo_municion", "denuncia_min", "orden_reduce_pct", "conductor_salud_min", "servicio_municion",
-         "defiende_acierto", "defiende_dano", "ayuda_reduce_pct"))
+         "defiende_acierto", "defiende_dano", "ayuda_reduce_pct", "pruebas_paga_arma", "pruebas_paga_objeto", "pruebas_dinero_pct", "pruebas_por_servicio"))
 
 
 def opciones(lista_p, si_no):

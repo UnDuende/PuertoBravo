@@ -504,6 +504,8 @@ class Calle:
 
     def recoger_botin(self, o):
         j = self.j
+        if self.sis.policia_pruebas.recoger(o):                  # de agente, el arma de un caído es una prueba (policia_pruebas.py)
+            return
         a = self.armas_d.get(getattr(o, "arma", ""))
         if not a:
             return

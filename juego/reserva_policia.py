@@ -346,6 +346,8 @@ def opciones_comisaria(p, l, Menu, Opcion, refrescar=None):
                   ayuda=tr("Cada encargo cumplido cuenta para tu placa especial, y cada placa sube lo que te pagan por encargo."))]
     if p.res()["pendiente"]:
         ops += opciones_encargo(p, Opcion, refrescar)
+    if not p.es_agente():
+        ops += p.sis.policia_pruebas.opciones_comisaria(Opcion, refrescar)      # entregar lo de los caídos del encargo (policia_pruebas.py)
     ops.append(Opcion(tr("Dejar la reserva"), lambda: (app.decir(p.res_dejar(), True), refrescar and refrescar()),
                       ayuda=tr("Ya no te llamarán. Puedes volver a pedir el pase cuando quieras.")))
     return ops
