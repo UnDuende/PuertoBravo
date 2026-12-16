@@ -311,8 +311,81 @@ def menu_cargar(app):
                 lista.append(Opcion(texto_ranura(r, anterior=True), hacer(r, True),
                                     ayuda=tr("Lo que había en esta ranura antes de su último guardado. Si lo cargas, sigues desde ahí, en la misma ranura; al volver a guardar, "
                                           "lo que hay ahora pasa a ser la copia anterior.")))
+        if any(archivos_de(r) for r in RANURAS):
+            lista.append(Opcion(tr("Borrar una partida guardada"), lambda: menu_borrar(app),
+                                ayuda=tr("Eliges una partida y, tras confirmarlo, se borra para siempre con su copia anterior. Pide confirmación.")))
         return lista
     app.abrir(Menu(app, tr("Cargar partida"), ops))
+
+
+def archivos_de(ranura):
+    """Todos los archivos de una ranura: su partida, su copia anterior, lo apartado por dañado y lo que quedó a medio
+    escribir, con las dos extensiones."""
+    out = []
+    for anterior in (False, True):
+        for ext in (rutas.EXT_PARTIDA, ".json"):
+            base = _archivo(ranura, ext, anterior)
+            out += [r for r in (base, base + ".danada", base + ".tmp") if os.path.exists(r)]
+    return out
+
+
+def borrar_ranura(ranura):
+    """Borra la partida de una ranura y sus copias. Devuelve (partida, copias, fallos): si se ha borrado la partida, cuántas
+    copias se han borrado con ella y cuántos archivos no se han podido borrar."""
+    principales = {_archivo(ranura, ext) for ext in (rutas.EXT_PARTIDA, ".json")}
+    partida, copias, fallos = False, 0, 0
+    for ruta in archivos_de(ranura):
+        try:
+            os.remove(ruta)
+        except OSError:
+            registro.excepcion("partidas", "No se pudo borrar un archivo de una ranura", ranura=ranura)
+            fallos += 1
+            continue
+        if ruta in principales:
+            partida = True
+        else:
+            copias += 1
+    return partida, copias, fallos
+
+
+def menu_borrar(app):
+    """Cargar partida, Borrar una partida guardada: la lista de las ranuras con algo, y en cada una, la confirmación."""
+    def preguntar(r, nombre):
+        def f():
+            def si():
+                app.cerrar(conf)
+                partida, copias, fallos = borrar_ranura(r)
+                if fallos:
+                    app.son("error")
+                    app.decir(tr("No se ha podido borrar todo: {n} archivos siguen en la carpeta de partidas. Puede que otro programa los tenga abiertos.").format(n=fallos), True)
+                else:
+                    app.son("menu_atras")
+                    texto = (tr("Partida borrada, con su copia anterior.") if copias == 1 and partida else
+                             tr("Partida borrada, con {n} copias.").format(n=copias) if copias and partida else
+                             tr("Copia anterior borrada.") if copias == 1 else tr("{n} archivos borrados.").format(n=copias) if copias else tr("Partida borrada."))
+                    p = getattr(app, "partida", None)
+                    if p is not None and getattr(p, "ranura", None) == r:
+                        texto += " " + tr("La partida que estás jugando sigue abierta: si la guardas, vuelve a esta ranura.")
+                    app.decir(texto, True)
+                if not any(archivos_de(x) for x in RANURAS):
+                    app.cerrar(m)
+                elif m in app.pila:
+                    m.refrescar(False)
+            conf = Menu(app, tr("¿Borrar para siempre {t}? No se puede deshacer.").format(t=nombre), [
+                Opcion(tr("No, dejarla como está"), lambda: app.cerrar(conf), ayuda=tr("No se borra nada.")),
+                Opcion(tr("Sí, borrarla para siempre"), si, ayuda=tr("Se borran la partida de esta ranura, su copia anterior y lo que se apartó por dañado. No se puede deshacer."))])
+            app.abrir(conf)
+        return f
+
+    def ops():
+        lista = [Opcion(texto_ranura(r), preguntar(r, texto_ranura(r)), ayuda=tr("Intro pregunta si la borras. La primera respuesta es no: para borrarla hay que bajar a sí."))
+                 for r in RANURAS if estado_ranura(r)[0] != VACIA]
+        lista += [Opcion(texto_ranura(r, anterior=True), preguntar(r, texto_ranura(r, anterior=True)),
+                         ayuda=tr("En esta ranura solo queda su copia anterior. Intro pregunta si la borras."))
+                  for r in RANURAS if estado_ranura(r)[0] == VACIA and archivos_de(r)]
+        return lista or [Opcion(tr("No hay ninguna partida guardada"), ayuda=tr("No queda nada que borrar."))]
+    m = Menu(app, tr("Borrar una partida guardada. Elige cuál"), ops)
+    app.abrir(m)
 
 
 # Lo que pasa de una partida a la siguiente al empezar de nuevo conservando lo ganado.
