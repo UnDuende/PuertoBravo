@@ -480,12 +480,18 @@ def muelle(p, l):
         app.son("error")
         app.decir(f"{l.nombre}. " + p.aviso_sin_conexion(dest.mapa), True)
         return
+    cerrada = p.sis.mundo_abierto.cerrada(dest.mapa)            # el mundo que se abre poco a poco: sigues a bordo
+    if cerrada:
+        app.son("error")
+        app.decir(f"{l.nombre}. " + cerrada, True)
+        return
     if abs(v.vel) > 3:
         app.decir(tr("Reduce la velocidad para atracar."), True)
         return
 
     def atracar():
         app.cerrar(m)
+        p.sis.mundo_abierto.llegar(dest.mapa)                    # has llegado en barco: queda abierta aunque bajes a tierra
         extra = p.sis.alquileres.al_atracar(v, dest)              # la moto de agua alquilada queda amarrada aquí hasta medianoche
         if j.barco_actual:
             from . import astillero
