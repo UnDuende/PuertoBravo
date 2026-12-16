@@ -3802,6 +3802,12 @@
 "0, el mismo día.": [
 "editor/esquema_policia_equipo.py"
 ],
+"0, no cuentan.": [
+"editor/esquema_policia_equipo.py"
+],
+"0, para siempre.": [
+"editor/esquema_social_foro.py"
+],
 "0, sin chaleco.": [
 "editor/esquema_policia_equipo.py"
 ],
@@ -6126,6 +6132,9 @@
 ],
 "Acaba ya el suceso en marcha y se anuncia cómo ha ido. Los programados siguen.": [
 "panel_servidor/ventana.py"
+],
+"Acabada la operación: que lo devuelvas": [
+"editor/esquema_policia_equipo.py"
 ],
 "Acaban": [
 "editor/esquema_vuelo.py"
@@ -8551,6 +8560,9 @@
 "Al bajarte": [
 "editor/esquema_carretera.py"
 ],
+"Al bajarte de él, acabada la operación.": [
+"editor/esquema_policia_equipo.py"
+],
 "Al cabo de un rato se os cae la chaqueta. Ninguno hace ademán de recogerla. Así, hombro contra hombro, ya habéis entrado en calor.": [
 "data/datos/relatos_privados.json"
 ],
@@ -8806,6 +8818,9 @@
 ],
 "Al denegarlo": [
 "editor/esquema_constructor.py"
+],
+"Al desarmar a alguien, de servicio": [
+"editor/esquema_policia_equipo.py"
 ],
 "Al descansar": [
 "editor/esquema_carretera.py"
@@ -9096,6 +9111,9 @@
 "Al entrar, dejas a {perro} fuera. Ha perdido tu rastro.": [
 "juego/persecucion.py",
 "data/datos/vida.json"
+],
+"Al entregar las pruebas en la comisaría": [
+"editor/esquema_policia_equipo.py"
 ],
 "Al entregar un lote": [
 "editor/esquema_golpes_oficios.py"
@@ -19095,6 +19113,12 @@
 "Búsqueda que te cae cuando tus aliados se defienden de la policía, por ciento": [
 "editor/esquema_foro_183c.py"
 ],
+"Búsqueda que te cae por la denuncia": [
+"editor/esquema_social_foro.py"
+],
+"Búsqueda que te cae si muere": [
+"editor/esquema_social_foro.py"
+],
 "Búsqueda si avisan los vecinos": [
 "editor/esquema_evolucion.py"
 ],
@@ -23785,6 +23809,10 @@
 "juego/agente.py",
 "data/datos/vida.json"
 ],
+"Central: operación cerrada. Deja el coche patrulla en cualquier comisaría cuando vuelvas.": [
+"juego/policia_equipo.py",
+"data/datos/vida.json"
+],
 "Central: otra unidad se ha hecho cargo. Vuelva a la ronda.": [
 "juego/agente.py",
 "data/datos/vida.json"
@@ -23826,6 +23854,10 @@
 ],
 "Central: sospechoso abatido. Tendrá que hacer el informe.": [
 "juego/agente.py",
+"data/datos/vida.json"
+],
+"Central: una grúa de la unidad ha recogido el coche patrulla que te prestaron.": [
+"juego/policia_equipo.py",
 "data/datos/vida.json"
 ],
 "Central: una unidad va para allá a por {nombres}. Unos {segundos} segundos.": [
@@ -29180,6 +29212,9 @@
 "Con la ayuda, el juego dice cada giro de quien huye.": [
 "editor/esquema.py"
 ],
+"Con la bolsa llena, lo demás se queda en el suelo.": [
+"editor/esquema_policia_equipo.py"
+],
 "Con la campana, {animal} se quita de en medio.": [
 "data/datos/ferrocarril.json"
 ],
@@ -31042,6 +31077,9 @@
 ],
 "Con sí, que es lo de serie, al acabar de restaurar un coche en tu taller puedes dejárselo al encargado de tu concesionario, si tiene al menos un empleado: cada medianoche intenta venderlo a precio de lista, más veces cuantos más empleados tenga, y se queda una comisión; el dinero llega como cobras tus negocios. En la exposición puedes quitárselo para venderlo tú, que regateando bien da más. Con no, los coches restaurados que lleves a tu concesionario los vendes siempre tú, atendiendo la exposición.": [
 "juego/taller_restaurar.py"
+],
+"Con sí, que es lo de serie, al empezar en la comisaría una redada o la detención de un cabecilla, si vas a pie, la unidad te deja un coche patrulla aparcado en la puerta, con su sirena, para ir y volver sin usar tu coche. Al acabar la operación, déjalo en cualquier comisaría: al bajarte junto a una, se queda allí; si no, a medianoche se lo lleva una grúa. Para infiltrarte vas de paisano, sin coche. Con no, vas por tus medios, como antes. Solo jugando en solitario.": [
+"juego/patrulla_operacion.py"
 ],
 "Con sí, que es lo de serie, al empezar una partida el reloj del juego se pone en la hora de tu ordenador, y al cargar una el reloj avanza hasta ella, pasando esas horas como al esperar, y el día avanza los días que han pasado de verdad desde que guardaste, ni uno más; se dice cuánto ha avanzado. Nunca va hacia atrás: si el reloj del juego iba por delante del ordenador, por haber dormido o esperado, se queda donde estaba y se pone en hora cuando pase ese tiempo sin que juegues. Mientras juegas no se ata: dormir, la cárcel o el hospital pasan horas de golpe, y en los menús el juego se para. La fecha no cambia: el año del juego es el suyo. Con no, el reloj sigue donde lo dejaste. En un servidor en línea manda su reloj.": [
 "juego/tiempo_real.py"
@@ -35580,6 +35618,10 @@
 "Cuentas una anécdota: el día que un pulpo se coló en la sala de los barcos durante una inundación": [
 "data/datos/evolucion.json"
 ],
+"Cuentas {euros} y los precintas en un sobre de pruebas. Llevas {n} para entregar en la comisaría.": [
+"juego/policia_equipo.py",
+"data/datos/vida.json"
+],
 "Cuentas {n}: elige ficha.": [
 "juego/ocio_mesa.py"
 ],
@@ -36027,6 +36069,9 @@
 ],
 "Cuándo empieza": [
 "editor/esquema_familia_peligro.py"
+],
+"Cuándo es cosa tuya": [
+"editor/esquema_social_foro.py"
 ],
 "Cuándo lo dice": [
 "editor/esquema_marli.py"
@@ -38985,6 +39030,7 @@
 "editor/esquema_relaciones.py",
 "editor/esquema_social_foro.py",
 "editor/esquema_social_foro.py",
+"editor/esquema_social_foro.py",
 "editor/esquema_vida_185.py",
 "editor/esquema_vida_185.py",
 "editor/esquema_vida_185.py",
@@ -39235,6 +39281,9 @@
 "editor/esquema_foro_banda.py",
 "editor/esquema_foro_banda.py"
 ],
+"De agente, lo que sueltan los caídos": [
+"juego/policia_pruebas.py"
+],
 "De agente, los apercibimientos caducan": [
 "juego/menus_opciones.py"
 ],
@@ -39261,6 +39310,9 @@
 ],
 "De agente, tu taquilla: uniforme y dotación": [
 "juego/agente_servicio.py"
+],
+"De agente, un coche patrulla para las operaciones": [
+"juego/patrulla_operacion.py"
 ],
 "De ahí se sale peor o mejor. Tú sabrás.": [
 "juego/respuestas_datos2.py"
@@ -41339,6 +41391,10 @@
 "Dejas el caso sin explicarle nada": [
 "data/datos/evolucion.json"
 ],
+"Dejas el coche patrulla de la unidad en la comisaría. Un agente se queda con las llaves.": [
+"juego/policia_equipo.py",
+"data/datos/vida.json"
+],
 "Dejas el desvío a {nombre}.": [
 "juego/destinos.py"
 ],
@@ -41961,6 +42017,9 @@
 ],
 "Dentro, los sonidos van por orden alfabético de su nombre. Una letra salta al siguiente que empieza por ella.": [
 "juego/menus_ajustes.py"
+],
+"Denuncia el {a} por ciento": [
+"editor/esquema_social_foro.py"
 ],
 "Denuncia en comisaría": [
 "juego/catalogo_sonidos.py"
@@ -47028,6 +47087,9 @@
 "Días que te sigue": [
 "editor/esquema_vida_cotidiana.py"
 ],
+"Días que te tiene miedo": [
+"editor/esquema_social_foro.py"
+],
 "Días que tiemblan las manos": [
 "editor/esquema_mente_vida.py"
 ],
@@ -48499,6 +48561,10 @@
 "El agente del control quiere ver también la caja. Debajo de la carga aparece lo escondido: te lo requisan.": [
 "juego/contrabando_pesado.py",
 "data/datos/carreteras.json"
+],
+"El agente del depósito firma el recibo de {n}. Tienes {euros} de gratificación por la buena labor.": [
+"juego/policia_equipo.py",
+"data/datos/vida.json"
 ],
 "El agente dobla los billetes dentro de los papeles y te hace un gesto: sigue.": [
 "juego/contrabando_pesado.py",
@@ -50135,6 +50201,10 @@
 "El coche de {cliente}": [
 "juego/taller_red.py"
 ],
+"El coche de {n} revienta con {el} dentro. No ha tenido ninguna oportunidad.": [
+"juego/agresion_social.py",
+"data/datos/social_foro.json"
+],
 "El coche del comisario": [
 "data/datos/misiones.json"
 ],
@@ -50171,6 +50241,12 @@
 ],
 "El coche no arranca y estoy en {lugar}. ¿Puedes venir?": [
 "juego/mecanico_mas.py"
+],
+"El coche patrulla de la unidad": [
+"juego/patrulla_operacion.py"
+],
+"El coche patrulla de las operaciones": [
+"editor/esquema_policia_equipo.py"
 ],
 "El coche que piden": [
 "editor/esquema_imperio.py"
@@ -58829,6 +58905,18 @@
 "En el coche, Fergus no pregunta qué te ha dicho Pell. Confía en ti, porque un Kinnane da su palabra una vez y no la mira más.": [
 "data/mods/new_calder.json"
 ],
+"En el coche: la cita, que te lleve al sitio": [
+"editor/esquema_social_foro.py"
+],
+"En el coche: la noche, en una casa o un hotel": [
+"editor/esquema_social_foro.py"
+],
+"En el coche: un baile o un masaje, cuando bajéis": [
+"editor/esquema_social_foro.py"
+],
+"En el coche: un plan o la boda, cuando bajéis": [
+"editor/esquema_social_foro.py"
+],
 "En el comedor, el ruido de las bandejas y las cucharas. Hoy hay arroz con algo que dicen que es pollo.": [
 "juego/justicia.py",
 "data/datos/justicia.json"
@@ -61294,6 +61382,9 @@
 ],
 "En su contrato fijo cobras un {pct} por ciento más de nómina y asciendes antes.": [
 "juego/universidad.py"
+],
+"En su ficha y al pedirle algo: te tiene miedo": [
+"editor/esquema_social_foro.py"
 ],
 "En su madriguera": [
 "juego/contratos.py",
@@ -63818,6 +63909,9 @@
 "Entregar ese vehículo en un lugar": [
 "editor/esquema.py"
 ],
+"Entregar las pruebas que llevas: {n}": [
+"juego/policia_pruebas.py"
+],
 "Entregar lo que llevas para {f}": [
 "juego/sitios_abandonados.py"
 ],
@@ -63905,6 +63999,10 @@
 "Entregas {cosas}.": [
 "juego/sitios_abandonados.py",
 "data/datos/golpes_oficios.json"
+],
+"Entregas {n} en el depósito de pruebas de la comisaría. Te lo agradecen con {euros} de gratificación.": [
+"juego/policia_equipo.py",
+"data/datos/vida.json"
 ],
 "Entregas {n} {articulo} a {a} por la lonja. Te pagarán {euros} euros.": [
 "juego/social_red.py",
@@ -67365,6 +67463,9 @@
 ],
 "Estando allí: pasan unas horas y vendes entre la gente. Una vez por fiesta y día.": [
 "juego/menus_mundo_cuenta.py"
+],
+"Estando de servicio, en una operación contra una banda o en un encargo especial de la reserva, lo que sueltan los enemigos caídos y el arma que le quitas a quien te ataca al desarmarle no son para ti ni cuentan como robados: van a una bolsa de pruebas. La munición de un arma que ya llevas sigue siendo munición. En cualquier comisaría las entregas en el depósito: te dan una gratificación por cada una, y cada pocas cuentan para ascender. Con son pruebas, que es lo de serie, las armas, el dinero y los objetos de valor; con solo las armas, el dinero y los objetos te los quedas como antes; con te lo quedas, todo es como antes. Las cifras se cambian en el editor de mods. Solo jugando en solitario.": [
+"juego/policia_pruebas.py"
 ],
 "Estanque del Parque de la Alameda": [
 "data/datos/ciudad.json",
@@ -74443,11 +74544,20 @@
 "Gratificación o descuento por cómo ha ido el vuelo, por ciento": [
 "editor/esquema_vuelo.py"
 ],
+"Gratificación por cada arma entregada, en euros": [
+"editor/esquema_policia_equipo.py"
+],
+"Gratificación por cada objeto entregado, en euros": [
+"editor/esquema_policia_equipo.py"
+],
 "Gratificación por denunciar un soborno": [
 "editor/esquema_foro_banda.py"
 ],
 "Gratificación por denunciarle": [
 "editor/esquema_foro_banda.py"
+],
+"Gratificación por el dinero entregado, por ciento de lo que es": [
+"editor/esquema_policia_equipo.py"
 ],
 "Gratis y cargada. Lo que no tenías te lo prestan para el turno y se devuelve al acabarlo; si ya tenías uno tuyo, te lo recargan y sigue siendo tuyo. Con la pistola aturdidora o el espray, a un sospechoso aturdido le cuesta poco rendirse.": [
 "juego/agente_servicio.py"
@@ -75009,6 +75119,9 @@
 "Guardas": [
 "juego/mochila.py"
 ],
+"Guardas dinero como prueba": [
+"editor/esquema_policia_equipo.py"
+],
 "Guardas el mapa. La próxima vez te toca enseñar un rincón de tu barrio.": [
 "data/datos/escenas_privadas.json"
 ],
@@ -75031,11 +75144,21 @@
 "Guardas todas tus fotos en un pendrive en casa. ¿Lo cambias?": [
 "data/datos/evolucion.json"
 ],
+"Guardas un arma como prueba": [
+"editor/esquema_policia_equipo.py"
+],
+"Guardas un objeto como prueba": [
+"editor/esquema_policia_equipo.py"
+],
 "Guardas {_cuantos} en la nevera: {cad_txt}.": [
 "juego/compra.py"
 ],
 "Guardas {_cuantos}: lo fresco a la nevera y lo demás a la despensa. ": [
 "juego/menus_cocina.py"
+],
+"Guardas {arma} en una bolsa de pruebas, con su etiqueta. Llevas {n} para entregar en la comisaría.": [
+"juego/policia_equipo.py",
+"data/datos/vida.json"
 ],
 "Guardas {herramienta} en tu caja.": [
 "juego/mecanico_mas.py",
@@ -81035,6 +81158,9 @@
 "Humo, una lámpara baja y gente que no pregunta de dónde sale el dinero.": [
 "data/datos/ocio.json"
 ],
+"Huye en su coche": [
+"editor/esquema_social_foro.py"
+],
 "Huyen al verte": [
 "editor/esquema_limpieza.py"
 ],
@@ -85945,6 +86071,9 @@
 ],
 "La bolsa de empleo para tus negocios: {n} dados de alta": [
 "juego/plantilla_oficina.py"
+],
+"La bolsa de pruebas, llena": [
+"editor/esquema_policia_equipo.py"
 ],
 "La bolsa del rescate": [
 "juego/catalogo_sonidos.py"
@@ -91608,6 +91737,10 @@
 "La unidad que recoge a los esposados": [
 "editor/esquema_policia_equipo.py"
 ],
+"La unidad te deja un coche patrulla para la operación: {situar}. Sube con F; la P enciende la sirena.": [
+"juego/policia_equipo.py",
+"data/datos/vida.json"
+],
 "La universidad": [
 "juego/menus_opciones.py"
 ],
@@ -93101,6 +93234,10 @@
 "Las llamas salen por las ventanas de la Naviera y se reflejan en el río. Brígida lo mira desde el puente, con las once chapas en la mano.": [
 "data/mods/rocaviva.json"
 ],
+"Las llamas se tragan el coche con {n} dentro. Nadie sale.": [
+"juego/agresion_social.py",
+"data/datos/social_foro.json"
+],
 "Las llaves de los calabozos": [
 "juego/detenidos.py"
 ],
@@ -94134,6 +94271,9 @@
 ],
 "Le arrancas el examen y lo lees en voz alta para escarmiento": [
 "data/datos/evolucion.json"
+],
+"Le atacaste. Mientras te tenga miedo, no se puede hacer nada con esta persona: ni hablar, ni quedar, ni pedirle que te lleve.": [
+"juego/agresion_social.py"
 ],
 "Le atienden en la estación": [
 "editor/esquema_tren.py"
@@ -99844,6 +99984,9 @@
 "editor/esquema_talleres.py",
 "editor/esquema_vehiculos_calle.py"
 ],
+"Lo dejas en una comisaría": [
+"editor/esquema_policia_equipo.py"
+],
 "Lo dejas enchufado en {casa}. Carga solo mientras estás fuera; para usarlo, vuelve a por él.": [
 "juego/portatil.py"
 ],
@@ -103096,6 +103239,7 @@
 "editor/esquema_marli.py",
 "editor/esquema_relaciones.py",
 "editor/esquema_relaciones.py",
+"editor/esquema_social_foro.py",
 "editor/esquema_suenos_noche.py"
 ],
 "Lo que pasa a hacer si andaba en mal camino": [
@@ -104410,6 +104554,9 @@
 "Lo que sobra se vende en la calle.": [
 "editor/esquema_tactica.py"
 ],
+"Lo que soltaron los caídos y lo que quitaste al desarmar, estando de servicio: lo dejas en el depósito de pruebas. Te dan {a} por cada arma y {o} por cada objeto, y el {d} por ciento del dinero; cada {c} pruebas entregadas cuentan para ascender.": [
+"juego/policia_pruebas.py"
+],
 "Lo que sube al defenderlo": [
 "editor/esquema.py"
 ],
@@ -104614,6 +104761,9 @@
 ],
 "Lo que suben los enemigos, como mucho": [
 "editor/esquema_foro_banda.py"
+],
+"Lo que sueltan los caídos, como pruebas": [
+"editor/esquema_policia_equipo.py"
 ],
 "Lo que sueltan los enemigos al caer suena en bucle desde donde está, con un sonido para cada tipo: el dinero y los objetos de valor, las armas y la munición. Con todo, que es lo de serie, suena todo; con solo el dinero o solo las armas, lo demás calla; con no suena, el botín no suena, aunque sigue en el radar. Se recoge al pasar por encima o con Intro, según la opción de recoger al pasar. Al cambiarlo se oye una muestra.": [
 "juego/menus_opciones.py"
@@ -105635,6 +105785,10 @@
 "Lo vuestro se ha acabado, y {casa} es de {n}: eres tú quien se va. Recoges tus cosas en un par de cajas.": [
 "juego/mudanza.py",
 "data/datos/mudanza.json"
+],
+"Lo vuestro se ha acabado: {n} te tiene miedo y no quiere volver a verte.": [
+"juego/agresion_social.py",
+"data/datos/social_foro.json"
 ],
 "Lo vuestro todavía no está para pedirle algo así.": [
 "juego/pareja_banda.py",
@@ -111758,6 +111912,10 @@
 "Metes {n} euros en la caja. Ahora hay {k}: de ahí sale primero la paga de los tuyos.": [
 "juego/banda_propia.py"
 ],
+"Metes {objeto} en una bolsa de pruebas. Llevas {n} para entregar en la comisaría.": [
+"juego/policia_equipo.py",
+"data/datos/vida.json"
+],
 "Metros": [
 "editor/esquema_ocio.py"
 ],
@@ -112496,6 +112654,9 @@
 "Metros de más para alcanzar un coche a golpes": [
 "editor/esquema_caos.py"
 ],
+"Metros de su coche a los que se cuenta que estáis juntos": [
+"editor/esquema_social_foro.py"
+],
 "Metros de ti a los que tiene que estar quien se resiste para que te ayude": [
 "editor/esquema_policia_equipo.py"
 ],
@@ -112510,6 +112671,9 @@
 ],
 "Metros de un surco": [
 "editor/esquema_trabajos_mundo.py"
+],
+"Metros de una comisaría a los que se deja el coche patrulla": [
+"editor/esquema_policia_equipo.py"
 ],
 "Metros de vuelo por cada metro por segundo del coche": [
 "editor/esquema_vehiculos_calle.py"
@@ -112662,6 +112826,9 @@
 ],
 "Metros entre el sitio y su puerta de servicio": [
 "editor/esquema_golpes_oficios.py"
+],
+"Metros entre tu vehículo y el suyo para que el golpe sea una embestida tuya": [
+"editor/esquema_social_foro.py"
 ],
 "Metros hasta donde se mira en los cuatro lados": [
 "editor/esquema_accesibilidad.py"
@@ -115423,6 +115590,9 @@
 ],
 "Muere alguien muy querido en el barrio y media ciudad pasa por tu velatorio.": [
 "data/datos/evolucion.json"
+],
+"Muere en su coche": [
+"editor/esquema_social_foro.py"
 ],
 "Muerte permanente": [
 "juego/menus_opciones.py"
@@ -121100,6 +121270,9 @@
 "No se irá contento.": [
 "juego/dependiente.py"
 ],
+"No se le va a pasar.": [
+"juego/agresion_social.py"
+],
 "No se lo dejas": [
 "editor/esquema_social_foro.py"
 ],
@@ -121441,6 +121614,10 @@
 "No te caben más ideas en la cabeza: quita una antes.": [
 "juego/mente.py"
 ],
+"No te caben más pruebas encima: entrega las que llevas en la comisaría.": [
+"juego/policia_equipo.py",
+"data/datos/vida.json"
+],
 "No te caben {n} cajas más en el almacén: vende antes, o baja algunas al sótano de una discoteca tuya.": [
 "juego/imperio.py"
 ],
@@ -121480,6 +121657,9 @@
 "No te dejo caer: el agua está ahí mismo. Si de verdad quieres tirarte, empuja hacia ella {n} veces seguidas.": [
 "juego/orientacion.py",
 "data/datos/accesibilidad.json"
+],
+"No te denuncia": [
+"editor/esquema_social_foro.py"
 ],
 "No te detienen": [
 "data/datos/trucos.json"
@@ -130310,6 +130490,10 @@
 "Permitir trucos": [
 "juego/menus_trucos.py"
 ],
+"Pero estás de servicio: no es para ti, va a una bolsa de pruebas para entregarla en la comisaría.": [
+"juego/policia_equipo.py",
+"data/datos/vida.json"
+],
 "Pero las cuentas no cuadran del todo: alguien de Hacienda empieza a hacer preguntas.": [
 "juego/imperio.py"
 ],
@@ -137007,6 +137191,9 @@
 "Probabilidad de que te den el alto": [
 "editor/esquema_evolucion.py"
 ],
+"Probabilidad de que te denuncie si sobrevive, por ciento": [
+"editor/esquema_social_foro.py"
+],
 "Probabilidad de que te descubran": [
 "editor/esquema_foro_banda.py"
 ],
@@ -138186,6 +138373,9 @@
 "Pruebas del crimen": [
 "juego/menus_opciones.py"
 ],
+"Pruebas entregadas que cuentan como un aviso para ascender": [
+"editor/esquema_policia_equipo.py"
+],
 "Pruebas para cada portada": [
 "editor/esquema_vida_civica.py"
 ],
@@ -138197,6 +138387,9 @@
 ],
 "Pruebas para una condena a medias": [
 "editor/esquema_marli.py"
+],
+"Pruebas que caben en la bolsa": [
+"editor/esquema_policia_equipo.py"
 ],
 "Pruebas que has dejado": [
 "juego/menus_crimen.py"
@@ -139965,6 +140158,10 @@
 "Queda en la exposición a cargo del encargado. Cada medianoche intenta venderlo, más veces cuantos más empleados tenga, a un comprador que pueda pagar el precio de lista, y se queda un {pct} por ciento de comisión: en persona, regateando bien, se gana más. El dinero llega como cobras tus negocios. Desde la exposición puedes quitárselo para venderlo tú.": [
 "juego/taller_restaurar.py"
 ],
+"Queda en tu expediente: cuenta para ascender.": [
+"juego/policia_equipo.py",
+"data/datos/vida.json"
+],
 "Queda firmado y ya os podéis casar.": [
 "juego/menus_contrato.py"
 ],
@@ -140482,6 +140679,9 @@
 ],
 "Quien te la tiene jurada te reconoce en la calle": [
 "editor/esquema_caos.py"
+],
+"Quien te lleva en su coche o pasa a buscarte va dentro de él. Si se lo atacas tú, a tiros, con granadas o embistiéndolo: con todas sus consecuencias, que es lo de serie, si el coche revienta con esa persona dentro, muere de verdad: deja tu vida social, se acaba lo vuestro (y la convivencia, si vivíais juntos) y la policía lo trata como un homicidio, con sus testigos. Si sobrevive, se acaba la relación, te tiene miedo, ya no te lleva ni vuelve a recogerte, y a menudo te denuncia. Con sin muertes, siempre sale con vida, aunque sea con heridas, y lo demás es igual. Con no pasa nada, sigue como si nada, como antes. Vale igual si es un hombre o una mujer. En un servidor en línea no hay vida social.": [
+"juego/agresion_social.py"
 ],
 "Quien te lo pedía": [
 "juego/banda_viva.py",
@@ -142961,6 +143161,10 @@
 "Recoges y te vas del concurso.": [
 "juego/torneos.py"
 ],
+"Recoges {arma} con guantes y la precintas como prueba. Llevas {n} para la comisaría.": [
+"juego/policia_equipo.py",
+"data/datos/vida.json"
+],
 "Recoges {nombre}, {kilos}.": [
 "juego/limpieza.py",
 "data/datos/limpieza.json"
@@ -143810,6 +144014,9 @@
 ],
 "Relación que baja si se ofende": [
 "editor/esquema_mejoras.py"
+],
+"Relación que baja si sobrevive": [
+"editor/esquema_social_foro.py"
 ],
 "Relación que baja si te detienen delante": [
 "editor/esquema_relaciones.py"
@@ -147220,6 +147427,9 @@
 "Sale mal y os vais con las manos vacías.": [
 "juego/menus_vida_prot.py"
 ],
+"Sale malherido o malherida del coche y huye a pie": [
+"editor/esquema_social_foro.py"
+],
 "Sale mañana en portada, con su efecto en la ciudad.": [
 "juego/menus_mundo_cuenta.py"
 ],
@@ -148842,6 +149052,9 @@
 "Se acaba lo que tenías en marcha y la investigación se enfría.": [
 "juego/menus_alcaldia.py"
 ],
+"Se acaba lo vuestro": [
+"editor/esquema_social_foro.py"
+],
 "Se acaba tu carril: te incorporas a {carril}.": [
 "juego/carretera_viaje.py"
 ],
@@ -149982,6 +150195,9 @@
 ],
 "Se le pasa": [
 "editor/esquema_defensa.py"
+],
+"Se le pasa a los {d} días.": [
+"juego/agresion_social.py"
 ],
 "Se le pasa con reposo y vigilancia. Al día siguiente te da las gracias y el encargado te paga el pase extra.": [
 "data/datos/evolucion.json"
@@ -152064,6 +152280,9 @@
 "Segundos desde que entras en la cabina hasta la hora de salida": [
 "editor/esquema_tren.py"
 ],
+"Segundos desde tu último ataque en que un golpe a su coche es cosa tuya": [
+"editor/esquema_social_foro.py"
+],
 "Segundos detrás de él con la sirena para que pare": [
 "editor/esquema.py"
 ],
@@ -153725,6 +153944,9 @@
 "Si alguien lo ha pedido y está en buen estado, se queda en la nave hasta que embarques la carga.": [
 "juego/menus_imperio.py"
 ],
+"Si alguien lo ve; como un homicidio.": [
+"editor/esquema_social_foro.py"
+],
 "Si alguien no responde y no respira con normalidad, se llama al 112 y se empieza la reanimación: las manos entrelazadas en el centro del pecho, los brazos rectos, y compresiones fuertes y rápidas, unas cien por minuto.": [
 "data/datos/estadio_universidad.json"
 ],
@@ -153763,6 +153985,13 @@
 ],
 "Si atacas a alguien de la calle o cobras a los puestos pequeños (más que contratos voluntarios), el código se rompe: los tuyos pierden confianza, tus barrios te quieren menos, pierdes fama y durante unos días el barrio deja de protegerte.": [
 "data/datos/estilos.json"
+],
+"Si atacas a alguien de tu vida social": [
+"juego/agresion_social.py"
+],
+"Si atacas a alguien de tu vida social: números y frases": [
+"editor/esquema_social_foro.py",
+"editor/esquema_social_foro.py"
 ],
 "Si aún no puede repetirla": [
 "editor/esquema_marli.py"
@@ -153835,6 +154064,9 @@
 ],
 "Si creas el sonido tomar_ seguido de este identificador en la carpeta de sonidos, sonará al tomarla.": [
 "editor/esquema.py"
+],
+"Si cuentan para ascender": [
+"editor/esquema_policia_equipo.py"
 ],
 "Si de verdad se ha acabado, se va sin comprar. Si sí que queda, es un error: búscalo en su sección.": [
 "juego/dependiente.py"
@@ -154447,6 +154679,9 @@
 "Si no lo acepta, probabilidad de que se ofenda": [
 "editor/esquema_mejoras.py"
 ],
+"Si no lo devuelves, se lo lleva una grúa": [
+"editor/esquema_policia_equipo.py"
+],
 "Si no lo pagas tú, se cobra solo con las facturas del periodo.": [
 "juego/menus_honrado.py"
 ],
@@ -155025,6 +155260,9 @@
 ],
 "Si vas deprisa": [
 "editor/esquema_marli.py"
+],
+"Si vas en su coche, o a pie a esta distancia mientras te espera, su ficha de Vida social es como estar en persona.": [
+"editor/esquema_social_foro.py"
 ],
 "Si vas lejos, mejor en autobús que conduciendo. Te ahorras el susto.": [
 "juego/respuestas_datos1.py"
@@ -162181,6 +162419,9 @@
 "Te dejan el coche en un taller": [
 "editor/esquema_talleres.py"
 ],
+"Te dejan el coche patrulla para la operación": [
+"editor/esquema_policia_equipo.py"
+],
 "Te dejan la salud al máximo. Pagas por cada punto que te falta; si no te falta ninguno, no pagas nada.": [
 "juego/menus_lugar.py"
 ],
@@ -162220,7 +162461,8 @@
 "Te denuncia": [
 "editor/esquema.py",
 "editor/esquema_crimen_memoria.py",
-"editor/esquema_relaciones.py"
+"editor/esquema_relaciones.py",
+"editor/esquema_social_foro.py"
 ],
 "Te denuncia a la policía": [
 "editor/esquema_inquilinos.py"
@@ -174570,6 +174812,9 @@
 ],
 "Un disparo cada vez que aprietas, y rápido. A medio camino entre la carabina y el fusil de asalto: diez balas que llegan lejos.": [
 "data/datos/armas.json"
+],
+"Un disparo o una granada tuya hace poco.": [
+"editor/esquema_social_foro.py"
 ],
 "Un disparo revienta una rueda": [
 "editor/esquema_vehiculos.py"
@@ -186942,6 +187187,7 @@
 "juego/menus_adultos.py",
 "juego/menus_adultos.py",
 "juego/menus_adultos.py",
+"juego/menus_adultos.py",
 "juego/menus_ajustes.py",
 "juego/menus_ajustes.py",
 "juego/menus_ajustes.py",
@@ -191366,6 +191612,7 @@
 "juego/ocio.py"
 ],
 "agresión": [
+"juego/agresion_social.py",
 "juego/caos.py",
 "juego/caos.py",
 "juego/combate.py",
@@ -197754,6 +198001,7 @@
 "juego/menus_opciones.py"
 ],
 "ella": [
+"juego/agresion_social.py",
 "juego/familia.py",
 "juego/menus_poder.py"
 ],
@@ -198750,7 +198998,8 @@
 "juego/agente.py",
 "juego/agente_servicio.py",
 "juego/misvehiculos.py",
-"juego/partida.py"
+"juego/partida.py",
+"juego/patrulla_operacion.py"
 ],
 "está bien": [
 "juego/menus_familia.py"
@@ -199767,6 +200016,7 @@
 "editor/esquema_evolucion.py"
 ],
 "homicidio": [
+"juego/agresion_social.py",
 "juego/caos.py",
 "juego/combate.py"
 ],
@@ -205217,6 +205467,9 @@
 "no para en rojo en ningún modo": [
 "juego/piloto_vehiculos.py"
 ],
+"no pasa nada, como antes": [
+"juego/agresion_social.py"
+],
 "no preguntar": [
 "juego/novatos.py"
 ],
@@ -208355,6 +208608,9 @@
 "sin modelo": [
 "juego/ia.py"
 ],
+"sin muertes": [
+"juego/agresion_social.py"
+],
 "sin más datos": [
 "servidor/nucleo.py"
 ],
@@ -208581,6 +208837,9 @@
 "solo ladran": [
 "juego/mascotas_mas.py"
 ],
+"solo las armas son pruebas": [
+"juego/policia_pruebas.py"
+],
 "solo las armas y la munición": [
 "juego/menus_opciones.py"
 ],
@@ -208681,6 +208940,9 @@
 ],
 "soltar la pieza cogida; sin pieza, pulsado dos veces, rendirte": [
 "juego/ayuda.py"
+],
+"son pruebas para la comisaría": [
+"juego/policia_pruebas.py"
 ],
 "sonar que hace picar un {n} por ciento antes": [
 "juego/astillero.py"
@@ -209332,6 +209594,9 @@
 "juego/sistemas.py",
 "juego/sistemas.py"
 ],
+"te lo quedas, como antes": [
+"juego/policia_pruebas.py"
+],
 "te mato": [
 "juego/charla.py"
 ],
@@ -209597,6 +209862,9 @@
 ],
 "tiene que tener al menos dos letras": [
 "servidor/opciones.py"
+],
+"tiene todas sus consecuencias": [
+"juego/agresion_social.py"
 ],
 "tiene un chalet en la costa que figura a nombre de su chófer": [
 "juego/poder.py",
@@ -212494,6 +212762,9 @@
 "una propiedad": [
 "juego/enlinea.py",
 "data/datos/clasificaciones.json"
+],
+"una prueba": [
+"juego/policia_pruebas.py"
 ],
 "una prueba corta por la calle": [
 "juego/menus_taller.py"
@@ -219974,6 +220245,10 @@
 "{n} grita tu nombre desde la mesa.": [
 "data/datos/ocio_mesa.json"
 ],
+"{n} grita, pisa el acelerador y se aleja de ti a toda velocidad.": [
+"juego/agresion_social.py",
+"data/datos/social_foro.json"
+],
 "{n} grita: «¡Toma!».": [
 "data/datos/ocio_mesa.json"
 ],
@@ -220039,6 +220314,10 @@
 ],
 "{n} ha hecho unos trabajillos: {euros} a la caja.": [
 "juego/banda_tareas.py"
+],
+"{n} ha ido a la policía a denunciarte. Te buscan por la agresión.": [
+"juego/agresion_social.py",
+"data/datos/social_foro.json"
 ],
 "{n} ha ido a por {banda} y ha salido mal: vuelve herido.": [
 "juego/banda_tareas.py"
@@ -220712,6 +220991,10 @@
 "juego/poder.py",
 "data/datos/poder.json"
 ],
+"{n} no se atreve a denunciarte, pero no quiere saber nada más de ti.": [
+"juego/agresion_social.py",
+"data/datos/social_foro.json"
+],
 "{n} no se calla: «¿Has visto eso? ¿Lo has visto?».": [
 "data/datos/ocio_mesa.json"
 ],
@@ -221022,6 +221305,9 @@
 "juego/compra.py",
 "data/datos/vida.json"
 ],
+"{n} pruebas": [
+"juego/policia_pruebas.py"
+],
 "{n} publicaciones al día": [
 "editor/esquema_vida_185.py"
 ],
@@ -221211,6 +221497,10 @@
 "juego/poder.py",
 "data/datos/poder.json"
 ],
+"{n} sale del coche como puede, malherid{o}, y huye corriendo sin mirar atrás.": [
+"juego/agresion_social.py",
+"data/datos/social_foro.json"
+],
 "{n} sale tarareando y te da las gracias por la tarde.": [
 "juego/espectaculos.py",
 "data/datos/foro_183.json"
@@ -221252,6 +221542,10 @@
 "{n} se acurruca a tu lado y comenta lo que ve.": [
 "juego/vida_protagonista.py",
 "data/datos/vida_protagonista.json"
+],
+"{n} se agacha en el asiento, mete la marcha y huye calle abajo sin mirar atrás.": [
+"juego/agresion_social.py",
+"data/datos/social_foro.json"
 ],
 "{n} se agacha sobre el volante: «¡Están disparando! Vámonos de aquí ya.» Pisa el acelerador.": [
 "juego/foro_183c.py",
@@ -221731,6 +222025,10 @@
 "{n} se ríe sin ganas: «¿Yo? Qué cosas tienes. Estoy bien, de verdad.» Y cambia de tema.": [
 "juego/adicciones_pareja.py",
 "data/datos/relaciones.json"
+],
+"{n} se ríe sin soltar el volante: «¿Aquí, en el coche? Eso, cuando bajemos.»": [
+"juego/llevar_conocido.py",
+"data/datos/social_foro.json"
 ],
 "{n} se ríe tanto que casi tira el tablero: «¡Otra, otra!».": [
 "data/datos/ocio_mesa.json"
@@ -223009,6 +223307,10 @@
 "juego/convivencia.py",
 "data/datos/vida.json"
 ],
+"{n} te tiene miedo desde que le atacaste: no te coge el teléfono ni quiere verte.": [
+"juego/agresion_social.py",
+"data/datos/social_foro.json"
+],
 "{n} te tira la bandeja de un manotazo y espera a ver qué haces. Todo el patio se calla.": [
 "juego/justicia.py",
 "data/datos/justicia.json"
@@ -224253,6 +224555,10 @@
 "{n}: «Ese, ¿no? Vamos detrás».": [
 "juego/banda_chofer.py"
 ],
+"{n}: «Eso no se hace con el coche en marcha. Cuando bajemos.»": [
+"juego/llevar_conocido.py",
+"data/datos/social_foro.json"
+],
 "{n}: «Estoy cansad{pa} de despedirnos en la puerta. Múdate a {casa}, conmigo».": [
 "juego/mudanza.py",
 "data/datos/mudanza.json"
@@ -224373,6 +224679,10 @@
 "juego/llevar_conocido.py",
 "data/datos/social_foro.json"
 ],
+"{n}: «Ya vamos juntos. Dime a dónde quieres ir y te llevo; el plan, allí.»": [
+"juego/llevar_conocido.py",
+"data/datos/social_foro.json"
+],
 "{n}: «Ya vamos.» Echan a andar hacia ti.": [
 "juego/foro_183c.py",
 "data/datos/foro_183c.json"
@@ -224394,6 +224704,10 @@
 "data/datos/foro_183c.json"
 ],
 "{n}: «¿A dónde te llevo?»": [
+"juego/llevar_conocido.py",
+"data/datos/social_foro.json"
+],
+"{n}: «¿En el coche? Ni hablar. Dime a qué casa o a qué hotel vamos, y allí.»": [
 "juego/llevar_conocido.py",
 "data/datos/social_foro.json"
 ],
@@ -232329,8 +232643,14 @@
 "Ánimo que pierdes con el trabajo": [
 "editor/esquema_evolucion.py"
 ],
+"Ánimo que pierdes si muere": [
+"editor/esquema_social_foro.py"
+],
 "Ánimo que pierdes si se te escapa": [
 "editor/esquema_crimen_memoria.py"
+],
+"Ánimo que pierdes si sobrevive": [
+"editor/esquema_social_foro.py"
 ],
 "Ánimo que quita": [
 "editor/esquema_vida_cotidiana.py"
@@ -232799,6 +233119,7 @@
 "juego/actualizador.py"
 ],
 "él": [
+"juego/agresion_social.py",
 "juego/familia.py",
 "juego/menus_poder.py"
 ],
