@@ -37,12 +37,12 @@ LOTE = os.path.join(RAIZ, "traduccion", "en", "hechos", "lote_v187k_voces.json")
 # Cada personaje: (sexo, voz principal, la que se mezcla, cuánto pesa la segunda, por qué). El narrador, la del juego.
 REPARTO = {
     "es": {
-        "La señora Remedios": ("mujer", "Azucena", "Nerea", 0.5, "ganadera mayor: calmada, con autoridad tranquila; no la de Doña Remedios"),
+        "La señora Remedios": ("mujer", "Candela", "Rebeca", 0.5, "ganadera mayor: calmada, con autoridad tranquila; no la de Doña Remedios ni la de Marli"),
         "Fermín, el cartero": ("hombre", "Leonel", "Yael", 0.45, "cartero de pueblo: afable, con una sonrisa"),
         "Jara, la guarda del monte": ("mujer", "Rebeca", "Ximena", 0.4, "guarda del monte: asentada y cercana"),
     },
     "en": {
-        "La señora Remedios": ("mujer", "Bryony", "Delia", 0.5, "ganadera mayor: calmada; no la de Doña Remedios"),
+        "La señora Remedios": ("mujer", "Maeve", "Imogen", 0.5, "ganadera mayor: calmada; no la de Doña Remedios ni la de Marli"),
         "Fermín, el cartero": ("hombre", "Spencer", "Teddy", 0.35, "cartero de pueblo: paciente"),
         "Jara, la guarda del monte": ("mujer", "Imogen", "Lottie", 0.4, "guarda del monte: cercana"),
     },
