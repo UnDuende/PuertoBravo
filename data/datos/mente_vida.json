@@ -641,6 +641,18 @@
       "frases_policia_sangre": [
         "Un agente se fija en la mancha de sangre de tu ropa y se lleva la mano a la radio.",
         "«¡Eh, tú! ¿Eso es sangre?» Un policía te ha visto la ropa."
+      ],
+      "frases_sangre_propia": [
+        "Un agente se fija en la sangre de tu ropa. Le enseñas el golpe: «Es mía, me han atacado». Asiente: «Que te lo miren».",
+        "«¿Eso es sangre?», te pregunta un agente. Le explicas que es tuya, de una pelea en la que te pegaron, y te deja seguir."
+      ],
+      "frases_sangre_servicio": [
+        "Un agente se fija en la sangre de tu ropa. «De la detención», le dices. Asiente: «Pásate por la lavandería».",
+        "Otro agente ve la sangre de tu ropa y le cuentas el aviso. «Gajes del oficio», dice, y sigue a lo suyo."
+      ],
+      "frases_sangre_defensa": [
+        "Un agente se fija en la sangre de tu ropa. Le cuentas que te atacaron y te defendiste; lo apunta y te deja ir.",
+        "«¿Y esa sangre?» Explicas a un agente que alguien fue a por ti primero. Te mira un momento y asiente."
       ]
     }
   ],

@@ -223,6 +223,7 @@ POR_DEFECTO = {
     "persona_esquiva": "dificil",  # la persona que no se deja conquistar: dificil | muy_dificil | normal | no (1.8.5, foro 999 a 1001, esquiva.py)
     "joyas_puestas": "riesgo",     # las joyas que llevas puestas: riesgo | elegancia | adorno (1.8.5, foro 1012, joyas_puestas.py)
     "arsenal_banda": "municion",   # las armas de tu banda: municion | sin_municion | no (1.8.5, foro 1012, arsenal_banda.py)
+    "arsenal_recarga": "armero",   # los tuyos recargan del armero cuando se les acaba lo que llevan: armero | callado | no (arsenal_banda.py, foro)
     "avisos_taller_banda": True,   # en un servidor, decir al momento lo que saca el taller de la banda de jugadores (arsenal_red.py)
     "golpes_en_linea": "preguntar",      # cuando te proponen un golpe grande en línea: preguntar | aceptar | no (golpes_red.py)
     "taller_armas_modelos": "modelos",   # el taller de armas: modelos | antes (1.8.5, foro 1012, taller_modelos.py)
@@ -589,6 +590,7 @@ POR_DEFECTO = {
     "diario_personal": True,       # el diario que se escribe solo cada noche, en el móvil (mente.py)
     "gustos_cumples": True,        # los gustos de cada persona, los cumpleaños y la chispa o el frenazo al hablar (vida_sigue.py)
     "ropa_olor": "suave",          # la ropa que se mancha y se gasta, y el olor en el sigilo: no, suave o realista (vida_sigue.py)
+    "ropa_sangre": "explica",      # la sangre de la ropa ante la policía: explica (la tuya, de servicio o en defensa no cuenta) | siempre | nunca (foro)
     "envejecer": "despacio",       # cumplir años: no, despacio o normal (vida_sigue.py)
     "muerte_permanente": False,    # al morir, se lee el testamento y sigue tu heredero; si no hay, acaba la partida (vida_sigue.py)
     "muerte_permanente_relevo": "preguntar",   # con la muerte permanente, al morir: preguntar (quién sigue de los que pueden, partida nueva o fin) o seguir directamente con el heredero de serie (vida_sigue.py)
@@ -679,6 +681,8 @@ POR_DEFECTO = {
     "policia_camara": False,       # la cámara corporal y las denuncias (policia_equipo.py)
     "policia_denuncias": "normal", # con la cámara: cada cuánto te denuncian: pocas | normal | muchas
     "policia_ordenes": True,       # de agente, dar órdenes por la emisora a quien patrulla contigo (patrulla_ordenes.py)
+    "policia_companero_ayuda": "ayuda",  # quien patrulla contigo: ayuda (te defiende y ayuda a reducir) | defiende | no (patrulla_ordenes.py, foro)
+    "policia_arma_servicio": "reserva",  # el arma de servicio al entrar de servicio: reserva | cargador | no (policia_equipo.py, foro)
     "policia_conductor_marcha": True,  # de agente, el conductor multado o avisado se va con su coche (agente_servicio.py)
     "policia_academia": "normal",  # cómo se entra en la policía: directo | corta | normal | larga (academia_policia.py)
     "policia_dureza": "normal",    # lo dura que es la policía cuando te dispara: suave | normal | dura | implacable (policia_dureza.py)
@@ -767,6 +771,8 @@ OPCIONES = {
     "policia_rigor": ["normal", "estricto", "tolerante"],
     "policia_traslado": ["unidad", "tu"],
     "policia_companero": ["no", "al_azar", "companero", "companera"],
+    "policia_companero_ayuda": ["ayuda", "defiende", "no"],
+    "policia_arma_servicio": ["reserva", "cargador", "no"],
     "policia_denuncias": ["pocas", "normal", "muchas"],
     "policia_academia": ["directo", "corta", "normal", "larga"],
     "policia_dureza": ["suave", "normal", "dura", "implacable"],
@@ -859,6 +865,7 @@ OPCIONES = {
     "voces_interiores": ["clave", "siempre", "no"],
     "estres": ["suave", "fuerte", "no"],
     "ropa_olor": ["suave", "realista", "no"],
+    "ropa_sangre": ["explica", "siempre", "nunca"],
     "envejecer": ["despacio", "normal", "no"],
     "muerte_permanente_relevo": ["preguntar", "heredero"],
     "testigos": ["momento", "corren", "no"],
@@ -911,6 +918,7 @@ OPCIONES = {
     "social_por_ciudad": ["localidad", "todas"],
     "joyas_puestas": ["riesgo", "elegancia", "adorno"],
     "arsenal_banda": ["municion", "sin_municion", "no"],
+    "arsenal_recarga": ["armero", "callado", "no"],
     "golpes_en_linea": ["preguntar", "aceptar", "no"],
     "taller_armas_modelos": ["modelos", "antes"],
     "ascensos_espera": ["paciencia", "quejas", "se_van"],
