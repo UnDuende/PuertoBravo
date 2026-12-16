@@ -52,12 +52,23 @@ def vida_social(p, directo=None):
         def en_persona():
             return encuentros.cara_a_cara(p, pers)
 
-        def exige(f, mision=False):
-            """Lo que se hace cara a cara: si no estáis juntos, se dice dónde anda y qué se puede hacer por teléfono."""
+        def en_coche(que):
+            """Vas en su coche: lo que no se hace en un coche lo dice quien conduce (con `que`, la frase). True si lo ha dicho."""
+            if not encuentros.en_su_coche(p, pers):
+                return False
+            app.son("error")
+            app.decir(encuentros.coche_txt(p, pers, que), True)
+            return True
+
+        def exige(f, mision=False, coche=None):
+            """Lo que se hace cara a cara: si no estáis juntos, se dice dónde anda y qué se puede hacer por teléfono. Con
+            `coche`, además, no se hace yendo en su coche."""
             def g(*a):
                 if not en_persona():
                     app.son("error")
                     app.decir(encuentros.lejos_txt(p, pers), True)
+                    return None
+                if coche and en_coche(coche):
                     return None
                 if mision and p.mision:
                     app.son("error")
@@ -113,6 +124,8 @@ def vida_social(p, directo=None):
                 if estadio.es_plan(act) and p.est_cita_partido() is None:     # ir al fútbol: solo un día con partido en casa (estadio.py)
                     app.son("error")
                     app.decir(p.est_sin_partido_txt(), True)
+                    return
+                if en_coche("cita"):                             # ya vais juntos en su coche: que te lleve al sitio
                     return
                 if encuentros.en_persona_activo(p):              # cara a cara: se viene contigo y el plan pasa al llegar al sitio
                     if not en_persona():
@@ -240,6 +253,8 @@ def vida_social(p, directo=None):
             if encuentros.en_persona_activo(p) and not en_persona():
                 app.son("error")
                 app.decir(encuentros.lejos_txt(p, pers), True)
+                return
+            if en_coche("noche"):                                # en su coche no: que os lleve a una casa o a un hotel
                 return
             if p.mision:
                 app.son("error")
@@ -377,7 +392,7 @@ def vida_social(p, directo=None):
                     p.cambiar_animo(1)
                 elif f["confianza"] < antes - 5:
                     p.sumar_afinidad(pid, -3)
-            donde = "" if (aqui is not None and aqui.id == pers["lugar"]) else tr(" por teléfono")
+            donde = "" if (aqui is not None and aqui.id == pers["lugar"]) or encuentros.juntos(p, pers) else tr(" por teléfono")
             app.abrir(EntradaTexto(app, tr('Qué le dices a {nombre}{donde}').format(nombre=(pers['nombre']), donde=(donde)), hecho, maximo=200,
                                    ayuda=tr("Escribe con tus palabras: cómo te ha ido, una pregunta, un cumplido, lo que quieras. ") +
                                          (tr("Con el modo IA, contesta con libertad.") if p.ia_disponible() else tr("El juego entiende de qué va lo que escribes y contesta a eso."))))
@@ -393,6 +408,9 @@ def vida_social(p, directo=None):
                 lista.append(Opcion(lambda: tr("Cómo es: ") + aspecto_gente.texto(p, pers), ayuda=aspecto_gente.AYUDA))
             if encuentros.retenida(p, pers):                     # secuestrada: ni en persona ni por el móvil (familia_peligro.py)
                 return lista + [Opcion(tr("Volver"), lambda: app.cerrar())]
+            miedo = p.sis.agresion_social.rechazo_txt(pid, pers)       # le atacaste: no quiere saber nada de ti (agresion_social.py)
+            if miedo:
+                return lista + [Opcion(miedo, ayuda=p.sis.agresion_social.ayuda_ficha()), Opcion(tr("Volver"), lambda: app.cerrar())]
             if r is None:
                 return lista + [Opcion(tr("Aún no os conocéis. Ve a ese lugar y preséntate desde este mismo menú"),
                                        ayuda=tr("Cuando estés en el sitio donde suele estar, abre su ficha desde Vida social y os presentáis. Hasta entonces no podéis hacer nada juntos.")),
@@ -446,7 +464,7 @@ def vida_social(p, directo=None):
                                           "Si te metes en líos con la policía, no. Una vez al día; dura como mucho tres horas del juego.")))
             adulto = p.modo_adulto()                             # sin el contenido para adultos: un beso, un baile, y nada de noches
             atrae = te_atrae(p, pers) or j.pareja == pid         # a quien no te atrae (Opciones, Me atraen) solo se le trata como amistad
-            lista += [Opcion(GESTOS[g][0], exige(lambda g=g: p.gesto(pid, pers, g)), ayuda=tr("Un gesto de cariño, cara a cara. Hace falta cierta confianza, y cada uno se puede repetir una vez al día."))
+            lista += [Opcion(GESTOS[g][0], exige(lambda g=g: p.gesto(pid, pers, g), coche="gesto" if g in ("baile", "masaje") else None), ayuda=tr("Un gesto de cariño, cara a cara. Hace falta cierta confianza, y cada uno se puede repetir una vez al día."))
                       for g in GESTOS if atrae and (adulto or g in ("beso", "baile"))]
             if adulto and atrae:
                 from . import noches
@@ -461,7 +479,7 @@ def vida_social(p, directo=None):
                                      ayuda=tr("Lo que has descubierto de sus gustos preguntando o probando. La partida lo recuerda."))]
             if j.pareja == pid:
                 from . import convivencia
-                lista.append(Opcion(tr("Hacer un plan juntos"), exige(lambda: convivencia.menu_planes(p, pers), mision=True),
+                lista.append(Opcion(tr("Hacer un plan juntos"), exige(lambda: convivencia.menu_planes(p, pers), mision=True, coche="otro"),
                                     ayuda=tr("Planes para parejas: un paseo sin rumbo, el cine, una cena, una travesía en barco, una tarde de playa... Cada uno se cuenta con una escena distinta cada vez. Uno al día.")))
                 lista.append(Opcion(tr('Darle dinero a {nombre} para que se compre algo').format(nombre=(pers['nombre'])), lambda: convivencia.menu_dinero(p, pers, al_terminar=lambda: mf.refrescar(False)),
                                     ayuda=tr("Le das algo de dinero, a tu elección. Os acerca más cuanto más le das, una vez al día, y al día siguiente te cuenta qué se compró.")))
@@ -492,7 +510,7 @@ def vida_social(p, directo=None):
                     lista.append(Opcion(tr("Pedirle que os prometáis"), exige(lambda: (p.sis.esquiva.comprometerse(pid, pers), mf.refrescar(False))),
                                         ayuda=tr("Hace falta que estéis muy unidos y haber tenido bastantes citas. Prometidos, podéis vivir juntos y preparar la boda.")))
                 elif comp == "prometidos":
-                    lista.append(Opcion(tr('Casaros: una boda sencilla, {entero} euros').format(entero=(HON.entero('boda_precio'))), exige(lambda: (p.hon_casarse(pers), mf.refrescar(False)), mision=True),
+                    lista.append(Opcion(tr('Casaros: una boda sencilla, {entero} euros').format(entero=(HON.entero('boda_precio'))), exige(lambda: (p.hon_casarse(pers), mf.refrescar(False)), mision=True, coche="otro"),
                                         ayuda=tr('Unos días después de prometeros. Una ceremonia sencilla con la familia y los amigos. Los vecinos lo ven con buenos ojos.')))
                     from . import menus_contrato, menus_iglesia
                     lista += menus_contrato.opciones_prometidos(p, pers, lambda: mf.refrescar(False))     # el contrato prematrimonial (foro 1112)

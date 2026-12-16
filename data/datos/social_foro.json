@@ -25,6 +25,7 @@
       "charla_mucha_max": 32,
       "afinidad_viaje": 2,
       "despedida_segundos": 3,
+      "metros_junto": 6,
       "frases_si": [
         "«Claro, te llevo», te dice {n}. «Voy a por el coche.»",
         "«Venga, que te llevo yo», te dice {n}.",
@@ -112,6 +113,18 @@
       ],
       "frases_charla_lluvia": [
         "{n} pone el limpiaparabrisas al máximo: «Menudo día.»"
+      ],
+      "frases_coche_gesto": [
+        "{n} se ríe sin soltar el volante: «¿Aquí, en el coche? Eso, cuando bajemos.»"
+      ],
+      "frases_coche_cita": [
+        "{n}: «Ya vamos juntos. Dime a dónde quieres ir y te llevo; el plan, allí.»"
+      ],
+      "frases_coche_noche": [
+        "{n}: «¿En el coche? Ni hablar. Dime a qué casa o a qué hotel vamos, y allí.»"
+      ],
+      "frases_coche_otro": [
+        "{n}: «Eso no se hace con el coche en marcha. Cuando bajemos.»"
       ]
     }
   ],
@@ -465,6 +478,43 @@
       ],
       "frases_soplo_tarde": [
         "Llegas tarde: alguien ya se ha llevado lo que te dijo {apodo}."
+      ]
+    }
+  ],
+  "agresion_social": [
+    {
+      "id": "general",
+      "culpa_segundos": 10,
+      "embestir_metros": 8,
+      "afinidad_herida": 60,
+      "miedo_dias": 0,
+      "denuncia_pct": 60,
+      "denuncia_puntos": 2,
+      "muerte_puntos": 4,
+      "animo_muerte": 25,
+      "animo_herida": 6,
+      "frases_huye": [
+        "{n} grita, pisa el acelerador y se aleja de ti a toda velocidad.",
+        "{n} se agacha en el asiento, mete la marcha y huye calle abajo sin mirar atrás."
+      ],
+      "frases_huye_a_pie": [
+        "{n} sale del coche como puede, malherid{o}, y huye corriendo sin mirar atrás."
+      ],
+      "frases_muere": [
+        "El coche de {n} revienta con {el} dentro. No ha tenido ninguna oportunidad.",
+        "Las llamas se tragan el coche con {n} dentro. Nadie sale."
+      ],
+      "frases_fin": [
+        "Lo vuestro se ha acabado: {n} te tiene miedo y no quiere volver a verte."
+      ],
+      "frases_denuncia": [
+        "{n} ha ido a la policía a denunciarte. Te buscan por la agresión."
+      ],
+      "frases_no_denuncia": [
+        "{n} no se atreve a denunciarte, pero no quiere saber nada más de ti."
+      ],
+      "frases_rechazo": [
+        "{n} te tiene miedo desde que le atacaste: no te coge el teléfono ni quiere verte."
       ]
     }
   ]

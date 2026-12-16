@@ -28,7 +28,7 @@ AJ = Ajustes("llevar_conocido", {
     "si_base": 55, "si_afinidad": 45, "si_pareja": 30, "noche_desde": 1, "noche_hasta": 7, "noche_resta": 45, "busqueda_max": 0,
     "espera_min": 20, "espera_max": 50, "metros_tu_coche": 30,
     "charla_poca_min": 70, "charla_poca_max": 110, "charla_normal_min": 35, "charla_normal_max": 60, "charla_mucha_min": 18, "charla_mucha_max": 32,
-    "afinidad_viaje": 2, "despedida_segundos": 3,
+    "afinidad_viaje": 2, "despedida_segundos": 3, "metros_junto": 6,
 }, {
     "frases_si": [tr("«Claro, te llevo», te dice {n}. «Voy a por el coche.»")],
     "frases_si_telefono": [tr("{n} te contesta enseguida: «Paso a por ti. Tardo {cuanto}.»")],
@@ -51,6 +51,10 @@ AJ = Ajustes("llevar_conocido", {
     "frases_charla_pareja": [tr("{n} te pone la mano en la rodilla en un semáforo, sin decir nada.")],
     "frases_charla_noche": [tr("{n} conduce despacio por las calles vacías: «Me gusta la ciudad a estas horas.»")],
     "frases_charla_lluvia": [tr("{n} pone el limpiaparabrisas al máximo: «Menudo día.»")],
+    "frases_coche_gesto": [tr("{n} se ríe sin soltar el volante: «¿Aquí, en el coche? Eso, cuando bajemos.»")],
+    "frases_coche_cita": [tr("{n}: «Ya vamos juntos. Dime a dónde quieres ir y te llevo; el plan, allí.»")],
+    "frases_coche_noche": [tr("{n}: «¿En el coche? Ni hablar. Dime a qué casa o a qué hotel vamos, y allí.»")],
+    "frases_coche_otro": [tr("{n}: «Eso no se hace con el coche en marcha. Cuando bajemos.»")],
 }, cero=("noche_resta", "busqueda_max", "si_pareja", "si_afinidad", "afinidad_conocidos", "afinidad_viaje", "despedida_segundos", "si_base"))
 
 
@@ -84,6 +88,9 @@ def puede(p, pid):
         return False, tr("Aún no os conocéis.")
     if p.hielo_ex(r):
         return False, p.frase_hielo("pedir", pers)
+    miedo = p.sis.agresion_social.rechazo_txt(pid, pers)       # le atacaste: ni te recoge ni te lleva (agresion_social.py)
+    if miedo:
+        return False, miedo
     if p.j.pareja == pid:
         return True, ""
     if p.cfg["llevar_conocidos"] == "pareja":

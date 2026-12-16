@@ -559,6 +559,7 @@ POR_DEFECTO = {
     "llevar_conocidos": "amigos",  # quién te lleva en coche si se lo pides: amigos (tu pareja y tus amistades), pareja, conocidos o no (llevar_conocido.py)
     "llevar_confianza": "normal",  # la confianza que hace falta para pedírselo: normal, baja o alta (llevar_conocido.py)
     "llevar_charla": "normal",     # la charla por el camino: normal, poca, mucha o no (llevar_conocido.py)
+    "agresion_conocidos": "todo",  # si atacas a alguien de tu vida social (su coche, con esa persona dentro): todo | sin_muertes | no (agresion_social.py, foro)
     "prestar_coche": True,         # tu pareja te presta su coche, y a veces te pide el tuyo (coche_pareja.py)
     "prestar_coche_plazo": "normal",  # cuánto tiempo te lo deja: normal, corto o largo (coche_pareja.py)
     "prestar_coche_enfado": "normal",  # cuánto se enfada si se lo devuelves mal: normal, suave o fuerte (coche_pareja.py)
@@ -690,6 +691,8 @@ POR_DEFECTO = {
     "policia_ordenes": True,       # de agente, dar órdenes por la emisora a quien patrulla contigo (patrulla_ordenes.py)
     "policia_companero_ayuda": "ayuda",  # quien patrulla contigo: ayuda (te defiende y ayuda a reducir) | defiende | no (patrulla_ordenes.py, foro)
     "policia_arma_servicio": "reserva",  # el arma de servicio al entrar de servicio: reserva | cargador | no (policia_equipo.py, foro)
+    "policia_pruebas": "pruebas",  # de agente, lo que sueltan los caídos y lo que quitas al desarmar: pruebas (a la comisaría) | armas (solo las armas) | no (policia_pruebas.py, foro)
+    "policia_patrulla_operacion": True,  # de agente, en las operaciones contra las bandas te dan un coche patrulla (patrulla_operacion.py, foro)
     "policia_conductor_marcha": True,  # de agente, el conductor multado o avisado se va con su coche (agente_servicio.py)
     "policia_academia": "normal",  # cómo se entra en la policía: directo | corta | normal | larga (academia_policia.py)
     "policia_dureza": "normal",    # lo dura que es la policía cuando te dispara: suave | normal | dura | implacable (policia_dureza.py)
@@ -781,6 +784,7 @@ OPCIONES = {
     "policia_companero": ["no", "al_azar", "companero", "companera"],
     "policia_companero_ayuda": ["ayuda", "defiende", "no"],
     "policia_arma_servicio": ["reserva", "cargador", "no"],
+    "policia_pruebas": ["pruebas", "armas", "no"],
     "policia_denuncias": ["pocas", "normal", "muchas"],
     "policia_academia": ["directo", "corta", "normal", "larga"],
     "policia_dureza": ["suave", "normal", "dura", "implacable"],
@@ -848,6 +852,7 @@ OPCIONES = {
     "llevar_conocidos": ["amigos", "pareja", "conocidos", "no"],
     "llevar_confianza": ["normal", "baja", "alta"],
     "llevar_charla": ["normal", "poca", "mucha", "no"],
+    "agresion_conocidos": ["todo", "sin_muertes", "no"],
     "prestar_coche_plazo": ["normal", "corto", "largo"],
     "prestar_coche_enfado": ["normal", "suave", "fuerte"],
     "prestar_coche_pide": ["normal", "pocas", "a_menudo", "nunca"],

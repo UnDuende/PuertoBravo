@@ -16,14 +16,14 @@ from . import decisiones_pendientes
 from . import vehiculos_electricos
 from . import arsenal_red, golpes_red      # el armero, el taller de armas y los golpes grandes de las bandas en línea (issue 171)
 from . import accesibilidad, alcaldia, apagones, grada, prestigio_vivo, arsenal_banda, ascensos, asistente, avisos_juego, banco_intereses, banda_heridos, bano, cafeina, caos, constructor, defensa, desarme, desgaste, epocas, gestor_mods, golpes_oficios, habilidades_mas, inquilinos_trato, joyas_puestas, mascotas_mas, menus_actualizar, menus_charla, menus_registro, menus_trucos, mercado_vivo, mision_al_entrar, mundo_abierto, musica, negocios_vida, ninera, nochevieja, novatos, pareja_se_entera, policia_golpes, portatil, ropa_hijos, sedes_banda, seguridad_privada, suplantacion, taller_modelos, venta_casa, ventanillas, votar, vozgen      # las opciones de la 1.8.5
-from . import academia_policia, agente_servicio, clasificaciones, menus_contenido, patrulla_ordenes, policia_dureza, policia_equipo, reserva_policia
+from . import academia_policia, agente_servicio, clasificaciones, menus_contenido, patrulla_ordenes, patrulla_operacion, policia_dureza, policia_equipo, policia_pruebas, reserva_policia
 from . import opciones_propias      # las opciones de juego propias de cada partida
 from . import opciones_serie as serie      # si cada opción es nueva, está cambiada o de serie
 from . import suenos_noche, tiempo_real, voluntad      # los sueños al dormir, el tiempo real y las sustancias que quitan la voluntad
 from . import marli      # Marli, la curandera de Fuentefría, y su historia
 from . import vida_honrada      # la Oficina de Empleo, las licitaciones, lo que se oye trabajando y el puesto del mercado
 from . import vida_civica, estilos, gestion_locales, casino_juegos, naturaleza, casa_encargo, coaliciones, asociacion_bandas, sucesos_entorno      # los rescates graves, los juicios orales y el informante del periódico; los estilos de juego
-from . import adicciones_pareja, conocidos_mas, padrinos, pareja_altibajos, pareja_banda, pareja_complice      # las relaciones que se tuercen o se estrechan (foro)
+from . import adicciones_pareja, agresion_social, conocidos_mas, padrinos, pareja_altibajos, pareja_banda, pareja_complice      # las relaciones que se tuercen o se estrechan (foro)
 from . import aspecto_gente      # cómo es la gente (issue 213)
 from . import vehiculos_calle    # el atropello con escena (PR 226)
 from . import radio_propia, taxi_alquilado, voz_canales      # Mi música como emisora y las noticias a pie; el taxi alquilado; la radio de la policía y el GPS con su voz
@@ -966,6 +966,7 @@ def opciones(app, abrir=True, construir=False):
                        "Con sí, poco a poco, que es lo de serie, como está en los datos; con más despacio, la mitad de rápido; con no, todos los avisos son iguales, como antes. "
                        "Las cifras se cambian en el editor de mods."), depende="oficio_policia"),
             *agente_servicio.opciones(lista_p, si_no),          # refuerzos, traslado de los detenidos y la taquilla
+            *policia_pruebas.opciones(lista_p), *patrulla_operacion.opciones(si_no),      # lo de los caídos, como pruebas; la patrulla de las operaciones (foro)
             *policia_equipo.opciones(lista_p, si_no), *patrulla_ordenes.opciones(lista_p, si_no), *academia_policia.opciones(lista_p, si_no),      # el compañero de patrulla y sus órdenes, el rango, la cámara y la academia
             si_no("policia_bandas", tr("De agente, operaciones contra las bandas"),
                   tr("Con sí, que es lo de serie, en cualquier comisaría tienes la unidad contra las bandas: con rango, te infiltras en una banda para sacar información, "
@@ -1432,6 +1433,7 @@ def opciones(app, abrir=True, construir=False):
                     tr("Cada cuánto te da conversación quien te lleva: cómo le ha ido el día, la música, el tráfico, la ciudad de noche o la lluvia; tu pareja, además, sus "
                        "cosas. Con de vez en cuando, que es lo de serie, cada medio minuto o así; con poca, cada minuto y pico; con mucha, cada veinte segundos; en silencio, nada."),
                     depende=D("llevar_conocidos", cuando=lambda c: c["llevar_conocidos"] != "no")),
+            *agresion_social.opciones(lista_p, SENTIMENTAL),      # si atacas a alguien de tu vida social (foro)
             si_no("prestar_coche", tr("Tu pareja te presta su coche"),
                   tr("Con sí, que es lo de serie, cuando la relación va muy en serio (mucha confianza y unas cuantas citas), en la ficha de tu pareja, en persona, le pides su "
                      "coche. Puede decir que sí o que no: según lo que os queréis, la hora y si la última vez se lo devolviste mal. Si dice que sí, te da las llaves y su coche "

@@ -24,6 +24,8 @@ from .estado_grada import EstadoGrada
 from .estado_asociacion import EstadoAsociacion
 from .estado_almacenes import EstadoAlmacenes
 from .estado_policia_equipo import EstadoPoliciaEquipo
+from .estado_policia_pruebas import EstadoPoliciaPruebas
+from .estado_agresion_social import EstadoAgresionSocial
 from .estado_vida_honrada import EstadoCharlaPasajeros, EstadoLicitaciones, EstadoPlantillaOficina, EstadoPuestoMercado
 from .estado_evolucion import (EstadoApagones, EstadoBandaNegocios, EstadoBandaViva, EstadoBandaEncargos, EstadoProteccionVecinos, EstadoSaludVida, EstadoMovilVivo, EstadoFiestasMas, EstadoCarnes, EstadoOficiosJugados, EstadoDeportes, EstadoMetas, EstadoAlquiler, EstadoFamiliaProta, EstadoReglasMundo, EstadoRoboCasas, EstadoBajosFondos, EstadoHeridas, EstadoNegociosVivos, EstadoPescaMas, EstadoCiudadMas, EstadoVidaMas, EstadoMundoVida, EstadoSonidoMas, EstadoHistoriaMas, EstadoAdultosCiudad, EstadoClientela, EstadoNegociosMas, EstadoArsenal, EstadoAscensos, EstadoAvisos, EstadoIntereses, EstadoDesgaste, EstadoJoyas, EstadoMascotasMas, EstadoMercado, EstadoLlamarEncargado, EstadoMercadoPrecios,
                                EstadoMundoAbierto, EstadoNegocios, EstadoSedes, EstadoSeguridad, EstadoTalentos, EstadoTallerArmas, EstadoTratosHampa)
@@ -107,6 +109,8 @@ class Jugador:
         self.charla_pasajeros = EstadoCharlaPasajeros()  # lo que oyes trabajando de taxista o de repartidor (charla_pasajeros.py)
         self.puesto_mercado = EstadoPuestoMercado()  # tu puesto en el mercado y tu equipo (puesto_mercado.py)
         self.policia_equipo = EstadoPoliciaEquipo()  # de agente: quién patrulla contigo, la cámara corporal, informes y denuncias (policia_equipo.py)
+        self.policia_pruebas = EstadoPoliciaPruebas()      # de agente: las pruebas que llevas para entregar en la comisaría (policia_pruebas.py)
+        self.agresion_social = EstadoAgresionSocial()      # quien de tu vida social murió a tus manos o te tiene miedo (agresion_social.py)
         self.emergencias = EstadoEmergencias()  # las guardias de emergencias y los barrios que te conocen (emergencias.py)
         self.juicios = EstadoJuicios()  # tu carrera en la sala: defensa, fiscal o juez (juicios_orales.py)
         self.informante = EstadoInformante()  # las pruebas que llevas a la redacción y los expedientes (informante.py)

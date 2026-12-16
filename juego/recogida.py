@@ -45,6 +45,8 @@ def puede(p, pid):
     if getattr(p, "en_servidor", False) or not pid or pid.startswith("c:") or p.persona_social(pid) is None:
         return False
     r = p.j.relaciones.get(pid) or {}
+    if p.sis.agresion_social.le_teme(pid):                     # le atacaste: no vuelve a pasar a buscarte (agresion_social.py)
+        return False
     return p.j.pareja == pid or int(r.get("afinidad", 0)) >= AJ.entero("afinidad")
 
 

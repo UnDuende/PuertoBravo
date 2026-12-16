@@ -101,8 +101,10 @@ class Desarme(Subsistema):
             if random.random() * 100 < AJ("huye_pct"):
                 q.estado, q.hostil = "huye", False
                 t += " " + AJ.frase("frases_huye", nombre=q.nombre)
-            p.decir(t, True)
-            p.dar_arma(arma, int(datos.get("cargador", 0) or 0))   # con lo que llevaba cargado
+            prueba = p.sis.policia_pruebas.al_desarmar(arma)      # de agente, a la bolsa de pruebas (policia_pruebas.py)
+            p.decir(t + (" " + prueba if prueba else ""), True)
+            if not prueba:
+                p.dar_arma(arma, int(datos.get("cargador", 0) or 0))   # con lo que llevaba cargado
         else:
             p.son("golpe", xy=(q.x, q.y), vol=0.7)
             dano = AJ("fallo_dano") * (AJ("fallo_blanca") if datos.get("tipo") == "cuerpo" else 1.0)

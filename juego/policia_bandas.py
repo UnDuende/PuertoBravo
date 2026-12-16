@@ -247,6 +247,7 @@ class PoliciaBandas:
         self._empezar_repetible({"id": "operacion_" + que, "titulo": titulo, "lugar": pasos[-1]["lugar"], "contador": "operaciones_bandas_" + que,
                                  "banda": n, "operacion_policial": True, "pasos": pasos, "recompensa": {}, "al_completar": hecho})
         self.sis.policia_equipo.escuadron_operacion(que)        # con rango, el escuadrón te acompaña (policia_equipo.py)
+        self.sis.patrulla_operacion.al_empezar(que)             # y, si vas a pie, un coche patrulla (patrulla_operacion.py)
 
     def _pb_paga(self, que, n):
         paga = AJ.entero("paga_" + que)

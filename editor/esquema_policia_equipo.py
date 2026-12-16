@@ -22,6 +22,8 @@ _G_ORDENES = tr("Las órdenes por la emisora")
 _G_CONDUCTOR = tr("El conductor que se va tras la multa o el aviso")
 _G_SERVICIO = tr("El arma de servicio")
 _G_AYUDA = tr("Quien patrulla contigo te defiende y te ayuda")
+_G_PRUEBAS = tr("Lo que sueltan los caídos, como pruebas")
+_G_OPERACION = tr("El coche patrulla de las operaciones")
 
 # clave: (etiqueta, grupo, ayuda, mínimo, máximo)
 _NUMEROS = {
@@ -73,6 +75,12 @@ _NUMEROS = {
     "ayuda_forcejeo": (tr("Segundos que forcejea con él"), _G_AYUDA, "", 0, 60),
     "ayuda_reduce_pct": (tr("Probabilidad de dejarle rendido para que le esposes, por ciento"), _G_AYUDA, tr("Si no, se le suelta."), 0, 100),
     "ayuda_espera": (tr("Segundos que espera antes de volver a meterse a reducir a alguien"), _G_AYUDA, tr("Para que el trabajo siga siendo tuyo."), 0, 600),
+    "pruebas_max": (tr("Pruebas que caben en la bolsa"), _G_PRUEBAS, tr("Con la bolsa llena, lo demás se queda en el suelo."), 1, 1000),
+    "pruebas_paga_arma": (tr("Gratificación por cada arma entregada, en euros"), _G_PRUEBAS, "", 0, 100000),
+    "pruebas_paga_objeto": (tr("Gratificación por cada objeto entregado, en euros"), _G_PRUEBAS, "", 0, 100000),
+    "pruebas_dinero_pct": (tr("Gratificación por el dinero entregado, por ciento de lo que es"), _G_PRUEBAS, "", 0, 100),
+    "pruebas_por_servicio": (tr("Pruebas entregadas que cuentan como un aviso para ascender"), _G_PRUEBAS, tr("0, no cuentan."), 0, 1000),
+    "operacion_devolver_metros": (tr("Metros de una comisaría a los que se deja el coche patrulla"), _G_OPERACION, tr("Al bajarte de él, acabada la operación."), 1, 500),
 }
 _DECIMALES = ("companero_trae_vel", "companero_vel", "orden_persigue_vel", "orden_alcance", "orden_forcejeo", "defiende_cada", "ayuda_forcejeo")
 _LISTAS = {
@@ -105,6 +113,8 @@ _HUECOS = {
     "frases_arma_servicio": "{lista}", "frases_arma_servicio_tuya": "{arma}, {balas}", "frases_municion_devuelta": "{lista}",
     "frases_defiende": "{nombre}, {agresor}", "frases_ayuda_va": "{nombre}, {sospechoso}", "frases_ayuda_reduce": "{nombre}, {sospechoso}",
     "frases_ayuda_suelta": "{nombre}, {sospechoso}",
+    "frases_prueba_arma": "{arma}, {n}", "frases_prueba_objeto": "{objeto}, {n}", "frases_prueba_dinero": "{euros}, {n}", "frases_pruebas_entrega": "{n}, {euros}",
+    "frases_patrulla_operacion": "{situar}",
 }
 _ETIQUETAS = {
     "frases_rendirse_pista": tr("Al llegar al nivel de búsqueda en que disparan: cómo rendirse"),
@@ -132,6 +142,12 @@ _ETIQUETAS = {
     "frases_municion_devuelta": tr("Al devolver la reserva prestada"), "frases_defiende": tr("Cuando dispara a quien te ataca"),
     "frases_ayuda_va": tr("Cuando va a por quien se te resiste"), "frases_ayuda_reduce": tr("Cuando le deja rendido para que le esposes"),
     "frases_ayuda_suelta": tr("Si se le suelta"),
+    "frases_prueba_arma": tr("Guardas un arma como prueba"), "frases_prueba_objeto": tr("Guardas un objeto como prueba"),
+    "frases_prueba_dinero": tr("Guardas dinero como prueba"), "frases_prueba_desarme": tr("Al desarmar a alguien, de servicio"),
+    "frases_pruebas_llena": tr("La bolsa de pruebas, llena"), "frases_pruebas_entrega": tr("Al entregar las pruebas en la comisaría"),
+    "frases_pruebas_merito": tr("Si cuentan para ascender"), "frases_patrulla_operacion": tr("Te dejan el coche patrulla para la operación"),
+    "frases_patrulla_volver": tr("Acabada la operación: que lo devuelvas"), "frases_patrulla_devuelta": tr("Lo dejas en una comisaría"),
+    "frases_patrulla_recogida": tr("Si no lo devuelves, se lo lleva una grúa"),
 }
 
 

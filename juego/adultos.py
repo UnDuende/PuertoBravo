@@ -71,8 +71,9 @@ class Adultos:
             if contactos:
                 datos = list(datos) + contactos
             m = getattr(self.j, "mente", None)
-            fuera = m.get("relevados") if isinstance(m, dict) else None
-            if fuera:                                             # quien siguió tu historia al morir eres tú: ya no está aparte (vida_sigue.py, 1.8.4)
+            fuera = set(m.get("relevados") or ()) if isinstance(m, dict) else set()      # quien siguió tu historia al morir eres tú (vida_sigue.py)
+            fuera |= set(self.j.agresion_social.muertos)          # y quien murió a tus manos ya no está (agresion_social.py)
+            if fuera:
                 return [x for x in datos if x.get("id") not in fuera]
         return datos
 

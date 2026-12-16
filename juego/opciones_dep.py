@@ -289,7 +289,7 @@ FOTO = ("dificultad", "velocidad_juego", "tiempo_extra", "reflejos_solos", "punt
         "plantilla_oficina", "licitaciones", "charla_pasajeros", "puesto_mercado",
         "rescates_graves", "rescates_reconocen", "juicios_orales", "juicios_revision", "informante_prensa", "informante_calle", "periodismo", "furgon_blindado", "estilos_juego", "estilos_intensidad",
         "adicciones_pareja", "pareja_complice", "conocidos_mas", "padrinos", "pareja_altibajos", "pareja_infiel", "pareja_banda", "pareja_oficio",
-        "atropello_escena", "policia_ordenes", "policia_conductor_marcha", "policia_companero_ayuda", "policia_arma_servicio",      # 1.8.8: la escena del atropello (PR 226) y de agente (foro)
+        "atropello_escena", "policia_ordenes", "policia_conductor_marcha", "policia_companero_ayuda", "policia_arma_servicio", "policia_pruebas", "policia_patrulla_operacion",      # 1.8.8: la escena del atropello (PR 226) y de agente (foro)
         "naturaleza", "naturaleza_sonidos", "naturaleza_avistamientos", "casas_encargo", "sucesos_entorno", "sucesos_campo", "sucesos_mar",
         "prestigio_tope", "prestigio_olvido", "cronicas_origen",
         "consecuencias", "impuestos_facturas", "antecedentes", "justicia_carcel", "horarios", "cuerpo_cambia", "aspecto_personal",
@@ -298,7 +298,7 @@ FOTO = ("dificultad", "velocidad_juego", "tiempo_extra", "reflejos_solos", "punt
         "vida_universidad", "vida_biblioteca", "vida_museos", "vida_iglesias",
         "bomberos_manguera", "tener_hijos", "boda_iglesia_casados", "hijos_noches", "salidas_hijos", "hijos_adultos", "lecciones_clase", "combates_gimnasio",
         "citas_vuelven", "mascotas_perdidas", "perro_defensa", "perro_adiestramiento", "animales_traslado", "perros_max", "perros_guardan", "perro_rastreo", "vecino_animales", "confesion_misa",
-        "llevar_conocidos", "llevar_confianza", "llevar_charla", "prestar_coche", "prestar_coche_plazo", "prestar_coche_enfado", "prestar_coche_pide",
+        "llevar_conocidos", "llevar_confianza", "llevar_charla", "agresion_conocidos", "prestar_coche", "prestar_coche_plazo", "prestar_coche_enfado", "prestar_coche_pide",
         "suenos_gente", "suenos_orgullo", "suenos_nuevos", "suenos_plazo", "dormir_calle", "dormir_calle_riesgo", "dormir_calle_donde", "contactos_carcel", "contactos_carcel_favores",
         "golpe_reconocimiento", "disfraces", "duelos_navaja", "oficio_detective", "sitios_abandonados", "fraude_seguro", "recados_vecinos",
         "rituales_oficio", "asignaturas_sueltas", "carreras_ilegales", "carreras_riesgo", "joyeria", "joyeria_seguridad", "joyeria_investigacion",
