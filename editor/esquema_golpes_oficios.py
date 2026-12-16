@@ -144,12 +144,14 @@ _NUM_SIT = {
     "animo": (tr("Ánimo al inaugurarlo"), _G_NUM, "", 0, 100),
     "caja_max_dias": (tr("Días de ingresos que se acumulan como mucho"), _G_NUM, tr("Si no pasas a recoger la caja."), 1, 365),
     "horas_entregar": (tr("Horas que pasan al entregar un lote"), _G_NUM, "", 0, 24),
+    "donde_max": (tr("Sitios que se nombran para conseguir cada cosa"), _G_NUM, tr("Los más cercanos. Con cero, no se dice dónde."), 0, 10),
 }
 _FR_SIT = {"frases_llegar": tr("Al llegar"), "frases_limpiar": tr("Al empezar a limpiar"), "frases_escombro": tr("Al quitar escombros"),
            "frases_limpio": tr("Al acabar de limpiar"), "frases_fase": tr("La fase siguiente"), "frases_entregar": tr("Al entregar un lote"),
            "frases_fase_hecha": tr("Al acabar una fase"), "frases_inauguracion": tr("La inauguración"), "frases_caja": tr("Al recoger la caja"),
-           "frases_resena": tr("Una reseña"), "frases_conseguir": tr("Al conseguir material")}
-_ENT_SIT = ("escombros", "resena_dias", "resenas_max", "caja_max_dias")
+           "frases_resena": tr("Una reseña"), "frases_conseguir": tr("Al conseguir material"),
+           "frases_donde": tr("Dónde se consigue lo que falta (hueco {donde})")}
+_ENT_SIT = ("escombros", "resena_dias", "resenas_max", "caja_max_dias", "donde_max")
 
 # ====================================================================== fraude al seguro
 _NUM_FS = {
@@ -409,7 +411,8 @@ ESQUEMAS = {
     "material_sitio": {"titulo": tr("Material para un sitio"), "resumen": _r("nombre"), "campos": [
         c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre"), req=True),
         c("precio", tr("Precio de cada lote"), "entero", minimo=0, maximo=100000, defecto=20),
-        c("tipos", tr("Tipos de lugar donde se consigue"), "textos", tr("Uno por línea."), req=True)]},
+        c("tipos", tr("Tipos de lugar donde se consigue"), "textos", tr("Uno por línea."), req=True),
+        c("lugares", tr("Lugares concretos donde también se consigue"), "textos", tr("Identificadores de lugar, uno por línea. Se nombran los primeros al decir dónde se consigue."))]},
     "ajuste_fraude_seguro": {"titulo": tr("Fraude al seguro: números y frases"), "resumen": lambda d: tr("Caída perfecta a {v} metros por segundo").format(v=d.get("vel_buena", 8)),
                              "campos": _campos(fraude_seguro.AJ, _NUM_FS, _FR_FS, enteros=_ENT_FS)},
     "ajuste_agencia_recados": {"titulo": tr("Recados de los vecinos: números y frases"), "resumen": lambda d: tr("{p} por ciento cada mañana").format(p=d.get("prob", 70)),

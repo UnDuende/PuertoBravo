@@ -23,7 +23,7 @@ from . import golpes_comun as C
 
 AJ = Ajustes("sitios_recuperar", {
     "radio": 30, "escombros": 6, "escombro_min": 6, "escombro_max": 22, "resena_dias": 2, "resenas_max": 12, "prestigio": 3, "animo": 10,
-    "caja_max_dias": 7, "horas_entregar": 1,
+    "caja_max_dias": 7, "horas_entregar": 1, "donde_max": 3,
 }, {
     "frases_llegar": [tr("{sitio}. {desc}")],
     "frases_limpiar": [tr("Primero hay que limpiar: quedan {n} montones de escombros. Suenan donde están; Intro junto a cada uno.")],
@@ -36,7 +36,8 @@ AJ = Ajustes("sitios_recuperar", {
     "frases_caja": [tr("Recoges la caja de {sitio}: {euros} euros.")],
     "frases_resena": [tr("Reseña de {quien}: {texto}")],
     "frases_conseguir": [tr("Consigues {cosa} para {sitio}. Llevas {n} de {total}.")],
-}, cero=("prestigio", "animo", "resena_dias", "horas_entregar"))
+    "frases_donde": [tr("Se consigue en: {donde}.")],
+}, cero=("prestigio", "animo", "resena_dias", "horas_entregar", "donde_max"))
 
 # {"id", "nombre", "lugar" (el lugar junto al que está), "desc", "escombros", "sonido_abandonado", "fases": [{"nombre", "pide"
 # («material=cantidad»), "frase", "sonido"}], "sonido_abierto", "ingresos", "resenas", "quienes"}
@@ -46,7 +47,7 @@ SITIOS_SERIE = [
      "fases": [{"nombre": tr("las parcelas"), "pide": ["madera=3"], "frase": tr("Ya se oyen martillos y una radio de obra."), "sonido": "go_obras"}],
      "resenas": [tr("Dormir oyendo el mar no tiene precio. Volveremos.")], "quienes": ["Nuria", "Tomás"]},
 ]
-MATERIALES_SERIE = [{"id": "madera", "nombre": tr("tablones de madera"), "precio": 20, "tipos": ["tienda"]}]
+MATERIALES_SERIE = [{"id": "madera", "nombre": tr("tablones de madera"), "precio": 20, "tipos": ["tienda"], "lugares": ["ferreteria"]}]
 SITIOS = [dict(x) for x in SITIOS_SERIE]
 MATERIALES = [dict(x) for x in MATERIALES_SERIE]
 
@@ -68,6 +69,11 @@ def material(ident):
 
 def fases(s):
     return [f for f in s.get("fases", []) if isinstance(f, dict)]
+
+
+def se_vende_en(mt, l):
+    """¿Se consigue ese material en ese lugar? En los de sus tipos («tienda») y en los que nombra («ferreteria»)."""
+    return l.tipo in C.textos(mt.get("tipos")) or l.id in C.textos(mt.get("lugares"))
 
 
 def pide(f):
@@ -169,7 +175,8 @@ class Sitios:
         f = fases(s)
         self.son("go_obras", cat="interfaz", vol=0.5)
         if f:
-            self.decir(AJ.frase("frases_limpio", fase=quien_es(f[0].get("nombre", ""))) + " " + AJ.frase("frases_fase", fase=quien_es(f[0].get("nombre", "")), pide=cosas_txt(pide(f[0]))), True)
+            self.decir(AJ.frase("frases_limpio", fase=quien_es(f[0].get("nombre", ""))) + " " + AJ.frase("frases_fase", fase=quien_es(f[0].get("nombre", "")), pide=cosas_txt(pide(f[0])))
+                       + donde_frase(self, s, pide(f[0])), True)
         else:
             self._sit_inaugurar(s)
 
@@ -188,7 +195,7 @@ class Sitios:
         lote = {k: n for k, n in lote.items() if n > 0}
         if not lote:
             self.app.son("error")
-            return self.decir(tr("No llevas nada de lo que hace falta. Falta {c}.").format(c=cosas_txt(falta)), True)
+            return self.decir(tr("No llevas nada de lo que hace falta. Falta {c}.").format(c=cosas_txt(falta)) + donde_frase(self, s, falta), True)
         for k, n in lote.items():
             mats[s["id"] + ":" + k] = int(mats.get(s["id"] + ":" + k, 0)) - n
             e["entregado"][k] = int(e["entregado"].get(k, 0)) + n
@@ -205,9 +212,9 @@ class Sitios:
             if sig is None:
                 self.decir(t, True)
                 return self._sit_inaugurar(s)
-            t += " " + AJ.frase("frases_fase", fase=quien_es(sig.get("nombre", "")), pide=cosas_txt(pide(sig)))
+            t += " " + AJ.frase("frases_fase", fase=quien_es(sig.get("nombre", "")), pide=cosas_txt(pide(sig))) + donde_frase(self, s, pide(sig))
         else:
-            t += " " + tr("Aún falta {c}.").format(c=cosas_txt(self.sit_falta(s)))
+            t += " " + tr("Aún falta {c}.").format(c=cosas_txt(self.sit_falta(s))) + donde_frase(self, s, self.sit_falta(s))
         self.decir(t, True)
 
     def _sit_inaugurar(self, s):
@@ -259,7 +266,7 @@ def menu_sitio(p, s):
                                 ayuda=tr("Cada montón suena en un punto del sitio: acércate y pulsa Intro para quitarlo.")))
         elif etapa == "fase":
             lista.append(Opcion(tr("Entregar lo que llevas para {f}").format(f=quien_es(p.sit_fase(s).get("nombre", ""))), lambda: (p.sit_entregar(s), m.refrescar(False)),
-                                ayuda=tr("Falta {c}. Se consigue en: {d}.").format(c=cosas_txt(p.sit_falta(s)), d=donde_txt(p.sit_falta(s)))))
+                                ayuda=lambda: tr("Falta {c}.").format(c=cosas_txt(p.sit_falta(s))) + donde_frase(p, s, p.sit_falta(s))))
         else:
             if e["caja"]:
                 def recoger():
@@ -278,13 +285,40 @@ def menu_sitio(p, s):
     app.abrir(m)
 
 
-def donde_txt(falta):
-    tipos = []
+def donde_lugares(p, s, cosa):
+    """Los sitios donde se consigue esa cosa, los más cercanos al sitio abandonado primero (los de otra localidad, al
+    final), tantos como diga «donde_max»."""
+    mt, tope = material(cosa), AJ.entero("donde_max")
+    if not mt or tope <= 0:
+        return []
+    propios = C.textos(mt.get("lugares"))
+    junto = p.lug(s.get("lugar"))
+    lugares = [l for m in p.mapas.values() for l in m.lugares.values() if se_vende_en(mt, l)]
+    if junto is not None:                  # en su localidad, primero los que nombra el material; luego, de más cerca a más lejos
+        lugares.sort(key=lambda l: (l.mapa != junto.mapa, l.id not in propios,
+                                    math.hypot(l.x - junto.x, l.y - junto.y) if l.mapa == junto.mapa else 0.0))
+    return lugares[:tope]
+
+
+def donde_txt(p, s, falta):
+    """Dónde se consigue cada cosa que falta: «rollos de tela, en Modas Carmela o Boutique Las Torres; ...». Un sitio de
+    otra localidad lleva su nombre detrás."""
+    partes = []
     for k in falta:
-        for t in C.textos((material(k) or {}).get("tipos")):
-            if t not in tipos:
-                tipos.append(t)
-    return ", ".join(tipos)
+        nombres = [p.nombre_lugar(l) for l in donde_lugares(p, s, k)]
+        if nombres:
+            partes.append(tr("{cosa}, en {sitios}").format(cosa=material(k)["nombre"], sitios=_o_txt(nombres)))
+    return "; ".join(partes)
+
+
+def _o_txt(nombres):
+    return nombres[0] if len(nombres) == 1 else tr("{a} o {b}").format(a=", ".join(nombres[:-1]), b=nombres[-1])
+
+
+def donde_frase(p, s, falta):
+    """« Se consigue en: ...», para decirlo cada vez que se pide algo; vacío si no hay dónde (o la frase está vacía)."""
+    donde = donde_txt(p, s, falta)
+    return (" " + AJ.frase("frases_donde", donde=donde)) if donde and AJ.lista("frases_donde") else ""
 
 
 def estado_txt(p, s):
@@ -313,7 +347,7 @@ def opciones_lugar(p, l):
         for k, n in p.sit_falta(s).items():
             mt = material(k)
             ya = int(mats.get(s["id"] + ":" + k, 0))
-            if not mt or l.tipo not in C.textos(mt.get("tipos")) or ya >= n:
+            if not mt or not se_vende_en(mt, l) or ya >= n:
                 continue
 
             def comprar(s=s, k=k, mt=mt, n=n):

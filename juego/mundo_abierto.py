@@ -99,8 +99,9 @@ class MundoAbierto(Subsistema):
     def _cumple(self, a):
         p = self.p
         req, n = a.get("requiere"), int(a.get("n", 1) or 1)
-        if req == "barco":
-            return bool(getattr(p.j, "barcos", None))
+        if req == "barco":                       # amarrado, o el que llevas: tuyo, alquilado, robado o el de una misión
+            v = p.j.veh
+            return bool(p.j.barcos or p.j.barco_actual or (v is not None and v.modelo.get("barco")))
         if req == "misiones":
             return len(getattr(p, "completadas", []) or []) >= n
         if req == "dinero":
@@ -113,10 +114,26 @@ class MundoAbierto(Subsistema):
         if not _cfg(p, "mundo_se_abre", False) or p.en_servidor or mapa in self.j.mundo_abierto.abiertas:
             return ""
         a = next((x for x in _DATOS["aperturas"] if x.get("mapa") == mapa), None)
-        if a is None or self._cumple(a):
+        if a is None or self._cumple(a) or self._lo_pide_la_mision(mapa):
             return ""
         nombre = getattr((getattr(p, "mapas", {}) or {}).get(mapa), "nombre", mapa)
         return AJ.frase("frases_cerrada", mapa=nombre, falta=str(a.get("texto", "")).format(n=a.get("n", 1)))
+
+    def _lo_pide_la_mision(self, mapa):
+        """Adonde manda la misión en curso está siempre abierto: si no, no se podría acabar."""
+        m = self.p.mision
+        if not m:
+            return False
+        pasos, k = m["def"].get("pasos") or [], m.get("paso", -1)
+        lugar = self.p.lug(pasos[k].get("lugar")) if 0 <= k < len(pasos) else None
+        return lugar is not None and lugar.mapa == mapa
+
+    def llegar(self, mapa):
+        """Llegas a una localidad cerrada cumpliendo lo que pide (en barco, a Isla Tortuga): queda abierta, y lo sigue
+        estando aunque al bajar a tierra ya no lleves el barco."""
+        st = self.j.mundo_abierto
+        if _cfg(self.p, "mundo_se_abre", False) and not self.p.en_servidor and mapa not in st.abiertas and not self.cerrada(mapa):
+            st.abiertas.append(mapa)
 
     def _al_dia(self, dia):
         p, st = self.p, self.j.mundo_abierto

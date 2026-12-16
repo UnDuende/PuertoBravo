@@ -69,6 +69,20 @@ def al_frente(modo="delante"):
         registro.aviso("arranque", "No se pudo poner la ventana al frente: " + str(e))
 
 
+def sin_letras_que_no_llegan(eventos):
+    """Lo que se escribe es lo que Windows manda como texto (TEXTINPUT). Con una tecla muerta (el acento grave, el
+    circunflejo, la virgulilla, el apóstrofo del teclado internacional), la pulsación trae el signo en «unicode» aunque
+    Windows no escribe nada todavía: la letra llega con la tecla siguiente, ya acentuada (`, a: à). A una pulsación sin
+    texto detrás se le quita esa letra, para que el cuadro de texto del juego no escriba «`à». Devuelve la lista."""
+    for n, ev in enumerate(eventos):
+        if ev.type != pygame.KEYDOWN or not getattr(ev, "unicode", ""):
+            continue
+        siguiente = next((e for e in eventos[n + 1:] if e.type in (pygame.KEYDOWN, pygame.TEXTINPUT)), None)
+        if siguiente is None or siguiente.type != pygame.TEXTINPUT:
+            ev.unicode = ""
+    return eventos
+
+
 class EventoFalso:
     def __init__(self, key, mod=0, unicode=""):
         self.key = key
@@ -201,7 +215,8 @@ class App:
         kw.setdefault("cat", "interfaz")
         return self.mez.sonar(nombre, **kw)
 
-    def decir(self, texto, interrumpir=False, guardar=True):
+    def decir(self, texto, interrumpir=False, guardar=True, entero=None):
+        """Con `entero`, lo que se dice siempre entero aunque la voz vaya con poco detalle (voz.resumir)."""
         self.voz.detalle = self.cfg["detalle_voz"]
         # En segundo plano, con la opción de serie, no habla: no interrumpe a tu lector en otra ventana. Lo dicho va igual
         # al historial, así que al volver lo repasas con Re Pág.
@@ -209,11 +224,14 @@ class App:
         md = getattr(self, "mando", None)
         if md is not None and isinstance(texto, str):
             texto = md.textos_fuera(texto)                       # en una pantalla aparte, con mando: sus botones en vez de las teclas (1.8.4)
-        self.voz.decir(texto, interrumpir, guardar, hablar=hablar)
+            if isinstance(entero, str):
+                entero = md.textos_fuera(entero)
+        self.voz.decir(texto, interrumpir, guardar, hablar=hablar, entero=entero)
 
-    def decir_menu(self, texto):
-        """Lo que se lee al abrir un menú o al moverse por él: se vuelve a oír volviendo, así que no llena el historial."""
-        self.decir(texto, True, guardar=bool(self.cfg["historial_menus"]))
+    def decir_menu(self, texto, entero=None):
+        """Lo que se lee al abrir un menú o al moverse por él: se vuelve a oír volviendo, así que no llena el historial.
+        `entero` es el nombre de la opción, que se dice siempre aunque empiece como una instrucción («Puedes...»)."""
+        self.decir(texto, True, guardar=bool(self.cfg["historial_menus"]), entero=entero)
 
     def recargar_sonidos(self):
         """Vuelve a cargar los sonidos: tras elegir otro pack o cambiar el igualado de volumen."""
@@ -498,27 +516,8 @@ class App:
         try:
             while self.activo:
                 dt = self.reloj.tick(60) / 1000.0
-                for ev in pygame.event.get():
-                    if self.mando.evento(ev):
-                        continue
-                    if ev.type == pygame.QUIT:
-                        self.activo = False
-                    elif ev.type == pygame.KEYDOWN:
-                        self.evento_tecla(ev)
-                    elif ev.type == pygame.TEXTINPUT:
-                        self.evento_texto(ev.text)
-                    elif ev.type == pygame.KEYUP:
-                        self.teclas.discard(ev.key)
-                        if self.cfg["teclas"]:
-                            from . import teclado
-                            self.teclas.discard(teclado.traducir(self.cfg, ev.key))
-                    elif ev.type in (pygame.WINDOWFOCUSLOST,):
-                        self.teclas.clear()
-                        self.con_foco = False
-                    elif ev.type in (pygame.WINDOWFOCUSGAINED,):
-                        self.con_foco = True
-                    elif ev.type == pygame.VIDEORESIZE:
-                        ultimo = None                              # la ventana grande, agrandada a mano: se vuelve a pintar
+                if self.atender(pygame.event.get()):
+                    ultimo = None                                  # la ventana grande, agrandada a mano: se vuelve a pintar
                 self.paso(dt)
                 self.t_dibujo = getattr(self, "t_dibujo", 0.0) - dt
                 if self.texto_ventana() != ultimo or (self.cfg["vista_estado"] and self.t_dibujo <= 0):
@@ -529,6 +528,32 @@ class App:
             self._registrar_error()
         finally:
             self.cerrar_todo()
+
+    def atender(self, eventos):
+        """Los eventos de un fotograma: teclas, texto, mando y ventana. Devuelve si hay que volver a pintar la ventana."""
+        repintar = False
+        for ev in sin_letras_que_no_llegan(eventos):
+            if self.mando.evento(ev):
+                continue
+            if ev.type == pygame.QUIT:
+                self.activo = False
+            elif ev.type == pygame.KEYDOWN:
+                self.evento_tecla(ev)
+            elif ev.type == pygame.TEXTINPUT:
+                self.evento_texto(ev.text)
+            elif ev.type == pygame.KEYUP:
+                self.teclas.discard(ev.key)
+                if self.cfg["teclas"]:
+                    from . import teclado
+                    self.teclas.discard(teclado.traducir(self.cfg, ev.key))
+            elif ev.type in (pygame.WINDOWFOCUSLOST,):
+                self.teclas.clear()
+                self.con_foco = False
+            elif ev.type in (pygame.WINDOWFOCUSGAINED,):
+                self.con_foco = True
+            elif ev.type == pygame.VIDEORESIZE:
+                repintar = True
+        return repintar
 
     def _registrar_error(self):
         registro.excepcion("juego", "El juego se ha cerrado por un error inesperado")

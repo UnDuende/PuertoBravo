@@ -138,11 +138,25 @@ class CanalVoz:
                 _anotar("callar_" + self.nombre, "La voz de Windows del canal %s no se pudo callar" % self.nombre)
 
 
-def resumir(texto):
-    """El mismo mensaje sin las frases de instrucciones. Si todo eran instrucciones, se deja como estaba."""
+def _pulir(texto):
+    texto = genero.resolver(str(texto))          # «Bienvenid[o|a]» queda como le corresponde al protagonista
+    texto = palabras.pulir(texto)                # en otro idioma, ninguna palabra suelta en español
+    return formato.en_moneda(texto)              # el dinero, en la moneda de donde estás (sin una propia, tal cual)
+
+
+def resumir(texto, entero=None):
+    """El mismo mensaje sin las frases de instrucciones. Si todo eran instrucciones, se deja como estaba.
+    Lo que va en `entero` se dice siempre, aunque empiece como una instrucción: el nombre de la opción de un menú
+    («Puedes atacar a la gente de la calle: sí») o la explicación que se ha pedido con F1."""
+    hueco = "\x00"
+    if entero and entero in texto:
+        texto = texto.replace(entero, hueco, 1)
+    else:
+        entero = None
     partes = re.split(r"(?<=[.!?])\s+", texto)
-    quedan = [f for f in partes if not _INSTRUCCION.match(f)]
-    return " ".join(quedan) if quedan else texto
+    quedan = [f for f in partes if hueco in f or not _INSTRUCCION.match(f)]
+    dicho = " ".join(quedan) if quedan else texto
+    return dicho.replace(hueco, entero) if entero else dicho
 
 
 class Voz:
@@ -238,16 +252,15 @@ class Voz:
             except Exception:
                 _anotar("ajuste", "La voz de Windows de un canal no acepta su velocidad, tono o volumen")
 
-    def decir(self, texto, interrumpir=False, guardar=True, hablar=True, canal=None):
+    def decir(self, texto, interrumpir=False, guardar=True, hablar=True, canal=None, entero=None):
         """Dice un texto. Los avisos del juego no interrumpen; los menús sí. Con canal («policia», «gps»), si su opción
-        lo manda a la voz de Windows, lo dice esa voz aparte, sin cortar al lector; interrumpir solo corta a su canal."""
+        lo manda a la voz de Windows, lo dice esa voz aparte, sin cortar al lector; interrumpir solo corta a su canal.
+        Con poco detalle se quitan las instrucciones, pero nunca lo que va en `entero` (el nombre de una opción)."""
         if not texto:
             return
-        texto = genero.resolver(str(texto))          # «Bienvenid[o|a]» queda como le corresponde al protagonista
-        texto = palabras.pulir(texto)                # en otro idioma, ninguna palabra suelta en español
-        texto = formato.en_moneda(texto)             # el dinero, en la moneda de donde estás (sin una propia, tal cual)
+        texto = _pulir(texto)
         if self.detalle == "poco":
-            texto = resumir(texto)
+            texto = resumir(texto, _pulir(entero) if entero else None)
         aparte = self.canal_aparte(canal) if canal and not self.muda else None
         registro.voz(texto, canal if aparte is not None else None)
         if self.al_hablar is not None:
@@ -278,9 +291,7 @@ class Voz:
 
     def mostrar(self, texto):
         """Para cuando suena una voz grabada: el texto no se lee, pero va al braille, al historial y al registro."""
-        texto = genero.resolver(str(texto))
-        texto = palabras.pulir(texto)
-        texto = formato.en_moneda(texto)
+        texto = _pulir(texto)
         registro.voz(texto)
         self._guardar(texto)
         if self.muda:

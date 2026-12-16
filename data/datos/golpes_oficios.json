@@ -955,6 +955,7 @@
       "animo": 10,
       "caja_max_dias": 7,
       "horas_entregar": 1,
+      "donde_max": 3,
       "frases_llegar": [
         "{sitio}. {desc}"
       ],
@@ -987,6 +988,9 @@
       ],
       "frases_conseguir": [
         "Consigues {cosa} para {sitio}. Llevas {n} de {total}."
+      ],
+      "frases_donde": [
+        "Se consigue en: {donde}."
       ]
     }
   ],
@@ -1151,6 +1155,11 @@
       "precio": 20,
       "tipos": [
         "tienda"
+      ],
+      "lugares": [
+        "ferreteria",
+        "bazar",
+        "mercado_pb"
       ]
     },
     {
@@ -1160,6 +1169,9 @@
       "tipos": [
         "tienda",
         "taller"
+      ],
+      "lugares": [
+        "ferreteria"
       ]
     },
     {
@@ -1169,6 +1181,10 @@
       "tipos": [
         "taller",
         "tienda"
+      ],
+      "lugares": [
+        "ferreteria",
+        "pintura"
       ]
     },
     {
@@ -1177,6 +1193,10 @@
       "precio": 18,
       "tipos": [
         "ropa"
+      ],
+      "lugares": [
+        "bazar",
+        "mercado_pb"
       ]
     },
     {
@@ -1194,6 +1214,9 @@
       "tipos": [
         "tienda",
         "feria"
+      ],
+      "lugares": [
+        "bazar"
       ]
     },
     {
@@ -1213,6 +1236,9 @@
         "pescaderia",
         "pesca",
         "embarcadero"
+      ],
+      "lugares": [
+        "lonja"
       ]
     },
     {
@@ -1223,6 +1249,9 @@
         "pesca",
         "embarcadero",
         "nautica"
+      ],
+      "lugares": [
+        "nautica_pb"
       ]
     }
   ],

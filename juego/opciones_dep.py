@@ -210,7 +210,7 @@ class MenuSeccion(Menu):
             pos = tr('. {v} de {len}').format(v=(self.i + 1), len=(len(self.opciones))) if self.app.cfg["menu_posicion"] else ""
             o = self.opciones[self.i]
             extra = f". {o.ayuda}" if self.app.cfg["detalle_voz"] == "mucho" and getattr(o, "ayuda", None) else ""
-            _dice_menu(self.app, o.texto + pos + ". " + aviso + extra)
+            _dice_menu(self.app, o.texto + pos + ". " + aviso + extra, entero=o.texto)
 
     def al_entrar(self):
         aviso = self.recalcular()                 # al volver de otro menú (el del contenido para adultos, por ejemplo)
