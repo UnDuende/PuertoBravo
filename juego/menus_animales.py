@@ -34,7 +34,7 @@ def elegir_casa(p, titulo, al_elegir, excepto=None):
             _cerrar(app, m)
             al_elegir(l)
         return g
-    m = Menu(app, titulo, [Opcion(p.nombre_lugar(l), f(l)) for l in casas] + [Opcion(tr("Volver"), lambda: _cerrar(app, m))])
+    m = Menu(app, titulo, [Opcion(p.nombre_lugar(l), f(l), ayuda=tr("Se muda a esta casa tuya y vive aquí desde ahora.")) for l in casas] + [Opcion(tr("Volver"), lambda: _cerrar(app, m))])
     app.abrir(m)
 
 
@@ -160,7 +160,7 @@ def menu_guardian(p, f, refrescar):
             app.decir(PG.dejar(p, f), True)
             refrescar()
         mm = Menu(app, tr("¿Dejas a {n} en la protectora para siempre?").format(n=f["nombre"]),
-                  [Opcion(tr("No"), lambda: _cerrar(app, mm)), Opcion(tr("Sí, dejarl{o} allí").replace("{o}", "a" if f.get("sexo") == "m" else "o"), si)])
+                  [Opcion(tr("No"), lambda: _cerrar(app, mm)), Opcion(tr("Sí, dejarl{o} allí").replace("{o}", "a" if f.get("sexo") == "m" else "o"), si, ayuda=tr("Se queda en la protectora para siempre. No se puede deshacer."))])
         app.abrir(mm)
 
     def ops_g():

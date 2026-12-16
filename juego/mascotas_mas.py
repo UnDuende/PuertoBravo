@@ -188,7 +188,7 @@ class Mascotas(Subsistema):
                 PG.rastrear(p, c)
             return g
         m = Menu(app, tr("¿A quién rastrea {perro}?").format(perro=p.j.perro),
-                 [Opcion(tr("{quien}, a {m} metros").format(quien=c[1], m=int(c[0])), f(c)) for c in hay] + [Opcion(tr("Volver"), lambda: app.cerrar(m))])
+                 [Opcion(tr("{quien}, a {m} metros").format(quien=c[1], m=int(c[0])), f(c), ayuda=tr("Sigue su rastro y te lo marca en el GPS.")) for c in hay] + [Opcion(tr("Volver"), lambda: app.cerrar(m))])
         app.abrir(m)
 
     def enfermo(self):
