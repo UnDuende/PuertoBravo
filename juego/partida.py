@@ -1174,7 +1174,9 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         elif k == pygame.K_END:
             self.crucero_tecla_fin(mayus)                        # la velocidad fija al volante (ayudas_juego.py, 1.8.3)
         elif k == pygame.K_z:
-            if mayus and self.modo_adulto():
+            # corriendo (Mayúsculas y las flechas) la Z es el botiquín: antes abría tus sustancias en plena huida (issue 229)
+            moviendo = not j.veh and any(f in self.app.teclas for f in (pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT))
+            if mayus and self.modo_adulto() and not moviendo:
                 from . import menus_adultos
                 menus_adultos.menu_sustancias(self)
             else:

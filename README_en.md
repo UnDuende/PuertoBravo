@@ -678,6 +678,7 @@ Thanks to everyone who has helped make Puerto Bravo better through GitHub. Whene
 - [white-rice94](https://github.com/white-rice94): in 1.8.8, the proposal that menu and alert sounds play in stereo when their file is stereo.
 - [omidbadv](https://github.com/omidbadv): in 1.8.8, the report, with its log, that the grand casino's Poker tables closed the game.
 - [jellyassassin](https://github.com/jellyassassin): in 1.8.8, the proposal to know what people look like: the appearance of each person, your partner and your children, for those who cannot see.
+- [thuhanh1203-a11y](https://github.com/thuhanh1203-a11y): in 1.8.8, the report that while running, Z opened your substances instead of using a first aid kit.
 - The player forum community: in 1.8.6, the suggestions to knock people out instead of killing them and pin down whoever attacks you until the police arrive, and to give the police officer more real work, with backup on the radio, transporting arrests and the locker; and the reports of the street that stayed the same after spending hours indoors, the skipped mission that didn't pay when played, the 112 call that sent nobody, the kidnapped partner or child who were still at home, the deceased's people who became yours when carrying on as your heir, the car lent for a mission that counted as stolen, the divorce agreement that could be signed when it was no longer pending, the armored truck mission in Bahía del Ocaso, which talked about the army, and the special reserve officer who got fined on an assignment.
 
 ---

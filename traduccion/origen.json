@@ -114670,6 +114670,7 @@
 "editor/esquema_familia_peligro.py"
 ],
 "Motivo: {motivo}.": [
+"juego/academia_policia.py",
 "juego/agente.py"
 ],
 "Moto Avispa": [
@@ -212138,7 +212139,7 @@
 "juego/noqueo.py",
 "data/datos/vida_cotidiana.json"
 ],
-"usa un botiquín. Con tu salud al máximo, cura a uno de los tuyos que tengas al lado": [
+"usa un botiquín, también mientras corres con Mayúsculas. Con tu salud al máximo, cura a uno de los tuyos que tengas al lado": [
 "juego/ayuda.py"
 ],
 "usada por ": [

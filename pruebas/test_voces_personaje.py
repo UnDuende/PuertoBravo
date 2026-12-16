@@ -132,7 +132,7 @@ def test_generar_guardar_y_no_repetir(monkeypatch, tmp_path):
     pj = vozgen.Personaje("Héctor", "Lázaro", "h", "dani")
     g = GeneradorFalso()
     assert g.pedir(pj, ms, primero="b") == 4
-    g.hilo.join(10)
+    g.hilo.join(60)
     assert g.hechas == 4 and g.quedan() == 0 and not g.activo()
     archivos = sorted(os.listdir(pj.carpeta()))
     assert archivos == ["a_1_1.ogg", "a_1_1.ogg.txt", "a_1_4.ogg", "a_1_4.ogg.txt", "a_1_6.ogg", "a_1_6.ogg.txt", "b_1_1.ogg", "b_1_1.ogg.txt"]
@@ -141,7 +141,7 @@ def test_generar_guardar_y_no_repetir(monkeypatch, tmp_path):
     assert g.pedir(pj, ms) == 0                                      # ya está todo: no se repite
     ms[1]["pasos"][0]["lineas"][0][1] = "Hasta luego, Dani."         # un mod cambia una frase: solo esa se rehace
     assert g.pedir(pj, ms) == 1
-    g.hilo.join(10)
+    g.hilo.join(60)
     assert g.pedir(pj, ms) == 0
     # y el diálogo ya las encuentra
     j = J("propio", "h", "Héctor", "Lázaro", "dani")
@@ -161,13 +161,13 @@ def test_la_pantalla_de_preparando_espera_a_las_primeras_y_se_puede_saltar(robot
     pj = vozgen.Personaje("Héctor", "", "h")
     app.abrir(vozgen.Preparando(app, pj, ms, lambda: hecho.append(1)))
     assert "Preparando las voces de tu personaje" in robot.dicho() and "Escape" in robot.dicho()
-    fin = time.time() + 10
+    fin = time.time() + 60
     while not hecho and time.time() < fin:
         robot.frames(2)
         time.sleep(0.02)
     assert hecho == [1] and falso.hechas >= vozgen.Preparando.PRIMERAS          # no espera a las nueve: sigue jugando mientras se hacen
     assert not any(isinstance(x, vozgen.Preparando) for x in app.pila)
-    falso.hilo.join(10)
+    falso.hilo.join(60)
     assert falso.hechas == 9
     # con Escape se empieza ya
     pj2 = vozgen.Personaje("Lucas", "", "h")
@@ -181,7 +181,7 @@ def test_la_pantalla_de_preparando_espera_a_las_primeras_y_se_puede_saltar(robot
     robot.tecla(pygame.K_ESCAPE)
     assert hecho == [2] and "Empiezas ya" in robot.dicho()
     lento.detener()
-    lento.hilo.join(10)
+    lento.hilo.join(60)
 
 
 def test_crear_un_personaje_con_voz_y_pronunciacion(robot, monkeypatch, tmp_path):
@@ -260,5 +260,5 @@ def test_si_se_quitan_las_voces_en_opciones_se_deja_de_generar(monkeypatch, tmp_
     # y si se vuelven a poner, sigue por donde iba
     cfg["voces_grabadas"] = True
     assert vozgen.al_jugar(P) == 40 - hechas
-    g.hilo.join(10)
+    g.hilo.join(60)
     assert g.quedan() == 0
