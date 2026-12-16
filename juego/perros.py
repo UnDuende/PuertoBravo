@@ -54,40 +54,41 @@ AJ = Ajustes("perro_adiestrado", {
     "frases_aprende": [tr("{perro} ya sabe atacar a quien te agrede cuando se lo ordenes: está en su menú, con Mayúsculas Y.")],
 })
 
-# Las razas: {"id", "nombre", "desc", "fuerza", "velocidad", "inteligencia", "lealtad", "proteccion" (de 1 a 10),
+# Las razas: {"id", "nombre", "desc", "fuerza", "velocidad", "inteligencia", "lealtad", "proteccion", "olfato" (de 1 a 10; el olfato,
+# lo lejos que rastrea a una persona, perros_guardia.py),
 # "peso" (lo que sale en la protectora; 0, nunca), "genero" no: el sexo lo dice el perro}. La primera es la de serie.
 RAZAS_SERIE = [
     {"id": "mestizo", "nombre": tr("mestizo"), "desc": tr("Un poco de todo y muy buen carácter. Listo y fiel, aunque no es perro de pelea."),
-     "fuerza": 5, "velocidad": 6, "inteligencia": 6, "lealtad": 7, "proteccion": 5, "peso": 4},
+     "fuerza": 5, "velocidad": 6, "inteligencia": 6, "lealtad": 7, "proteccion": 5, "olfato": 6, "peso": 4},
     {"id": "pastor_aleman", "nombre": tr("pastor alemán"), "desc": tr("El perro de trabajo por excelencia: aprende rápido, obedece y protege."),
-     "fuerza": 7, "velocidad": 7, "inteligencia": 9, "lealtad": 9, "proteccion": 9, "peso": 3},
+     "fuerza": 7, "velocidad": 7, "inteligencia": 9, "lealtad": 9, "proteccion": 9, "olfato": 9, "peso": 3},
     {"id": "rottweiler", "nombre": tr("rottweiler"), "desc": tr("Fuerte y tranquilo; con los suyos, un guardián que no retrocede."),
-     "fuerza": 9, "velocidad": 5, "inteligencia": 7, "lealtad": 8, "proteccion": 9, "peso": 2},
+     "fuerza": 9, "velocidad": 5, "inteligencia": 7, "lealtad": 8, "proteccion": 9, "olfato": 6, "peso": 2},
     {"id": "doberman", "nombre": tr("dóberman"), "desc": tr("Rápido, atento y muy leal. Un guardián elegante."),
-     "fuerza": 7, "velocidad": 9, "inteligencia": 8, "lealtad": 8, "proteccion": 8, "peso": 2},
+     "fuerza": 7, "velocidad": 9, "inteligencia": 8, "lealtad": 8, "proteccion": 8, "olfato": 7, "peso": 2},
     {"id": "pitbull", "nombre": tr("pitbull"), "desc": tr("Muy fuerte y cariñoso con los suyos; si lo adiestras, defiende con todo."),
-     "fuerza": 9, "velocidad": 7, "inteligencia": 6, "lealtad": 8, "proteccion": 7, "peso": 2},
+     "fuerza": 9, "velocidad": 7, "inteligencia": 6, "lealtad": 8, "proteccion": 7, "olfato": 5, "peso": 2},
     {"id": "mastin", "nombre": tr("mastín español"), "desc": tr("Enorme y sereno, guardián de fincas de toda la vida. Lento, pero impone."),
-     "fuerza": 10, "velocidad": 3, "inteligencia": 5, "lealtad": 8, "proteccion": 9, "peso": 1},
+     "fuerza": 10, "velocidad": 3, "inteligencia": 5, "lealtad": 8, "proteccion": 9, "olfato": 5, "peso": 1},
     {"id": "labrador", "nombre": tr("labrador"), "desc": tr("Bueno con todo el mundo y con un olfato estupendo. De guardián, poco."),
-     "fuerza": 6, "velocidad": 6, "inteligencia": 8, "lealtad": 9, "proteccion": 3, "peso": 3},
+     "fuerza": 6, "velocidad": 6, "inteligencia": 8, "lealtad": 9, "proteccion": 3, "olfato": 9, "peso": 3},
     {"id": "golden", "nombre": tr("golden retriever"), "desc": tr("Dulce y obediente; aprende lo que le enseñes, menos a pelear."),
-     "fuerza": 5, "velocidad": 6, "inteligencia": 8, "lealtad": 9, "proteccion": 2, "peso": 2},
+     "fuerza": 5, "velocidad": 6, "inteligencia": 8, "lealtad": 9, "proteccion": 2, "olfato": 8, "peso": 2},
     {"id": "border_collie", "nombre": tr("border collie"), "desc": tr("El más listo de todos: aprende las órdenes enseguida."),
-     "fuerza": 4, "velocidad": 8, "inteligencia": 10, "lealtad": 8, "proteccion": 4, "peso": 2},
+     "fuerza": 4, "velocidad": 8, "inteligencia": 10, "lealtad": 8, "proteccion": 4, "olfato": 7, "peso": 2},
     {"id": "galgo", "nombre": tr("galgo"), "desc": tr("Corre como nadie y es muy tranquilo en casa. Tímido con los extraños."),
-     "fuerza": 4, "velocidad": 10, "inteligencia": 5, "lealtad": 6, "proteccion": 2, "peso": 2},
+     "fuerza": 4, "velocidad": 10, "inteligencia": 5, "lealtad": 6, "proteccion": 2, "olfato": 5, "peso": 2},
     {"id": "podenco", "nombre": tr("podenco"), "desc": tr("Cazador incansable, de olfato fino y muy independiente."),
-     "fuerza": 5, "velocidad": 8, "inteligencia": 6, "lealtad": 5, "proteccion": 3, "peso": 2},
+     "fuerza": 5, "velocidad": 8, "inteligencia": 6, "lealtad": 5, "proteccion": 3, "olfato": 9, "peso": 2},
     {"id": "beagle", "nombre": tr("beagle"), "desc": tr("Alegre y curioso; su nariz lo encuentra todo, aunque a veces no escucha."),
-     "fuerza": 3, "velocidad": 6, "inteligencia": 6, "lealtad": 6, "proteccion": 2, "peso": 2},
+     "fuerza": 3, "velocidad": 6, "inteligencia": 6, "lealtad": 6, "proteccion": 2, "olfato": 10, "peso": 2},
     {"id": "bulldog_frances", "nombre": tr("bulldog francés"), "desc": tr("Pequeño, cariñoso y cabezota. Avisa de todo, pero no muerde."),
-     "fuerza": 3, "velocidad": 3, "inteligencia": 5, "lealtad": 8, "proteccion": 3, "peso": 2},
+     "fuerza": 3, "velocidad": 3, "inteligencia": 5, "lealtad": 8, "proteccion": 3, "olfato": 4, "peso": 2},
     {"id": "chihuahua", "nombre": tr("chihuahua"), "desc": tr("Diminuto y valiente: ladra a quien haga falta, aunque poco más."),
-     "fuerza": 1, "velocidad": 5, "inteligencia": 6, "lealtad": 8, "proteccion": 4, "peso": 1},
+     "fuerza": 1, "velocidad": 5, "inteligencia": 6, "lealtad": 8, "proteccion": 4, "olfato": 5, "peso": 1},
 ]
 RAZAS = [dict(r) for r in RAZAS_SERIE]
-CARACTERISTICAS = ("fuerza", "velocidad", "inteligencia", "lealtad", "proteccion")
+CARACTERISTICAS = ("fuerza", "velocidad", "inteligencia", "lealtad", "proteccion", "olfato")
 
 
 def _n(v, serie=5.0):
@@ -121,7 +122,8 @@ def es_guardian(r):
 
 def raza_txt(r):
     """«pastor alemán: fuerza 7, velocidad 7...», y si es guardián."""
-    nombres = {"fuerza": tr("fuerza"), "velocidad": tr("velocidad"), "inteligencia": tr("inteligencia"), "lealtad": tr("lealtad"), "proteccion": tr("protección")}
+    nombres = {"fuerza": tr("fuerza"), "velocidad": tr("velocidad"), "inteligencia": tr("inteligencia"), "lealtad": tr("lealtad"), "proteccion": tr("protección"),
+               "olfato": tr("olfato")}
     cars = ", ".join(tr("{k} {v}").format(k=nombres[k], v=int(car(r, k))) for k in CARACTERISTICAS)
     return tr("{raza}, {guardian}. {cars}, de diez.").format(raza=r.get("nombre", ""), guardian=tr("guardián") if es_guardian(r) else tr("de compañía"), cars=cars)
 
@@ -154,11 +156,11 @@ def defensa_activa(p):
 
 
 def huecos(p, texto, **kw):
-    """{perro} su nombre, {o} su terminación (de serie, perro macho: o) y lo demás que se pase."""
+    """{perro} su nombre, {o} su terminación (o si es macho, a si es hembra) y lo demás que se pase."""
     from .genero import resolver
     texto = resolver(texto)
     kw.setdefault("perro", p.j.perro)
-    kw.setdefault("o", "o")
+    kw.setdefault("o", "a" if getattr(getattr(p.j, "mascotas_mas", None), "perro_sexo", "") == "m" else "o")
     for k, v in kw.items():
         texto = texto.replace("{" + k + "}", str(v))
     return texto
@@ -372,10 +374,11 @@ def sortear_raza(azar=random):
     return azar.choices(cands, weights=[float(r.get("peso", 1) or 1) for r in cands])[0]
 
 
-def al_adoptar(p, rid):
-    """Un perro nuevo: su raza y el adiestramiento a cero."""
+def al_adoptar(p, rid, sexo="h"):
+    """Un perro nuevo: su raza, su sexo (h macho, m hembra) y el adiestramiento a cero."""
     p.j.perro_raza = rid
     p.j.perro_adiestra = {}
+    p.j.mascotas_mas.perro_sexo = sexo if sexo in ("h", "m") else "h"
     d = p.perro()
     if d is not None:
         d.ataca = None

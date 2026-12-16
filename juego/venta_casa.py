@@ -141,6 +141,7 @@ def vender(p, l, otra=None):
         p.mudar_convivencia(otra)
         if pers is not None:
             partes.append(AJ.frase("frases_mudanza_pareja", n=pers["nombre"], otra=p.nombre_lugar(otra)))
+    partes += p.sis.mascotas.al_dejar_casa(l, otra)            # tu gato, tu perro y los que la guardan se van a la otra (mascotas_hogar.py)
     j.propiedades.remove(l.id)
     if euros > 0:
         p.dar_dinero(euros)

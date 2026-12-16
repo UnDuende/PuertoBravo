@@ -575,6 +575,8 @@ def _represalia(p, l, e, rng):
         if rng.random() * 100 < AJ("pierde_denuncia"):
             perder(p, l, e, "frases_denuncia_pierdes")
     elif que == "banda":
+        if p.sis.mascotas.repele("lugar", l.id):                 # un perro que guarda el local los espanta (perros_guardia.py)
+            return
         mapa = p.mapas.get(l.mapa)                               # las de la época del local (1.8.4)
         bandas = [b for b in gente.nombres_bandas(getattr(mapa, "epoca", None) or None, getattr(mapa, "id", None)) if b != p.j.banda_nombre] or [tr("una banda")]
         banda = rng.choice(bandas)

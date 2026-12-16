@@ -515,7 +515,10 @@ class Sedes(Subsistema):
             m["al_completar"] = lambda: p.decir(AJ.frase("frases_asalto_aguanta", rival=a["rival"], barrio=self.nombre_barrio(x)))
             p._empezar_repetible(m)
             return
-        defensa = int(x.get("resistencia", 0)) + self._vigilantes(x) * AJ("vigilante")
+        defensa = int(x.get("resistencia", 0)) + self._vigilantes(x) * AJ("vigilante") + p.sis.mascotas.defensa("sede", x["uid"], "sede_por_proteccion")
+        ladra = p.sis.mascotas.aviso("sede", x["uid"])           # los perros que la guardan avisan y suman (perros_guardia.py)
+        if ladra:
+            p.decir(ladra)
         if defensa + random.randint(0, 40) >= AJ("asalto_fuerza") * p.sis.coaliciones.fuerza_sede(bandas):
             x["resistencia"] = max(0, int(x.get("resistencia", 0)) - AJ.entero("asalto_resistencia") // 2)
             p.decir(AJ.frase("frases_asalto_aguanta", rival=a["rival"], barrio=self.nombre_barrio(x)))

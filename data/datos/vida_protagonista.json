@@ -2347,6 +2347,7 @@
    "inteligencia": 6,
    "lealtad": 7,
    "proteccion": 5,
+   "olfato": 6,
    "peso": 4
   },
   {
@@ -2358,6 +2359,7 @@
    "inteligencia": 9,
    "lealtad": 9,
    "proteccion": 9,
+   "olfato": 9,
    "peso": 3
   },
   {
@@ -2369,6 +2371,7 @@
    "inteligencia": 7,
    "lealtad": 8,
    "proteccion": 9,
+   "olfato": 6,
    "peso": 2
   },
   {
@@ -2380,6 +2383,7 @@
    "inteligencia": 8,
    "lealtad": 8,
    "proteccion": 8,
+   "olfato": 7,
    "peso": 2
   },
   {
@@ -2391,6 +2395,7 @@
    "inteligencia": 6,
    "lealtad": 8,
    "proteccion": 7,
+   "olfato": 5,
    "peso": 2
   },
   {
@@ -2402,6 +2407,7 @@
    "inteligencia": 5,
    "lealtad": 8,
    "proteccion": 9,
+   "olfato": 5,
    "peso": 1
   },
   {
@@ -2413,6 +2419,7 @@
    "inteligencia": 8,
    "lealtad": 9,
    "proteccion": 3,
+   "olfato": 9,
    "peso": 3
   },
   {
@@ -2424,6 +2431,7 @@
    "inteligencia": 8,
    "lealtad": 9,
    "proteccion": 2,
+   "olfato": 8,
    "peso": 2
   },
   {
@@ -2435,6 +2443,7 @@
    "inteligencia": 10,
    "lealtad": 8,
    "proteccion": 4,
+   "olfato": 7,
    "peso": 2
   },
   {
@@ -2446,6 +2455,7 @@
    "inteligencia": 5,
    "lealtad": 6,
    "proteccion": 2,
+   "olfato": 5,
    "peso": 2
   },
   {
@@ -2457,6 +2467,7 @@
    "inteligencia": 6,
    "lealtad": 5,
    "proteccion": 3,
+   "olfato": 9,
    "peso": 2
   },
   {
@@ -2468,6 +2479,7 @@
    "inteligencia": 6,
    "lealtad": 6,
    "proteccion": 2,
+   "olfato": 10,
    "peso": 2
   },
   {
@@ -2479,6 +2491,7 @@
    "inteligencia": 5,
    "lealtad": 8,
    "proteccion": 3,
+   "olfato": 4,
    "peso": 2
   },
   {
@@ -2490,6 +2503,7 @@
    "inteligencia": 6,
    "lealtad": 8,
    "proteccion": 4,
+   "olfato": 5,
    "peso": 1
   }
  ]
