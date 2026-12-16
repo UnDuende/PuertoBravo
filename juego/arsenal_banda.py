@@ -8,8 +8,11 @@ daño, sin gastar balas. Ahora:
   casas, y las que salen de tu taller de armas (taller_modelos.py). Se mira desde el móvil, en Tu banda.
 - Cada uno de los tuyos puede llevar un arma principal y una secundaria del armero. Si no le das ninguna, sale con la de
   siempre. Pelea con su arma de verdad: su daño, su alcance, su ritmo y su sonido, los mismos que si la llevaras tú; con
-  un arma de cuerpo a cuerpo se acerca a quien ataca. Con «con munición», que es lo de serie, gastan las balas del
-  armero: sin balas lo dicen y pasan a la secundaria.
+  un arma de cuerpo a cuerpo se acerca a quien ataca. Con «con munición», que es lo de serie, al darle un arma de fuego
+  se lleva del armero el cargador lleno y unos cargadores más; dispara lo que lleva, recarga entre cargador y cargador
+  y, cuando se le acaba, recarga del armero de la banda, que es de donde se gasta (opción «Los tuyos recargan del
+  armero»). Sin balas ni en el armero, lo dicen y pasan a la secundaria. Al quitarle el arma, lo que le quede de balas
+  vuelve al armero.
 - Con J, con uno de los tuyos al lado, su menú: su equipo, cambiarle el arma, que te espere ahí o que vuelva contigo, y su
   ficha. Con Mayúsculas J, «Elegir a uno de los tuyos» da órdenes solo a esa persona.
 - Si alguien deja la banda, muere o lo detienen, su equipo se pierde.
@@ -28,6 +31,7 @@ from .golpes import menu_miembro
 
 AJ = Ajustes("arsenal_banda", {
     "balas_por_arma": 24, "espera_min": 0.35, "espera_mult": 2.5, "dano_pct": 85, "cuerpo_cerca": 8, "aviso_cada": 6, "historial": 30,
+    "cargadores_lleva": 3, "recarga_seg": 1.8,
 }, {
     "tipos": ["fuego", "cuerpo"],
     "frases_sin_balas": [tr("{n}: «¡Me he quedado sin balas!»"), tr("{n}: «¡Sin munición! Saco la otra.»")],
@@ -37,9 +41,22 @@ AJ = Ajustes("arsenal_banda", {
     "frases_espera": [tr("{n}: «Aquí me quedo.»")],
     "frases_viene": [tr("{n}: «Voy contigo.»")],
     "frases_perdida": [tr("Has perdido lo que llevaba {n}: {cosas}.")],
-}, cero=("aviso_cada",))
+    "frases_dar_balas": [tr("Se lleva del armero {b} balas de {arma}.")],
+    "frases_recarga_armero": [tr("{n} recarga del armero de la banda: {b} balas de {arma}. En el armero quedan {q}."),
+                              tr("{n}: «¡Me quedo sin balas, tiro del armero!». Coge {b} de {arma}; quedan {q}.")],
+}, cero=("aviso_cada", "cargadores_lleva", "recarga_seg"))
 
 MODOS = ("municion", "sin_municion", "no")
+RECARGA = ("armero", "callado", "no")
+
+
+def recarga(p):
+    """La opción «Los tuyos recargan del armero»: armero (y lo dicen), callado (sin decirlo) o no (solo lo que llevan)."""
+    try:
+        v = p.cfg["arsenal_recarga"]
+    except (KeyError, TypeError, AttributeError):
+        v = "armero"
+    return v if v in RECARGA else "armero"
 
 
 def modo(p):
@@ -113,26 +130,73 @@ class Arsenal(Subsistema):
         return self.j.arsenal.equipo.get(str(fid), {})
 
     def dar(self, f, ident, cual="pri"):
-        """Le das un arma del armero como principal o secundaria; la que llevaba vuelve al armero."""
+        """Le das un arma del armero como principal o secundaria; la que llevaba vuelve al armero, con sus balas. Con
+        munición, se lleva del armero el cargador lleno y unos cargadores más."""
         if not self.sacar(ident):
             return ""
         eq = self.j.arsenal.equipo.setdefault(str(f["id"]), {})
-        if eq.get(cual):
-            self.meter(eq[cual], 1, quien=f["n"])
+        antes = eq.get(cual)
         eq[cual] = ident
+        if antes:
+            self.meter(antes, 1, balas=self._soltar_balas(eq, antes), quien=f["n"])
         self._armar_presente(f)
         self.p.son("recarga", cat="interfaz", vol=0.7)
         self.apuntar(tr("{n} lleva {arma}").format(n=f["n"], arma=self.nombre_arma(ident)))
-        return AJ.frase("frases_dar", n=f["n"], arma=self.nombre_arma(ident))
+        texto = AJ.frase("frases_dar", n=f["n"], arma=self.nombre_arma(ident))
+        b = self._cargar(eq, ident)
+        if b:
+            texto += " " + AJ.frase("frases_dar_balas", b=b, arma=self.nombre_arma(ident))
+        return texto
 
     def quitar(self, f, cual):
         eq = self.j.arsenal.equipo.get(str(f["id"]), {})
         ident = eq.pop(cual, None)
         if not ident:
             return ""
-        self.meter(ident, 1, quien=f["n"])
+        self.meter(ident, 1, balas=self._soltar_balas(eq, ident), quien=f["n"])
         self._armar_presente(f)
         return AJ.frase("frases_quitar", n=f["n"], arma=self.nombre_arma(ident))
+
+    # ------------------------------------------------------------------ las balas que lleva cada uno
+    def _cap(self, ident):
+        return max(1, int(self._arma(ident).get("cargador", 0) or 0))
+
+    def balas_de(self, eq, ident):
+        """Las balas que lleva de esa arma: {"c": en el cargador, "r": de reserva}. Sin apuntar, ninguna (las partidas de
+        antes): recarga del armero al primer disparo."""
+        m = eq.setdefault("municion", {})
+        b = m.get(ident)
+        if not isinstance(b, dict):
+            b = m[ident] = {"c": 0, "r": 0}
+        return b
+
+    def lleva(self, eq, ident):
+        b = (eq.get("municion") or {}).get(ident) or {}
+        return int(b.get("c", 0) or 0) + int(b.get("r", 0) or 0)
+
+    def _cargar(self, eq, ident, tope=None):
+        """Se lleva del armero hasta el cargador lleno y los cargadores de más que diga el editor. Devuelve cuántas."""
+        if modo(self.p) != "municion" or self._arma(ident).get("tipo") != "fuego":
+            return 0
+        st = self.j.arsenal
+        b = self.balas_de(eq, ident)
+        cap = self._cap(ident)
+        quiere = cap * (1 + AJ.entero("cargadores_lleva")) - b["c"] - b["r"] if tope is None else tope
+        n = max(0, min(int(st.municion.get(ident, 0)), quiere))
+        if n <= 0:
+            return 0
+        st.municion[ident] = int(st.municion.get(ident, 0)) - n
+        mete = min(n, cap - b["c"])
+        b["c"] += mete
+        b["r"] += n - mete
+        return n
+
+    def _soltar_balas(self, eq, ident):
+        """Lo que lleva de esa arma vuelve con ella al armero, si ya no la lleva ni de principal ni de secundaria."""
+        if ident in (eq.get("pri"), eq.get("sec")):
+            return 0
+        b = (eq.get("municion") or {}).pop(ident, None) or {}
+        return int(b.get("c", 0) or 0) + int(b.get("r", 0) or 0)
 
     def arma_de(self, f):
         """La que saca al llamarle (sistemas.llamar): su principal o, si no tiene, la de siempre (None)."""
@@ -152,8 +216,9 @@ class Arsenal(Subsistema):
         sec = self.nombre_arma(eq["sec"]) if eq.get("sec") else tr("ninguna")
         t = tr("Arma principal: {a}. Secundaria: {b}.").format(a=pri, b=sec)
         if modo(self.p) == "municion":
-            for i in [x for x in (eq.get("pri"), eq.get("sec")) if x and self._arma(x).get("tipo") == "fuego"]:
-                t += " " + tr("Balas de {arma} en el armero: {n}.").format(arma=self.nombre_arma(i), n=int(self.j.arsenal.municion.get(i, 0)))
+            for i in dict.fromkeys(x for x in (eq.get("pri"), eq.get("sec")) if x and self._arma(x).get("tipo") == "fuego"):
+                t += " " + tr("Lleva {b} balas de {arma}; en el armero, {n}.").format(b=self.lleva(eq, i), arma=self.nombre_arma(i),
+                                                                                    n=int(self.j.arsenal.municion.get(i, 0)))
         return t
 
     # ------------------------------------------------------------------ en la pelea
@@ -182,18 +247,40 @@ class Arsenal(Subsistema):
         if dist > float(d.get("alcance", 35)):
             return 0, None, 0.4
         if modo(self.p) == "municion":
+            b = self.balas_de(eq, ident)
+            if b["c"] <= 0:
+                return self._recargar(a, eq, ident, b)
+            b["c"] -= 1
+        return dano, d.get("sonido", "disparo_pistola"), espera
+
+    def _recargar(self, a, eq, ident, b):
+        """Cargador vacío: mete otro de lo que lleva y, si no le queda, recarga del armero de la banda (y se gasta de allí).
+        Sin balas ni en el armero, lo dice y pasa a la secundaria. Devuelve (daño, sonido, espera) de ese turno."""
+        if b["r"] <= 0:
             st = self.j.arsenal
-            if int(st.municion.get(ident, 0)) <= 0:
+            if recarga(self.p) == "no" or int(st.municion.get(ident, 0)) <= 0:
                 self._sin_balas(a, eq, ident)
                 return 0, "sin_balas", 1.0
-            st.municion[ident] = int(st.municion[ident]) - 1
-        return dano, d.get("sonido", "disparo_pistola"), espera
+            n = self._cargar(eq, ident)
+            self.apuntar(tr("{n} recarga {b} balas de {arma}").format(n=self._nombre(a), b=n, arma=self.nombre_arma(ident)))
+            if recarga(self.p) == "armero":
+                self.p.decir(AJ.frase("frases_recarga_armero", n=self._nombre(a), b=n, arma=self.nombre_arma(ident), q=int(st.municion.get(ident, 0))))
+        else:
+            mete = min(b["r"], self._cap(ident) - b["c"])
+            b["c"] += mete
+            b["r"] -= mete
+        return 0, "recarga", max(AJ("espera_min"), AJ("recarga_seg")) * random.uniform(0.9, 1.2)
+
+    @staticmethod
+    def _nombre(a):
+        return (getattr(a, "nombre", "") or tr("Uno de los tuyos")).split(",")[0]
 
     def _sin_balas(self, a, eq, ident):
         p = self.p
         n = getattr(a, "nombre", "") or tr("Uno de los tuyos")
         otra = eq.get("sec") if ident == eq.get("pri") else eq.get("pri")
-        if otra and (self._arma(otra).get("tipo") == "cuerpo" or int(self.j.arsenal.municion.get(otra, 0)) > 0):
+        tiene = self.lleva(eq, otra) > 0 or (recarga(p) != "no" and int(self.j.arsenal.municion.get(otra, 0)) > 0) if otra else False
+        if otra and otra != ident and (self._arma(otra).get("tipo") == "cuerpo" or tiene):
             a.arma = otra
             p.decir(AJ.frase("frases_sin_balas", n=n.split(",")[0]) + " " + AJ.frase("frases_cambio", n=n.split(",")[0], arma=self.nombre_arma(otra)))
             return
@@ -471,11 +558,22 @@ class Arsenal(Subsistema):
                        ayuda=tr("Una orden solo para esa persona: que espere o que venga, su arma, que se vaya a casa o su ficha."))]
 
 
-def opciones(lista_p):
+def opciones(lista_p, Depende=None):
+    return [*_opcion_armas(lista_p), lista_p("arsenal_recarga", tr("Los tuyos recargan del armero"),
+            {"armero": tr("sí, y lo dicen"), "callado": tr("sí, sin decirlo"), "no": tr("no, solo lo que llevan")},
+            tr("Con las armas de tu banda con munición: al darle un arma de fuego a uno de los tuyos, se lleva del armero el cargador lleno y {n} cargadores más, "
+               "dispara lo que lleva y recarga entre cargador y cargador. Con sí, y lo dicen, que es lo de serie, cuando se le acaba lo que lleva recarga del armero "
+               "de la banda, que es de donde se gasta, y se dice cuántas coge y cuántas quedan; así usan toda la munición que dejas en el armero. Con sí, sin decirlo, "
+               "igual pero sin avisar. Con no, solo usan lo que se llevaron al darles el arma: cuando se les acaba, lo dicen y pasan a la secundaria. Al quitarle el "
+               "arma, lo que le quede vuelve al armero. Cuántos cargadores se llevan, en el editor de mods.").format(n=AJ.entero("cargadores_lleva")),
+            depende=Depende("arsenal_banda", cuando=lambda c: c["arsenal_banda"] == "municion") if Depende else None)]
+
+
+def _opcion_armas(lista_p):
     return [lista_p("arsenal_banda", tr("Las armas de tu banda"),
                     {"municion": tr("cada uno con la suya, con munición"), "sin_municion": tr("cada uno con la suya, sin gastar munición"), "no": tr("como antes")},
                     tr("Tu banda tiene un armero, en el móvil, en Tu banda: dejas tus armas con sus balas, las de tu taller de armas van allí, y coges las que quieras. "
                        "En la ficha de cada uno le das un arma principal y una secundaria; sin ninguna, sale con la de siempre. Pelean con su arma de verdad, con su "
                        "daño, su alcance y su sonido. Con J, con uno de los tuyos al lado, su menú; con Mayúsculas J, Elegir a uno de los tuyos. Con munición, que es lo de "
-                       "serie, gastan las balas del armero y, sin balas, pasan a la secundaria; sin gastar munición, las balas no se acaban; como antes, sacan un arma "
+                       "serie, se llevan balas del armero, recargan y, sin balas, pasan a la secundaria; sin gastar munición, las balas no se acaban; como antes, sacan un arma "
                        "al azar y no hay armero."))]

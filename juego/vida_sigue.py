@@ -64,6 +64,12 @@ AJR = Ajustes("ropa_olor", {
     "frases_olisquea": [tr("Un vigilante olisquea el aire y se vuelve hacia donde estás. Te ha olido antes de verte.")],
     "frases_perfume": [tr("Unas gotas de perfume. Te sientes otra persona: la gente lo notará un rato.")],
     "frases_policia_sangre": [tr("Un agente se fija en la mancha de sangre de tu ropa y se lleva la mano a la radio.")],
+    "frases_sangre_propia": [tr("Un agente se fija en la sangre de tu ropa. Le enseñas el golpe: «Es mía, me han atacado». Asiente: «Que te lo miren»."),
+                             tr("«¿Eso es sangre?», te pregunta un agente. Le explicas que es tuya, de una pelea en la que te pegaron, y te deja seguir.")],
+    "frases_sangre_servicio": [tr("Un agente se fija en la sangre de tu ropa. «De la detención», le dices. Asiente: «Pásate por la lavandería»."),
+                               tr("Otro agente ve la sangre de tu ropa y le cuentas el aviso. «Gajes del oficio», dice, y sigue a lo suyo.")],
+    "frases_sangre_defensa": [tr("Un agente se fija en la sangre de tu ropa. Le cuentas que te atacaron y te defendiste; lo apunta y te deja ir."),
+                              tr("«¿Y esa sangre?» Explicas a un agente que alguien fue a por ti primero. Te mira un momento y asiente.")],
 }, cero=("comentario_prob", "trato_pct", "policia_prob", "desgaste_dia", "desgaste_lavado", "lavanderia_precio", "lavado_horas", "olor_metros",
          "perfume_trato", "barro_cantidad"))
 
@@ -109,6 +115,8 @@ MANCHAS_SERIE = [
     {"id": "barro", "nombre": tr("barro"), "lluvia": True, "cantidad": 4, "trato": 3, "frases": [tr("«Vienes perdid[o|a] de barro», te dice {n}.")]},
 ]
 TEMAS, MANCHAS = [], []
+# De dónde puede venir la sangre que se explica a la policía (vs_manchar); son claves de la partida, no se traducen.
+ORIGENES_SANGRE = ("propia", "servicio", "defensa")
 
 
 def configurar(datos):
@@ -133,6 +141,19 @@ def mancha(ident):
 
 def gustos_activo(p):
     return bool(p.cfg["gustos_cumples"]) and not p.en_servidor
+
+
+def opciones(lista_p, Depende):
+    """La opción de la sangre de la ropa ante la policía, en Opciones, junto a Ropa sucia y olor."""
+    return [lista_p("ropa_sangre", tr("La sangre de tu ropa ante la policía"),
+                    {"explica": tr("se explica si es tuya o de servicio"), "siempre": tr("cualquier mancha te delata"), "nunca": tr("no te delata")},
+                    tr("Con la ropa sucia en realista, una mancha grande de sangre puede delatarte ante un policía cercano. Con se explica, que es lo de serie, "
+                       "el juego recuerda de dónde viene: la de tus propias heridas cuando te pegan o te disparan, la de un aviso estando de servicio como agente "
+                       "(una detención, un sospechoso abatido) y la de quien te atacó primero, en defensa propia, se explica al agente que te para, que te deja "
+                       "seguir sin delito ni apercibimiento; solo cuenta la sangre de otra gente que no sabrías explicar. Con cualquier mancha te delata, lo de "
+                       "antes: de agente de servicio te cuesta un apercibimiento, y si no, un delito. Con no te delata, la policía no se fija en la sangre. "
+                       "La sangre se quita lavando la ropa. En un servidor en línea no cuenta."),
+                    depende=Depende("ropa_olor", cuando=lambda c: c["ropa_olor"] == "realista"))]
 
 
 def ropa_activa(p):
@@ -329,7 +350,10 @@ class VidaSigue:
     def _vs_factor(self):
         return AJR("realista") if self.cfg["ropa_olor"] == "realista" else AJR("suave")
 
-    def vs_manchar(self, ident, cantidad=None):
+    def vs_manchar(self, ident, cantidad=None, origen=None):
+        """Mancha la ropa que llevas. En una mancha que delata (la sangre), `origen` dice de quién es lo que se añade, para
+        poder explicarlo a la policía: "propia" (tus heridas), "servicio" (de agente, en un aviso), "defensa" (de quien te
+        atacó primero) o None (de otra persona: eso no se explica)."""
         if not ropa_activa(self):
             return
         m = mancha(ident)
@@ -337,7 +361,22 @@ class VidaSigue:
             return
         e = self.vs_ropa()
         n = _num(m.get("cantidad"), 10) if cantidad is None else cantidad
-        e["m"][ident] = min(100.0, _num(e["m"].get(ident), 0) + n * self._vs_factor())
+        antes = _num(e["m"].get(ident), 0)
+        e["m"][ident] = min(100.0, antes + n * self._vs_factor())
+        if m.get("delata") and origen in ORIGENES_SANGRE:
+            sg = e.setdefault("sg", {})
+            sg[origen] = _num(sg.get(origen), 0) + (e["m"][ident] - antes)
+
+    def _vs_origen_sangre(self, nombre, xy):
+        """De quién es la sangre que salpica al oír `nombre` en `xy`: la tuya (tu propio quejido, que suena sin sitio), la
+        de un aviso estando de servicio, la de quien te atacó primero, o None si es de otra persona."""
+        if xy is None:
+            return "propia"
+        if hasattr(self, "de_servicio") and self.de_servicio():
+            return "servicio"
+        if any(q.x == xy[0] and q.y == xy[1] and getattr(q, "agresor", False) and not getattr(q, "provocado", False) for q in self.personas):
+            return "defensa"
+        return None
 
     def vs_manchar_por_sonido(self, nombre, xy=None):
         if not ropa_activa(self) or self.j.veh:
@@ -350,7 +389,16 @@ class VidaSigue:
                     if math.hypot(xy[0] - x, xy[1] - y) > metros:
                         continue
                 if random.random() * 100 < _num(m.get("prob"), 100):
-                    self.vs_manchar(m["id"])
+                    self.vs_manchar(m["id"], origen=self._vs_origen_sangre(nombre, xy) if m.get("delata") else None)
+
+    def vs_sangre_explicable(self, e=None):
+        """La sangre de tu ropa: (la que no sabrías explicar, de dónde viene sobre todo la que sí). La que se manchó antes de
+        llevar la cuenta, o de otra persona, no se explica."""
+        e = self.vs_ropa() if e is None else e
+        total = _num(e["m"].get("sangre"), 0)
+        sg = {k: _num(v, 0) for k, v in (e.get("sg") or {}).items() if k in ORIGENES_SANGRE}
+        explica = min(total, sum(sg.values()))
+        return total - explica, (max(sg, key=sg.get) if explica > 0 else None)
 
     def vs_mancha_visible(self):
         """La mancha que más se ve, o None."""
@@ -401,7 +449,8 @@ class VidaSigue:
             return False, ""
         for e in self.mv()["ropa"].values():
             if isinstance(e, dict):
-                e["m"] = {}
+                e["m"], e["sg"] = {}, {}
+                e.pop("sg_dicho", None)
                 e["g"] = min(100.0, _num(e.get("g")) + AJR("desgaste_lavado"))
         self.son("lavadora", cat="interfaz", vol=0.6)
         if AJR("lavado_horas"):
@@ -449,17 +498,27 @@ class VidaSigue:
                         self.vs_manchar(m["id"], _num(m.get("cantidad"), AJR("barro_cantidad")))
         m = mancha("sangre")
         e = self.vs_ropa()
-        if m is None or not m.get("delata") or self.cfg["ropa_olor"] != "realista" or _num(e["m"].get("sangre")) < AJR("sangre_umbral") or self.j.estrellas or self.j.veh:
+        modo = self.cfg["ropa_sangre"]
+        if m is None or not m.get("delata") or self.cfg["ropa_olor"] != "realista" or modo == "nunca" or _num(e["m"].get("sangre")) < AJR("sangre_umbral") \
+                or self.j.estrellas or self.j.veh:
             return
         self._vs_t_poli = getattr(self, "_vs_t_poli", 0.0) - dt
         if self._vs_t_poli > 0:
             return
         self._vs_t_poli = AJR("policia_cada")
         x, y = self.pos()
-        poli = [q for q in self.personas if q.tipo == "policia" and not q.muerto and q.dist(x, y) <= AJR("policia_metros")]
-        if poli and random.random() * 100 < AJR("policia_prob"):
-            self.decir(quien_es(AJR.frase("frases_policia_sangre")), True)
-            self.delito(1, tr("ropa manchada de sangre"))
+        poli = [q for q in self.personas if q.tipo == "policia" and not q.muerto and not getattr(q, "companero", False) and q.dist(x, y) <= AJR("policia_metros")]
+        if not poli or random.random() * 100 >= AJR("policia_prob"):
+            return
+        ajena, origen = self.vs_sangre_explicable(e)
+        if modo == "explica" and ajena < AJR("sangre_umbral"):
+            total = _num(e["m"].get("sangre"))
+            if total > _num(e.get("sg_dicho"), -1):              # se explica una vez; se vuelve a preguntar si se mancha más
+                e["sg_dicho"] = total
+                self.decir(quien_es(AJR.frase("frases_sangre_" + (origen or "propia"))), True)
+            return
+        self.decir(quien_es(AJR.frase("frases_policia_sangre")), True)
+        self.delito(1, tr("ropa manchada de sangre"))
 
     # ================================================================== envejecer
     def vs_edad(self):

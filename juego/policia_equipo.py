@@ -55,6 +55,11 @@ AJ = Ajustes("policia_equipo", {
     "orden_patrulla_metros": 18, "orden_patrulla_vel": 12,
     # el conductor que se va tras la multa o el aviso (agente_servicio.py)
     "conductor_vel_min": 8, "conductor_vel_max": 12, "conductor_salud_min": 20,
+    # el arma de servicio que da el armero al entrar de servicio, con su munición de reserva
+    "servicio_municion": 24,
+    # quien patrulla contigo te defiende y te ayuda a reducir a quien se resiste (patrulla_ordenes.py)
+    "defiende_metros": 18, "defiende_cada": 1.6, "defiende_acierto": 45, "defiende_dano": 12, "defiende_aviso_cada": 15,
+    "ayuda_metros": 8, "ayuda_forcejeo": 3.0, "ayuda_reduce_pct": 45, "ayuda_espera": 10,
 }, {
     "companeros": [tr("Julián Ortega"), tr("Marcos Ibarra"), tr("Tomás Llorente"), tr("Rafael Montes")],
     "companeras": [tr("Lucía Benavides"), tr("Marta Quiroga"), tr("Elena Soto"), tr("Carmen Rius")],
@@ -130,8 +135,23 @@ AJ = Ajustes("policia_equipo", {
     "frases_estado_trae": [tr("{nombre}, por la emisora: «Voy con el coche, llego enseguida».")],
     "frases_conductor_marcha": [tr("El conductor sube la ventanilla, pone el intermitente y se incorpora despacio a la calzada."),
                                 tr("Arranca, levanta una mano a modo de despedida y se aleja calle abajo, esta vez sin prisas.")],
+    "servicio_armas": ["pistola"],
+    "frases_arma_servicio": [tr("El armero te entrega el arma de servicio: {lista}. Firmas el libro; se devuelve al acabar el turno."),
+                             tr("Recoges el arma reglamentaria del turno: {lista}. Al acabar, vuelve al armero.")],
+    "frases_arma_servicio_tuya": [tr("Llevas tu {arma}: el armero te llena el cargador y te presta {balas} balas de reserva para el turno.")],
+    "frases_municion_devuelta": [tr("Devuelves en el armero las balas de reserva que te prestaron: {lista}.")],
+    "frases_defiende": [tr("{nombre}: «¡Policía, quieto!». Dispara a {agresor}, que iba a por ti."),
+                        tr("{nombre} desenfunda y abre fuego contra {agresor} para cubrirte."),
+                        tr("{nombre}: «¡Te cubro!». Dispara a {agresor}.")],
+    "frases_ayuda_va": [tr("{nombre}: «¡Te echo una mano!». Se lanza a por {sospechoso}."),
+                        tr("{nombre} se echa encima de {sospechoso} para sujetarle.")],
+    "frases_ayuda_reduce": [tr("{nombre} reduce a {sospechoso} contra el suelo: «¡Ya está! Espósale tú». Acércate y pulsa Intro."),
+                            tr("{nombre} le retuerce el brazo a {sospechoso} y le deja de rodillas: «Tuyo». Acércate y pulsa Intro para esposarle.")],
+    "frases_ayuda_suelta": [tr("{sospechoso} se zafa de {nombre}: «¡Se me ha soltado!»."),
+                            tr("{nombre} no puede con {sospechoso}, que se suelta de un tirón.")],
 }, cero=("rango_patrulla_fija", "rango_equipo", "rango_escuadron", "vivo_extra", "denuncia_pct", "chantaje_pct", "denuncia_prospera", "recogida_paga",
-         "escuadron_n", "equipo_chaleco", "equipo_municion", "denuncia_min", "orden_reduce_pct", "conductor_salud_min"))
+         "escuadron_n", "equipo_chaleco", "equipo_municion", "denuncia_min", "orden_reduce_pct", "conductor_salud_min", "servicio_municion",
+         "defiende_acierto", "defiende_dano", "ayuda_reduce_pct"))
 
 
 def opciones(lista_p, si_no):
@@ -153,6 +173,14 @@ def opciones(lista_p, si_no):
                   r1=_rango(AJ.entero("rango_equipo")), r2=_rango(AJ.entero("rango_patrulla_fija")), r3=_rango(AJ.entero("rango_escuadron")),
                   n=AJ.entero("escuadron_n"), e=AJ.entero("vivo_extra")),
               depende="oficio_policia"),
+        lista_p("policia_arma_servicio", tr("De agente, el arma de servicio"),
+                {"reserva": tr("con su munición de reserva"), "cargador": tr("con el cargador lleno, sin reserva"), "no": tr("no, solo la que compres")},
+                tr("Con su munición de reserva, que es lo de serie, al entrar de servicio, en la comisaría o desde tu coche patrulla, el armero te entrega el arma "
+                   "reglamentaria, como la llevan los demás agentes (de serie, una pistola), con el cargador lleno y {balas} balas de reserva, y se devuelve al "
+                   "acabar el turno. Si ya tienes una tuya, te llena el cargador y te presta la reserva, que también se devuelve. Con el cargador lleno, sin reserva, "
+                   "solo lo que cabe en el cargador. Con no, como antes: solo llevas la que compres, y el rango da más equipo. El arma y las balas se cambian en el "
+                   "editor de mods. Solo jugando en solitario.").format(balas=AJ.entero("servicio_municion")),
+                depende="oficio_policia"),
         si_no("policia_camara", tr("De agente, la cámara corporal y las denuncias"),
               tr("Con sí, llevas una cámara corporal que graba lo que pasa a tu alrededor; la enciendes y la apagas tú, en la emisora (Mayúsculas J) o en la comisaría. "
                  "Tras un aviso, a veces alguien te denuncia o te pide dinero por no denunciarte por hacer tu trabajo: si llevaste la cámara encendida todo el aviso, la grabación "
@@ -234,6 +262,7 @@ class PoliciaEquipo(Subsistema):
             patrulla.salud = patrulla.salud_max = float(patrulla.salud_max) * max(0.1, AJ("patrulla_fija_blindaje") / 100.0)
             patrulla.nombre = AJ.frase("nombre_patrulla_fija")
             textos.append(AJ.frase("frases_patrulla_fija"))
+        textos.append(self._arma_servicio())
         if self.rango_mas() and rango >= AJ.entero("rango_equipo") and comisaria is not None:
             textos.append(self._equipo())
         if p.cfg["policia_companero"] != "no":
@@ -242,6 +271,45 @@ class PoliciaEquipo(Subsistema):
         if p.cfg["policia_camara"]:
             textos.append(AJ.frase("frases_camara_estado", estado=tr("encendida") if self.j.policia_equipo.camara else tr("apagada")))
         return " ".join(x for x in textos if x)
+
+    def _arma_servicio(self):
+        """Al entrar de servicio, el arma reglamentaria con su munición (opción «De agente, el arma de servicio»). La prestada
+        se apunta en la dotación del turno y la reserva que se presta para un arma tuya, en municion_prestada: las dos se
+        devuelven al acabarlo (agente_servicio.devolver_dotacion). Devuelve lo que se dice."""
+        p, j = self.p, self.j
+        modo = p.cfg["policia_arma_servicio"]
+        if modo == "no":
+            return ""
+        t = p.trabajo
+        reserva = AJ.entero("servicio_municion") if modo == "reserva" else 0
+        prestada = dict(j.policia.get("municion_prestada") or {})
+        dados, textos = [], []
+        for i in AJ.lista("servicio_armas"):
+            a = p.armas_d.get(i)
+            if a is None:
+                continue
+            cap = int(a.get("cargador", 0) or 0)
+            if i in j.armas:                                     # la tuya: cargador lleno y la reserva prestada
+                j.armas[i]["cargador"] = max(int(j.armas[i].get("cargador", 0)), cap)
+                if reserva:
+                    j.armas[i]["reserva"] = int(j.armas[i].get("reserva", 0)) + reserva
+                    prestada[i] = int(prestada.get(i, 0)) + reserva
+                textos.append(AJ.frase("frases_arma_servicio_tuya", arma=a["nombre"].lower(), balas=reserva))
+                continue
+            j.armas[i] = {"cargador": cap, "reserva": reserva}
+            t.setdefault("dotacion", []).append(i)
+            n = p.orden_armas.index(i) + 1 if i in p.orden_armas else 0
+            dados.append(a["nombre"] + (tr(", arma número {n}").format(n=n) if 0 < n <= 9 else "")
+                         + (tr(", con {b} balas de reserva").format(b=reserva) if reserva else ""))
+        if not dados and not textos:
+            return ""
+        j.policia["dotacion"] = list(t.get("dotacion", []))
+        if prestada:
+            j.policia["municion_prestada"] = prestada
+        p.son("recoger_municion", cat="interfaz")
+        if dados:
+            textos.insert(0, AJ.frase("frases_arma_servicio", lista="; ".join(dados)))
+        return " ".join(textos)
 
     def _equipo(self):
         p, j = self.p, self.j
@@ -364,7 +432,7 @@ class PoliciaEquipo(Subsistema):
             q.x, q.y = p.mundo.punto_libre(j.x + 1.2, j.y + 1.2)
             p.personas.append(q)
         v = p.sis.policia_servicio.patrulla()
-        if v is not None and v.dist(j.x, j.y) > AJ("companero_metros") and self._hace_falta_patrulla():
+        if v is not None and v.dist(j.x, j.y) > AJ("companero_metros") and self._hace_falta_patrulla() and not p.sis.patrulla_ordenes.ocupado(q):
             self._ir_a_por_patrulla(q, v)
             return
         d = q.dist(j.x, j.y)

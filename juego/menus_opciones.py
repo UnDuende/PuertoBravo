@@ -1524,6 +1524,7 @@ def opciones(app, abrir=True, construir=False):
                        "Lavandería Burbuja, pagando. Con la vida realista y oliendo mal, en un paso de sigilo los vigilantes te huelen antes de descubrirte, salvo con perfume, "
                        "que venden en la droguería del súper y sube el trato unas horas. Con suave, que es lo de serie, se mancha y se gasta la mitad; con realista, del todo; "
                        "con no, la ropa no se mancha. En un servidor en línea no cuenta.")),
+            *VSG.opciones(lista_p, D),      # la sangre de tu ropa ante la policía: la tuya o la de servicio se explica (foro)
             *joyas_puestas.opciones(lista_p),      # las joyas que llevas y tu elegancia (1.8.5, foro 1012)
             lista_p("envejecer", tr("Envejecer"),
                     {"despacio": tr("despacio"), "normal": tr("normal"), "no": tr("no")},
@@ -1698,7 +1699,7 @@ def opciones(app, abrir=True, construir=False):
                     depende=D("vida_iglesias", cuando=lambda c: c["vida_iglesias"])),
         ], tr("Ser buena persona, delincuente o las dos cosas: cuánto pesan el prestigio y la fama, los impuestos, los antecedentes y las relaciones.")),
         seccion(tr("Tu banda, tu armero y tu taller de armas"), [
-            *arsenal_banda.opciones(lista_p),
+            *arsenal_banda.opciones(lista_p, D),
             *taller_modelos.opciones(lista_p),
             *arsenal_red.opciones(si_no),                 # en un servidor: el taller de la banda de jugadores y los golpes grandes (issue 171)
             *golpes_red.opciones(lista_p),

@@ -20,6 +20,8 @@ _G_RANGO = tr("Lo que da el rango")
 _G_CAMARA = tr("La cámara corporal y las denuncias")
 _G_ORDENES = tr("Las órdenes por la emisora")
 _G_CONDUCTOR = tr("El conductor que se va tras la multa o el aviso")
+_G_SERVICIO = tr("El arma de servicio")
+_G_AYUDA = tr("Quien patrulla contigo te defiende y te ayuda")
 
 # clave: (etiqueta, grupo, ayuda, mínimo, máximo)
 _NUMEROS = {
@@ -60,8 +62,19 @@ _NUMEROS = {
     "conductor_vel_min": (tr("Velocidad a la que se va, como poco, en metros por segundo"), _G_CONDUCTOR, "", 1, 60),
     "conductor_vel_max": (tr("Y como mucho"), _G_CONDUCTOR, "", 1, 60),
     "conductor_salud_min": (tr("Lo que tiene que quedarle al coche para irse, por ciento"), _G_CONDUCTOR, tr("Más destrozado, se queda donde está."), 0, 100),
+    "servicio_municion": (tr("Balas de reserva que te presta el armero con el arma de servicio"), _G_SERVICIO,
+                          tr("Con la opción en «con su munición de reserva». Se devuelven al acabar el turno."), 0, 1000),
+    "defiende_metros": (tr("Metros a los que tiene que estar quien te ataca para que te defienda"), _G_AYUDA, "", 1, 200),
+    "defiende_cada": (tr("Segundos entre dos disparos suyos, más o menos"), _G_AYUDA, "", 0.2, 30),
+    "defiende_acierto": (tr("Disparos que acierta, por ciento"), _G_AYUDA, "", 0, 100),
+    "defiende_dano": (tr("Daño de cada disparo que acierta"), _G_AYUDA, tr("A un sospechoso del aviso no le remata: le deja tocado hasta que se rinde."), 0, 500),
+    "defiende_aviso_cada": (tr("Segundos entre dos veces que dice que dispara al mismo"), _G_AYUDA, "", 1, 600),
+    "ayuda_metros": (tr("Metros de ti a los que tiene que estar quien se resiste para que te ayude"), _G_AYUDA, "", 1, 100),
+    "ayuda_forcejeo": (tr("Segundos que forcejea con él"), _G_AYUDA, "", 0, 60),
+    "ayuda_reduce_pct": (tr("Probabilidad de dejarle rendido para que le esposes, por ciento"), _G_AYUDA, tr("Si no, se le suelta."), 0, 100),
+    "ayuda_espera": (tr("Segundos que espera antes de volver a meterse a reducir a alguien"), _G_AYUDA, tr("Para que el trabajo siga siendo tuyo."), 0, 600),
 }
-_DECIMALES = ("companero_trae_vel", "companero_vel", "orden_persigue_vel", "orden_alcance", "orden_forcejeo")
+_DECIMALES = ("companero_trae_vel", "companero_vel", "orden_persigue_vel", "orden_alcance", "orden_forcejeo", "defiende_cada", "ayuda_forcejeo")
 _LISTAS = {
     "companeros": (tr("Nombres de los compañeros"), tr("Uno por línea.")),
     "companeras": (tr("Nombres de las compañeras"), tr("Uno por línea.")),
@@ -70,6 +83,7 @@ _LISTAS = {
     "agentes_escuadron": (tr("Los agentes del escuadrón"), tr("Uno por línea, como se dicen en una frase: el agente Robles, la agente Lozano...")),
     "denunciantes": (tr("Quién te denuncia o te chantajea"), tr("Uno por línea, como empieza una frase.")),
     "equipo_armas": (tr("Armas del equipo del rango"), tr("Identificadores de armas.json, uno por línea.")),
+    "servicio_armas": (tr("Armas de servicio que da el armero al entrar de servicio"), tr("Identificadores de armas.json, uno por línea. Se devuelven al acabar el turno.")),
     "nombre_chaleco": (tr("Cómo se dice el chaleco del equipo"), ""),
     "nombre_patrulla_fija": (tr("El nombre de la patrulla fija"), ""),
     "motivo_resistia": (tr("Motivo de la baja: se resistía"), ""),
@@ -88,6 +102,9 @@ _HUECOS = {
     "frases_companero_detiene": "{nombre}, {sospechoso}", "frases_companero_pierde": "{nombre}, {sospechoso}", "frases_objetivo_fuera": "{nombre}, {sospechoso}",
     "frases_estado_conmigo": "{nombre}", "frases_estado_coche": "{nombre}", "frases_estado_patrulla": "{nombre}, {metros}", "frases_estado_espera": "{nombre}, {metros}",
     "frases_estado_persigue": "{nombre}, {sospechoso}, {metros}", "frases_estado_trae": "{nombre}",
+    "frases_arma_servicio": "{lista}", "frases_arma_servicio_tuya": "{arma}, {balas}", "frases_municion_devuelta": "{lista}",
+    "frases_defiende": "{nombre}, {agresor}", "frases_ayuda_va": "{nombre}, {sospechoso}", "frases_ayuda_reduce": "{nombre}, {sospechoso}",
+    "frases_ayuda_suelta": "{nombre}, {sospechoso}",
 }
 _ETIQUETAS = {
     "frases_rendirse_pista": tr("Al llegar al nivel de búsqueda en que disparan: cómo rendirse"),
@@ -111,6 +128,10 @@ _ETIQUETAS = {
     "frases_estado_patrulla": tr("¿Cómo vas?: te sigue con la patrulla"), "frases_estado_espera": tr("¿Cómo vas?: te espera"),
     "frases_estado_persigue": tr("¿Cómo vas?: persigue a alguien"), "frases_estado_trae": tr("¿Cómo vas?: te trae la patrulla"),
     "frases_conductor_marcha": tr("El conductor se va tras la multa o el aviso"),
+    "frases_arma_servicio": tr("Al entregarte el arma de servicio"), "frases_arma_servicio_tuya": tr("Si ya llevas una tuya: te prestan la reserva"),
+    "frases_municion_devuelta": tr("Al devolver la reserva prestada"), "frases_defiende": tr("Cuando dispara a quien te ataca"),
+    "frases_ayuda_va": tr("Cuando va a por quien se te resiste"), "frases_ayuda_reduce": tr("Cuando le deja rendido para que le esposes"),
+    "frases_ayuda_suelta": tr("Si se le suelta"),
 }
 
 

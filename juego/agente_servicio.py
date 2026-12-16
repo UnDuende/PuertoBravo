@@ -75,7 +75,7 @@ class PoliciaServicio(Subsistema):
     def _al_tiempo(self, minutos, dt=0.0):
         """Una dotación que quedó prestada de un turno que no terminó como tal (se cargó la partida a mitad): se devuelve."""
         pol = self.j.policia or {}
-        if pol.get("dotacion") and not self.p.de_servicio():
+        if (pol.get("dotacion") or pol.get("municion_prestada")) and not self.p.de_servicio():
             self.devolver_dotacion(pol.get("dotacion"))
 
     # ------------------------------------------------------------------ ayudantes
@@ -632,8 +632,10 @@ class PoliciaServicio(Subsistema):
         p = self.p
         j = p.j
         ids = list(ids if ids is not None else (j.policia or {}).get("dotacion", []))
+        prestada = {}
         if isinstance(j.policia, dict):
             j.policia.pop("dotacion", None)
+            prestada = j.policia.pop("municion_prestada", None) or {}
         nombres = []
         for i in ids:
             if i in j.armas:
@@ -641,8 +643,17 @@ class PoliciaServicio(Subsistema):
                 nombres.append(p.armas_d.get(i, {}).get("nombre", i))
                 if j.arma == i:
                     j.arma = "punos"
+        balas = []
+        for i, n in prestada.items():                            # la reserva que te prestaron para un arma tuya: lo que quede de ella
+            if i in j.armas and int(n) > 0:
+                quita = min(int(n), int(j.armas[i].get("reserva", 0)))
+                j.armas[i]["reserva"] = int(j.armas[i].get("reserva", 0)) - quita
+                if quita:
+                    balas.append(tr("{n} de {arma}").format(n=quita, arma=p.armas_d.get(i, {}).get("nombre", i).lower()))
         if nombres:
             p.decir(AJ.frase("frases_dotacion_devuelta", lista=", ".join(nombres)))
+        if balas:
+            p.decir(EQ.frase("frases_municion_devuelta", lista=", ".join(balas)))
 
     def fin_turno(self, t):
         """Al acabar el turno: los detenidos que llevabas se los lleva una unidad, sin extra, y se devuelve la dotación."""
@@ -655,8 +666,9 @@ class PoliciaServicio(Subsistema):
                     p.personas.remove(e["p"])
             c.clear()
             p.decir(AJ.frase("frases_fin_custodia"))
-        if t.get("dotacion") or (p.j.policia or {}).get("dotacion"):
-            self.devolver_dotacion(t.get("dotacion") or (p.j.policia or {}).get("dotacion"))
+        pol = p.j.policia or {}
+        if t.get("dotacion") or pol.get("dotacion") or pol.get("municion_prestada"):
+            self.devolver_dotacion(t.get("dotacion") or pol.get("dotacion") or [])
             t["dotacion"] = []
 
     def placa_num(self):

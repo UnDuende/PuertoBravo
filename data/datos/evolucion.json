@@ -94,6 +94,8 @@
       "cuerpo_cerca": 8,
       "aviso_cada": 6,
       "historial": 30,
+      "cargadores_lleva": 3,
+      "recarga_seg": 1.8,
       "tipos": [
         "fuego",
         "cuerpo"
@@ -119,6 +121,13 @@
       ],
       "frases_perdida": [
         "Has perdido lo que llevaba {n}: {cosas}."
+      ],
+      "frases_dar_balas": [
+        "Se lleva del armero {b} balas de {arma}."
+      ],
+      "frases_recarga_armero": [
+        "{n} recarga del armero de la banda: {b} balas de {arma}. En el armero quedan {q}.",
+        "{n}: «¡Me quedo sin balas, tiro del armero!». Coge {b} de {arma}; quedan {q}."
       ]
     }
   ],

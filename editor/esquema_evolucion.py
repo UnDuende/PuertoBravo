@@ -38,7 +38,9 @@ _NUMEROS = {
         "balas_por_arma": (tr("Balas que te llevas al coger un arma del armero"), "", 0, 1000), "espera_min": (tr("Segundos como poco entre dos ataques"), "", 0, 10),
         "espera_mult": (tr("Cuántas veces el ritmo del arma tarda uno de los tuyos"), "", 1, 10), "dano_pct": (tr("Daño de los tuyos con un arma, por ciento del tuyo"), "", 1, 300),
         "cuerpo_cerca": (tr("Metros a los que va a por alguien con un arma de cuerpo a cuerpo"), "", 0, 50), "aviso_cada": (tr("Minutos entre dos avisos de sin balas"), "", 0, 600),
-        "historial": (tr("Movimientos del armero que se recuerdan"), "", 1, 200)},
+        "historial": (tr("Movimientos del armero que se recuerdan"), "", 1, 200),
+        "cargadores_lleva": (tr("Cargadores de más que se lleva cada uno al darle un arma, y al recargar del armero"), tr("Además del cargador lleno."), 0, 50),
+        "recarga_seg": (tr("Segundos que tarda uno de los tuyos en recargar"), "", 0, 30)},
     "taller_modelos": {
         "horas_noche": (tr("Horas de banco cada noche, sin mejoras"), "", 1, 100), "calidad_pct": (tr("Lo que sube el precio cada punto de calidad"), _PCT, 0, 100),
         "fiel_pct": (tr("Lo que sube el precio cada pedido cumplido a la misma banda"), _PCT, 0, 100), "fiel_max": (tr("Y como mucho"), _PCT, 0, 100),
