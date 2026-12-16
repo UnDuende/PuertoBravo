@@ -199,6 +199,19 @@ def _coche_cerca(b, *clientes):
     return c
 
 
+
+def _hasta(cond, tope=15.0):
+    """Espera a que el servidor haya hecho lo suyo, sin un tiempo fijo que en una máquina cargada se queda corto."""
+    fin = time.time() + tope
+    while time.time() < fin:
+        try:
+            if cond():
+                return True
+        except (KeyError, IndexError):
+            pass
+        time.sleep(0.05)
+    return False
+
 def test_los_destrozos_se_validan_y_en_comun_se_oyen_y_reacciona_quien_conduce(tmp_path):
     b = Banco(tmp_path, perfil_contenido="amigos", trafico="si", destrozos_dano_max=30)
     try:
@@ -214,10 +227,10 @@ def test_los_destrozos_se_validan_y_en_comun_se_oyen_y_reacciona_quien_conduce(t
         assert oido["tr"] == c["id"] and "r" not in oido                           # quien está cerca lo oye; el dado, solo quien golpea
         assert lejos.nada("cn")
         a.enviar({"t": "tr_dano", "id": c["id"], "n": 500})                        # pasa del tope de diez segundos: cuenta hasta él
-        time.sleep(0.3)
+        _hasta(lambda: b.hacer(lambda: b.srv.trafico[c["id"]]["salud"]) == pytest.approx(salud - 30))
         assert b.hacer(lambda: b.srv.trafico[c["id"]]["salud"]) == pytest.approx(salud - 30)
         lejos.enviar({"t": "tr_dano", "id": c["id"], "n": 10})                     # desde la otra punta: no vale
-        time.sleep(0.3)
+        _hasta(lambda: b.hacer(b.srv.contenido_resumen)["destrozos_mal"] >= 1)     # que el servidor lo haya visto antes de mirar
         assert b.hacer(lambda: b.srv.trafico[c["id"]]["salud"]) == pytest.approx(salud - 30)
         tel = b.hacer(b.srv.contenido_resumen)
         assert tel["destrozos"] == 2 and tel["destrozos_mal"] == 1
@@ -232,7 +245,7 @@ def test_con_el_perfil_basico_los_golpes_a_un_coche_van_como_siempre(tmp_path):
         c = _coche_cerca(b, a)
         salud = c["salud"]
         a.enviar({"t": "tr_dano", "id": c["id"], "n": 25})
-        time.sleep(0.3)
+        _hasta(lambda: b.hacer(lambda: b.srv.trafico[c["id"]]["salud"]) == pytest.approx(salud - 25))
         assert b.hacer(lambda: b.srv.trafico[c["id"]]["salud"]) == pytest.approx(salud - 25)
         assert a.nada("cn")
     finally:

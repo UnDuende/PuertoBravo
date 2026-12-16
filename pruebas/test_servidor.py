@@ -55,23 +55,31 @@ class Banco:
         self.srv = None
         self.lineas = []
         listo = threading.Event()
+        fallo = []
 
         def correr():
             asyncio.set_event_loop(self.loop)
-            self.srv = nucleo.Servidor(self.cfg, None if self.de_disco else mundo(), reloj_real=self.reloj)
-            self.srv.log = self.lineas.append
-            self.loop.run_until_complete(self.srv.iniciar())
+            try:
+                self.srv = nucleo.Servidor(self.cfg, None if self.de_disco else mundo(), reloj_real=self.reloj)
+                self.srv.log = self.lineas.append
+                self.loop.run_until_complete(self.srv.iniciar())
+            except BaseException as e:                           # que se vea por qué no arranca, no solo que no llega a tiempo
+                fallo.append(e)
+                listo.set()
+                raise
             listo.set()
             self.loop.run_forever()
         self.hilo = threading.Thread(target=correr, daemon=True)
         self.hilo.start()
-        assert listo.wait(30)                                    # en una máquina cargada (la de GitHub) tarda más
+        assert listo.wait(120), "el servidor no arranca"         # en una máquina cargada (la de GitHub) tarda más; acaba en cuanto arranca
+        if fallo:
+            raise fallo[0]
         self.puerto = self.srv.puerto
 
     def hacer(self, f, *a):
         """Ejecuta algo dentro del hilo del servidor y espera el resultado."""
         fut = asyncio.run_coroutine_threadsafe(self._envolver(f, *a), self.loop)
-        return fut.result(10)
+        return fut.result(60)                                    # con la máquina cargada; acaba en cuanto hay resultado
 
     async def _envolver(self, f, *a):
         r = f(*a)
@@ -82,7 +90,7 @@ class Banco:
     def parar(self):
         self.hacer(self.srv.detener)
         self.loop.call_soon_threadsafe(self.loop.stop)
-        self.hilo.join(5)
+        self.hilo.join(30)
 
 
 class Cli:
