@@ -43,6 +43,7 @@ AJ = Ajustes("familia", {
     "peligro_estrellas": 3, "peligro_estrellas_pts": 15, "peligro_detencion": 30, "peligro_umbral": 40, "peligro_baja_dia": 5,
     "retirada_dias": 4, "pregunta_fama": 15, "pregunta_edad": 8, "verdad_carino": -5, "mentira_carino": 2, "evasiva_carino": -2,
     "mentira_pillada_prob": 10, "mentira_pillada_carino": 20,
+    "imprevisto_sin_prob": 15, "imprevisto_con_prob": 1, "imprevisto_poco": 0.5, "imprevisto_mucho": 2.0,
 }, {
     "nombres_nino": ["Pablo", "Mateo", "Lucas", "Hugo", "Daniel", "Martín", "Leo", "Álvaro", "Marcos", "Bruno"],
     "nombres_nina": ["Lucía", "Martina", "Sofía", "Paula", "Julia", "Valeria", "Alba", "Carmen", "Noa", "Vega"],
@@ -53,6 +54,9 @@ AJ = Ajustes("familia", {
     "frases_propuesta": [tr("{n} te dice, medio en broma y medio en serio, que le gustaría tener un hijo contigo. Cuando quieras, habladlo en su ficha.")],
     "frases_embarazo_pareja": [tr("{n} te espera con una prueba de embarazo en la mano y los ojos brillantes: «¡Vamos a tener un bebé!»")],
     "frases_embarazo_tu": [tr("Una prueba de embarazo, dos rayas. Se lo cuentas a {n}, que te abraza sin decir nada: vais a tener un bebé.")],
+    # sin buscarlo: tras una noche sin protección, o porque la protección ha fallado (embarazo_imprevisto.py)
+    "frases_imprevisto_pareja": [tr("{n} te enseña una prueba de embarazo, entre nervios{pa} y content{pa}: no lo buscabais, pero vais a tener un bebé.")],
+    "frases_imprevisto_tu": [tr("Llevas unos días rara. Una prueba de embarazo, dos rayas: no lo buscabais. Se lo cuentas a {n}, que se sienta a tu lado y te coge la mano: vais a tener un bebé.")],
     "frases_rompe_aguas_pareja": [tr("¡Te llama {n}: ha roto aguas! Ve al hospital cuanto antes; tienes unas {horas} horas.")],
     "frases_rompe_aguas_tu": [tr("¡Has roto aguas! Ve al hospital cuanto antes; tienes unas {horas} horas. {n} va para allá.")],
     "frases_parto_sin_ti": [tr("No llegaste a tiempo: {n} ha dado a luz sin ti. Te espera para que conozcas al bebé y le pongáis nombre.")],
@@ -97,7 +101,7 @@ AJ = Ajustes("familia", {
     "pareja_ayuda_pct", "carino_dia", "afinidad_descuido", "carino_descuido", "colegio_desde", "salida_desde",
     "colegio_falta_cuidado", "colegio_falta_carino", "medico_cuidado", "cumple_olvido", "pension_hijo", "visita_minutos",
     "visita_carino", "peligro_estrellas_pts", "peligro_detencion", "peligro_baja_dia", "pregunta_fama", "pregunta_edad",
-    "mentira_pillada_prob", "mentira_pillada_carino"),
+    "mentira_pillada_prob", "mentira_pillada_carino", "imprevisto_sin_prob", "imprevisto_con_prob"),
     negativos=("verdad_carino", "mentira_carino", "evasiva_carino"))       # el cariño al contestar: puede restar
 
 # Las etapas, de serie: cuántos días del juego dura cada una, qué edades cubre, lo que cuesta a la semana y cuánto baja
@@ -374,8 +378,8 @@ class Familia:
         return tr("Lo dejáis para más adelante.")
 
     # ------------------------------------------------------------------ el embarazo
-    def fam_concebir(self, quien):
-        """Empieza el embarazo. Devuelve la frase de la noticia."""
+    def fam_concebir(self, quien, imprevisto=False):
+        """Empieza el embarazo. Devuelve la frase de la noticia; `imprevisto`, si no lo buscabais (embarazo_imprevisto.py)."""
         f = self.fam()
         plan = f.pop("plan", None) or {}
         pid = plan.get("pareja") or self.j.pareja
@@ -386,7 +390,8 @@ class Familia:
         self.j.stats["embarazos"] = self.j.stats.get("embarazos", 0) + 1
         self.son("ecografia_latido", cat="interfaz", vol=0.6)
         self.cambiar_animo(15)
-        return huecos(AJ.frase("frases_embarazo_tu" if quien == "tu" else "frases_embarazo_pareja"), n=pers["nombre"])
+        clave = ("frases_imprevisto_" if imprevisto else "frases_embarazo_") + ("tu" if quien == "tu" else "pareja")
+        return huecos(AJ.frase(clave), n=pers["nombre"], pa=_pa(pers))
 
     def fam_embarazo_txt(self):
         e = self.fam().get("embarazo")

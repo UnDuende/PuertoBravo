@@ -373,6 +373,8 @@ POR_DEFECTO = {
     "pareja_banda": "si",          # proponerle a tu pareja entrar en tu banda: si | sin_enfados | no (pareja_banda.py)
     "pareja_oficio": "normal",     # cómo vive tu pareja tu oficio arriesgado: normal | suave | no (pareja_banda.py)
     "conocidos_mas": True,         # mensajes, regalos, ayudar y favores con tus conocidos (conocidos_mas.py)
+    "planes_amigos": True,         # planes de amigos con tus conocidos: el cine, un paseo, el gimnasio, invitarle a casa... (amistades.py)
+    "celos_pareja": "normales",    # cuándo se pone celosa tu pareja: normales (las salidas de amigos, poco) | solo_ligue | nunca (amistades.py)
     "padrinos": True,              # padrinos y madrinas de tus ceremonias (padrinos.py)
     "naturaleza": True,            # pasear, observar animales y escuchar en los sitios de naturaleza (naturaleza.py, issue 203)
     "naturaleza_sonidos": "normales",  # los sonidos sueltos de las zonas de naturaleza: normales | pocos | muchos | no (naturaleza.py)
@@ -490,6 +492,7 @@ POR_DEFECTO = {
     "funeraria_negocio": True,     # tu propia funeraria: almacén, familias y atenderlas (funeraria_propia.py)
     "funeraria_turbia": True,      # el lado turbio de tu funeraria: encargos de los bajos fondos e investigación
     "reconquista": "normal",       # sin conexión, las bandas vencidas intentan recuperar tus barrios: apagado | tranquilo | normal | duro
+    "tope_ingresos": "normal",     # el tope diario de efectivo que se ingresa en cajeros y, con dinero negro, en el banco: normal | alto | muy_alto | sin_tope (capo.py)
     "consecuencias": "suave",      # vida, reputación y consecuencias: apagado | suave | normal | exigente
     "impuestos_facturas": True,    # facturas de tus casas e impuestos de tus propiedades y negocios, cada cierto tiempo y con aviso
     "antecedentes": True,          # las detenciones y las multas dejan antecedentes penales, que caducan
@@ -660,6 +663,7 @@ POR_DEFECTO = {
     "fiestas_calendario": True,    # las fiestas con fecha de cada localidad (fiestas.py)
     "nochevieja_plaza": "completa",  # la Nochevieja vivida en la plaza del Ayuntamiento, con los tuyos: completa | corta | no (1.8.4, foro, nochevieja.py)
     "modo_guardar": "libre",       # guardar la partida: libre (de serie), casa (solo durmiendo en casa) o casa_sitios (en casa y en sitios contados) (1.8.3, guardar_escaso.py)
+    "embarazo_imprevisto": "normal",  # sin protección, una noche con tu pareja puede acabar en embarazo: normal | poco | mucho | no (embarazo_imprevisto.py)
     "hijos_noches": "noches",      # con el contenido para adultos: buscar un bebé se decide en cada noche juntos (noches) o llega solo con los días (aparte) (1.8.3)
     "salidas_hijos": "normal",     # salidas en familia con los hijos: normal, tranquilas (sin sucesos por el camino), movidas o no (1.8.4, issue 96, familia_vida.py)
     "hijos_adultos": "normal",     # la vida de los hijos adultos: normal, tranquila, agitada o no (solo hablar) (1.8.4, issue 96, familia_vida.py)
@@ -808,6 +812,9 @@ OPCIONES = {
     "aparatos_reparto": ["los_dos", "recomendado"],
     "portatil_bateria": ["normal", "larga", "corta", "no"],
     "pareja_se_entera": ["realista", "al_momento", "dificil"],
+    "celos_pareja": ["normales", "solo_ligue", "nunca"],
+    "embarazo_imprevisto": ["normal", "poco", "mucho", "no"],
+    "tope_ingresos": ["normal", "alto", "muy_alto", "sin_tope"],
     "noche_casa_pareja": ["nunca", "riesgo"],
     "cafeina": ["normal", "suave", "fuerte", "apagado"],
     "estadio_vuvuzela": ["normal", "tolerante", "estricta", "no"],

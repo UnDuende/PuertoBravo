@@ -144,6 +144,7 @@ def conocidos(p):
             lista.append(Opcion(tr('Quedar con {nombre} para tomar algo').format(nombre=(k['nombre'])), (lambda k=k: encuentros.menu_quedar_conocido(p, k)),
                                 ayuda=tr("Eliges la hora y quedáis en un bar de su localidad. Si vas, invitas tú, os hacéis más amigos, se te sube el ánimo y te cuenta lo que se dice por ahí.")))
             lista += conocidos_mas.opcion(p, k)                  # mensajes, regalos, echarle una mano y favores (conocidos_mas.py)
+            lista += p.sis.amistades.opcion_conocido(k)          # planes de amigos: el cine, el gimnasio, invitarle a casa... (amistades.py)
         if not lista:
             lista = [Opcion(tr("Aún no tienes conocidos. Habla con la gente de la calle con la tecla J y, cuando le caigas bien a alguien, pídele el número"),
                             ayuda=tr("Tus conocidos aparecen aquí: puedes llamarlos y quedar con ellos para tomar algo."))]

@@ -39,7 +39,7 @@ AJ = Ajustes("capo", {
     "robo_casa_prob": 3, "robo_casa_dinero_pct": 60, "robo_casa_mercancia_pct": 50, "robo_casa_objetos": 2,
     "atraco_calle_prob": 3, "atraco_calle_pct": 70, "atraco_calle_minimo": 150,
     # el dinero negro
-    "deposito_libre": 3000, "cajero_ingreso_max": 500, "casino_maximo": 5000, "casino_comision": 12, "gestor_minimo": 5000, "gestor_comision": 25, "gestor_dias": 3,
+    "deposito_libre": 3000, "cajero_ingreso_max": 500, "tope_alto_pct": 300, "tope_muy_alto_pct": 1000, "casino_maximo": 5000, "casino_comision": 12, "gestor_minimo": 5000, "gestor_comision": 25, "gestor_dias": 3,
     "gestor_estafa": 5, "redada_lab_prob": 50,
 }, {
     "tareas": [tr("vender=vender en la calle tu mercancía"), tr("cocinar=cocinar en uno de tus laboratorios")],
@@ -67,6 +67,24 @@ AJ = Ajustes("capo", {
          "robo_casa_prob", "atraco_calle_prob", "gestor_estafa", "casino_comision", "gestor_comision", "camello_comision", "redada_lab_prob", "deposito_libre", "cajero_ingreso_max"))
 
 PAGAS = ("baja", "normal", "alta")
+TOPES = ("normal", "alto", "muy_alto", "sin_tope")             # la opción «Tope diario de ingresos en el banco»
+
+
+def tope_dia(p, clave):
+    """El tope de hoy para ingresar efectivo (`clave`: cajero_ingreso_max o deposito_libre), con la opción «Tope diario de
+    ingresos en el banco»: lo de los datos, multiplicado en alto y muy alto, o None si no hay tope. Un tope a cero en los
+    datos (el cajero que solo da dinero) sigue a cero con cualquier grado."""
+    base = AJ.entero(clave)
+    try:
+        grado = p.cfg["tope_ingresos"]
+    except (KeyError, TypeError):                                # unas opciones sin la clave: lo de serie
+        grado = "normal"
+    if base <= 0:
+        return 0
+    if grado == "sin_tope":
+        return None
+    pct = AJ("tope_alto_pct") if grado == "alto" else AJ("tope_muy_alto_pct") if grado == "muy_alto" else 100
+    return max(1, int(base * pct / 100.0))
 
 
 def tareas():
@@ -402,9 +420,12 @@ class Capo:
         j = self.j
         if not self.blanqueo_activo() or self.negro() <= 0:
             return cant
+        tope = tope_dia(self, "deposito_libre")                 # la opción «Tope diario de ingresos en el banco»
+        if tope is None:
+            return cant
         dep = getattr(j, "deposito_hoy", None) or {}
         hecho = int(dep.get("n", 0)) if dep.get("dia") == self.dia else 0
-        return max(0, min(cant, AJ.entero("deposito_libre") - hecho))
+        return max(0, min(cant, tope - hecho))
 
     def apuntar_ingreso(self, cant):
         j = self.j

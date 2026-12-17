@@ -8,7 +8,7 @@ pueden decir que no; un no se respeta y no hay ninguna opción para forzar a nad
 from .i18n import tr
 import random
 
-from . import gente
+from . import embarazo_imprevisto, gente
 from .charla import ficha
 
 # Los tipos de noche y la tienda íntima están en los datos (data/datos/noches.json; noches.configurar los pone aquí al
@@ -347,9 +347,11 @@ class Intimidad:
             if hasattr(self, "fam"):
                 self.fam()["intento"] = self.dia
         elif hijo == "sin":
-            proteccion = ""
+            proteccion = tr(" Esta vez, sin protección.") if embarazo_imprevisto.activo(self) else ""
         else:
             proteccion = self._proteccion(desconocido)
+        if hijo in ("sin", "proteccion"):                       # sin buscarlo también puede llegar, con la opción (embarazo_imprevisto.py)
+            self.sis.embarazo_imprevisto.apuntar(hijo)
         self.pasar_horas(horas, dormir=True)
         j.salud = j.salud_max
         self.cambiar_animo(animo)

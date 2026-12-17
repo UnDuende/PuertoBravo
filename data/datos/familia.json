@@ -63,6 +63,10 @@
       "evasiva_carino": -2,
       "mentira_pillada_prob": 10,
       "mentira_pillada_carino": 20,
+      "imprevisto_sin_prob": 15,
+      "imprevisto_con_prob": 1,
+      "imprevisto_poco": 0.5,
+      "imprevisto_mucho": 2.0,
       "nombres_nino": [
         "Pablo",
         "Mateo",
@@ -107,6 +111,12 @@
       ],
       "frases_embarazo_tu": [
         "Una prueba de embarazo, dos rayas. Se lo cuentas a {n}, que te abraza sin decir nada: vais a tener un bebé."
+      ],
+      "frases_imprevisto_pareja": [
+        "{n} te enseña una prueba de embarazo, entre nervios{pa} y content{pa}: no lo buscabais, pero vais a tener un bebé."
+      ],
+      "frases_imprevisto_tu": [
+        "Llevas unos días rara. Una prueba de embarazo, dos rayas: no lo buscabais. Se lo cuentas a {n}, que se sienta a tu lado y te coge la mano: vais a tener un bebé."
       ],
       "frases_rompe_aguas_pareja": [
         "¡Te llama {n}: ha roto aguas! Ve al hospital cuanto antes; tienes unas {horas} horas."

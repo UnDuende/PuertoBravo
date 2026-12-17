@@ -278,7 +278,7 @@ SECCIONES_ALMACENES = ("ajuste_almacenes", "produccion_legal")
 # Las relaciones que se tuercen o se estrechan (relaciones.json; adicciones_pareja.py, pareja_complice.py, conocidos_mas.py y
 # padrinos.py): las adicciones, el lado malo con tu pareja, más formas de tratar a tus conocidos y los padrinos de tus ceremonias
 SECCIONES_RELACIONES = ("ajuste_adicciones", "adicciones", "ajuste_complices", "caracteres_complice", "planes_complice", "ajuste_conocidos_mas",
-                        "regalos_conocidos", "apuros_conocidos", "favores_conocidos", "ajuste_padrinos", "ceremonias",
+                        "regalos_conocidos", "apuros_conocidos", "favores_conocidos", "ajuste_amistades", "planes_amigos", "ajuste_padrinos", "ceremonias",
                         "ajuste_pareja_altibajos", "climas_pareja", "temperamentos_pareja", "sucesos_pareja", "ajuste_pareja_banda", "oficios_riesgo_pareja")
 # La naturaleza (naturaleza.json, naturaleza.py, issue 203): los números y las frases, los entornos (el campo, la ribera, la
 # espesura, las dunas...) y los animales que se dejan ver

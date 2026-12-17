@@ -451,6 +451,7 @@ def vida_social(p, directo=None):
             lista += p.sis.complices.opciones_ficha(pid, pers, cara, lambda: mf.refrescar(False))      # proponerle el lado malo (pareja_complice.py)
             lista += p.sis.pareja_altibajos.opciones_ficha(pid, pers, cara, lambda: mf.refrescar(False))      # hablar de lo vuestro, preguntarle, el detective (pareja_altibajos.py)
             lista += p.sis.pareja_banda.opciones_ficha(pid, pers, cara, lambda: mf.refrescar(False))      # tu banda y tu oficio (pareja_banda.py)
+            lista += p.sis.amistades.opciones_ficha(pid, pers, lambda: mf.refrescar(False))      # dejar claro que solo sois amigos (amistades.py)
             if herida:
                 lista.append(Opcion(tr("Pedirle perdón"), exige(lambda: (encuentros.pedir_perdon(p, pers), mf.refrescar(False))),
                                     ayuda=tr("En persona, una vez al día. Si te escucha, la herida se cierra antes; si no, insistir hoy no sirve.")))
@@ -463,7 +464,7 @@ def vida_social(p, directo=None):
                                     ayuda=tr("Se viene contigo de verdad: te sigue a pie y sube al vehículo que lleves. Pasear, llevarle a comer, a un bar, al cine o a la feria le gusta y os acerca. "
                                           "Si te metes en líos con la policía, no. Una vez al día; dura como mucho tres horas del juego.")))
             adulto = p.modo_adulto()                             # sin el contenido para adultos: un beso, un baile, y nada de noches
-            atrae = te_atrae(p, pers) or j.pareja == pid         # a quien no te atrae (Opciones, Me atraen) solo se le trata como amistad
+            atrae = (te_atrae(p, pers) and not p.sis.amistades.solo_amigos(pid)) or j.pareja == pid     # a quien no te atrae (Me atraen), o es solo amistad, como amistad
             lista += [Opcion(GESTOS[g][0], exige(lambda g=g: p.gesto(pid, pers, g), coche="gesto" if g in ("baile", "masaje") else None), ayuda=tr("Un gesto de cariño, cara a cara. Hace falta cierta confianza, y cada uno se puede repetir una vez al día."))
                       for g in GESTOS if atrae and (adulto or g in ("beso", "baile"))]
             if adulto and atrae:

@@ -12,6 +12,8 @@ from test_183_hijos import _cerrar, _pareja, _partida, _textos
 
 
 def _p(robot, genero="h", **opciones):
+    """Sin el embarazo sin buscarlo (test_tope_embarazo_amistades.py lo prueba): aquí, solo lo que se busca."""
+    opciones.setdefault("embarazo_imprevisto", "no")
     p = _partida(robot, genero=genero, adultos=True, noche_por_pasos=False, escenas_directas=False, vida_en_persona=False, **opciones)
     p.mision = None
     p.j.estrellas = 0

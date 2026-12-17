@@ -23,7 +23,7 @@ from . import suenos_noche, tiempo_real, voluntad      # los sueños al dormir, 
 from . import marli      # Marli, la curandera de Fuentefría, y su historia
 from . import vida_honrada      # la Oficina de Empleo, las licitaciones, lo que se oye trabajando y el puesto del mercado
 from . import vida_civica, estilos, gestion_locales, casino_juegos, naturaleza, casa_encargo, coaliciones, asociacion_bandas, sucesos_entorno      # los rescates graves, los juicios orales y el informante del periódico; los estilos de juego
-from . import adicciones_pareja, agresion_social, conocidos_mas, padrinos, pareja_altibajos, pareja_banda, pareja_complice      # las relaciones que se tuercen o se estrechan (foro)
+from . import adicciones_pareja, agresion_social, amistades, conocidos_mas, menus_capo, menus_familia, padrinos, pareja_altibajos, pareja_banda, pareja_complice      # las relaciones que se tuercen o se estrechan (foro)
 from . import aspecto_gente      # cómo es la gente (issue 213)
 from . import vehiculos_calle    # el atropello con escena (PR 226)
 from . import radio_propia, taxi_alquilado, voz_canales      # Mi música como emisora y las noticias a pie; el taxi alquilado; la radio de la policía y el GPS con su voz
@@ -1168,6 +1168,7 @@ def opciones(app, abrir=True, construir=False):
                   tr('Con sí, cada detención y cada multa que pagas a un agente queda en tu ficha, más grave cuanto más te buscaban. Los antecedentes cierran los empleos de confianza, el ingreso en la policía y, si son graves, los créditos; y cada delito cuenta algo más mientras estés fichado. Caducan solos: a los {entero} días los leves, a los {entero2} los medios y a los {entero3} los graves, y se atenúan con servicios a la comunidad o con un abogado. Lo que hiciste antes de esta versión no cuenta. Con no, no se apunta nada, como antes.').format(entero=(HON.entero('caduca_leve')), entero2=(HON.entero('caduca_media')), entero3=(HON.entero('caduca_grave')))),
             *prestigio_vivo.opciones(lista_p),      # el prestigio pasa de 100 y se olvida si dejas de hacer el bien
             *banco_intereses.opciones(lista_p, si_no),      # los intereses del banco, con tope (1.8.5)
+            *menus_capo.opciones(lista_p),      # el tope diario de ingresos en cajeros y en el banco
             *seguridad_privada.opciones(si_no),      # seguridad contratada y almacenes más grandes (1.8.5)
             *negocios_vida.opciones(si_no),      # plantilla, especialidad, barrio y cómo te ven (1.8.5)
             *vida_honrada.opciones(lista_p, si_no, D),      # la Oficina de Empleo, las licitaciones, lo que se oye trabajando y el puesto del mercado
@@ -1293,6 +1294,7 @@ def opciones(app, abrir=True, construir=False):
             *familia_prota.opciones(si_no),              # tu madre, tus hermanos y tus primos (issue 141)
             *reglas.opciones(si_no),                     # las reglas del mundo de los datos y los mods (issues 146 a 148)
             *pareja_se_entera.opciones(lista_p, D),      # cómo se entera tu pareja (1.8.4, foro)
+            *amistades.opciones(lista_p, si_no, D),      # los celos de tu pareja y los planes de amigos con tus conocidos
             *adicciones_pareja.opciones(lista_p, SENTIMENTAL), *pareja_complice.opciones(lista_p, SENTIMENTAL),     # adicciones y el lado malo (foro)
             *pareja_altibajos.opciones(lista_p, SENTIMENTAL), *pareja_banda.opciones(lista_p, SENTIMENTAL),     # altibajos, infidelidad, tu banda y tu oficio (foro)
             *conocidos_mas.opciones(si_no), *padrinos.opciones(si_no, SENTIMENTAL),      # tus conocidos y los padrinos de tus ceremonias (foro)
@@ -1358,6 +1360,7 @@ def opciones(app, abrir=True, construir=False):
                        "Con llega solo con los días, como antes: basta con decidir buscar un bebé en la ficha de tu pareja, y cada medianoche hay una posibilidad. "
                        "Sin contenido para adultos, siempre es como llega solo con los días."),
                     depende=D("adultos", "tener_hijos", cuando=lambda c: c["adultos"] and c["tener_hijos"])),
+            *menus_familia.opciones_imprevisto(lista_p, D),      # el embarazo sin buscarlo
             lista_p("salidas_hijos", tr("Salidas en familia"),
                     {"normal": tr("normal"), "tranquilas": tr("tranquilas, sin nada por el camino"), "movidas": tr("movidas, casi siempre pasa algo"), "no": tr("no")},
                     tr("Con tus hijos se sale como con la pareja: dar un paseo, ir al parque, al cine, comer fuera, a la feria, a un museo, a la bolera o a unas pistas, "

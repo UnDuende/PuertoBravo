@@ -515,6 +515,9 @@ class Adultos:
         j = self.j
         if not j.pareja or j.pareja == con_quien:
             return False
+        tipo = self.sis.amistades.tipo_celos(con_quien, tipo)   # una salida de amigos no es un ligue, y la opción Celos de tu pareja (amistades.py)
+        if tipo is None:
+            return False
         from . import pareja_se_entera
         if pareja_se_entera.modo(self) != "al_momento":
             return pareja_se_entera.indiscrecion(self, con_quien, tipo, nombre)

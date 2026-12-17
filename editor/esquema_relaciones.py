@@ -5,7 +5,7 @@ de tu pareja que cambia día a día (pareja_altibajos.py y pareja_banda.py): los
 sucesos pequeños, tu pareja en tu banda y los oficios arriesgados. Añade además a la ficha de las personas y de los perfiles
 de Brava Cita su adicción, su carácter ante la ley y su temperamento en pareja."""
 from juego.i18n import tr
-from juego import adicciones_pareja, conocidos_mas, padrinos, pareja_altibajos, pareja_banda, pareja_complice
+from juego import adicciones_pareja, amistades, conocidos_mas, padrinos, pareja_altibajos, pareja_banda, pareja_complice
 
 
 def c(k, e, t="texto", ayuda="", **kw):
@@ -116,6 +116,16 @@ _FRASES_CON = {
     "frases_sin_apuro": tr("No necesita ayuda"), "frases_ayuda": (tr("Le echas una mano"), "{n} y {apuro}"),
     "frases_favor_pronto": tr("Hace poco que le pediste un favor"), "frases_favor_poca": tr("No hay amistad bastante"),
     "frases_deuda": (tr("Te recuerda lo que le debes"), "{n} y {euros}"), "frases_devuelve": (tr("Se lo devuelves"), "{n} y {euros}"),
+}
+
+_NUM_AMI = {
+    "amistad_celos_pct": (tr("Con los celos normales, veces de cada cien que una salida de amigos cuenta como una cita"), _G_TRATO,
+                          tr("Y aun así tu pareja tiene que enterarse. Con cero, nunca: como con solo si ligas."), 0, 100),
+}
+_FRASES_AMI = {
+    "frases_solo_amigos": tr("Le dejas claro que solo sois amigos"), "frases_otros_ojos": tr("Dejas la puerta abierta a algo más"),
+    "frases_plan_hecho": tr("Hoy ya habéis hecho un plan"), "frases_plan_lejos": (tr("Vive en otra localidad"), "{n} y {v}"),
+    "frases_plan_casa": tr("No tienes casa en esta localidad"), "frases_plan_fin": tr("Al despediros"),
 }
 
 _NUM_PAD = {
@@ -362,6 +372,20 @@ ESQUEMAS = {
         c("amistad_minima", tr("Amistad que hace falta"), "entero", "", minimo=0, maximo=100, defecto=30),
         c("coste", tr("Amistad que gasta"), "entero", tr("Con cero, no gasta ni hay que esperar entre uno y otro."), minimo=0, maximo=100, defecto=5),
     ]},
+    "ajuste_amistades": {"titulo": tr("Amistades y celos de tu pareja: números y frases"),
+                         "resumen": lambda d: tr("Una salida de amigos cuenta como cita el {a} por ciento").format(a=d.get("amistad_celos_pct", 20)),
+                         "campos": _campos(amistades.AJ, _NUM_AMI, _FRASES_AMI)},
+    "plan_amigos": {"titulo": tr("Plan de amigos con un conocido"), "resumen": lambda d: tr("{n}: {e} euros").format(n=d.get("nombre", "?"), e=d.get("precio", "?")), "campos": [
+        c("id", tr("Identificador"), req=True), c("nombre", tr("Cómo se dice"), req=True, ayuda=tr("Con mayúscula, como opción: «Ir al cine».")),
+        c("ayuda", tr("Lo que es, para F1")),
+        c("precio", tr("Lo que cuesta"), "entero", tr("En euros. Con cero, gratis."), minimo=0, maximo=1000000, defecto=0),
+        c("horas", tr("Horas que pasan"), "entero", "", minimo=0, maximo=24, defecto=2),
+        c("amistad", tr("Amistad que sube"), "entero", "", minimo=0, maximo=100, defecto=6),
+        c("animo", tr("Ánimo que te sube"), "entero", "", minimo=0, maximo=100, defecto=3),
+        c("sonido", tr("Sonido"), ayuda=tr("El nombre de un sonido del juego, como cita o lugar_cine. Vacío o uno que no existe, el de las citas.")),
+        c("casa", tr("Es en una casa tuya"), "si_no", tr("Hace falta una casa tuya en la localidad.")),
+        c("escenas", tr("Cómo va el plan"), "textos", _FRASES_TXT),
+    ]},
     "ajuste_padrinos": {"titulo": tr("Padrinos y madrinas: números y frases"),
                         "resumen": lambda d: tr("Hasta {a} por ceremonia").format(a=d.get("maximo", 2)),
                         "campos": _campos(padrinos.AJ, _NUM_PAD, _FRASES_PAD)},
@@ -394,6 +418,8 @@ SECCIONES = [("ajuste_adicciones", tr("Adicciones en tu vida social: números y 
              ("regalos_conocidos", tr("Tus conocidos: regalos"), "regalo_conocido"),
              ("apuros_conocidos", tr("Tus conocidos: apuros"), "apuro_conocido"),
              ("favores_conocidos", tr("Tus conocidos: favores"), "favor_conocido"),
+             ("ajuste_amistades", tr("Amistades y celos de tu pareja: números y frases"), "ajuste_amistades"),
+             ("planes_amigos", tr("Tus conocidos: planes de amigos"), "plan_amigos"),
              ("ajuste_padrinos", tr("Padrinos y madrinas: números y frases"), "ajuste_padrinos"),
              ("ceremonias", tr("Padrinos y madrinas: ceremonias"), "ceremonia")]
 

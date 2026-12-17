@@ -31,6 +31,10 @@ _NUM = {
     "max_hijos": (tr("Hijos como mucho"), _G_DEC, "", 1, 20),
     "concebir_prob": (tr("Por ciento de que llegue el embarazo cada noche, buscándolo"), _G_EMB, "", 0, 100),
     "concebir_noche_prob": (tr("Por ciento de que llegue el embarazo tras una noche en la que lo intentáis (buscar un hijo en la noche)"), _G_EMB, "", 0, 100),
+    "imprevisto_sin_prob": (tr("Por ciento de que llegue el embarazo sin buscarlo, tras una noche sin protección"), _G_EMB, tr("Opción Embarazo sin buscarlo, en normal. Con cero, nunca."), 0, 100),
+    "imprevisto_con_prob": (tr("Por ciento de que llegue el embarazo aunque uséis protección"), _G_EMB, tr("Casi nunca: la protección casi nunca falla. Con cero, nunca."), 0, 100),
+    "imprevisto_poco": (tr("Por cuánto se multiplica sin buscarlo, con la opción en poco"), _G_RIT, tr("0,5 es la mitad."), 0, 10),
+    "imprevisto_mucho": (tr("Por cuánto se multiplica sin buscarlo, con la opción en mucho"), _G_RIT, tr("2 es el doble."), 0, 10),
     "tratamiento_coste": (tr("Lo que cuesta cada intento del tratamiento de fertilidad"), _G_EMB, "", 0, 1000000),
     "tratamiento_prob": (tr("Por ciento de que salga cada intento"), _G_EMB, "", 0, 100),
     "embarazo_dias": (tr("Días del juego que dura el embarazo"), _G_EMB, tr("Con el ritmo normal."), 1, 365),
@@ -83,7 +87,7 @@ _NUM = {
     "mentira_pillada_prob": (tr("Por ciento cada día de que descubra la mentira"), _G_PEL, "", 0, 100),
     "mentira_pillada_carino": (tr("Cariño que se pierde al descubrirla"), _G_PEL, "", 0, 100),
 }
-_DECIMALES = ("ritmo_rapido", "ritmo_lento", "cuidados_poco", "cuidados_mucho", "parto_horas")
+_DECIMALES = ("ritmo_rapido", "ritmo_lento", "cuidados_poco", "cuidados_mucho", "parto_horas", "imprevisto_poco", "imprevisto_mucho", "imprevisto_con_prob")
 _H = "{n}, {o}, {el}, {lo} {y} {hijo}"
 _FRASES = {
     "nombres_nino": (tr("Nombres de ejemplo de niño"), tr("Uno por línea: los propone Tabulador al ponerle nombre.")),
@@ -92,6 +96,8 @@ _FRASES = {
     "frases_no_quiere": (tr("Tu pareja no quiere hijos"), "{n} {y} {pa}"), "frases_pronto": (tr("Aún es pronto"), "{n} {y} {pa}"),
     "frases_propuesta": (tr("Tu pareja lo saca"), "{n}"),
     "frases_embarazo_pareja": (tr("La noticia: tu pareja está embarazada"), "{n}"), "frases_embarazo_tu": (tr("La noticia: estás embarazada"), "{n}"),
+    "frases_imprevisto_pareja": (tr("La noticia sin buscarlo: tu pareja está embarazada"), "{n} {y} {pa}"),
+    "frases_imprevisto_tu": (tr("La noticia sin buscarlo: estás embarazada"), "{n}"),
     "frases_rompe_aguas_pareja": (tr("Tu pareja se pone de parto"), "{n} {y} {horas}"), "frases_rompe_aguas_tu": (tr("Te pones de parto"), "{n} {y} {horas}"),
     "frases_parto_sin_ti": (tr("No llegaste al parto"), "{n}"), "frases_parto_ambulancia": (tr("La ambulancia te lleva al parto"), "{n}"),
     "frases_descuido_pareja": (tr("Tu pareja te lo reprocha"), _H + ", {pareja} {y} {pa}"), "frases_descuido_hijo": (tr("Tu hijo está descuidado"), _H),

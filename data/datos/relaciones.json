@@ -503,6 +503,33 @@
     {"id": "recomienda", "nombre": "Pedirle que hable bien de ti", "ayuda": "Te recomienda entre sus conocidos: los vecinos te miran un poco mejor.", "efecto": "ciudadania", "valor": 3, "amistad_minima": 50, "coste": 5},
     {"id": "coartada", "nombre": "Pedirle que te cubra si la policía pregunta", "ayuda": "Si te busca la policía, dice que estabais juntos: la búsqueda baja. Solo a quien te tiene mucha amistad.", "efecto": "busqueda", "valor": 30, "amistad_minima": 65, "coste": 15}
   ],
+  "ajuste_amistades": [
+    {"id": "general", "amistad_celos_pct": 20,
+     "frases_solo_amigos": ["Le dejas claro a {n} que lo vuestro es amistad. {n} sonríe: «Me parece perfecto. Así es más fácil.»", "Le dices a {n} que le quieres como amig{o}. Asiente, tranquil{o}: «Lo mismo digo.»"],
+     "frases_otros_ojos": ["Le dices a {n} que a lo mejor lo vuestro no es solo amistad. Se queda pensándolo, sin prisa."],
+     "frases_plan_hecho": ["Hoy ya habéis hecho un plan. {n} tiene sus cosas: mejor otro día."],
+     "frases_plan_lejos": ["{n} vive en {v}: para hacer un plan juntos tenéis que estar en la misma localidad."],
+     "frases_plan_casa": ["Para invitarle a casa necesitas una casa tuya en esta localidad."],
+     "frases_plan_fin": ["Al despediros, {n} te dice que a ver cuándo repetís.", "{n} se despide con un abrazo: «Esto hay que hacerlo más a menudo.»"]}
+  ],
+  "planes_amigos": [
+    {"id": "paseo", "nombre": "Dar un paseo", "ayuda": "Gratis. Una vuelta sin prisa, para charlar.", "precio": 0, "horas": 1, "amistad": 5, "animo": 3, "sonido": "cita",
+     "escenas": ["Dais una vuelta sin rumbo y {n} te cuenta cómo le va la semana.", "Paseáis hasta el puerto y os sentáis un rato a ver los barcos."]},
+    {"id": "cine", "nombre": "Ir al cine", "ayuda": "Una película y comentarla luego.", "precio": 20, "horas": 3, "amistad": 7, "animo": 4, "sonido": "proyector_cine",
+     "escenas": ["Elegís una película de risa y salís repitiendo las frases.", "A la salida, {n} y tú discutís el final hasta llegar a la esquina."]},
+    {"id": "gimnasio", "nombre": "Ir juntos al gimnasio", "ayuda": "Una sesión con alguien que te anima.", "precio": 10, "horas": 2, "amistad": 6, "animo": 3, "sonido": "lugar_gimnasio",
+     "escenas": ["{n} te marca el ritmo en la cinta y no te deja rendirte.", "Os turnáis en las máquinas y acabáis rendidos y de buen humor."]},
+    {"id": "comer", "nombre": "Comer juntos en un bar", "ayuda": "Un menú del día y una buena charla.", "precio": 25, "horas": 2, "amistad": 7, "animo": 4, "sonido": "plato_servido",
+     "escenas": ["Pedís el menú del día y {n} te roba patatas del plato.", "Entre plato y plato, {n} te cuenta un chisme del barrio."]},
+    {"id": "bolos", "nombre": "Echar unos bolos", "ayuda": "Una partida en la bolera, sin apostar nada.", "precio": 15, "horas": 2, "amistad": 6, "animo": 4, "sonido": "bolos_rodar",
+     "escenas": ["{n} hace un pleno y lo celebra como una final.", "Perdéis los dos contra la máquina de la pista de al lado, y os da igual."]},
+    {"id": "futbol", "nombre": "Ver el fútbol en un bar", "ayuda": "El partido en la tele del bar, con la peña.", "precio": 12, "horas": 2, "amistad": 6, "animo": 4, "sonido": "estadio_gol",
+     "escenas": ["Cantáis el gol con todo el bar y {n} te abraza sin pensarlo.", "{n} sabe más de fútbol que el comentarista, y te lo demuestra."]},
+    {"id": "baile", "nombre": "Salir a bailar en grupo", "ayuda": "Con su gente, en pandilla: bailar sin ligar.", "precio": 25, "horas": 3, "amistad": 7, "animo": 5, "sonido": "lugar_club",
+     "escenas": ["Salís en pandilla con los amigos de {n} y bailáis en corro hasta que cierran.", "{n} te presenta a su grupo y acabáis todos cantando en la pista."]},
+    {"id": "casa", "nombre": "Invitarle a cenar a casa", "ayuda": "Cocinas tú; trae el postre.", "precio": 15, "horas": 3, "amistad": 9, "animo": 5, "sonido": "puerta_entrar", "casa": true,
+     "escenas": ["{n} llega con el postre y os quedáis de sobremesa hasta tarde.", "Cocináis juntos, con más risas que acierto, y la cena sale buena."]}
+  ],
   "ajuste_padrinos": [
     {
       "id": "general",

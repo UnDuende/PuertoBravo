@@ -1443,6 +1443,8 @@ ESQUEMAS = {
         c("atraco_calle_minimo", tr("Euros encima a partir de los que te pueden atracar"), "entero", minimo=0, maximo=100000, defecto=150, grupo=tr("Robos")),
         c("deposito_libre", tr("Efectivo que admite el banco al día sin preguntar, si tienes dinero negro"), "entero", tr("Por encima, pide explicaciones, no lo admite y avisa a Hacienda."), minimo=0, maximo=1000000, defecto=3000, grupo=tr("Blanqueo")),
         c("cajero_ingreso_max", tr("Efectivo que se puede ingresar al día en los cajeros"), "entero", tr("Los cajeros admiten poco: para más, el banco. Con cero, en los cajeros solo se saca."), minimo=0, maximo=100000, defecto=500),
+        c("tope_alto_pct", tr("Con el tope de ingresos alto, por cuánto se multiplican los topes, por ciento"), "entero", tr("Opciones, Tope diario de ingresos en el banco: el del cajero y el del banco con dinero negro. Con 300, el triple."), minimo=100, maximo=100000, defecto=300),
+        c("tope_muy_alto_pct", tr("Con el tope de ingresos muy alto, por cuánto se multiplican, por ciento"), "entero", tr("Con 1000, diez veces. Con sin tope, no hay tope; un tope a cero sigue a cero."), minimo=100, maximo=100000, defecto=1000),
         c("casino_maximo", tr("Lo que se blanquea al día en fichas del casino"), "entero", minimo=0, maximo=1000000, defecto=5000, grupo=tr("Blanqueo")),
         c("casino_comision", tr("Lo que se pierde blanqueando en el casino, por ciento"), "entero", minimo=0, maximo=100, defecto=12, grupo=tr("Blanqueo")),
         c("gestor_minimo", tr("Lo mínimo que acepta el gestor, en euros"), "entero", minimo=1, maximo=1000000, defecto=5000, grupo=tr("Blanqueo")),

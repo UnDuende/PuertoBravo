@@ -25,6 +25,7 @@ servidor, como antes. Los números y las frases están en data/datos/vida_cotidi
 import math
 import random
 
+from . import amistades
 from .i18n import tr
 from .ajustes import Ajustes, quien_es
 
@@ -215,6 +216,9 @@ def dia(p):
     if pers is None:
         return
     r = p.relacion(j.pareja)
+    if amistades.sin_celos(p):                                   # Celos de tu pareja en nunca: lo pendiente ya no cuenta (amistades.py)
+        r["secretos"] = []
+        return
     r["secretos"] = [a for a in r.get("secretos", []) if isinstance(a, dict) and p.dia - int(a.get("dia", 0)) <= AJ("olvido_dias")]
     r["sospecha"] = max(0.0, float(r.get("sospecha", 0) or 0) - AJ("sospecha_baja_dia"))
     g = _grado(p)
