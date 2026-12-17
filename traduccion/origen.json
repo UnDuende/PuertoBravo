@@ -435,6 +435,9 @@
 " Esta noche buscáis un hijo.": [
 "juego/intimidad.py"
 ],
+" Esta vez, sin protección.": [
+"juego/intimidad.py"
+],
 " Estado del aparato, {int} por ciento.": [
 "juego/vuelo_pantalla.py"
 ],
@@ -3842,6 +3845,7 @@
 "editor/esquema_mente_vida.py"
 ],
 "0,5 es la mitad.": [
+"editor/esquema_familia.py",
 "editor/esquema_mente_vida.py"
 ],
 "0,8 es un ochenta por ciento.": [
@@ -4069,6 +4073,7 @@
 "juego/menus_opciones.py"
 ],
 "2 es el doble.": [
+"editor/esquema_familia.py",
 "editor/esquema_familia.py"
 ],
 "200 es el doble.": [
@@ -4694,6 +4699,9 @@
 ],
 "A la salida, {n} te explica todo lo que no has entendido de la película. Que es casi todo.": [
 "data/datos/familia_vida.json"
+],
+"A la salida, {n} y tú discutís el final hasta llegar a la esquina.": [
+"data/datos/relaciones.json"
 ],
 "A la sartén": [
 "editor/esquema.py"
@@ -8831,8 +8839,15 @@
 "Al despedir": [
 "editor/esquema_vida_honrada.py"
 ],
+"Al despediros": [
+"editor/esquema_relaciones.py"
+],
 "Al despediros, {n} te da las gracias por el rato. Son las {hora}.": [
 "data/datos/familia_vida.json"
+],
+"Al despediros, {n} te dice que a ver cuándo repetís.": [
+"juego/amistades.py",
+"data/datos/relaciones.json"
 ],
 "Al despedirte": [
 "editor/esquema_marli.py"
@@ -11730,6 +11745,7 @@
 ],
 "Amistad que sube": [
 "editor/esquema_relaciones.py",
+"editor/esquema_relaciones.py",
 "editor/esquema_relaciones.py"
 ],
 "Amistad que sube al devolverlo": [
@@ -11755,6 +11771,10 @@
 ],
 "Amistades que salen para invitar, como mucho": [
 "editor/esquema_mundo_cuenta.py"
+],
+"Amistades y celos de tu pareja: números y frases": [
+"editor/esquema_relaciones.py",
+"editor/esquema_relaciones.py"
 ],
 "Amor": [
 "juego/nochevieja.py"
@@ -21963,6 +21983,9 @@
 "Canto, toco y bailo. Y todo bien.": [
 "juego/respuestas_datos1.py"
 ],
+"Cantáis el gol con todo el bar y {n} te abraza sin pensarlo.": [
+"data/datos/relaciones.json"
+],
 "Cantáis el himno de {patron} tres veces seguidas. La tercera, por fin, os sale a todos a la vez.": [
 "juego/iglesias.py",
 "data/datos/iglesias.json"
@@ -23142,6 +23165,12 @@
 "Casi no tienes dinero": [
 "editor/esquema_marli.py"
 ],
+"Casi nunca falla: un {pct} por ciento de las veces.": [
+"juego/menus_familia.py"
+],
+"Casi nunca: la protección casi nunca falla. Con cero, nunca.": [
+"editor/esquema_familia.py"
+],
 "Casi pulsan la alarma. Casi.": [
 "juego/golpes.py",
 "data/datos/vida.json"
@@ -23592,6 +23621,9 @@
 ],
 "Celia te escribe un solo mensaje: «Vendiste la verdad al que más gritaba.»": [
 "data/datos/misiones_urna.json"
+],
+"Celos de tu pareja": [
+"juego/amistades.py"
 ],
 "Cementerio": [
 "juego/catalogo_sonidos.py",
@@ -26046,12 +26078,18 @@
 "juego/convivencia.py",
 "data/datos/vida.json"
 ],
+"Cocinas tú; trae el postre.": [
+"data/datos/relaciones.json"
+],
 "Cocinera": [
 "data/mods/bahia_del_ocaso.json",
 "data/mods/bahia_del_ocaso.json"
 ],
 "Cocino mejor de lo que ligo. Si te gusta comer, ya tenemos algo en común.": [
 "data/datos/vida_protagonista.json"
+],
+"Cocináis juntos, con más risas que acierto, y la cena sale buena.": [
+"data/datos/relaciones.json"
 ],
 "Coco": [
 "juego/persecucion.py",
@@ -26583,6 +26621,9 @@
 "juego/convivencia.py",
 "juego/familia.py",
 "data/datos/familia.json"
+],
+"Comer juntos en un bar": [
+"data/datos/relaciones.json"
 ],
 "Comer mucho sin moverte engorda y te hace más lento; andar, nadar y el gimnasio te ponen en forma: más rápido y con más pegada. El peso exacto, en la báscula de casa.": [
 "juego/menus_vida_prot.py"
@@ -27913,6 +27954,9 @@
 "Con 100, lo que dicen los cargos; con más, más dura.": [
 "editor/esquema_justicia.py"
 ],
+"Con 1000, diez veces. Con sin tope, no hay tope; un tope a cero sigue a cero.": [
+"editor/esquema.py"
+],
 "Con 12, cuarenta kilómetros en helicóptero son poco más de un minuto.": [
 "editor/esquema_vuelo.py"
 ],
@@ -28559,6 +28603,9 @@
 "Con el contenido para adultos y tener hijos activados. Con se decide en cada noche, que es lo de serie, al pasar la noche con tu pareja elegís antes de empezar si intentáis tener un hijo o si usáis protección, que gasta un preservativo; si aún no lo habíais hablado, se lo puedes proponer allí mismo, y tu pareja puede decir que no. El embarazo solo puede llegar tras una noche en la que lo intentasteis, y la noticia llega a medianoche. Con llega solo con los días, como antes: basta con decidir buscar un bebé en la ficha de tu pareja, y cada medianoche hay una posibilidad. Sin contenido para adultos, siempre es como llega solo con los días.": [
 "juego/menus_opciones.py"
 ],
+"Con el contenido para adultos, tener hijos y Buscar un hijo en la noche puesto en «se decide en cada noche». Antes de pasar la noche con tu pareja, además de buscar un hijo o usar protección, se puede elegir sin protección: no lo buscáis, pero puede llegar un embarazo, y la noticia llega a medianoche; desde ahí, todo como un embarazo buscado. Con protección, casi nunca. Vale igual si eres protagonista hombre o mujer: queda embarazada quien puede, tú o tu pareja. Con una pareja del mismo sexo no hay embarazo así: para tener hijos, la adopción o, entre dos mujeres, el tratamiento en el hospital. Si tu pareja no quiere tener hijos, prefiere no arriesgarse. Con normal, que es lo de serie, un {sin} por ciento sin protección y un {con} con ella; con poco probable, la mitad; con muy probable, el doble; con no, solo hay embarazo si lo buscáis, como antes. Los porcentajes están en los datos. En un servidor en línea no hay hijos.": [
+"juego/menus_familia.py"
+],
 "Con el contenido para adultos. Hay sustancias, como la Niebla, que en lo más fuerte de su efecto te quitan la voluntad unos segundos: tu cuerpo va solo, y tú lo oyes todo pero no mandas. Con sí, tu cuerpo va solo, que es lo de serie, vaga, corre, se para, se ríe o se tumba. Con sí, y puede hacer cosas, además grita o golpea a quien tenga al lado, con las consecuencias de siempre. Con no, ninguna sustancia te quita la voluntad. Mientras dura, F1 dice cuánto queda y Escape pone el juego en pausa. Solo empieza a pie y sin misión: nunca conduce por ti. Cámbialo con las flechas izquierda y derecha.": [
 "juego/voluntad.py"
 ],
@@ -28830,6 +28877,12 @@
 ],
 "Con el tiempo, el rencor se le pasa solo; antes si te paga tributo.": [
 "juego/antiguo_dueno.py"
+],
+"Con el tope de ingresos alto, por cuánto se multiplican los topes, por ciento": [
+"editor/esquema.py"
+],
+"Con el tope de ingresos muy alto, por cuánto se multiplican, por ciento": [
+"editor/esquema.py"
 ],
 "Con el trabajo comunitario en la vida honrada, el barrio te protege por los dos lados: los vecinos de tus barrios y la gente a la que ayudas.": [
 "data/datos/estilos.json"
@@ -29653,6 +29706,9 @@
 "Con la policía detrás, {nombre} prefiere dejarlo para otro día.": [
 "juego/encuentros.py"
 ],
+"Con la policía detrás, {n} prefiere dejarlo para otro día.": [
+"juego/amistades.py"
+],
 "Con la policía detrás, {v} corre más y no espera en los semáforos. Puedes cambiarlo en Opciones, Movimiento y conducción.": [
 "juego/conduccion.py"
 ],
@@ -29928,6 +29984,9 @@
 "Con los cargamentos por avión quitados en Opciones, no hay vuelos.": [
 "juego/contrabando_pesado.py"
 ],
+"Con los celos normales, veces de cada cien que una salida de amigos cuenta como una cita": [
+"editor/esquema_relaciones.py"
+],
 "Con los coches restaurados que le dejas: cada uno es un comprador con su presupuesto, que se lleva el primero que puede pagar a precio de lista.": [
 "editor/esquema_locales.py"
 ],
@@ -30021,6 +30080,9 @@
 "editor/esquema_relaciones.py"
 ],
 "Con mayúscula, como opción.": [
+"editor/esquema_relaciones.py"
+],
+"Con mayúscula, como opción: «Ir al cine».": [
 "editor/esquema_relaciones.py"
 ],
 "Con mayúscula, como opción: «Llevaros algo de una tienda sin pagar».": [
@@ -30811,6 +30873,9 @@
 "Con su firma puedo poner una patrulla en esa calle. No le prometo que no lo intenten otra vez, pero ya no será gratis para ellos.": [
 "data/datos/misiones_honrada.json"
 ],
+"Con su gente, en pandilla: bailar sin ligar.": [
+"data/datos/relaciones.json"
+],
 "Con su género. Vacío, el de la persona a la que sustituye.": [
 "editor/esquema_poder.py"
 ],
@@ -31440,6 +31505,9 @@
 ],
 "Con sí, que es lo de serie, en el móvil, en Tratos sucios, puedes asaltar el almacén de pruebas de la comisaría para que desaparezcan las pruebas y lo que tienen apuntado de ti, de noche y sin ruido o por la fuerza con tu banda; y, con el juicio y la cárcel, emboscar el furgón que lleva al juzgado las pruebas de tu causa. Si sale mal, te buscan y se suma un cargo. Con no, nada de eso.": [
 "juego/tratos_hampa.py"
+],
+"Con sí, que es lo de serie, en el móvil, en Tus conocidos, cada uno tiene Hacer un plan de amigos: dar un paseo, ir al cine, al gimnasio, comer juntos, echar unos bolos, ver el fútbol en un bar, salir a bailar en grupo o invitarle a cenar a una casa tuya. Uno al día con cada uno, estando en su localidad; cuesta lo suyo, lleva su tiempo y sube la amistad y tu ánimo. Así se hace círculo sin dramas: a tu pareja no le da celos. Los planes están en los datos. Con no, no hay planes de amigos. Solo jugando en solitario: en un servidor en línea no hay.": [
+"juego/amistades.py"
 ],
 "Con sí, que es lo de serie, en el móvil, en Tus conocidos, cada uno tiene «Más con...»: mandarle un mensaje, un regalo a domicilio, ofrecerle tu ayuda cuando tiene un apuro (una mudanza, el coche, unos papeles) y pedirle favores según vuestra amistad: lo que se cuenta por ahí, dinero prestado que hay que devolver, que hable bien de ti o que te cubra ante la policía. Con no, a tus conocidos solo se les llama y se queda con ellos, como antes.": [
 "juego/conocidos_mas.py"
@@ -36103,6 +36171,9 @@
 "Cuándo se mira": [
 "editor/esquema_evolucion.py"
 ],
+"Cuándo se pone celosa tu pareja si sales con otra persona. Una amistad es quien no te atrae, según Me atraen, o alguien con quien has dejado claro que solo sois amigos, en su ficha de Vida social; con una amistad no hay besos, bailes agarrados ni noches. Con normales, que es lo de serie, una salida con una amistad casi nunca le preocupa: una de cada {pct} veces cuenta como una cita, y aun así tiene que enterarse, como dice Cómo se entera tu pareja; un beso, un baile, una noche o el club, siempre son ligue. Con solo si ligas, las salidas de amigos nunca le dan celos. Con nunca, no se pone celosa por nada, tampoco si ligas. Con tus conocidos nunca hay celos. Igual para cualquier protagonista y pareja.": [
+"juego/amistades.py"
+],
 "Cuándo se sueña": [
 "editor/esquema_suenos_noche.py"
 ],
@@ -36332,6 +36403,9 @@
 ],
 "Cuánto duran los días con el ritmo rápido": [
 "editor/esquema_familia.py"
+],
+"Cuánto efectivo se ingresa cada día. Hay dos topes: el de los cajeros, que admiten poco (para más, el banco), y el del banco cuando tienes dinero sin justificar, por encima del cual pide explicaciones, no admite el resto y avisa a Hacienda. El dinero limpio se ingresa en el banco sin tope. Con normal, que es lo de serie, {cajero} euros al día en los cajeros y {banco} en el banco con dinero negro; con alto, el triple; con muy alto, diez veces más; con sin tope, no hay tope en ninguno de los dos y el banco no pregunta, aunque el dinero negro sigue sin justificar para Hacienda. Por encima del tope, el banco sospecha igual que siempre. Cuánto multiplica cada grado está en los datos. En un servidor en línea el banco no pregunta y no hay cajeros del capo: el dinero lo arbitra el servidor.": [
+"juego/menus_capo.py"
 ],
 "Cuánto empeora la relación con la banda al retarla": [
 "editor/esquema.py"
@@ -37423,6 +37497,7 @@
 "editor/esquema_poder.py",
 "editor/esquema_relaciones.py",
 "editor/esquema_relaciones.py",
+"editor/esquema_relaciones.py",
 "editor/esquema_servidor_social.py",
 "editor/esquema_servidor_social.py",
 "editor/esquema_social_foro.py",
@@ -37875,6 +37950,9 @@
 "Cómo va el mercado hoy": [
 "juego/menus_mercado.py"
 ],
+"Cómo va el plan": [
+"editor/esquema_relaciones.py"
+],
 "Cómo va el suceso. El resultado depende de lo que hagáis todos.": [
 "juego/menus_social.py"
 ],
@@ -38079,6 +38157,10 @@
 ],
 "Dais una vuelta por el barrio. Vuelve encantad[o|a] con el coche.": [
 "data/datos/vida.json"
+],
+"Dais una vuelta sin rumbo y {n} te cuenta cómo le va la semana.": [
+"juego/amistades.py",
+"data/datos/relaciones.json"
 ],
 "Dale de comer cada día y hazle caso: así te recibe al llegar y te sube el ánimo.": [
 "juego/mascotas_mas.py"
@@ -38344,9 +38426,11 @@
 "juego/menus_alcaldia.py"
 ],
 "Dar un paseo": [
+"juego/amistades.py",
 "juego/familia_vida.py",
 "data/datos/adultos.json",
-"data/datos/familia_vida.json"
+"data/datos/familia_vida.json",
+"data/datos/relaciones.json"
 ],
 "Dar un paseo antes": [
 "data/datos/suenos_noche.json"
@@ -40960,6 +41044,9 @@
 "Dejar caer el aceite viejo": [
 "data/datos/talleres.json"
 ],
+"Dejar claro que solo sois amigos": [
+"juego/amistades.py"
+],
 "Dejar de alquilar la plaza": [
 "juego/vuelo_pantalla.py"
 ],
@@ -41566,6 +41653,9 @@
 ],
 "Dejas la plaza de hangar de {nombre}.": [
 "juego/vuelo.py"
+],
+"Dejas la puerta abierta a algo más": [
+"editor/esquema_relaciones.py"
 ],
 "Dejas las llaves en el mostrador de guardia. Turno terminado.": [
 "juego/agente.py",
@@ -47548,6 +47638,9 @@
 "juego/agenda.py",
 "data/datos/agenda_ayudas.json"
 ],
+"Echar unos bolos": [
+"data/datos/relaciones.json"
+],
 "Echar {entero} horas en el negocio": [
 "juego/menus_honrado.py"
 ],
@@ -49632,6 +49725,12 @@
 ],
 "El café y las bebidas energéticas contra el sueño": [
 "editor/esquema_vida_cotidiana.py"
+],
+"El cajero admite hasta {tope} euros al día; para más, el banco.": [
+"juego/menus_capo.py"
+],
+"El cajero admite lo que lleves, sin tope diario.": [
+"juego/menus_capo.py"
 ],
 "El cajero infinito": [
 "data/datos/suenos_noche.json"
@@ -53834,6 +53933,9 @@
 "editor/esquema_aliento_motos.py",
 "editor/esquema_aliento_motos.py"
 ],
+"El nombre de un sonido del juego, como cita o lugar_cine. Vacío o uno que no existe, el de las citas.": [
+"editor/esquema_relaciones.py"
+],
 "El nombre de un sonido del juego, como helice_montar, casco_lijado, ecosonda, foco_barco o bodega_cierre.": [
 "editor/esquema_foro_183.py"
 ],
@@ -54134,6 +54236,9 @@
 "El partido de hoy en el Municipal es {cuando}, y ya no da tiempo a quedar en la puerta. Si {n} está contigo, id ya al estadio, que todavía se puede entrar; si no, el próximo en casa es {proximo}.": [
 "juego/estadio.py",
 "data/datos/estadio_universidad.json"
+],
+"El partido en la tele del bar, con la peña.": [
+"data/datos/relaciones.json"
 ],
 "El partido es igualado hasta el final. Os dais la mano como dos rivales y os reís como lo que sois.": [
 "data/datos/familia_vida.json"
@@ -57046,6 +57151,9 @@
 "Elegís una película de dibujos. {n} se pasa media película agarrad{o} a tu brazo y la otra media riéndose.": [
 "data/datos/familia_vida.json"
 ],
+"Elegís una película de risa y salís repitiendo las frases.": [
+"data/datos/relaciones.json"
+],
 "Elementos de la sección": [
 "editor/ventana.py"
 ],
@@ -57456,6 +57564,9 @@
 ],
 "Embarazo de {a} días, hasta {b} hijos": [
 "editor/esquema_familia.py"
+],
+"Embarazo sin buscarlo": [
+"juego/menus_familia.py"
 ],
 "Embarcaciones nuevas y de segunda mano.": [
 "data/datos/mapas/san_lucero.json"
@@ -59784,7 +59895,8 @@
 "servidor/opciones.py"
 ],
 "En euros. Con cero, gratis.": [
-"editor/esquema_golpes_oficios.py"
+"editor/esquema_golpes_oficios.py",
+"editor/esquema_relaciones.py"
 ],
 "En euros. Con cero, sin apuesta.": [
 "editor/esquema_golpes_oficios.py"
@@ -62041,6 +62153,9 @@
 "En una casa tuya alquilada vive alguien con nombre, edad, profesión y forma de ser. Desde la puerta de la casa, Llamar a la puerta: charlar, visitarle, preguntarle qué se cuenta, pedirle el baño, comida, una cama, dinero prestado o cobijo si te persiguen, tontear si vive sin pareja y te atrae, o subir y bajar el alquiler. La confianza sube si le tratas bien y le ayudas, y baja si le tratas mal: con poca se niega a ayudarte, y con muy poca se va o te denuncia. A veces, al llamar, te pide una rebaja, te invita a un café o a comer, te pide dinero prestado, se queja de la casa o del ruido de otro inquilino, te invita a su cumpleaños o te pide ayuda para encontrar trabajo; recuerda lo que hiciste, y si le ayudaste te devuelve el favor cuando más lo necesitas. Con normal, que es lo de serie, como se ha dicho; tranquilo, la mitad de sucesos y nadie se va ni te denuncia; animado, más sucesos; apagado, como antes: solo el contrato. Cámbialo con las flechas izquierda y derecha. En un servidor en línea no se alquilan casas.": [
 "juego/inquilinos_trato.py"
 ],
+"En una casa tuya de esta localidad.": [
+"juego/amistades.py"
+],
 "En una ceremonia de la iglesia": [
 "juego/ayuda_teclas.py"
 ],
@@ -63827,6 +63942,9 @@
 "juego/encuentros.py",
 "data/datos/vida.json"
 ],
+"Entre plato y plato, {n} te cuenta un chisme del barrio.": [
+"data/datos/relaciones.json"
+],
 "Entre redes y boyas llegan por mar fardos que no vienen de pescar.": [
 "data/datos/mapas/cala_brava.json"
 ],
@@ -64558,6 +64676,9 @@
 ],
 "Es eléctrico: lleva batería en vez de depósito": [
 "editor/esquema_aliento_motos.py"
+],
+"Es en una casa tuya": [
+"editor/esquema_relaciones.py"
 ],
 "Es esta noche. El embalse está al máximo y han cerrado el desagüe de fondo para que empuje más. Están dentro, cargando la galería.": [
 "data/mods/rocaviva.json"
@@ -65713,11 +65834,9 @@
 "juego/proteccion_barrios.py"
 ],
 "Escribes tú la cantidad.": [
+"juego/menus_capo.py",
 "juego/menus_lugares.py",
 "juego/menus_lugares.py"
-],
-"Escribes tú la cantidad. El cajero admite hasta {tope} euros al día; para más, el banco.": [
-"juego/menus_capo.py"
 ],
 "Escribes tú la cantidad. Si en el banco tienes menos, sacas lo que haya.": [
 "juego/menus_capo.py"
@@ -67033,6 +67152,9 @@
 "juego/carreras_ilegales.py"
 ],
 "Esta noche no buscar un hijo": [
+"juego/menus_familia.py"
+],
+"Esta noche no buscáis un hijo, pero sin protección puede llegar igual: un {pct} por ciento de las veces, y la noticia llegaría a medianoche. Si {n} no quiere tener hijos, prefiere no arriesgarse. Cuánto, en Opciones, en Embarazo sin buscarlo.": [
 "juego/menus_familia.py"
 ],
 "Esta noche no buscáis un hijo; elige cómo seguir.": [
@@ -74603,6 +74725,9 @@
 "juego/menus_lugar.py",
 "juego/menus_lugar.py"
 ],
+"Gratis. Una vuelta sin prisa, para charlar.": [
+"data/datos/relaciones.json"
+],
 "Grave": [
 "editor/esquema.py"
 ],
@@ -76128,6 +76253,9 @@
 "Hace falta una casa tuya con garaje, comprada y no alquilada.": [
 "juego/menus_extra.py"
 ],
+"Hace falta una casa tuya en la localidad.": [
+"editor/esquema_relaciones.py"
+],
 "Hace falta una cuenta en este servidor.": [
 "servidor/alcaldia.py"
 ],
@@ -76355,6 +76483,9 @@
 ],
 "Hacer un parte de daños para tu jefe": [
 "juego/menus_museo.py"
+],
+"Hacer un plan de amigos con {n}": [
+"juego/amistades.py"
 ],
 "Hacer un plan juntos": [
 "juego/convivencia.py",
@@ -79672,6 +79803,7 @@
 "editor/esquema_noches.py",
 "editor/esquema_relaciones.py",
 "editor/esquema_relaciones.py",
+"editor/esquema_relaciones.py",
 "editor/esquema_relaciones.py"
 ],
 "Horas que pasan al cambiar de protagonista": [
@@ -80482,8 +80614,15 @@
 "juego/pareja_altibajos.py",
 "data/datos/relaciones.json"
 ],
+"Hoy ya habéis hecho un plan": [
+"editor/esquema_relaciones.py"
+],
 "Hoy ya habéis hecho un plan. {n} quiere dejar algo para mañana.": [
 "juego/convivencia.py"
+],
+"Hoy ya habéis hecho un plan. {n} tiene sus cosas: mejor otro día.": [
+"juego/amistades.py",
+"data/datos/relaciones.json"
 ],
 "Hoy ya habéis salido. {nombre} tiene cosas que hacer.": [
 "juego/sistemas.py"
@@ -81600,6 +81739,7 @@
 "editor/esquema_relaciones.py",
 "editor/esquema_relaciones.py",
 "editor/esquema_relaciones.py",
+"editor/esquema_relaciones.py",
 "editor/esquema_servidor_social.py",
 "editor/esquema_servidor_social.py",
 "editor/esquema_servidor_social.py",
@@ -82222,6 +82362,9 @@
 ],
 "Ingresas {cant} euros.{aviso} En la cuenta hay {banco} y llevas encima {dinero}.": [
 "juego/menus_lugares.py"
+],
+"Ingresas {n} euros.{aviso} En el banco tienes {banco} y llevas {dinero}.": [
+"juego/menus_capo.py"
 ],
 "Ingresas {n} euros.{aviso} En el banco tienes {banco} y llevas {dinero}. Hoy el cajero te admite {queda} más.": [
 "juego/menus_capo.py"
@@ -83474,6 +83617,9 @@
 "Invitarle a bailar ese bajo que ya se va": [
 "data/datos/escenas_privadas.json"
 ],
+"Invitarle a cenar a casa": [
+"data/datos/relaciones.json"
+],
 "Invitarle a tu banda, {nombre}": [
 "juego/menus_enlinea.py"
 ],
@@ -83637,6 +83783,7 @@
 "juego/convivencia.py",
 "data/datos/adultos.json",
 "data/datos/familia_vida.json",
+"data/datos/relaciones.json",
 "data/datos/vida.json"
 ],
 "Ir al comedor": [
@@ -83735,6 +83882,9 @@
 ],
 "Ir juntos al fútbol os acerca, y lo vivís a tu lado: los goles, el descanso y la vuelta. Un amigo puede estar ocupado; tu pareja viene si no está dolida contigo.": [
 "juego/menus_estadio.py"
+],
+"Ir juntos al gimnasio": [
+"data/datos/relaciones.json"
 ],
 "Ir juntos os acerca, y lo vivís a tu lado: lo que os susurráis, el intermedio y la salida. Un amigo puede estar ocupado; tu pareja viene si no está dolida contigo.": [
 "juego/espectaculos.py"
@@ -89658,6 +89808,12 @@
 "La noticia sale. Pierdes un anunciante, pero el periódico gana lectores que se fían de él.": [
 "data/datos/evolucion.json"
 ],
+"La noticia sin buscarlo: estás embarazada": [
+"editor/esquema_familia.py"
+],
+"La noticia sin buscarlo: tu pareja está embarazada": [
+"editor/esquema_familia.py"
+],
 "La noticia: estás embarazada": [
 "editor/esquema_familia.py"
 ],
@@ -92796,6 +92952,9 @@
 "Las cintas se leen bien: «Tu mujer y tus hijos», «Tus amigos del bar». Queda bonito.": [
 "data/datos/evolucion.json"
 ],
+"Las citas pasan a ser salidas de amigos, sin ligue: si tienes pareja, casi nunca se pone celosa, o nunca, según la opción Celos de tu pareja. Dejan de salir los besos, los bailes agarrados, las noches y pedirle que sea tu pareja. Se puede deshacer cuando quieras.": [
+"juego/amistades.py"
+],
 "Las citas, los regalos, las charlas.": [
 "editor/esquema_relaciones.py"
 ],
@@ -94811,12 +94970,19 @@
 "Le deja en": [
 "editor/esquema_familia_vida.py"
 ],
+"Le dejas claro a {n} que lo vuestro es amistad. {n} sonríe: «Me parece perfecto. Así es más fácil.»": [
+"juego/amistades.py",
+"data/datos/relaciones.json"
+],
 "Le dejas claro a {n} que sabes dónde vive. No hace falta decir más.": [
 "juego/justicia.py",
 "data/datos/justicia.json"
 ],
 "Le dejas claro lo que les pasa a los que hablan. Si sale mal, vuelve a correr y lo que cuente será peor: también te acusará de amenazas.": [
 "juego/testigos.py"
+],
+"Le dejas claro que solo sois amigos": [
+"editor/esquema_relaciones.py"
 ],
 "Le dejas declarar, pero te sientas a su lado": [
 "data/datos/evolucion.json"
@@ -95008,6 +95174,10 @@
 "Le dices a {n} lo que te preocupa, y {el} te cuenta lo suyo. Hacía tiempo que no hablabais así.": [
 "data/datos/relaciones.json"
 ],
+"Le dices a {n} que a lo mejor lo vuestro no es solo amistad. Se queda pensándolo, sin prisa.": [
+"juego/amistades.py",
+"data/datos/relaciones.json"
+],
 "Le dices a {n} que ahora no puedes.": [
 "juego/familia_prota.py"
 ],
@@ -95032,6 +95202,9 @@
 "Le dices a {n} que la renta sube: desde hoy, {renta} euros al día. No le hace ninguna gracia.": [
 "juego/inquilinos_trato.py",
 "data/datos/inquilinos.json"
+],
+"Le dices a {n} que le quieres como amig{o}. Asiente, tranquil{o}: «Lo mismo digo.»": [
+"data/datos/relaciones.json"
 ],
 "Le dices a {n} que mejor otro día. Lo entiende.": [
 "juego/encuentros.py",
@@ -99275,6 +99448,10 @@
 "Llevas una carta certificada para el tercero de un bloque de El Centro. Llamas y no abre nadie. El vecino de enfrente se ofrece a firmar. ¿Qué haces?": [
 "data/datos/evolucion.json"
 ],
+"Llevas unos días rara. Una prueba de embarazo, dos rayas: no lo buscabais. Se lo cuentas a {n}, que se sienta a tu lado y te coge la mano: vais a tener un bebé.": [
+"juego/familia.py",
+"data/datos/familia.json"
+],
 "Llevas {_cuantos} sin pagar, {_euros}": [
 "juego/compra.py"
 ],
@@ -101484,6 +101661,7 @@
 "editor/esquema_familia.py",
 "editor/esquema_familia_vida.py",
 "editor/esquema_mente_vida.py",
+"editor/esquema_relaciones.py",
 "editor/esquema_relaciones.py"
 ],
 "Lo que cuesta a las arcas cada día": [
@@ -102304,6 +102482,7 @@
 "editor/esquema_tactica.py"
 ],
 "Lo que es, para F1": [
+"editor/esquema_relaciones.py",
 "editor/esquema_relaciones.py",
 "editor/esquema_relaciones.py"
 ],
@@ -113502,6 +113681,9 @@
 "Mientras se sueña, el reloj pasa durmiendo hasta esta hora, de 0 a 23. Vacío: no pasa.": [
 "editor/esquema_marli.py"
 ],
+"Mientras seáis solo amigos, vuestras citas son salidas de amigos: tu pareja, si la tienes, casi nunca se pone celosa, o nunca, según la opción Celos de tu pareja. No hay besos, bailes agarrados ni noches. Con Intro, lo vuestro puede volver a ser algo más.": [
+"juego/amistades.py"
+],
 "Mientras sigues a alguien, te das cuenta de que otro también te está siguiendo a ti. ¿Qué haces?": [
 "data/datos/evolucion.json"
 ],
@@ -117250,6 +117432,7 @@
 ],
 "Narrador": [
 "juego/adultos.py",
+"juego/amistades.py",
 "juego/ayuda.py",
 "juego/ayuda.py",
 "juego/ayuda.py",
@@ -122080,6 +122263,9 @@
 "No tienes casa donde vivir con {n}: mientras no tengas una, no puedes cuidarl{lo} en casa, pero tampoco se descuida": [
 "juego/menus_familia.py"
 ],
+"No tienes casa en esta localidad": [
+"editor/esquema_relaciones.py"
+],
 "No tienes casa para el baúl": [
 "editor/esquema_epocas.py"
 ],
@@ -124763,6 +124949,9 @@
 "Opciones, Ritmo de la familia: 0,5 es la mitad.": [
 "editor/esquema_familia.py"
 ],
+"Opciones, Tope diario de ingresos en el banco: el del cajero y el del banco con dinero negro. Con 300, el triple.": [
+"editor/esquema.py"
+],
 "Opciones, Tu familia en peligro.": [
 "editor/esquema_familia_peligro.py"
 ],
@@ -124770,6 +124959,9 @@
 "editor/esquema_alcaldia.py",
 "editor/esquema_honrado.py",
 "editor/esquema_honrado.py"
+],
+"Opción Embarazo sin buscarlo, en normal. Con cero, nunca.": [
+"editor/esquema_familia.py"
 ],
 "Opción de la decisión": [
 "editor/esquema.py"
@@ -125153,6 +125345,9 @@
 "juego/familia_vida.py",
 "data/datos/familia_vida.json"
 ],
+"Os despedís hasta la próxima.": [
+"juego/amistades.py"
+],
 "Os despedís, con tu hijo adulto": [
 "editor/esquema_familia_vida.py"
 ],
@@ -125366,6 +125561,9 @@
 ],
 "Os tomáis una copa, pero su forma de trabajar no te inspira confianza.": [
 "data/datos/evolucion.json"
+],
+"Os turnáis en las máquinas y acabáis rendidos y de buen humor.": [
+"data/datos/relaciones.json"
 ],
 "Os vais a casa con vuestro bebé adoptado": [
 "editor/esquema_familia.py"
@@ -127094,6 +127292,10 @@
 "Para invitar: abre el móvil con la M, entra en Jugar con amigos y elige Abrir mi partida a mis amigos. Si quieres, pon antes una contraseña.": [
 "data/datos/misiones.json"
 ],
+"Para invitarle a casa necesitas una casa tuya en esta localidad.": [
+"juego/amistades.py",
+"data/datos/relaciones.json"
+],
 "Para ir a los pueblos, por las salidas de la ciudad. Están señalizadas.": [
 "juego/respuestas_datos1.py"
 ],
@@ -128784,7 +128986,7 @@
 "Pasan al armero para los tuyos. Te quedas el arma con lo que tenga el cargador.": [
 "juego/arsenal_banda.py"
 ],
-"Pasan de lo que llevas encima al banco. El cajero admite hasta {tope} euros al día; para más, el banco. Si llevas menos, ingresas lo que lleves.": [
+"Pasan de lo que llevas encima al banco. Si llevas menos, ingresas lo que lleves.": [
 "juego/menus_capo.py"
 ],
 "Pasan del banco a lo que llevas encima, sin comisión. Si en el banco tienes menos, sacas lo que haya.": [
@@ -129169,6 +129371,9 @@
 ],
 "Paseáis despacio, como cuando {n} era pequeñ{o}, pero ahora es quien marca el paso.": [
 "data/datos/familia_vida.json"
+],
+"Paseáis hasta el puerto y os sentáis un rato a ver los barcos.": [
+"data/datos/relaciones.json"
 ],
 "Paseáis por el muelle. Los barcos se mecen y suenan las drizas.": [
 "data/datos/suenos_noche.json"
@@ -129972,6 +130177,9 @@
 "Pedís dos cafés mientras miráis los horarios de la mañana.": [
 "data/datos/escenas_privadas.json"
 ],
+"Pedís el menú del día y {n} te roba patatas del plato.": [
+"data/datos/relaciones.json"
+],
 "Pedís en la barra y os vais a una esquina tranquila.": [
 "juego/encuentros.py",
 "data/datos/vida.json"
@@ -130318,6 +130526,9 @@
 ],
 "Perdonas a {n}. Te lo agradece de verdad.": [
 "juego/banda_negocios.py"
+],
+"Perdéis los dos contra la máquina de la pista de al lado, y os da igual.": [
+"data/datos/relaciones.json"
 ],
 "Perdéis.": [
 "juego/deportes.py"
@@ -131894,6 +132105,9 @@
 "Placas rígidas por delante y por detrás, sobre el chaleco. Deja el blindaje en 150: aguanta la mitad más que el chaleco solo.": [
 "data/datos/vida.json"
 ],
+"Plan de amigos con un conocido": [
+"editor/esquema_relaciones.py"
+],
 "Plan de entrada de un golpe": [
 "editor/esquema_golpes_oficios.py"
 ],
@@ -131943,6 +132157,9 @@
 ],
 "Planes con {nombre}. Tienes {dinero} euros": [
 "juego/convivencia.py"
+],
+"Planes de amigos con tus conocidos": [
+"juego/amistades.py"
 ],
 "Planes de entrada de un golpe": [
 "editor/esquema_golpes_oficios.py"
@@ -133011,7 +133228,13 @@
 "Por ciento de que la gente comente tu ropa": [
 "editor/esquema_mente_vida.py"
 ],
+"Por ciento de que llegue el embarazo aunque uséis protección": [
+"editor/esquema_familia.py"
+],
 "Por ciento de que llegue el embarazo cada noche, buscándolo": [
+"editor/esquema_familia.py"
+],
+"Por ciento de que llegue el embarazo sin buscarlo, tras una noche sin protección": [
 "editor/esquema_familia.py"
 ],
 "Por ciento de que llegue el embarazo tras una noche en la que lo intentáis (buscar un hijo en la noche)": [
@@ -133315,6 +133538,12 @@
 ],
 "Por cuánto se multiplica si vivís juntos": [
 "editor/esquema_relaciones.py"
+],
+"Por cuánto se multiplica sin buscarlo, con la opción en mucho": [
+"editor/esquema_familia.py"
+],
+"Por cuánto se multiplica sin buscarlo, con la opción en poco": [
+"editor/esquema_familia.py"
 ],
 "Por cuánto se multiplica sin la formación": [
 "editor/esquema_vida_185.py"
@@ -141737,6 +141966,9 @@
 "Qué piensa de tener hijos": [
 "editor/esquema_familia.py"
 ],
+"Qué plan le propones a {n}": [
+"juego/amistades.py"
+],
 "Qué poca clase, Íñigo. Bueno, ha ganado usted esta partida. Ahora dígame: ¿quién va a cobrar la deuda?": [
 "data/mods/rocaviva.json"
 ],
@@ -147950,6 +148182,9 @@
 "juego/convivencia.py",
 "data/datos/vida.json"
 ],
+"Salir a bailar en grupo": [
+"data/datos/relaciones.json"
+],
 "Salir a cazar": [
 "juego/ocio.py"
 ],
@@ -148593,6 +148828,9 @@
 "Salís discutiendo el final. {n} tiene razón, pero no se la das.": [
 "juego/convivencia.py",
 "data/datos/vida.json"
+],
+"Salís en pandilla con los amigos de {n} y bailáis en corro hasta que cierran.": [
+"data/datos/relaciones.json"
 ],
 "Salís los tres de la mano. A casa, {n}.": [
 "juego/familia.py",
@@ -151144,6 +151382,9 @@
 ],
 "Se sabe por dónde anda hoy": [
 "editor/esquema_esquiva.py"
+],
+"Se saca dinero y se ingresa lo que lleves, sin tope diario": [
+"juego/menus_capo.py"
 ],
 "Se saca dinero y se ingresa poco: hasta {tope} euros al día. Para ingresar más, ve a un banco": [
 "juego/menus_capo.py"
@@ -156250,6 +156491,9 @@
 "Sin problemas de teclado.": [
 "editor/accesibilidad/revision_teclado.py"
 ],
+"Sin protección": [
+"juego/menus_familia.py"
+],
 "Sin prueba, regateará más.": [
 "juego/locales.py"
 ],
@@ -157658,6 +157902,9 @@
 "Solo sirve si dejaste a alguien esperando y queda tiempo.": [
 "data/datos/marli.json"
 ],
+"Solo sois amigos. Intro para dejar la puerta abierta a algo más": [
+"juego/amistades.py"
+],
 "Solo te limitan tus barrios, tus sedes y tu fama.": [
 "editor/esquema_banda_propia.py"
 ],
@@ -157863,6 +158110,9 @@
 "juego/menus_trucos.py",
 "juego/trabajos_mundo.py"
 ],
+"Son las {hora}. Amistad {a} de 100.": [
+"juego/amistades.py"
+],
 "Son las {hora}: hora de llevar a {n} al colegio.": [
 "juego/familia.py",
 "data/datos/familia.json"
@@ -157952,6 +158202,7 @@
 "editor/esquema_mundo_cuenta.py",
 "editor/esquema_mundo_cuenta.py",
 "editor/esquema_mundo_cuenta.py",
+"editor/esquema_relaciones.py",
 "editor/esquema_suenos_noche.py",
 "editor/esquema_suenos_noche.py",
 "editor/esquema_trucos.py",
@@ -166468,6 +166719,7 @@
 "juego/agente.py",
 "juego/alcaldia.py",
 "juego/alcaldia.py",
+"juego/amistades.py",
 "juego/atracos.py",
 "juego/bajos_fondos.py",
 "juego/banda_propia.py",
@@ -169166,6 +169418,9 @@
 "Tope de salud de más, en tanto por ciento": [
 "editor/esquema.py",
 "editor/esquema.py"
+],
+"Tope diario de ingresos en el banco": [
+"juego/menus_capo.py"
 ],
 "Toque de diana en el cuartel de Villaseca. Formas con tu sección y el sargento pasa lista.": [
 "data/datos/evolucion.json"
@@ -172634,6 +172889,9 @@
 "Tus conocidos: números y frases": [
 "editor/esquema_relaciones.py"
 ],
+"Tus conocidos: planes de amigos": [
+"editor/esquema_relaciones.py"
+],
 "Tus conocidos: regalos": [
 "editor/esquema_relaciones.py"
 ],
@@ -175873,6 +176131,9 @@
 "Un mensaje «%s» de %s ocupa %d KB, más de lo que puede ocupar: no se atiende.": [
 "servidor/nucleo.py"
 ],
+"Un menú del día y una buena charla.": [
+"data/datos/relaciones.json"
+],
 "Un menú especial a buen precio para que la ciudad pruebe tu cocina.": [
 "juego/afluencia.py",
 "data/datos/evolucion.json"
@@ -176266,6 +176527,9 @@
 "Un paseo sin prisa, cerca de donde estáis. Gratis. Os acerca y se habla de todo.": [
 "data/datos/familia_vida.json"
 ],
+"Un paseo, el cine, el gimnasio, comer juntos, los bolos, el fútbol en un bar, salir a bailar en grupo o invitarle a cenar a casa. Uno al día, en su localidad. Sube la amistad y el ánimo, y a tu pareja no le da celos.": [
+"juego/amistades.py"
+],
 "Un paseo, el cine, una cena, una travesía en barco... Cada plan se cuenta con una escena distinta. Uno al día.": [
 "juego/convivencia.py"
 ],
@@ -176503,6 +176767,9 @@
 ],
 "Un pitido: la alarma cuenta los segundos antes de saltar.": [
 "juego/robo_casas.py"
+],
+"Un plan de amigos. Cuanto más os guste, más os acerca.": [
+"juego/amistades.py"
 ],
 "Un plan de empleo": [
 "servidor/alcaldia.py"
@@ -180175,6 +180442,9 @@
 "Una partida de bola ocho contra alguien del local, un amigo o quien va contigo. Apuntas con un tono: suena del lado hacia el que tienes que girar el taco, más agudo cuanto más cerca, y da un toque doble cuando estás bien. Luego eliges la fuerza.": [
 "data/datos/ocio.json"
 ],
+"Una partida en la bolera, sin apostar nada.": [
+"data/datos/relaciones.json"
+],
 "Una partida juntos en la bolera.": [
 "data/datos/familia_vida.json"
 ],
@@ -180270,6 +180540,9 @@
 ],
 "Una película juntos, con palomitas. Se paga la entrada de cada uno.": [
 "data/datos/familia_vida.json"
+],
+"Una película y comentarla luego.": [
+"data/datos/relaciones.json"
 ],
 "Una periodista de El Faro del Ocaso anda preguntando por los contadores del barrio.": [
 "data/mods/bahia_del_ocaso.json"
@@ -181569,6 +181842,9 @@
 "Una salida cada tantos minutos": [
 "editor/esquema_tren.py"
 ],
+"Una salida de amigos cuenta como cita el {a} por ciento": [
+"editor/esquema_relaciones.py"
+],
 "Una sargento veterana, con fama de no aceptar ni un café, te pide que abras la caja.": [
 "data/datos/carreteras.json"
 ],
@@ -181601,6 +181877,9 @@
 ],
 "Una sesión bajo la cúpula, por partes, con su música.": [
 "juego/menus_museo.py"
+],
+"Una sesión con alguien que te anima.": [
+"data/datos/relaciones.json"
 ],
 "Una sesión de rehabilitación: la pierna responde mejor.": [
 "juego/salud.py"
@@ -185887,6 +186166,9 @@
 "Ver el espectáculo: {precio} euros": [
 "juego/menus_adultos.py"
 ],
+"Ver el fútbol en un bar": [
+"data/datos/relaciones.json"
+],
 "Ver el fútbol juntos: {e} por cabeza": [
 "juego/banda_viva.py"
 ],
@@ -186735,6 +187017,9 @@
 "Vive en la otra punta y depende del autobús.": [
 "data/datos/vida_honrada.json"
 ],
+"Vive en otra localidad": [
+"editor/esquema_relaciones.py"
+],
 "Vive en pareja": [
 "data/datos/familia_vida.json"
 ],
@@ -187067,6 +187352,7 @@
 "juego/afluencia.py",
 "juego/agenda.py",
 "juego/ajustes_servidor.py",
+"juego/amistades.py",
 "juego/arsenal_banda.py",
 "juego/arsenal_banda.py",
 "juego/arsenal_banda.py",
@@ -188518,6 +188804,9 @@
 ],
 "Y así, uno a uno, los otros {k} se despiden y se van.": [
 "juego/banda_propia.py"
+],
+"Y aun así tu pareja tiene que enterarse. Con cero, nunca: como con solo si ligas.": [
+"editor/esquema_relaciones.py"
 ],
 "Y cinco gorilas en la puerta, me imagino.": [
 "data/datos/misiones_extra.json"
@@ -191903,6 +192192,7 @@
 "juego/alcaldia.py",
 "juego/alcaldia.py",
 "juego/familia_peligro.py",
+"juego/menus_capo.py",
 "juego/menus_imperio.py",
 "juego/menus_opciones.py"
 ],
@@ -199616,6 +199906,7 @@
 "data/datos/constructor.json"
 ],
 "gratis": [
+"juego/amistades.py",
 "juego/espectaculos.py",
 "juego/espectaculos.py",
 "juego/menus_vida_prot.py"
@@ -204748,6 +205039,7 @@
 ],
 "muy alto": [
 "juego/alcaldia.py",
+"juego/menus_capo.py",
 "data/datos/alcaldia.json"
 ],
 "muy amortiguada": [
@@ -204812,6 +205104,9 @@
 ],
 "muy peligroso: va armado y acompañado": [
 "juego/recompensas.py"
+],
+"muy probable": [
+"juego/menus_familia.py"
 ],
 "muy raro": [
 "juego/imperio.py"
@@ -205645,6 +205940,9 @@
 "no, solo reventarlo": [
 "juego/furgon_blindado.py"
 ],
+"no, solo si lo buscáis": [
+"juego/menus_familia.py"
+],
 "no, solo te acompaña": [
 "juego/patrulla_ordenes.py"
 ],
@@ -205721,6 +206019,8 @@
 "juego/instituto.py",
 "juego/joyeria.py",
 "juego/joyeria.py",
+"juego/menus_capo.py",
+"juego/menus_familia.py",
 "juego/menus_opciones.py",
 "juego/menus_opciones.py",
 "juego/menus_opciones.py",
@@ -205803,6 +206103,7 @@
 "juego/menus_opciones.py"
 ],
 "normales": [
+"juego/amistades.py",
 "juego/coaliciones.py",
 "juego/constructor.py",
 "juego/constructor.py",
@@ -205874,6 +206175,7 @@
 ],
 "nunca": [
 "juego/alcaldia.py",
+"juego/amistades.py",
 "juego/constructor.py",
 "juego/epocas.py",
 "juego/golpes_oficios.py",
@@ -206669,6 +206971,9 @@
 "juego/aspecto_gente.py",
 "data/datos/vida_cotidiana.json",
 "data/datos/vida_cotidiana.json"
+],
+"poco probable": [
+"juego/menus_familia.py"
 ],
 "poco, la aceptan casi siempre": [
 "juego/menus_opciones.py"
@@ -208711,6 +209016,7 @@
 "editor/esquema.py"
 ],
 "sin tope": [
+"juego/menus_capo.py",
 "juego/sedes_banda.py"
 ],
 "sin tráfico": [
@@ -208904,6 +209210,9 @@
 "solo si la voz va en otro idioma": [
 "juego/menus_opciones.py"
 ],
+"solo si ligas": [
+"juego/amistades.py"
+],
 "solo si se lo pides tú": [
 "juego/menus_opciones.py"
 ],
@@ -209001,6 +209310,7 @@
 "juego/vida_protagonista.py"
 ],
 "su localidad": [
+"juego/amistades.py",
 "juego/conocidos_mas.py"
 ],
 "su madre": [
@@ -212496,6 +212806,7 @@
 "data/datos/carreteras.json"
 ],
 "una hora": [
+"juego/amistades.py",
 "juego/reconquista.py"
 ],
 "una isla sin nombre": [
@@ -216502,6 +216813,7 @@
 "juego/ocio.py"
 ],
 "{h} horas": [
+"juego/amistades.py",
 "juego/tiempo_real.py"
 ],
 "{h} horas y {m} minutos": [
@@ -220407,6 +220719,9 @@
 "{n} hace preguntas que no sabes contestar. Eso, en el fondo, te gusta.": [
 "data/datos/familia_vida.json"
 ],
+"{n} hace un pleno y lo celebra como una final.": [
+"data/datos/relaciones.json"
+],
 "{n} hace una reverencia exagerada.": [
 "data/datos/ocio_mesa.json"
 ],
@@ -220592,6 +220907,9 @@
 "{n} llega con dos maletas y una planta. {casa} ya no es solo tuya.": [
 "juego/convivencia.py",
 "data/datos/vida.json"
+],
+"{n} llega con el postre y os quedáis de sobremesa hasta tarde.": [
+"data/datos/relaciones.json"
 ],
 "{n} llega con la furgoneta alquilada y una lista de cajas interminable.": [
 "data/datos/vida_protagonista.json"
@@ -221276,6 +221594,9 @@
 "{n} por {v} vagonetas": [
 "juego/trabajos_mundo.py"
 ],
+"{n} prefiere no arriesgarse: no quiere tener hijos. Elige otra cosa.": [
+"juego/menus_familia.py"
+],
 "{n} pregunta por la protección antes de decidir. «Sin preservativo, otro día.»": [
 "data/datos/escenas_privadas.json"
 ],
@@ -221437,6 +221758,9 @@
 ],
 "{n} roza a un coche aparcado al girar. «Perdón, perdón».": [
 "juego/banda_chofer.py"
+],
+"{n} sabe más de fútbol que el comentarista, y te lo demuestra.": [
+"data/datos/relaciones.json"
 ],
 "{n} sabe quién le invitaba, quién le pagaba y quién le animaba a seguir. Desde el hospital no te coge el teléfono.": [
 "juego/adicciones_pareja.py",
@@ -221624,6 +221948,9 @@
 "{n} se despide con la mano: «Ya me dirás.»": [
 "juego/llevar_conocido.py",
 "data/datos/social_foro.json"
+],
+"{n} se despide con un abrazo: «Esto hay que hacerlo más a menudo.»": [
+"data/datos/relaciones.json"
 ],
 "{n} se despide de la ciudad con un mensaje corto y un billete de ida. Esa vida se cierra aquí.": [
 "juego/vida_protagonista.py",
@@ -222758,6 +223085,10 @@
 "juego/encuentros.py",
 "data/datos/vida.json"
 ],
+"{n} te enseña una prueba de embarazo, entre nervios{pa} y content{pa}: no lo buscabais, pero vais a tener un bebé.": [
+"juego/familia.py",
+"data/datos/familia.json"
+],
 "{n} te enseña {cosa} que se compró con lo que le diste. No para de darte las gracias.": [
 "juego/convivencia.py",
 "data/datos/vida.json"
@@ -223029,6 +223360,9 @@
 "juego/nochevieja.py",
 "data/datos/mundo_cuenta.json"
 ],
+"{n} te marca el ritmo en la cinta y no te deja rendirte.": [
+"data/datos/relaciones.json"
+],
 "{n} te mete en el agua a traición. Está helada.": [
 "juego/convivencia.py",
 "data/datos/vida.json"
@@ -223220,6 +223554,9 @@
 "{n} te prepara el sofá con una manta. Duermes ocho horas.": [
 "juego/inquilinos_trato.py",
 "data/datos/inquilinos.json"
+],
+"{n} te presenta a su grupo y acabáis todos cantando en la pista.": [
+"data/datos/relaciones.json"
 ],
 "{n} te presta un auricular. Es la canción que sonaba el día que os conocisteis.": [
 "data/datos/escenas_privadas.json"
@@ -223476,6 +223813,10 @@
 ],
 "{n} vive en {v}: para echarle una mano tienes que estar allí.": [
 "juego/conocidos_mas.py"
+],
+"{n} vive en {v}: para hacer un plan juntos tenéis que estar en la misma localidad.": [
+"juego/amistades.py",
+"data/datos/relaciones.json"
 ],
 "{n} vuelve a la banda. Ya está libre.": [
 "juego/detenidos.py",
@@ -224370,6 +224711,7 @@
 ],
 "{n}: {e} euros": [
 "editor/esquema_relaciones.py",
+"editor/esquema_relaciones.py",
 "editor/esquema_social_foro.py",
 "editor/esquema_vida_protagonista.py",
 "editor/esquema_vida_protagonista.py",
@@ -225115,8 +225457,14 @@
 "{plan}, con {n}": [
 "juego/pareja_complice.py"
 ],
+"{plan}, con {n}.": [
+"juego/amistades.py"
+],
 "{plan}, en {sitio}. {cuando} a las {hora}.": [
 "juego/encuentros.py"
+],
+"{plan}: {precio}, {horas}": [
+"juego/amistades.py"
 ],
 "{pre}: {nombre}, en {nombre2}.": [
 "juego/destinos.py"
@@ -232804,6 +233152,7 @@
 "editor/esquema_crimen_memoria.py"
 ],
 "Ánimo que te sube": [
+"editor/esquema_relaciones.py",
 "editor/esquema_relaciones.py",
 "editor/esquema_relaciones.py",
 "editor/esquema_social_foro.py"

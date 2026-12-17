@@ -278,7 +278,7 @@ def opciones_imprevisto(lista_p, D):
     """La opción del embarazo sin buscarlo, junto a la de buscar un hijo en la noche (menus_opciones.py)."""
     return [lista_p("embarazo_imprevisto", tr("Embarazo sin buscarlo"),
                     {"normal": tr("normal"), "poco": tr("poco probable"), "mucho": tr("muy probable"), "no": tr("no, solo si lo buscáis")},
-                    tr("Con el contenido para adultos, tener hijos y buscar un hijo en la noche en se decide en cada noche. Antes de pasar la noche con tu pareja, además "
+                    tr("Con el contenido para adultos, tener hijos y Buscar un hijo en la noche puesto en «se decide en cada noche». Antes de pasar la noche con tu pareja, además "
                        "de buscar un hijo o usar protección, se puede elegir sin protección: no lo buscáis, pero puede llegar un embarazo, y la noticia llega a "
                        "medianoche; desde ahí, todo como un embarazo buscado. Con protección, casi nunca. Vale igual si eres protagonista hombre o mujer: queda "
                        "embarazada quien puede, tú o tu pareja. Con una pareja del mismo sexo no hay embarazo así: para tener hijos, la adopción o, entre dos mujeres, "
