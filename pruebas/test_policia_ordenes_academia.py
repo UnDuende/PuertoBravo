@@ -161,6 +161,7 @@ def test_tras_la_multa_o_el_aviso_el_conductor_arranca_y_se_va(robot, datos_de_s
     assert v.ia == "trafico" and v.ocupado and v.tag is None and not v.hostil and "arranque" in oidos
     assert any(f in _todo(robot) for f in EQ.AJ.lista("frases_conductor_marcha"))
     x0, y0 = v.x, v.y
+    p.j.x, p.j.y = p.mundo.punto_libre(v.x, v.y + 25)                 # te apartas: con el agente delante, el coche espera (es lo que debe)
     robot.frames(120)
     assert v.dist(x0, y0) > 5 or v not in p.vehiculos                 # se aleja calle abajo
 

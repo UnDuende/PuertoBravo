@@ -722,6 +722,7 @@ def test_parar_al_atracador_de_un_suceso_disparando_tu_primero_tampoco(robot, da
     from juego import calle as C
     C.AJUSTES["auxilio_prob"] = 0
     p = _armado(robot)
+    p.cfg["rebotes"] = False                                        # una bala que rebota y da a quien pasa sí es delito: aquí no se prueba eso
     original = random.choice
     p.cfg["sucesos"] = True
     p.t_evento = 0.0

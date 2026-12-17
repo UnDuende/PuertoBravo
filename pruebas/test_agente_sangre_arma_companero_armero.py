@@ -237,9 +237,11 @@ def test_con_no_solo_te_acompana(robot, datos_de_serie, monkeypatch):
     robot.frames(2)
     EQ.AJ.n.update(defiende_cada=0.1, defiende_acierto=100, ayuda_forcejeo=0.1, ayuda_reduce_pct=100)
     q, a, s = _pelea(robot, p)
-    oidos = _oidos(monkeypatch, p)
+    suyos = []                                                    # solo los disparos de la compañera: el atracador también puede llevar pistola
+    real = p.son
+    monkeypatch.setattr(p, "son", lambda nombre, *ar, **k: (suyos.append(nombre) if nombre == "disparo_pistola" and k.get("xy") == (q.x, q.y) else None, real(nombre, *ar, **k))[1])
     robot.frames(90)
-    assert "disparo_pistola" not in oidos and not getattr(s, "rendido", False)
+    assert not suyos and not getattr(s, "rendido", False)
     assert not _frase_dicha(robot, "frases_ayuda_va", EQ.AJ, nombre=q.nombre, sospechoso=s.nombre)
 
 
