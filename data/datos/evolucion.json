@@ -12294,5 +12294,47 @@
       "dias": 4,
       "recompensa": 450
     }
+  ],
+  "caza_encargos": [
+    {
+      "id": "general",
+      "patrulla_horas": 2.0,
+      "patrulla_pct": 35,
+      "patrulla_recompensa": 120,
+      "patrulla_fama": 1.0,
+      "frases_aceptado": [
+        "Aceptas el encargo «{nombre}»: {n} {presa} en {dias} días. Paga {euros}."
+      ],
+      "frases_ya_activo": [
+        "Ya llevas un encargo del coto. Termínalo o deja que venza antes de aceptar otro."
+      ],
+      "frases_sin_encargo": [
+        "No llevas ningún encargo del coto."
+      ],
+      "frases_encargo_progreso": [
+        "Encargo «{nombre}»: {n} de {total}."
+      ],
+      "frases_encargo_listo": [
+        "¡Encargo «{nombre}» completo! Vuelve a la caseta del coto para cobrar."
+      ],
+      "frases_falta": [
+        "Todavía falta para completar «{nombre}»: {n} de {total}."
+      ],
+      "frases_vencido": [
+        "El plazo de «{nombre}» ha vencido: el coto lo da por fallido."
+      ],
+      "frases_cobrado": [
+        "Entregas «{nombre}» y cobras {euros}."
+      ],
+      "frases_ronda_hoy": [
+        "Ya has patrullado hoy contra los furtivos. Vuelve mañana."
+      ],
+      "frases_ronda_exito": [
+        "Sorprendes a un furtivo colgando la pieza: se le multa y cobras {euros} por el aviso."
+      ],
+      "frases_ronda_nada": [
+        "Recorres los senderos del coto sin encontrar rastro de furtivos esta vez."
+      ]
+    }
   ]
 }

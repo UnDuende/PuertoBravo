@@ -140,3 +140,20 @@ def test_editor_datos_menu_y_permisos(robot, monkeypatch):
     monkeypatch.setattr(encargos_caza.contenido, "permite", lambda jug, sis: False)
     q = encargos_caza.EncargosCaza(_P())
     assert not q.si() and q.aceptar("control_jabalies") == "" and q.opciones_coto() == []
+
+
+def test_ajustes_en_los_datos_y_traduccion_ingles():
+    import io
+    import json
+    import os
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    with io.open(os.path.join(raiz, "data", "datos", "evolucion.json"), encoding="utf-8") as f:
+        datos = json.load(f)
+    aj = datos["caza_encargos"][0]
+    assert set(encargos_caza.AJ._n) <= set(aj) and set(encargos_caza.AJ._l) <= set(aj)
+    with io.open(os.path.join(raiz, "data", "idiomas", "en", "textos.json"), encoding="utf-8") as f:
+        en = json.load(f)["textos"]
+    for e in datos["encargos_caza"]:
+        assert e["nombre"] in en and e["desc"] in en
+    for k in encargos_caza.AJ._l:
+        assert aj[k][0] in en
