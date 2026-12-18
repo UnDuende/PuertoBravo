@@ -512,14 +512,19 @@ def test_la_cocina_de_casa_el_menu_la_nevera_y_la_despensa(robot, datos_de_serie
     menu = robot.app.pila[-1]
     o = _opcion(menu, "Cocina. ")
     assert _texto(o) == "Cocina. Nevera: 0 de 14. Despensa: 0 de 30" and "Recorrer la casa por dentro" in o.ayuda
-    # sin nada guardado ni comida encima, la cocina hace lo de siempre, y lo recuerda
+    # sin nada guardado ni comida encima, se abre igualmente el menú de la cocina, con el aviso y la comida rápida
     _elegir(robot, "Recorrer la casa por dentro")
     interior = robot.app.pila[-1]
     interior.i = next(k for k, h in enumerate(interior.habitaciones) if h[2] == "cocina")
     j.salud = 40.0
     robot.tecla(pygame.K_RETURN)
-    assert robot.app.pila[-1] is interior and j.salud == 65.0 and j.dia_nevera == p.dia
-    assert "algo con lo que hay en la nevera" in _ultimo(robot) and "La despensa está vacía" in _ultimo(robot)
+    cocina_vacia = robot.app.pila[-1]
+    assert isinstance(cocina_vacia, Menu) and "La despensa está vacía" in _ultimo(robot)
+    assert any(_texto(x).startswith("Comer algo rápido") for x in cocina_vacia.opciones)
+    _elegir(robot, "Comer algo rápido")
+    assert j.salud == 65.0 and j.dia_nevera == p.dia and "algo con lo que hay en la nevera" in _ultimo(robot)
+    robot.tecla(pygame.K_ESCAPE)
+    assert robot.app.pila[-1] is interior
     # con la compra encima, se abre el menú de la cocina
     _dar(p, casa, "tomates", "huevos", "patatas", "sandwich", "agua_botella", "atun", encima=True)
     son = _oir(robot)
@@ -840,13 +845,18 @@ def test_sin_vida_realista_no_hay_obligacion_y_cocinar_sigue_valiendo(robot, dat
     for _ in range(3):
         p.pasar_horas(10)
     assert j.hambre == 0.0 and j.sed == 0.0                         # nada que atender
-    # la cocina hace lo de siempre mientras no uses la despensa
+    # la cocina abre el menú aunque no haya nada guardado; la comida rápida sigue haciendo lo de siempre
     interior = sistemas.Interior(p, casa, {"descansar": lambda: None, "garaje": lambda: None})
     robot.app.abrir(interior)
     interior.i = next(k for k, h in enumerate(interior.habitaciones) if h[2] == "cocina")
     j.salud = 40.0
     robot.tecla(pygame.K_RETURN)
-    assert j.salud == 65.0 and robot.app.pila[-1] is interior
+    cocina = robot.app.pila[-1]
+    assert isinstance(cocina, Menu)
+    _elegir(robot, "Comer algo rápido")
+    assert j.salud == 65.0 and robot.app.pila[-1] is cocina
+    robot.tecla(pygame.K_ESCAPE)
+    assert robot.app.pila[-1] is interior
     # cocinar da salud y ánimo aunque no haya hambre que quitar
     _dar(p, casa, "huevos", "patatas")
     j.salud, j.animo = 50.0, 50.0
