@@ -68402,10 +68402,8 @@
 "Dónde empieza": "Where they start",
 "Dónde empieza el personaje": "Where the character starts",
 "El sitio exacto donde aparece al empezar una partida nueva. Tiene que estar en una localidad del mod o del juego.": "The exact place where they appear when a new game starts. It must be in a town of the mod or the game.",
-"Frase de bienvenida": "Welcome line",
 "Historia propia": "Own story",
 "La que se marca en el móvil al empezar. Tiene que ser de la misma línea argumental que el personaje, o no tener línea.": "The one marked on the phone at the start. It must belong to the same storyline as the character, or have no storyline.",
-"Lo primero que se dice al empezar. Vacío, la frase de siempre: estás en el lugar, camina con las flechas y pulsa Intro en la puerta.": "What is said first when the game starts. Empty: the usual line, you are at the place, walk with the arrow keys and press Enter at the door.",
 "Lugar de inicio": "Starting place",
 "Línea argumental": "Storyline",
 "Primera misión": "First mission",
@@ -70906,6 +70904,8 @@
 "{n} te presenta a su grupo y acabáis todos cantando en la pista.": "{n} introduces you to their group and you all end up singing on the dance floor.",
 "{n} vive en {v}: para hacer un plan juntos tenéis que estar en la misma localidad.": "{n} lives in {v}: to make a plan together you have to be in the same town.",
 "{plan}, con {n}.": "{plan}, with {n}.",
-"{plan}: {precio}, {horas}": "{plan}: {precio}, {horas}"
+"{plan}: {precio}, {horas}": "{plan}: {precio}, {horas}",
+"Narración de apertura": "Opening narration",
+"Lo que cuenta el narrador al empezar una partida nueva, en lugar de la introducción de serie de Puerto Bravo. Un párrafo por línea. Vacío, la introducción de serie.": "What the narrator tells at the start of a new game, instead of the standard Puerto Bravo introduction. One paragraph per line. Empty: the standard introduction."
 }
 }

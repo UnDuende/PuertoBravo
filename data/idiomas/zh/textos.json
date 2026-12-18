@@ -68402,10 +68402,8 @@
 "Dónde empieza": "从哪里开始",
 "Dónde empieza el personaje": "角色从哪里开始",
 "El sitio exacto donde aparece al empezar una partida nueva. Tiene que estar en una localidad del mod o del juego.": "开始新游戏时角色出现的准确地点。必须位于模组或游戏中的某个城镇。",
-"Frase de bienvenida": "开场白",
 "Historia propia": "自己的剧情",
 "La que se marca en el móvil al empezar. Tiene que ser de la misma línea argumental que el personaje, o no tener línea.": "开始时会标记在手机上的任务。必须与角色属于同一条剧情线，或者没有剧情线。",
-"Lo primero que se dice al empezar. Vacío, la frase de siempre: estás en el lugar, camina con las flechas y pulsa Intro en la puerta.": "开始游戏时最先说出的话。留空则使用原来的句子：你身处某地，用方向键行走，在门口按回车。",
 "Lugar de inicio": "出生地点",
 "Línea argumental": "剧情线",
 "Primera misión": "第一个任务",
@@ -70906,6 +70904,8 @@
 "{n} te presenta a su grupo y acabáis todos cantando en la pista.": "{n}把你介绍给朋友们，最后大家在舞池里一起唱起歌来。",
 "{n} vive en {v}: para hacer un plan juntos tenéis que estar en la misma localidad.": "{n}住在{v}：要一起活动，你们得在同一座城镇。",
 "{plan}, con {n}.": "{plan}，和{n}一起。",
-"{plan}: {precio}, {horas}": "{plan}：{precio}，{horas}"
+"{plan}: {precio}, {horas}": "{plan}：{precio}，{horas}",
+"Narración de apertura": "开场旁白",
+"Lo que cuenta el narrador al empezar una partida nueva, en lugar de la introducción de serie de Puerto Bravo. Un párrafo por línea. Vacío, la introducción de serie.": "开始新游戏时由旁白讲述的开场剧情，代替布拉沃港的默认开场介绍。每行一段。留空则使用默认开场介绍。"
 }
 }

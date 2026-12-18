@@ -71892,9 +71892,6 @@
 "Frase cuando termina el tiempo": [
 "editor/esquema.py"
 ],
-"Frase de bienvenida": [
-"editor/esquema.py"
-],
 "Frase de un diálogo": [
 "juego/catalogo_sonidos.py"
 ],
@@ -101147,9 +101144,6 @@
 "Lo primero que mira el juego, después del campo Surtido del propio lugar.": [
 "editor/esquema.py"
 ],
-"Lo primero que se dice al empezar. Vacío, la frase de siempre: estás en el lugar, camina con las flechas y pulsa Intro en la puerta.": [
-"editor/esquema.py"
-],
 "Lo primero, la sartén bien caliente antes de echar nada: si el aceite no chisporrotea al meter la comida, la comida se queda pegada y suelta el agua. Una gota de agua que baila sobre la sartén te dice que ya está.": [
 "data/datos/estadio_universidad.json"
 ],
@@ -101609,6 +101603,9 @@
 ],
 "Lo que cuenta el cliente": [
 "editor/esquema_talleres.py"
+],
+"Lo que cuenta el narrador al empezar una partida nueva, en lugar de la introducción de serie de Puerto Bravo. Un párrafo por línea. Vacío, la introducción de serie.": [
+"editor/esquema.py"
 ],
 "Lo que cuenta la audioguía": [
 "editor/esquema_museos.py"
@@ -117429,6 +117426,9 @@
 ],
 "Naranjo": [
 "data/mods/costa_dorada.json"
+],
+"Narración de apertura": [
+"editor/esquema.py"
 ],
 "Narrador": [
 "juego/adultos.py",
