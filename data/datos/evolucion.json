@@ -12256,5 +12256,47 @@
       "gasta": true,
       "sonido": ""
     }
+  ],
+  "especies_bosque": [
+    {
+      "id": "pino",
+      "nombre": "pinos",
+      "singular": "el pino",
+      "precio_planton": 8,
+      "dias": 30,
+      "madera_kg": 14.0,
+      "madera_precio": 0.55,
+      "sonido": "hojas_rama"
+    },
+    {
+      "id": "roble",
+      "nombre": "robles",
+      "singular": "el roble",
+      "precio_planton": 12,
+      "dias": 45,
+      "madera_kg": 22.0,
+      "madera_precio": 0.95,
+      "sonido": "hojas_rama"
+    },
+    {
+      "id": "eucalipto",
+      "nombre": "eucaliptos",
+      "singular": "el eucalipto",
+      "precio_planton": 10,
+      "dias": 35,
+      "madera_kg": 17.0,
+      "madera_precio": 0.75,
+      "sonido": "hojas_rama"
+    },
+    {
+      "id": "chopo",
+      "nombre": "chopos",
+      "singular": "el chopo",
+      "precio_planton": 5,
+      "dias": 18,
+      "madera_kg": 9.0,
+      "madera_precio": 0.4,
+      "sonido": "hojas_rama"
+    }
   ]
 }

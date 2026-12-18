@@ -165,6 +165,7 @@ def menu_campo(p, l, campo):
                                 ayuda=ayuda_faena(f, motivo), callado=True))
         lista.append(Opcion(lambda: tr("Tu parcela. ") + p.parcela_estado_txt(), parcela,
                             ayuda=tr("Alquila una parcela pequeña, siembra lo que toque en la estación, riégala, escárdala, cosecha y vende aquí tu cosecha.")))
+        lista += p.sis.bosque.opciones_lugar(l)
         lista += _opciones_contrato(p, campo.get("empleo"), lambda: m.refrescar(False))
         return lista
     if not TM.activo(p):
