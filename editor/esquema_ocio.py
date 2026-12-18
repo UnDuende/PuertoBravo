@@ -64,6 +64,10 @@ _NUMEROS = {
     "caza_acercarse": (tr("Caza: metros que te acercas con cada paso"), tr("Caza"), "", 1, 50),
     "caza_giro": (tr("Caza: grados que te giras con cada pulsación"), tr("Caza"), "", 5, 90),
     "caza_reclamo_espera": (tr("Caza: segundos que dura el efecto del reclamo"), tr("Caza"), "", 1, 120),
+    "caza_calidad_max": (tr("Caza: estrellas máximas de calidad de una pieza"), tr("Caza"), tr("Depende de la puntería y de la distancia del disparo."), 1, 5),
+    "caza_calidad_venta": (tr("Caza: cuánto sube el precio por cada estrella de calidad, por ciento"), tr("Caza"), "", 0, 100),
+    "caza_despiece_horas": (tr("Caza: horas que se tarda en despiezar las piezas en el coto"), tr("Caza"), "", 0.25, 12),
+    "caza_despiece_mejora": (tr("Caza: cuánto sube el precio de una pieza despiezada, por ciento"), tr("Caza"), "", 0, 200),
     "prueba_escala": (tr("Carreras: segundos de carrera que pasan en cada segundo de juego"), tr("Carreras deportivas"), tr("Con cuarenta, diez kilómetros a pie son poco más de un minuto."), 1, 300),
     "prueba_sprint_seg": (tr("Carreras: segundos que dura apretar o aflojar"), tr("Carreras deportivas"), "", 1, 20),
     "prueba_sprint_aguante": (tr("Carreras: fuerzas que gasta apretar, por ciento"), tr("Carreras deportivas"), "", 1, 100),
@@ -79,7 +83,7 @@ _NUMEROS = {
 _ENTEROS = ("amistad_minima", "amistad_gana", "afinidad_gana", "billar_bolas", "dardos_rondas", "dardos_por_ronda", "bolos_tiradas", "bolos_pleno_extra",
             "bolos_semipleno_extra", "golf_agua_prob", "golf_golpes_tope", "tenis_juegos", "poquer_rivales", "poquer_simulaciones", "caballos_corredores",
             "caballos_carreras_dia", "caza_dias_estacion", "caza_alquiler", "caza_cartuchos", "caza_guarda_prob", "caza_multa_licencia", "caza_multa_veda",
-            "caza_multa_protegida", "prueba_respirar_cada")
+            "caza_multa_protegida", "caza_calidad_max", "prueba_respirar_cada")
 # clave: (etiqueta, pestaña, huecos)
 _FRASES = {
     "frases_amigo_viene": (tr("Un amigo acepta venir a jugar"), tr("Frases"), "{n}"),
