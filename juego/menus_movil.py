@@ -286,6 +286,7 @@ def movil(p, aparato="movil", enchufe=None):
                  *p.sis.historia_mas.opciones_movil(Opcion),            # tu origen, tus relaciones, casos e historias (historia_mas.py, issue 145)
                  *p.sis.sonido_mas.opciones_movil(Opcion),              # enciclopedia de sonidos, grabadora y silbar (sonido_mas.py, issue 144)
                  *p.sis.mundo_vida.opciones_movil(Opcion),              # viajes, granja, salidas, sociedad y catástrofes (mundo_vida.py)
+                 *p.sis.ganaderia.opciones_movil(Opcion),               # el ganado, el pienso y los productos de la granja (ganaderia.py)
                  *p.sis.vida_mas.opciones_movil(Opcion),                # emitir en directo y tus aficiones (vida_mas.py, issue 144)
                  *p.sis.ciudad_mas.opciones_movil(Opcion),              # comprar por internet (ciudad_mas.py, issue 141)
                  *p.sis.negocios_vivos.opciones_movil(Opcion),          # las reseñas de tus negocios (negocios_vivos.py, issue 144)

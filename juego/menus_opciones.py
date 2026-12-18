@@ -3,7 +3,7 @@
 Sale de juego/menus_juego.py (issue 102, 1.8.5). menus_juego lo vuelve a importar: todo se llama como antes."""
 from .i18n import tr
 from . import esquiva, muelle_gente, packs, contratos
-from . import banda_chofer, banda_negocios, banda_romance, banda_viva, alquileres, carnes, clientela, deportes, familia_prota, reglas, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, ciudad_mas, vida_mas, mundo_vida, sonido_mas, historia_mas, adultos_ciudad, cruces, fiestas_mas, metas, oficios_jugados, salud, movil_vivo, negocios_mas, noqueo, tragaperras, calle_ausencia      # las opciones de la 1.8.6
+from . import banda_chofer, banda_negocios, banda_romance, banda_viva, alquileres, carnes, clientela, deportes, familia_prota, reglas, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, ciudad_mas, vida_mas, mundo_vida, ganaderia, sonido_mas, historia_mas, adultos_ciudad, cruces, fiestas_mas, metas, oficios_jugados, salud, movil_vivo, negocios_mas, noqueo, tragaperras, calle_ausencia      # las opciones de la 1.8.6
 from . import carretera, contrabando_pesado, parque_rampas, piloto_vehiculos, palmares, torre      # carreteras, tráileres y su contrabando, piloto en todo, parque de rampas, palmarés y la radio con la torre
 from . import llamar_encargado, banda_encargos, proteccion_vecinos      # llamar a tus encargados; los encargos de tu banda; lo que hacen los vecinos según lo que cobras
 from . import afluencia, dependiente, sucesos_volante      # cuánta gente entra en tus negocios y los eventos; la paciencia de tus clientes; pararse al volante ante un suceso
@@ -1181,6 +1181,7 @@ def opciones(app, abrir=True, construir=False):
             *funeraria_comun.opciones(si_no, lista_p),   # el coche fúnebre, el sepulturero, el taller de ataúdes y tu funeraria
             *historia_mas.opciones(si_no),               # origen, relaciones, heredero, casos e historias (1.8.6, issue 145)
             *mundo_vida.opciones(si_no),                 # viajes, granja, salidas, sociedad y catástrofes (1.8.6, issue 144)
+            *ganaderia.opciones(si_no),                  # la ganadería de la granja: pienso, cría y productos (ganaderia.py)
             *vida_mas.opciones(si_no, lista_p),                 # sueño, crédito, seguros, directo, crónicas, casa y aficiones (1.8.6, issue 144)
             *ciudad_mas.opciones(si_no),                 # cruceros, ferias, barrio de moda, mercadillo, aire e internet (1.8.6, issue 144)
             *suenos_noche.opciones(lista_p, si_no, D),   # los sueños al dormir

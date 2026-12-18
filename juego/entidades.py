@@ -19,6 +19,7 @@ from .estado_vida_civica import EstadoEmergencias, EstadoInformante, EstadoJuici
 from .estado_estilos import EstadoEstilos
 from .estado_relaciones import EstadoAdicciones, EstadoComplices, EstadoPadrinos, EstadoParejaViva
 from .estado_naturaleza import EstadoNaturaleza
+from .estado_ganaderia import EstadoGanaderia
 from .estado_prestigio import EstadoPrestigio
 from .estado_grada import EstadoGrada
 from .estado_asociacion import EstadoAsociacion
@@ -70,6 +71,7 @@ class Jugador:
         self.historia_mas = EstadoHistoriaMas()       # origen, relaciones, heredero, casos e historias (historia_mas.py, issue 145)
         self.sonido_mas = EstadoSonidoMas()           # enciclopedia de sonidos, grabadora y oído (sonido_mas.py, issue 144)
         self.mundo_vida = EstadoMundoVida()           # viajes, granja, salidas, sociedad y catástrofes (mundo_vida.py, issue 144)
+        self.ganaderia = EstadoGanaderia()            # el ganado, el pienso y los productos de la granja (ganaderia.py)
         self.vida_mas = EstadoVidaMas()               # sueño, crédito, seguros, directo, crónicas, tu casa y aficiones (vida_mas.py, issue 144)
         self.ciudad_mas = EstadoCiudadMas()           # cruceros, barrio de moda, aire y compras por internet (ciudad_mas.py, issue 144)
         self.pesca_mas = EstadoPescaMas()             # el vivero de peces (pesca_mas.py, issue 144)

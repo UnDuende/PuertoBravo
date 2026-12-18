@@ -12256,5 +12256,87 @@
       "gasta": true,
       "sonido": ""
     }
+  ],
+  "especies_ganaderia": [
+    {
+      "id": "vaca",
+      "nombre": "vacas",
+      "singular": "vaca",
+      "precio": 900,
+      "pienso": 12,
+      "producto": "leche",
+      "producto_nombre": "litros de leche",
+      "producto_cada": 1,
+      "producto_cantidad": 8,
+      "producto_precio": 0.85,
+      "carne_kg": 220,
+      "carne_precio": 4.5,
+      "estiercol": 4,
+      "sonido": "vaca"
+    },
+    {
+      "id": "oveja",
+      "nombre": "ovejas",
+      "singular": "oveja",
+      "precio": 140,
+      "pienso": 3,
+      "producto": "lana",
+      "producto_nombre": "kilos de lana",
+      "producto_cada": 7,
+      "producto_cantidad": 1,
+      "producto_precio": 5.0,
+      "carne_kg": 20,
+      "carne_precio": 5.5,
+      "estiercol": 1,
+      "sonido": "oveja"
+    },
+    {
+      "id": "cabra",
+      "nombre": "cabras",
+      "singular": "cabra",
+      "precio": 160,
+      "pienso": 3,
+      "producto": "leche",
+      "producto_nombre": "litros de leche de cabra",
+      "producto_cada": 1,
+      "producto_cantidad": 3,
+      "producto_precio": 1.1,
+      "carne_kg": 18,
+      "carne_precio": 5.5,
+      "estiercol": 1,
+      "sonido": "oveja"
+    },
+    {
+      "id": "cerdo",
+      "nombre": "cerdos",
+      "singular": "cerdo",
+      "precio": 240,
+      "pienso": 5,
+      "producto": "",
+      "producto_nombre": "",
+      "producto_cada": 1,
+      "producto_cantidad": 0,
+      "producto_precio": 0,
+      "carne_kg": 80,
+      "carne_precio": 3.8,
+      "estiercol": 2,
+      "sonido": "cerdo"
+    },
+    {
+      "id": "gallina",
+      "nombre": "gallinas",
+      "singular": "gallina",
+      "precio": 18,
+      "pienso": 0.5,
+      "producto": "huevos",
+      "producto_nombre": "huevos",
+      "producto_cada": 1,
+      "producto_cantidad": 0.85,
+      "producto_precio": 0.25,
+      "carne_kg": 1.4,
+      "carne_precio": 4.5,
+      "estiercol": 0,
+      "sonido": "gallina"
+    }
   ]
 }
