@@ -68404,10 +68404,8 @@
 "Dónde empieza el personaje": "Gdzie zaczyna postać",
 "El sitio exacto donde aparece al empezar una partida nueva. Tiene que estar en una localidad del mod o del juego.": "Dokładne miejsce, w którym pojawia się na początku nowej gry. Musi leżeć w miejscowości z moda albo z gry.",
 "Empiezas a jugar al momento, con el GPS marcando el sitio donde empieza tu historia. Las teclas están siempre en F1.": "Zaczynasz grać od razu, a GPS wskazuje miejsce, w którym zaczyna się twoja historia. Klawisze są zawsze pod F1.",
-"Frase de bienvenida": "Zdanie powitalne",
 "Historia propia": "Własna historia",
 "La que se marca en el móvil al empezar. Tiene que ser de la misma línea argumental que el personaje, o no tener línea.": "Misja zaznaczana w telefonie na początku. Musi należeć do tego samego wątku fabularnego co postać albo nie mieć wątku.",
-"Lo primero que se dice al empezar. Vacío, la frase de siempre: estás en el lugar, camina con las flechas y pulsa Intro en la puerta.": "Pierwsze, co słychać na początku. Puste: zdanie co zwykle: jesteś w tym miejscu, chodź strzałkami i naciśnij Enter przy drzwiach.",
 "Lugar de inicio": "Miejsce startu",
 "Línea argumental": "Wątek fabularny",
 "Primera misión": "Pierwsza misja",
@@ -70906,6 +70904,8 @@
 "{n} te presenta a su grupo y acabáis todos cantando en la pista.": "{n} przedstawia cię swojej paczce i w końcu wszyscy śpiewacie na parkiecie.",
 "{n} vive en {v}: para hacer un plan juntos tenéis que estar en la misma localidad.": "{n} mieszka w innej miejscowości ({v}): żeby coś razem zrobić, musicie być w tej samej miejscowości.",
 "{plan}, con {n}.": "{plan}, z {n}.",
-"{plan}: {precio}, {horas}": "{plan}: {precio}, {horas}"
+"{plan}: {precio}, {horas}": "{plan}: {precio}, {horas}",
+"Narración de apertura": "Narracja otwarcia",
+"Lo que cuenta el narrador al empezar una partida nueva, en lugar de la introducción de serie de Puerto Bravo. Un párrafo por línea. Vacío, la introducción de serie.": "Co narrator opowiada na początku nowej gry zamiast standardowego wstępu Puerto Bravo. Jeden akapit na wiersz. Puste: standardowy wstęp."
 }
 }

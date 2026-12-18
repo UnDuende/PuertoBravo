@@ -68404,10 +68404,8 @@
 "Dónde empieza el personaje": "Nơi nhân vật bắt đầu",
 "El sitio exacto donde aparece al empezar una partida nueva. Tiene que estar en una localidad del mod o del juego.": "Chỗ chính xác nhân vật xuất hiện khi bắt đầu ván mới. Phải nằm ở một địa phương của mod hoặc của trò chơi.",
 "Empiezas a jugar al momento, con el GPS marcando el sitio donde empieza tu historia. Las teclas están siempre en F1.": "Bạn bắt đầu chơi ngay, GPS đánh dấu nơi câu chuyện của bạn bắt đầu. Các phím luôn có trong F1.",
-"Frase de bienvenida": "Câu chào mừng",
 "Historia propia": "Câu chuyện riêng",
 "La que se marca en el móvil al empezar. Tiene que ser de la misma línea argumental que el personaje, o no tener línea.": "Nhiệm vụ được đánh dấu trên điện thoại khi bắt đầu. Phải cùng tuyến truyện với nhân vật, hoặc không có tuyến.",
-"Lo primero que se dice al empezar. Vacío, la frase de siempre: estás en el lugar, camina con las flechas y pulsa Intro en la puerta.": "Điều được nói đầu tiên khi bắt đầu. Để trống thì là câu quen thuộc: bạn đang ở chỗ đó, đi bằng các phím mũi tên và nhấn Enter trước cửa.",
 "Lugar de inicio": "Nơi xuất phát",
 "Línea argumental": "Tuyến truyện",
 "Primera misión": "Nhiệm vụ đầu tiên",
@@ -70906,6 +70904,8 @@
 "{n} te presenta a su grupo y acabáis todos cantando en la pista.": "{n} giới thiệu bạn với nhóm của người ấy và cuối cùng mọi người cùng hát trên sàn nhảy.",
 "{n} vive en {v}: para hacer un plan juntos tenéis que estar en la misma localidad.": "{n} sống ở {v}: muốn đi chơi cùng nhau, hai người phải ở cùng một địa phương.",
 "{plan}, con {n}.": "{plan}, với {n}.",
-"{plan}: {precio}, {horas}": "{plan}: {precio}, {horas}"
+"{plan}: {precio}, {horas}": "{plan}: {precio}, {horas}",
+"Narración de apertura": "Lời dẫn mở đầu",
+"Lo que cuenta el narrador al empezar una partida nueva, en lugar de la introducción de serie de Puerto Bravo. Un párrafo por línea. Vacío, la introducción de serie.": "Điều người kể chuyện kể khi bắt đầu một ván chơi mới, thay cho phần giới thiệu mặc định của Puerto Bravo. Mỗi đoạn một dòng. Để trống: phần giới thiệu mặc định."
 }
 }

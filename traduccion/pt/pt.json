@@ -68409,10 +68409,8 @@
 "Dónde empieza el personaje": "Onde o personagem começa",
 "El sitio exacto donde aparece al empezar una partida nueva. Tiene que estar en una localidad del mod o del juego.": "O lugar exato onde aparece ao começar um jogo novo. Tem que estar numa cidade do mod ou do jogo.",
 "Empiezas a jugar al momento, con el GPS marcando el sitio donde empieza tu historia. Las teclas están siempre en F1.": "Você começa a jogar na hora, com o GPS marcando o lugar onde começa a sua história. As teclas estão sempre no F1.",
-"Frase de bienvenida": "Frase de boas-vindas",
 "Historia propia": "História própria",
 "La que se marca en el móvil al empezar. Tiene que ser de la misma línea argumental que el personaje, o no tener línea.": "A que fica marcada no celular ao começar. Tem que ser da mesma linha narrativa do personagem, ou não ter linha.",
-"Lo primero que se dice al empezar. Vacío, la frase de siempre: estás en el lugar, camina con las flechas y pulsa Intro en la puerta.": "A primeira coisa que se diz ao começar. Vazio, a frase de sempre: você está no lugar, ande com as setas e aperte Enter na porta.",
 "Lugar de inicio": "Lugar de início",
 "Línea argumental": "Linha narrativa",
 "Primera misión": "Primeira missão",
@@ -70911,6 +70909,8 @@
 "{n} te presenta a su grupo y acabáis todos cantando en la pista.": "{n} te apresenta à turma e vocês acabam todos cantando na pista.",
 "{n} vive en {v}: para hacer un plan juntos tenéis que estar en la misma localidad.": "{n} mora em {v}: para fazer um programa juntos vocês precisam estar na mesma cidade.",
 "{plan}, con {n}.": "{plan}, com {n}.",
-"{plan}: {precio}, {horas}": "{plan}: {precio}, {horas}"
+"{plan}: {precio}, {horas}": "{plan}: {precio}, {horas}",
+"Narración de apertura": "Narração de abertura",
+"Lo que cuenta el narrador al empezar una partida nueva, en lugar de la introducción de serie de Puerto Bravo. Un párrafo por línea. Vacío, la introducción de serie.": "O que o narrador conta ao começar um jogo novo, em vez da introdução de série de Puerto Bravo. Um parágrafo por linha. Vazio: a introdução de série."
 }
 }

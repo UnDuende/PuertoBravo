@@ -68404,10 +68404,8 @@
 "Dónde empieza el personaje": "Где начинает персонаж",
 "El sitio exacto donde aparece al empezar una partida nueva. Tiene que estar en una localidad del mod o del juego.": "Точное место, где персонаж появляется в начале новой игры. Оно должно быть в населённом пункте мода или игры.",
 "Empiezas a jugar al momento, con el GPS marcando el sitio donde empieza tu historia. Las teclas están siempre en F1.": "Вы начинаете играть сразу, а GPS отмечает место, где начинается ваша история. Клавиши всегда в F1.",
-"Frase de bienvenida": "Приветственная фраза",
 "Historia propia": "Своя история",
 "La que se marca en el móvil al empezar. Tiene que ser de la misma línea argumental que el personaje, o no tener línea.": "Миссия, которая отмечается в телефоне в начале. Она должна быть из той же сюжетной линии, что и персонаж, или без линии.",
-"Lo primero que se dice al empezar. Vacío, la frase de siempre: estás en el lugar, camina con las flechas y pulsa Intro en la puerta.": "Первое, что звучит в начале. Пусто — обычная фраза: вы на месте, идите стрелками и нажмите Enter у двери.",
 "Lugar de inicio": "Место начала",
 "Línea argumental": "Сюжетная линия",
 "Primera misión": "Первая миссия",
@@ -70906,6 +70904,8 @@
 "{n} te presenta a su grupo y acabáis todos cantando en la pista.": "{n} знакомит тебя со своей компанией, и в итоге вы все поёте на танцполе.",
 "{n} vive en {v}: para hacer un plan juntos tenéis que estar en la misma localidad.": "{n} живёт в другом городе ({v}): чтобы встретиться, вам нужно быть в одном городе.",
 "{plan}, con {n}.": "{plan}, с {n}.",
-"{plan}: {precio}, {horas}": "{plan}: {precio}, {horas}"
+"{plan}: {precio}, {horas}": "{plan}: {precio}, {horas}",
+"Narración de apertura": "Вступительный рассказ",
+"Lo que cuenta el narrador al empezar una partida nueva, en lugar de la introducción de serie de Puerto Bravo. Un párrafo por línea. Vacío, la introducción de serie.": "О чём рассказывает рассказчик в начале новой игры вместо стандартного вступления Puerto Bravo. Один абзац на строку. Если пусто — стандартное вступление."
 }
 }
