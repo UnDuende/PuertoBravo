@@ -30,6 +30,7 @@ AJ = Ajustes("ocio", {
     "caza_segundos": 150, "caza_horas": 3, "caza_dias_estacion": 7, "caza_alquiler": 40, "caza_cartuchos": 8, "caza_guarda_prob": 55,
     "caza_multa_licencia": 600, "caza_multa_veda": 900, "caza_multa_protegida": 2500, "caza_cada": 7, "caza_acercarse": 12, "caza_giro": 15,
     "caza_reclamo_espera": 20,
+    "guiso_carne": 20, "guiso_precio": 55, "taxidermia_precio": 180, "trofeo_punto": 6, "embiste_pct": 35, "trofeo_pct": 50,
     "prueba_escala": 40, "prueba_sprint_seg": 3, "prueba_sprint_aguante": 18, "prueba_respirar_cada": 4, "prueba_aviso_cada": 18,
     "ritmo_correr": 0.34, "ritmo_bici": 0.28, "ritmo_nadar": 0.5, "vel_correr": 4.2, "vel_bici": 10.5, "vel_nadar": 1.5,
 }, {
@@ -49,12 +50,18 @@ AJ = Ajustes("ocio", {
     "frases_caza_veda": [tr("El guarda te alcanza: «Eso está en veda»."),],
     "frases_caza_protegida": [tr("El guarda se pone serio: «Esa especie está protegida»."),],
     "frases_caza_sin_guarda": [tr("Nadie te ha visto. Esta vez.")],
+    "frases_embestida": [tr("El {n} se te echa encima y te derriba: te llevas un buen golpe.")],
+    "frases_guiso": [tr("Cocinas un guiso de caza con {kg} kilos de carne: sale una ración.")],
+    "frases_venta_guiso": [tr("Vendes {n} raciones de guiso de caza por {euros}.")],
+    "frases_trofeo": [tr("El taxidermista monta el trofeo de {n} por {euros}.")],
+    "frases_venta_trofeo": [tr("Vendes {n} trofeos montados por {euros}.")],
     "frases_triatlon_transicion": [tr("Transición: del {de} al {a}. Pulsa Intro para cambiar rápido.")],
     "estaciones": ["otoño", "invierno", "primavera", "verano"],
     "tipos_venta_caza": ["taberna", "empenos"],
     "troneras": [tr("la tronera de la esquina derecha del fondo"), tr("la tronera de la esquina izquierda del fondo"), tr("la tronera del centro, a la derecha"),
                  tr("la tronera del centro, a la izquierda"), tr("la tronera de la esquina derecha, cerca de ti"), tr("la tronera de la esquina izquierda, cerca de ti")],
-}, cero=("amistad_minima", "amistad_gana", "afinidad_gana", "caza_guarda_prob", "golf_agua_prob", "bolos_pleno_extra", "bolos_semipleno_extra", "caza_alquiler"))
+}, cero=("amistad_minima", "amistad_gana", "afinidad_gana", "caza_guarda_prob", "golf_agua_prob", "bolos_pleno_extra", "bolos_semipleno_extra", "caza_alquiler",
+      "embiste_pct", "trofeo_pct"))
 
 # Los minijuegos que se juegan contra alguien (o solos) en una pantalla de oído. El póquer, los caballos, la caza y las
 # pruebas tienen su propio menú.
@@ -85,6 +92,12 @@ def estado(p):
             o[k] = {}
     if not isinstance(o.get("capturas"), list):
         o["capturas"] = []
+    if not isinstance(o.get("trofeos"), list):
+        o["trofeos"] = []
+    try:
+        o["guisos"] = max(0, int(o.get("guisos", 0) or 0))
+    except (TypeError, ValueError):
+        o["guisos"] = 0
     return o
 
 
@@ -339,8 +352,28 @@ def opciones(p, l):
     for lic in licencias_aqui(p, l):
         ops.append(Opcion((lambda lic=lic: licencia_txt(p, lic) + ". " + tr("Sacarla: {v}").format(v=euros(precio_licencia(p, lic)))), (lambda lic=lic: sacar_licencia(p, lic)),
                           ayuda=lic.get("desc", "")))
-    if l.tipo in AJ.lista("tipos_venta_caza") and estado(p)["capturas"]:
-        ops.append(Opcion(lambda: venta_caza_txt(p), lambda: vender_caza(p), ayuda=tr("Te compran la carne y las pieles de lo que has cazado.")))
+    if l.tipo in AJ.lista("tipos_venta_caza"):
+        o = estado(p)
+        if o["capturas"]:
+            ops.append(Opcion(lambda: venta_caza_txt(p), lambda: vender_caza(p), ayuda=tr("Te compran la carne y las pieles de lo que has cazado.")))
+        if carne_de_caza(o) >= AJ.entero("guiso_carne"):
+            ops.append(Opcion(lambda: tr("Cocinar un guiso de caza: {kg} kilos de carne").format(kg=AJ.entero("guiso_carne")),
+                              lambda: cocinar_guiso(p), ayuda=tr("Del guiso sale una ración que la taberna paga a {euros}.").format(
+                                  euros=euros(AJ.entero("guiso_precio")))))
+        if int(o.get("guisos", 0) or 0) > 0:
+            ops.append(Opcion(lambda: tr("Vender los guisos de caza: {n} por {euros}").format(
+                                  n=int(o.get("guisos", 0) or 0), euros=euros(int(o.get("guisos", 0) or 0) * AJ.entero("guiso_precio"))),
+                              lambda: vender_guisos(p), ayuda=tr("Cada ración de guiso se paga a {euros}.").format(
+                                  euros=euros(AJ.entero("guiso_precio")))))
+        if any(not x.get("montado") for x in o["trofeos"]):
+            ops.append(Opcion(lambda: tr("Encargar la taxidermia de un trofeo: {euros}").format(euros=euros(AJ.entero("taxidermia_precio"))),
+                              lambda: montar_trofeo(p), ayuda=tr("El taxidermista monta la cabeza o la cuerna; después se vende a un coleccionista.")))
+        montados = [x for x in o["trofeos"] if x.get("montado")]
+        if montados:
+            ops.append(Opcion(lambda: tr("Vender los trofeos montados: {n} por {euros}").format(
+                                  n=len(montados), euros=euros(sum(int(x.get("puntos", 0) or 0) for x in montados) * AJ.entero("trofeo_punto"))),
+                              lambda: vender_trofeos(p), ayuda=tr("Los coleccionistas pagan {euros} por punto de trofeo.").format(
+                                  euros=euros(AJ.entero("trofeo_punto")))))
     return ops
 
 
@@ -554,6 +587,75 @@ def vender_caza(p):
     o["capturas"] = []
     p.dar_dinero(total)
     p.decir(tr("Vendes {n} piezas por {v}.").format(n=n, v=euros(total)), True)
+
+
+def carne_de_caza(o):
+    """Los kilos de carne de las piezas que llevas sin vender."""
+    return sum(max(0, int(x.get("carne", 0) or 0)) for x in o.get("capturas") or [])
+
+
+def cocinar_guiso(p):
+    """Con veinte kilos de carne de caza sale una ración de guiso para vender en la taberna."""
+    o = estado(p)
+    falta = AJ.entero("guiso_carne")
+    if carne_de_caza(o) < falta:
+        p.app.son("error")
+        p.decir(tr("Para el guiso hacen falta {n} kilos de carne de caza.").format(n=falta), True)
+        return
+    nuevas = []
+    for x in o["capturas"]:
+        x = dict(x)
+        if falta > 0:
+            quitar = min(max(0, int(x.get("carne", 0) or 0)), falta)
+            x["carne"] = max(0, int(x.get("carne", 0) or 0) - quitar)
+            falta -= quitar
+        if int(x.get("carne", 0) or 0) > 0 or int(x.get("piel", 0) or 0) > 0:
+            nuevas.append(x)
+    o["capturas"] = nuevas
+    o["guisos"] = int(o.get("guisos", 0) or 0) + 1
+    p.app.son("cocina_hervir", vol=0.6)
+    p.decir(AJ.frase("frases_guiso", rng=random.Random(), kg=AJ.entero("guiso_carne")), True)
+
+
+def vender_guisos(p):
+    o = estado(p)
+    n = int(o.get("guisos", 0) or 0)
+    if n <= 0:
+        p.app.son("error")
+        p.decir(tr("No tienes guisos de caza que vender."), True)
+        return
+    total = n * AJ.entero("guiso_precio")
+    o["guisos"] = 0
+    p.dar_dinero(total)
+    p.decir(AJ.frase("frases_venta_guiso", rng=random.Random(), n=n, euros=euros(total)), True)
+
+
+def montar_trofeo(p):
+    """El taxidermista monta el primer trofeo sin montar: después se puede vender a un coleccionista."""
+    o = estado(p)
+    t = next((x for x in o["trofeos"] if not x.get("montado")), None)
+    if t is None:
+        p.app.son("error")
+        p.decir(tr("No tienes trofeos sin montar."), True)
+        return
+    coste = AJ.entero("taxidermia_precio")
+    if not p.pagar(coste):
+        return
+    t["montado"] = True
+    p.decir(AJ.frase("frases_trofeo", rng=random.Random(), n=t.get("nombre", "?"), euros=euros(coste)), True)
+
+
+def vender_trofeos(p):
+    o = estado(p)
+    montados = [x for x in o["trofeos"] if x.get("montado")]
+    if not montados:
+        p.app.son("error")
+        p.decir(tr("No tienes trofeos montados que vender."), True)
+        return
+    total = sum(int(x.get("puntos", 0) or 0) for x in montados) * AJ.entero("trofeo_punto")
+    o["trofeos"] = [x for x in o["trofeos"] if not x.get("montado")]
+    p.dar_dinero(total)
+    p.decir(AJ.frase("frases_venta_trofeo", rng=random.Random(), n=len(montados), euros=euros(total)), True)
 
 
 ARMAS_CAZA_SERIE = ("escopeta", "escopeta_corredera", "escopeta_combate", "rifle", "rifle_palanca", "carabina", "ballesta", "fusil_semi")

@@ -64,6 +64,12 @@ _NUMEROS = {
     "caza_acercarse": (tr("Caza: metros que te acercas con cada paso"), tr("Caza"), "", 1, 50),
     "caza_giro": (tr("Caza: grados que te giras con cada pulsación"), tr("Caza"), "", 5, 90),
     "caza_reclamo_espera": (tr("Caza: segundos que dura el efecto del reclamo"), tr("Caza"), "", 1, 120),
+    "guiso_carne": (tr("Caza: kilos de carne para un guiso"), tr("Caza"), "", 1, 200),
+    "guiso_precio": (tr("Caza: lo que pagan por cada ración de guiso"), tr("Caza"), "", 0, 100000),
+    "taxidermia_precio": (tr("Caza: lo que cobra el taxidermista por montar un trofeo"), tr("Caza"), "", 0, 100000),
+    "trofeo_punto": (tr("Caza: lo que paga el coleccionista por punto de trofeo"), tr("Caza"), "", 0, 100000),
+    "embiste_pct": (tr("Caza: probabilidad de que una pieza grande embista, por ciento"), tr("Caza"), tr("Solo las presas marcadas como que embisten."), 0, 100),
+    "trofeo_pct": (tr("Caza: probabilidad de conservar el trofeo de una pieza, por ciento"), tr("Caza"), "", 0, 100),
     "prueba_escala": (tr("Carreras: segundos de carrera que pasan en cada segundo de juego"), tr("Carreras deportivas"), tr("Con cuarenta, diez kilómetros a pie son poco más de un minuto."), 1, 300),
     "prueba_sprint_seg": (tr("Carreras: segundos que dura apretar o aflojar"), tr("Carreras deportivas"), "", 1, 20),
     "prueba_sprint_aguante": (tr("Carreras: fuerzas que gasta apretar, por ciento"), tr("Carreras deportivas"), "", 1, 100),
@@ -79,7 +85,7 @@ _NUMEROS = {
 _ENTEROS = ("amistad_minima", "amistad_gana", "afinidad_gana", "billar_bolas", "dardos_rondas", "dardos_por_ronda", "bolos_tiradas", "bolos_pleno_extra",
             "bolos_semipleno_extra", "golf_agua_prob", "golf_golpes_tope", "tenis_juegos", "poquer_rivales", "poquer_simulaciones", "caballos_corredores",
             "caballos_carreras_dia", "caza_dias_estacion", "caza_alquiler", "caza_cartuchos", "caza_guarda_prob", "caza_multa_licencia", "caza_multa_veda",
-            "caza_multa_protegida", "prueba_respirar_cada")
+            "caza_multa_protegida", "prueba_respirar_cada", "guiso_carne", "guiso_precio", "taxidermia_precio", "trofeo_punto", "embiste_pct", "trofeo_pct")
 # clave: (etiqueta, pestaña, huecos)
 _FRASES = {
     "frases_amigo_viene": (tr("Un amigo acepta venir a jugar"), tr("Frases"), "{n}"),
@@ -98,6 +104,11 @@ _FRASES = {
     "frases_caza_veda": (tr("El guarda te pilla cazando en veda"), tr("Frases de la caza"), ""),
     "frases_caza_protegida": (tr("El guarda te pilla con una especie protegida"), tr("Frases de la caza"), ""),
     "frases_caza_sin_guarda": (tr("No te ha visto nadie"), tr("Frases de la caza"), ""),
+    "frases_embestida": (tr("Una pieza grande te embiste"), tr("Frases de la caza"), tr("{n}: la presa")),
+    "frases_guiso": (tr("Cocinas un guiso de caza"), tr("Frases de la caza"), tr("{kg}: los kilos que lleva")),
+    "frases_venta_guiso": (tr("Vendes guisos de caza"), tr("Frases de la caza"), tr("{n} y {euros}")),
+    "frases_trofeo": (tr("El taxidermista monta un trofeo"), tr("Frases de la caza"), tr("{n} y {euros}")),
+    "frases_venta_trofeo": (tr("Vendes trofeos montados"), tr("Frases de la caza"), tr("{n} y {euros}")),
     "frases_triatlon_transicion": (tr("Cambio de tramo en un triatlón"), tr("Frases"), tr("{de} y {a}: el tramo que acaba y el que empieza")),
     "estaciones": (tr("Las estaciones del año de caza, en orden"), tr("Caza"), tr("Una por línea. Las presas dicen en cuáles se cazan con estos mismos nombres.")),
     "tipos_venta_caza": (tr("Tipos de lugar que te compran la caza"), tr("Caza"), tr("Uno por línea, con el nombre interno del tipo. El coto la compra siempre.")),
@@ -184,6 +195,9 @@ ESQUEMAS = {
         c("tamano", tr("Tamaño, de 0 a 100"), "entero", tr("Más grande, más fácil de acertar."), minimo=0, maximo=100, defecto=40),
         c("carne", tr("Lo que pagan por su carne"), "entero", minimo=0, maximo=100000),
         c("piel", tr("Lo que pagan por su piel"), "entero", minimo=0, maximo=100000),
+        c("embiste", tr("Embiste en vez de huir"), "si_no", tr("Si te oye de cerca o fallas el tiro, se te echa encima.")),
+        c("dano", tr("Daño que hace al embestir"), "entero", tr("Puntos de salud que te quita."), minimo=0, maximo=100, defecto=12),
+        c("trofeo", tr("Puntos de trofeo"), "entero", tr("Cabeza o cuerna que el taxidermista puede montar. Cero: no deja trofeo."), minimo=0, maximo=500, defecto=0),
         c("sonido", tr("Sonido que hace al moverse"), "ref", tr("Sin valor, un crujido entre los matorrales."), ref="sonido"),
         c("responde_reclamo", tr("Acude al reclamo"), "si_no", tr("Con el reclamo, se acerca y se oye más a menudo.")),
         c("mapas", tr("Solo en estas localidades"), "refs", tr("Sin ninguna, en todos los cotos."), ref="mapa")]},

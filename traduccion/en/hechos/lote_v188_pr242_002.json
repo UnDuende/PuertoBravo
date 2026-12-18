@@ -1,0 +1,20 @@
+{
+ "Cada ración de guiso se paga a {euros}.": "Each portion of stew pays {euros}.",
+ "Cocinar un guiso de caza: {kg} kilos de carne": "Cook a game stew: {kg} kilos of meat",
+ "Cocinas un guiso de caza con {kg} kilos de carne: sale una ración.": "You cook a game stew with {kg} kilos of meat: it makes one portion.",
+ "Del guiso sale una ración que la taberna paga a {euros}.": "The stew makes one portion, which the tavern pays {euros} for.",
+ "El taxidermista monta el trofeo de {n} por {euros}.": "The taxidermist mounts the {n} trophy for {euros}.",
+ "El taxidermista monta la cabeza o la cuerna; después se vende a un coleccionista.": "The taxidermist mounts the head or the antlers; it can then be sold to a collector.",
+ "El {n} se te echa encima y te derriba: te llevas un buen golpe.": "The {n} charges and knocks you down: you take a hard hit.",
+ "Encargar la taxidermia de un trofeo: {euros}": "Order a trophy mounted: {euros}",
+ "Los coleccionistas pagan {euros} por punto de trofeo.": "Collectors pay {euros} per trophy point.",
+ "No tienes guisos de caza que vender.": "You have no game stews to sell.",
+ "No tienes trofeos montados que vender.": "You have no mounted trophies to sell.",
+ "No tienes trofeos sin montar.": "You have no unmounted trophies.",
+ "Para el guiso hacen falta {n} kilos de carne de caza.": "The stew needs {n} kilos of game meat.",
+ "Reservas el trofeo para el taxidermista.": "You keep the trophy for the taxidermist.",
+ "Vender los guisos de caza: {n} por {euros}": "Sell the game stews: {n} for {euros}",
+ "Vender los trofeos montados: {n} por {euros}": "Sell the mounted trophies: {n} for {euros}",
+ "Vendes {n} raciones de guiso de caza por {euros}.": "You sell {n} portions of game stew for {euros}.",
+ "Vendes {n} trofeos montados por {euros}.": "You sell {n} mounted trophies for {euros}."
+}

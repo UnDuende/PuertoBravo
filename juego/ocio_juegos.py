@@ -1287,7 +1287,8 @@ class Caza(JuegoSonoro):
             a["dist"] = max(8.0, a["dist"] - AJ("caza_acercarse"))
             oido = float(a["presa"].get("oido", 50)) / 100.0
             if self.rng.random() < oido * (0.2 if self.agachado else 0.45):
-                self._huye(a, tr("Te ha oído: el {n} sale corriendo.").format(n=a["presa"]["nombre"]))
+                if not self._embiste(a):
+                    self._huye(a, tr("Te ha oído: el {n} sale corriendo.").format(n=a["presa"]["nombre"]))
             else:
                 self.decir(tr("Te acercas sin hacer ruido. Está a unos {m} metros.").format(m=int(a["dist"])), True)
         elif k == pygame.K_DOWN:
@@ -1300,6 +1301,30 @@ class Caza(JuegoSonoro):
             self.decir(tr("Usas el reclamo. Si hay algo que responda, se acercará."), False)
         elif k in INTRO:
             self._disparar()
+
+    def _embiste(self, a):
+        """La pieza grande, si está herida o acorralada, se echa encima en vez de huir. Devuelve si ha embestido."""
+        pr = a["presa"]
+        if not pr.get("embiste"):
+            return False
+        if self.rng.random() * 100 >= AJ("embiste_pct"):
+            return False
+        self._embestida(a)
+        return True
+
+    def _embestida(self, a):
+        pr = a["presa"]
+        if a in self.animales:
+            self.animales.remove(a)
+        if self.ultimo is a:
+            self.ultimo = None
+        j = self.p.j
+        dano = float(pr.get("dano", 12))
+        j.salud = max(1.0, float(getattr(j, "salud", 100.0)) - dano)
+        ahora = int(getattr(self.p, "dia", 0) or 0) * 1440 + int(getattr(self.p, "reloj", 0) or 0)
+        j.lesion = {"id": "herida", "hasta": ahora + 180}
+        self.son("golpe", vol=0.9)
+        self.decir(AJ.frase("frases_embestida", rng=self.rng, n=pr["nombre"]), True)
 
     def _huye(self, a, frase):
         if a in self.animales:
@@ -1335,7 +1360,8 @@ class Caza(JuegoSonoro):
                 self.ultimo = None
             self._abatida(a)
         else:
-            self._huye(a, tr("Fallas. El {n} huye entre los matorrales. Te quedan {c}.").format(n=pr["nombre"], c=self._cartuchos_txt()))
+            if not self._embiste(a):
+                self._huye(a, tr("Fallas. El {n} huye entre los matorrales. Te quedan {c}.").format(n=pr["nombre"], c=self._cartuchos_txt()))
 
     def _abatida(self, a):
         p = self.p
@@ -1352,6 +1378,10 @@ class Caza(JuegoSonoro):
             ocio.estado(p)["capturas"].append(c)
             self.cazadas.append(c)
             p.j.stats["caza"] = p.j.stats.get("caza", 0) + 1
+        if pr.get("trofeo", 0) and self.rng.random() * 100 < AJ("trofeo_pct"):
+            ocio.estado(p)["trofeos"].append({"presa": pr["id"], "nombre": pr["nombre"],
+                                              "puntos": int(pr.get("trofeo", 0)), "montado": False})
+            frase += " " + tr("Reservas el trofeo para el taxidermista.")
         self.son("recoger", vol=0.6)
         self.decir(frase + " " + tr("Te quedan {c}.").format(c=self._cartuchos_txt()), True)
 

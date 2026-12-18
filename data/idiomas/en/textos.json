@@ -70942,6 +70942,24 @@
 "Sigues el rastro del {presa} durante {h} horas{perro}, pero las huellas se borran y la pieza se pierde.": "You follow the trail of the {presa} for {h} hours{perro}, but the tracks fade and the prey is lost.",
 "Sigues el rastro del {presa} durante {h} horas{perro}: las huellas te llevan cerca de la pieza. La próxima salida a cazar de hoy empezará con ella a tiro.": "You follow the trail of the {presa} for {h} hours{perro}: the tracks lead you close to the prey. The next hunt today will start with it in range.",
 "Tu rastreo de hoy y el recuento de intentos y aciertos.": "Your tracking status today and the count of attempts and successes.",
-"Ya tienes localizada una pieza para hoy: {presa}. Ve a cazarla.": "You already have a prey located for today: {presa}. Go hunt it."
+"Ya tienes localizada una pieza para hoy: {presa}. Ve a cazarla.": "You already have a prey located for today: {presa}. Go hunt it.",
+"Cada ración de guiso se paga a {euros}.": "Each portion of stew pays {euros}.",
+"Cocinar un guiso de caza: {kg} kilos de carne": "Cook a game stew: {kg} kilos of meat",
+"Cocinas un guiso de caza con {kg} kilos de carne: sale una ración.": "You cook a game stew with {kg} kilos of meat: it makes one portion.",
+"Del guiso sale una ración que la taberna paga a {euros}.": "The stew makes one portion, which the tavern pays {euros} for.",
+"El taxidermista monta el trofeo de {n} por {euros}.": "The taxidermist mounts the {n} trophy for {euros}.",
+"El taxidermista monta la cabeza o la cuerna; después se vende a un coleccionista.": "The taxidermist mounts the head or the antlers; it can then be sold to a collector.",
+"El {n} se te echa encima y te derriba: te llevas un buen golpe.": "The {n} charges and knocks you down: you take a hard hit.",
+"Encargar la taxidermia de un trofeo: {euros}": "Order a trophy mounted: {euros}",
+"Los coleccionistas pagan {euros} por punto de trofeo.": "Collectors pay {euros} per trophy point.",
+"No tienes guisos de caza que vender.": "You have no game stews to sell.",
+"No tienes trofeos montados que vender.": "You have no mounted trophies to sell.",
+"No tienes trofeos sin montar.": "You have no unmounted trophies.",
+"Para el guiso hacen falta {n} kilos de carne de caza.": "The stew needs {n} kilos of game meat.",
+"Reservas el trofeo para el taxidermista.": "You keep the trophy for the taxidermist.",
+"Vender los guisos de caza: {n} por {euros}": "Sell the game stews: {n} for {euros}",
+"Vender los trofeos montados: {n} por {euros}": "Sell the mounted trophies: {n} for {euros}",
+"Vendes {n} raciones de guiso de caza por {euros}.": "You sell {n} portions of game stew for {euros}.",
+"Vendes {n} trofeos montados por {euros}.": "You sell {n} mounted trophies for {euros}."
 }
 }
