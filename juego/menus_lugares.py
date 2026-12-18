@@ -747,21 +747,36 @@ def empenos(p, l):
     m = _menu(p, l, ops)
 
 
+def vender_pesca_directa(p):
+    """Vende de una vez la pesca en la pescadería, con inspector de veda y auditoría de ingresos.
+
+    Devuelve (aviso, n, total) o None si no hay pesca. La lógica vive aquí para que la usen el menú y las pruebas."""
+    j = p.j
+    if not j.pescado:
+        return None
+    aviso = p.sis.pesca_mas.revisar_veda()                   # lo que está en veda, si hay inspector (pesca_mas.py)
+    total = sum(x["valor"] for x in j.pescado)
+    n = len(j.pescado)
+    j.pescado = []
+    contenido.ingreso(p, "pesca", total)                     # el servidor puede auditar también la venta directa
+    p.dar_dinero(total)
+    if hasattr(p, "son"):
+        p.son("dinero", cat="interfaz")
+    return aviso, n, total
+
+
 def pescaderia(p, l):
     app = p.app
     j = p.j
 
     def vender():
-        if not j.pescado:
+        r = vender_pesca_directa(p)
+        if r is None:
             app.decir(tr("No traes pescado. Sal al mar en barco y pulsa P para pescar."), True)
             return
-        aviso = p.sis.pesca_mas.revisar_veda()                   # lo que está en veda, si hay inspector (pesca_mas.py)
+        aviso, n, total = r
         if aviso:
             app.decir(aviso, True)
-        total = sum(x["valor"] for x in j.pescado)
-        n = len(j.pescado)
-        j.pescado = []
-        p.dar_dinero(total)
         app.decir(tr('Vendes {n} capturas por {total} euros.').format(n=(n), total=(total)), True)
     from . import limpieza
     m = _menu(p, l, lambda: [Opcion(lambda: tr('Vender tu pesca: {len} capturas por {sum} euros').format(len=(len(j.pescado)), sum=(sum(x['valor'] for x in j.pescado))), vender,
@@ -769,6 +784,7 @@ def pescaderia(p, l):
                              Opcion(lambda: tr("Tus capturas: ") + (", ".join(x["nombre"] for x in j.pescado) or "ninguna"),
                                     ayuda=tr("Lo que has pescado y aún no has vendido. Desde tierra solo pican peces pequeños; los grandes están mar adentro."))]
               + p.sis.pesca_mas.opciones_lonja(lambda: m.refrescar(False))      # la subasta y el vivero (pesca_mas.py, issue 144)
+              + p.sis.conservera.opciones_lugar()                               # el ahumadero y las conservas (conservera.py)
               + limpieza.opciones_lugar(p, l, lambda: m.refrescar(False)))      # el contenedor de la lonja y la limpieza del agua (issue 67)
 
 

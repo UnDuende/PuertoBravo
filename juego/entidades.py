@@ -27,6 +27,7 @@ from .estado_policia_equipo import EstadoPoliciaEquipo
 from .estado_policia_pruebas import EstadoPoliciaPruebas
 from .estado_agresion_social import EstadoAgresionSocial
 from .estado_vida_honrada import EstadoCharlaPasajeros, EstadoLicitaciones, EstadoPlantillaOficina, EstadoPuestoMercado
+from .estado_conservera import EstadoConservera
 from .estado_evolucion import (EstadoApagones, EstadoBandaNegocios, EstadoBandaViva, EstadoBandaEncargos, EstadoProteccionVecinos, EstadoSaludVida, EstadoMovilVivo, EstadoFiestasMas, EstadoCarnes, EstadoOficiosJugados, EstadoDeportes, EstadoMetas, EstadoAlquiler, EstadoFamiliaProta, EstadoReglasMundo, EstadoRoboCasas, EstadoBajosFondos, EstadoHeridas, EstadoNegociosVivos, EstadoPescaMas, EstadoCiudadMas, EstadoVidaMas, EstadoMundoVida, EstadoSonidoMas, EstadoHistoriaMas, EstadoAdultosCiudad, EstadoClientela, EstadoNegociosMas, EstadoArsenal, EstadoAscensos, EstadoAvisos, EstadoIntereses, EstadoDesgaste, EstadoJoyas, EstadoMascotasMas, EstadoMercado, EstadoLlamarEncargado, EstadoMercadoPrecios,
                                EstadoMundoAbierto, EstadoNegocios, EstadoSedes, EstadoSeguridad, EstadoTalentos, EstadoTallerArmas, EstadoTratosHampa)
 from .subsistemas import Estado
@@ -73,6 +74,7 @@ class Jugador:
         self.vida_mas = EstadoVidaMas()               # sueño, crédito, seguros, directo, crónicas, tu casa y aficiones (vida_mas.py, issue 144)
         self.ciudad_mas = EstadoCiudadMas()           # cruceros, barrio de moda, aire y compras por internet (ciudad_mas.py, issue 144)
         self.pesca_mas = EstadoPescaMas()             # el vivero de peces (pesca_mas.py, issue 144)
+        self.conservera = EstadoConservera()          # el pescado curado y las conservas (conservera.py)
         self.negocios_vivos = EstadoNegociosVivos()   # reseñas, limpieza, críticos y premios de tus negocios (negocios_vivos.py, issue 144)
         self.heridas = EstadoHeridas()                 # dónde te dan, hemorragias, pólvora en la ropa (heridas.py, issue 143)
         self.bajos_fondos = EstadoBajosFondos()       # la cara nueva, condenas por otro, recursos, infiltrados (bajos_fondos.py, issue 143)

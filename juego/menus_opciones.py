@@ -3,7 +3,7 @@
 Sale de juego/menus_juego.py (issue 102, 1.8.5). menus_juego lo vuelve a importar: todo se llama como antes."""
 from .i18n import tr
 from . import esquiva, muelle_gente, packs, contratos
-from . import banda_chofer, banda_negocios, banda_romance, banda_viva, alquileres, carnes, clientela, deportes, familia_prota, reglas, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, ciudad_mas, vida_mas, mundo_vida, sonido_mas, historia_mas, adultos_ciudad, cruces, fiestas_mas, metas, oficios_jugados, salud, movil_vivo, negocios_mas, noqueo, tragaperras, calle_ausencia      # las opciones de la 1.8.6
+from . import banda_chofer, banda_negocios, banda_romance, banda_viva, alquileres, carnes, clientela, deportes, familia_prota, reglas, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, conservera, ciudad_mas, vida_mas, mundo_vida, sonido_mas, historia_mas, adultos_ciudad, cruces, fiestas_mas, metas, oficios_jugados, salud, movil_vivo, negocios_mas, noqueo, tragaperras, calle_ausencia      # las opciones de la 1.8.6
 from . import carretera, contrabando_pesado, parque_rampas, piloto_vehiculos, palmares, torre      # carreteras, tráileres y su contrabando, piloto en todo, parque de rampas, palmarés y la radio con la torre
 from . import llamar_encargado, banda_encargos, proteccion_vecinos      # llamar a tus encargados; los encargos de tu banda; lo que hacen los vecinos según lo que cobras
 from . import afluencia, dependiente, sucesos_volante      # cuánta gente entra en tus negocios y los eventos; la paciencia de tus clientes; pararse al volante ante un suceso
@@ -1186,6 +1186,7 @@ def opciones(app, abrir=True, construir=False):
             *suenos_noche.opciones(lista_p, si_no, D),   # los sueños al dormir
             *marli.opciones(lista_p, si_no, D),          # Marli, sus protecciones y su historia
             *pesca_mas.opciones(si_no),                  # mareas, vedas, subasta, vivero y turistas (1.8.6, issue 144)
+            *conservera.opciones(si_no),                 # el ahumadero y las conservas de pescado
             *cruces.opciones(si_no),                     # los sistemas se cruzan (1.8.6, issues 147 y 148)
             *negocios_vivos.opciones(si_no),             # reseñas, limpieza, críticos, plantilla, traspaso y premios (1.8.6, issue 144)
             *mercado_vivo.opciones(lista_p, si_no),      # el mercado nota lo que vendes y la bolsa (1.8.5)

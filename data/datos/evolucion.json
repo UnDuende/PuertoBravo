@@ -12256,5 +12256,31 @@
       "gasta": true,
       "sonido": ""
     }
+  ],
+  "recetas_conservera": [
+    {
+      "id": "salazon",
+      "nombre": "salazón",
+      "coste_pct": 12,
+      "horas": 1.0,
+      "factor": 1.35,
+      "sonido": "recoger"
+    },
+    {
+      "id": "ahumado",
+      "nombre": "ahumado",
+      "coste_pct": 20,
+      "horas": 2.0,
+      "factor": 1.55,
+      "sonido": "recoger"
+    },
+    {
+      "id": "conserva",
+      "nombre": "conserva",
+      "coste_pct": 28,
+      "horas": 3.0,
+      "factor": 1.9,
+      "sonido": "recoger"
+    }
   ]
 }
