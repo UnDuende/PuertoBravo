@@ -518,8 +518,13 @@ def test_entrar_en_la_casa_y_moverse_por_sus_estancias(robot):
     _cerrar(robot)
     from juego import menus_juego
     menus_juego.lugar(p, l)                                      # el menú de la casa, con lo del constructor
-    textos = [o.texto for o in robot.app.pila[-1].opciones]
+    menu = robot.app.pila[-1]
+    textos = [o.texto for o in menu.opciones]
     assert any(t.startswith("Tu obra:") for t in textos) and any(t.startswith("Recorrer la casa") for t in textos)
+    assert "Poner la lavadora" in textos                         # el refresco del constructor no se lleva las opciones de la casa
+    menu.refrescar(False)
+    textos = [o.texto for o in menu.opciones]
+    assert any(t.startswith("Tu obra:") for t in textos) and "Poner la lavadora" in textos
 
 
 def test_el_bloque_alquila_sus_pisos(robot):
