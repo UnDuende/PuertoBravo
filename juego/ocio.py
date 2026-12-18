@@ -582,10 +582,17 @@ def menu_coto(p, l, g, intro=None):
             arma = "escopeta"
             p.decir(tr("Alquilas una escopeta con {n} cartuchos.").format(n=cartuchos), True)
         from . import ocio_juegos as oj
-        app.abrir(oj.Caza(app, p, {"juego": "caza", "lugar": l.id, "arma": arma, "cartuchos": cartuchos, "alquilada": cartuchos > 0, "rival": {"tipo": "solo"}, "apuesta": 0}))
+        ctx = {"juego": "caza", "lugar": l.id, "arma": arma, "cartuchos": cartuchos, "alquilada": cartuchos > 0, "rival": {"tipo": "solo"}, "apuesta": 0}
+        sis = getattr(getattr(p, "sis", None), "rastreo_caza", None)
+        if sis is not None:
+            ctx.update(sis.contexto_caza())
+        app.abrir(oj.Caza(app, p, ctx))
 
     def ops():
         o = [Opcion(lambda: temporada_txt(p), ayuda=tr("Qué se puede cazar ahora. Fuera de temporada, o una especie protegida, es una multa si te ve el guarda."))]
+        sis = getattr(getattr(p, "sis", None), "rastreo_caza", None)
+        if sis is not None:
+            o += sis.opciones_coto(lambda: m.refrescar(False))
         for lic in lista(p, "licencias_ocio"):
             o.append(Opcion((lambda lic=lic: licencia_txt(p, lic)), ayuda=lic.get("desc", "") + " " + tr("Se saca en: {v}.").format(v=", ".join(_tipo_txt(t) for t in lic.get("tipos", [])))))
         arma = arma_de_caza(p)

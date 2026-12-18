@@ -12256,5 +12256,34 @@
       "gasta": true,
       "sonido": ""
     }
+  ],
+  "rastreo_caza": [
+    {
+      "id": "general",
+      "rastreo_horas": 1.0,
+      "rastreo_prob": 55,
+      "rastreo_perro": 25,
+      "rastreo_precio_perro": 20,
+      "rastreo_punteria": 3,
+      "rastreo_cerca": 70,
+      "frases_sin_presas": [
+        "Ahora no hay presas legales en este coto para rastrear."
+      ],
+      "frases_ya_siguiendo": [
+        "Ya tienes localizada una pieza para hoy: {presa}. Ve a cazarla."
+      ],
+      "frases_sigue": [
+        "Sigues el rastro del {presa} durante {h} horas{perro}: las huellas te llevan cerca de la pieza. La próxima salida a cazar de hoy empezará con ella a tiro."
+      ],
+      "frases_pierde": [
+        "Sigues el rastro del {presa} durante {h} horas{perro}, pero las huellas se borran y la pieza se pierde."
+      ],
+      "frases_sin_dinero": [
+        "No te llega para alquilar el perro del coto: cuesta {euros}."
+      ],
+      "frases_no_toca": [
+        "Esa pieza no está en temporada o no vive en este coto."
+      ]
+    }
   ]
 }

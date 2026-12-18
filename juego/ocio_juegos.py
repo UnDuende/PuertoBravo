@@ -1164,6 +1164,11 @@ class Caza(JuegoSonoro):
         self.t_ultimo = -99.0
         self.cazadas = []
         self.avisos = []
+        self.ventaja = ctx.get("ventaja") or None
+        try:
+            self.ventaja_factor = max(0.3, min(1.0, float(ctx.get("ventaja_factor", 0.7))))
+        except (TypeError, ValueError):
+            self.ventaja_factor = 0.7
         aqui = p.mundo.id
         self.presas = [x for x in ocio.lista(p, "presas_caza") if not x.get("mapas") or aqui in x["mapas"]]
 
@@ -1204,10 +1209,18 @@ class Caza(JuegoSonoro):
         if not self.presas:
             return
         reclamo = self.reloj - self.t_reclamo < AJ("caza_reclamo_espera")
-        pesos = [float(x.get("prob", 10)) * (2.5 if reclamo and x.get("responde_reclamo") else 1.0) for x in self.presas]
-        pr = self.rng.choices(self.presas, weights=pesos)[0]
+        pr = None
+        cerca = 1.0
+        if self.ventaja:
+            pr = next((x for x in self.presas if x.get("id") == self.ventaja), None)
+            if pr is not None:
+                cerca = self.ventaja_factor
+            self.ventaja = None
+        if pr is None:
+            pesos = [float(x.get("prob", 10)) * (2.5 if reclamo and x.get("responde_reclamo") else 1.0) for x in self.presas]
+            pr = self.rng.choices(self.presas, weights=pesos)[0]
         base = float(pr.get("distancia", 50))
-        self.animales.append({"presa": pr, "ang": self.rumbo + self.rng.uniform(-150, 150), "dist": self.rng.uniform(base * 1.2, base * 2.2),
+        self.animales.append({"presa": pr, "ang": self.rumbo + self.rng.uniform(-150, 150), "dist": self.rng.uniform(base * 1.2, base * 2.2) * cerca,
                               "t_son": self.rng.uniform(0.4, 1.5), "vida": self.rng.uniform(25, 45)})
 
     def _sonar(self, a):

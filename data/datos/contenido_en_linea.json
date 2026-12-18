@@ -160,7 +160,8 @@
    "sistemas": [
     "vida_mas",
     "mundo_vida",
-    "mente"
+    "mente",
+    "rastreo_caza"
    ],
    "estado": "online",
    "version_cambio": "",
