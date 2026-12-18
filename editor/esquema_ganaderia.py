@@ -31,6 +31,17 @@ _NUM = {
     "estiercol_precio": (tr("Lo que pagan por un saco de estiércol"), tr("En euros."), 0, 10000),
     "venta_vivo_pct": (tr("Parte del precio que pagan por un animal vivo"), tr("Por ciento de su precio de compra."), 0, 100),
     "precio_var": (tr("Lo que sube o baja cada día el precio de productos y carne"), tr("Por ciento."), 0, 100),
+    "despojos_pct": (tr("Parte del peso que son despojos al sacrificar"), tr("Por ciento de los kilos de carne."), 0, 100),
+    "despojos_precio_pct": (tr("Lo que pagan por el kilo de despojos"), tr("Por ciento del precio de la carne."), 0, 100),
+    "calidad_buena": (tr("Extra que pagan por la producción de calidad buena"), tr("Por ciento sobre el precio base."), 0, 200),
+    "calidad_excelente": (tr("Extra que pagan por la producción excelente"), tr("Por ciento sobre el precio base."), 0, 200),
+    "brote_min": (tr("Animales mínimos para que haya brotes"), tr("Con menos, la enfermedad suelta no llega a brote."), 1, 500),
+    "brotes_pct": (tr("Probabilidad diaria de un brote"), tr("Por ciento por especie con rebaño bastante."), 0, 100),
+    "brote_contagio": (tr("Probabilidad diaria de que el brote contagie a otro animal"), "", 0, 100),
+    "brote_muerte": (tr("Probabilidad diaria de muerte por el brote"), tr("Solo si la enfermedad no trae la suya."), 0, 100),
+    "vacuna_precio": (tr("Lo que cuesta vacunar a un animal"), tr("En euros."), 0, 100000),
+    "vacuna_dias": (tr("Días que protege la vacuna"), "", 0, 365),
+    "cuarentena_prod": (tr("Lo que produce el ganado en cuarentena"), tr("De 0 a 1: con 0,9 produce un 10 por ciento menos."), 0, 1),
 }
 _FRASES = {
     "frases_sin_pienso": (tr("Aviso de que se ha acabado el pienso"), ""),
@@ -47,6 +58,14 @@ _FRASES = {
     "frases_muerte": (tr("Muere un animal"), "{especie}"),
     "frases_sin_granja": (tr("Aviso de que falta la granja"), ""),
     "frases_primera_compra": (tr("Aviso de la primera compra de ganado"), ""),
+    "frases_parto": (tr("Nacen varias crías"), "{n}, {especie} y {dias}"),
+    "frases_sin_sitio": (tr("No hay sitio para las crías y se venden"), "{especie} y {euros}"),
+    "frases_brote": (tr("Aviso de brote"), "{enfermedad} y {especie}"),
+    "frases_muerte_brote": (tr("Muere un animal por el brote"), "{especie} y {enfermedad}"),
+    "frases_vacuna": (tr("Vacunar al ganado"), "{n}, {euros} y {dias}"),
+    "frases_cuarentena_on": (tr("Poner la granja en cuarentena"), ""),
+    "frases_cuarentena_off": (tr("Levantar la cuarentena"), ""),
+    "frases_venta_despojos": (tr("Vender los despojos"), "{kg} y {euros}"),
 }
 
 
@@ -80,11 +99,26 @@ ESQUEMAS = {
         c("carne_kg", tr("Kilos de carne al sacrificar un adulto"), "decimal", "", minimo=0, maximo=100000),
         c("carne_precio", tr("Precio del kilo de carne"), "decimal", tr("En euros."), minimo=0, maximo=100000),
         c("estiercol", tr("Unidades de estiércol al día por adulto"), "decimal", "", minimo=0, maximo=100),
+        c("cria_pct", tr("Probabilidad diaria de cría de esta especie"), tr("Por ciento; vacío usa la del ajuste."), minimo=0, maximo=100, defecto=8),
+        c("crias_parto", tr("Crías que nacen de una vez"), "entero", tr("Camadas: el cerdo tiene varias, la vaca una."), minimo=1, maximo=100, defecto=1),
+        c("cria_min", tr("Adultos mínimos para criar"), "entero", "", minimo=1, maximo=100, defecto=2),
+        c("cria_temporada", tr("Estaciones en las que cría"), "textos", tr("Primavera, verano, otoño, invierno. Vacío: todo el año.")),
+        c("producto_temporada", tr("Estaciones en las que produce"), "textos", tr("Vacío: todo el año. La lana, por ejemplo, solo en primavera.")),
         c("sonido", tr("Cómo suena"), "ref", ref="sonido"),
+    ]},
+    "enfermedad_ganado": {"titulo": tr("Enfermedad del ganado"), "resumen": lambda d: tr("{n} ({i})").format(n=d.get("nombre", "?"), i=d.get("id", "?")), "campos": [
+        c("id", tr("Identificador"), req=True, ayuda=tr("Una palabra en minúscula: fiebre_aftosa, mastitis...")),
+        c("nombre", tr("Nombre"), req=True, ayuda=tr("Como sale en los avisos: fiebre aftosa, mastitis.")),
+        c("especies", tr("Especies a las que afecta"), "textos", tr("Un identificador de especie por línea.")),
+        c("prod", tr("Lo que produce el animal enfermo"), tr("De 0 a 1: con 0,35 produce el 35 por ciento."), minimo=0, maximo=1, defecto=0.5),
+        c("muerte", tr("Probabilidad diaria de muerte"), tr("Por ciento mientras dura el brote."), minimo=0, maximo=100, defecto=6),
+        c("dias", tr("Días que dura el brote"), "entero", "", minimo=1, maximo=365, defecto=4),
+        c("contagio", tr("Probabilidad diaria de contagiar a otro animal"), tr("Por ciento."), minimo=0, maximo=100, defecto=25),
     ]},
 }
 SECCIONES = [("ganaderia", tr("Ganadería: números y frases"), "ajuste_ganaderia"),
-             ("especies_ganaderia", tr("Ganadería: especies"), "especie_ganaderia")]
+             ("especies_ganaderia", tr("Ganadería: especies"), "especie_ganaderia"),
+             ("enfermedades_ganado", tr("Ganadería: enfermedades"), "enfermedad_ganado")]
 
 
 def aplicar(esquemas, secciones):

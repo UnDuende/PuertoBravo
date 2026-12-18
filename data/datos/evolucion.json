@@ -12272,7 +12272,12 @@
       "carne_kg": 220,
       "carne_precio": 4.5,
       "estiercol": 4,
-      "sonido": "vaca"
+      "sonido": "vaca",
+      "cria_pct": 6,
+      "crias_parto": 1,
+      "cria_min": 2,
+      "cria_temporada": [],
+      "producto_temporada": []
     },
     {
       "id": "oveja",
@@ -12288,7 +12293,17 @@
       "carne_kg": 20,
       "carne_precio": 5.5,
       "estiercol": 1,
-      "sonido": "oveja"
+      "sonido": "oveja",
+      "cria_pct": 10,
+      "crias_parto": 1,
+      "cria_min": 2,
+      "cria_temporada": [
+        "primavera",
+        "otoño"
+      ],
+      "producto_temporada": [
+        "primavera"
+      ]
     },
     {
       "id": "cabra",
@@ -12304,7 +12319,15 @@
       "carne_kg": 18,
       "carne_precio": 5.5,
       "estiercol": 1,
-      "sonido": "oveja"
+      "sonido": "oveja",
+      "cria_pct": 10,
+      "crias_parto": 2,
+      "cria_min": 2,
+      "cria_temporada": [
+        "invierno",
+        "primavera"
+      ],
+      "producto_temporada": []
     },
     {
       "id": "cerdo",
@@ -12320,7 +12343,12 @@
       "carne_kg": 80,
       "carne_precio": 3.8,
       "estiercol": 2,
-      "sonido": "cerdo"
+      "sonido": "cerdo",
+      "cria_pct": 14,
+      "crias_parto": 7,
+      "cria_min": 2,
+      "cria_temporada": [],
+      "producto_temporada": []
     },
     {
       "id": "gallina",
@@ -12336,7 +12364,65 @@
       "carne_kg": 1.4,
       "carne_precio": 4.5,
       "estiercol": 0,
-      "sonido": "gallina"
+      "sonido": "gallina",
+      "cria_pct": 12,
+      "crias_parto": 3,
+      "cria_min": 3,
+      "cria_temporada": [
+        "primavera",
+        "verano"
+      ],
+      "producto_temporada": []
+    }
+  ],
+  "enfermedades_ganado": [
+    {
+      "id": "fiebre_aftosa",
+      "nombre": "fiebre aftosa",
+      "especies": [
+        "vaca",
+        "oveja",
+        "cabra",
+        "cerdo"
+      ],
+      "prod": 0.35,
+      "muerte": 7,
+      "dias": 5,
+      "contagio": 30
+    },
+    {
+      "id": "mastitis",
+      "nombre": "mastitis",
+      "especies": [
+        "vaca",
+        "cabra"
+      ],
+      "prod": 0.5,
+      "muerte": 1,
+      "dias": 4,
+      "contagio": 10
+    },
+    {
+      "id": "peste_porcina",
+      "nombre": "peste porcina",
+      "especies": [
+        "cerdo"
+      ],
+      "prod": 0.3,
+      "muerte": 12,
+      "dias": 6,
+      "contagio": 25
+    },
+    {
+      "id": "coriza",
+      "nombre": "coriza infecciosa",
+      "especies": [
+        "gallina"
+      ],
+      "prod": 0.4,
+      "muerte": 4,
+      "dias": 4,
+      "contagio": 35
     }
   ]
 }

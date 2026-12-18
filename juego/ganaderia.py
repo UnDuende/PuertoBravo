@@ -29,6 +29,9 @@ AJ = Ajustes("ganaderia", {
     "enfermo_pct": 3.0, "enfermo_dias": 3, "enfermo_salud": 12.0, "enfermo_prod": 0.5,
     "vet_precio": 120, "vet_salud": 25.0,
     "estiercol_saco": 20, "estiercol_precio": 9, "venta_vivo_pct": 65, "precio_var": 12,
+    "despojos_pct": 12.0, "despojos_precio_pct": 35, "calidad_buena": 15, "calidad_excelente": 35,
+    "brote_min": 4, "brotes_pct": 2.5, "brote_contagio": 25, "brote_muerte": 6,
+    "vacuna_precio": 25, "vacuna_dias": 30, "cuarentena_prod": 0.9,
 }, {
     "frases_sin_pienso": [tr("A los animales de la granja se les ha acabado el pienso: esta noche pasan hambre.")],
     "frases_compra_animal": [tr("Compras {n} {especie} por {euros}. Ya están en la granja de Villaseca.")],
@@ -44,20 +47,35 @@ AJ = Ajustes("ganaderia", {
     "frases_muerte": [tr("Un animal de {especie} no ha superado la debilidad y ha muerto.")],
     "frases_sin_granja": [tr("Primero necesitas una granja: se compra en Tiempo libre y ciudad, desde el móvil.")],
     "frases_primera_compra": [tr("El ganado ya vive en tu granja. Cada día come pienso y deja su producción en el almacén: vuelve por aquí para venderla.")],
-}, cero=("cria_pct", "enfermo_pct", "precio_var"))
+    "frases_parto": [tr("Han nacido {n} crías de {especie} en la granja. En {dias} días se sumarán al rebaño.")],
+    "frases_sin_sitio": [tr("No hay sitio para las crías de {especie}: la cooperativa se las queda por {euros}.")],
+    "frases_brote": [tr("Un brote de {enfermedad} afecta a tus {especie}. Llama al veterinario desde la granja.")],
+    "frases_muerte_brote": [tr("Un animal de {especie} no ha superado la {enfermedad} y ha muerto.")],
+    "frases_vacuna": [tr("Vacunas a {n} animales por {euros}: quedan protegidos {dias} días.")],
+    "frases_cuarentena_on": [tr("Pones la granja en cuarentena: no entran enfermedades nuevas, pero el ganado produce algo menos.")],
+    "frases_cuarentena_off": [tr("Levantas la cuarentena: el ganado vuelve a producir como antes.")],
+    "frases_venta_despojos": [tr("Vendes {kg} kilos de despojos por {euros}.")],
+}, cero=("cria_pct", "enfermo_pct", "precio_var", "brotes_pct", "brote_contagio", "brote_muerte"))
 
 AZAR = random.Random()                 # sus tiradas no tocan el azar del resto del juego
 ESPECIES = []                          # las especies de los datos (y de los mods): se llenan en configurar()
+ENFERMEDADES = []                      # los brotes que pueden caer sobre el ganado (evolucion.json)
 
 
 def configurar(datos):
     """Las especies de ganado de los datos (evolucion.json) y de los mods que las traigan."""
     ESPECIES[:] = [dict(e) for e in datos.get("especies_ganaderia", [])
                    if isinstance(e, dict) and e.get("id") and e.get("nombre")]
+    ENFERMEDADES[:] = [dict(e) for e in datos.get("enfermedades_ganado", [])
+                       if isinstance(e, dict) and e.get("id") and e.get("nombre")]
 
 
 def especie(ident):
     return next((e for e in ESPECIES if e.get("id") == ident), None)
+
+
+def enfermedad(ident):
+    return next((e for e in ENFERMEDADES if e.get("id") == ident), None)
 
 
 def _num(d, k, por=0.0):
@@ -136,11 +154,24 @@ class Ganaderia(Subsistema):
         return float(base) * (1.0 + r.uniform(-var, var))
 
     def valor_productos(self):
+        """Lo que pagarían hoy por la leche, los huevos y la lana, con su grado de calidad."""
         st, total = self.st(), 0.0
         for sp in ESPECIES:
             n = float(st.productos.get(sp["id"], 0) or 0)
             if n > 0 and sp.get("producto"):
-                total += n * self.precio_hoy(_num(sp, "producto_precio"), "prod_" + sp["id"])
+                base = self.precio_hoy(_num(sp, "producto_precio"), "prod_" + sp["id"])
+                c = (st.calidad or {}).get(sp["id"]) or {}
+                ex = min(n, max(0.0, float(c.get("excelente", 0) or 0)))
+                buena = min(max(0.0, n - ex), max(0.0, float(c.get("buena", 0) or 0)))
+                total += base * (n + buena * AJ("calidad_buena") / 100.0 + ex * AJ("calidad_excelente") / 100.0)
+        return total
+
+    def valor_despojos(self):
+        st, total = self.st(), 0.0
+        for sp in ESPECIES:
+            kg = float((st.despojos or {}).get(sp["id"], 0) or 0)
+            if kg > 0:
+                total += kg * self.precio_hoy(_num(sp, "carne_precio"), "carne_" + sp["id"]) * AJ("despojos_precio_pct") / 100.0
         return total
 
     def valor_carne(self):
@@ -179,6 +210,25 @@ class Ganaderia(Subsistema):
             partes.append(tr("Carne en el almacén: {lista}").format(lista=", ".join(carne)))
         if float(st.estiercol or 0) >= 1:
             partes.append(tr("Estiércol: {n} unidades").format(n=_cant(st.estiercol)))
+        despojos = [tr("{kg} kilos de {especie}").format(kg=_cant((st.despojos or {}).get(sp["id"], 0)), especie=sp["singular"])
+                    for sp in ESPECIES if float((st.despojos or {}).get(sp["id"], 0) or 0) > 0]
+        if despojos:
+            partes.append(tr("Despojos en el almacén: {lista}").format(lista=", ".join(despojos)))
+        brotes = st.brotes or {}
+        if brotes:
+            lista = []
+            for ident, b in brotes.items():
+                sp, en = especie(ident), enfermedad((b or {}).get("id") if isinstance(b, dict) else None)
+                if sp:
+                    lista.append(tr("{especie}: {enfermedad}").format(
+                        especie=sp["nombre"], enfermedad=(en or {}).get("nombre", "?")))
+            if lista:
+                partes.append(tr("Brotes: {lista}").format(lista=", ".join(lista)))
+        vacuna = st.vacuna or {}
+        if vacuna:
+            partes.append(tr("Vacunado contra nuevas enfermedades: {dias} días").format(dias=min(int(v or 0) for v in vacuna.values())))
+        if st.cuarentena:
+            partes.append(tr("Cuarentena activa: no entran enfermedades nuevas y el ganado produce menos"))
         return ". ".join(partes) + "."
 
     # ------------------------------------------------------------------ cada día
@@ -196,6 +246,8 @@ class Ganaderia(Subsistema):
         total = self.total_animales(rebano)
         if total <= 0:
             return
+        estacion = TM.estacion(p)[0]
+        self._vacunas_al_dia(st, rebano)
         need = 0.0
         for sp in ESPECIES:
             r = rebano.get(sp["id"])
@@ -222,6 +274,7 @@ class Ganaderia(Subsistema):
             crias = list(r.get("crias") or [])
             if adultos + len(crias) <= 0:
                 rebano.pop(sp["id"], None)
+                self._limpia_especie(st, sp["id"])
                 continue
             salud, hambre = float(r.get("salud", 100.0)), float(r.get("hambre", 0.0))
             if frac >= 0.99:
@@ -231,10 +284,30 @@ class Ganaderia(Subsistema):
             else:
                 hambre = min(100.0, hambre + AJ("hambre_dia") * (1.0 - frac))
                 salud -= AJ("salud_hambre") * (1.0 - frac)
-            if adultos > 0 and int(r.get("enfermo", 0) or 0) <= 0 and azar.random() * 100 < AJ("enfermo_pct"):
+            factor_brote, muertes, nombre_brote = self._brote_dia(st, sp, adultos, dia)
+            if muertes and adultos > 0:
+                adultos -= 1
+                total_actual = max(0, total_actual - 1)
+                self._aviso(AJ.frase("frases_muerte_brote", rng=azar, especie=sp["singular"],
+                                     enfermedad=nombre_brote or "?"))
+            en_brote = sp["id"] in (st.brotes or {})
+            if (adultos > 0 and not en_brote and int(r.get("enfermo", 0) or 0) <= 0
+                    and azar.random() * 100 < AJ("enfermo_pct")):
                 r["enfermo"] = AJ.entero("enfermo_dias")
                 salud -= AJ("enfermo_salud")
                 self._aviso(AJ.frase("frases_enfermo", rng=azar, especie=sp["singular"]))
+            if (adultos >= AJ.entero("brote_min") and not en_brote and not st.cuarentena
+                    and int((st.vacuna or {}).get(sp["id"], 0) or 0) <= 0):
+                en = self._brote_nuevo(sp["id"], dia)
+                if en is not None:
+                    brotes = dict(st.brotes or {})
+                    brotes[sp["id"]] = {"id": en["id"], "dias": max(1, int(_num(en, "dias", 4))), "enfermos": 1}
+                    st.brotes = brotes
+                    r["enfermo"] = max(1, int(r.get("enfermo", 0) or 0))
+                    salud -= AJ("enfermo_salud")
+                    self._aviso(AJ.frase("frases_brote", rng=azar, enfermedad=en.get("nombre", "?"),
+                                         especie=sp["singular"]))
+                    en_brote, factor_brote = True, max(0.0, min(1.0, _num(en, "prod", 0.5)))
             crecidas, quedan = 0, []
             for faltan in crias:
                 faltan = int(faltan or 0) - 1
@@ -243,23 +316,57 @@ class Ganaderia(Subsistema):
                 else:
                     quedan.append(faltan)
             adultos += crecidas
-            if (adultos >= 2 and int(r.get("enfermo", 0) or 0) <= 0 and salud >= AJ("cria_salud")
-                    and frac >= 0.99 and total_actual < AJ.entero("capacidad")
-                    and azar.random() * 100 < AJ("cria_pct")):
-                quedan.append(AJ.entero("dias_cria"))
-                total_actual += 1
-                self._aviso(AJ.frase("frases_cria", rng=azar, especie=sp["singular"], dias=AJ.entero("dias_cria")))
-            if sp.get("producto") and adultos > 0 and salud >= AJ("salud_min_prod") and hambre < 80:
+            temporada = sp.get("cria_temporada") or []
+            if (adultos >= max(1, int(_num(sp, "cria_min", 2))) and int(r.get("enfermo", 0) or 0) <= 0
+                    and salud >= AJ("cria_salud") and frac >= 0.99
+                    and (not temporada or estacion in temporada)
+                    and azar.random() * 100 < _num(sp, "cria_pct", AJ("cria_pct"))):
+                nace = max(1, int(_num(sp, "crias_parto", 1)))
+                libres = max(0, AJ.entero("capacidad") - total_actual)
+                if nace > libres:
+                    if libres > 0:
+                        nace = libres
+                    else:
+                        precio = int(round(_num(sp, "precio") * 20 / 100.0))
+                        if precio > 0:
+                            contenido.ingreso(p, "vida", precio)
+                            p.dar_dinero(precio)
+                        self._aviso(AJ.frase("frases_sin_sitio", rng=azar, especie=sp["singular"],
+                                             euros=euros(precio)))
+                        nace = 0
+                if nace > 0:
+                    quedan.extend([AJ.entero("dias_cria")] * nace)
+                    total_actual += nace
+                    if nace == 1:
+                        self._aviso(AJ.frase("frases_cria", rng=azar, especie=sp["singular"],
+                                             dias=AJ.entero("dias_cria")))
+                    else:
+                        self._aviso(AJ.frase("frases_parto", rng=azar, n=nace, especie=sp["singular"],
+                                             dias=AJ.entero("dias_cria")))
+            producto_temporada = sp.get("producto_temporada") or []
+            if (sp.get("producto") and adultos > 0 and salud >= AJ("salud_min_prod") and hambre < 80
+                    and (not producto_temporada or estacion in producto_temporada)):
                 cada = max(1, int(_num(sp, "producto_cada", 1)))
                 if dia % cada == 0:
                     factor = 0.5 + 0.5 * max(0.0, min(100.0, salud)) / 100.0
-                    if r.get("enfermo"):
+                    if r.get("enfermo") or en_brote:
                         factor *= AJ("enfermo_prod")
+                    if en_brote:
+                        factor *= factor_brote
+                    if st.cuarentena:
+                        factor *= AJ("cuarentena_prod")
                     cant = adultos * _num(sp, "producto_cantidad") * factor
                     if cant > 0:
                         productos = dict(st.productos or {})
                         productos[sp["id"]] = round(float(productos.get(sp["id"], 0) or 0) + cant, 2)
                         st.productos = productos
+                        grado = self._grado(salud, hambre)
+                        if grado:
+                            calidades = dict(st.calidad or {})
+                            c = dict(calidades.get(sp["id"]) or {})
+                            c[grado] = round(float(c.get(grado, 0) or 0) + cant, 2)
+                            calidades[sp["id"]] = c
+                            st.calidad = calidades
             st.estiercol = round(float(st.estiercol or 0) + adultos * _num(sp, "estiercol")
                                  + len(quedan) * _num(sp, "estiercol") * 0.5, 2)
             if r.get("enfermo"):
@@ -273,11 +380,71 @@ class Ganaderia(Subsistema):
                 self._aviso(AJ.frase("frases_muerte", rng=azar, especie=sp["singular"]))
             if adultos <= 0 and not quedan:
                 rebano.pop(sp["id"], None)
+                self._limpia_especie(st, sp["id"])
             else:
                 rebano[sp["id"]] = {"adultos": adultos, "crias": quedan,
                                     "salud": round(max(0.0, min(100.0, salud)), 2),
                                     "hambre": round(max(0.0, min(100.0, hambre)), 2),
                                     "enfermo": int(r.get("enfermo", 0) or 0)}
+
+    def _limpia_especie(self, st, ident):
+        """Si se queda sin animales, se van también su brote y su vacuna."""
+        brotes = dict(st.brotes or {})
+        if brotes.pop(ident, None) is not None:
+            st.brotes = brotes
+        vacuna = dict(st.vacuna or {})
+        if vacuna.pop(ident, None) is not None:
+            st.vacuna = vacuna
+
+    def _vacunas_al_dia(self, st, rebano):
+        vacuna = dict(st.vacuna or {})
+        for ident in list(vacuna):
+            dias = int(vacuna.get(ident, 0) or 0) - 1
+            if ident not in rebano or dias <= 0:
+                vacuna.pop(ident, None)
+            else:
+                vacuna[ident] = dias
+        st.vacuna = vacuna
+
+    def _brote_dia(self, st, sp, adultos, dia):
+        """Avanza el brote de una especie: contagio, posible muerte y fin. (factor de producción, muertes, nombre)."""
+        brotes = dict(st.brotes or {})
+        b = brotes.get(sp["id"])
+        if not isinstance(b, dict):
+            return 1.0, 0, ""
+        en = enfermedad(b.get("id")) or {}
+        r = random.Random(int(dia) * 6151 + sum(ord(c) for c in "brote" + str(sp["id"])))
+        enfermos = max(1, int(b.get("enfermos", 1) or 1))
+        if (not st.cuarentena and enfermos < adultos
+                and r.random() * 100 < _num(en, "contagio", AJ("brote_contagio"))):
+            enfermos += 1
+        muertes = 1 if r.random() * 100 < _num(en, "muerte", AJ("brote_muerte")) else 0
+        b["enfermos"] = enfermos
+        b["dias"] = int(b.get("dias", 0) or 0) - 1
+        if b["dias"] <= 0:
+            brotes.pop(sp["id"], None)
+        else:
+            brotes[sp["id"]] = b
+        st.brotes = brotes
+        return max(0.0, min(1.0, _num(en, "prod", 0.5))), muertes, str(en.get("nombre", ""))
+
+    def _brote_nuevo(self, ident, dia):
+        """¿Cae hoy un brote sobre esta especie? Determinista por día, como los precios."""
+        posibles = [e for e in ENFERMEDADES if ident in (e.get("especies") or [])]
+        if not posibles:
+            return None
+        r = random.Random(int(dia) * 3571 + sum(ord(c) for c in "nuevo" + str(ident)))
+        if r.random() * 100 >= AJ("brotes_pct"):
+            return None
+        return posibles[r.randrange(len(posibles))]
+
+    def _grado(self, salud, hambre):
+        """El grado de la leche, los huevos o la lana según lo sano y bien comido que esté el rebaño."""
+        if salud >= 85 and hambre < 25:
+            return "excelente"
+        if salud >= 65 and hambre < 40:
+            return "buena"
+        return ""
 
     def _normaliza(self, ident, r):
         r = dict(r) if isinstance(r, dict) else {}
@@ -349,6 +516,7 @@ class Ganaderia(Subsistema):
             return tr("No hay productos del ganado para vender.")
         total = int(round(self.valor_productos()))
         st.productos = {}
+        st.calidad = {}
         contenido.ingreso(self.p, "vida", total)
         self.p.dar_dinero(total)
         st.stats = dict(st.stats or {})
@@ -369,6 +537,10 @@ class Ganaderia(Subsistema):
         st = self.st()
         st.carne = dict(st.carne or {})
         st.carne[ident] = round(float(st.carne.get(ident, 0) or 0) + kg, 1)
+        despojos = round(kg * AJ("despojos_pct") / 100.0, 1)
+        if despojos > 0:
+            st.despojos = dict(st.despojos or {})
+            st.despojos[ident] = round(float(st.despojos.get(ident, 0) or 0) + despojos, 1)
         st.stats = dict(st.stats or {})
         st.stats["sacrificados"] = int(st.stats.get("sacrificados", 0)) + 1
         self.p.son(str(sp.get("sonido") or "vaca"), vol=0.4)
@@ -400,6 +572,44 @@ class Ganaderia(Subsistema):
         self.p.dar_dinero(total)
         return AJ.frase("frases_venta_estiercol", rng=AZAR, n=sacos, euros=euros(total))
 
+    def vender_despojos(self):
+        st = self.st()
+        piezas = [tr("{kg} kilos de {especie}").format(kg=_cant((st.despojos or {}).get(sp["id"], 0)),
+                                                       especie=sp["singular"])
+                  for sp in ESPECIES if float((st.despojos or {}).get(sp["id"], 0) or 0) > 0]
+        if not piezas:
+            return tr("No hay despojos en el almacén para vender.")
+        kg = sum(float((st.despojos or {}).get(sp["id"], 0) or 0) for sp in ESPECIES)
+        total = int(round(self.valor_despojos()))
+        st.despojos = {}
+        contenido.ingreso(self.p, "vida", total)
+        self.p.dar_dinero(total)
+        st.stats = dict(st.stats or {})
+        st.stats["despojos_vendidos"] = float(st.stats.get("despojos_vendidos", 0) or 0) + total
+        return AJ.frase("frases_venta_despojos", rng=AZAR, kg=_cant(kg), euros=euros(total))
+
+    def vacunar(self):
+        """Vacuna a todo el rebaño: unos días sin brotes nuevos."""
+        st = self.st()
+        total = self.total_animales()
+        if total <= 0:
+            return tr("No hay animales que vacunar.")
+        coste = AJ.entero("vacuna_precio") * total
+        if not self.p.pagar(coste):
+            return ""
+        vacuna = dict(st.vacuna or {})
+        for ident, r in st.rebano.items():
+            if isinstance(r, dict) and (int(r.get("adultos", 0) or 0) > 0 or r.get("crias")):
+                vacuna[ident] = AJ.entero("vacuna_dias")
+        st.vacuna = vacuna
+        return AJ.frase("frases_vacuna", rng=AZAR, n=total, euros=euros(coste), dias=AJ.entero("vacuna_dias"))
+
+    def cuarentena(self):
+        """Pone o levanta la cuarentena: sin brotes nuevos, pero se produce algo menos."""
+        st = self.st()
+        st.cuarentena = not bool(st.cuarentena)
+        return AJ.frase("frases_cuarentena_on" if st.cuarentena else "frases_cuarentena_off", rng=AZAR)
+
     def curar(self):
         st = self.st()
         enfermos = [r for r in st.rebano.values() if isinstance(r, dict)
@@ -417,6 +627,7 @@ class Ganaderia(Subsistema):
             r["enfermo"] = 0
             r["salud"] = round(min(100.0, float(r.get("salud", 100)) + AJ("vet_salud")), 2)
             r["hambre"] = min(float(r.get("hambre", 0)), 50.0)
+        st.brotes = {}
         return AJ.frase("frases_curado", rng=AZAR, euros=euros(coste))
 
     def parcela_abonable(self):
@@ -528,6 +739,9 @@ class Ganaderia(Subsistema):
                 lista.append(Opcion(lambda: tr("Vender estiércol: {n} sacos").format(n=int(float(st.estiercol or 0) // AJ.entero("estiercol_saco"))),
                                     decir(self.vender_estiercol), ayuda=tr("Cada saco paga {euros}. El estiércol también sirve para abonar la parcela.").format(
                                         euros=euros(AJ.entero("estiercol_precio")))))
+            if self.valor_despojos() > 0:
+                lista.append(Opcion(lambda: tr("Vender los despojos: {euros}").format(euros=euros(int(round(self.valor_despojos())))),
+                                    decir(self.vender_despojos), ayuda=tr("Hígado, riñones y lo demás que queda al sacrificar: se paga por kilo, menos que la carne.")))
             lista.append(Opcion(tr("Comprar animales"), submenu(tr("¿Qué compras?"), comprar_ops),
                                 ayuda=tr("El mercado de ganado. Los adultos ya producen y se reproducen si hay al menos dos.")))
             if any(int((st.rebano.get(sp["id"]) or {}).get("adultos", 0) or 0) > 0 for sp in ESPECIES):
@@ -542,6 +756,14 @@ class Ganaderia(Subsistema):
             if self.total_animales():
                 lista.append(Opcion(tr("Llamar al veterinario: {euros}").format(euros=euros(AJ.entero("vet_precio"))),
                                     decir(self.curar), ayuda=tr("Cura a los animales enfermos y recupera su salud.")))
+                lista.append(Opcion(lambda: tr("Vacunar al ganado: {euros}").format(
+                                        euros=euros(AJ.entero("vacuna_precio") * self.total_animales())),
+                                    decir(self.vacunar), ayuda=tr("Vacuna a todo el rebaño: {dias} días sin brotes nuevos.").format(
+                                        dias=AJ.entero("vacuna_dias"))))
+                lista.append(Opcion(lambda: tr("Levantar la cuarentena") if st.cuarentena
+                                    else tr("Poner la granja en cuarentena"),
+                                    decir(self.cuarentena), ayuda=tr("En cuarentena no entran enfermedades nuevas, pero se produce un {p} por ciento menos.").format(
+                                        p=int(round((1.0 - AJ("cuarentena_prod")) * 100)))))
             lista.append(Opcion(tr("Volver"), lambda: app.cerrar(m)))
             return lista
         m = Menu(app, tr("La granja: ganado y existencias"), ops)

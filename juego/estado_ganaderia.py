@@ -11,6 +11,11 @@ class EstadoGanaderia(Estado):
               ("pienso", "gb_pienso", 0.0),             # raciones de pienso disponibles
               ("productos", "gb_productos", {}),        # {especie: cantidad sin vender}
               ("carne", "gb_carne", {}),                # {especie: kilos en el almacén de la granja}
+              ("despojos", "gb_despojos", {}),          # {especie: kilos de despojos sin vender}
+              ("calidad", "gb_calidad", {}),            # {especie: {"buena": kilos, "excelente": kilos}}
+              ("brotes", "gb_brotes", {}),              # {especie: {"id", "dias", "enfermos"}}
+              ("vacuna", "gb_vacuna", {}),              # {especie: días de protección que quedan}
+              ("cuarentena", "gb_cuarentena", False),   # sin brotes nuevos, pero se produce algo menos
               ("estiercol", "gb_estiercol", 0.0),       # unidades de estiércol
               ("ultimo", "gb_ultimo", -1),              # el último día pasado por el ganado
               ("aviso", "gb_aviso", {}),                # {"pienso": día}: para no repetir el aviso cada día
