@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Die Klänge und die Musik von Puerto Bravo austauschen</title>
+<style>
+body { font-family: Segoe UI, Arial, sans-serif; max-width: 54em; margin: 1em auto; padding: 0 1em; line-height: 1.6; background: #111; color: #f2f2f2; font-size: 1.1em; }
+h1, h2, h3 { color: #ffd84d; }
+a { color: #8fd0ff; }
+code { color: #9fe89f; }
+kbd { border: 1px solid #aaa; border-radius: 4px; padding: 0 .35em; background: #2a2a2a; }
+li { margin-bottom: .3em; }
+</style>
+</head>
+<body>
+<h1>Die Klänge und die Musik von Puerto Bravo austauschen</h1>
+<p>Alle Klänge des Spiels sind gewöhnliche Dateien im Ordner <code>data</code> neben dem Programm. Jede davon kannst du durch eine eigene Aufnahme ersetzen. Dieses Dokument erklärt, wie, und beschreibt jede Datei. Es ist nach Überschriften gegliedert: Mit deinem Screenreader springst du mit der Taste H von einer zur nächsten.</p>
+
+<h2>1. Wo alles ist</h2>
+<ul>
+<li><code>data\sonidos</code>: alle Geräusche, auf Unterordner verteilt.</li>
+<li><code>data\sonidos\por_defecto</code>: die Standardklänge, eine Datei je Klang. Es sind 869 Dateien. Fehlt eine oder löschst du sie, erzeugt das Spiel sie neu.</li>
+<li><code>data\radio</code>: die Musik der Radiosender, eine Datei je Sender.</li>
+<li><code>data\radio\mi_musica</code>: dein eigener Sender. Kopiere die Lieder, die du willst, hierher.</li>
+<li><code>data\musica</code>: die Hintergrundmusik, mit einem Ordner je Situation und mehreren Stücken in jedem.</li>
+<li><code>data\sonidos\realista</code>, <code>data\sonidos\alternativo</code>, <code>data\sonidos\retro</code> und die anderen Unterordner: die Soundpakete, eines je Ordner. Du wählst sie in den Optionen.</li>
+</ul>
+
+<h2>2. So tauschst du ein Geräusch aus</h2>
+<ol>
+<li>Suche in der Liste am Ende den Namen des Klangs, den du ändern willst, zum Beispiel <code>claxon</code>.</li>
+<li>Bereite deine Aufnahme vor und gib ihr genau diesen Namen: <code>claxon.wav</code>.</li>
+<li>Kopiere sie nach <code>data\sonidos\por_defecto</code>. Die Datei des Spiels, die <code>claxon.flac</code> heißt, musst du nicht löschen: Gibt es zwei mit demselben Namen, erklingt deine.</li>
+<li>Schließe das Spiel und öffne es wieder. Die Klänge werden beim Start geladen.</li>
+</ol>
+<h3>Unterstützte Formate</h3>
+<ul>
+<li>WAV, OGG, FLAC und MP3. Die Klänge, die mit dem Spiel kommen, sind FLAC. Gibt es zwei Dateien mit demselben Namen und verschiedener Endung, wird die genommen, die nicht FLAC ist, also deine. Um zum Klang des Spiels zurückzukehren, lösche deine.</li>
+<li>Warum FLAC: Es komprimiert ohne Verlust. Beim Lesen ergibt es genau dieselben Abtastwerte wie ein WAV, braucht aber weniger als halb so viel Platz. Bis Version 1.6.1 waren die Klänge des Spiels WAV; beim Aktualisieren löscht das Spiel die alten WAV-Dateien, die mit den neuen identisch sind, und behält die, die du geändert hast. OGG und MP3 brauchen noch weniger Platz, verlieren aber etwas Qualität: Für deine Aufnahmen sind sie in Ordnung, wenn dich das nicht stört, und das Spiel nutzt sie nur, wo das Original schon so kam, bei Musik, Radio, Stimmen und den langen Klangkulissen des Raumklang-Pakets.</li>
+<li>Jede Abtastrate: Das Spiel wandelt sie in 44100 Hertz um.</li>
+<li>Mono oder Stereo. Geräusche werden immer in Mono umgewandelt, weil das Spiel jeden Klang links, rechts, vor oder hinter dich setzt.</li>
+</ul>
+<h3>Einen Originalklang zurückholen</h3>
+<p>Lösche die Datei. Beim nächsten Start erzeugt das Spiel den Originalklang neu. Um alle zurückzuholen, lösche den ganzen Ordner <code>data\sonidos\por_defecto</code>.</p>
+<h3>Tipps, damit es gut klingt</h3>
+<ul>
+<li>Schneide die Stille am Anfang weg: Braucht der Klang einen Moment zum Einsetzen, wirkt das Spiel, als reagiere es spät.</li>
+<li>Behalte eine ähnliche Länge wie das Original, vor allem bei Schritten, Hinweisen und Signalen. Die Liste nennt die Länge jedes einzelnen.</li>
+<li>Lass ihn nicht auf voller Lautstärke. Die Originale erreichen je nach Wichtigkeit zwischen 30 und 90 Prozent. Klingt deiner zu laut oder zu leise, passe ihn in deinem Editor an.</li>
+<li>Vermeide langen Nachhall bei Orientierungsklängen: Er verwischt die Richtung, aus der sie kommen.</li>
+<li>Als Schleife gekennzeichnete Klänge wiederholen sich ohne Pause. Das Ende muss ohne Knacksen oder Sprung an den Anfang anschließen: Schneide an einem Nulldurchgang oder nutze eine Überblendung.</li>
+<li>Motoren nimmt man im Leerlauf und mit gleichmäßiger Drehzahl auf. Das Spiel hebt beim Beschleunigen die Tonhöhe, bis etwas über das Doppelte.</li>
+</ul>
+<h3>Die Lautstärke gleicht sich von selbst an</h3>
+<p>Jede Aufnahme kommt mit anderer Lautstärke. Damit das die Abstimmung des Spiels nicht stört, bringt es einen von dir geänderten Klang beim Laden auf den Pegel des Originals: Es misst die lauteste Stelle deiner Datei, vergleicht sie mit der des Originals und hebt oder senkt sie passend, ohne sie übersteuern zu lassen. So können Schritte nicht lauter werden als ein Schuss und ein Signal nicht unhörbar. Abschalten kannst du das in Optionen, Ton und Musik, Lautstärke der ausgetauschten Geräusche angleichen.</p>
+<p>Kommt dir ein bestimmter Klang trotzdem zu laut oder leise vor, geh zu Optionen, Ton und Musik, Lautstärke jedes Geräuschs anpassen. Dort sind alle, in denselben Gruppen wie in der Liste am Ende dieses Dokuments: Enter spielt ihn ab, und die Pfeiltasten links und rechts senken oder heben ihn, von 30 bis 200 Prozent. Ein Geräusch suchen findet ihn über ein Wort seines Namens, ohne dass du die Gruppe kennen musst. Das Menü sagt, wie viele Klänge du geändert hast, insgesamt und je Gruppe, und lässt dich einen einzelnen, eine ganze Gruppe oder alle auf die Standardlautstärke zurücksetzen. Die Einstellung wird mit deinen Optionen gespeichert und hängt am Dateinamen, geht also beim Aktualisieren des Spiels nicht verloren.</p>
+<h3>Jeden Klang im Spiel anhören</h3>
+<p>Im Hauptmenü und im Pausenmenü hat Die Geräusche lernen die 869 Klänge des Spiels: zuerst die Gruppe Die wichtigsten, dann Ein Geräusch suchen und dann alle, in denselben Gruppen wie in der Liste am Ende dieses Dokuments und in derselben Reihenfolge. Geh in eine Gruppe und drücke Enter auf einem Klang: Das Spiel sagt, wie er heißt und was er bedeutet, und spielt ihn allein ab, mit dem gewählten Paket. Bei Ein Geräusch suchen tippst du ein Wort, zum Beispiel Sirene, und bekommst alle, die es im Namen oder in der Erklärung haben. Das ist nützlich, um zu prüfen, wie eine eigene Aufnahme geworden ist, ohne den Klang beim Spielen auslösen zu müssen.</p>
+
+<h2>3. Soundpakete</h2>
+<p>Ein Paket ist ein Ordner mit Dateien, die wie die Klänge des Spiels heißen. Pakete liegen in <code>data\sonidos</code>, jedes in seinem Unterordner neben <code>por_defecto</code>, und du wählst sie im Spiel in Optionen, Ton und Musik, Soundpaket, mit den Pfeiltasten links und rechts. Der Wechsel ist sofort zu hören und rührt deine Dateien in <code>data\sonidos\por_defecto</code> nicht an: Zum Zurückkehren wähle „Vorgabe“.</p>
+<ul>
+<li>Ein eigenes Paket muss nicht alle mitbringen: Die fehlenden Klänge spielen weiter mit dem Original.</li>
+<li>Die Lautstärke jedes Klangs im Paket wird an die des Originals angeglichen, wie oben erklärt.</li>
+<li>Die Pakete, die dem Spiel beiliegen, bringen genau dieselben Dateien wie <code>por_defecto</code>, mit denselben Namen: nicht eine mehr und nicht eine weniger. Ihre Aufnahmen sind gemeinfrei (Lizenz CC0) und stammen von kenney.nl, opengameart.org, freesound.org und bigsoundbank.com.</li>
+<li>Die Töne der Rollenspielkanäle (<code>chat_personaje</code>, <code>chat_fuera</code> und <code>chat_accion</code>) und der für das Warten auf den Server (<code>espera_servidor</code>) sind absichtlich in jedem Paket die Standardtöne: Sie sind ein Tonkode, und es hilft, wenn sie immer gleich klingen.</li>
+<li>Standardmäßig installiert sind die Pakete „Alternativ“ mit 869 Klängen, „Raumklang“ mit 869 Klängen, „Realistisch“ mit 869 Klängen und „Retro“ mit 869 Klängen. Jedes bringt alle Klänge des Spiels: Es ersetzt mit gemeinfreien Aufnahmen alles, was nicht der Orientierung dient, und behält für die Orientierungsklänge das Original: Signale, Töne, Ampeln, Radar, Ortungen und die Geräusche der Orte. Die Datei <code>CREDITOS.txt</code> jedes Pakets sagt, woher jeder Klang stammt und welche Originale sind.</li>
+</ul>
+<h3>Normale und erweiterte Pakete</h3>
+<p>Wählst du ein Paket in den Optionen, sagt das Spiel, welche Art es ist. Ein normales Paket bringt Spielklänge mit denselben Namen. Ein erweitertes bringt außerdem Klänge, die das Spiel nur nutzt, wenn das Paket sie hat:</p>
+<ul>
+<li><code>&lt;sonido&gt;_lejos</code>: derselbe Klang von weitem gehört, etwa <code>disparo_pistola_lejos</code> oder <code>explosion_lejos</code>: ohne den Knall aus der Nähe und ohne Höhen. Er spielt ab der gewählten Entfernung statt des normalen.</li>
+<li><code>&lt;sonido&gt;_interior</code>: derselbe Klang aus dem Inneren eines Lokals gehört, durch Wand und Fenster: tief und dumpf. Er spielt, wenn du in einem Lokal bist und das Geräusch draußen.</li>
+<li><code>pitido_oidos_1</code>, <code>pitido_oidos_2</code> ...: Ohrenpfeifen. Nach einer sehr nahen Explosion spielt eines davon zufällig, mittig und ohne Echo.</li>
+</ul>
+<p>Jeder Spielklang kann eine Fern- oder Innenfassung haben, nicht nur Schüsse und die Explosion: Liegt sie im Paket, nutzt das Spiel sie. Sie werden auf die Lautstärke des normalen Klangs angeglichen, weil das Spiel Entfernung und Wand schon hinzurechnet. Die Varianten im Ordner <code>tomas</code> gehen in jedem Paket, normal oder erweitert.</p>
+<p>Bei einem erweiterten Paket erscheinen seine Optionen in Optionen, Ton und Musik, direkt unter Soundpaket: Die erweiterten Geräusche des Pakets benutzen, und davon abhängig Schüsse und Explosionen aus der Ferne (mit Meter, ab denen es fern klingt), Schüsse und Explosionen aus dem Inneren eines Lokals und Ohrenpfeifen nach einer nahen Explosion. Bei einem normalen Paket oder den Standardklängen werden sie nicht angezeigt.</p>
+<h3>Ein eigenes Paket machen</h3>
+<ol>
+<li>Erstelle in <code>data\sonidos</code> einen Ordner mit dem Namen des Pakets, ohne ungewöhnliche Leerzeichen: zum Beispiel <code>mi_pack</code>.</li>
+<li>Kopiere deine Aufnahmen mit dem genauen Namen des ersetzten Klangs hinein: <code>claxon.wav</code>, <code>paso_acera0.ogg</code>. Die Liste am Ende dieses Dokuments nennt alle Namen.</li>
+<li>Öffne das Spiel und wähle das Paket in den Optionen.</li>
+</ol>
+<p>Wenn du magst, lege eine Datei <code>pack.json</code> mit dem in den Optionen vorgelesenen Namen und ein paar Einstellungen dazu:</p>
+<pre><code>{
+  "nombre": "Mi pack",
+  "descripcion": "Grabado en mi calle",
+  "autor": "Tu nombre",
+  "licencia": "CC0",
+  "igualar": true,
+  "volumenes": {"claxon": 0.8, "ladrido": 1.3}
+}</code></pre>
+<ul>
+<li><code>igualar</code>: mit <code>false</code> kommen die Klänge dieses Pakets so, wie sie sind, ohne Angleichen der Lautstärke. Nutze es nur, wenn du sie selbst schon eingepegelt hast.</li>
+<li><code>volumenes</code>: eine Nachbesserung je Klang, die nach dem Angleichen angewandt wird. 1 lässt ihn, wie er ist, 0.8 senkt ihn um zwanzig Prozent.</li>
+</ul>
+<p>Um ein Paket weiterzugeben, packe seinen Ordner. Wer es bekommt, entpackt ihn in sein <code>data\sonidos</code>.</p>
+
+<h2>4. Das Radio</h2>
+<h3>Die Musik eines Senders ändern</h3>
+<p>Jeder Standardsender hat einen Dateinamen in <code>data\radio</code>. Ersetze die Datei durch ein anderes Lied mit demselben Namen, und dieses erklingt.</p>
+<p>Ein Sender kann mehrere Lieder haben: Jede Datei, die wie der Sender heißt, oder wie der Sender mit Unterstrich und beliebigem Zusatz, ist eines seiner Lieder. Zum Beispiel sind <code>bravo.mp3</code>, <code>bravo_1.mp3</code> und <code>bravo_dos.ogg</code> drei Lieder von Bravo FM: Sie spielen zufällig, und endet eines, kommt ein anderes. Bei einem einzigen wiederholt es sich in Schleife.</p>
+<ul>
+<li><code>bravo.mp3</code>: Bravo FM, Roadrock.</li>
+<li><code>latina.mp3</code>: Onda Caribe, lateinamerikanische Rhythmen.</li>
+<li><code>neon.mp3</code>: Neón 84, Synthesizer.</li>
+<li><code>calma.mp3</code>: Radio Bahía, ruhige Musik.</li>
+<li><code>hierro.mp3</code>: Radio Hierro, Hardrock aus Monteferro.</li>
+<li><code>club.mp3</code>: Lucero Club, Elektro.</li>
+<li><code>tropical.mp3</code>: Costa Tropical, Festmusik.</li>
+</ul>
+<p>Löschst du eine dieser Dateien, komponiert das Spiel die Originalmusik neu. Lieder werden beim Laden automatisch angeglichen: Die Lautstärke der Datei spielt keine Rolle.</p>
+<h3>Neue Sender hinzufügen</h3>
+<p>Jede andere Audiodatei, die du in <code>data\radio</code> legst, ist ein neuer Sender, benannt nach der Datei. Zum Beispiel erscheint <code>radio_clasica.mp3</code> auf der Skala als „Radio clasica“. Unterstriche werden als Leerzeichen gelesen.</p>
+<h3>Meine Musik</h3>
+<p>Die Dateien in <code>data\radio\mi_musica</code> bilden den Sender „Meine Musik“. Im Auto geht die Taste R von einem Lied zum nächsten, bevor sie zum nächsten Sender springt.</p>
+
+<h2>5. Die Hintergrundmusik</h2>
+<p>Außerhalb von Fahrzeugen oder bei ausgeschaltetem Radio läuft leise Hintergrundmusik, die sich mit der Situation ändert. Jede Situation hat mehrere Stücke: Das Spiel beginnt mit einem zufälligen und geht danach zu einem anderen. Schaltest du das Radio eines Fahrzeugs ein, verstummt die Hintergrundmusik und kommt zurück, wenn du es ausschaltest oder aussteigst.</p>
+<p>Jede Situation ist ein Ordner in <code>data\musica</code>:</p>
+<ul>
+<li><code>data\musica\exploracion</code>: tagsüber, beim gemütlichen Erkunden. Standardmäßig 4 Stücke, von <code>exploracion_1.mp3</code> bis <code>exploracion_4.mp3</code>.</li>
+<li><code>data\musica\noche</code>: nachts. Standardmäßig 3 Stücke, von <code>noche_1.mp3</code> bis <code>noche_3.mp3</code>.</li>
+<li><code>data\musica\mar</code>: auf See. Standardmäßig 3 Stücke, von <code>mar_1.mp3</code> bis <code>mar_3.mp3</code>.</li>
+<li><code>data\musica\tension</code>: mit der Polizei im Nacken oder Gegnern in der Nähe. Standardmäßig 3 Stücke, von <code>tension_1.mp3</code> bis <code>tension_3.mp3</code>.</li>
+<li><code>data\musica\menu</code>: im Hauptmenü. Standardmäßig 4 Stücke, von <code>menu_1.mp3</code> bis <code>menu_4.mp3</code>.</li>
+</ul>
+<ul>
+<li>Um eigene Musik hinzuzufügen, kopiere Audiodateien in den Ordner der gewünschten Situation. Jede Datei im Ordner kommt in die Rotation, egal wie viele es sind: Legst du <code>exploracion_5.wav</code> in <code>exploracion</code> oder zwanzig Lieder mit beliebigen Namen hinein, werden alle zusammen mit den vorhandenen zufällig gespielt. WAV, OGG, FLAC und MP3 gehen alle.</li>
+<li>Alle Musik wird beim Laden automatisch angeglichen: Jedes Hintergrundstück, jeder Sender, jeder neue Sender und jedes Lied von Meine Musik landen auf demselben Pegel, keines klingt lauter als ein anderes. Die Lautstärke ändert nur, was du in den Optionen wählst.</li>
+<li>Um ein Standardstück so zu entfernen, dass es nicht zurückkommt, ersetze es durch ein anderes mit demselben Namen. Löschst du es nur, komponiert das Spiel es neu.</li>
+<li>Damit in einer Situation nur deine Musik läuft, ersetze alle Standardstücke in ihrem Ordner.</li>
+<li>Die Hintergrundmusik schaltest du in Optionen, Ton und Musik ein und aus und stellst dort ihre Lautstärke ein.</li>
+</ul>
+
+<h2>6. Vollständige Liste der Klänge</h2>
+<p>Der Dateiname steht am Anfang jeder Zeile, mit der Endung <code>.flac</code> bei denen des Spiels. Deine können jede unterstützte haben. Danach kommt der Name, den das Spiel ansagt, und was es bedeutet, ihn zu hören.</p>
+<p>Die Gruppen sind dieselben, mit denselben Namen und in derselben Reihenfolge, wie in Die Geräusche lernen und in Optionen, Ton und Musik, Lautstärke jedes Geräuschs anpassen. Sie folgen dem, was du im Spiel tust. Innerhalb jeder Gruppe stehen die Klänge alphabetisch nach dem gesprochenen Namen. Jede Gruppe ist eine Überschrift: Spring mit der Taste H von einer zur nächsten, oder suche ein Wort mit der Suche deines Browsers.</p>
+
+<p>Es gibt 34 Gruppen:</p>
+<ol>
+<li>Orientierung und GPS: 38 Klänge.</li>
+<li>Geräusche der Orte: 40 Klänge.</li>
+<li>Zu Fuß bewegen und schwimmen: 27 Klänge.</li>
+<li>Fahrzeuge und Fahren: 43 Klänge.</li>
+<li>Pannen, Werkstatt, Benzin und Fahrzeugdiebstahl: 16 Klänge.</li>
+<li>Boote, Hubschrauber, Zug, Straßenbahn und Flugzeug: 25 Klänge.</li>
+<li>Tuning, Sprünge, Fallschirm und Tauchen: 27 Klänge.</li>
+<li>Waffen, der Schuss jeder einzelnen: 16 Klänge.</li>
+<li>Kampf, Zielen und Verletzungen: 35 Klänge.</li>
+<li>Polizei und Notdienste: 44 Klänge.</li>
+<li>Leute auf der Straße und Tiere: 24 Klänge.</li>
+<li>Haus, Küche und Essen: 32 Klänge.</li>
+<li>Läden, Geld und Gegenstände: 14 Klänge.</li>
+<li>Menüs, Handy und Hinweise des Spiels: 35 Klänge.</li>
+<li>Missionen, Arbeit, Ruf und Stimmung: 21 Klänge.</li>
+<li>Gebiete und Banden: 26 Klänge.</li>
+<li>Online und im Rollenspiel spielen: 13 Klänge.</li>
+<li>Brett- und Kartenspiele, Karaoke und Turniere: 25 Klänge.</li>
+<li>Angeln, Casino und Spiele: 42 Klänge.</li>
+<li>Spielautomaten und neue Geschäfte: 13 Klänge.</li>
+<li>Kirchen, Messe, Feste und Hochzeiten: 22 Klänge.</li>
+<li>Stadion, Theater, Konzerte, Universität und Bibliothek: 34 Klänge.</li>
+<li>Bergwerk, Feld und Fähre: 26 Klänge.</li>
+<li>Museen und Friedhof: 15 Klänge.</li>
+<li>Prozess und Gefängnis: 11 Klänge.</li>
+<li>Die Werkstatt des Mechanikers: 32 Klänge.</li>
+<li>Dein Aussehen, Fernseher, Konsole und Handy: 23 Klänge.</li>
+<li>Die Cheats: 9 Klänge.</li>
+<li>Familie und Kinder: 26 Klänge.</li>
+<li>Innere Stimmen, Stress, Vorlieben und Testament: 16 Klänge.</li>
+<li>Coups, Berufe und Aufträge: 22 Klänge.</li>
+<li>Umgebung und Wetter: 45 Klänge.</li>
+<li>Beziehungen, nur mit Inhalten für Erwachsene: 12 Klänge.</li>
+<li>Substanzen und Handel, nur mit Inhalten für Erwachsene: 20 Klänge.</li>
+</ol>
+<h3>Orientierung und GPS</h3>
+<p>38 Klänge. Sie sind die Grundlage der Barrierefreiheit des Spiels. Änderst du sie, sollten sie kurz, klar und leicht im Raum zu orten bleiben. Die Ortungsklänge laufen in Schleife von der Position eines Gegenstands oder einer Mission.</p>
+<ul>
+<li><code>sonar</code>: Abstandswarner. Beim Fahren ist ein Fahrzeug vor dir: Es piept schneller und höher, je näher es ist. Es ist auch das Kalt- oder Heiß-Piepen bei der Schatzsuche. Dauert 0,05 Sekunden.</li>
+<li><code>tono_pared</code>: Abtastung, Wand. Die Richtungsabtastung hat eine Wand gefunden. Je näher sie ist, desto höher der Ton. Dauert 0,15 Sekunden.</li>
+<li><code>tono_libre</code>: Abtastung, Weg frei. Die Richtungsabtastung findet in dieser Richtung keine Wand. Dauert 0,08 Sekunden.</li>
+<li><code>semaforo_pio</code>: Ampel, langsames Zwitschern. Die Autos auf der Avenue stehen: Du kannst die Avenue überqueren, nach Osten oder Westen. Dauert 0,09 Sekunden.</li>
+<li><code>semaforo_tic</code>: Ampel, schnelles Ticken. Die Autos auf der Straße stehen: Du kannst die Straße überqueren, nach Norden oder Süden. Dauert 0,03 Sekunden.</li>
+<li><code>llegada</code>: Ankunft. Du hast dein Ziel erreicht oder einen Schritt einer Mission abgeschlossen. Dauert 0,82 Sekunden.</li>
+<li><code>bordillo</code>: Bordstein. Beim freien Fahren kommst du auf der Seite, auf der es klingt, von der Straße ab. Dauert 0,12 Sekunden.</li>
+<li><code>tono_cuenta_giro</code>: Countdown zum Abbiegen. Drei klare Piepser, der letzte höher, auf der Seite der Abbiegung: Beim freien Fahren bieg nach dem letzten rechts ab. Dauert 0,10 Sekunden.</li>
+<li><code>cursor_mapa</code>: Cursor der Kartenerkundung. Der Cursor der Kartenerkundung ist zur nächsten Kreuzung gegangen. Er ertönt auch, wenn du in einem Lokal ein Schild liest. Dauert 0,04 Sekunden.</li>
+<li><code>tono_borde_via</code>: Das Gleis, der Bahnsteig oder die Straßenbahn. Das „Ping“ einer angeschlagenen Stahlschiene, zweimal: Vor dir ist das Bahngleis, die Bahnsteigkante oder eine entgegenkommende Straßenbahn. Dauert 0,70 Sekunden.</li>
+<li><code>gps_recalcula</code>: Das GPS berechnet neu. Drei kurze, aufsteigende Piepser und ein sanfter Akkord: Das GPS berechnet die Route von deinem Standort neu, zum Beispiel nach der Landung von einem Rampensprung, und führt dich weiter. Dauert 0,90 Sekunden.</li>
+<li><code>marcador_radar</code>: Deine Markierung. Ein doppeltes Klopfen auf Holz: Das Radar oder die Kartenerkundung sagt dir eine deiner persönlichen Markierungen an, und es klingt von dort, wo sie ist. Auch wenn dir jemand eine schickt. Dauert 0,45 Sekunden.</li>
+<li><code>tono_carril</code>: Der Rand der Spur. Ein kurzes Rattern der Rüttelstreifen: Beim freien Fahren kommst du aus der Mitte deiner Spur, zu der Seite, von der es klingt, öfter, je weiter du abkommst. Dauert 0,09 Sekunden.</li>
+<li><code>tono_borde_agua</code>: Die Uferkante. Eine brechende Welle und zwei fallende Töne: Vor dir ist die Kante des Kais oder das Ufer und dahinter Wasser. Es klingt von der Kante. Dauert 0,90 Sekunden.</li>
+<li><code>tono_cuatro_lados</code>: Die vier Seiten. Ein voller Marimbaschlag: Mit Umschalt K klingt er von jeder Seite, während angesagt wird, was dort ist. Dauert 0,32 Sekunden.</li>
+<li><code>tono_frenada</code>: Du musst bremsen. Ein sanfter, ansteigender Piepser, der sich wiederholt: Beim freien Fahren bremse für die Kurve oder die rote Ampel voraus. Je höher und schneller, desto stärker. Dauert 0,08 Sekunden.</li>
+<li><code>tono_tramo_nuevo</code>: Eine neue Straße. Ein winziges, helles „Ping“: Du hast gerade ein Stück Straße betreten, das du noch nicht gegangen warst. Nur wenn die Erkundung auf sanfte Meldung steht. Dauert 0,09 Sekunden.</li>
+<li><code>loc_botin_arma</code>: Eine Waffe am Boden. Ein schwerer, dumpfer Schlag auf Metall, ab und zu: Am Boden liegt eine Waffe, und es klingt von dort, wo sie liegt. Läuft in einer Schleife. Dauert 2,00 Sekunden.</li>
+<li><code>loc_objeto</code>: Gegenstand zum Aufheben. Es klingt von einem Gegenstand, der am Boden liegt. Stell dich darauf und heb ihn auf. Läuft in einer Schleife. Dauert 1,20 Sekunden.</li>
+<li><code>loc_botin_dinero</code>: Geld auf dem Boden. Ab und zu klimpernde Münzen: Am Boden liegt Geld oder etwas Wertvolles, und es klingt von dort, wo es ist. Läuft in einer Schleife. Dauert 1,80 Sekunden.</li>
+<li><code>semaforo_verde</code>: Grüne Ampel, am Steuer. Du fährst, und die Ampel an der nächsten Kreuzung ist grün oder gerade grün geworden: zwei hohe, aufsteigende Töne. Dauert 0,41 Sekunden.</li>
+<li><code>loc_lugar</code>: Interessanter Punkt. Es klingt von einem interessanten Punkt, der kein eigenes Geräusch hat. Läuft in einer Schleife. Dauert 2,00 Sekunden.</li>
+<li><code>tono_auriculares</code>: Kopfhörertest. Drei scharfe, helle Klopfer: Sie klingen beim Kopfhörertest des Einrichtungsassistenten links, rechts, vorne oder hinten. Dauert 0,62 Sekunden.</li>
+<li><code>cruce</code>: Kreuzung. Du gehst in eine Kreuzung oder näherst dich ihr beim Fahren. Dauert 0,39 Sekunden.</li>
+<li><code>loc_mision</code>: Mission verfügbar. Es klingt von einem Ort, an dem eine Mission auf dich wartet. Läuft in einer Schleife. Dauert 1,50 Sekunden.</li>
+<li><code>loc_vehiculo</code>: Missionsfahrzeug. Es klingt von dem Fahrzeug, das die Mission verlangt, und vom Fahrzeug deines Fahrers, während er auf dich wartet. Läuft in einer Schleife. Dauert 1,80 Sekunden.</li>
+<li><code>loc_botin_municion</code>: Munition am Boden. Drei klimpernde Messinghülsen, ab und zu: Am Boden liegt Munition, und es klingt von dort, wo sie liegt. Läuft in einer Schleife. Dauert 1,70 Sekunden.</li>
+<li><code>radar</code>: Radar. Es klingt von der Position dessen, was das Radar gerade angesagt hat. Dauert 0,06 Sekunden.</li>
+<li><code>semaforo_rojo</code>: Rote Ampel, am Steuer. Du fährst, und die Ampel an der nächsten Kreuzung ist rot oder gerade rot geworden: zwei tiefe, absteigende Töne. Dauert 0,52 Sekunden.</li>
+<li><code>loc_casete</code>: Sammlerstück. Es klingt von einer der in der Stadt versteckten Kassetten oder von einem anderen Sammlerstück. Läuft in einer Schleife. Dauert 1,60 Sekunden.</li>
+<li><code>baliza_companero</code>: Signal deiner Begleitung. Ein aufsteigender Zweiklangpfiff, als würde dich jemand rufen: Bei mehreren Signalen klingt er von deiner Begleitung, deinen Leuten oder einem Online-Freund. Dauert 0,45 Sekunden.</li>
+<li><code>baliza_marcador</code>: Signal deiner Markierung. Eine gezupfte Saite, hoch mit leichtem Vibrato: Bei mehreren Signalen klingt es von der Markierung, die du als Signal gewählt hast. Dauert 0,30 Sekunden.</li>
+<li><code>baliza_casa</code>: Signal deiner Wohnung. Zwei warme, absteigende Töne, wie eine Türklingel: Bei mehreren Signalen ertönt es von deiner Wohnung in dieser Ortschaft. Dauert 0,60 Sekunden.</li>
+<li><code>baliza_frente</code>: Signal des GPS, geradeaus. Ein reiner, klarer, hoher Ton gleich nach dem Signal: Der Punkt, zu dem es dich führt, liegt vor dir. Geh geradeaus weiter. Dauert 0,22 Sekunden.</li>
+<li><code>baliza</code>: Signal des GPS. Es klingt in der Richtung des nächsten Punkts der Route. Je näher du bist, desto schneller wiederholt es sich. Dauert 0,35 Sekunden.</li>
+<li><code>baliza_destino</code>: Signal des Ziels. Das GPS-Signal wechselt zu diesem Geräusch, wenn der nächste Punkt schon dein Ziel ist. Es ist auch der Ton, der Norden anzeigt. Dauert 0,53 Sekunden.</li>
+<li><code>info_tactica</code>: Taktische Information. Du fragst mit Umschalt T die taktische Information ab: das Klicken eines Funkgeräts und zwei kurze, aufsteigende Piepser. Dann die Ampel und die Polizei. Dauert 0,36 Sekunden.</li>
+<li><code>explorado_barrio</code>: Viertel ganz erkundet. Ein aufsteigendes Arpeggio aus Glöckchen: Du bist jede Straße eines Viertels abgelaufen. Dauert 1,60 Sekunden.</li>
+</ul>
+<h3>Geräusche der Orte</h3>
+<p>40 Klänge. Jede Art von Ort spielt ihren Klang in Schleife, damit du sie im Vorbeigehen erkennst. Sie müssen sich voneinander unterscheiden und dürfen nicht ermüden: Denk daran, dass man sie oft hört.</p>
+<ul>
+<li><code>lugar_academia</code>: Akademie oder Fahrschule. Du bist neben einer Akademie oder Fahrschule: die Klingel zum Unterricht. Läuft in einer Schleife. Dauert 3,50 Sekunden.</li>
+<li><code>lugar_boya</code>: Anlegestelle, Boje oder Angelplatz. Du bist neben einer Anlegestelle, einer Boje, einem Angelplatz oder einem Schatz im Meer: eine Glockenboje in den Wellen. Läuft in einer Schleife. Dauert 3,50 Sekunden.</li>
+<li><code>lugar_empleo</code>: Arbeitsamt. Du bist neben dem Arbeitsamt: Tastaturen und der Aufruf der Wartenummer. Läuft in einer Schleife. Dauert 3,00 Sekunden.</li>
+<li><code>lugar_salida</code>: Ausfahrt über die Straße. Du bist neben einer Ausfahrt aus der Stadt: schnell vorbeifahrende Autos. Hier geht es in eine andere Ortschaft. Läuft in einer Schleife. Dauert 3,00 Sekunden.</li>
+<li><code>lugar_tren</code>: Bahnhof. Du bist neben dem Bahnhof: das Schnaufen einer Lokomotive. Läuft in einer Schleife. Dauert 2,40 Sekunden.</li>
+<li><code>lugar_banco</code>: Bank oder Pfandhaus. Du bist neben einer Bank oder einem Pfandhaus: die Piepser eines Geldautomaten. Läuft in einer Schleife. Dauert 2,40 Sekunden.</li>
+<li><code>lugar_bar</code>: Bar, Taverne oder Diskothek. Du bist neben einer Bar, einer Taverne, einer Diskothek oder einem Geschäft: dumpfe Bässe durch die Wand. Läuft in einer Schleife. Dauert 2,00 Sekunden.</li>
+<li><code>lugar_fuente</code>: Brunnen. Du bist neben einem Brunnen: fallendes Wasser. Läuft in einer Schleife. Dauert 2,94 Sekunden.</li>
+<li><code>lugar_estacion</code>: Busbahnhof. Du bist neben dem Busbahnhof: Druckluftbremsen und Lautsprecherdurchsagen. Läuft in einer Schleife. Dauert 4,00 Sekunden.</li>
+<li><code>lugar_casino</code>: Casino oder Jahrmarkt. Du bist neben einem Casino oder Jahrmarkt: die kleine Melodie der Spielautomaten. Läuft in einer Schleife. Dauert 2,40 Sekunden.</li>
+<li><code>puerta_entrar</code>: Ein Lokal betreten. Du betrittst ein Lokal: die Tür und ihr Glöckchen. Solange du drinnen bist, läuft das Geräusch des Ortes im Hintergrund. Dauert 1,10 Sekunden.</li>
+<li><code>puerta_salir</code>: Ein Lokal verlassen. Du verlässt ein Lokal: das Glöckchen und die zufallende Tür. Dauert 0,70 Sekunden.</li>
+<li><code>lugar_obra</code>: Eine Baustelle. Die drehende Mischmaschine, Hämmern, ab und zu ein Winkelschleifer und die Kolonne im Gespräch: eine Baustelle bei der Arbeit, deine oder eine fremde. Läuft in einer Schleife. Dauert 5,88 Sekunden.</li>
+<li><code>lugar_gimnasio</code>: Fitnessstudio. Du bist neben einem Fitnessstudio: klirrende Gewichte. Läuft in einer Schleife. Dauert 3,00 Sekunden.</li>
+<li><code>lugar_aeropuerto</code>: Flughafen. Du bist neben dem Flughafen: die Lautsprecherdurchsage, drei fallende Töne. Läuft in einer Schleife. Dauert 3,00 Sekunden.</li>
+<li><code>lugar_rio</code>: Fluss. Du bist neben einem Fluss: Wasser, das über Steine läuft. Läuft in einer Schleife. Dauert 3,80 Sekunden.</li>
+<li><code>lugar_prision</code>: Gefängnis. Du bist neben dem Gefängnis: ein zuschlagendes Gittertor und eine ferne Sirene. Läuft in einer Schleife. Dauert 4,00 Sekunden.</li>
+<li><code>lugar_nc_gramofono</code>: Grammophon, in New Calder. Du bist neben einem Grammophon in New Calder, 1929: ein Foxtrott mit Klarinette und Klavier aus dem Trichter, mit dem Knistern der Schellackplatte. Läuft in einer Schleife. Dauert 8,00 Sekunden.</li>
+<li><code>lugar_casa</code>: Haus. Du bist neben einer Wohnung oder einem Hotel, deiner oder einer, die du kaufen kannst: ein Windspiel. Läuft in einer Schleife. Dauert 4,00 Sekunden.</li>
+<li><code>lugar_helipuerto</code>: Hubschrauberlandeplatz. Du bist neben einem Hubschrauberlandeplatz: drehende Rotorblätter und ein Piepser des Towers. Läuft in einer Schleife. Dauert 3,00 Sekunden.</li>
+<li><code>lugar_cine</code>: Kino. Du bist neben einem Kino: das Rattern eines Projektors. Läuft in einer Schleife. Dauert 1,92 Sekunden.</li>
+<li><code>lugar_iglesia</code>: Kirche. Du bist neben einer Kirche: eine Glocke. Läuft in einer Schleife. Dauert 3,50 Sekunden.</li>
+<li><code>lugar_hospital</code>: Krankenhaus oder Apotheke. Du bist neben einem Krankenhaus oder einer Apotheke: der Piepton eines Monitors. Läuft in einer Schleife. Dauert 1,00 Sekunden.</li>
+<li><code>lugar_tienda</code>: Laden. Du bist neben einem Laden: der Türsummer. Läuft in einer Schleife. Dauert 3,20 Sekunden.</li>
+<li><code>lugar_proveedor</code>: Lieferant, Inhalte für Erwachsene. Du bist neben einem Lieferanten, wo Ware ge- und verkauft wird: zwei Zischer und ein Metallrollladen. Läuft in einer Schleife. Dauert 3,50 Sekunden.</li>
+<li><code>lugar_mina</code>: Mine. Du bist neben einem Bergwerk: Spitzhacken gegen Fels. Läuft in einer Schleife. Dauert 3,00 Sekunden.</li>
+<li><code>lugar_club</code>: Nachtclub, Inhalte für Erwachsene. Du bist neben einem Nachtclub: gedämpfte Musik und anstoßende Gläser. Läuft in einer Schleife. Dauert 1,96 Sekunden.</li>
+<li><code>lugar_contacto</code>: Ort mit einem Kontakt. Du bist neben einem Ort, an dem jemand mit einem Job auf dich wartet. Läuft in einer Schleife. Dauert 1,50 Sekunden.</li>
+<li><code>lugar_generico</code>: Ort ohne eigenes Geräusch. Du bist neben einem Ort, dessen Art kein eigenes Geräusch hat. Läuft in einer Schleife. Dauert 2,00 Sekunden.</li>
+<li><code>lugar_comida</code>: Restaurant, Pizzeria oder Strandbar. Du bist neben einem Ort, an dem gegessen wird: etwas brutzelt. Läuft in einer Schleife. Dauert 1,94 Sekunden.</li>
+<li><code>lugar_rv_presa</code>: Staumauer Peñanegra, in Rocaviva. Du bist an der Staumauer von Rocaviva: das breite Tosen des Wassers, das über den Überlauf stürzt, mit tiefem Grollen. Läuft in einer Schleife. Dauert 3,80 Sekunden.</li>
+<li><code>lugar_embarcadero</code>: Steg oder Bootshändler. Du bist neben einem Steg: Wasser an den Anlegern und knarrende Festmacher. Läuft in einer Schleife. Dauert 3,80 Sekunden.</li>
+<li><code>lugar_tranvia</code>: Straßenbahnhaltestelle. Du bist neben einer Straßenbahnhaltestelle: zwei Glockenschläge. Läuft in einer Schleife. Dauert 2,40 Sekunden.</li>
+<li><code>lugar_ong</code>: Suppenküche. Du bist neben einer Suppenküche oder Hilfsstelle: Teller und Besteck. Läuft in einer Schleife. Dauert 3,00 Sekunden.</li>
+<li><code>lugar_taxi</code>: Taxistand oder Rennstart. Du bist neben einem Taxistand oder dem Ziel eines Rennens: zwei kurze Huper. Läuft in einer Schleife. Dauert 2,50 Sekunden.</li>
+<li><code>lugar_protectora</code>: Tierheim. Du bist neben dem Tierheim, wo du einen Hund adoptieren kannst: Bellen. Läuft in einer Schleife. Dauert 4,00 Sekunden.</li>
+<li><code>lugar_comisaria</code>: Wache. Du bist neben einer Wache: ein Polizeifunk. Läuft in einer Schleife. Dauert 3,00 Sekunden.</li>
+<li><code>lugar_armeria</code>: Waffengeschäft. Du bist neben einem Waffengeschäft: eine Waffe, die durchgeladen wird. Läuft in einer Schleife. Dauert 2,60 Sekunden.</li>
+<li><code>lugar_taller</code>: Werkstatt, Schrottplatz oder Autohaus. Du bist neben einer Werkstatt, einem Schrottplatz oder einem Autohaus: ein Druckluftschrauber. Läuft in einer Schleife. Dauert 3,00 Sekunden.</li>
+<li><code>lugar_periodico</code>: Zeitung oder Buchhandlung. Du bist neben einer Zeitung oder Buchhandlung: das Klappern von Schreibmaschinen. Läuft in einer Schleife. Dauert 2,00 Sekunden.</li>
+</ul>
+<h3>Zu Fuß bewegen und schwimmen</h3>
+<p>27 Klänge. Für jeden Untergrund gibt es zwei Schrittvarianten, linker und rechter Fuß im Wechsel. Sie müssen kürzer als eine Viertelsekunde sein.</p>
+<ul>
+<li><code>choque_pared</code>: Aufprall gegen eine Wand. Du wolltest gegen eine Wand laufen. Dauert 0,12 Sekunden.</li>
+<li><code>levantarse</code>: Aufstehen. Du stehst aus der Hocke auf. Dauert 0,25 Sekunden.</li>
+<li><code>pie_arrastra</code>: Der schleifende Fuß. Eine Sohle, die bei jedem zweiten Schritt über den Boden schleift: Du humpelst mit einem gebrochenen Bein. Dauert 0,35 Sekunden.</li>
+<li><code>agacharse</code>: Ducken. Du duckst dich: Du machst weniger Lärm und bist schwerer zu sehen. Dauert 0,25 Sekunden.</li>
+<li><code>salpicadura</code>: Ein Platschen. Jemand oder etwas fällt ins Wasser: du, ein Fahrzeug oder das, was du ins Meer wirfst. Dauert 0,90 Sekunden.</li>
+<li><code>aviso_coche</code>: Ein stehendes Auto voraus. Zwei sanfte Klopfer auf hohles Blech: Du gehst auf ein stehendes Fahrzeug zu, oder die Abtastung findet es vor der Wand. Es klingt vom Auto her. Dauert 0,30 Sekunden.</li>
+<li><code>golpe_chapa</code>: Gegen das Blech eines Autos. Ein hohler, vibrierender Schlag: Du bist gegen ein stehendes Fahrzeug gelaufen und kommst nicht durch. Geh darum herum. Dauert 0,55 Sekunden.</li>
+<li><code>suela_dura</code>: Harte Sohle. Das begleitet deine Schritte, wenn du Anzugschuhe, Halbschuhe, Absätze, Stiefeletten oder Clogs trägst: ein scharfes Klacken der Absätze. Dauert 0,03 Sekunden.</li>
+<li><code>paso_acera0</code>: Schritte auf dem Gehweg, linker Fuß. Du gehst auf dem Gehweg. Dauert 0,09 Sekunden.</li>
+<li><code>paso_acera1</code>: Schritte auf dem Gehweg, rechter Fuß. Du gehst auf dem Gehweg. Deine beiden Füße klingen ein wenig verschieden. Dauert 0,09 Sekunden.</li>
+<li><code>paso_muelle0</code>: Schritte auf dem Steg, linker Fuß. Du gehst über die Planken eines Stegs. Dauert 0,14 Sekunden.</li>
+<li><code>paso_muelle1</code>: Schritte auf dem Steg, rechter Fuß. Du gehst über die Planken eines Stegs, mit dem anderen Fuß. Dauert 0,14 Sekunden.</li>
+<li><code>paso_via0</code>: Schritte auf den Gleisen, linker Fuß. Du bist mitten auf den Straßenbahn- oder Zuggleisen: ein metallisches Klirren der Schiene, mit Schotter darunter. Dauert 0,20 Sekunden.</li>
+<li><code>paso_via1</code>: Schritte auf den Gleisen, rechter Fuß. Du bist noch auf den Straßenbahn- oder Zuggleisen: Geh runter. Dauert 0,20 Sekunden.</li>
+<li><code>paso_calzada0</code>: Schritte auf der Fahrbahn, linker Fuß. Du gehst auf dem Asphalt: Pass auf die Autos auf. Dauert 0,10 Sekunden.</li>
+<li><code>paso_calzada1</code>: Schritte auf der Fahrbahn, rechter Fuß. Du gehst auf dem Asphalt, wo die Autos fahren. Dauert 0,10 Sekunden.</li>
+<li><code>paso_plaza0</code>: Schritte auf einem Platz, linker Fuß. Du gehst über die Steinplatten eines Platzes. Dauert 0,08 Sekunden.</li>
+<li><code>paso_plaza1</code>: Schritte auf einem Platz, rechter Fuß. Du gehst über die Pflastersteine eines Platzes, mit dem anderen Fuß. Dauert 0,08 Sekunden.</li>
+<li><code>paso_hierba0</code>: Schritte im Gras, linker Fuß. Du gehst im Gras eines Parks oder auf dem Land. Dauert 0,16 Sekunden.</li>
+<li><code>paso_hierba1</code>: Schritte im Gras, rechter Fuß. Du gehst im Gras, mit dem anderen Fuß. Dauert 0,16 Sekunden.</li>
+<li><code>paso_arena0</code>: Schritte im Sand, linker Fuß. Du gehst durch den Sand am Strand. Dauert 0,20 Sekunden.</li>
+<li><code>paso_arena1</code>: Schritte im Sand, rechter Fuß. Du gehst im Sand, mit dem anderen Fuß. Dauert 0,20 Sekunden.</li>
+<li><code>respiracion_agitada</code>: Schwerer Atem. Schnelles Keuchen deiner Figur: Du bist vom vielen Rennen außer Atem. Je lauter, desto erschöpfter; wenn du es nicht mehr hörst, kannst du wieder rennen. Dauert 1,50 Sekunden.</li>
+<li><code>brazada</code>: Schwimmzug. Es klingt bei jedem Schwimmzug. Dauert 0,45 Sekunden.</li>
+<li><code>suela_bota</code>: Stiefelsohle. Das begleitet deine Schritte, wenn du Stiefel trägst: ein tiefer, schwerer Tritt. Dauert 0,07 Sekunden.</li>
+<li><code>bajo_agua</code>: Unter Wasser. Du tauchst: ein dumpfes Rauschen mit Blasen. Läuft in einer Schleife. Dauert 3,00 Sekunden.</li>
+<li><code>suela_blanda</code>: Weiche Sohle. Das begleitet deine Schritte, wenn du Turnschuhe, Sandalen oder Flipflops trägst: ein weiches Gummischleifen. Dauert 0,09 Sekunden.</li>
+</ul>
+<h3>Fahrzeuge und Fahren</h3>
+<p>43 Klänge. Motoren laufen in Schleife, und das Spiel hebt ihre Tonhöhe mit der Geschwindigkeit. Nimm den Motor im Leerlauf mit konstanter Drehzahl auf.</p>
+<ul>
+<li><code>claxon</code>: Autohupe. Du hupst, oder jemand anderes hupt dich an. Dein Fahrer hupt bei der Ankunft zweimal, ebenso dein Mechaniker, wenn er ein Fahrzeug bringt. Dauert 0,45 Sekunden.</li>
+<li><code>motor_coche</code>: Automotor. Der Motor eines Autos. Mit dem Tempo steigt die Tonhöhe. Läuft in einer Schleife. Dauert 1,00 Sekunden.</li>
+<li><code>intermitente</code>: Blinker. Du hast angesagt, an der nächsten Kreuzung abzubiegen. Es klingt, bis du abbiegst. Läuft in einer Schleife. Dauert 0,80 Sekunden.</li>
+<li><code>arranque</code>: Den Motor starten. Du startest den Motor eines Fahrzeugs. Dauert 0,90 Sekunden.</li>
+<li><code>casco_moto</code>: Der Helm. Das Rascheln der Polsterung und das Klicken des Verschlusses: Du setzt beim Auf- oder Absteigen vom Motorrad den Helm auf oder ab. Dauert 0,80 Sekunden.</li>
+<li><code>puerta_autobus_abrir</code>: Die Bustür öffnet sich. Der Luftstoß und der Schlag der Falttüren: Die Bustüren öffnen sich an der Haltestelle. Dauert 1,50 Sekunden.</li>
+<li><code>puerta_autobus_cerrar</code>: Die Bustür schließt sich. Ein kurzer Piepser, das Zischen der Luft und der Gummischlag der zusammentreffenden Türflügel: Die Bustüren schließen sich. Dauert 1,50 Sekunden.</li>
+<li><code>freno_aire</code>: Druckluftbremse. Ein Ventilklicken und kräftig entweichende Luft: Du löst die Bremse des Sattelzugs oder hältst mit ihm an einem Haltepunkt an der Landstraße. Dauert 0,95 Sekunden.</li>
+<li><code>carga_electrica</code>: Ein Elektrofahrzeug laden. Das Klicken des Steckers, ein kurzer Piepser und das leise Summen des Stroms: Du schließt dein Elektrofahrzeug an die Ladesäule an. Dauert 1,50 Sekunden.</li>
+<li><code>motor_bici</code>: Fahrrad. Du fährst Fahrrad: das Klicken der Kette. Läuft in einer Schleife. Dauert 1,00 Sekunden.</li>
+<li><code>claxon_bici</code>: Fahrradklingel. Eine Fahrradklingel. Dauert 0,54 Sekunden.</li>
+<li><code>puerta_coche</code>: Fahrzeugtür. Du steigst in ein Fahrzeug ein oder aus. Dauert 0,18 Sekunden.</li>
+<li><code>marcha</code>: Gangwechsel. Dein Fahrzeug schaltet beim Beschleunigen oder Abbremsen: das Klacken des Schalthebels. Dauert 0,26 Sekunden.</li>
+<li><code>choque</code>: Harter Aufprall. Ein harter Schlag mit dem Fahrzeug: Es nimmt Schaden. Dauert 0,60 Sekunden.</li>
+<li><code>choque_leve</code>: Leichter Aufprall. Ein Schrammen oder leichter Stoß mit dem Fahrzeug. Dauert 0,30 Sekunden.</li>
+<li><code>claxon_camion</code>: Lkw-Hupe. Die Hupe eines Lastwagens oder Busses. Dauert 0,70 Sekunden.</li>
+<li><code>bascula_camion</code>: Lkw-Waage. Drei Schläge der Achsen auf der Stahlplattform, das unter dem Gewicht ächzende Blech und der gedruckte Zettel: Du wirst an einer Waage an der Landstraße gewogen. Dauert 3,20 Sekunden.</li>
+<li><code>claxon_helados</code>: Melodie des Eiswagens. Der Eiswagen spielt statt zu hupen seine kleine Melodie. Dauert 1,47 Sekunden.</li>
+<li><code>motor_apagar</code>: Motor abstellen. Du drehst den Schlüssel, und der Motor läuft aus, bis er steht: Du hast ihn mit Umschalt E abgestellt. Läuft in einer Schleife. Dauert 1,29 Sekunden.</li>
+<li><code>motor_nc_berlina</code>: Motor einer Limousine von 1928. Das Auto in New Calder, 1929: vier langsame, raue Zylinder, tiefer als bei einem modernen Wagen, mit dem Klappern der Stößel und der Karosserie. Mit dem Tempo steigt die Tonhöhe. Läuft in einer Schleife. Dauert 1,00 Sekunden.</li>
+<li><code>motor_chopper</code>: Motor eines Choppers. Zwei Zylinder in V-Form, die mit tiefen, ungleichen Schlägen grollen: der Chopper Bisonte. Läuft in einer Schleife. Dauert 1,00 Sekunden.</li>
+<li><code>motor_coche_electrico</code>: Motor eines Elektroautos. Ein sauberes Surren mit hohem Pfeifen und etwas Fahrgeräusch, ohne Verbrennung: ein Elektroauto. Mit dem Tempo steigt die Tonhöhe. Läuft in einer Schleife. Dauert 2,00 Sekunden.</li>
+<li><code>motor_autobus_electrico</code>: Motor eines Elektrobusses. Das Surren eines Elektromotors, tiefer und breiter, mit dem Kompressor im Hintergrund: ein Elektrobus. Mit dem Tempo steigt die Tonhöhe. Läuft in einer Schleife. Dauert 2,50 Sekunden.</li>
+<li><code>motor_electrico</code>: Motor eines Elektromotorrads. Ein sauberes Surren, das mit dem Tempo höher wird, fast lautlos: das Elektromotorrad Voltio. Läuft in einer Schleife. Dauert 1,00 Sekunden.</li>
+<li><code>motor_rv_volquete</code>: Motor eines Kippers aus dem Steinbruch. Der Kipper aus dem Steinbruch von Rocaviva: ein tiefer, schwer arbeitender Diesel mit dem Klappern der Ladewanne. Läuft in einer Schleife. Dauert 1,00 Sekunden.</li>
+<li><code>motor_camion</code>: Motor eines Lastwagens oder Busses. Der Motor eines Lastwagens oder Busses, tief und schwer. Läuft in einer Schleife. Dauert 1,00 Sekunden.</li>
+<li><code>motor_furgoneta</code>: Motor eines Lieferwagens oder Geländewagens. Der Motor eines Lieferwagens oder Geländewagens. Läuft in einer Schleife. Dauert 1,00 Sekunden.</li>
+<li><code>motor_trailer</code>: Motor eines Sattelzugs. Ein großer, tiefer Diesel, mit dem Rasseln der Einspritzdüsen und dem Pfeifen des Turbos: der Koffersattelzug. Läuft in einer Schleife. Dauert 1,00 Sekunden.</li>
+<li><code>motor_deportivo</code>: Motor eines Sportwagens. Der Motor eines Sportwagens, rauer als der eines normalen Autos. Läuft in einer Schleife. Dauert 1,00 Sekunden.</li>
+<li><code>motor_superdeportivo</code>: Motor eines Supersportwagens. Der Motor der Supersportwagen, etwa Zafiro Relámpago oder Tormenta Ónice: zwölf ruhige Zylinder, höher und runder als der eines Sportwagens. Läuft in einer Schleife. Dauert 1,00 Sekunden.</li>
+<li><code>motor_moto</code>: Motorradmotor. Der Motor eines Motorrads. Läuft in einer Schleife. Dauert 1,00 Sekunden.</li>
+<li><code>grava_ruedas</code>: Räder auf Kies. Ein tiefes Rumpeln und viele fliegende Steinchen: Du fährst auf einer Schotterpiste. Es wird lauter, je schneller du fährst. Läuft in einer Schleife. Dauert 1,52 Sekunden.</li>
+<li><code>rodadura</code>: Reifen auf Asphalt. Das Geräusch der Reifen deines Fahrzeugs. Je schneller du fährst, desto lauter. Läuft in einer Schleife. Dauert 1,44 Sekunden.</li>
+<li><code>marcha_atras</code>: Rückfahrwarner. Ein harter, wiederholter Piepser: Der Sattelzug fährt rückwärts. Dauert 0,34 Sekunden.</li>
+<li><code>radio_cambio</code>: Senderwechsel. Du wechselst den Sender im Autoradio oder schaltest es aus. Dauert 0,30 Sekunden.</li>
+<li><code>cinturon_quitar</code>: Sich abschnallen. Deine Begleitung schnallt sich vor dem Aussteigen ab: der Knopf, das Klicken und der zurückrollende Gurt. Dauert 0,85 Sekunden.</li>
+<li><code>cinturon_abrochar</code>: Sich anschnallen. Deine Begleitung steigt mit dir ins Auto und schnallt sich an: der Gurt und das Klicken des Schlosses, von ihrem Sitz her. Dauert 0,55 Sekunden.</li>
+<li><code>suspension</code>: Stoßdämpfer. Bei Tempo wechseln deine Räder von einem Belag auf den anderen, und die Federung spürt es. Es ist nicht der Bordstein: Der warnt dich, dass du die Straße verlässt. Dauert 0,34 Sekunden.</li>
+<li><code>caida_moto</code>: Sturz mit dem Motorrad. Ein dumpfer Schlag, Metall und Plastik, die über den Asphalt schaben: Du bist mit dem Motorrad verunglückt und gestürzt. Dauert 2,00 Sekunden.</li>
+<li><code>crucero_fijar</code>: Tempomat an. Ein Klick und zwei aufsteigende Piepser: Das Auto hält die eingestellte Geschwindigkeit, ohne dass du Pfeil auf gedrückt hältst. Dauert 0,50 Sekunden.</li>
+<li><code>crucero_soltar</code>: Tempomat aus. Ein Klick und zwei fallende Piepser: Die Geschwindigkeit ist wieder frei. Auch wenn du mit einem Druck eine Salve beendest. Dauert 0,50 Sekunden.</li>
+<li><code>motor_tractor</code>: Traktormotor. Der Motor eines Traktors, langsam und stampfend. Läuft in einer Schleife. Dauert 1,00 Sekunden.</li>
+<li><code>frenazo</code>: Vollbremsung. Ein Fahrzeug bremst scharf oder schlittert. Dauert 0,90 Sekunden.</li>
+</ul>
+<h3>Pannen, Werkstatt, Benzin und Fahrzeugdiebstahl</h3>
+<p>16 Klänge. Was mit einem Fahrzeug passiert, wenn du es nicht einfach nur fährst.</p>
+<ul>
+<li><code>ventanilla</code>: Aus dem Fenster sehen. Du schaust mit Umschalt I in ein geparktes Auto: zwei Klopfer mit den Knöcheln an die Scheibe und aufgelegte Hände. Auch der Beamte bei einer Polizeikontrolle, der an die Scheibe klopft. Dauert 0,70 Sekunden.</li>
+<li><code>alarma</code>: Autoalarm. Die Alarmanlage eines Fahrzeugs oder Lokals ist losgegangen. Läuft in einer Schleife. Dauert 1,00 Sekunden.</li>
+<li><code>pintura</code>: Das Fahrzeug lackieren. Dein Fahrzeug wird in einer Werkstatt lackiert: Die Polizei erkennt es nicht mehr wieder. Dauert 1,20 Sekunden.</li>
+<li><code>coche_calado</code>: Der Wagen säuft im Wasser ab. Der Motor hustet immer langsamer und bleibt mit einem Platschen stehen: Bei der Sturzflut ist Wasser in dein Auto gelaufen. Starte es neu. Dauert 1,60 Sekunden.</li>
+<li><code>ventanilla_baja</code>: Die Fenster herunterlassen. Mit Umschalt P am Steuer: der Fensterheber und die Scheibe, die ganz hinunterfährt. Dauert 1,85 Sekunden.</li>
+<li><code>ventanilla_sube</code>: Die Fenster hochfahren. Mit Umschalt P am Steuer: der Fensterheber, der sich etwas mehr anstrengt, die Scheibe fährt hoch und das Gummi dichtet ab. Dauert 1,85 Sekunden.</li>
+<li><code>cadenas_grua</code>: Die Ketten des Abschleppwagens. Klirrende Kettenglieder und ein einrastender Haken: Du hängst mit deinem Abschleppwagen ein Auto an oder ab. Dauert 1,30 Sekunden.</li>
+<li><code>ganzua</code>: Dietrich. Du knackst das Schloss eines Fahrzeugs. Läuft in einer Schleife. Dauert 1,00 Sekunden.</li>
+<li><code>fuego</code>: Feuer. Ein Fahrzeug oder Gebäude brennt. Ist es ein Fahrzeug, explodiert es gleich: Weg hier. Läuft in einer Schleife. Dauert 1,94 Sekunden.</li>
+<li><code>motor_seco</code>: Kein Treibstoff. Der Motor hustet und geht aus: Dir ist der Sprit ausgegangen. Läuft in einer Schleife. Dauert 0,69 Sekunden.</li>
+<li><code>averia</code>: Motorschaden. Fehlzündungen, die stottern und ersticken: Der Motor deines Fahrzeugs ist kaputt. Bring es in eine Werkstatt. Dauert 1,50 Sekunden.</li>
+<li><code>pinchazo</code>: Platter Reifen. Ein Reifen platzt, und die Luft entweicht: Das Fahrzeug zieht zur Seite. Dauert 1,30 Sekunden.</li>
+<li><code>reparar</code>: Reparatur in der Werkstatt. Dein Fahrzeug wird in einer Werkstatt repariert. Dauert 0,75 Sekunden.</li>
+<li><code>repostar</code>: Tanken. Die Zapfsäule füllt den Tank. Dauert 1,60 Sekunden.</li>
+<li><code>reserva</code>: Wenig Sprit. Warnung, dass dem Fahrzeug der Sprit ausgeht: Such eine Tankstelle. Dauert 0,62 Sekunden.</li>
+<li><code>cristal</code>: Zerbrochenes Glas. Glas zerbricht: eine Autoscheibe oder ein Schaufenster. Dauert 0,70 Sekunden.</li>
+</ul>
+<h3>Boote, Hubschrauber, Zug, Straßenbahn und Flugzeug</h3>
+<p>25 Klänge. Zug, Straßenbahn und Flugzeugkabine laufen in Schleife, genau wie die Motoren.</p>
+<ul>
+<li><code>tono_alineacion</code>: Ausrichtungston. Beim Fliegen ohne Autopilot zwei Klicks auf der Seite, zu der du lenken musst. In der Mitte und höher bist du gut ausgerichtet. Dauert 0,11 Sekunden.</li>
+<li><code>paso_nivel</code>: Bahnübergang. Als Lokführer die Glocken des nächsten Bahnübergangs: Je näher er ist, desto lauter klingen sie. Hup, bevor du ihn überquerst. Läuft in einer Schleife. Dauert 1,20 Sekunden.</li>
+<li><code>motor_barco</code>: Bootsmotor. Der Motor eines großen Bootes: eines Fischerboots, Segelboots oder einer Jacht. Läuft in einer Schleife. Dauert 1,00 Sekunden.</li>
+<li><code>freno_tren</code>: Bremsen des Zuges. Als Zug- oder Straßenbahnfahrer das Kreischen der Bremsklötze und das Zischen der Luft beim Bremsen: je stärker du bremst, desto lauter. Läuft in einer Schleife. Dauert 1,50 Sekunden.</li>
+<li><code>alarma_cabina</code>: Cockpitalarm. Beim Fliegen vier dringende Piepser: kaum noch Treibstoff, ein Hindernis oder Verkehr voraus oder der Motor ist stehen geblieben. Als Zug- oder Straßenbahnfahrer bist du über dem Tempolimit. Dauert 0,62 Sekunden.</li>
+<li><code>motor_locomotora</code>: Diesellok. Du fährst einen Güterzug: der große Motor der Lokomotive, stampfend. Mit dem Tempo steigt die Tonhöhe. Läuft in einer Schleife. Dauert 2,00 Sekunden.</li>
+<li><code>tono_altitud</code>: Höhenton. Beim Fliegen ein Ton bei jeder Änderung deiner Höhe: je höher der Ton, desto höher fliegst du. Dauert 0,13 Sekunden.</li>
+<li><code>motor_helicoptero</code>: Hubschrauber. Die Rotorblätter eines Hubschraubers, in dem du sitzt. Läuft in einer Schleife. Dauert 1,00 Sekunden.</li>
+<li><code>motor_avioneta</code>: Kleinflugzeug. Das Brummen eines Propellers eines Kleinflugzeugs. Läuft in einer Schleife. Dauert 1,00 Sekunden.</li>
+<li><code>aterrizaje</code>: Landung. Das Flugzeug setzt auf: ein Schlag, das Quietschen der Räder und das ausklingende Rollen. Dauert 1,25 Sekunden.</li>
+<li><code>motor_lancha</code>: Motor eines Schnellboots. Der Motor eines Schnellboots oder eines anderen schnellen Wasserfahrzeugs. Läuft in einer Schleife. Dauert 1,00 Sekunden.</li>
+<li><code>avion</code>: Passagierflugzeug. Du bist auf einer Flugreise: das Rauschen der Kabine im Flug. Läuft in einer Schleife. Dauert 3,00 Sekunden.</li>
+<li><code>nc_sirena_vapor</code>: Pfeife des Passagierdampfers. Zwei lange, sehr tiefe Töne, die durch den Hafen hallen: 1929 läuft ein Passagierdampfer in New Calder ein. Dauert 7,80 Sekunden.</li>
+<li><code>silbato_anden</code>: Pfiff des Fahrdienstleiters. Als Lokführer: Der Fahrdienstleiter pfeift vom Bahnsteig: Die Abfahrt ist freigegeben. Dauert 1,30 Sekunden.</li>
+<li><code>tren_silbato</code>: Pfiff des Zuges. Der Zug verlässt den Bahnhof oder hupt, damit du das Gleis räumst. Als Lokführer ist es deine Hupe. Dauert 1,60 Sekunden.</li>
+<li><code>sirena_barco</code>: Schiffshorn. Ein Schiff läuft aus. Auf See zeigt es auch den Einbruch der Nacht an. Dauert 1,80 Sekunden.</li>
+<li><code>aviso_senal</code>: Signalwarnung. Als Zug- oder Straßenbahnfahrer zwei Töne beim Ansagen eines Signals: hoch bei Grün, mittel bei Gelb und tief bei Rot oder defekt. Dauert 0,34 Sekunden.</li>
+<li><code>avion_despegue</code>: Start des Flugzeugs. Das Flugzeug beschleunigt auf der Piste und hebt ab. Dauert 4,00 Sekunden.</li>
+<li><code>tranvia</code>: Straßenbahn. Du bist in einer Straßenbahn: ein elektrisches Surren über Schienen. Läuft in einer Schleife. Dauert 2,00 Sekunden.</li>
+<li><code>tranvia_campana</code>: Straßenbahnklingel. Die Straßenbahn fährt an: zwei Glockenschläge. Als Straßenbahnfahrer ist es deine Klingel. Dauert 0,90 Sekunden.</li>
+<li><code>turbulencia</code>: Turbulenzen. Das Flugzeug wackelt: Es gibt Turbulenzen, oder du fliegst durch ein Gewitter. Dauert 1,30 Sekunden.</li>
+<li><code>puertas_abrir</code>: Türen, die sich öffnen. Als Zug- oder Straßenbahnfahrer öffnest du am Bahnsteig die Türen: zwei aufsteigende Töne und das Zischen der Luft. Dauert 1,40 Sekunden.</li>
+<li><code>puertas_cerrar</code>: Türen, die sich schließen. Als Zug- oder Straßenbahnfahrer schließt du die Türen: vier Warnpiepser, die Luft und der Schlag der Türen. Dauert 2,20 Sekunden.</li>
+<li><code>tren</code>: Zug. Du bist auf einer Zugreise: der rollende Waggon mit dem Rattern der Schienen. Läuft in einer Schleife. Dauert 2,00 Sekunden.</li>
+<li><code>megafonia_tren</code>: Zugdurchsagen. Drei aufsteigende Glockentöne vor einer Durchsage: im Zug, wenn du die nächste Station ansagst, und etwas tiefer auf dem Bahnsteig. Dauert 1,90 Sekunden.</li>
+</ul>
+<h3>Tuning, Sprünge, Fallschirm und Tauchen</h3>
+<p>27 Klänge. Was du mit den Teilen der Tuningwerkstatt hörst, auf den Rampen, beim Fallschirmspringen und beim Tauchen an den versunkenen Schiffen. Sportauspuff, freier Fall, Gleiten und Roller laufen nahtlos in Schleife: Das Ende muss an den Anfang anschließen.</p>
+<ul>
+<li><code>turbo</code>: Ablassventil des Turbos. Mit eingebautem Turbo, wenn du vom Gas gehst: das Fauchen des Ablassventils und ein fallendes Pfeifen. Dauert 0,50 Sekunden.</li>
+<li><code>ecosonda</code>: Das Echolot. Ein ausgehender Ping, sein Echo vom Grund und zwei kurze Piepser: Das Sonar deines Bootes hat Fische gefunden. Dauert 1,80 Sekunden.</li>
+<li><code>paracaidas_abrir</code>: Den Fallschirm öffnen. Du öffnest den Fallschirm: das Zischen des Stoffs und der harte Ruck, wenn er sich füllt. Dauert 1,00 Sekunden.</li>
+<li><code>helice_montar</code>: Den Propeller oder Motor einbauen. Ein anziehender Schraubenschlüssel, klirrendes Metall und ein anspringender Schiffsmotor: eine neue Verbesserung an deinem Boot. Dauert 3,00 Sekunden.</li>
+<li><code>casco_lijado</code>: Den Rumpf abschleifen. Ein Schleifer, der summt und über die Fiber schabt: Der Rumpf deines Bootes wird verstärkt. Dauert 2,60 Sekunden.</li>
+<li><code>foco_barco</code>: Der Bootsscheinwerfer. Ein schwerer Schalter und das Summen der warm werdenden Lampe: die Positionslichter deines Bootes. Dauert 1,50 Sekunden.</li>
+<li><code>bodega_cierre</code>: Der Laderaum mit Kühlanlage. Fallendes Eis und eine zuschlagende Luke: der Laderaum deines Bootes. Dauert 1,90 Sekunden.</li>
+<li><code>astillero_ambiente</code>: Die Werft. Wasser an der Slipanlage, Möwen, Hämmern und in der Ferne ein Winkelschleifer: Du bist in der Werft eines Bootshändlers. Dauert 8,80 Sekunden.</li>
+<li><code>claxon_trompeta</code>: Drucklufthupe. Die Lkw-Drucklufthupe aus der Tuning-Werkstatt: kräftig, tief und lang. Dauert 1,00 Sekunden.</li>
+<li><code>petardeo</code>: Fehlzündung im Auspuff. Der Sportauspuff knallt, wenn du vom Gas gehst: ein paar scharfe, tiefe Schläge. Dauert 0,50 Sekunden.</li>
+<li><code>viento_caida</code>: Freier Fall. Du fällst ohne geöffneten Fallschirm durch die Luft: Der Wind tost um dich. Läuft in einer Schleife. Dauert 2,00 Sekunden.</li>
+<li><code>compartimento</code>: Geheimfach. Die Klappe des Verstecks in deinem Fahrzeug schließt sich: ein Klick und ein Gleiten. Dauert 0,40 Sekunden.</li>
+<li><code>paracaidas_planeo</code>: Gleiten am Fallschirm. Du schwebst am Fallschirm hinab: Der Stoff flattert sanft im Wind. Läuft in einer Schleife. Dauert 2,00 Sekunden.</li>
+<li><code>salto_aterriza</code>: Landung nach einem Sprung. Dein Fahrzeug landet nach einem Sprung: der Schlag der Stoßdämpfer und quietschende Reifen. Dauert 0,80 Sekunden.</li>
+<li><code>medalla</code>: Medaille. Du hast bei einem Wettkampf eine Medaille gewonnen: eine kurze Fanfare, mit eigenem Ton für Gold, Silber und Bronze. Dauert 1,00 Sekunden.</li>
+<li><code>claxon_musical</code>: Melodiehupe. Die Melodiehupe aus der Tuning-Werkstatt: eine fröhliche Trompetenmelodie. Dauert 1,30 Sekunden.</li>
+<li><code>paracaidas_toma</code>: Mit dem Fallschirm landen. Du kommst mit dem Fallschirm auf dem Boden auf: ein paar schnelle Schritte und die fallende Kappe. Dauert 1,00 Sekunden.</li>
+<li><code>nitro</code>: Nitro. Die Nitroflasche öffnet sich: ein Stoß Druckgas und das anschwellende Brüllen des Motors. Dauert 2,00 Sekunden.</li>
+<li><code>detector_radar</code>: Radarwarner. Dein Warner meldet einen Blitzer: Der Doppelpiepser wiederholt sich schneller, je näher er ist. Dauert 0,20 Sekunden.</li>
+<li><code>rampa_aviso</code>: Rampenwarnung. Du näherst dich einer Sprungrampe: Das metallische Piepen wiederholt sich und wird höher, je näher du kommst. Dauert 0,15 Sekunden.</li>
+<li><code>motor_escape_deportivo</code>: Sportauspuff. Du hast einen Sportauspuff eingebaut: Sein tiefes, raues Brüllen kommt zum Motor hinzu und wird mit dem Tempo höher. Läuft in einer Schleife. Dauert 1,00 Sekunden.</li>
+<li><code>salto</code>: Sprung über eine Rampe. Dein Fahrzeug hebt von einer Rampe ab: der Schlag der Federung, der in der Luft aufheulende Motor und der Wind. Dauert 1,00 Sekunden.</li>
+<li><code>propulsor</code>: Tauchscooter. Du tauchst mit dem Scooter: das dumpfe Brummen seiner Schraube unter Wasser, mit Blasen. Läuft in einer Schleife. Dauert 1,00 Sekunden.</li>
+<li><code>pecio_sonar</code>: Tauchsonar. Unter Wasser der Ping des Sonars mit langem Echo, der dir hilft, ein gesunkenes Schiff zu finden. Dauert 1,20 Sekunden.</li>
+<li><code>puente_eco</code>: Unter einer Brücke. Du fliegst unter einer Brücke durch: Die Luft wird eng und dröhnt mit Echo. Dauert 1,00 Sekunden.</li>
+<li><code>pecio_cruje</code>: Versunkener Schiffsrumpf. Du bist neben einem versunkenen Schiff: Sein Rumpf aus Holz und Metall knarrt unter Wasser. Dauert 1,50 Sekunden.</li>
+<li><code>claxon_doble</code>: Zweitonhupe. Die Zweiklanghupe, beide Töne gleichzeitig, wie bei einem europäischen Auto, in der Tuning-Werkstatt eingebaut. Dauert 0,70 Sekunden.</li>
+</ul>
+<h3>Waffen, der Schuss jeder einzelnen</h3>
+<p>16 Klänge. Den Schuss jeder Waffe sollte man ohne Hinsehen erkennen: Achte darauf, dass sie nicht ähnlich klingen.</p>
+<ul>
+<li><code>disparo_rifle</code>: Gewehrschuss. Jemand schießt mit einem Scharfschützengewehr oder Karabiner: trocken und mit Echo. Dauert 0,80 Sekunden.</li>
+<li><code>espray</code>: Pfefferspray. Du benutzt das Pfefferspray: das Klicken des Knopfes und das Zischen des Treibgases. Dauert 0,70 Sekunden.</li>
+<li><code>disparo_silenciado</code>: Pistolenschuss mit Schalldämpfer. Ein gedämpfter Schuss: Kaum jemand in der Nähe hört ihn. Dauert 0,12 Sekunden.</li>
+<li><code>disparo_pistola</code>: Pistolenschuss. Jemand schießt mit einer Pistole. Dauert 0,35 Sekunden.</li>
+<li><code>disparo_revolver</code>: Revolverschuss. Jemand schießt mit einem Revolver: tiefer und wuchtiger als die Pistole. Dauert 0,50 Sekunden.</li>
+<li><code>disparo_semiautomatico</code>: Schuss aus dem halbautomatischen Gewehr. Jemand schießt mit einem halbautomatischen Gewehr: einzelne, laute Schüsse. Dauert 0,42 Sekunden.</li>
+<li><code>disparo_fusil</code>: Schuss aus dem Sturmgewehr. Jemand schießt mit einem Sturmgewehr. Dauert 0,30 Sekunden.</li>
+<li><code>disparo_palanca</code>: Schuss aus dem Unterhebelgewehr. Der Schuss und gleich danach der Hebel, der die nächste Patrone lädt. Dauert 1,00 Sekunden.</li>
+<li><code>disparo_subfusil</code>: Schuss aus der Maschinenpistole. Jemand schießt mit einer Maschinenpistole oder einem Maschinengewehr: schnelle Salven. Dauert 0,20 Sekunden.</li>
+<li><code>disparo_corredera</code>: Schuss aus der Pumpflinte. Ein tiefer Knall und gleich dahinter das Durchladen. Dauert 1,10 Sekunden.</li>
+<li><code>disparo_rafaga</code>: Schuss aus der Salvenpistole. Ein trockener, sehr kurzer Schuss, der sich sehr schnell wiederholt. Dauert 0,16 Sekunden.</li>
+<li><code>disparo_escopeta</code>: Schuss aus der Schrotflinte. Jemand schießt mit einer Schrotflinte: ein breiter Knall. Dauert 0,70 Sekunden.</li>
+<li><code>disparo_nc_tambor</code>: Schuss aus der Trommel-Maschinenpistole. Jemand schießt mit einer Maschinenpistole mit Trommelmagazin von 1929, in New Calder: dicker und trockener als die heutige Maschinenpistole, mit dem Klacken des Verschlusses nach jedem Schuss. Dauert 0,30 Sekunden.</li>
+<li><code>lanzagranadas</code>: Schuss des Granatwerfers. Ein hohler Schlag wie aus einem Rohr: Eine Granate wird abgeschossen. Dauert 0,60 Sekunden.</li>
+<li><code>cohete</code>: Schuss des Raketenwerfers. Eine Rakete startet: Gleich kommt die Explosion. Dauert 1,00 Sekunden.</li>
+<li><code>lanzar</code>: Wurf. Jemand wirft eine Granate oder einen Molotowcocktail oder schießt mit einer Armbrust. Dauert 0,30 Sekunden.</li>
+</ul>
+<h3>Kampf, Zielen und Verletzungen</h3>
+<p>35 Klänge. Nachladen, Einschläge, Treffer, die Zieltöne und was du hörst, wenn jemand verletzt wird.</p>
+<ul>
+<li><code>alarma_robo</code>: Alarm beim bewachten Diebstahl. Zwei Pfiffe und eine Glocke: Du hast genommen, was bewacht wurde, und die Wachen kommen auf dich zu. Häng sie ab oder schalte sie aus. Dauert 2,40 Sekunden.</li>
+<li><code>a_tiro_sale</code>: Außer Reichweite. Derselbe Ton, absteigend: Deine Waffe erreicht das Ziel nicht mehr. Dauert 0,16 Sekunden.</li>
+<li><code>hacha</code>: Axthieb. Ein Axthieb: das Zischen und der dumpfe Einschlag der Klinge. Dauert 0,42 Sekunden.</li>
+<li><code>tono_mira_blanco</code>: Das Visier ist auf dem Ziel. Ein hoher Doppelklick mit einem Ton: Beim Zielen von Hand ist das Visier auf dem Gegner. Schieß. Dauert 0,16 Sekunden.</li>
+<li><code>esquiva</code>: Du weichst aus. Ein Rascheln von Kleidung und Luft, die nach unten geht: Du hast dich rechtzeitig geduckt, und der Schlag ging über dich hinweg. Dauert 0,38 Sekunden.</li>
+<li><code>dolor</code>: Du wurdest verletzt. Du hast Schaden genommen. Dauert 0,30 Sekunden.</li>
+<li><code>hueso_roto</code>: Ein brechender Knochen. Ein trockenes, splitterndes Knacken: Das Überfahren hat dir einen Knochen gebrochen. Die Taste V sagt, welchen. Dauert 0,45 Sekunden.</li>
+<li><code>tono_golpe</code>: Ein Schlag kommt. Ein schnell ansteigendes Zischen vom Gegner her: Er schlägt dich gleich im Nahkampf. Duck dich jetzt, um auszuweichen. Dauert 0,30 Sekunden.</li>
+<li><code>salpicon</code>: Ein Strahl, der jemanden nass macht. Das Wasser aus dem Schlauch trifft jemanden und tropft: Du hast die Person nass gemacht. Dauert 0,90 Sekunden.</li>
+<li><code>bala_impacto</code>: Einschlag einer Kugel. Eine Kugel trifft eine Wand, ein Fahrzeug oder etwas anderes. Dauert 0,12 Sekunden.</li>
+<li><code>atropello_pesado</code>: Etwas Schweres überrollt dich. Ein gewaltiger dumpfer Schlag, dröhnendes Metall und Glas: Ein Lastwagen, Bus, Zug oder eine Straßenbahn hat dich überrollt. Dauert 1,40 Sekunden.</li>
+<li><code>explosion</code>: Explosion. Eine Granate, eine Rakete oder ein Fahrzeug ist explodiert. Dauert 1,80 Sekunden.</li>
+<li><code>tono_apuntado</code>: Gegner erfasst, außer Reichweite. Es klingt von dort, wo der erfasste Gegner ist: Er ist zu weit weg für deine Waffe. Dauert 0,04 Sekunden.</li>
+<li><code>tono_objetivo</code>: Gegner erfasst, in Reichweite. Es klingt von dort, wo der erfasste Gegner ist: Er ist in Reichweite deiner Waffe. Dauert 0,07 Sekunden.</li>
+<li><code>amartillar</code>: Gleich wird auf dich geschossen. Ein Gegner macht seine Waffe bereit: Eine halbe Sekunde später schießt er. Es klingt auch, wenn du die Waffe wechselst. Dauert 0,32 Sekunden.</li>
+<li><code>curar</code>: Heilung. Du gewinnst Gesundheit zurück, oder ein Rettungswagen versorgt die Verletzten. Dauert 0,78 Sekunden.</li>
+<li><code>latido</code>: Herzschlag. Du hast nur noch sehr wenig Gesundheit: Verarzte dich oder geh in Deckung. Läuft in einer Schleife. Dauert 1,00 Sekunden.</li>
+<li><code>hospital_despertar</code>: Im Krankenhaus aufwachen. Du bist ohnmächtig geworden und wachst im Krankenhaus auf. Dauert 2,60 Sekunden.</li>
+<li><code>a_tiro_entra</code>: In Reichweite. Ein kurzer, aufsteigender Ton: Jemand, der auf dich losgeht, kommt in die Reichweite deiner Waffe. Dauert 0,16 Sekunden.</li>
+<li><code>muerte_npc</code>: Jemand fällt. Jemand wird niedergeschossen. Dauert 0,70 Sekunden.</li>
+<li><code>noqueado</code>: Jemand geht k. o. Ein Körper, der zu Boden sackt, und ein dumpfes Stöhnen mit schwerem Atem: Jemand wurde k. o. geschlagen, lebt aber noch. Dauert 2,05 Sekunden.</li>
+<li><code>tono_te_apuntan</code>: Jemand zielt auf dich. Ein trockenes Klicken und ein hohes, ansteigendes Quietschen, vom Schützen her: Ein Gegner richtet eine Waffe auf dich und schießt gleich. Dauert 0,32 Sekunden.</li>
+<li><code>desarme</code>: Jemandem die Waffe abnehmen. Mit den Fäusten und E: das Ringen, zwei harte Schläge aufs Handgelenk, und die Waffe wechselt den Besitzer. Dauert 1,20 Sekunden.</li>
+<li><code>sin_balas</code>: Keine Munition. Du drückst ab, und die Waffe ist leer: Lade nach oder wechsle die Waffe. Dauert 0,04 Sekunden.</li>
+<li><code>espray_vacio</code>: Leeres Spray. Du drückst auf das Pfefferspray, und nichts kommt heraus: Es ist leer. Apotheken und Läden verkaufen ein neues. Dauert 0,45 Sekunden.</li>
+<li><code>navaja</code>: Messerhieb. Ein Hieb mit Messer, Machete oder Katana. Dauert 0,12 Sekunden.</li>
+<li><code>recoger_municion</code>: Munition aufgesammelt. Du sammelst Munition oder eine Waffe eines gefallenen Gegners auf: ein einrastendes Magazin und der Verschluss. Dauert 0,50 Sekunden.</li>
+<li><code>recarga</code>: Nachladen. Du lädst deine Waffe nach. Dauert 0,70 Sekunden.</li>
+<li><code>humo_motor</code>: Rauch aus dem Motor. Zischender Dampf, der blubbernde Kühler und das Ticken von heißem Metall, vom Auto her: Du hast es so übel zugerichtet, dass es qualmt. Noch ein wenig, und es fängt Feuer. Dauert 2,92 Sekunden.</li>
+<li><code>golpe_aire</code>: Schlag ins Leere. Ein Schlag, der niemanden trifft. Dauert 0,15 Sekunden.</li>
+<li><code>bala_silbido</code>: Schuss daneben. Ein Schuss ist haarscharf an dir vorbeigepfiffen. Dauert 0,18 Sekunden.</li>
+<li><code>dolor_mujer</code>: Stöhnen einer Frau. Du hast eine Frau verletzt. Dauert 0,30 Sekunden.</li>
+<li><code>dolor_npc</code>: Stöhnen eines Mannes. Du hast einen Mann verletzt. Dauert 0,28 Sekunden.</li>
+<li><code>golpe</code>: Treffer. Ein Fausthieb, ein Schlägerschlag oder ein Anfahren, das jemanden trifft. Dauert 0,10 Sekunden.</li>
+<li><code>tono_mira</code>: Zielen von Hand. Ein winziges, sich wiederholendes Klicken: Beim Zielen von Hand wird es schneller und höher, je näher das Visier am Gegner ist. Dauert 0,02 Sekunden.</li>
+</ul>
+<h3>Polizei und Notdienste</h3>
+<p>44 Klänge. Hinweise zur Fahndungsstufe, Sirenen und der Polizeihubschrauber.</p>
+<ul>
+<li><code>reserva_encargo</code>: Auftrag der Reserve. Das Piepen eines verschlüsselten Funkgeräts: Als Sonderreserve bekommst du einen Auftrag. Oben im Handy nimmst du ihn an oder lehnst ab. Dauert 1,10 Sekunden.</li>
+<li><code>restos_ardiendo</code>: Brennende Trümmer. Ein tiefes Knistern von Plastik und Gummi: die Trümmer eines Fahrzeugs oder ein Geschäft, das brennt. Kommst du zu nah, verbrennst du dich. Läuft in einer Schleife. Dauert 3,85 Sekunden.</li>
+<li><code>multa</code>: Bußgeld. Du hast ein Bußgeld bekommen: die Trillerpfeife des Beamten. Dauert 0,76 Sekunden.</li>
+<li><code>coche_quemar</code>: Das Auto anzünden. Benzin, das aus dem Kanister gluckert, ein Streichholz und die Stichflamme, die alles auf einmal entzündet: Das Auto brennt und explodiert gleich. Weg hier. Dauert 3,20 Sekunden.</li>
+<li><code>estructura_cruje</code>: Der Rohbau knarrt. Balken und Decken, die unter der Last ächzen, während der Beton reißt: Bei einer Rettung stürzt das Gebäude gleich ein. Immer öfter; wenn es fällt, ist verloren, wer noch drin ist. Dauert 2,40 Sekunden.</li>
+<li><code>manguera</code>: Der Schlauch. Wasser unter Druck: Die Feuerwehr löscht einen Brand, oder du tust es, mit dem Schlauch deines Löschfahrzeugs. Läuft in einer Schleife. Dauert 2,88 Sekunden.</li>
+<li><code>casquillos</code>: Die Hülsen aufsammeln. Messing, das klimpernd auf dem Boden springt, und eine Hand, die es zusammenfegt: Du sammelst deine Patronenhülsen ein, ein Beweis weniger. Dauert 1,30 Sekunden.</li>
+<li><code>pd_cerco</code>: Die Polizei umstellt den Ort des Coups. Abbrechende Sirenen, zuschlagende Türen, rennende Stiefel und der Funk: Du bist bei einem Coup umstellt. Sie schießen nicht: Sie wollen, dass du mit erhobenen Händen herauskommst. Tiefer, wenn ihnen die Geduld ausgeht und sie hereinkommen, um dich zu holen. Dauert 3,00 Sekunden.</li>
+<li><code>camilla_desplegar</code>: Die Trage klappt auf. Der Riegel, die ausklappenden Aluminiumbeine und die Räder: Im Rettungswagen holst du mit X die Trage heraus; höher im Ton liegt die verletzte Person schon darauf. Dauert 1,30 Sekunden.</li>
+<li><code>camilla_recoger</code>: Die Trage klappt zusammen. Die Räder, die einklappenden Beine und das Einrasten: Mit X klappst du die Trage zusammen, mit der verletzten Person darin oder schon in der Notaufnahme. Dauert 1,30 Sekunden.</li>
+<li><code>sede_puerta</code>: Die Tür des Hauptquartiers. Zwei Schläge an eine dicke Tür und der Riegel: Du betrittst eines der Hauptquartiere deiner Bande. Dauert 1,10 Sekunden.</li>
+<li><code>taller_golpe</code>: Die Werkbank. Zwei Hammerschläge auf Stahl: Du bestellst an deiner Werkbank Waffen, verstärkst eine Tür oder erweiterst ein Lager. Dauert 0,90 Sekunden.</li>
+<li><code>testigo_alcanzado</code>: Du holst den Zeugen ein. Rutschende Sohlen auf dem Gehweg und ein erschrockenes Keuchen: Du hast die Person eingeholt, die weglief, um dich anzuzeigen. Sie ist neben dir: Drück Enter. Dauert 1,20 Sekunden.</li>
+<li><code>buscando</code>: Du wirst gesucht. Sie suchen dich, sehen dich aber nicht: Halte das ein paar Sekunden durch, und du hängst sie ab. Höher im Ton ist es der Hubschrauber, der dich nicht sieht. Dauert 0,12 Sekunden.</li>
+<li><code>testigo_denuncia</code>: Du wurdest angezeigt. Das Knistern eines Funkgeräts und zwei fallende Töne: Der Zeuge ist bei der Polizei angekommen oder hat angerufen, und deine Fahndungsstufe steigt. Dauert 1,30 Sekunden.</li>
+<li><code>rescate_atrapado</code>: Ein Mann unter den Trümmern. Die von Schutt gedämpfte Stimme eines Mannes, der um Hilfe ruft und gegen einen Stein klopft: bei einer Rettung ein Verschütteter, der noch Kraft hat. Es klingt von dort, wo er ist. Dauert 2,40 Sekunden.</li>
+<li><code>rescate_atrapada</code>: Eine Frau unter den Trümmern. Die von Schutt gedämpfte Stimme einer Frau, die um Hilfe ruft und gegen einen Stein klopft: bei einer Rettung eine Verschüttete, die noch Kraft hat. Es klingt von dort, wo sie ist. Dauert 2,40 Sekunden.</li>
+<li><code>caza_pista</code>: Eine Spur. Ein Blatt aus einem Notizbuch, ein schreibender Bleistift und zwei aufsteigende Töne: Jemand aus der Nachbarschaft hat dir einen Hinweis auf die Person gegeben, für die es ein Kopfgeld gibt, und das GPS-Gebiet wird kleiner. Dauert 0,90 Sekunden.</li>
+<li><code>estrella_baja</code>: Fahndungsstufe sinkt. Die Polizei sucht dich mit weniger Eifer. Dauert 0,70 Sekunden.</li>
+<li><code>estrella_sube</code>: Fahndungsstufe steigt. Die Polizei sucht dich mit mehr Eifer. Dauert 0,40 Sekunden.</li>
+<li><code>rastro_objetivo</code>: Fährte dessen, was du suchst. Zwei kurze, aufsteigende Piepser. Im Polizeidienst kommen sie vom Auto der Person, der du folgst; als Kopfgeldjäger von dort, wo sich die gesuchte Person versteckt. Je näher, desto schneller und höher. Dauert 0,26 Sekunden.</li>
+<li><code>fuego_apagado</code>: Feuer gelöscht. Das Zischen von Dampf und ein paar Tropfen: Ein Brand ist gelöscht. Dauert 1,60 Sekunden.</li>
+<li><code>chispas_cable</code>: Funken aus einem Kabel. Scharfes Knistern in Stößen und das Summen von Strom: bei einer Rettung ein blankes Kabel oder ein Sicherungskasten. Kappe es mit der Leertaste; ist das Gas noch offen, explodiert es. Dauert 1,30 Sekunden.</li>
+<li><code>fuga_gas</code>: Gasleck. Das hohe Zischen eines undichten Rohrs oder einer Gasflasche: bei einer Rettung ausströmendes Gas. Geh hin und dreh es mit der Leertaste ab, bevor Funken fliegen. Dauert 1,50 Sekunden.</li>
+<li><code>pd_pelota_goma</code>: Gummigeschoss. Ein dumpfer, tiefer Schuss ohne den Knall einer Kugel und ein weicher Schlag: Die Polizei schießt mit Gummigeschossen auf dich, um dich lebend zu fassen. Dauert 0,70 Sekunden.</li>
+<li><code>esposas</code>: Handschellen. Du wirst festgenommen. Dauert 0,45 Sekunden.</li>
+<li><code>megafono</code>: Lautsprecher des Hubschraubers. Der Polizeihubschrauber spricht dich über den Lautsprecher an: ein Klick und eine blecherne Stimme. Was sie sagt, wird gleich danach vorgelesen. Dauert 1,10 Sekunden.</li>
+<li><code>pinchos</code>: Nagelband. Eine Streife wirft ein Nagelband in deine Spur: Es klingt von dort, wo es gelandet ist. Fährst du darüber, platzt ein Reifen. Dauert 0,90 Sekunden.</li>
+<li><code>reserva_placa</code>: Neues Abzeichen der Reserve. Das Klicken eines Etuis und drei aufsteigende Töne: Mit den erledigten Jobs verdienst du ein neues Abzeichen, das mehr Geld bringt. Dauert 1,60 Sekunden.</li>
+<li><code>guardacostas</code>: Patrouillenboot der Küstenwache. Du bringst Schmuggelware übers Meer und wurdest gesichtet: der Motor des Patrouillenboots und seine Sirene, aus der Richtung, aus der es kommt. Mach dich davon, bis du es nicht mehr hörst. Läuft in einer Schleife. Dauert 2,32 Sekunden.</li>
+<li><code>policia_perdida</code>: Polizei abgeschüttelt. Man sucht dich nicht mehr. Dauert 1,38 Sekunden.</li>
+<li><code>emisora</code>: Polizeifunk. Das Klicken des Kanals und zwei Piepser. Im Polizeidienst: Du trittst den Dienst an, ein Einsatz kommt herein oder die Schicht endet. Und wenn du gesucht wirst, mit einem Funkscanner oder in einem gestohlenen Streifenwagen: Der Polizeifunk sagt etwas. Was er sagt, wird gleich danach vorgelesen. Dauert 0,75 Sekunden.</li>
+<li><code>helicoptero_policia</code>: Polizeihubschrauber. Bei der höchsten Fahndungsstufe der Polizeihubschrauber: Du hörst ihn kommen und über dir kreisen. Läuft in einer Schleife. Dauert 2,00 Sekunden.</li>
+<li><code>sirena</code>: Polizeisirene. Ein Streifenwagen, der auf dich zukommt, oder deiner, wenn du einen fährst. Läuft in einer Schleife. Dauert 2,00 Sekunden.</li>
+<li><code>redada</code>: Razzia. Die Polizei hat eines deiner illegalen Geschäfte gestürmt: Rammstöße gegen die Tür und eine Sirene. Dauert 1,90 Sekunden.</li>
+<li><code>quejido_debil_mujer</code>: Schwaches Stöhnen einer Frau. Das fast stimmlose Stöhnen einer Frau und zittriger Atem: bei einer Rettung eine Schwerverletzte, die nicht lange durchhält. Hol sie zuerst heraus. Dauert 2,30 Sekunden.</li>
+<li><code>quejido_debil</code>: Schwaches Stöhnen eines Mannes. Das fast stimmlose Stöhnen eines Mannes und zittriger Atem: bei einer Rettung ein Schwerverletzter, der nicht lange durchhält. Hol ihn zuerst heraus. Dauert 2,30 Sekunden.</li>
+<li><code>sirena_bomberos</code>: Sirene der Feuerwehr. Ein tiefes, langsam steigendes und fallendes Heulen mit seinem Horn: die Feuerwehr auf dem Weg zum Brand, oder deine. Läuft in einer Schleife. Dauert 2,94 Sekunden.</li>
+<li><code>sirena_ambulancia</code>: Sirene des Rettungswagens. Ein Rettungswagen: deiner oder der, der nach einer Schießerei oder einem Überfahren kommt. Läuft in einer Schleife. Dauert 1,60 Sekunden.</li>
+<li><code>control_policia</code>: Straßenkontrolle. Quer auf der Straße stehende Streifenwagen, die sie sperren, mit laufendem Motor und Blaulicht: Es klingt von der Sperre her. Bieg vorher ab oder durchbrich sie mit Vollgas. Läuft in einer Schleife. Dauert 2,88 Sekunden.</li>
+<li><code>pd_taser</code>: Taser. Ein harter Knall und elektrisches Knistern: Ein Beamter schießt von dort, wo er steht, mit dem Taser auf dich. Trifft er dich, fällst du um und kannst dich ein paar Sekunden nicht bewegen. Dauert 1,30 Sekunden.</li>
+<li><code>taller_armas_listo</code>: Verbesserung fertig. Zwei kleine Werkstattglocken: Eine Verbesserung deiner Waffenwerkstatt ist fertig. Dauert 1,00 Sekunden.</li>
+<li><code>celda</code>: Zellentür. Du wurdest festgenommen und eingesperrt: die Zellentür. Dauert 0,90 Sekunden.</li>
+<li><code>motor_ralenti</code>: Zivilwagen im Leerlauf. Ein tiefes, gleichmäßiges Brummen in Schleife von einem geparkten Auto: ein Zivilstreifenwagen mit laufendem Motor. Was immer du davor tust, sie sehen es. Läuft in einer Schleife. Dauert 1,98 Sekunden.</li>
+</ul>
+<h3>Leute auf der Straße und Tiere</h3>
+<p>24 Klänge. Stimmen ohne Worte, fremde Schritte und der Hund.</p>
+<ul>
+<li><code>ladrido</code>: Bellen. Ein Hund bellt. Wenn es deiner ist, warnt er dich vor einem Gegner in der Nähe oder dass er etwas erschnüffelt hat. Dauert 1,00 Sekunden.</li>
+<li><code>mordisco</code>: Biss des Polizeihunds. Ein Polizeihund erwischt dich: ein Knurren und ein Biss. Er bremst dich oder wirft dich kurz zu Boden. Dauert 0,70 Sekunden.</li>
+<li><code>escozor</code>: Brennender Schmerzenslaut. Wen du mit dem Pfefferspray triffst, der stöhnt und schlägt die Hände vors Gesicht: Für ein paar Sekunden kann dir diese Person nichts tun. Dauert 1,00 Sekunden.</li>
+<li><code>tm_mono_aullador</code>: Brüllaffen. Tiefes, hohles Brüllen mehrerer Affen in den Baumkronen, weit weg: in La Espesura in Tierra Mansa, ein Trupp Brüllaffen. Dauert 4,00 Sekunden.</li>
+<li><code>mascota_coger</code>: Das Haustier hochnehmen. Das Rascheln von Kleidung und ein ruhiges Schnurren: Du hältst sie im Arm. Dauert 1,60 Sekunden.</li>
+<li><code>mascota_huye</code>: Das Haustier läuft weg. Kleine Pfoten, die über das Pflaster rennen und sich entfernen: Es hat sich erschreckt und etwas weiter weg versteckt. Achte darauf, wo es wieder klingt. Dauert 1,40 Sekunden.</li>
+<li><code>mascota_entregar</code>: Das Haustier zurückgeben. Ein kleines, fröhliches Winseln und zwei aufsteigende Töne: Du hast es der Person zurückgegeben, die es verloren hatte. Dauert 1,30 Sekunden.</li>
+<li><code>perro_olfatea</code>: Der Hund schnüffelt. Dein Hund erschnüffelt den nächsten Gegenstand. Dauert 0,36 Sekunden.</li>
+<li><code>carterista_tiron</code>: Ein Taschendieb. Ein dumpfer Rempler, ein kurzes Streifen von Kleidung und ein paar Münzen: In der Menge hat dir ein Taschendieb Geld genommen. Dauert 0,90 Sekunden.</li>
+<li><code>evento</code>: Ereignis auf der Straße. In der Nähe passiert etwas: ein Raubüberfall, ein paar Bandenmitglieder oder eine verlorene Aktentasche. Helfen ist freiwillig. Dauert 0,74 Sekunden.</li>
+<li><code>murmullo</code>: Gemurmel. Jemand zu Fuß murmelt, während er mit dir spricht, oder zwei Leute unterhalten sich miteinander. Dauert 0,35 Sekunden.</li>
+<li><code>tos</code>: Husten. Jemand hustet: wen das Pfefferspray erwischt hat, dort, wo die Person ist, oder du, wenn es dich erreicht hat. Dauert 0,85 Sekunden.</li>
+<li><code>acecho</code>: Jemand folgt dir. Nachts folgt dir jemand zu Fuß: ein tiefes Brummen, das anwächst. Es ertönt erneut, wenn die Person schneller wird und wenn sie dir den Weg versperrt. Dauert 1,80 Sekunden.</li>
+<li><code>vertido</code>: Jemand wirft Müll hin. Ein Boot oder Lastwagen wirft Müll in der Nähe des Wassers ab, an dem du bist: der Motor und die fallenden Säcke. Es klingt von dort, wo es passiert. Dauert 2,20 Sekunden.</li>
+<li><code>vaca</code>: Kuh. Auf dem Hof muht eine Kuh: Du hörst sie bei den Arbeiten des Tages. Dauert 2,00 Sekunden.</li>
+<li><code>tm_cencerro</code>: Kuhglocken. Blecherne Kuhglocken, die bei jedem Schritt der Kuh läuten: Auf dem Land und auf den Höfen von Tierra Mansa zieht die Herde in der Nähe vorbei. Dauert 2,60 Sekunden.</li>
+<li><code>risa</code>: Lachen. Jemand lacht unter den Leuten in deiner Nähe. Dauert 0,85 Sekunden.</li>
+<li><code>panico</code>: Panik auf der Straße. Viele Leute schreien und rennen gleichzeitig: Eine Schießerei, eine Explosion oder ein überfahrener Mensch hat um dich Panik ausgelöst. Dauert 2,20 Sekunden.</li>
+<li><code>grito_mujer</code>: Schrei einer erschrockenen Frau. Eine Frau schreit vor Schreck auf und rennt weg. Dauert 0,72 Sekunden.</li>
+<li><code>grito_hombre</code>: Schrei eines erschrockenen Mannes. Ein Mann schreit vor Schreck auf und rennt weg. Dauert 0,63 Sekunden.</li>
+<li><code>grito</code>: Schrei. Ein Schrei: deiner, um Leute zu verscheuchen, oder ein Gegner, der dich entdeckt hat und seine Leute warnt. Dauert 0,75 Sekunden.</li>
+<li><code>paso_npc</code>: Schritte einer anderen Person. Jemand geht in deiner Nähe. Dauert 0,08 Sekunden.</li>
+<li><code>mascota_gato</code>: Verlorene Katze. Ein langes, klagendes Miauen, dann Stille bis zum nächsten: Es läuft in Schleife von dort, wo die verlorene Katze ist, die du suchst. Folge ihm, um näher zu kommen. Dauert 4,20 Sekunden.</li>
+<li><code>mascota_perro</code>: Verlorener Hund. Zweimal Bellen und ein Winseln, dann Stille bis zum nächsten Mal: Es läuft in Schleife von dort, wo der verlorene Hund ist, den du suchst. Folge ihm, um näher zu kommen. Dauert 4,60 Sekunden.</li>
+</ul>
+<h3>Haus, Küche und Essen</h3>
+<p>32 Klänge. Essen, Trinken, Kochen zu Hause und jemand, der an die Tür klopft.</p>
+<ul>
+<li><code>casa_pareja_enfado</code>: Deine Partnerperson wird bei sich zu Hause wütend. Eine zugeschlagene Schranktür, ein Schnauben und zwei fallende Töne: Du hast eine ihrer Hausregeln gebrochen. Dauert 1,50 Sekunden.</li>
+<li><code>cisterna</code>: Der Spülkasten. Du warst auf der Toilette: der Spülknopf, das rauschende Wasser und der sich wieder füllende Spülkasten. Dauert 3,40 Sekunden.</li>
+<li><code>mudanza_cajas</code>: Der Umzug. Zwei Kartons fallen, Klebeband reißt, ein Karton wird geschleppt, ein weiterer obendrauf: Du ziehst mit deiner Partnerperson zusammen. Dauert 3,00 Sekunden.</li>
+<li><code>gastos_casa</code>: Die Ausgaben ihres Haushalts. Ein sich entfaltender Beleg, ein paar Münzen auf dem Tisch und ein Klick: Du zahlst im Haus deiner Partnerperson deinen Anteil an den Ausgaben der Woche. Dauert 1,70 Sekunden.</li>
+<li><code>calle_policia</code>: Die Polizei weckt dich. Zwei Schläge mit der Taschenlampe auf die Bank, ein knisternder Polizeifunk und eine knappe Ermahnung: Die Polizei weckt dich, während du auf der Straße schläfst. Dauert 2,00 Sekunden.</li>
+<li><code>llaves_pareja</code>: Die Schlüssel zu ihrem Haus. Ein klimpernder Schlüsselring, der sich in deiner Hand schließt: Deine Partnerperson bittet dich, bei ihr einzuziehen, und bietet dir eine Kopie der Schlüssel an. Dauert 1,30 Sekunden.</li>
+<li><code>lavadora</code>: Die Waschmaschine. Die sich drehende Trommel, das schwappende Wasser und das anschwellende Schleudern: Deine Kleidung wird gewaschen, zu Hause oder im Waschsalon. Dauert 3,00 Sekunden.</li>
+<li><code>sueno_entrar</code>: Du beginnst zu träumen. Ein sanfter Akkord aus Glöckchen, der absteigt und verklingt, mit einem langen Atemzug, wie ins Kissen sinken: Du beginnst zu träumen. Dauert 2,60 Sekunden.</li>
+<li><code>coche_prestado</code>: Du bekommst ein Auto geliehen. Ein klimpernder Schlüsselring, die Fernbedienung, die das Auto mit zwei Piepsern aufschließt, und zwei aufsteigende Töne: Deine Partnerperson leiht dir ihr Auto, oder du leihst ihr deines oder schenkst ihr eines. Dauert 1,60 Sekunden.</li>
+<li><code>coche_devuelto</code>: Du gibst das Auto zurück. Ein Auto, das mit einem Piepen abschließt, und Schlüssel, die in eine Hand gelegt werden: Du gibst das Auto deiner Partnerperson zurück, oder du bekommst deines zurück. Dauert 1,30 Sekunden.</li>
+<li><code>sueno_ayuda</code>: Du hilfst bei einem Traum. Gezählte Scheine und zwei warme Töne: Du gibst jemandem Geld für seinen Traum, und er wird angenommen. Dauert 1,60 Sekunden.</li>
+<li><code>calle_acostarse</code>: Du legst dich zum Schlafen auf die Straße. Auf dem Boden ausgebreiteter Karton, raschelnde Kleidung und ein langer Seufzer, mit Verkehr in der Ferne: Du legst dich zum Schlafen auf die Straße oder ins Auto. Dauert 3,00 Sekunden.</li>
+<li><code>sueno_sobresalto</code>: Du schreckst aus dem Schlaf. Ein dumpfer Schlag der großen Trommel, ein Ruck am Seil und ein hastiges Einatmen: Du schreckst aus einem Traum oder Albtraum auf. Dauert 1,30 Sekunden.</li>
+<li><code>sueno_salir</code>: Du wachst ruhig auf. Derselbe Akkord rückwärts, aufsteigend und heller werdend, und ein tiefer Atemzug: Du wachst ruhig aus einem Traum auf. Dauert 2,40 Sekunden.</li>
+<li><code>calle_robo</code>: Du wirst im Schlaf beraubt. Ein langsam aufgehender Reißverschluss, wegrennende Schritte und zwei fallende Töne: Du wurdest beim Schlafen auf der Straße beraubt. Dauert 2,40 Sekunden.</li>
+<li><code>mudanza_irse</code>: Du ziehst aus ihrem Haus aus. Ein angehobener Karton, Schlüssel auf dem Tisch, eine langsam zufallende Tür und ein sich entfernender Rollkoffer: Du wohnst nicht mehr im Haus deiner Partnerperson. Dauert 3,20 Sekunden.</li>
+<li><code>sueno_cumplido</code>: Ein erfüllter Traum. Ein Glöckchen und vier aufsteigende, nachklingende Töne: Der Traum eines Bekannten ist wahr geworden. Dauert 2,60 Sekunden.</li>
+<li><code>olisquear</code>: Ein Wachmann schnüffelt. Dreimal kurzes Schnüffeln durch die Nase: In einem Schleichabschnitt hat dich eine Wache gerochen, bevor sie dich sieht. Bleib still oder geh weg. Dauert 0,90 Sekunden.</li>
+<li><code>sueno_giro</code>: Eine Wendung ohne Logik im Traum. Ein Strudel aus rückwärts gespielten Noten, der sich verbiegt und stoppt: Etwas ändert sich im Traum, ganz ohne Logik. Dauert 1,50 Sekunden.</li>
+<li><code>plato_servido</code>: Essen serviert. Das Essen ist fertig: Porzellan auf dem Tisch und Besteck. Dauert 0,90 Sekunden.</li>
+<li><code>comer</code>: Essen:. Du isst etwas: Du kommst wieder zu Kräften. Dauert 0,60 Sekunden.</li>
+<li><code>calle_manta</code>: Jemand lässt dir eine Decke da. Eine Decke, die sich über dich breitet, und zwei sanfte Töne: Jemand Freundliches hat dich zugedeckt, während du auf der Straße geschlafen hast. Dauert 1,80 Sekunden.</li>
+<li><code>calle_frio</code>: Kälte oder Regen auf der Straße. Ein pfeifender Wind, Tropfen auf Karton und ein Schauder: Regen oder Kälte lassen dich auf der Straße nicht gut schlafen. Dauert 2,60 Sekunden.</li>
+<li><code>amb_pesadilla</code>: Klangteppich eines Albtraums. Ein tiefes, atmendes Brummen, ein ferner Herzschlag und ab und zu ein metallisches Schaben: im Hintergrund bei einem Albtraum. Läuft in einer Schleife. Dauert 5,70 Sekunden.</li>
+<li><code>amb_sueno</code>: Klangteppich eines schönen Traums. Ein warmer, ferner Klangteppich mit verstreuten, schwebenden Tönen: im Hintergrund, während du etwas Schönes träumst. Läuft in einer Schleife. Dauert 7,60 Sekunden.</li>
+<li><code>cocina_cortar</code>: Kochen, das Messer. Du fängst an zu kochen: das Messer, das auf dem Brett hackt. Dauert 1,50 Sekunden.</li>
+<li><code>cocina_hervir</code>: Kochen, der Topf. Du kochst im Topf: Das Wasser blubbert. Dauert 2,40 Sekunden.</li>
+<li><code>cocina_freir</code>: Kochen, die Pfanne. Du kochst in der Pfanne: Das Öl brutzelt. Dauert 2,40 Sekunden.</li>
+<li><code>nevera</code>: Kühlschrank. Du öffnest zu Hause den Kühlschrank oder räumst die Einkäufe ein: die Türdichtung und das Brummen des Motors. Dauert 1,00 Sekunden.</li>
+<li><code>perfume</code>: Parfüm. Zwei Sprühstöße aus einem Flakon: Du legst Parfüm auf, und die Leute sind dir ein paar Stunden lang gewogener. Dauert 0,80 Sekunden.</li>
+<li><code>beber</code>: Trinken:. Du trinkst ein paar Schlucke. Dauert 0,33 Sekunden.</li>
+<li><code>timbre</code>: Türklingel. Es klingelt bei dir: Das bestellte Essen ist da. Zwei Töne, ding, dong. Dauert 1,30 Sekunden.</li>
+</ul>
+<h3>Läden, Geld und Gegenstände</h3>
+<p>14 Klänge. Kaufen, Bezahltwerden und Sachen aufheben.</p>
+<ul>
+<li><code>bolsa</code>: Börse. Du hast Aktien an der Börse gekauft. Dauert 0,49 Sekunden.</li>
+<li><code>cesta</code>: Einkaufskorb. Du wirfst ein Produkt in den Korb: ein dumpfer Schlag und zitternder Draht. Tiefer im Ton legst du es ins Regal zurück. Dauert 0,40 Sekunden.</li>
+<li><code>recoger</code>: Gegenstand aufgehoben. Du hebst einen Gegenstand vom Boden auf. Dauert 0,18 Sekunden.</li>
+<li><code>dinero</code>: Geld. Du hast Geld verdient. Dauert 0,55 Sekunden.</li>
+<li><code>receptador</code>: Hehler. Die Hehler rufen an, oder du verkaufst an einem Schrottplatz ein Auto, das sie heute haben wollten: Das Handy vibriert zweimal, und zwei tiefe, aufsteigende Töne. Dauert 1,10 Sekunden.</li>
+<li><code>escaner_caja</code>: Kassenscanner. Du kassierst, was der Kunde dabeihat: ein kurzer Piepser je Artikel. Dauert 0,08 Sekunden.</li>
+<li><code>carga_cajas</code>: Kisten verladen. Kisten werden verladen oder abgeladen: die geschmuggelten, wenn sie im Lager ankommen, oder das, was deine Leute in den Keller der Diskothek bringen. Drei Holzschläge und ein Schleifen. Dauert 1,30 Sekunden.</li>
+<li><code>suministro_encargo</code>: Lieferauftrag. Du nimmst einen Lieferauftrag an, oder jemand sagt dir, wer die Ware aufbewahrt: ein Stift kratzt in einem Notizbuch, und das Notizbuch klappt zu. Dauert 0,95 Sekunden.</li>
+<li><code>caja</code>: Registrierkasse. Du bezahlst einen Einkauf oder machst ein Geschäft bei der Bank. Dauert 0,67 Sekunden.</li>
+<li><code>sabotaje</code>: Sabotage. Du hast den Lastwagen einer börsennotierten Firma sabotiert: zwei Schnitte ins Metall und das Zischen der Bremsflüssigkeit. Dauert 1,35 Sekunden.</li>
+<li><code>campanilla_tienda</code>: Türglocke des Ladens. Du arbeitest hinter der Theke, und ein Kunde kommt herein: zwei Schläge des Glöckchens. Dauert 0,90 Sekunden.</li>
+<li><code>suministro_producir</code>: Ware herstellen. Du stellst an einem deiner Orte Ware für einen Auftrag her: eine im Takt stampfende Maschine mit ihrem Zischen. Dauert 1,60 Sekunden.</li>
+<li><code>reponer</code>: Ware nachfüllen. Du füllst ein Regal auf oder räumst eine Lieferung ein: Kartons, die ins Regal gestellt werden, und klirrende Dosen. Dauert 0,85 Sekunden.</li>
+<li><code>suministro_entrega</code>: Warenlieferung. Du lieferst einen Auftrag ab oder lädst die Ware aus einem Lager: zwei Kartons, die abgestellt werden, und drei aufsteigende Töne. Dauert 1,20 Sekunden.</li>
+</ul>
+<h3>Menüs, Handy und Hinweise des Spiels</h3>
+<p>35 Klänge. Kurze Klänge der Oberfläche. Sie sollten knapp und dezent sein.</p>
+<ul>
+<li><code>tertulia_llamada</code>: Anruf in der Gesprächsrunde. Das doppelte Klingeln eines Telefons, im Radio gehört: Jemand ruft in der Gesprächsrunde an, oder du tust es. Dauert 1,50 Sekunden.</li>
+<li><code>reloj</code>: Countdown. Noch weniger als zehn Sekunden: Es klingt jede Sekunde. Dauert 0,03 Sekunden.</li>
+<li><code>portatil_arranque</code>: Der Laptop fährt hoch. Der anlaufende Lüfter und ein kurzer Akkord: Der Laptop war aus und schaltet sich ein. Dauert 2,00 Sekunden.</li>
+<li><code>dialogo</code>: Dialogzeile. Eine Dialogzeile beginnt. Dauert 0,05 Sekunden.</li>
+<li><code>cronica_pluma</code>: Die Chronik wird geschrieben. Schnelle Federstriche auf Papier: Etwas, das passiert ist, kommt in die Chronik von Puerto Bravo. Dauert 0,90 Sekunden.</li>
+<li><code>tertulia_sintonia</code>: Die Gesprächsrunde im Radio. Vier metallische Töne, die wie aus dem Radio klingen: Die Abendrunde beginnt auf dem Nachrichtensender. Dauert 2,00 Sekunden.</li>
+<li><code>rotativa</code>: Die Presse druckt deine Exklusivgeschichte. Die Walzen der Druckpresse werden schneller, das Papier läuft, und der Bogen fällt: Der Beweis, den du deinem Kontakt in der Redaktion gegeben hast, kommt heute auf die Titelseite. Dauert 2,60 Sekunden.</li>
+<li><code>aprender_teclas</code>: Die Tasten lernen. Ein Tastenklick und zwei sanfte, aufsteigende Töne: Du betrittst oder verlässt den Modus zum Tastenlernen, mit Strg F1. Dauert 0,55 Sekunden.</li>
+<li><code>portatil_abrir</code>: Du klappst den Laptop auf. Das Scharnier, das beim Aufklappen reibt, und ein sanftes Klicken: Du öffnest den Laptop mit Umschalt M. Dauert 0,70 Sekunden.</li>
+<li><code>portatil_cerrar</code>: Du klappst den Laptop zu. Der zuklappende Deckel, ein sanfter Schlag und das Klicken des Magneten: Du klappst den Laptop zu oder lässt ihn zu Hause am Strom. Dauert 0,60 Sekunden.</li>
+<li><code>portatil_cargar</code>: Du lädst den Laptop. Das Klicken eines Steckers und ein aufsteigender Ton: Du lädst den Laptop mit der Powerbank. Dauert 0,70 Sekunden.</li>
+<li><code>portatil_teclear</code>: Du tippst am Laptop. Ein paar flache Tastenanschläge: Du wählst etwas am Laptop. Dauert 0,50 Sekunden.</li>
+<li><code>nivel</code>: Eine Fähigkeit steigt. Du hast dich beim Fahren, Schießen, in der Ausdauer oder beim Angeln verbessert. Dauert 0,80 Sekunden.</li>
+<li><code>notificacion</code>: Einsatz. Allgemeiner Hinweis: eine neue Mission, ein gesetztes Ziel oder eine Nachricht. Was es ist, wird gleich danach gesagt. Dauert 0,54 Sekunden.</li>
+<li><code>logro</code>: Erfolg errungen. Du hast einen der Erfolge des Spiels errungen. Dauert 1,05 Sekunden.</li>
+<li><code>buho</code>: Es wird dunkel. Es ist neun Uhr abends: eine Eule. Dauert 1,60 Sekunden.</li>
+<li><code>gallo</code>: Es wird hell. Es ist sieben Uhr morgens: Ein Hahn kräht. Dauert 1,10 Sekunden.</li>
+<li><code>error</code>: Fehler. Das geht jetzt nicht. Dauert 0,22 Sekunden.</li>
+<li><code>informe_fallo</code>: Fehlerbericht bereit. Ein sich schließender Reißverschluss und zwei Töne: Das Sitzungsprotokoll liegt jetzt gepackt im Datenordner, unter informes_fallo, bereit zum Anhängen. Dauert 0,90 Sekunden.</li>
+<li><code>narrador_buenos_dias</code>: Guten Morgen vom Erzähler. Drei sanfte, aufsteigende Töne, wie eine Melodie am frühen Morgen: Die erzählende Stimme der Ereignisse sagt dir guten Morgen. Dauert 1,60 Sekunden.</li>
+<li><code>movil_vibra</code>: Handy vibriert. Zweimal kurzes Brummen, wie ein vibrierendes Handy auf dem Tisch oder in der Tasche: Ein Anruf oder eine Nachricht kommt an, während dein Handy auf Vibrieren steht. Dauert 1,00 Sekunden.</li>
+<li><code>movil</code>: Handy. Du öffnest das Handy, oder ein Anruf oder eine Nachricht kommt an. Dauert 0,22 Sekunden.</li>
+<li><code>agenda_aviso</code>: Kalendererinnerung. Drei aufsteigende Töne, wie ein Handywecker: Etwas aus deinem Kalender ist fällig oder steht bald an. Was es ist, wird danach gesagt. Dauert 1,00 Sekunden.</li>
+<li><code>portatil_bateria</code>: Laptop-Akku schwach. Zwei kurze, fallende Piepser: Der Akku des Laptops ist fast leer. Dauert 0,55 Sekunden.</li>
+<li><code>marcador_enviar</code>: Markierung gesendet. Ein aufsteigender Schweif: Du hast jemand anderem eine Markierung geschickt. Dauert 0,60 Sekunden.</li>
+<li><code>menu_borde</code>: Menü, Anfang oder Ende. Du hast den Anfang oder das Ende eines Menüs oder den Rand der Karte erreicht. Dauert 0,08 Sekunden.</li>
+<li><code>menu_ok</code>: Menü, auswählen. Du wählst eine Option in einem Menü. Dauert 0,27 Sekunden.</li>
+<li><code>menu_ajuste</code>: Menü, Wert ändern. Du änderst den Wert einer Option mit links oder rechts. Dauert 0,03 Sekunden.</li>
+<li><code>menu_mover</code>: Menü, zur nächsten Option. Du gehst in einem Menü von einer Option zur anderen. Dauert 0,03 Sekunden.</li>
+<li><code>menu_atras</code>: Menü, zurück. Du gehst in einem Menü zurück. Dauert 0,27 Sekunden.</li>
+<li><code>campanadas</code>: Mitternacht. Ein neuer Tag beginnt: Du kassierst aus deinen Geschäften, und die Preise ändern sich. Dauert 4,20 Sekunden.</li>
+<li><code>calma_respiro</code>: Ruhe nach der Gefahr. Ein ausströmender Atem und ein sich langsam öffnender Akkord: nach der Verfolgung oder Schießerei eine Weile ohne Ereignisse auf der Straße. Dauert 2,20 Sekunden.</li>
+<li><code>guardado</code>: Spielstand gespeichert. Das Spiel wurde gespeichert. Dauert 0,67 Sekunden.</li>
+<li><code>pasan_horas</code>: Stunden vergehen. Die Zeit springt vor: Du schläfst, versteckst dich oder wartest. Dauert 1,85 Sekunden.</li>
+<li><code>periodico_diario</code>: Tagblatt von Puerto Bravo. Der dumpfe Schlag der Druckpresse und aufgeschlagenes Papier: Du kaufst die Zeitung von heute. Dauert 1,30 Sekunden.</li>
+</ul>
+<h3>Missionen, Arbeit, Ruf und Stimmung</h3>
+<p>21 Klänge. Was beim Abschluss einer Mission, bei ehrlicher Arbeit und bei Änderungen daran erklingt, wie die Leute dich sehen oder wie du dich fühlst.</p>
+<ul>
+<li><code>titulo</code>: Abschluss erworben. Du hast ein Studium abgeschlossen: eine kurze Fanfare und ein langer Akkord. Dauert 1,50 Sekunden.</li>
+<li><code>fama</code>: Ändert deinen Ruf auf der Straße. Ändert, wie man dich auf der Straße sieht. Dauert 0,68 Sekunden.</li>
+<li><code>prestigio</code>: Ansehen bei den Nachbarn. Die Nachbarn halten mehr von dir. Dauert 0,83 Sekunden.</li>
+<li><code>jornada</code>: Arbeitstag. Du arbeitest einen Tag lang: die Werkssirene, und die Stunden vergehen. Dauert 2,50 Sekunden.</li>
+<li><code>ascenso</code>: Beförderung. Du steigst in einem Beruf im Rang auf und verdienst mehr, oder du wirst in deiner festen Stelle befördert. Dauert 1,40 Sekunden.</li>
+<li><code>agua_limpia</code>: Das Wasser wird besser. Das Stück Wasser, das du säuberst, wird sauberer: ein klares Plätschern und drei aufsteigende Töne. Dauert 0,90 Sekunden.</li>
+<li><code>animo_sube</code>: Deine Stimmung wird besser. Deine Stimmung steigt um eine Stufe: Du zielst besser. Dauert 0,48 Sekunden.</li>
+<li><code>animo_baja</code>: Deine Stimmung wird schlechter. Deine Stimmung sinkt um eine Stufe: Bei sehr schlechter Stimmung zielst du schlechter und läufst weniger. Dauert 0,57 Sekunden.</li>
+<li><code>ceder_llaves</code>: Ein Geschäft abgeben. Schlüssel, die den Besitzer wechseln, und kurzer Applaus: Du gibst eines deiner Geschäfte ab und lässt es, wie es war, mit seinen Leuten. Dauert 2,20 Sekunden.</li>
+<li><code>separacion_maleta</code>: Getrennt leben. Der Reißverschluss eines Koffers, ein paar Schritte und eine zugeschlagene Tür: Deine Ehe zerbricht, und ihr trennt euch, auch wenn ihr noch verheiratet seid. Dauert 2,60 Sekunden.</li>
+<li><code>inspeccion</code>: Kontrolle. Eine Kontrolle war in einem deiner Geschäfte: Fingerknöchel an der Tür, Papiere und ein Stempel. Wurde etwas gefunden, steht es auf deinem Handy unter „Leben, Ruf und Folgen“. Dauert 1,15 Sekunden.</li>
+<li><code>despido</code>: Kündigung. Dir wurde in deiner festen Stelle gekündigt: eine zugeschlagene Tür und drei fallende Töne. Dauert 1,20 Sekunden.</li>
+<li><code>diploma</code>: Kurs abgeschlossen. Du hast einen Kurs an einer Akademie abgeschlossen, und eine Fähigkeit steigt. Dauert 1,38 Sekunden.</li>
+<li><code>mision_ok</code>: Mission abgeschlossen. Du hast eine Mission abgeschlossen. Dauert 1,36 Sekunden.</li>
+<li><code>mision_fallo</code>: Mission gescheitert. Du bist bei einer Mission gescheitert oder zu Boden gegangen. Dauert 1,60 Sekunden.</li>
+<li><code>factura</code>: Rechnung, Steuer oder Gebühr. Deine Rechnungen, Steuern oder die Kreditrate wurden abgebucht: ein Belegdrucker und ein tiefer Ton. Dauert 0,95 Sekunden.</li>
+<li><code>firma_divorcio</code>: Scheidungspapiere. Ein über Papier kratzender Stift und zwei Stempel: Die Scheidung wird unterschrieben, das Verfahren beginnt, oder du änderst beim Notar deinen Güterstand. Dauert 2,20 Sekunden.</li>
+<li><code>donativo</code>: Spende. Du spendest: fallende Münzen. Dauert 0,90 Sekunden.</li>
+<li><code>cliente_enfadado</code>: Verärgerte Kundschaft. Hinter der Theke geht ein Kunde verärgert oder ohne etwas zu kaufen: ein tiefes, fallendes Grunzen. Dauert 0,45 Sekunden.</li>
+<li><code>tarea_cancelada</code>: Was bei dir noch lief, wird abgebrochen. Zwei fallende Töne und ein Federstrich: Wenn du ein Geschäft abgibst, wird abgebrochen, was dort noch läuft, etwa einer seiner Aufträge oder die Erpressung einer Bande. Dauert 0,90 Sekunden.</li>
+<li><code>cliente_contento</code>: Zufriedene Kundschaft. Hinter der Theke geht ein Kunde zufrieden: zwei aufsteigende Marimbatöne. Dauert 0,55 Sekunden.</li>
+</ul>
+<h3>Gebiete und Banden</h3>
+<p>26 Klänge. Die Warnungen für die Viertel, die dir gehören.</p>
+<ul>
+<li><code>prot_revuelta</code>: Aufruhr in einem Viertel. Eine wütende Menge und Schläge auf Metall: Eines deiner Viertel rebelliert gegen den überzogenen Preis für den Schutz. Dauert 2,40 Sekunden.</li>
+<li><code>banda_disuelta</code>: Bande aufgelöst. Du löst deine Bande auf: eine zuschlagende Metalltür, Schritte, die sich entfernen, und drei tiefe, verklingende Töne. Dauert 2,60 Sekunden.</li>
+<li><code>amenaza_barrio</code>: Bedrohung eines deiner Viertel. Eine Bande bereitet einen Überfall auf eines deiner Viertel vor oder hat ihn gerade begonnen: tiefe, immer häufigere Trommeln und zwei gespannte Töne. Schau auf dem Handy unter „Gebiete“ nach. Dauert 1,15 Sekunden.</li>
+<li><code>prot_queja</code>: Beschwerden über das Schutzgeld. Eines deiner Viertel beschwert sich darüber, was du für den Schutz verlangst: ein anschwellendes Gemurmel der Nachbarschaft. Schau auf dem Handy unter „Gebiete“ nach. Dauert 1,60 Sekunden.</li>
+<li><code>dueno_visita</code>: Besuch beim früheren Besitzer. Drei Klopfer an eine Tür und eine Ladenklingel: Du gehst zum früheren Besitzer eines Geschäfts, das du übernommen hast. Dauert 1,50 Sekunden.</li>
+<li><code>furgon_traslado</code>: Der Gefangenentransporter. Ein vorbeifahrender schwerer Diesel und klappernde Gitterstäbe darin: der Transporter, der jemanden von deinen Leuten ins Gefängnis bringt. Dauert 4,00 Sekunden.</li>
+<li><code>banda_calma</code>: Die Banden vergessen dich. Nachdem du deine Bande aufgelöst hast, hören die auf zu suchen, die hinter dir her waren: Die Straße verklingt, und zwei sanfte Töne lösen sich auf. Dauert 2,00 Sekunden.</li>
+<li><code>banda_caja</code>: Die Bandenkasse. Geld geht in deine Bandenkasse oder heraus: gezählte Scheine und eine Metallkassette, die abgeschlossen wird. Dauert 1,00 Sekunden.</li>
+<li><code>rival_sintonia</code>: Die Melodie deines Rivalen. Ein anschwellendes tiefes Dröhnen und drei fallende Töne mit einem Beben: Jemand aus der Konkurrenz, der sich an dich erinnert, ist gerade aufgetaucht oder dir wieder entwischt. Klingt es von einem Ort, ist die Person dort. Dauert 3,00 Sekunden.</li>
+<li><code>calabozo_puerta</code>: Die Zellentür. Ein gleitender Riegel, ein aufgehendes Gitter und der Schlag am Anschlag: Jemand von deinen Leuten kommt aus der Zelle. Dauert 3,00 Sekunden.</li>
+<li><code>orden_acompanantes</code>: Ein Befehl an deine Leute. Zwei Klopfer aufs Blech und ein kurzer Pfiff: Mit Umschalt J gibst du deiner Bande oder deinen Leibwächtern im Fahrzeug einen Befehl. Dauert 0,70 Sekunden.</li>
+<li><code>prot_cierre</code>: Ein Geschäft in deinem Viertel schließt. Ein herunterratternder Metallrollladen: Ein Laden in deinem Viertel schließt, weil die Rechnung bei dem, was du von ihm verlangst, nicht aufgeht. Dauert 1,50 Sekunden.</li>
+<li><code>banda_sede</code>: Ein neues Hauptquartier für deine Bande. Ein Schlüsselbund, ein hochgehender Rollladen und ein offener Akkord: Jetzt passen mehr Leute hinein. Dauert 1,80 Sekunden.</li>
+<li><code>conspiracion_pista</code>: Ein Tipp, was eine Bande ausheckt. Ein tiefer doppelter Herzschlag und ein Flüstern: Du bekommst einen Tipp, dass eine Bande etwas gegen das Deine plant. Schau auf dem Handy unter „Die Straße und die Polizei“ nach. Dauert 1,60 Sekunden.</li>
+<li><code>prestamo_sale</code>: Ein verliehenes Fahrzeug fährt los. Zwei Türenschläge und ein wegfahrender Motor: Jemand aus deiner Bande fährt mit deinem Fahrzeug und der Ware in eine andere Ortschaft. Dauert 2,20 Sekunden.</li>
+<li><code>prestamo_vuelve</code>: Ein verliehenes Fahrzeug kommt zurück. Ein näher kommender Motor und ein Bündel Scheine: Die Warenfuhre ist zurück und bringt dir die Einnahmen. Dauert 2,20 Sekunden.</li>
+<li><code>banda_ascenso</code>: Eine Beförderung in deiner Bande. Jemand von deinen Leuten steigt im Rang auf: zwei Klapse auf den Rücken und drei feste, aufsteigende Töne. Dauert 1,10 Sekunden.</li>
+<li><code>tiros_lejanos</code>: Ferne Schüsse. Dumpfe Salven, die zwischen den Häusern hallen, weit weg: Eine Bande ohne Boss kämpft in ihrem Nachfolgekrieg darum, wer das Sagen hat. Dauert 2,60 Sekunden.</li>
+<li><code>territorio</code>: Gebiet erobert. Ein Viertel geht in deinen Besitz über. Dauert 1,56 Sekunden.</li>
+<li><code>banda_candidato</code>: Jemand will in deine Bande. Drei Klopfer an eine Tür und ein kurzer Pfiff: Du findest die Person unter „Deine Bande“, bei denen, die beitreten wollen. Dauert 1,10 Sekunden.</li>
+<li><code>tarea_marca</code>: Kästchen angekreuzt. In der Liste der Gruppenaufgaben setzt du bei jemandem von deinen Leuten ein Häkchen: ein Klick mit aufsteigendem Ton. Dauert 0,16 Sekunden.</li>
+<li><code>tarea_desmarca</code>: Kästchen nicht angekreuzt. Du entfernst das Häkchen bei jemandem in der Liste: derselbe Klick, gedämpfter, mit fallendem Ton. Dauert 0,16 Sekunden.</li>
+<li><code>prestamo_control</code>: Polizeikontrolle auf der Fahrt. Eine kurze Sirene und ein Pfiff: Das Bandenmitglied mit der Ware wird an einer Kontrolle angehalten. Dauert 1,60 Sekunden.</li>
+<li><code>llaves_local</code>: Schlüssel eines übernommenen Lokals. Ein Geschäft wird deines, ohne dass du es kaufst: ein Schlüsselbund und das sich drehende Schloss. Dauert 0,95 Sekunden.</li>
+<li><code>barrio_perdido</code>: Viertel verloren. Eine Bande hat dir ein Viertel abgenommen: eine tiefe Glocke und fallende Töne. Dauert 1,60 Sekunden.</li>
+<li><code>barrio_defendido</code>: Viertel verteidigt. Du hast einen Überfall abgewehrt oder das Versteck einer Bande ausgehoben: ein Trommelwirbel und drei aufsteigende Töne. Dauert 1,25 Sekunden.</li>
+</ul>
+<h3>Online und im Rollenspiel spielen</h3>
+<p>13 Klänge. Hinweise aus dem gemeinsamen Spiel und von den Rollenspielkanälen des Servers.</p>
+<ul>
+<li><code>chat_accion</code>: Aktion einer Figur. Auf einem Server beschreibt jemand in der Nähe, was die Spielfigur tut, zum Beispiel eine Tür öffnen: ein kurzes Rascheln mit einem Ton darauf. Dauert 0,45 Sekunden.</li>
+<li><code>temporada_fin</code>: Ein Saisonereignis endet. Auf einem Server endet das Saisonereignis: ein abbrechendes Senderrauschen und zwei fallende Töne. Dann heißt es, wie es ausgegangen ist. Dauert 1,40 Sekunden.</li>
+<li><code>amigo_sale</code>: Freund geht. Beim Spielen mit Freunden: Jemand geht, oder du trennst die Verbindung. Drei fallende Töne. Dauert 0,77 Sekunden.</li>
+<li><code>amigo_entra</code>: Freund kommt. Beim Spielen mit Freunden: Jemand tritt dem Spiel bei, oder du verbindest dich. Drei aufsteigende Töne. Dauert 0,77 Sekunden.</li>
+<li><code>social_trato</code>: Geschäft in der Jobbörse. Auf einem Server ein Geschäft in der Jobbörse: Du schreibst einen Auftrag aus, erledigst einen, bekommst, was du verlangt hast, oder wirst bezahlt. Zwei Handschläge und ein paar Münzen. Dauert 0,90 Sekunden.</li>
+<li><code>chat_personaje</code>: Nachricht als Spielfigur. Auf einem Server spricht jemand in der Nähe als Spielfigur, oder du tust es: zwei tiefe, warme Töne, langsamer als die der normalen Nachrichten. Dauert 0,64 Sekunden.</li>
+<li><code>chat_fuera</code>: Nachricht außerhalb der Rolle. Auf einem Server spricht jemand als Person am Rechner und nicht als Spielfigur: zwei trockene Holzschläge. Der ganze Server hört es. Dauert 0,30 Sekunden.</li>
+<li><code>chat</code>: Nachricht. Beim Spielen mit Freunden kommt eine Nachricht an oder wird gesendet: zwei schnelle, hohe Töne. Danach wird sie vorgelesen. Dauert 0,29 Sekunden.</li>
+<li><code>radio_pirata</code>: Piratensender. Auf einem Server startet der Betreiber ein Saisonereignis: Die Skala läuft durch Rauschen, bis der Piratensender einrastet. Dann wird die Ankündigung vorgelesen. Dauert 1,60 Sekunden.</li>
+<li><code>espera_servidor</code>: Warten auf den Server. Auf einem Server ist die Verbindung abgerissen oder der Server wird aktualisiert, und das Spiel wartet, um von selbst wieder beizutreten: zwei langsame, schwache Töne, der zweite tiefer. Es wiederholt sich alle paar Sekunden. Dauert 1,64 Sekunden.</li>
+<li><code>social_eco</code>: Widerhall dessen, der gefallen ist. Auf einem Server kommst du dort vorbei, wo kürzlich jemand gefallen ist: ein dumpfer, ferner Schlag, der sich immer leiser wiederholt, mit einem kalten Hauch. Dann heißt es, was mit der Person passiert ist. Dauert 2,20 Sekunden.</li>
+<li><code>boletin_radio</code>: Wirtschaftsmeldungen. Auf einem Server, jeden Montag im Spiel: die Kennmelodie der Wirtschaftsmeldungen des Piratensenders, ein ratternder Fernschreiber und drei Glockentöne. Dann werden die Schwarzmarktpreise vorgelesen. Dauert 1,80 Sekunden.</li>
+<li><code>social_nota</code>: Zettel von jemand anderem. Auf einem Server kommst du an einem Zettel vorbei, den jemand anderes hinterlassen hat, oder du hinterlässt selbst einen: ein Papier, das sich mit zwei Knistern entfaltet. Es klingt von dort, wo der Zettel liegt, und dann wird er vorgelesen. Dauert 0,90 Sekunden.</li>
+</ul>
+<h3>Brett- und Kartenspiele, Karaoke und Turniere</h3>
+<p>25 Klänge. Die Karten, der Würfel, die Parchís-Steine und Schachfiguren, die Karaoke-Töne und -Begleitungen, der Applaus und die Turniermelodie. Die Karaoke-Töne müssen nach Höhe unterscheidbar sein: tief, mittel und hoch. Die Begleitungen laufen ohne Unterbrechung in Schleife und dauern genau acht Schläge: Änderst du eine, halte ihren Rhythmus.</p>
+<ul>
+<li><code>mesa_cante</code>: Ansagen beim Tute. Zwei Karten klatschen auf den Tisch und zwei aufsteigende Töne: Jemand sagt die Zwanzig oder die Vierzig an. Dauert 0,90 Sekunden.</li>
+<li><code>aplausos</code>: Applaus. Eine ganze Bar applaudiert: Du hast beim Karaoke gut gesungen oder ein Turnier gewonnen. Dauert 2,60 Sekunden.</li>
+<li><code>abucheos</code>: Buhrufe. Leise Stimmen, die in ein langes „Buuuh“ absinken, und ein Pfiff: Das Karaoke ist nicht gut gelaufen. Dauert 2,20 Sekunden.</li>
+<li><code>mesa_dado</code>: Der Parchís-Würfel. Der Würfel wird im Becher geschüttelt und springt dreimal auf dem Brett, bis er liegen bleibt. Dauert 1,00 Sekunden.</li>
+<li><code>truco_canto</code>: Eine Ansage beim Truco. Ein Schlag auf den Tisch und ein kräftiger Bläsereinsatz: Beim Truco sagt jemand Truco, Envido oder Flor an. Dauert 0,70 Sekunden.</li>
+<li><code>mesa_escoba</code>: Escoba. Ein schnelles Wischen von Karten über den Filz und drei fröhliche, aufsteigende Töne: Jemand nimmt alle Karten vom Tisch und macht eine Escoba. Dauert 1,00 Sekunden.</li>
+<li><code>karaoke_base_2</code>: Karaoke, Balladenbegleitung. Lange, sanfte Akkorde, ein Bass und ein Fingerschnippen: die Begleitung für die Karaoke-Balladen. Es läuft ohne Unterbrechung in Schleife. Läuft in einer Schleife. Dauert 6,32 Sekunden.</li>
+<li><code>karaoke_centro</code>: Karaoke, Note in der Mitte. Ein mittleres Glöckchen, in der Mitte: Drück Pfeil auf. Dauert 0,32 Sekunden.</li>
+<li><code>karaoke_izq</code>: Karaoke, Note links. Ein tiefes Glöckchen, links: Drück Pfeil links. Dauert 0,32 Sekunden.</li>
+<li><code>karaoke_der</code>: Karaoke, Note rechts. Ein hohes Glöckchen, rechts: Drück Pfeil rechts. Dauert 0,32 Sekunden.</li>
+<li><code>karaoke_base_3</code>: Karaoke, Rockbegleitung. Große Trommel, Snare und eine verzerrte Gitarre: die Begleitung für die Rocksongs beim Karaoke. Es läuft ohne Unterbrechung in Schleife. Läuft in einer Schleife. Dauert 3,81 Sekunden.</li>
+<li><code>karaoke_base_1</code>: Karaoke, Rumbabegleitung. Geschlagene Gitarre, Klatschen und Bass, ohne Melodie und Text: die Begleitung für die Rumbas beim Karaoke. Es läuft ohne Unterbrechung in Schleife. Läuft in einer Schleife. Dauert 4,80 Sekunden.</li>
+<li><code>karaoke_fallo</code>: Karaoke, verfehlte Note. Ein schräger, absteigender Summer: Du hast nicht rechtzeitig gedrückt oder die falsche Seite gewählt. Dauert 0,30 Sekunden.</li>
+<li><code>mesa_carta</code>: Karte auf dem Tisch. Ein kurzes Rascheln und der trockene Klatsch von Karton auf dem Filz: Jemand spielt eine Karte aus. Dauert 0,30 Sekunden.</li>
+<li><code>mesa_repartir</code>: Karten geben. Mehrere Karten, die nacheinander über den Filz gleiten: Das Blatt wird gegeben. Dauert 1,20 Sekunden.</li>
+<li><code>mesa_guerra</code>: Krieg, Gleichstand. Zwei Karten klatschen gleichzeitig auf den Tisch, und ein kurzer Trommelwirbel: Beim Krieg sind beide Karten gleich viel wert, und es kommt zur Schlacht. Dauert 1,00 Sekunden.</li>
+<li><code>mesa_barajar</code>: Mischen. Dutzende Karten, die schnell übereinanderfallen, und der Schlag beim Zurechtklopfen: Die Karten werden gemischt, um eine Partie zu beginnen. Dauert 1,30 Sekunden.</li>
+<li><code>parchis_avanza</code>: Parchís, die Figur rückt vor. Kleine Plastikschläge, Feld für Feld: Du ziehst eine Figur. Dauert 0,60 Sekunden.</li>
+<li><code>parchis_casa</code>: Parchís, ins Ziel. Eine Figur zieht ein, und ein kurzes Arpeggio steigt auf: Eine Figur erreicht das Ziel. Dauert 1,00 Sekunden.</li>
+<li><code>parchis_come</code>: Parchís, Schlagen. Eine Figur schlägt gegen eine andere, und eine rollt weg: Jemand schlägt eine Figur und schickt sie nach Hause. Dauert 1,10 Sekunden.</li>
+<li><code>ajedrez_jaque</code>: Schach, Schach. Zwei Warntöne, der zweite höher: Ein König steht im Schach. Dauert 1,00 Sekunden.</li>
+<li><code>ajedrez_captura</code>: Schach, Schlagen. Zwei Holzschläge gegeneinander und eine weggleitende Figur: Eine Figur wird geschlagen. Dauert 0,70 Sekunden.</li>
+<li><code>ajedrez_mueve</code>: Schach, Zug. Ein tiefer Holzschlag mit Filz: Eine Figur setzt auf ihr Feld auf. Dauert 0,35 Sekunden.</li>
+<li><code>torneo_anuncio</code>: Turnier. Ein kurzer Trommelwirbel und drei aufsteigende Trompetentöne: Das Radio kündigt ein Turnier an, oder eines beginnt. Dauert 1,50 Sekunden.</li>
+<li><code>mus_ordago</code>: Órdago beim Mus. Eine auf den Tisch knallende Faust, die die Gläser hüpfen lässt, und ein tiefer Akkord: Jemand geht All-in, die ganze Partie auf einen Zug. Dauert 1,30 Sekunden.</li>
+</ul>
+<h3>Angeln, Casino und Spiele</h3>
+<p>42 Klänge. Angeln und die Spiele in Casino, Jahrmarkt und Sporthalle.</p>
+<ul>
+<li><code>silbato</code>: Abfahrtspfiff. Ein Sportrennen beginnt. Dauert 0,60 Sekunden.</li>
+<li><code>pesca_lanzar</code>: Angeln, Haken auswerfen. Du wirfst die Angel aus: Der Haken fällt ins Wasser. Dauert 1,15 Sekunden.</li>
+<li><code>carrete</code>: Angeln, Schnur einholen. Du holst die Schnur mit der Rolle ein. Dauert 0,90 Sekunden.</li>
+<li><code>pez_pica</code>: Angeln, sie beißen. Ein Fisch hat angebissen: Zieh sofort, innerhalb einer Sekunde. Dauert 0,60 Sekunden.</li>
+<li><code>pulso_mesa</code>: Armdrücken, Arm auf dem Tisch. Das Armdrücken ist vorbei: Ein Arm knallt auf den Tisch, und die Gläser klirren. Dauert 0,90 Sekunden.</li>
+<li><code>pulso_ritmo</code>: Armdrücken, der Takt. Der Takt, der auf den Tisch schlägt: Drück zur gleichen Zeit. Höher, je mehr du gewinnst. Dauert 0,14 Sekunden.</li>
+<li><code>billar_tronera</code>: Billard, Kugel versenkt. Die Kugel rollt und fällt in die Tasche. Dauert 0,75 Sekunden.</li>
+<li><code>billar_tacada</code>: Billard, Stoß. Der Queue trifft die Spielkugel, und die Spielkugel trifft die Kugel. Dauert 0,30 Sekunden.</li>
+<li><code>bingo_tienes</code>: Bingo, du hast es. Zwei sanfte, klare Töne, der zweite höher: Mit dieser Zahl hast du eine Reihe oder Bingo. Ruf es aus. Dauert 0,50 Sekunden.</li>
+<li><code>bingo_bola</code>: Bingo, eine Kugel kommt. Die sich drehende Trommel mit den Kugeln und eine Kugel, die in die Schale fällt: Beim Bingo kommt eine neue Zahl. Dauert 1,00 Sekunden.</li>
+<li><code>bingo_premio</code>: Bingo, Gewinn. Kurzer Applaus des ganzen Saals und ein paar Glöckchen: Du hast eine Reihe oder Bingo gewonnen. Dauert 1,50 Sekunden.</li>
+<li><code>bolos_rodar</code>: Bowling, die Kugel rollt. Die Kugel rollt die Bahn entlang zu den Pins, von der Seite, von der du sie geworfen hast. Dauert 1,30 Sekunden.</li>
+<li><code>bolos_pleno</code>: Bowling, Pins fallen. Die Pins fallen: je mehr, desto lauter. Dauert 0,90 Sekunden.</li>
+<li><code>fichas</code>: Chips. Beim Poker legt jemand Chips in den Pott. Dauert 0,35 Sekunden.</li>
+<li><code>basura_contenedor</code>: Container der Genossenschaft. Du wirfst deinen Müllsack in den Container am Hafen oder an der Fischhalle: der Deckel, das Hineinfallende und der Schlag beim Zufallen. Dauert 1,30 Sekunden.</li>
+<li><code>dardo</code>: Dartpfeil. Der Dartpfeil pfeift durch die Luft und bleibt in der Scheibe stecken. Dauert 0,32 Sekunden.</li>
+<li><code>caballos_galope</code>: Galopp der Pferde. Das Pferderennen läuft. Läuft in einer Schleife. Dauert 1,18 Sekunden.</li>
+<li><code>hipodromo_salida</code>: Glocke der Rennbahn. Die Boxen öffnen sich: Das Rennen beginnt. Dauert 1,00 Sekunden.</li>
+<li><code>golf_hoyo</code>: Golf, Ball im Loch. Der Ball rollt ins Loch. Dauert 0,60 Sekunden.</li>
+<li><code>golf_golpe</code>: Golf, Schlag. Der Schläger zischt durch die Luft und trifft den Ball. Dauert 0,40 Sekunden.</li>
+<li><code>campana_ring</code>: Gong beim Boxkampf. Ein Kampf im Fitnessstudio beginnt. Dauert 1,20 Sekunden.</li>
+<li><code>caza_huye</code>: Jagd, das Tier flieht. Das Tier rennt davon: Es hat dich gehört, oder du hast danebengeschossen. Dauert 1,10 Sekunden.</li>
+<li><code>caza_reclamo</code>: Jagd, Lockruf. Du benutzt den Lockruf, um die Tiere anzulocken, die darauf reagieren. Dauert 0,70 Sekunden.</li>
+<li><code>caza_crujido</code>: Jagd, Rascheln. Etwas Kleines bewegt sich im trockenen Laub, dort, wo es ist. Dauert 0,50 Sekunden.</li>
+<li><code>caza_pasos</code>: Jagd, Schritte eines Tiers. Ein großes Tier geht durchs Gebüsch, dort, wo es ist. Dauert 0,90 Sekunden.</li>
+<li><code>cartas</code>: Karten werden ausgeteilt. Beim Poker werden die Karten ausgeteilt, oder eine kommt auf den Tisch. Dauert 0,40 Sekunden.</li>
+<li><code>simon_2</code>: Memory-Maschine, Pfeil ab. Der tiefste Ton des Klang-Memorys. Dauert 0,45 Sekunden.</li>
+<li><code>simon_0</code>: Memory-Maschine, Pfeil auf. Der höchste Ton des Klang-Memorys. Dauert 0,45 Sekunden.</li>
+<li><code>simon_3</code>: Memory-Maschine, Pfeil links. Der zweittiefste Ton des Klang-Memorys. Dauert 0,45 Sekunden.</li>
+<li><code>simon_1</code>: Memory-Maschine, Pfeil rechts. Der zweithöchste Ton des Klang-Memorys. Dauert 0,45 Sekunden.</li>
+<li><code>basura_sacar</code>: Müll aus dem Wasser holen. Du fischst ein Stück Müll aus dem Wasser: das Platschen und das abtropfende Wasser. Dauert 1,00 Sekunden.</li>
+<li><code>basura_bolsa</code>: Müll in den Sack. Du hast etwas an der Angel, das kein Fisch ist, etwa einen alten Stiefel: Es kommt in deinen Müllsack, der raschelt. Dauert 0,60 Sekunden.</li>
+<li><code>ruleta</code>: Roulette. Das Roulette im Casino dreht sich. Dauert 2,40 Sekunden.</li>
+<li><code>basura_chatarra</code>: Schrott vom Grund. Beim Tauchen holst du ein schweres Teil vom Grund, etwa ein versunkenes Motorrad oder einen Einkaufswagen: schabendes Metall und Blasen. Dauert 1,40 Sekunden.</li>
+<li><code>tenis_bote</code>: Tennis, Aufspringen. Der Ball springt auf deiner Seite des Platzes auf, von der Seite, von der er kommt: Schlag ihn gleich danach. Dauert 0,12 Sekunden.</li>
+<li><code>tenis_golpe</code>: Tennis, Schlägertreffer. Ein Schlag auf den Ball: der des Gegners leiser und von seiner Seite, deiner lauter. Dauert 0,12 Sekunden.</li>
+<li><code>basura_flota</code>: Treibender Müll. Bei einer Putzrunde klingt das nächste Teil von dort, wo es ist, öfter, je näher du bist; das auf dem Grund tiefer. Dauert 0,50 Sekunden.</li>
+<li><code>diana_ok</code>: Volltreffer. Du hast eine Zielscheibe an der Schießbude getroffen. Dauert 0,20 Sekunden.</li>
+<li><code>dados</code>: Würfel. Die Würfel rollen. Dauert 0,80 Sekunden.</li>
+<li><code>punteria_tono</code>: Zielen nach Tonhöhe. Beim Billard, Darts, Bowling, Golf und bei der Jagd: Es klingt von der Seite, zu der du dich drehen musst, höher, je näher du bist. Beim Kraftbalken geht es auf und ab. Dauert 0,07 Sekunden.</li>
+<li><code>punteria_centro</code>: Zielen, genau richtig. Der doppelte Klopfer: Du zielst gut, oder der Kraftbalken geht durch die richtige Stelle. Drück Enter. Dauert 0,14 Sekunden.</li>
+<li><code>diana</code>: Zielscheibe der Schießbude. Ein Ziel erscheint: Schieß zu der Seite, von der es klingt. Dauert 0,25 Sekunden.</li>
+</ul>
+<h3>Spielautomaten und neue Geschäfte</h3>
+<p>13 Klänge. Die Spielautomaten jedes Ortes (Walzen, Gewinn, Jackpot und Glücksrad) und was du bei den neuen Geschäften hörst: Waschanlage, Kino, Druckerei, Behördenservice, Spielhalle und dein Radiosender.</p>
+<ul>
+<li><code>lavado_coches</code>: Autowäsche. Der Hochdruckstrahl und die sich drehenden Bürsten: Du wäschst dein Fahrzeug. Dauert 3,00 Sekunden.</li>
+<li><code>rueda_fortuna</code>: Das Glücksrad. Das Rad dreht sich mit klackender Zunge, wird langsamer und bleibt auf einem Feld stehen. Dauert 3,40 Sekunden.</li>
+<li><code>proyector_cine</code>: Der Kinoprojektor. Das Rattern des Films und das Summen des Motors: Die Vorstellung beginnt. Dauert 3,00 Sekunden.</li>
+<li><code>sello_documentos</code>: Der Stempel der Kanzlei. Ein Tupfer auf dem Stempelkissen und der Stempelschlag aufs Papier: neue Papiere. Dauert 0,70 Sekunden.</li>
+<li><code>imprenta_billetes</code>: Die Druckerei bei Nacht. Der Schlag der Presse und der Bogen, der herauskommt, immer wieder: Die Druckerei läuft an. Dauert 3,00 Sekunden.</li>
+<li><code>emisora_sintonia</code>: Die Kennmelodie deines Radiosenders. Fünf Töne mit ihrem Akkord, wie im Radio: Deine Sendung beginnt. Dauert 2,30 Sekunden.</li>
+<li><code>recreativo_ambiente</code>: Die Spielhalle. Piepser und Automatenmelodien überall: Du spielst eine Partie in der Spielhalle. Dauert 3,00 Sekunden.</li>
+<li><code>tragaperras_cofre</code>: Spielautomat mit Geschichte, die Truhe. Der Riegel, der knarrend aufgehende Holzdeckel und die glänzenden Münzen darin: Du öffnest eine Truhe aus der Geschichte des Spielautomaten. Dauert 1,00 Sekunden.</li>
+<li><code>tragaperras_pista</code>: Spielautomat mit Geschichte, ein Hinweis. Ein metallisches Klirren des Automaten und ein geheimnisvoller, nachklingender Akkord: Die Geschichte des Spielautomaten geht weiter. Dauert 0,60 Sekunden.</li>
+<li><code>tragaperras_capitulo</code>: Spielautomat mit Geschichte, Kapitel abgeschlossen. Eine kurze Automatenfanfare, aufsteigende Töne und ein Schlussakkord mit Glöckchen: Du hast ein Kapitel der Geschichte abgeschlossen. Dauert 2,00 Sekunden.</li>
+<li><code>tragaperras_bote</code>: Spielautomaten, der große Jackpot oder Freispiele. Glocken, die nicht aufhören, eine Sirene und ein Münzregen: der Große Jackpot oder drei Sterne mit ihren Freispielen. Dauert 3,20 Sekunden.</li>
+<li><code>tragaperras_giro</code>: Spielautomaten, die Walzen. Du drehst: Die Walzen rattern schnell und bleiben eine nach der anderen mit einem harten Schlag stehen. Dauert 1,70 Sekunden.</li>
+<li><code>tragaperras_premio</code>: Spielautomaten, Gewinn. Ein Gewinndreh: kleine, aufsteigende Glöckchen und Münzen, die in die Schale fallen. Dauert 1,50 Sekunden.</li>
+</ul>
+<h3>Kirchen, Messe, Feste und Hochzeiten</h3>
+<p>22 Klänge. Was du in einer Kirche und bei ihren Zeremonien hörst: das steinerne Kirchenschiff, die Glocken, die Orgel, der Gesang, die Prozession durch die Straßen und die Hochzeit. Kirchenschiff und Prozessionskapelle laufen nahtlos in Schleife: Das Ende muss an den Anfang anschließen.</p>
+<ul>
+<li><code>campanilla</code>: Altarglöckchen. Drei Schläge eines Handglöckchens, hoch und klar: der feierlichste Moment der Messe, in Stille. Dauert 2,80 Sekunden.</li>
+<li><code>confesionario</code>: Beichtstuhl. Das Holztürchen des Beichtstuhls, das aufgleitende Gitter und jemand, der sich niederkniet. Dauert 1,50 Sekunden.</li>
+<li><code>fiesta_carnaval</code>: Blaskapelle im Karneval. Große Trommel, Snare und eine Bläsermelodie, mit der Menge: Karneval oder der Umzug der Heiligen Drei Könige. Läuft in einer Schleife. Dauert 7,80 Sekunden.</li>
+<li><code>fiesta_barcos</code>: Bootsprozession. Schiffshörner verschiedener Tonlagen über dem Wasser: die Seeprozession der Virgen del Carmen. Läuft in einer Schleife. Dauert 7,70 Sekunden.</li>
+<li><code>fiesta_feria</code>: Der Jahrmarkt. Eine Jahrmarktsorgel im Walzertakt und Leute zwischen den Buden: der Jahrmarkt. Es klingt von seinem Platz aus. Läuft in einer Schleife. Dauert 7,00 Sekunden.</li>
+<li><code>anillos</code>: Die Ringe. Zwei Goldringe, die beim Berühren klingen, und drei aufsteigende Töne: Ihr steckt euch bei der Hochzeit die Ringe an. Dauert 2,60 Sekunden.</li>
+<li><code>vela_encender</code>: Eine Kerze anzünden. Ein Streichholz, das angerissen wird und aufflammt, und die sanfte Flamme einer Kerze. Dauert 1,60 Sekunden.</li>
+<li><code>fiesta_cohetes</code>: Festraketen. Ein aufsteigendes Pfeifen, der Knall und das Prasseln: Ein Fest aus dem Kalender beginnt. Dauert 2,60 Sekunden.</li>
+<li><code>rezo_murmullo</code>: Gemurmel beim Beten. Viele Stimmen, die gleichzeitig leise beten, die Worte undeutlich: die antwortende Gemeinde oder jemand im stillen Gebet. Dauert 3,80 Sekunden.</li>
+<li><code>canto_asamblea</code>: Gesang der Gemeinde. Viele Leute, die zusammen eine einfache Melodie singen, manche Stimmen voraus und andere hinterher: der Gesang in der Messe oder der Chor. Dauert 6,00 Sekunden.</li>
+<li><code>fiesta_nochevieja</code>: Glockenschläge an Silvester. Die Viertelschläge, die zwölf Glockenschläge und der Ruf „Frohes neues Jahr“: Silvester um Mitternacht auf dem Platz. Dauert 13,00 Sekunden.</li>
+<li><code>nave_iglesia</code>: In einer Kirche. Du bist in einer Kirche: das steinerne Schiff, still und kühl, mit einem fernen Husten, einer knarrenden Bank und Schritten im Hintergrund, alles mit langem Echo. Läuft in einer Schleife. Dauert 7,80 Sekunden.</li>
+<li><code>fiesta_hogueras</code>: Johannisfeuer. Knisterndes Feuer und Leute drumherum: Freudenfeuer eines Festes. Es klingt von seinem Platz aus. Läuft in einer Schleife. Dauert 7,70 Sekunden.</li>
+<li><code>puerta_iglesia</code>: Kirchentür. Du betrittst oder verlässt eine Kirche: Die dicke Holztür knarrt in den Angeln und fällt mit dumpfem Schlag zu. Dauert 2,60 Sekunden.</li>
+<li><code>campanas_misa</code>: Messglocken. Zwei Glocken läuten abwechselnd: der Ruf zur Messe. In der Nähe einer Kirche läuten sie eine Weile vor Beginn; drinnen am Anfang und am Ende. Dauert 6,20 Sekunden.</li>
+<li><code>cepillo_monedas</code>: Münzen im Opferstock. Ein paar Münzen fallen in eine Holzkiste und klimpern aneinander: Du gibst in die Kollekte oder den Opferstock, oder jemand leert ihn. Dauert 1,20 Sekunden.</li>
+<li><code>organo</code>: Orgel. Ein paar Orgelakkorde, die im Kirchenschiff verklingen: der Einzug des Priesters, der Segen oder die Hochzeit. Dauert 7,50 Sekunden.</li>
+<li><code>procesion_banda</code>: Prozessionskapelle. Ein langsamer Marsch aus Trompeten und Tuba, mit großer Trommel und Snare: die Prozession am Festtag. Auf der Straße klingt es von dort, wo sie ist, und sie zieht weiter. Läuft in einer Schleife. Dauert 7,88 Sekunden.</li>
+<li><code>boda_arroz</code>: Reis und Applaus. Reis, der wie feiner Regen fällt, Applaus und ein „Hoch!“: Auszug aus einer Hochzeit oder Taufe. Dauert 3,00 Sekunden.</li>
+<li><code>pasos_nave</code>: Schritte im Kirchenschiff. Schuhe auf Steinfliesen, mit Widerhall: Jemand steht auf oder geht zum Altar. Dauert 3,00 Sekunden.</li>
+<li><code>fiesta_verbena</code>: Straßenfest. Ein Paso-doble-Akkordeon mit großer Trommel und tanzenden Leuten: das Straßenfest bei einem großen Fest. Läuft in einer Schleife. Dauert 7,80 Sekunden.</li>
+<li><code>toque_difuntos</code>: Totenglocke. Eine tiefe, einzelne, sehr langsame Glocke: eine Beerdigung. Dauert 7,50 Sekunden.</li>
+</ul>
+<h3>Stadion, Theater, Konzerte, Universität und Bibliothek</h3>
+<p>34 Klänge. Fußball im Städtischen Stadion, Theater und Konzerte, Vorlesungen und Prüfungen an der Universität und der Lesesaal der Bibliothek. Die Mengen in Stadion und Lokalen, Hörsaal und Lesesaal laufen nahtlos in Schleife: Das Ende muss an den Anfang anschließen.</p>
+<ul>
+<li><code>graduacion</code>: Abschlussfeier. Eine Bläserfanfare und Applaus in der Aula: Du machst deinen Abschluss an der Universität. Dauert 5,00 Sekunden.</li>
+<li><code>aplausos_teatro</code>: Applaus im Theater. Ein ganzes Publikum applaudiert: Ein Teil der Vorstellung endet, oder die Mitwirkenden verbeugen sich. Dauert 4,00 Sekunden.</li>
+<li><code>balon_poste</code>: Ball an die Latte. Ein harter Schlag und das vibrierende Metall des Tores: Pfostenschuss. Dauert 1,30 Sekunden.</li>
+<li><code>examen_aprobado</code>: Bestanden. Vier klare, aufsteigende Töne: Du hast eine Prüfung bestanden. Dauert 0,93 Sekunden.</li>
+<li><code>sello_biblioteca</code>: Bibliotheksstempel. Das Piepen des Strichcodelesers und der Stempelschlag: eine Ausleihe, eine Rückgabe oder eine Einschreibung. Dauert 0,80 Sekunden.</li>
+<li><code>afinar_orquesta</code>: Das Orchester stimmt. Das A der Oboe und alle Instrumente darüber: Gleich beginnt ein Konzert oder Musical. Dauert 4,50 Sekunden.</li>
+<li><code>publico_sala</code>: Das Publikum im Saal. Ein Gemurmel aus Sitzen, Husten und einem aufgeschlagenen Programmheft: Du wartest, dass die Vorstellung beginnt. Es läuft nahtlos in Schleife. Dauert 7,80 Sekunden.</li>
+<li><code>po_mazo</code>: Der Hammer der Ratssitzung. Zwei Holzschläge in einem hallenden Raum: Die Ratssitzung stimmt über eine Verordnung ab. Dauert 1,00 Sekunden.</li>
+<li><code>telon</code>: Der Vorhang. Der streifende schwere Stoff, die Seile in der Rolle und der Schlag auf den Boden: Der Vorhang geht auf oder zu. Dauert 3,00 Sekunden.</li>
+<li><code>urna</code>: Die Stimme in der Urne. Du hast bei den Wahlen abgestimmt: Der Umschlag streift den Schlitz und fällt in die Urne. Dauert 0,90 Sekunden.</li>
+<li><code>po_recuento</code>: Die Stimmenauszählung. Das Gemurmel im Saal, das Rascheln der Stimmzettel und drei aufsteigende Töne: Der Wahlkampf beginnt, oder wer gewonnen hat, steht fest. Dauert 1,40 Sekunden.</li>
+<li><code>examen_suspenso</code>: Durchgefallen. Zwei sanfte, fallende Töne: Du bist durch eine Prüfung gefallen. Du kannst sie wiederholen. Dauert 1,10 Sekunden.</li>
+<li><code>po_favor</code>: Ein Gefallen wird eingefordert. Ein Stempel auf Papier und zwei aufsteigende Töne: Du löst einen Gefallen ein, den man dir schuldet. Dauert 0,60 Sekunden.</li>
+<li><code>po_secreto</code>: Ein Geheimnis. Ein gleitendes Papier und zwei tiefe, dicht aufeinanderfolgende Töne: Du entdeckst ein Geheimnis eines mächtigen Menschen oder nutzt es. Dauert 0,90 Sekunden.</li>
+<li><code>concierto_pop</code>: Ein Popkonzert. Ein Tanzrhythmus, Keyboardakkorde und eine eingängige Melodie: Es läuft Pop oder ein Musical. Dauert 4,00 Sekunden.</li>
+<li><code>concierto_rock</code>: Ein Rockkonzert. Schlagzeug, Bass und eine verzerrte Gitarre: Es läuft Rock. Dauert 4,00 Sekunden.</li>
+<li><code>pasar_pagina</code>: Eine Seite umblättern. Papier, das angehoben wird und fällt: Du lernst eine Lektion oder gehst zum nächsten Teil. Dauert 0,60 Sekunden.</li>
+<li><code>po_chantaje</code>: Erpressung. Ein Umschlag, der zugeklebt wird, und ein tiefer, gespannter, absteigender Akkord: Du erpresst jemanden, oder jemand erpresst dich. Dauert 0,90 Sekunden.</li>
+<li><code>flamenco_palmas</code>: Flamenco. Gitarrenschrammeln, Klatschen im Takt und Schläge auf den Cajón: Es läuft Flamenco. Dauert 4,20 Sekunden.</li>
+<li><code>estadio_canticos</code>: Gesänge von den Rängen. Die Ränge rufen zweimal „A-tlé-ti-co!“, mit der großen Trommel auf jedem Schlag: Die Mannschaften kommen heraus, oder die Fans heizen sich an. Dauert 4,20 Sekunden.</li>
+<li><code>audiolibro</code>: Hörbuch. Das Klicken der Kopfhörer und zwei sanfte Glockentöne: Ein Hörbuchkapitel beginnt oder endet. Dauert 1,30 Sekunden.</li>
+<li><code>aula_clase</code>: In einem Hörsaal. Das Gemurmel eines Seminars: Stühle, ein Husten und Stifte. Du bist an der Universität. Läuft in einer Schleife. Dauert 7,80 Sekunden.</li>
+<li><code>musica_clasica</code>: Klassische Musik. Streicher, die eine Phrase in einem Saal mit Hall spielen: ein Konzert mit klassischer Musik. Dauert 5,50 Sekunden.</li>
+<li><code>tiza_pizarra</code>: Kreide an der Tafel. Grobe Kreidestriche und das Klopfen des Schlusspunkts: Die Lehrperson erklärt an der Tafel. Dauert 1,50 Sekunden.</li>
+<li><code>risas_publico</code>: Lachen im Publikum. Gelächter, das anschwillt, sich ausbreitet und verebbt: eine Komödie. Dauert 3,50 Sekunden.</li>
+<li><code>biblioteca_sala</code>: Lesesaal der Bibliothek. Fast Stille: eine Buchseite, ein Stuhl, ferne Schritte und ein gedämpftes Husten. Du bist in der Stadtbibliothek. Läuft in einer Schleife. Dauert 8,80 Sekunden.</li>
+<li><code>opera_aria</code>: Oper. Eine Sopranstimme, die einen Ton über dem Orchester hält: eine Oper. Dauert 5,50 Sekunden.</li>
+<li><code>silbato_arbitro</code>: Pfiff des Schiedsrichters. Zwei kurze Pfiffe und ein langer, sehr hoch: Eine Halbzeit beginnt oder endet, oder der Schiedsrichter pfeift ein Foul. Dauert 1,20 Sekunden.</li>
+<li><code>estadio_pitos</code>: Pfiffe von den Rängen. Pfiffe auf den Fingern auf allen Rängen und lautes Buhen: ein Tor des Gegners oder eine Entscheidung des Schiedsrichters, die niemandem gefällt. Dauert 2,60 Sekunden.</li>
+<li><code>estadio_publico</code>: Publikum im Stadion. Die Menge im Stadtstadion, während Atlético Bravo spielt: Tausende Stimmen, Wellen von Gesängen und in der Ferne die große Trommel. Drinnen im Hintergrund; von der Straße klingt es vom Stadion her. Läuft in einer Schleife. Dauert 7,80 Sekunden.</li>
+<li><code>megafonia_estadio</code>: Stadiondurchsage. Zwei Hinweistöne über die Lautsprecher, mit dem Echo der Ränge: Gleich kommt eine Durchsage. Auch bei der Abschlussfeier. Dauert 2,40 Sekunden.</li>
+<li><code>estadio_gol</code>: Tor. Das ganze Stadion brüllt auf einmal, mit großer Trommel und Horn: ein Tor von Atlético. Dauert 3,60 Sekunden.</li>
+<li><code>timbre_clase</code>: Unterrichtsklingel. Eine elektrische Klingel, die eine Sekunde läutet: Der Unterricht beginnt oder endet. Dauert 1,60 Sekunden.</li>
+<li><code>estadio_ocasion</code>: Vertane Chance. Ein „Oooh!“ der ganzen Tribüne, das ansteigt und plötzlich abbricht: Der Ball ging knapp am Pfosten vorbei. Dauert 1,80 Sekunden.</li>
+</ul>
+<h3>Bergwerk, Feld und Fähre</h3>
+<p>26 Klänge. Die Arbeiten im Bergwerk La Esperanza, in der Genossenschaft Villaseca und auf der Fähre zu den Inseln: was dich führt, was vor Gefahr warnt und was du beim Arbeiten hörst. Stollen, Bohrer, Grubengasmelder, Ackerfurche, Fährmotor und Wellen laufen ohne Unterbrechung in Schleife: Das Ende muss an den Anfang anschließen.</p>
+<ul>
+<li><code>riego</code>: Bewässerung. Das Wasser läuft aus dem Bewässerungsgraben durch die Furchen deiner Parzelle. Dauert 2,50 Sekunden.</li>
+<li><code>perforadora</code>: Bohrer. Der Presslufthammer gegen den Fels: Du bohrst ein Sprengloch. An den Stollenkreuzungen klingt das Bohren deiner Kumpel Richtung Abbau: Folge ihm. Läuft in einer Schleife. Dauert 1,92 Sekunden.</li>
+<li><code>crujido_entibado</code>: Der Ausbau knarrt. Das Holz, das die Decke hält, ächzt auf einer Seite unter der Last: Geh sofort weg, mit Pfeil ab. Dauert 2,00 Sekunden.</li>
+<li><code>jaula_mina</code>: Der Förderkorb. Du fährst den Schacht hinunter oder hinauf: das knarrende Seil, das Gitter, das Rattern und der Wind im Schacht. Dauert 4,00 Sekunden.</li>
+<li><code>camion_descarga</code>: Der Lastwagen beim Abladen. Drei Rückfahrpiepser, das Zischen der Hydraulik und zwei abgesetzte Paletten: Material kommt auf der Baustelle an, oder du lädst es auf. Dauert 2,80 Sekunden.</li>
+<li><code>hormigonera</code>: Die Betonmischmaschine. Der summende Motor und die sich drehende Trommel mit Kies darin: Das Fundament oder der Rohbau entsteht. Dauert 2,60 Sekunden.</li>
+<li><code>surco_tierra</code>: Die Furche. Die Erde, die beim Pflügen oder Ernten aufbricht: Es klingt dorthin, wo die Furche ist. Halte sie mit dem Lenkrad vor dir. Läuft in einer Schleife. Dauert 3,85 Sekunden.</li>
+<li><code>ladrillo_paleta</code>: Die Kelle und der Ziegel. Das Kratzen von Mörtel, der sich setzende Ziegel und zwei Klopfer mit dem Griff: Eine Wand wächst, oder du setzt einen Raum auf den Plan. Dauert 1,30 Sekunden.</li>
+<li><code>linde_aviso</code>: Du kommst aus der Furche. Steine und Stoppeln unter dem Rad, auf einer Seite: Der Traktor kommt auf dieser Seite aus der Furche. Dauert 0,60 Sekunden.</li>
+<li><code>megafonia_ferry</code>: Durchsage auf der Fähre. Drei fallende Töne: eine Durchsage über die Lautsprecher der Fähre. Dauert 1,60 Sekunden.</li>
+<li><code>saco_cargar</code>: Ein Sack. Das Reiben von Sackleinen und ein schwerer, dumpfer Schlag: Du lädst einen Sack auf oder lagerst deine Ernte ein. Dauert 1,00 Sekunden.</li>
+<li><code>derrumbe</code>: Einsturz. Fallende Steine und ein tiefer Schlag: ein Einsturz im Bergwerk oder die Sprengung, die den Fels bricht. Dauert 2,60 Sekunden.</li>
+<li><code>rampa_ferry</code>: Fährrampe. Knarrende Angeln und ein Eisenschlag: Die Fährrampe geht hinunter oder hoch. Dauert 2,20 Sekunden.</li>
+<li><code>cabo_amarre</code>: Festmacherleine. Eine Leine, die fliegt, fällt und sich knarrend spannt: Du legst ab oder machst fest. Dauert 1,30 Sekunden.</li>
+<li><code>alarma_grisu</code>: Grubengaswarner. Ein schneller, hoher Piepser: In der Luft ist Grubengas. Kein einziger Funke: Geh zurück in den belüfteten Stollen. Läuft in einer Schleife. Dauert 1,20 Sekunden.</li>
+<li><code>vagoneta</code>: Grubenwagen. Eisenräder auf den Schienen: Du schiebst einen Wagen Erz zum Schacht. Dauert 2,20 Sekunden.</li>
+<li><code>ferry_motor</code>: Motor der Fähre. Ein großer, langsamer Diesel, der den Rumpf vibrieren lässt: Du bist an Bord der Fähre. Läuft in einer Schleife. Dauert 3,88 Sekunden.</li>
+<li><code>aceitunas_manta</code>: Oliven aufs Netz. Viele kleine Früchte, die aufs Tuch fallen: Du sammelst das Netz ein oder leerst den Eimer in den Anhänger. Dauert 1,50 Sekunden.</li>
+<li><code>palada_mineral</code>: Schaufel Erz. Die Schaufel kratzt über den Boden und wirft das Erz in den Eisenwagen. Dauert 1,10 Sekunden.</li>
+<li><code>varear</code>: Schlagen mit der Stange. Die Stange zischt durch die Zweige, und die Oliven fallen. Dauert 1,40 Sekunden.</li>
+<li><code>ferry_bocina</code>: Signalhorn der Fähre. Zwei lange, tiefe Töne: Die Fähre legt ab, kommt an oder warnt ein Segelboot. Dauert 2,60 Sekunden.</li>
+<li><code>pico_roca</code>: Spitzhacke auf Fels. Ein Schlag mit der Spitzhacke und fallende Splitter: Du sicherst die Decke vor Ort oder jätest deine Parzelle. Dauert 0,70 Sekunden.</li>
+<li><code>galeria_mina</code>: Stollen des Bergwerks. Du bist unter Tage: das Tropfen, die Luft der Bewetterung und in der Ferne Hämmer. Läuft in einer Schleife. Dauert 7,80 Sekunden.</li>
+<li><code>tijera_vendimia</code>: Traubenschere. Zwei scharfe Schnitte, und die Traube fällt in den Eimer. Dauert 0,90 Sekunden.</li>
+<li><code>olas_casco</code>: Wellen am Rumpf. Langsames Klatschen von Wasser und das Zischen von Schaum: das Meer an der Fähre. Läuft in einer Schleife. Dauert 5,80 Sekunden.</li>
+<li><code>hojas_rama</code>: Zweig mit Früchten. Rascheln von Laub: Der Zweig mit Früchten, den du abschlagen oder schneiden musst, klingt links, rechts oder vor dir. Auch beim Säen. Dauert 0,80 Sekunden.</li>
+</ul>
+<h3>Museen und Friedhof</h3>
+<p>15 Klänge. Was du in den Museen, im Planetarium, bei der Arbeit des Restaurators und auf dem Alameda-Friedhof hörst. Museumssaal, Planetarium, Besuchergruppe und Friedhof laufen ohne Schnitt in Schleife: Das Ende muss an den Anfang anschließen.</p>
+<ul>
+<li><code>audioguia</code>: Audioguide. Ein Klick und zwei sanfte, aufsteigende Töne: Der Audioguide beginnt, ein Stück zu erklären. Dauert 0,60 Sekunden.</li>
+<li><code>grupo_visita</code>: Besuchergruppe. Viele Stimmen, die gleichzeitig leise reden, und schlurfende Füße: Eine Gruppe folgt dir durch das Museum. Läuft in einer Schleife. Dauert 5,80 Sekunden.</li>
+<li><code>flores_tumba</code>: Blumen am Grab. Knisterndes Geschenkpapier und ein Strauß, der in die Vase gestellt wird. Dauert 1,60 Sekunden.</li>
+<li><code>pendulo</code>: Das Pendel. Das lange Pfeifen der vorbeischwingenden Pendelscheibe und ein umfallender Holzkegel. Dauert 3,80 Sekunden.</li>
+<li><code>coche_funebre</code>: Der Leichenwagen. Ein großer Motor im Leerlauf, Kies unter den Rädern und die Heckklappe: Die Beerdigung von jemandem aus deinen Reihen beginnt. Dauert 5,30 Sekunden.</li>
+<li><code>tierra_pala</code>: Erde auf dem Sarg. Drei Schaufeln Erde, die aufs Holz fallen, jede dumpfer: das Ende einer Beerdigung. Dauert 3,60 Sekunden.</li>
+<li><code>inauguracion</code>: Eröffnung. Eine Schere, die das Band durchschneidet, und Applaus: Eine Ausstellung wird eröffnet. Dauert 3,00 Sekunden.</li>
+<li><code>cementerio</code>: Friedhof. Wind in den Zypressen und ein ferner Vogel: Du bist auf dem Alameda-Friedhof. Läuft in einer Schleife. Dauert 9,70 Sekunden.</li>
+<li><code>higrometro</code>: Hygrometer. Zwei kurze elektronische Piepser und ein Ticken: Du misst Feuchtigkeit und Temperatur eines Raums. Dauert 0,70 Sekunden.</li>
+<li><code>museo_sala</code>: In einem Museum. Du bist in einem Museum: die Klimaanlage, ferne Schritte mit Echo und jemand, der leise spricht. Läuft in einer Schleife. Dauert 7,80 Sekunden.</li>
+<li><code>alarma_museo</code>: Museumsalarm. Eine metallische Klingel, die läutet, aussetzt und wieder beginnt: Der Museumsalarm ist losgegangen. Dauert 3,00 Sekunden.</li>
+<li><code>planetario</code>: Planetarium. Ein tiefer, langsam atmender Akkord mit hohen Glanzlichtern wie Sterne: Du bist unter der Kuppel des Planetariums. Läuft in einer Schleife. Dauert 9,70 Sekunden.</li>
+<li><code>grava_pasos</code>: Schritte auf Kies. Die kleinen Steinchen, die bei jedem Schritt knirschen: Du gehst über die Wege des Friedhofs. Dauert 2,40 Sekunden.</li>
+<li><code>vitrina</code>: Vitrine. Das Klicken eines Schlosses und ein vibrierendes Glas: Eine Vitrine öffnet sich, oder ein Stück kommt an. Dauert 1,60 Sekunden.</li>
+<li><code>ballena_canto</code>: Walgesang. Tiefe Klagelaute, die unter Wasser steigen und fallen: der Gesang eines Wals. Dauert 6,00 Sekunden.</li>
+</ul>
+<h3>Prozess und Gefängnis</h3>
+<p>11 Klänge. Was du im Gericht und im Gefängnis Monteferro hörst: Gerichtssaal, Richterhammer, Gitter, Zählappell, Hof, Speisesaal, Werkstatt, Besuchsraum und Flucht. Die Galerie und der Gerichtssaal laufen ohne Unterbrechung in Schleife: Das Ende muss an den Anfang anschließen.</p>
+<ul>
+<li><code>cancela_prision</code>: Das Gefängnisgitter. Ein schweres Gittertor, das auf Rollen läuft, der Eisenschlag und der Riegel: Du kommst ins Gefängnis, wieder heraus oder wirst verlegt. Dauert 3,20 Sekunden.</li>
+<li><code>patio_carcel</code>: Der Gefängnishof. Ein Ball, der gegen die Mauer prallt, Gewichte, die auf den Beton fallen, und Stimmen im Freien: Du gehst auf den Hof. Dauert 4,40 Sekunden.</li>
+<li><code>sala_juicio</code>: Der Gerichtssaal. Du bist in einem Gerichtssaal: stehende Luft, leises Gemurmel, ein weitergereichtes Blatt, ein Husten und ein knarrender Stuhl. Läuft in einer Schleife. Dauert 7,80 Sekunden.</li>
+<li><code>mazo_juez</code>: Der Richterhammer. Zwei harte Holzschläge auf den Tisch: Die Sitzung wird eröffnet oder das Urteil verlesen. Dauert 1,60 Sekunden.</li>
+<li><code>comedor_carcel</code>: Der Speisesaal im Gefängnis. Metalltabletts, klappernde Löffel und viele Leute, die gleichzeitig reden: Essenszeit. Dauert 3,80 Sekunden.</li>
+<li><code>carcel_ambiente</code>: Der Zellengang. Du bist im Gefängnis Monteferro: das Summen der Lüftung, Metalltüren, die in der Ferne zufallen, und Stimmen, die man nicht versteht, alles mit dem Echo von Beton. Läuft in einer Schleife. Dauert 8,75 Sekunden.</li>
+<li><code>timbre_carcel</code>: Die Gefängnisklingel. Eine elektrische Klingel, die durch den Zellengang hallt: die Morgenzählung oder die im Laufschritt kommenden Wärter. Dauert 2,40 Sekunden.</li>
+<li><code>taller_carcel</code>: Die Gefängniswerkstatt. Das Klicken von Wäscheklammern beim Zusammensetzen, ein paar Hammerschläge und das Summen einer Maschine: Du arbeitest in der Werkstatt. Dauert 4,00 Sekunden.</li>
+<li><code>locutorio</code>: Die Sprechanlage im Besuchsraum. Der Hörer wird abgenommen, ein kurzer Piepser und das Zischen der Leitung: ein Besuch auf der anderen Seite der Scheibe. Dauert 1,60 Sekunden.</li>
+<li><code>tunel_fuga</code>: Durch einen Schacht kriechen. Jemand kriecht, schabt langsam am Blech entlang, dann ein dumpfer Schlag: ein Schritt der Flucht, der gut gegangen ist. Dauert 2,40 Sekunden.</li>
+<li><code>alarma_fuga</code>: Ein Fluchtalarm. Eine langsame, tiefe Sirene, die auf- und abschwillt und in den Bergen widerhallt: Jemand ist ausgebrochen oder wurde beim Versuch erwischt. Dauert 5,00 Sekunden.</li>
+</ul>
+<h3>Die Werkstatt des Mechanikers</h3>
+<p>32 Klänge. Was du in einer Mechanikerschicht und in deiner Werkstatt hörst: jeden am Gehör gefundenen Fehler, die Werkzeuge, die Hebebühne, das Diagnosegerät, den Lack und den Abschleppwagen. Radio und Werkstattkulisse laufen ohne Unterbrechung in Schleife: Das Ende muss an den Anfang anschließen.</p>
+<ul>
+<li><code>taller_aceptado</code>: Anfrage angenommen. Drei klare, aufsteigende Töne: Ein Mechaniker hat dein Auto oder deinen Anruf angenommen, oder du hast einen angenommen. Dauert 0,90 Sekunden.</li>
+<li><code>taller_cliente</code>: Das Auto einer anderen Person am Server kommt. Ein Motor im Leerlauf und zwei Huper an der Tür: Jemand anderes aus der Spielerschaft lässt sein Auto in deiner Werkstatt. Dauert 1,60 Sekunden.</li>
+<li><code>diagnosis_pitido</code>: Das Diagnosegerät. Drei elektronische Piepser, der letzte lang: Das Gerät hat das Auto ausgelesen und gibt seinen Code aus. Dauert 1,30 Sekunden.</li>
+<li><code>aceite_cae</code>: Das Öl, das abläuft. Ein dicker Strahl läuft gurgelnd in die Wanne: Das alte Motoröl wird abgelassen. Dauert 3,00 Sekunden.</li>
+<li><code>radio_taller</code>: Das Radio in der Werkstatt. Ein fröhliches Lied aus einem kleinen, alten Lautsprecher: Du arbeitest in einer Werkstatt. Läuft in einer Schleife. Dauert 8,45 Sekunden.</li>
+<li><code>telefono_taller</code>: Das Werkstatttelefon. Eine altmodische Klingel, die zweimal läutet: Jemand ruft an, um einen Termin zu buchen. Dauert 2,40 Sekunden.</li>
+<li><code>taller_listo</code>: Dein Auto ist fertig. Klimpernde Schlüssel und ein aufsteigendes „Ping“: Jemand anderes aus der Spielerschaft hat dein Auto repariert. Dauert 1,60 Sekunden.</li>
+<li><code>grua_cabrestante</code>: Der Abschleppwagen und seine Winde. Der ziehende Windenmotor und klirrende Seil und Kette: Ein Auto wird an den Abschleppwagen gehängt. Dauert 3,20 Sekunden.</li>
+<li><code>chapa_martillo</code>: Der Ausbeulhammer. Schläge aufs Blech, das nachhallt: Eine Beule wird ausgeklopft oder ein doppelter Boden verschweißt. Dauert 2,40 Sekunden.</li>
+<li><code>gato_hidraulico</code>: Der hydraulische Wagenheber. Vier Pumpstöße mit ihrem Knarren und dem Zischen des Öls: Etwas Schweres wird angehoben, ein Getriebe oder eine Feder. Dauert 2,60 Sekunden.</li>
+<li><code>compresor</code>: Der Kompressor. Sein Motor läuft an, Luft strömt kräftig ein und zischt beim Abschalten: Ein Reifen wird aufgepumpt, oder die Luftpistole lädt. Dauert 3,00 Sekunden.</li>
+<li><code>llave_impacto</code>: Der Schlagschrauber. Zwei Salven eines Druckluftschraubers mit ihrem Zischen: Die Radmuttern werden gelöst oder angezogen. Dauert 1,80 Sekunden.</li>
+<li><code>elevador_taller</code>: Die Hebebühne der Werkstatt. Der Hydraulikmotor, der summt und höher wird und mit einem Klack stoppt: Das Auto fährt auf der Hebebühne hoch oder hinunter. Dauert 3,00 Sekunden.</li>
+<li><code>taller_ambiente</code>: Die Klänge der Werkstatt. Ferne Werkzeuge, ein fallender Schraubenschlüssel, der Kompressor und Stimmen: Du bist in einer Werkstatt. Läuft in einer Schleife. Dauert 8,75 Sekunden.</li>
+<li><code>pistola_pintura</code>: Die Lackierpistole. Das feine Zischen der Spritzpistole, mit den Stößen am Abzug: Lackieren in der Kabine oder nächtliches Umlackieren. Dauert 2,60 Sekunden.</li>
+<li><code>carraca</code>: Die Ratsche. Die Ratsche, die schnell hin und her klickt: eine Motorschraube. Dauert 1,30 Sekunden.</li>
+<li><code>pinzas_bateria</code>: Die Starthilfekabel. Die Feder öffnet sich, der Biss auf den Pol und ein Funke: Du klemmst die Kabel an die Batterie. Dauert 0,90 Sekunden.</li>
+<li><code>averia_arranque</code>: Ein Anlasser, der nicht einspurt. Ein harter Klopfer und ein hohes Surren, das den Motor nicht dreht: Der Anlasser ist defekt. Dauert 1,90 Sekunden.</li>
+<li><code>ralenti_sano</code>: Ein gesunder Motor. Ein ruhiger, gleichmäßiger Leerlauf bei offener Haube: Am Motor liegt es nicht. Dauert 2,60 Sekunden.</li>
+<li><code>herramienta_suelta</code>: Ein im Motor vergessenes Werkzeug. Der Motor im Leerlauf und ein unregelmäßiges metallisches Klappern: Du hast etwas im Motorraum liegen lassen. Dauert 2,60 Sekunden.</li>
+<li><code>taller_aviso</code>: Ein Pannenruf von jemand anderem. Der Funk des Abschleppwagens: zwei Töne, dreimal wiederholt, und ein klirrender Schraubenschlüssel. Auf einem Server für alle, die als Mechaniker arbeiten: Jemand hat eine Panne. Dauert 1,50 Sekunden.</li>
+<li><code>herramienta_guardar</code>: Ein Werkzeug an seinen Platz zurücklegen. Ein metallisches Klimpern und ein Schaben beim Einrasten: Das Werkzeug kommt zurück ins Regal oder in deinen Werkzeugkasten. Dauert 0,70 Sekunden.</li>
+<li><code>herramienta_banco</code>: Ein Werkzeug auf die Werkbank legen. Ein dumpfer Schlag auf Holz und ein metallisches Klicken: Du legst es griffbereit auf die Werkbank oder den Wagen. Dauert 0,50 Sekunden.</li>
+<li><code>averia_bateria</code>: Eine schwache Batterie. Du drehst den Schlüssel, und das Relais klackt schnell, ohne dass der Motor sich rührt: Die Batterie ist leer. Dauert 1,80 Sekunden.</li>
+<li><code>averia_bielas</code>: Klopfende Pleuel. Der Motor dreht hoch, und bei jeder Umdrehung klingt ein trockener metallischer Schlag, klack, klack, klack: die Pleuel, der Motor muss geöffnet werden. Dauert 3,20 Sekunden.</li>
+<li><code>averia_caja</code>: Kratzende Kupplung. Der Motor dreht hoch, der Gang geht rein und kratzt mit knirschenden Zahnrädern: Die Kupplung ist abgenutzt. Dauert 3,00 Sekunden.</li>
+<li><code>averia_correa</code>: Quietschender Riemen. Beim Starten ein scharfes, vibrierendes Quietschen, das abklingt: ein lockerer oder abgenutzter Riemen. Dauert 3,00 Sekunden.</li>
+<li><code>averia_rodamiento</code>: Radlager kaputt. Beim Fahren ein Brummen, das mit dem Tempo höher wird, wie bei einem Flugzeug: ein Radlager. Dauert 3,60 Sekunden.</li>
+<li><code>averia_suspension</code>: Schlagender Stoßdämpfer. Bei jedem Schlagloch ein tiefer, trockener Schlag und etwas Loses, das klappert: ein defekter Stoßdämpfer. Dauert 3,40 Sekunden.</li>
+<li><code>averia_turbo</code>: Turbo kaputt. Beim Beschleunigen ein scharfes, ansteigendes Pfeifen wie ein Wasserkessel und ein Fauchen beim Gaswegnehmen: Der Turbo ist kaputt. Dauert 3,40 Sekunden.</li>
+<li><code>averia_pastillas</code>: Verschlissene Bremsbeläge. Das Auto rollt, und beim Bremsen quietscht Metall auf Metall: Die Bremsbeläge sind abgenutzt. Dauert 3,60 Sekunden.</li>
+<li><code>averia_encendido</code>: Zündaussetzer. Der Leerlauf hustet, ruckelt und setzt aus: die Zündkerzen oder beim Traktor die Einspritzdüsen. Dauert 3,00 Sekunden.</li>
+</ul>
+<h3>Dein Aussehen, Fernseher, Konsole und Handy</h3>
+<p>23 Klänge. Friseursalon, Pflege und Tattoostudio, Fernseher und Konsole zu Hause, das soziale Netzwerk und die Dating-App, die Waage und der Wechsel der Hauptfigur. Die Tätowiernadel wiederholt sich ohne Unterbrechung: Das Ende muss an den Anfang anschließen.</p>
+<ul>
+<li><code>red_notificacion</code>: Benachrichtigung aus dem sozialen Netz. Ein Tropfen und zwei Töne: etwas Neues auf El Muelle oder eine Nachricht in der Dating-App. Dauert 0,70 Sekunden.</li>
+<li><code>tele_encender</code>: Der Fernseher geht an. Der Knopf, ein hohes Pfeifen und das Summen des Fernsehers: Du schaltest zu Hause den Fernseher ein. Dauert 1,10 Sekunden.</li>
+<li><code>tele_pelicula</code>: Der Film beginnt. Tiefe Streicher, die anschwellen, und ein Paukenschlag: Im Fernsehen beginnt ein Film oder eine Serie. Dauert 2,60 Sekunden.</li>
+<li><code>consola_encender</code>: Die Konsole startet. Ein aufsteigender Acht-Bit-Akkord: Du schaltest die Konsole ein oder kaufst ein Spiel. Dauert 1,30 Sekunden.</li>
+<li><code>citas_deslizar</code>: Ein Profil wischen. Ein Finger streift über das Glas: Du gehst zum nächsten Profil. Dauert 0,25 Sekunden.</li>
+<li><code>consola_victoria</code>: Ende der Partie. Eine kurze Acht-Bit-Melodie: Eine Partie auf der Konsole endet. Dauert 1,60 Sekunden.</li>
+<li><code>tele_noticias</code>: Erkennungsmelodie der Nachrichten. Pauken und ein Bläserakkord: Die Fernsehnachrichten beginnen. Dauert 2,40 Sekunden.</li>
+<li><code>tele_concurso</code>: Erkennungsmelodie des Quiz. Fröhliche Töne und Applaus: Die Quizsendung im Fernsehen beginnt. Dauert 2,20 Sekunden.</li>
+<li><code>concurso_fallo</code>: Falsche Antwort. Ein tiefer Summer: Du hast die Frage falsch beantwortet. Dauert 0,55 Sekunden.</li>
+<li><code>consola_choque</code>: Fehler im Spiel. Ein fallendes Acht-Bit-Geräusch: Du hast die Note verfehlt oder einen Unfall gebaut. Dauert 0,45 Sekunden.</li>
+<li><code>tijeras_pelo</code>: Friseurschere. Knackige Schnitte neben deinem Ohr: Dir werden die Haare geschnitten. Dauert 1,20 Sekunden.</li>
+<li><code>depilacion_cera</code>: Haarentfernung. Der Streifen wird glatt gestrichen und mit einem Ruck abgerissen: Du enthaarst dich, mit Wachs im Kosmetikstudio oder zu Hause. Dauert 1,50 Sekunden.</li>
+<li><code>maquinilla_pelo</code>: Haarschneidemaschine. Das Brummen einer elektrischen Haarschneidemaschine: ein Kurzhaarschnitt, ein Verlauf oder der Bart. Dauert 1,60 Sekunden.</li>
+<li><code>consola_nota</code>: Hinweis des Spiels. In den Konsolenspielen: die Note oder das, was frontal kommt. Es klingt auf der einen oder anderen Seite und ändert die Tonhöhe. Dauert 0,14 Sekunden.</li>
+<li><code>laser_tatuaje</code>: Laser. Trockene Klicks, einer nach dem anderen: Der Laser entfernt ein Tattoo. Dauert 1,40 Sekunden.</li>
+<li><code>lima_unas</code>: Nagelfeile. Feilenstriche hin und her und das Klicken des Nagellackfläschchens: Du machst dir die Nägel. Dauert 1,70 Sekunden.</li>
+<li><code>bascula</code>: Personenwaage. Du steigst auf die Personenwaage: ein Schlag, die Feder und zwei Piepser. Dauert 1,30 Sekunden.</li>
+<li><code>red_publicar</code>: Posten. Ein aufsteigendes Zischen und ein Tippen: Du hast etwas auf El Muelle gepostet. Dauert 0,80 Sekunden.</li>
+<li><code>concurso_acierto</code>: Richtige Antwort. Zwei aufsteigende Töne: Du hast richtig geantwortet. Es ist auch ein Punkt in den Konsolenspielen. Dauert 0,48 Sekunden.</li>
+<li><code>maquillaje_brocha</code>: Schminken. Drei sanfte Pinselstriche und ein zuschnappendes Döschen: Du schminkst dich. Dauert 1,80 Sekunden.</li>
+<li><code>aguja_tatuaje</code>: Tätowiernadel. Die summenden Stöße der Tätowiermaschine, solange das Tattoo dauert. Dauert 1,00 Sekunden.</li>
+<li><code>citas_match</code>: Treffer beim Dating. Ein Herzschlag und drei süße Töne: Jemand, der dir gefällt, mag dich auch auf Brava Cita. Dauert 1,40 Sekunden.</li>
+<li><code>cambio_protagonista</code>: Wechsel der Hauptfigur. Ein Luftzug und ein tiefer Schlag: Du wechselst zu einer anderen deiner Hauptfiguren oder triffst sie. Dauert 1,50 Sekunden.</li>
+</ul>
+<h3>Die Cheats</h3>
+<p>9 Klänge. Cheats ein- und ausschalten, sofortige Aktionen und was die Cheats bringen: anderswo auftauchen, der Feuerlöscher, der Flammenwerfer, Minen und sich ausbreitendes Feuer.</p>
+<ul>
+<li><code>truco_activar</code>: Cheat an. Aufsteigende Glöckchen: Du hast gerade einen Cheat eingeschaltet. Dauert 0,90 Sekunden.</li>
+<li><code>truco_desactivar</code>: Cheat aus. Dieselben kleinen Glöckchen, absteigend: Du hast einen Cheat ausgeschaltet. Dauert 0,80 Sekunden.</li>
+<li><code>fuego_propaga</code>: Das Feuer springt. Ein Hauch, der zündet, und ein Prasseln: Ein Brand breitet sich um ihn herum aus. Dauert 1,30 Sekunden.</li>
+<li><code>mina_colocar</code>: Eine Mine legen. Ein metallischer Schlag auf den Boden und zwei Klicks: Du legst eine Mine oder heftest sie an ein Fahrzeug. Dauert 0,60 Sekunden.</li>
+<li><code>extintor</code>: Feuerlöscher. Das Klicken des Hebels und das Zischen des Pulvers unter Druck: Du benutzt den Feuerlöscher. Dauert 1,20 Sekunden.</li>
+<li><code>lanzallamas</code>: Flammenwerfer. Eine Zündung und das Fauchen einer Flamme: Du feuerst den Flammenwerfer ab. Dauert 1,00 Sekunden.</li>
+<li><code>mina_armada</code>: Mine scharf. Drei kurze, hohe Piepser: Die Mine ist scharf. Dauert 0,50 Sekunden.</li>
+<li><code>truco_accion</code>: Sofort-Cheat. Ein Funkenregen und ein Akkord: eine Cheat-Aktion, etwa dir Geld geben oder dich heilen. Dauert 1,00 Sekunden.</li>
+<li><code>teletransporte</code>: Woanders erscheinen. Ein ansaugendes Zischen und ein weicher Schlag: Du erscheinst sofort, wo du hinwolltest, oder im abgeschlossenen Fahrzeug. Dauert 1,00 Sekunden.</li>
+</ul>
+<h3>Familie und Kinder</h3>
+<p>26 Klänge. Was mit deinen Kindern erklingt: das Weinen oder Brabbeln des Babys, ein Kinderlachen, der Ultraschall, das Schlaflied, die Rassel, die Geschichte, die Schule, der Geburtstag und der erste Schrei bei der Geburt. Der Herzschlag im Ultraschall läuft nahtlos in Schleife: Das Ende muss an den Anfang anschließen.</p>
+<ul>
+<li><code>fp_llamada</code>: Anruf von dem, der deine Lieben bedroht. Zwei drängende Klingeltöne: Die Leute, die deine Familie bedrohen, rufen an, oder die, die sie mitgenommen haben. Dauert 2,40 Sekunden.</li>
+<li><code>fp_denuncia</code>: Anzeige auf der Wache. Ein Stempel auf Papier und eine Schreibmaschine: Du zeigst die Drohungen an oder rufst wegen der Entführung die Polizei. Dauert 1,40 Sekunden.</li>
+<li><code>cuento_pagina</code>: Buchseite der Geschichte. Die umblätternde Seite: Du liest eine Geschichte vor oder hilfst bei den Hausaufgaben. Dauert 0,75 Sekunden.</li>
+<li><code>fp_rehen</code>: Dein eingesperrtes Familienmitglied. Eine dumpfe Stimme hinter einer Tür, zwei Klopfer und Stille: Es läuft in Schleife aus dem abgetrennten Zimmer, in dem dein Familienmitglied bei der Rettung festgehalten wird. Geh zur Stimme und drück Enter. Dauert 3,00 Sekunden.</li>
+<li><code>fp_fuera</code>: Deine Familie fährt weg. Ein sich entfernender Rollkoffer und eine Tür: Deine Familie verlässt für ein paar Tage die Stadt. Dauert 2,20 Sekunden.</li>
+<li><code>fp_aviso</code>: Deine Informanten warnen dich. Zwei tiefe Töne, die sich nie ganz auflösen: Jemand plant etwas gegen deine Familie, oder eine deutlichere Warnung als die letzte. Dauert 1,30 Sekunden.</li>
+<li><code>fp_soltado</code>: Die Person wird freigelassen. Ein bremsender und wegfahrender Transporter und unsichere Schritte: Die Frist ist abgelaufen, und sie haben dein Familienmitglied unversehrt freigelassen. Dauert 2,40 Sekunden.</li>
+<li><code>fp_bolsa</code>: Die Tasche mit dem Lösegeld. Eine Sporttasche, die zu Boden fällt, und ihr Reißverschluss: Du legst das Lösegeld dort ab, wo man es dir gesagt hat. Dauert 1,20 Sekunden.</li>
+<li><code>fp_liberar</code>: Du befreist die Person. Ein durchtrenntes Seil, eine aufgehende Tür und ein Seufzer der Erleichterung: Du hast dein Familienmitglied befreit. Jetzt raus hier. Dauert 1,60 Sekunden.</li>
+<li><code>fp_coche_sigue</code>: Ein Auto, das euch folgt. Ein tiefer Motor, der langsam näher kommt und im Leerlauf stehen bleibt: Ein Auto folgt deiner Partnerperson oder wartet vor der Tür. Eine Warnung. Dauert 3,00 Sekunden.</li>
+<li><code>fp_voz</code>: Eine Stimme am Telefon. Ein kurzes, verzerrtes Gemurmel, wie durch einen Stimmenverzerrer: Wer dein Familienmitglied festhält, spricht. Dein Screenreader liest vor, was gesagt wird. Dauert 1,10 Sekunden.</li>
+<li><code>recien_nacido</code>: Erster Schrei. Ein dünner, hoher Schrei: Dein Sohn oder deine Tochter ist gerade geboren. Dauert 2,00 Sekunden.</li>
+<li><code>cumple_fiesta</code>: Geburtstagsfeier. Die Tröte, die ausgeblasenen Kerzen und etwas Klatschen: der Geburtstag deines Kindes. Dauert 2,80 Sekunden.</li>
+<li><code>ecografia_latido</code>: Herzschlag im Ultraschall. Ein schneller Galopp über dem Zischen des Ultraschallgeräts: das Herz deines Babys bei den Vorsorgeterminen. Dauert 2,48 Sekunden.</li>
+<li><code>fp_secuestro</code>: Jemand aus deiner Familie wurde mitgenommen. Eine zuschlagende Transportertür und ein Motor, der eilig davonfährt: Sie haben deine Partnerperson oder dein Kind mitgenommen. Sofort klingelt das Telefon. Dauert 2,60 Sekunden.</li>
+<li><code>fp_rondando</code>: Jemand schleicht um dein Haus. Langsame Schritte auf Kies, die anhalten und wiederkommen: Jemand schleicht um dein Haus. Bist du in der Nähe, klingt es von dort. Dauert 4,00 Sekunden.</li>
+<li><code>fp_proteger</code>: Jemand schützt dein Haus. Ein einparkendes Auto, eine Tür und ein leiser Pfiff: Jemand aus deiner Bande bewacht dein Haus. Dauert 1,60 Sekunden.</li>
+<li><code>nino_risa</code>: Kinderlachen. Gelächter, das nicht aufhört: Du spielst, oder dein Kind kommt fröhlich nach Hause. Dauert 1,60 Sekunden.</li>
+<li><code>sonajero</code>: Rassel. Kleine Perlen in Plastik: Du spielst mit deinem Baby. Dauert 1,30 Sekunden.</li>
+<li><code>nana_cajita</code>: Schlaflied auf der Spieldose. Eine langsame Melodie auf Metallzungen: Du bringst dein Baby in den Schlaf. Dauert 5,96 Sekunden.</li>
+<li><code>colegio_timbre</code>: Schulklingel. Die elektrische Klingel und die hineingehenden Kinder: Du bringst dein Kind zur Schule oder holst es ab. Dauert 3,40 Sekunden.</li>
+<li><code>fp_reencuentro</code>: Sie kommen nach Hause zurück. Ein warmer Akkord, der aufsteigt und sich öffnet: Dein Familienmitglied ist heil und gesund wieder bei dir. Dauert 2,00 Sekunden.</li>
+<li><code>fp_llamada_muda</code>: Stummer Anruf. Du nimmst ab und hörst nur die Leitung und jemanden atmen, dann wird aufgelegt: die erste Warnung, dass jemand es auf deine Familie abgesehen hat. Dauert 2,20 Sekunden.</li>
+<li><code>fp_sobre</code>: Umschlag unter der Tür. Papier, das über Holz streift und gleitet: Jemand hat dir einen Umschlag unter der Tür durchgeschoben. Eine Warnung. Dauert 0,90 Sekunden.</li>
+<li><code>bebe_llanto</code>: Weinendes Baby. Dein Baby weint: Du musst dich darum kümmern, es füttern oder in den Schlaf bringen. Dauert 3,20 Sekunden.</li>
+<li><code>bebe_balbuceo</code>: Zufriedenes Baby. Brabbeln und Glucksen: Dein Baby ist zufrieden mit dir. Dauert 1,80 Sekunden.</li>
+</ul>
+<h3>Innere Stimmen, Stress, Vorlieben und Testament</h3>
+<p>16 Klänge. Was in deiner Hauptfigur und ihrem Leben erklingt: die inneren Stimmen, ein reifender Gedanke, Stress und seine Entlastung, das Funkeln oder Bremsenquietschen beim Gespräch über Vorlieben, Geburtstage, die Testamentseröffnung und das Foto eines Fans. Herzschlag und Atem des Stresses müssen sehr leise sein: Man hört sie oft.</p>
+<ul>
+<li><code>gusto_chispa</code>: Chispa. Ein kurzes, aufsteigendes Funkeln aus Glöckchen: Dieser Person gefällt sehr, was du gerade gesagt hast. Dauert 0,60 Sekunden.</li>
+<li><code>camara_foto</code>: Das Foto eines Fans. Zwei Auslöseklicks einer Handykamera: Jemand, der dir auf El Muelle folgt, macht ein Foto mit dir. Dauert 0,40 Sekunden.</li>
+<li><code>gusto_frenazo</code>: Das Gespräch stockt abrupt. Ein plötzlich abfallender Ton und ein dumpfes Rascheln: Dieser Person gefällt überhaupt nicht, was du gerade gesagt hast. Dauert 0,50 Sekunden.</li>
+<li><code>estres_respira</code>: Der Atem unter Stress. Kurzes, stockendes Atmen durch die Nase: Du stehst unter großem Stress. Dauert 1,20 Sekunden.</li>
+<li><code>estres_latido</code>: Der Herzschlag des Stresses. Zwei tiefe, dumpfe, sehr leise Schläge von innen: Du stehst unter großem Stress. Je mehr Stress, desto öfter. Dauert 0,70 Sekunden.</li>
+<li><code>nc_baul</code>: Die geerbte Truhe. Das Messingschloss, die knarrenden Scharniere und die Seiten eines Tagebuchs: Du öffnest die Truhe deines Urgroßvaters oder deiner Urgroßmutter und trittst in die Erinnerungen von 1929. Dauert 4,30 Sekunden.</li>
+<li><code>voz_miedo</code>: Die Stimme der Angst. Ein hastiges Einatmen und ein tiefer, zitternder Ton: Innen spricht die Stimme der Angst, die mit deinem Stress wächst. Dauert 0,70 Sekunden.</li>
+<li><code>voz_calle</code>: Die Stimme der Straße. Ein tiefer Atemzug und ein gleitender Basston: Innen spricht die Stimme der Straße, die für deinen Ruf. Was sie sagt, kommt gleich danach. Dauert 0,60 Sekunden.</li>
+<li><code>voz_conciencia</code>: Die Stimme des Gewissens. Eine klare, einsame Glasglocke: Innen spricht die Stimme des Gewissens, die für dein Ansehen. Dauert 0,80 Sekunden.</li>
+<li><code>voz_corazon</code>: Die Stimme des Herzens. Zwei warme Töne eines fernen Klaviers: Innen spricht die Stimme des Herzens, die für deine Kinder und deine Partnerperson. Dauert 0,90 Sekunden.</li>
+<li><code>voz_pulso</code>: Die Stimme des Pulses. Zwei trockene kleine Holzschläge, wie ein Metronom: Innen spricht die Stimme des Pulses, die für dein Zielen. Dauert 0,50 Sekunden.</li>
+<li><code>testamento_lectura</code>: Die Testamentseröffnung. Ein tiefer Orgelakkord, langsam und feierlich: Im Notariat wird das Testament verlesen. Dauert 3,00 Sekunden.</li>
+<li><code>cumple_aviso</code>: Ein Geburtstag. Vier Töne einer Spieldose: Morgen hat jemand aus deinem Kreis Geburtstag, oder heute ist dein Geburtstag. Dauert 1,30 Sekunden.</li>
+<li><code>pensamiento_madura</code>: Ein Gedanke reift. Drei sanfte, aufsteigende Töne, die stehen bleiben: Eine Idee, die du dir zu eigen gemacht hast, gehört jetzt zu dir, mit ihrem Vorteil und ihrer Last. Dauert 1,30 Sekunden.</li>
+<li><code>estres_crisis</code>: Eine Stresskrise. Ein anschwellender, dissonanter Akkord und ein näher kommendes Piepen: Du kannst nicht mehr und musst wählen, wie du damit umgehst. Dauert 2,00 Sekunden.</li>
+<li><code>estres_alivio</code>: Erleichterung. Ein langes Ausatmen und ein sich öffnender Akkord: Der Stress sinkt. Dauert 1,60 Sekunden.</li>
+</ul>
+<h3>Coups, Berufe und Aufträge</h3>
+<p>22 Klänge. Das Auskundschaften vor einem Coup, Uniformen und Verdacht, das Messerduell, die Schichtaufnahme des Detektivs, verlassene Orte, der Versicherungsbetrug, Botengänge, die Rituale des Berufs und illegale Rennen. Was an einem Ort auf der Karte klingt (Kamera, Dienstbotentür, Stromkasten, Hund, Schutt, Baustelle, verlassener Ort und die Großmutter), läuft in Schleife: Lass am Ende eine Stille. Klinge, Parade und Blöße im Duell hört man von einer Seite: Mach sie sehr kurz und knackig.</p>
+<ul>
+<li><code>go_obras</code>: Bauarbeiten. Hämmern und ein Winkelschleifer: ein verlassener Ort im Bau, während du seine Ladungen lieferst. Es läuft in Schleife. Dauert 3,20 Sekunden.</li>
+<li><code>go_acero</code>: Der Stahl, der auf dich zukommt. Ein näher kommendes metallisches Pfeifen, von links, rechts oder oben: Im Messerduell parierst du mit dem Pfeil auf dieser Seite, bevor es ankommt. Dauert 0,45 Sekunden.</li>
+<li><code>go_caida_capo</code>: Der Sturz auf die Motorhaube. Quietschende Bremsen, der hohle Schlag aufs Blech und ein rollender Körper: dein Sturz beim Versicherungsbetrug. Die Regulierung kommt. Dauert 1,60 Sekunden.</li>
+<li><code>go_rebobinar</code>: Die Aufnahme zurückspulen. Ein schnell ansteigendes Kreischen: Du spulst auf dem Abhörbildschirm des Detektivs eine Aufnahme zurück oder vor. Dauert 0,40 Sekunden.</li>
+<li><code>go_hueco</code>: Die Lücke beim Gegner. Ein kurzer Atemzug und ein Ticken, auf einer Seite: Nachdem du pariert hast, lässt dein Gegenüber diese Lücke. Greif mit dem Pfeil auf dieser Seite an, bevor sie sich schließt. Dauert 0,45 Sekunden.</li>
+<li><code>go_moneda</code>: Die Münze der Rituale. Eine Münze, die sich auf dem Tisch dreht und fällt: das Zeichen bei der Wette um den Kaffee, der Ruck an der Angel beim Angelwettbewerb und der Takt des Rhythmus in den Studienfächern. Dauert 1,00 Sekunden.</li>
+<li><code>go_abuela</code>: Die zerstreute Großmutter. Ein zittriges Summen und ein Husten: die Großmutter, die zum Brotholen aus dem Haus ging, bei einem Auftrag aus der Nachbarschaft. Es läuft in Schleife von dort, wo sie ist. Dauert 4,50 Sekunden.</li>
+<li><code>go_puerta_servicio</code>: Dienstbotentür. Ein knarrendes Scharnier und ein Blechschlag: eine Dienstbotentür. Bei einer Erkundung wird sie notiert; mit der richtigen Uniform schleichst du mit Enter hindurch. Es läuft in Schleife. Dauert 4,00 Sekunden.</li>
+<li><code>go_grabar</code>: Du beginnst aufzunehmen. Zwei aufsteigende Piepser und ein Klick: Das Handy beginnt, eine Erkundung vor einem Coup aufzunehmen, oder du beginnst, ein Auto für den Versicherungsbetrug zu suchen. Dauert 0,50 Sekunden.</li>
+<li><code>go_parada</code>: Du blockst den Schlag. Das helle Aufeinanderschlagen zweier Klingen: Du hast im Messerduell den Angriff deines Gegenübers pariert. Dauert 0,60 Sekunden.</li>
+<li><code>go_descubierto</code>: Du wirst entdeckt. Ein Pfiff und ein scharfes „Hey!“: Sie haben deine Uniform durchschaut. Sie suchen dich, und du kannst ein paar Tage lang nicht an diesen Ort zurück. Dauert 1,00 Sekunden.</li>
+<li><code>go_tajo</code>: Ein Hieb. Ein kurzer Schnitt und etwas, das reißt: Im Messerduell trifft dich dein Gegenüber, oder du triffst. Dauert 0,35 Sekunden.</li>
+<li><code>go_uniforme</code>: Eine Uniform anziehen. Das Rascheln von Stoff, ein Reißverschluss und ein Klaps auf die Mütze: Du ziehst eine Uniform an oder aus. Dauert 1,20 Sekunden.</li>
+<li><code>go_grabado</code>: Etwas wird aufgezeichnet. Ein Auslöserklick und ein klarer Ton: Du hast einen Punkt der Erkundung aufgenommen oder ein Beweisstück des Detektivs. Dauert 0,60 Sekunden.</li>
+<li><code>go_sospecha</code>: Jemand schöpft Verdacht. Ein leises, zweifelndes „Hmm“: Jemand, der deine Uniform durchschauen könnte, sieht dich an. Es klingt jedes Mal höher; entfernst du dich nicht, wirst du entdeckt. Dauert 0,70 Sekunden.</li>
+<li><code>go_escombro</code>: Schutt. Schutt und ein loses Blech: Trümmer eines verlassenen Orts, den du zurückgewinnst. Es läuft in Schleife von dort, wo es ist; mit Enter daneben räumst du es weg. Dauert 3,00 Sekunden.</li>
+<li><code>go_cuadro</code>: Sicherungskasten. Ein elektrisches Summen mit Knistern: der Sicherungskasten eines Ortes, an dem du zuschlagen willst. Es läuft in Schleife von dort, wo er ist. Dauert 3,00 Sekunden.</li>
+<li><code>go_pista</code>: Spur notiert. Drei aufsteigende Töne: Du hast eine Spur aus einer Aufnahme notiert oder in einem illegalen Rennen einen Kontrollpunkt passiert. Dauert 0,70 Sekunden.</li>
+<li><code>go_salida_carrera</code>: Start eines illegalen Rennens. Aufheulende Motoren und rufende Leute: Ein illegales Rennen beginnt. Dauert 2,20 Sekunden.</li>
+<li><code>go_camara</code>: Überwachungskamera. Das Surren eines Motors, der schwenkt, stoppt und zurückkehrt: bei einer Erkundung eine Kamera, die eine blinde Stelle lässt. Es läuft in Schleife von dort, wo sie ist. Dauert 3,60 Sekunden.</li>
+<li><code>go_abandonado</code>: Verlassener Ort. Wind, der durch Ruinen pfeift, und ein schlagendes Blech: ein verlassener Ort, den du zurückgewinnen kannst. Es läuft in Schleife von seinem Eingang. Dauert 4,00 Sekunden.</li>
+<li><code>go_perro_guardia</code>: Wachhund. Ein tiefes Knurren und zweimaliges Bellen eines großen Hundes: ein Wachhund im Lager, bei einer Erkundung. Es läuft in Schleife. Dauert 4,40 Sekunden.</li>
+</ul>
+<h3>Umgebung und Wetter</h3>
+<p>45 Klänge. Lange Schleifen, die in jedem Viertel, bei Regen und nachts im Hintergrund laufen, und einzelne Klänge, die ab und zu um dich auftauchen.</p>
+<ul>
+<li><code>niebla_sirena</code>: Die Fährsirene im Nebel. Ein langes, tiefes Tuten von der Seeseite: Bei Nebel zeigen Schiffe an, wo sie sind. Dauert 3,00 Sekunden.</li>
+<li><code>temporal_ola</code>: Eine Welle trifft dein Boot. Ein hohler Schlag und Wasser, das aufs Deck fällt: Im Sturm beschädigt jede Welle das Boot. Dauert 1,80 Sekunden.</li>
+<li><code>claxon_lejano</code>: Ferne Hupe. Eine ferne Autohupe als Umgebungsklang: Sie gilt nicht dir. Dauert 0,45 Sekunden.</li>
+<li><code>sirena_lejana</code>: Ferne Sirene. Eine ferne Sirene als Umgebungsklang: Sie kommen nicht wegen dir. Klingt sie oft, ist die Überwachung hoch, und dort, wo du gehst, kommen mehr Streifen vorbei. Dauert 2,00 Sekunden.</li>
+<li><code>charla</code>: Gemurmel aus einem Lokal. Du kommst an der Tür einer offenen Bar, eines Restaurants oder Casinos vorbei: Du hörst die Leute drinnen. Läuft in einer Schleife. Dauert 5,80 Sekunden.</li>
+<li><code>multitud</code>: Gemurmel vieler Leute. Um dich herum sind viele Leute. Läuft in einer Schleife. Dauert 5,70 Sekunden.</li>
+<li><code>martillo</code>: Hämmern auf der Baustelle. Bauarbeiten in der Ferne, am Hafen und in den Gewerbegebieten. Dauert 1,20 Sekunden.</li>
+<li><code>tiempo_calor</code>: Hitze. Zikaden, die ab und zu schrillen: Die Hitze drückt. Im realistischen Leben bekommst du mehr Durst. Läuft in einer Schleife. Dauert 5,70 Sekunden.</li>
+<li><code>amb_montana</code>: Klangkulisse Berge. Du bist in den Bergen: Wind. Läuft in einer Schleife. Dauert 9,70 Sekunden.</li>
+<li><code>amb_tm_dunas</code>: Klangkulisse Dünen, in Tierra Mansa. Du bist in den Dunas de Arenisca: trockener Wind, der kommt und geht, wehender Sand und ab und zu das tiefe Brummen des singenden Sandes. Läuft in einer Schleife. Dauert 12,00 Sekunden.</li>
+<li><code>amb_industrial</code>: Klangkulisse Gewerbegebiet. Du bist in einem Gewerbegebiet: Maschinen. Läuft in einer Schleife. Dauert 5,70 Sekunden.</li>
+<li><code>amb_nc_gull</code>: Klangkulisse Gull Point, in New Calder. Du bist auf der Promenade von New Calder, 1929: die Wellen, eine Jahrmarktsorgel mit ihrem Walzer, Spaziergänger und Gelächter. Läuft in einer Schleife. Dauert 12,00 Sekunden.</li>
+<li><code>amb_puerto</code>: Klangkulisse Hafen. Du bist am Hafen: Wellen und das ferne Horn eines Schiffes. Läuft in einer Schleife. Dauert 8,70 Sekunden.</li>
+<li><code>amb_nc_jazz</code>: Klangkulisse Jazzclub, in New Calder. Du bist in einer Flüsterkneipe in New Calder, 1929: ein Stride-Klavier und ein Kontrabass, Besen am Schlagzeug, redende Leute und Gläser an der Theke. Läuft in einer Schleife. Dauert 12,00 Sekunden.</li>
+<li><code>amb_nc_muelles</code>: Klangkulisse Kais, in New Calder. Du bist an den Kais von New Calder, 1929: Wasser an den Pfählen, die Kette eines Krans, Möwen und ab und zu das ferne Pfeifen eines Dampfers. Läuft in einer Schleife. Dauert 16,00 Sekunden.</li>
+<li><code>amb_pabellon</code>: Klangkulisse Kampfhalle. Du bist in der Kampfhalle des Fitnessstudios: Das Publikum raunt unter einem hohen Dach und jubelt ab und zu. Läuft in einer Schleife. Dauert 7,60 Sekunden.</li>
+<li><code>amb_tm_selva</code>: Klangkulisse La Espesura, in Tierra Mansa. Du bist in La Espesura: feuchte Luft, Insekten, Vögel vieler Arten, das Tropfen der Blätter, in der Ferne Brüllaffen und ab und zu ein Schauer auf die Baumkronen. Läuft in einer Schleife. Dauert 14,00 Sekunden.</li>
+<li><code>amb_campo</code>: Klangkulisse Land. Du bist auf dem Land: Vögel und Kuhglocken. Läuft in einer Schleife. Dauert 9,70 Sekunden.</li>
+<li><code>amb_rv_mercado</code>: Klangkulisse Markt, in Rocaviva. Du bist in El Mercado in Rocaviva: viele Leute, die unter einem Eisendach reden, Obstkisten, das Klingeln einer Waage und eine Marktstimme, die ausruft. Läuft in einer Schleife. Dauert 9,70 Sekunden.</li>
+<li><code>amb_noche</code>: Klangkulisse Nacht. Es ist Nacht: Grillen. Läuft in einer Schleife. Dauert 5,80 Sekunden.</li>
+<li><code>amb_mar</code>: Klangkulisse offenes Meer. Du bist auf dem Meer, weit von der Küste. Läuft in einer Schleife. Dauert 9,70 Sekunden.</li>
+<li><code>amb_parque</code>: Klangkulisse Park. Du bist in einem Park: Vögel. Läuft in einer Schleife. Dauert 9,70 Sekunden.</li>
+<li><code>amb_nc_irpinia</code>: Klangkulisse Piccola Irpinia, in New Calder. Du bist im italienischen Viertel von New Calder, 1929: Kopfsteinpflaster, eine ferne Mandoline, Stimmen aus den Fenstern und ein vorbeifahrender Pferdekarren. Läuft in einer Schleife. Dauert 12,00 Sekunden.</li>
+<li><code>amb_residencial</code>: Klangkulisse ruhiges Viertel. Du bist in einem Wohnviertel. Läuft in einer Schleife. Dauert 7,70 Sekunden.</li>
+<li><code>amb_nc_saltmarsh</code>: Klangkulisse Saltmarsh, in New Calder. Du bist zwischen den Brauereien und Eisfabriken von New Calder, 1929: der Schlag des Kompressors, tropfende Lecks, entweichender Dampf und rollende Fässer. Läuft in einer Schleife. Dauert 12,00 Sekunden.</li>
+<li><code>amb_ciudad</code>: Klangkulisse Stadt. Du bist im Zentrum: ferner Verkehr. Läuft in einer Schleife. Dauert 7,70 Sekunden.</li>
+<li><code>amb_rv_embalse</code>: Klangkulisse Stausee, in Rocaviva. Du bist am Stausee Peñanegra: Das Wasser schwappt ans Ufer, in der Ferne brummt die Staumauer, und ab und zu läutet ganz leise eine Glocke. Läuft in einer Schleife. Dauert 11,70 Sekunden.</li>
+<li><code>amb_rv_cantera</code>: Klangkulisse Steinbrüche, in Rocaviva. Du bist in Las Canteras in Rocaviva: Der Wind pfeift zwischen den Steinwänden, Kiesel rollen, und in der Ferne klingt ein Meißel. Läuft in einer Schleife. Dauert 9,70 Sekunden.</li>
+<li><code>amb_rv_fundicion</code>: Klangkulisse stillgelegte Gießerei, in Rocaviva. Du bist im Barrio del Horno in Rocaviva: der Wind in einem riesigen leeren Gebäude, ein loses Blech, das gegen einen Träger schlägt, und Tropfen, die vom Dach fallen. Läuft in einer Schleife. Dauert 9,70 Sekunden.</li>
+<li><code>amb_playa</code>: Klangkulisse Strand. Du bist am Strand: Wellen. Läuft in einer Schleife. Dauert 8,70 Sekunden.</li>
+<li><code>tiempo_levante</code>: Levante-Wind. Windböen, die zwischen den Häusern pfeifen: Der Levante weht. Das merkt man beim Angeln, Golf, Fallschirmspringen und Fliegen. Läuft in einer Schleife. Dauert 7,70 Sekunden.</li>
+<li><code>gaviota</code>: Möwen. Möwen, am Strand und am Hafen. Dauert 2,00 Sekunden.</li>
+<li><code>musica_local</code>: Musik aus einem Lokal. Du kommst an der Tür einer offenen Diskothek oder eines Clubs vorbei: Du hörst die Musik, klarer, je näher du kommst. Es ist nicht das Signal des Ortes. Läuft in einer Schleife. Dauert 4,94 Sekunden.</li>
+<li><code>tiempo_niebla</code>: Nebel. Stehende, dumpfe Luft, mit Tropfen, die von der Dachrinne fallen: Es ist neblig. Die Polizei und Zeugen sehen weniger. Läuft in einer Schleife. Dauert 7,70 Sekunden.</li>
+<li><code>lluvia_suelo</code>: Regen auf dem Asphalt. Eine leise Schicht über dem Regen: Es regnet auf die Straße, den Gehweg oder einen Platz. Läuft in einer Schleife. Dauert 3,70 Sekunden.</li>
+<li><code>lluvia_cabina</code>: Regen auf dem Autodach. Du sitzt in einem geschlossenen Fahrzeug, und es regnet: Die Tropfen trommeln aufs Dach. Läuft in einer Schleife. Dauert 3,70 Sekunden.</li>
+<li><code>lluvia_chapa</code>: Regen auf dem Dach. Du bist in einem Lokal, und draußen regnet es: Die Tropfen schlagen aufs Dach. Läuft in einer Schleife. Dauert 3,70 Sekunden.</li>
+<li><code>lluvia_charco</code>: Regen in Pfützen. Eine leise Schicht über dem Regen: Es regnet auf Erde, Gras oder Sand, und es bilden sich Pfützen. Läuft in einer Schleife. Dauert 3,70 Sekunden.</li>
+<li><code>lluvia</code>: Regen. Es regnet: Der Boden ist rutschiger, und du hörst schlechter. Läuft in einer Schleife. Dauert 4,70 Sekunden.</li>
+<li><code>apagon</code>: Stromausfall. Das Summen des Stromnetzes, das absinkt, und ein Knall: Ein Viertel hat keinen Strom mehr. Dauert 1,60 Sekunden.</li>
+<li><code>tiempo_temporal</code>: Sturm an der Küste. Wellen, die alle paar Sekunden mit Getöse an der Mole brechen: Es ist Sturm. Die Fähre fährt nicht, und die Schifffahrt ist gefährlich. Läuft in einer Schleife. Dauert 7,80 Sekunden.</li>
+<li><code>tiempo_gota_fria</code>: Sturzflut. Ein Wolkenbruch und Straßen wie Flüsse, mit Gluckern: Sturzflut. Autos saufen ab, und das Wasser reißt Ware aus den Läden mit. Läuft in einer Schleife. Dauert 6,70 Sekunden.</li>
+<li><code>trueno</code>: Trueno. Ein Donner, wenn es regnet. Dauert 3,50 Sekunden.</li>
+<li><code>pajaro</code>: Vogel. Ein Vogel, in Parks und ruhigen Vierteln. Dauert 0,90 Sekunden.</li>
+<li><code>viento_playa</code>: Wind. Wind im Gesicht, wenn du in einem Hubschrauber bist. Dauert 8,70 Sekunden.</li>
+</ul>
+<h3>Beziehungen, nur mit Inhalten für Erwachsene</h3>
+<p>12 Klänge. Liebesleben.</p>
+<ul>
+<li><code>noche_para</code>: Bittet aufzuhören. Mitten in einer Fantasie bittet deine Partnerperson dich aufzuhören: zwei fallende Töne und ein Seufzer. Dauert 1,00 Sekunden.</li>
+<li><code>cita</code>: Date. Du hast ein Date oder einen Moment der Nähe mit deiner Partnerperson. Dauert 1,30 Sekunden.</li>
+<li><code>esquiva_aparece</code>: Die Person, die sich nicht erobern lässt. Zwei feste Schritte und eine kurze Spieldosenmelodie in Moll: Die Person, die sich nicht erobern lässt, ist da oder hat dir gerade ihre Nummer gegeben. Dauert 2,30 Sekunden.</li>
+<li><code>joya_quitar</code>: Ein Schmuckstück ablegen. Ein fallendes Funkeln und der sich öffnende Verschluss: Du legst ein Schmuckstück ab, und es kommt zurück ins Schmuckkästchen. Dauert 0,60 Sekunden.</li>
+<li><code>joya_poner</code>: Ein Schmuckstück anlegen. Der zuschnappende Verschluss und ein aufsteigendes Funkeln: Du legst ein Schmuckstück aus deinem Schmuckkästchen an. Dauert 0,60 Sekunden.</li>
+<li><code>susurro</code>: Flüstern. Deine Partnerperson flüstert dir ins Ohr, was sie gern ausprobieren würde, oder schlägt etwas für heute Nacht vor. Dauert 1,10 Sekunden.</li>
+<li><code>noche_juntos</code>: Gemeinsame Nacht. Ihr verbringt die Nacht zusammen. Die Szene wird ausgeblendet. Dauert 2,94 Sekunden.</li>
+<li><code>regalo</code>: Geschenk. Du übergibst ein Geschenk: Geschenkpapier. Dauert 0,30 Sekunden.</li>
+<li><code>pareja</code>: Neue Beziehung. Du beginnst eine Beziehung: zwei Herzschläge und ein Arpeggio. Dauert 1,60 Sekunden.</li>
+<li><code>ruptura</code>: Trennung. Eine Beziehung endet. Dauert 2,60 Sekunden.</li>
+<li><code>afinidad_baja</code>: Zuneigung sinkt. Jemand ist sauer auf dich. Dauert 1,40 Sekunden.</li>
+<li><code>afinidad_sube</code>: Zuneigung steigt. Jemand mag dich mehr, durch ein Gespräch, ein Date oder ein Geschenk. Dauert 1,09 Sekunden.</li>
+</ul>
+<h3>Substanzen und Handel, nur mit Inhalten für Erwachsene</h3>
+<p>20 Klänge. Jede Substanz hat beim Nehmen ihren eigenen Klang, damit du sie ohne Hinsehen erkennst.</p>
+<ul>
+<li><code>rechazo</code>: Ablehnung. Diese Person interessiert sich nicht für das, was du anbietest. Dauert 0,22 Sekunden.</li>
+<li><code>tomar_tranquilizantes</code>: Beruhigungsmittel nehmen. Du nimmst Beruhigungsmittel: das geschüttelte Fläschchen, der Verschluss und ein Schlucken. Dauert 1,20 Sekunden.</li>
+<li><code>tomar_cristal</code>: Crystal nehmen. Du nimmst Crystal: Es knistert. Dauert 1,50 Sekunden.</li>
+<li><code>voluntad_vuelve</code>: Du kommst wieder zu dir. Ein hochschnellendes Einatmen und ein Ton, der die Oberfläche durchbricht: Du hast deinen Körper wieder in der Hand. Dauert 1,80 Sekunden.</li>
+<li><code>voluntad_pierde</code>: Du verlierst deinen Willen. Ein Ton, der erstickt und versinkt, wie unter Wasser, mit einem verklingenden Pfeifen: Eine Substanz nimmt dir den Willen, und dein Körper bewegt sich von selbst. Dauert 2,20 Sekunden.</li>
+<li><code>tomar_copa</code>: Ein Glas trinken. Du trinkst Alkohol: Es wird eingeschenkt und angestoßen. Dauert 1,30 Sekunden.</li>
+<li><code>abstinencia</code>: Entzug. Dein Körper verlangt nach einer Substanz, von der du abhängig bist: ein Zittern. Dauert 1,20 Sekunden.</li>
+<li><code>trato</code>: Geschäft abgeschlossen. Du hast Ware gekauft oder verkauft: Scheine und ein Päckchen, die den Besitzer wechseln. Dauert 0,90 Sekunden.</li>
+<li><code>tomar_hierba</code>: Gras nehmen. Du rauchst Gras: Feuerzeug, Zug und Rauch. Dauert 1,60 Sekunden.</li>
+<li><code>tomar_caballo</code>: Heroin nehmen. Du nimmst Heroin: eine tiefe Ruhe, die dich einhüllt, und ein Puls, der langsamer wird. Dauert 2,20 Sekunden.</li>
+<li><code>tomar_keta</code>: Ketamin nehmen. Du nimmst Ketamin: eine aufspringende Kappe und eine hohle Leere, die sich entfernt. Dauert 1,60 Sekunden.</li>
+<li><code>precio_escasez</code>: Knappheitspreis. Beim Lieferanten ist diese Substanz heute sehr teuer. Dauert 0,51 Sekunden.</li>
+<li><code>amb_sin_voluntad</code>: Ohne Willen. Ein dumpfer Klangteppich, als hörte man aus einem Aquarium, mit langsamem Puls: Dein Körper bewegt sich von selbst, und nicht du bestimmst. Läuft in einer Schleife. Dauert 3,70 Sekunden.</li>
+<li><code>tomar_pastillas</code>: Pillen nehmen. Du nimmst eine Pille: der Blister und ein Schluck. Dauert 0,90 Sekunden.</li>
+<li><code>tomar_setas</code>: Pilze nehmen. Du nimmst Pilze: die Papiertüte, ein paar Bissen und ein Ton, der zu wabern beginnt. Dauert 1,80 Sekunden.</li>
+<li><code>paisano</code>: Polizist in Zivil. Der Käufer war ein Polizist in Zivil. Dauert 1,10 Sekunden.</li>
+<li><code>precio_ganga</code>: Schnäppchenpreis. Beim Lieferanten ist diese Substanz heute sehr billig. Dauert 0,51 Sekunden.</li>
+<li><code>bajon</code>: Tief danach. Die Wirkung einer Substanz lässt nach, und das Tief kommt. Dauert 1,60 Sekunden.</li>
+<li><code>sobredosis</code>: Überdosis. Du hast es übertrieben: Dein Herz wird langsamer, ein Dauerton erklingt, und du landest im Krankenhaus. Dauert 3,20 Sekunden.</li>
+<li><code>tomar_polvo</code>: Weißes Pulver nehmen. Du nimmst weißes Pulver: eine Karte und ein Schniefen. Dauert 1,00 Sekunden.</li>
+</ul>
+</body>
+</html>
