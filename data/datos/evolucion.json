@@ -12256,5 +12256,43 @@
       "gasta": true,
       "sonido": ""
     }
+  ],
+  "encargos_caza": [
+    {
+      "id": "control_jabalies",
+      "nombre": "Control de jabalíes",
+      "desc": "Los jabalíes están destrozando los huertos de los vecinos. El coto pide dos piezas en tres días.",
+      "presa": "jabali",
+      "cantidad": 2,
+      "dias": 3,
+      "recompensa": 320
+    },
+    {
+      "id": "conejos_huerta",
+      "nombre": "Conejos en la huerta",
+      "desc": "Los conejos se comen lo que se siembra junto al coto. Piden cuatro piezas antes de que vuelvan a criar.",
+      "presa": "conejo",
+      "cantidad": 4,
+      "dias": 3,
+      "recompensa": 140
+    },
+    {
+      "id": "perdices_taberna",
+      "nombre": "Perdices para la taberna",
+      "desc": "La taberna del puerto pide perdices de temporada para el guiso. Tres piezas en tres días.",
+      "presa": "perdiz",
+      "cantidad": 3,
+      "dias": 3,
+      "recompensa": 180
+    },
+    {
+      "id": "ciervo_encargo",
+      "nombre": "Un ciervo para el coto",
+      "desc": "En Fuentefría hace falta un ciervo en regla para el escuderaje del coto. Una pieza en cuatro días.",
+      "presa": "ciervo",
+      "cantidad": 1,
+      "dias": 4,
+      "recompensa": 450
+    }
   ]
 }

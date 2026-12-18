@@ -595,6 +595,9 @@ def menu_coto(p, l, g, intro=None):
         o.append(Opcion(lambda: capturas_txt(p), ayuda=tr("Lo que has cazado y aún no has vendido.")))
         if estado(p)["capturas"]:
             o.append(Opcion(lambda: venta_caza_txt(p), lambda: (vender_caza(p), m.refrescar(False)), ayuda=tr("El coto te compra la carne y las pieles.")))
+        sis = getattr(getattr(p, "sis", None), "encargos_caza", None)
+        if sis is not None:
+            o += sis.opciones_coto(lambda: m.refrescar(False))
         o.append(Opcion(tr("Volver"), lambda: app.cerrar(m)))
         return o
     m = Menu(app, lambda: l.nombre + ". " + tr("Tienes {v}").format(v=euros(p.j.dinero)), ops, intro=intro)

@@ -1916,6 +1916,8 @@ from . import esquema_relaciones  # noqa: E402  (las adicciones, el lado malo co
 esquema_relaciones.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_naturaleza  # noqa: E402  (issue 203: la naturaleza, sus entornos y animales, y el entorno de los lugares y los barrios)
 esquema_naturaleza.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_encargos_caza  # noqa: E402  (los encargos del coto y las rondas contra furtivos)
+esquema_encargos_caza.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_sucesos_entorno  # noqa: E402  (dónde sale cada suceso callejero y las situaciones de la calle, y los sucesos del campo y del mar)
 esquema_sucesos_entorno.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_ambito  # noqa: E402  (issues 173, 174 y 176: dónde vale cada entrada, los tipos de lugar de los mods, el karma y el objeto de un suceso; al final, con todas las secciones)
