@@ -26,6 +26,7 @@ AJ = Ajustes("rastreo_caza", {
     "rastreo_precio_perro": 20,
     "rastreo_punteria": 3,
     "rastreo_cerca": 70,
+    "rastreo_sangre": 15,
 }, {
     "frases_sin_presas": [tr("Ahora no hay presas legales en este coto para rastrear.")],
     "frases_ya_siguiendo": [tr("Ya tienes localizada una pieza para hoy: {presa}. Ve a cazarla.")],
@@ -110,12 +111,26 @@ class RastreoCaza(Subsistema):
         except (KeyError, TypeError, AttributeError, ValueError):
             return 0
 
-    def prob_exito(self, con_perro=False):
+    def prob_exito(self, con_perro=False, ident=None):
         prob = float(AJ("rastreo_prob"))
         if con_perro:
             prob += float(AJ("rastreo_perro"))
         prob += float(AJ("rastreo_punteria")) * self._nivel_punteria()
+        if ident and self.sangre_hoy(ident):
+            prob += float(AJ("rastreo_sangre"))
         return max(5.0, min(95.0, prob)) / 100.0
+
+    def sangre_hoy(self, ident):
+        sangre = self.st().sangre if isinstance(self.st().sangre, dict) else {}
+        return int(sangre.get(ident, -1) or -1) == int(getattr(self.p, "dia", 0) or 0)
+
+    def marcar_sangre(self, ident):
+        """La pieza ha quedado herida: deja un rastro de sangre que dura el día."""
+        if not ident:
+            return
+        st = self.st()
+        st.sangre = dict(st.sangre or {})
+        st.sangre[ident] = int(getattr(self.p, "dia", 0) or 0)
 
     # ------------------------------------------------------------------ rastrear
     def intentar_rastro(self, ident, con_perro=False, rng=None):
@@ -136,17 +151,21 @@ class RastreoCaza(Subsistema):
         if hasattr(p, "pasar_horas"):
             p.pasar_horas(horas)
         azar = rng or AZAR
-        exito = azar.random() < self.prob_exito(con_perro)
+        exito = azar.random() < self.prob_exito(con_perro, ident)
         stats = self._stats()
         stats["intentos"] = int(stats.get("intentos", 0) or 0) + 1
         if con_perro:
             stats["con_perro"] = int(stats.get("con_perro", 0) or 0) + 1
         perro_txt = tr(" con el perro del coto") if con_perro else ""
+        sangre = self.sangre_hoy(ident)
         if exito:
             self.st().ventaja = {"presa": ident, "dia": int(getattr(p, "dia", 0) or 0), "perro": bool(con_perro)}
             stats["aciertos"] = int(stats.get("aciertos", 0) or 0) + 1
             p.son("paso_hierba1", vol=0.5)
-            return AJ.frase("frases_sigue", rng=AZAR, presa=self._nombre(ident), h=horas, perro=perro_txt)
+            texto = AJ.frase("frases_sigue", rng=AZAR, presa=self._nombre(ident), h=horas, perro=perro_txt)
+            if sangre:
+                texto += tr(" La sangre seca en el rastro confirma que va herida.")
+            return texto
         p.son("paso_hierba0", vol=0.4)
         return AJ.frase("frases_pierde", rng=AZAR, presa=self._nombre(ident), h=horas, perro=perro_txt)
 

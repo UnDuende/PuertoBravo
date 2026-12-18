@@ -16,6 +16,7 @@ _NUM = {
     "rastreo_precio_perro": (tr("Alquiler del perro del coto"), tr("En euros."), 0, 100000),
     "rastreo_punteria": (tr("Puntos de éxito por nivel de puntería"), "", 0, 50),
     "rastreo_cerca": (tr("Distancia inicial de la pieza rastreada"), tr("Por ciento de la distancia normal."), 30, 100),
+    "rastreo_sangre": (tr("Puntos extra si la pieza va herida"), tr("Puntos de porcentaje."), 0, 100),
 }
 _FRASES = {
     "frases_sin_presas": (tr("Aviso de que no hay presas legales"), ""),

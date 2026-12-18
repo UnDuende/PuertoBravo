@@ -1361,7 +1361,10 @@ class Caza(JuegoSonoro):
             self._abatida(a)
         else:
             if not self._embiste(a):
-                self._huye(a, tr("Fallas. El {n} huye entre los matorrales. Te quedan {c}.").format(n=pr["nombre"], c=self._cartuchos_txt()))
+                self._huye(a, tr("Fallas. El {n} huye entre los matorrales, dejando un rastro de sangre. Te quedan {c}.").format(n=pr["nombre"], c=self._cartuchos_txt()))
+                rastreo = getattr(getattr(self.p, "sis", None), "rastreo_caza", None)
+                if rastreo is not None and hasattr(rastreo, "marcar_sangre"):
+                    rastreo.marcar_sangre(pr.get("id"))
 
     def _abatida(self, a):
         p = self.p

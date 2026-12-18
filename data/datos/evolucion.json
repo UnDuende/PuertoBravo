@@ -12266,6 +12266,7 @@
       "rastreo_precio_perro": 20,
       "rastreo_punteria": 3,
       "rastreo_cerca": 70,
+      "rastreo_sangre": 15,
       "frases_sin_presas": [
         "Ahora no hay presas legales en este coto para rastrear."
       ],
