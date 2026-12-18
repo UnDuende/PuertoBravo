@@ -66,7 +66,7 @@ class RastreoCaza(Subsistema):
             try:
                 if not ocio.en_temporada(p, x):
                     continue
-            except Exception:
+            except (KeyError, TypeError, AttributeError, ValueError):
                 continue
             out.append(x)
         return out
@@ -83,7 +83,7 @@ class RastreoCaza(Subsistema):
             return False
         try:
             return bool(ocio.en_temporada(self.p, presa))
-        except Exception:
+        except (KeyError, TypeError, AttributeError, ValueError):
             return False
 
     def ventaja_activa(self):
@@ -107,7 +107,7 @@ class RastreoCaza(Subsistema):
     def _nivel_punteria(self):
         try:
             return max(0, int(self.p.nivel("punteria")))
-        except Exception:
+        except (KeyError, TypeError, AttributeError, ValueError):
             return 0
 
     def prob_exito(self, con_perro=False):
