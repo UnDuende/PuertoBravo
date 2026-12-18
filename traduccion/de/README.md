@@ -11,4 +11,6 @@ Traducción no oficial al alemán, hecha con inteligencia artificial a partir de
 
 Criterios: alemán natural con «du» para el jugador; lo que queda sin traducir sale en inglés, nunca en español. Los valores que el jugador escribe (opciones, órdenes, valores de mods) siguen en español. Para frases sobre terceras personas se evita el pronombre, porque el español no marca su género.
 
-No hay voces grabadas en alemán dentro de este cambio.
+## Voces
+
+`../../data/voces/<historia>_de/` (15 carpetas, 2.767 archivos, unos 120 MB) trae las escenas habladas en alemán, con los mismos nombres de archivo que las españolas (`a01_1_1.ogg`, `a01_1_1@alex.ogg`…). Se hicieron con el modelo de voz del propio juego (`data/phonon`, motor `ptts`) y las 13 voces alemanas de `gradium/phonon-voices` (Apache 2.0); el modelo es CC BY-NC 4.0, como el juego. No son voces clonadas de personas reales. Las frases con huecos (`{nombre}`…) siguen con el lector de pantalla. Faltan las del mod Marisma Negra (`marisma_negra_de`, 132 archivos), que van con su componente y no están en este repositorio.
