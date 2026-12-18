@@ -369,6 +369,7 @@
    "contrato": "liquidacion",
    "sistemas": [
     "negocios_mas",
+    "agronomia",
     "astillero",
     "antiguo_dueno",
     "inquilinos_trato"

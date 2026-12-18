@@ -213,6 +213,7 @@ def menu_parcela(p, l, campo):
 
     def ops():
         lista = [Opcion(lambda: p.parcela_estado_txt(), ayuda=tr("Cómo está tu parcela. Intro lo vuelve a leer."))]
+        lista += p.sis.agronomia.opciones_parcela(lambda: m.refrescar(False))
         precio = int(TM._num(campo, "parcela_precio", AJ("parcela_precio")))
         if p.en_servidor:
             lista.append(Opcion(tr("Alquilar una parcela: no se puede en un servidor"), ayuda=tr("En un servidor en línea el dinero lo arbitra él.")))

@@ -12256,5 +12256,49 @@
       "gasta": true,
       "sonido": ""
     }
+  ],
+  "agronomia": [
+    {
+      "id": "general",
+      "capacidad_silo": 800,
+      "horas_guardar": 0.5,
+      "calidad_buena": 85,
+      "calidad_excelente": 105,
+      "factor_normal": 1.0,
+      "factor_buena": 1.12,
+      "factor_excelente": 1.28,
+      "precio_var": 8,
+      "pedidos_dia": 3,
+      "pedido_kg_min": 40,
+      "pedido_kg_max": 120,
+      "pedido_prima": 25,
+      "pedido_peso_normal": 50,
+      "pedido_peso_buena": 35,
+      "pedido_peso_excelente": 15,
+      "frases_guardar": [
+        "Guardas {kg} kilos de {cultivo} ({calidad}) en el silo. Quedan {libre} kilos libres de {capacidad}."
+      ],
+      "frases_guardar_parcial": [
+        "El silo solo admite {n} kilos más: guardas {kg} kilos de {cultivo} como {calidad} y dejas {resto} en la parcela."
+      ],
+      "frases_silo_lleno": [
+        "El silo está lleno: caben {capacidad} kilos. Vende algo antes de guardar más."
+      ],
+      "frases_sin_cosecha": [
+        "No tienes cosecha en el almacén de la parcela para guardar en el silo."
+      ],
+      "frases_venta_silo": [
+        "Vendes {kg} kilos de {cultivo} ({calidad}) del silo por {euros}."
+      ],
+      "frases_sin_lote": [
+        "No queda nada de ese lote en el silo."
+      ],
+      "frases_pedido_hecho": [
+        "Entregas el pedido mayorista: {kg} kilos de {cultivo} ({calidad}) por {euros}."
+      ],
+      "frases_sin_existencia": [
+        "No tienes en el silo {kg} kilos de {cultivo} de calidad {calidad}."
+      ]
+    }
   ]
 }

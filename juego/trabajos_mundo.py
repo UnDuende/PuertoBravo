@@ -552,6 +552,8 @@ class TrabajosMundo:
             return self.decir(tr("No es tiempo de sembrar {cultivo}.").format(cultivo=c["nombre"]), True)
         if not self.pagar(int(_num(c, "semilla", 20))):
             return None
+        if int(pa.get("kg", 0) or 0):
+            pa["kg_salud"] = float(pa.get("salud", 100.0))
         pa.update(cultivo=c["id"], siembra=self.dia, salud=100.0 + (AJ("parcela_labrada") if pa.get("labrada") else 0.0), agua=max(50.0, float(pa.get("agua", 50))), hierba=0.0, lista_dicha=False)
         pa["salud"] = min(100.0 + AJ("parcela_labrada"), pa["salud"])
         self.pasar_horas(1)

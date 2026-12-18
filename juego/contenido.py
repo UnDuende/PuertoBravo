@@ -26,7 +26,7 @@ CON_COMUN = ("negocios", "pesca", "reglas", "fiestas", "azar", "heridas", "delit
 SISTEMAS = {
     # negocios propios
     "negocios_mas": "negocios", "negocios_vivos": "negocios", "negocios_vida": "negocios", "mercado_vivo": "negocios", "astillero": "negocios",
-    "antiguo_dueno": "negocios", "inquilinos_trato": "negocios", "llamar_encargado": "negocios",
+    "antiguo_dueno": "negocios", "inquilinos_trato": "negocios", "llamar_encargado": "negocios", "agronomia": "negocios",
     "clientela": "clientela",
     # tu banda de personajes
     "banda_propia": "banda", "sedes_banda": "banda", "banda_viva": "banda", "banda_tareas": "banda", "banda_romance": "banda", "banda_chofer": "banda",
