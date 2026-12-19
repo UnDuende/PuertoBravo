@@ -12588,6 +12588,45 @@
       "troncos_precio": 0.05,
       "tablon_precio": 0.4,
       "sonido": "tierra_pala"
+    },
+    {
+      "id": "alcornoque",
+      "nombre": "alcornoques",
+      "uno": "un alcornoque",
+      "madera": "corcho",
+      "precio_planton": 5,
+      "dias": 120,
+      "plazas": 2,
+      "madera_kg": 600,
+      "troncos_precio": 0.14,
+      "tablon_precio": 1.6,
+      "sonido": "tierra_pala"
+    },
+    {
+      "id": "nogal",
+      "nombre": "nogales",
+      "uno": "un nogal",
+      "madera": "nogal",
+      "precio_planton": 6,
+      "dias": 130,
+      "plazas": 3,
+      "madera_kg": 850,
+      "troncos_precio": 0.18,
+      "tablon_precio": 2.1,
+      "sonido": "tierra_pala"
+    },
+    {
+      "id": "castano",
+      "nombre": "castaños",
+      "uno": "un castaño",
+      "madera": "castano",
+      "precio_planton": 4,
+      "dias": 115,
+      "plazas": 2,
+      "madera_kg": 720,
+      "troncos_precio": 0.11,
+      "tablon_precio": 1.35,
+      "sonido": "tierra_pala"
     }
   ],
   "ring_calle": [
