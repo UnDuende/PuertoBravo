@@ -3,7 +3,7 @@ grano (juego/agronomia.py), el suelo y las plagas de la parcela (juego/sanidad_c
 la granja (juego/huerto.py) y el obrador (juego/agroindustria.py): sus números y frases, las hortalizas, los frutales y
 las recetas del obrador."""
 from juego.i18n import tr
-from juego import agroindustria, agronomia, huerto, sanidad_cultivos
+from juego import agroindustria, agronomia, despensa_campo, huerto, sanidad_cultivos
 
 
 def c(k, e, t="texto", ayuda="", **kw):
@@ -118,6 +118,19 @@ _NUMEROS = {
         "puesto_horas": (tr("Horas que lleva vender en el puesto"), "", 0, 24, _D),
         "precio_var": (tr("Cuánto cambia el precio de lo elaborado de un día a otro"), _PCT, 0, 100, _E),
     },
+    "despensa_campo": {
+        "coger_horas": (tr("Horas que lleva llenar la cesta en la granja"), "", 0, 24, _D),
+        "restaurante_pct": (tr("Lo que paga de más un restaurante que la tienda"), _PCT, 0, 200, _E),
+        "restaurante_tope": (tr("Unidades de granja que compran los restaurantes cada día"), tr("Entre todos los locales. Cero: no compran nada."), 0, 1000, _E),
+        "restaurante_horas": (tr("Horas que lleva hacer el reparto a un restaurante"), "", 0, 24, _D),
+        "envase_precio": (tr("Euros que cuesta cada envase de vidrio o lata"), "", 0, 1000, _D),
+        "nevera_precio": (tr("Euros que cuesta montar la cámara frigorífica"), "", 0, 100000, _E),
+        "nevera_cap": (tr("Unidades envasadas que caben en la cámara"), "", 1, 10000, _E),
+        "conserva_dias": (tr("Días que aguanta una unidad envasada"), "", 1, 3650, _E),
+        "conserva_extra_pct": (tr("Lo que pagan de más por lo envasado en la cooperativa"), _PCT, 0, 200, _E),
+        "envasar_horas": (tr("Horas que lleva envasar una tanda"), "", 0, 24, _D),
+        "conserva_vender_horas": (tr("Horas que lleva vender las conservas"), "", 0, 24, _D),
+    },
 }
 
 # clave: (etiqueta, huecos)
@@ -177,8 +190,27 @@ _FRASES = {
         "frases_puesto": (tr("Vender en tu puesto del mercado"), "{lista} y {euros}"),
         "frases_mayor": (tr("Vender a la cooperativa al por mayor"), "{lista} y {euros}"),
     },
+    "despensa_campo": {
+        "frases_cesta": (tr("Llevar cosecha de la granja a casa"), "{detalle}"),
+        "frases_falta_sitio": (tr("No cabe más en la bolsa de la compra"), ""),
+        "frases_no_queda": (tr("Ya no queda de eso en la granja"), ""),
+        "frases_rest": (tr("Vender género de la granja a un restaurante"), "{lugar}, {detalle} y {euros}"),
+        "frases_rest_hecho": (tr("Ya le has llevado género hoy"), "{lugar}"),
+        "frases_rest_nada": (tr("No hay nada que interese al restaurante"), ""),
+        "frases_nevera_comprada": (tr("Montar la cámara frigorífica"), "{euros} y {cap}"),
+        "frases_nevera_ya": (tr("La cámara ya estaba montada"), ""),
+        "frases_envases_comprados": (tr("Comprar envases"), "{n} y {euros}"),
+        "frases_sin_envases": (tr("No quedan envases"), ""),
+        "frases_sin_nevera": (tr("Falta la cámara frigorífica"), ""),
+        "frases_nevera_llena": (tr("La cámara está llena"), ""),
+        "frases_envasado": (tr("Envasar una tanda"), "{n}, {producto} y {dias}"),
+        "frases_sin_conservas": (tr("No hay conservas en la cámara"), ""),
+        "frases_conserva_vendida": (tr("Vender las conservas en la cooperativa"), "{detalle} y {euros}"),
+        "frases_conserva_caducada": (tr("Se han caducado conservas"), "{n}"),
+    },
 }
-_MODULOS = {"agronomia": agronomia, "sanidad_cultivos": sanidad_cultivos, "huerto": huerto, "agroindustria": agroindustria}
+_MODULOS = {"agronomia": agronomia, "sanidad_cultivos": sanidad_cultivos, "huerto": huerto, "agroindustria": agroindustria,
+            "despensa_campo": despensa_campo}
 
 
 def _campos(seccion):
@@ -202,6 +234,12 @@ ESQUEMAS = {
     "ajuste_sanidad_cultivos": {"titulo": tr("El suelo y las plagas de la parcela: números y frases"), "campos": _campos("sanidad_cultivos")},
     "ajuste_huerto": {"titulo": tr("El huerto y los frutales: números y frases"), "campos": _campos("huerto")},
     "ajuste_agroindustria": {"titulo": tr("El obrador de la granja: números y frases"), "campos": _campos("agroindustria")},
+    "ajuste_despensa_campo": {"titulo": tr("La despensa del campo: números y frases"), "campos": _campos("despensa_campo")},
+    "cesta_granja": {"titulo": tr("De la granja a la despensa de casa"), "resumen": lambda d: tr('{get}: {get2}').format(get=d.get("id", "?"), get2=d.get("clave", "?")), "campos": [
+        c("id", tr("Producto de la despensa"), req=True, ayuda=tr("El identificador del producto de vida.json, por ejemplo tomates o leche.")),
+        c("origen", tr("De dónde sale"), req=True, ayuda=tr("huerto, agronomia, ganaderia o agroindustria.")),
+        c("clave", tr("Identificador en su origen"), req=True, ayuda=tr("El cultivo, la hortaliza, el fruto, el animal o la receta del obrador: lechugas, manzanas, leche, leche_cabra, harina.")),
+        c("kg_por_unidad", tr("Kilos o unidades de origen de cada unidad de despensa"), "decimal", minimo=0.01, maximo=1000, defecto=1, req=True)]},
     "hortaliza": {"titulo": tr("Hortaliza del huerto"), "resumen": lambda d: tr('{get}: {get2} días').format(get=d.get("nombre", "?"), get2=d.get("dias", 5)), "campos": [
         c("id", tr("Identificador"), req=True),
         c("nombre", tr("Nombre"), req=True, ayuda=tr("En minúscula y en plural, como va en una frase: lechugas, judías verdes.")),
@@ -249,7 +287,9 @@ SECCIONES = [("agronomia", tr("El silo de grano: números y frases"), "ajuste_ag
              ("hortalizas", tr("Hortalizas del huerto"), "hortaliza"),
              ("frutales", tr("Frutales, olivos y viñas de la granja"), "frutal"),
              ("agroindustria", tr("El obrador de la granja: números y frases"), "ajuste_agroindustria"),
-             ("recetas_obrador", tr("Recetas del obrador"), "receta_obrador")]
+             ("recetas_obrador", tr("Recetas del obrador"), "receta_obrador"),
+             ("despensa_campo", tr("La despensa del campo: números y frases"), "ajuste_despensa_campo"),
+             ("cesta_granja", tr("De la granja a la despensa de casa"), "cesta_granja")]
 CAMPO_SUELO = c("suelo", tr("Fertilidad que deja o se lleva al cosecharlo"), "entero",
                 tr("En negativo agota el suelo (el trigo, el girasol); en positivo lo devuelve (las legumbres, como las habas). Sin valor, el de los números del suelo."),
                 minimo=-100, maximo=100)

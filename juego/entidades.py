@@ -31,6 +31,7 @@ from .estado_policia_equipo import EstadoPoliciaEquipo
 from .estado_policia_pruebas import EstadoPoliciaPruebas
 from .estado_agresion_social import EstadoAgresionSocial
 from .estado_campo import EstadoAgronomia, EstadoAgroindustria, EstadoHuerto, EstadoSanidadCultivos
+from .estado_despensa_campo import EstadoDespensaCampo
 from .estado_caza import EstadoCazaFurtiva, EstadoCazaMayor, EstadoEncargosCaza, EstadoRastreoCaza
 from .estado_vida_honrada import EstadoCharlaPasajeros, EstadoLicitaciones, EstadoPlantillaOficina, EstadoPuestoMercado
 from .estado_evolucion import (EstadoApagones, EstadoBandaNegocios, EstadoBandaViva, EstadoBandaEncargos, EstadoProteccionVecinos, EstadoSaludVida, EstadoMovilVivo, EstadoFiestasMas, EstadoCarnes, EstadoOficiosJugados, EstadoDeportes, EstadoMetas, EstadoAlquiler, EstadoFamiliaProta, EstadoReglasMundo, EstadoRoboCasas, EstadoBajosFondos, EstadoHeridas, EstadoNegociosVivos, EstadoPescaMas, EstadoCiudadMas, EstadoVidaMas, EstadoMundoVida, EstadoSonidoMas, EstadoHistoriaMas, EstadoAdultosCiudad, EstadoClientela, EstadoNegociosMas, EstadoArsenal, EstadoAscensos, EstadoAvisos, EstadoIntereses, EstadoDesgaste, EstadoJoyas, EstadoMascotasMas, EstadoMercado, EstadoLlamarEncargado, EstadoMercadoPrecios,
@@ -85,6 +86,7 @@ class Jugador:
         self.sanidad_cultivos = EstadoSanidadCultivos()  # el suelo y las plagas de la parcela (sanidad_cultivos.py)
         self.huerto = EstadoHuerto()                  # el huerto y los frutales de la granja (huerto.py)
         self.agroindustria = EstadoAgroindustria()    # el obrador de la granja (agroindustria.py)
+        self.despensa_campo = EstadoDespensaCampo()   # la cesta de la granja y el reparto a restaurantes (despensa_campo.py)
         self.ganaderia = EstadoGanaderia()            # el ganado de la granja: pienso, crías, lo que da, el seguro y la ayuda (ganaderia.py)
         self.campo_vida = EstadoCampoVida()           # la casa rural y el prestigio en la cooperativa (campo_vida.py)
         self.campo_conflictos = EstadoCampoConflictos()      # los cuatreros, los jabalíes y el ganado que robas (campo_conflictos.py)

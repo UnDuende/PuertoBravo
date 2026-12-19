@@ -786,12 +786,12 @@ def test_cocinar_en_la_cocina_recorriendo_la_casa_con_sus_sonidos(robot, datos_d
     assert _ultimo(robot).startswith("La cocina.")
     robot.tecla(pygame.K_RETURN)
     cocina = robot.app.pila[-1]
-    assert _texto(cocina.opciones[0]) == "Cocinar: puedes hacer 4 de 11 recetas"
+    assert _texto(cocina.opciones[0]) == f"Cocinar: puedes hacer 4 de {len(C.RECETAS)} recetas"
     _elegir(robot, "Cocinar")
     recetas = robot.app.pila[-1]
     textos = [_texto(o) for o in recetas.opciones]
     # primero, las que se pueden hacer; de las demás se dice qué falta
-    assert all("Tienes todo" in t for t in textos[:4]) and all("Te falta" in t for t in textos[4:11]) and len(textos) == 12
+    assert all("Tienes todo" in t for t in textos[:4]) and all("Te falta" in t for t in textos[4:-1]) and len(textos) == len(C.RECETAS) + 1
     assert _texto(_opcion(recetas, "Tortilla de patatas")) == "Tortilla de patatas: 4 raciones, 30 minutos. Tienes todo"
     assert _texto(_opcion(recetas, "Hamburguesas caseras")) == "Hamburguesas caseras: 3 raciones, 20 minutos. Te falta carne picada, barra de pan y queso, una cuña"
     assert "Lleva huevos, media docena y patatas, una malla" in _opcion(recetas, "Huevos fritos con patatas").ayuda and "a la sartén" in _opcion(recetas, "Huevos fritos").ayuda

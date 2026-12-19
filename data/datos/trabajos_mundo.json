@@ -1245,5 +1245,38 @@
       "nivel": 1,
       "comprar": 0.5
     }
+  ],
+  "despensa_campo": [
+    {"id": "general", "coger_horas": 0.25, "restaurante_pct": 15, "restaurante_tope": 12, "restaurante_horas": 0.5, "envase_precio": 2, "nevera_precio": 350, "nevera_cap": 40, "conserva_dias": 60, "conserva_extra_pct": 30, "envasar_horas": 0.5, "conserva_vender_horas": 0.25, "frases_cesta": ["Llevas a casa {detalle} de la granja. Está en la bolsa; guárdalo en la cocina cuando llegues."], "frases_falta_sitio": ["No te cabe más encima: guarda antes la compra en la cocina de tu casa."], "frases_no_queda": ["Ya no queda de eso en la granja."], "frases_rest": ["El restaurante de {lugar} se queda lo de tu granja: {detalle}. Te paga {euros}."], "frases_rest_hecho": ["Hoy ya le has llevado género a {lugar}. Vuelve mañana."], "frases_rest_nada": ["Ahora mismo no tienes nada en la granja que interese al restaurante."], "frases_nevera_comprada": ["Montas la cámara frigorífica de la granja: {euros} y ya tienes sitio para {cap} envases."], "frases_nevera_ya": ["Ya tienes la cámara frigorífica de la granja."], "frases_envases_comprados": ["Compras {n} envases de vidrio y lata por {euros}."], "frases_sin_envases": ["No te quedan envases: compra más en el menú de envasado."], "frases_sin_nevera": ["Primero hace falta la cámara frigorífica de la granja para guardar lo envasado."], "frases_nevera_llena": ["La cámara frigorífica está llena: vende conservas o espera a que caduquen."], "frases_envasado": ["Envansas {n} × {producto}: aguantarán {dias} días en la cámara."], "frases_sin_conservas": ["No tienes conservas en la cámara."], "frases_conserva_vendida": ["Vendes en la cooperativa {detalle}. Te pagan {euros}."], "frases_conserva_caducada": ["Se han caducado {n} unidades envasadas en la cámara."]}
+  ],
+  "cesta_granja": [
+    {"id": "lechuga", "origen": "huerto", "clave": "lechugas", "kg_por_unidad": 1},
+    {"id": "pimientos", "origen": "huerto", "clave": "pimientos", "kg_por_unidad": 1},
+    {"id": "fresas", "origen": "huerto", "clave": "fresas", "kg_por_unidad": 1},
+    {"id": "zanahorias", "origen": "huerto", "clave": "zanahorias", "kg_por_unidad": 1},
+    {"id": "judias", "origen": "huerto", "clave": "judias", "kg_por_unidad": 1},
+    {"id": "calabacines", "origen": "huerto", "clave": "calabacines", "kg_por_unidad": 1},
+    {"id": "espinacas", "origen": "huerto", "clave": "espinacas", "kg_por_unidad": 1},
+    {"id": "acelgas", "origen": "huerto", "clave": "acelgas", "kg_por_unidad": 1},
+    {"id": "rabanos", "origen": "huerto", "clave": "rabanos", "kg_por_unidad": 1},
+    {"id": "manzanas", "origen": "huerto", "clave": "manzanas", "kg_por_unidad": 1},
+    {"id": "cerezas", "origen": "huerto", "clave": "cerezas", "kg_por_unidad": 1},
+    {"id": "melocotones", "origen": "huerto", "clave": "melocotones", "kg_por_unidad": 1},
+    {"id": "higos", "origen": "huerto", "clave": "higos", "kg_por_unidad": 1},
+    {"id": "almendras", "origen": "huerto", "clave": "almendras", "kg_por_unidad": 1},
+    {"id": "tomates", "origen": "agronomia", "clave": "tomate", "kg_por_unidad": 1},
+    {"id": "ajos", "origen": "agronomia", "clave": "ajos", "kg_por_unidad": 1},
+    {"id": "melon", "origen": "agronomia", "clave": "melon", "kg_por_unidad": 1},
+    {"id": "habas", "origen": "agronomia", "clave": "habas", "kg_por_unidad": 1},
+    {"id": "leche", "origen": "ganaderia", "clave": "leche", "kg_por_unidad": 1},
+    {"id": "leche_cabra", "origen": "ganaderia", "clave": "leche_cabra", "kg_por_unidad": 1},
+    {"id": "huevos", "origen": "ganaderia", "clave": "huevos", "kg_por_unidad": 6},
+    {"id": "harina", "origen": "agroindustria", "clave": "harina", "kg_por_unidad": 1},
+    {"id": "aceite", "origen": "agroindustria", "clave": "aceite", "kg_por_unidad": 1},
+    {"id": "vino", "origen": "agroindustria", "clave": "vino", "kg_por_unidad": 1},
+    {"id": "mermelada", "origen": "agroindustria", "clave": "mermelada", "kg_por_unidad": 1},
+    {"id": "tomate_conserva", "origen": "agroindustria", "clave": "tomate_conserva", "kg_por_unidad": 1},
+    {"id": "queso", "origen": "agroindustria", "clave": "queso", "kg_por_unidad": 1},
+    {"id": "mantequilla", "origen": "agroindustria", "clave": "mantequilla", "kg_por_unidad": 1}
   ]
 }

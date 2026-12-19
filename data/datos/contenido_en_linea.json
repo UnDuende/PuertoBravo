@@ -168,7 +168,7 @@
     "agronomia",
     "sanidad_cultivos",
     "huerto",
-    "agroindustria"
+    "agroindustria", "despensa_campo"
    ],
    "estado": "online",
    "version_cambio": "",
