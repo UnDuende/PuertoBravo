@@ -1179,7 +1179,7 @@ def configurar_modulos(d):
     trabajos_mundo.configurar(d)                               # la mina, el campo y el ferry (issue 68)
     huerto.configurar(d)                                       # las hortalizas y los frutales de la granja
     agroindustria.configurar(d)                                # las recetas del obrador
-    litoral.configurar(d)                                      # el marisco, las algas, las salinas y la harina de pescado
+    litoral.configurar(d)                                      # el marisco, las algas y lo que se elabora con ellas
     ganaderia.configurar(d)                                    # las especies de ganado de la granja y sus enfermedades
     silvicultura.configurar(d)                                 # los aprovechamientos del bosque y sus recetas
     campo_crimen.configurar(d)                                 # los encargos de sabotaje del campo

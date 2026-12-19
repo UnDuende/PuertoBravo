@@ -14,7 +14,7 @@ def opciones(si_no, lista_p, D):
     ops = []
     ops += acuicultura.opciones(si_no, lista_p, D)              # el estanque de engorde de la lonja
     ops += conservera.opciones(si_no, lista_p, D)               # el ahumadero y las conservas de pescado
-    ops += litoral.opciones(si_no, lista_p, D)                  # el marisco con permiso, las algas, la salina y la harina de pescado
+    ops += litoral.opciones(si_no, lista_p, D)                  # el marisco con permiso, las algas y la salina
     ops += bosque.opciones(si_no, lista_p, D)                   # la parcela forestal: árboles, tala, serrería e incendios
     ops += silvicultura.opciones(si_no, lista_p, D)             # lo que dan los árboles sin talarlos, lo que se elabora y las plagas
     ops += agronomia.opciones(si_no, D)                      # el silo de grano, la calidad y los pedidos mayoristas

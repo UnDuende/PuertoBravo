@@ -334,7 +334,7 @@ POR_DEFECTO = {
     "acuicultura": "normal",       # el estanque de engorde de la lonja: normal (con enfermedades y temporales) | tranquila | no (acuicultura.py)
     "acuicultura_cuidados": True,  # el agua del estanque se ensucia y cada especie se siembra en su época (acuicultura.py)
     "conservera": "normal",        # curar la pesca en salazón, al humo o en lata: normal | corta (la mitad de espera) | no (conservera.py)
-    "litoral": "normal",           # el marisco con permiso, las algas, la salina y la harina de pescado: normal (con golpes de mar) | sin_riesgos | no (litoral.py)
+    "litoral": "normal",           # el marisco con permiso, las algas, la salina: normal (con golpes de mar) | sin_riesgos | no (litoral.py)
     "bosque": "normal",            # la parcela forestal de la cooperativa: normal (con incendios en verano) | sin_incendios | no (bosque.py)
     "silvicultura": "normal",      # lo que dan los árboles sin talarlos y lo que se elabora: normal (con plagas) | sin_plagas | no (silvicultura.py)
     "criptas": "normal",           # bajar a las criptas del cementerio: normal | suave (la mitad de derrumbes y de que te pillen) | no (criptas.py)

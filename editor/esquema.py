@@ -1940,7 +1940,7 @@ from . import esquema_ganaderia  # noqa: E402  (ganaderia.py: el ganado, el pien
 esquema_ganaderia.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_silvicultura  # noqa: E402  (silvicultura.py: los aprovechamientos del bosque y sus elaborados)
 esquema_silvicultura.aplicar(ESQUEMAS, SECCIONES)
-from . import esquema_litoral  # noqa: E402  (litoral.py: el marisco, las algas, las salinas y la harina de pescado)
+from . import esquema_litoral  # noqa: E402  (litoral.py: el marisqueo con permiso, las algas y la salina)
 esquema_litoral.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_ambito  # noqa: E402  (issues 173, 174 y 176: dónde vale cada entrada, los tipos de lugar de los mods, el karma y el objeto de un suceso; al final, con todas las secciones)
 esquema_ambito.aplicar(ESQUEMAS, SECCIONES, TIPOS_LUGAR)
