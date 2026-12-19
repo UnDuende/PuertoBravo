@@ -12435,5 +12435,141 @@
       "factor": 1.8,
       "sonido": "cocina_hervir"
     }
+  ],
+  "bosque": [
+    {
+      "id": "general",
+      "precio_parcela": 5000,
+      "plazas": 150,
+      "capacidad_madera": 40000,
+      "plantar_horas": 0.05,
+      "talar_horas": 0.25,
+      "talar_dia": 20,
+      "incendio_verano_pct": 1.5,
+      "incendio_pct": 0.2,
+      "incendio_pierde": 30,
+      "desbroce_horas": 8,
+      "desbroce_dias": 28,
+      "desbroce_factor": 0.3,
+      "aserrado_kg": 0.06,
+      "aserrado_merma": 50,
+      "aserrado_horas": 3,
+      "precio_var": 12,
+      "estaciones_plantar": [
+        "otoño",
+        "invierno"
+      ],
+      "estaciones_incendio": [
+        "verano"
+      ],
+      "frases_sin_parcela": [
+        "Primero tienes que comprar una parcela forestal aquí, en la cooperativa: cuesta {euros}."
+      ],
+      "frases_compra_parcela": [
+        "Firmas en la cooperativa: la parcela forestal es tuya. Caben {plazas} árboles, y la tierra está esperando."
+      ],
+      "frases_no_es_tiempo": [
+        "Ahora no es tiempo de plantar: los árboles se plantan en otoño y en invierno, con la tierra húmeda."
+      ],
+      "frases_plantar": [
+        "Plantas {n} {especie}. Estarán para cortar dentro de {dias} días."
+      ],
+      "frases_plantar_uno": [
+        "Plantas {uno}. Estará para cortar dentro de {dias} días."
+      ],
+      "frases_sin_sitio": [
+        "Ya no caben tantos: en tu parcela queda sitio para {libres}."
+      ],
+      "frases_talar": [
+        "Talas {n} {especie} y apilas {kg} kilos de troncos en el patio de la cooperativa."
+      ],
+      "frases_talar_uno": [
+        "Talas {uno} y apilas {kg} kilos de troncos en el patio de la cooperativa."
+      ],
+      "frases_tope_dia": [
+        "Por hoy ya has talado bastante. Mañana puedes seguir."
+      ],
+      "frases_sin_madera": [
+        "En el patio no cabe más madera: caben {n} kilos. Vende o asierra antes."
+      ],
+      "frases_listos": [
+        "En tu parcela forestal ya hay {n} árboles para cortar."
+      ],
+      "frases_incendio": [
+        "¡Fuego en tu parcela forestal! Cuando los bomberos lo apagan, se han quemado {n} árboles."
+      ],
+      "frases_desbrozar": [
+        "Te pasas el día desbrozando la parcela: sin maleza seca, un incendio prende mucho peor."
+      ],
+      "frases_aserrar": [
+        "La serrería convierte tus troncos en {kg} kilos de tablones. Te cobra {euros}."
+      ],
+      "frases_sin_troncos": [
+        "No tienes troncos en el patio."
+      ],
+      "frases_venta_troncos": [
+        "La cooperativa te compra {kg} kilos de troncos por {euros}."
+      ],
+      "frases_venta_tablones": [
+        "La cooperativa te compra {kg} kilos de tablones por {euros}."
+      ],
+      "frases_sin_tablones": [
+        "No tienes tablones que vender."
+      ]
+    }
+  ],
+  "especies_bosque": [
+    {
+      "id": "pino",
+      "nombre": "pinos",
+      "uno": "un pino",
+      "madera": "pino",
+      "precio_planton": 2,
+      "dias": 84,
+      "plazas": 1,
+      "madera_kg": 450,
+      "troncos_precio": 0.05,
+      "tablon_precio": 0.55,
+      "sonido": "tierra_pala"
+    },
+    {
+      "id": "roble",
+      "nombre": "robles",
+      "uno": "un roble",
+      "madera": "roble",
+      "precio_planton": 4,
+      "dias": 140,
+      "plazas": 3,
+      "madera_kg": 900,
+      "troncos_precio": 0.12,
+      "tablon_precio": 1.4,
+      "sonido": "tierra_pala"
+    },
+    {
+      "id": "eucalipto",
+      "nombre": "eucaliptos",
+      "uno": "un eucalipto",
+      "madera": "eucalipto",
+      "precio_planton": 1,
+      "dias": 56,
+      "plazas": 1,
+      "madera_kg": 300,
+      "troncos_precio": 0.04,
+      "tablon_precio": 0.45,
+      "sonido": "tierra_pala"
+    },
+    {
+      "id": "chopo",
+      "nombre": "chopos",
+      "uno": "un chopo",
+      "madera": "chopo",
+      "precio_planton": 2,
+      "dias": 42,
+      "plazas": 1,
+      "madera_kg": 350,
+      "troncos_precio": 0.05,
+      "tablon_precio": 0.4,
+      "sonido": "tierra_pala"
+    }
   ]
 }

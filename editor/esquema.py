@@ -1930,6 +1930,8 @@ from . import esquema_acuicultura  # noqa: E402  (la acuicultura: el estanque de
 esquema_acuicultura.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_conservera  # noqa: E402  (el ahumadero y las conservas: el ajuste y las recetas)
 esquema_conservera.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_bosque  # noqa: E402  (el bosque y la madera: la parcela forestal y las especies de árbol)
+esquema_bosque.aplicar(ESQUEMAS, SECCIONES)
 
 # Pestañas del formulario de lugar: así cada página tiene pocas letras de acceso y ninguna se repite.
 for _cp in ESQUEMAS["lugar"]["campos"]:
