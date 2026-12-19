@@ -3,8 +3,8 @@ from .subsistemas import Estado
 
 
 class EstadoRingCalle(Estado):
-    CAMPOS = (("ultimo", "rc_ultimo", -1),           # la última noche que peleaste
-              ("conocidos", "rc_conocidos", []),     # los lugares con ring a los que has bajado
-              ("cerrados", "rc_cerrados", {}),       # {lugar: día en que vuelve a abrir}, por tu denuncia
-              ("represalia", "rc_represalia", ""),   # el ring cuyos dueños vienen a por ti mañana
-              ("stats", "rc_stats", {}))             # peleas, ganadas, redadas y denuncias
+    CAMPOS = (("ultimo", "ri_ultimo", -1),           # la última noche que peleaste
+              ("conocidos", "ri_conocidos", []),     # los lugares con ring a los que has bajado
+              ("cerrados", "ri_cerrados", {}),       # {lugar: día en que vuelve a abrir}, por tu denuncia
+              ("represalia", "ri_represalia", ""),   # el ring cuyos dueños vienen a por ti mañana
+              ("stats", "ri_stats", {}))             # peleas, ganadas, redadas y denuncias

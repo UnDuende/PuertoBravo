@@ -271,12 +271,43 @@ class Huerto(Subsistema):
         n = int(x["n"])
         poda = 1.0 + (AJ("poda_pct") / 100.0 if int(x.get("podado", -1)) == self.anio() else 0.0)
         kg = int(n * cultivo.num(f, "kg", 10) * poda * random.Random(int(p.dia) * 31 + n).uniform(0.9, 1.1))
+        if int(x.get("comido_anio", -1)) == self.anio():        # lo que se han comido los jabalíes este año
+            kg = int(kg * max(0.0, 100.0 - float(x.get("comido", 0) or 0)) / 100.0)
         x["cosechado"] = self.anio()
         self._guardar(f["fruto"], kg)
         self._stat("kilos_frutales", kg)
         p.pasar_horas(n * AJ("coger_horas_arbol"))
         p.son("tijera_vendimia", cat="interfaz")
         p.decir(AJ.frase("frases_coger_frutales", n=n, arboles=f["arboles"], kg=kg, fruto=nombre_producto(f["fruto"])), True)
+
+    def al_aire(self):
+        """¿Hay algo que puedan estropear los animales del monte: un bancal sembrado fuera del invernadero o fruta madura?"""
+        return ((self.si() and any(hortaliza(b.get("cultivo")) is not None and not b.get("invernadero") for b in self.bancales()))
+                or (self.si_frutales() and any(self.listos(f, self.frutales()[f["id"]]) for f in FRUTALES if f["id"] in self.frutales())))
+
+    def danar_monte(self, pct):
+        """Los animales del monte (los jabalíes, campo_conflictos.py) entran en la granja: estropean los bancales al aire libre
+        (el invernadero los protege) y se comen ese tanto por ciento de la fruta que espera en los árboles. Devuelve los nombres
+        de lo dañado, sin repetir."""
+        out = []
+        if self.si():
+            for b in self.bancales():
+                h = hortaliza(b.get("cultivo"))
+                if h is None or b.get("invernadero"):
+                    continue
+                if cultivo.danar(b, pct):
+                    b.clear()
+                    b.update(cultivo=None, invernadero=False)
+                if h["nombre"] not in out:
+                    out.append(h["nombre"])
+        if self.si_frutales():
+            for f in FRUTALES:
+                x = self.frutales().get(f["id"])
+                if x and self.listos(f, x):
+                    x["comido"] = min(100.0, (float(x.get("comido", 0) or 0) if int(x.get("comido_anio", -1)) == self.anio() else 0.0) + float(pct))
+                    x["comido_anio"] = self.anio()
+                    out.append(f["arboles"])
+        return out
 
     def podar(self, f):
         p = self.p
@@ -417,7 +448,7 @@ class Huerto(Subsistema):
             return []
         return [Opcion_(lambda: self.estado_txt(), ayuda=tr("Cómo están el huerto y los frutales de tu granja. Lo que se hace en ellos, se hace en la granja, desde la cooperativa."))]
 
-    def opciones_granja(self, Opcion_):
+    def opciones_granja(self, Opcion_, refrescar=None):
         out = []
         if self.si():
             out.append(Opcion_(lambda: tr("El huerto: {n} bancales").format(n=len(self.bancales())), self.menu_huerto,

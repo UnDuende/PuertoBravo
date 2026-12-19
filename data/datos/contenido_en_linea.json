@@ -1171,6 +1171,44 @@
    "entrada": "De noche, en las tabernas y los desguaces; la denuncia, en una comisaría",
    "prueba": "pruebas/test_ring_calle.py",
    "perfil_min": "rol_completo"
+  },
+  {
+   "id": "ganaderia",
+   "n": 63,
+   "nombre": "La ganadería de la granja y la vida rural",
+   "version": "1.8.9",
+   "clase": "B",
+   "oleada": 1,
+   "capacidad": "vida",
+   "contrato": "liquidacion",
+   "sistemas": [
+    "ganaderia",
+    "campo_vida"
+   ],
+   "estado": "online",
+   "version_cambio": "",
+   "entrada": "En la cooperativa de Villaseca, Tu granja; la casa rural, en el menú de una casa tuya de un pueblo",
+   "prueba": "pruebas/test_campo_ganaderia.py",
+   "perfil_min": "rol_completo"
+  },
+  {
+   "id": "campo_delitos",
+   "n": 64,
+   "nombre": "Lo malo del campo: cuatreros, jabalíes y los delitos del campo",
+   "version": "1.8.9",
+   "clase": "D",
+   "oleada": 2,
+   "capacidad": "delitos",
+   "contrato": "instancia",
+   "sistemas": [
+    "campo_conflictos",
+    "campo_crimen"
+   ],
+   "estado": "private",
+   "version_cambio": "",
+   "entrada": "En la cooperativa de Villaseca, Tu granja; la denuncia, en el cuartel",
+   "prueba": "pruebas/test_campo_conflictos_crimen.py",
+   "perfil_min": "rol_completo"
   }
  ],
  "nunca_en_linea": [

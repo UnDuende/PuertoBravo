@@ -56,6 +56,8 @@ class Alquiler:
             return tr("Solo se alquilan las viviendas tuyas.")
         if self.alquilada(l.id):
             return tr("Ya está alquilada.")
+        if self.sis.campo_vida.es_casa_rural(l.id):
+            return tr("Es tu casa rural. Para alquilarla a un inquilino, ciérrala antes como casa rural.")
         if j.convive and j.convive_casa == l.id:
             return tr("Vives allí con tu pareja. Para alquilarla, mudaos antes a otra casa.")
         if j.garajes.get(l.id):

@@ -6,6 +6,7 @@ opciones(si_no, lista_p, D), como los demás; aquí solo se juntan, en el orden 
 from . import acuicultura, bosque, conservera
 from . import agroindustria, agronomia, huerto, sanidad_cultivos      # la parcela y lo que se hace con la cosecha
 from . import caza_furtiva, caza_mayor, encargos_caza, ocio, rastreo_caza
+from . import campo_conflictos, campo_crimen, campo_vida, ganaderia
 
 
 def opciones(si_no, lista_p, D):
@@ -18,6 +19,10 @@ def opciones(si_no, lista_p, D):
     ops += sanidad_cultivos.opciones(lista_p, si_no, D)      # el suelo y las plagas de la parcela, y la ayuda de buenas prácticas
     ops += huerto.opciones(si_no, D)                         # el huerto y los frutales de la granja
     ops += agroindustria.opciones(si_no, D)                  # el obrador de la granja
+    ops += ganaderia.opciones(si_no)                    # la ganadería de la granja, el pastoreo y el perro pastor
+    ops += campo_vida.opciones(si_no, lista_p)          # la vida rural y las casas rurales
+    ops += campo_conflictos.opciones(lista_p)           # los cuatreros, los jabalíes y robar ganado
+    ops += campo_crimen.opciones(lista_p)               # los delitos del campo
     ops += ocio.opciones_caza(si_no)                             # la calidad de las piezas y el despiece en la caseta
     ops += rastreo_caza.opciones(si_no)                          # el rastreo, con el perro del coto o el tuyo
     ops += caza_mayor.opciones(si_no, lista_p)                   # los animales jefe, las batidas, las embestidas, los trofeos y los guisos

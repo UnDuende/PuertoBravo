@@ -372,12 +372,17 @@ class SanidadCultivos(Subsistema):
         elif int(self.st.verde_hasta) < int(p.dia):
             out.append(Opcion(tr("Sembrar abono verde: {e}").format(e=euros(AJ.entero("verde_precio"))), hacer(self.abono_verde), callado=True,
                               ayuda=tr("Veza y avena entre cosechas. En {n} días se entierran solas y el suelo sube bastante; mientras, no se puede sembrar.").format(n=AJ.entero("verde_dias"))))
+        estiercol = p.sis.ganaderia.kilos_para_parcela()
+        if estiercol > 0:
+            out.append(Opcion(tr("Echar el estiércol de tu ganado: {n} kilos").format(n=estiercol), hacer(p.sis.ganaderia.abonar_parcela), callado=True,
+                              ayuda=tr("El estiércol que ha ido dejando tu ganado en la granja. Sube la fertilidad como el abono comprado, pero no cuesta nada. "
+                                       "Se echa lo que admite el suelo hasta la próxima cosecha; lo demás se queda en la granja.")))
         if self.cabe_abono() > 0:
             kilos = min(AJ.entero("abono_sacos") * AJ.entero("abono_saco_kg"), self.cabe_abono())
             sacos = -(-kilos // max(1, AJ.entero("abono_saco_kg")))
             out.append(Opcion(tr("Comprar y echar abono: {n} sacos, {e}").format(n=sacos, e=euros(sacos * AJ.entero("abono_saco_precio"))), hacer(self.comprar_abono), callado=True,
                               ayuda=tr("Compost de la cooperativa. Sube la fertilidad; con el cultivo en pie, también algo de salud. Hasta la próxima cosecha admite un tope: de más quemaría la planta. "
-                                       "El estiércol de tu ganado, si tienes, también vale.")))
+                                       "El estiércol de tu ganado, si tienes, también vale, y se echa desde aquí.")))
         out.append(Opcion(tr("Analizar el suelo: {e}").format(e=euros(AJ.entero("analisis_precio"))), hacer(self.analizar), callado=True,
                           ayuda=tr("El laboratorio de la cooperativa te dice la fertilidad, el último cultivo y qué te conviene hacer. Una vez por semana.")))
         if p.cfg["ayuda_cultivos"]:

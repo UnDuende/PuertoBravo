@@ -630,6 +630,7 @@ def _casa(p, l):
                                   "Lo que está en casa no te lo quita la policía ni se pierde si te tumban.")))
         from . import alquiler
         lista += alquiler.opciones_casa(p, l, Menu, Opcion, lambda: app.cerrar(m))
+        lista += p.sis.campo_vida.opciones_casa(l, lambda: m.refrescar(False))      # abrirla como casa rural, si está en un pueblo (campo_vida.py)
         lista += __import__("juego.venta_casa", fromlist=["x"]).opciones_casa(p, l, Menu, Opcion, lambda: app.cerrar(m))     # venderla y mudarte a otra (1.8.4, foro)
         lista += __import__("juego.menus_enlinea", fromlist=["x"]).opciones_propiedad(p, l)
         if not j.veh:

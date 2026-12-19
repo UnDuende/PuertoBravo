@@ -233,6 +233,7 @@ def menu_parcela(p, l, campo):
                                     ayuda=tr("La tierra se seca cada día, más en verano. La lluvia riega sola.")))
                 lista.append(Opcion(tr("Escardar las malas hierbas: {h} horas").format(h=int(AJ("parcela_escardar_horas"))), lambda: (p.parcela_escardar(), m.refrescar(False)),
                                     ayuda=tr("Las malas hierbas crecen cada día y le quitan fuerza al cultivo.")))
+            lista += p.sis.campo_conflictos.opciones_parcela(lambda: m.refrescar(False))      # el pastor eléctrico contra los jabalíes (campo_conflictos.py)
         kg = int(p.parcela().get("kg", 0) or 0)
         if kg:
             lista.append(Opcion(lambda: tr("Vender tu cosecha a la cooperativa: {kg} kilos de {c} a {e} el kilo").format(kg=int(p.parcela().get("kg", 0) or 0), c=p.parcela().get("kg_nombre", ""), e=round(p.parcela_precio_hoy(), 2)),

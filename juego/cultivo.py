@@ -44,6 +44,13 @@ def kilos(sp, salud, factor=1.0, tope=115.0):
     return max(0, int(num(sp, "kg", 100) * max(0.0, min(float(tope), float(salud))) / 100.0 * max(0.0, float(factor))))
 
 
+def danar(c, pct):
+    """Un daño de fuera a un cultivo en pie (los jabalíes que lo pisotean y se lo comen): le quita esa salud. Devuelve True si
+    se ha perdido del todo; quien llama decide qué contar."""
+    c["salud"] = max(0.0, float(c.get("salud", 100)) - max(0.0, float(pct)))
+    return c["salud"] <= 0
+
+
 def crecer(c, sp, est, lluvia, dia, n, ajuste=0.0, invernadero=False):
     """Un día de un cultivo en pie. Cambia c y devuelve lo que ha pasado, un conjunto con «seca», «hierba», «fuera»,
     «lista» (la primera vez que está para cosechar), «pasada» (se le pasa la cosecha) y «perdida» (se ha secado del todo).

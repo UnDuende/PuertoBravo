@@ -19,6 +19,9 @@ from .estado_vida_civica import EstadoEmergencias, EstadoInformante, EstadoJuici
 from .estado_estilos import EstadoEstilos
 from .estado_relaciones import EstadoAdicciones, EstadoComplices, EstadoPadrinos, EstadoParejaViva
 from .estado_naturaleza import EstadoNaturaleza
+from .estado_ganaderia import EstadoGanaderia
+from .estado_campo_vida import EstadoCampoVida
+from .estado_campo_crimen import EstadoCampoConflictos, EstadoCampoCrimen
 from .estado_prestigio import EstadoPrestigio
 from .estado_grada import EstadoGrada
 from .estado_asociacion import EstadoAsociacion
@@ -81,6 +84,10 @@ class Jugador:
         self.sanidad_cultivos = EstadoSanidadCultivos()  # el suelo y las plagas de la parcela (sanidad_cultivos.py)
         self.huerto = EstadoHuerto()                  # el huerto y los frutales de la granja (huerto.py)
         self.agroindustria = EstadoAgroindustria()    # el obrador de la granja (agroindustria.py)
+        self.ganaderia = EstadoGanaderia()            # el ganado de la granja: pienso, crías, lo que da, el seguro y la ayuda (ganaderia.py)
+        self.campo_vida = EstadoCampoVida()           # la casa rural y el prestigio en la cooperativa (campo_vida.py)
+        self.campo_conflictos = EstadoCampoConflictos()      # los cuatreros, los jabalíes y el ganado que robas (campo_conflictos.py)
+        self.campo_crimen = EstadoCampoCrimen()       # los delitos del campo y la inspección pendiente (campo_crimen.py)
         self.vida_mas = EstadoVidaMas()               # sueño, crédito, seguros, directo, crónicas, tu casa y aficiones (vida_mas.py, issue 144)
         self.ciudad_mas = EstadoCiudadMas()           # cruceros, barrio de moda, aire y compras por internet (ciudad_mas.py, issue 144)
         self.pesca_mas = EstadoPescaMas()             # el vivero de peces (pesca_mas.py, issue 144)

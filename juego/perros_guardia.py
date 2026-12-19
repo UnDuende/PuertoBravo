@@ -87,6 +87,8 @@ def puestos(p):
         hay.append(({"tipo": "sede", "id": str(x.get("uid"))}, tr("la sede de tu banda en {b}").format(b=p.sis.sedes.nombre_barrio(x))))
     for bid in j.territorios:
         hay.append(({"tipo": "barrio", "id": bid}, _barrio_txt(p, bid)))
+    if j.mundo_vida.granja:
+        hay.append(({"tipo": "granja", "id": "granja"}, tr("el ganado de tu granja")))      # el perro pastor (ganaderia.py)
     return hay
 
 
@@ -106,6 +108,8 @@ def puesto_valido(p, pu):
         return any(str(x.get("uid")) == ident for x in p.sis.sedes.lista())
     if t == "barrio":
         return ident in p.j.territorios
+    if t == "granja":
+        return bool(p.j.mundo_vida.granja)
     return False
 
 
@@ -118,6 +122,8 @@ def puesto_txt(p, pu):
         return tr("la sede de tu banda en {b}").format(b=p.sis.sedes.nombre_barrio(x)) if x else tr("la sede de tu banda")
     if t == "barrio":
         return _barrio_txt(p, ident)
+    if t == "granja":
+        return tr("el ganado de tu granja")
     return tr("la protectora, a la espera de que le digas qué guardar")
 
 

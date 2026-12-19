@@ -85,11 +85,7 @@ class Agroindustria(Subsistema):
     def _fuentes(self):
         """Lo que guarda tu cosecha, en el orden en que se gasta: el huerto y los frutales, el silo y el ganado."""
         sis = self.p.sis
-        fuentes = [sis.huerto, sis.agronomia]
-        ganaderia = getattr(sis, "ganaderia", None)          # la ganadería de la granja, si está en el juego
-        if ganaderia is not None:
-            fuentes.append(ganaderia)
-        return fuentes
+        return [sis.huerto, sis.agronomia, sis.ganaderia]
 
     def tienes(self, crudo):
         """Kilos de un crudo (un producto o un grupo, como «fruta») que tienes: lo cosechado y lo comprado."""
@@ -251,7 +247,7 @@ class Agroindustria(Subsistema):
             return []
         return [Opcion_(lambda: self.estado_txt(), ayuda=tr("Cómo está el obrador de tu granja. Se elabora en la granja y se vende en tu puesto del mercado o en la cooperativa."))]
 
-    def opciones_granja(self, Opcion_):
+    def opciones_granja(self, Opcion_, refrescar=None):
         if not self.si():
             return []
         out = [Opcion_(lambda: tr("El obrador. ") + self.estado_txt(), self.menu,

@@ -462,19 +462,27 @@ def test_la_leche_sale_del_ganado_si_lo_hay_y_si_no_se_compra(robot):
     ai.elaborar(manteq)
     assert ai.tienes("leche") == 0 and p.j.agroindustria.producto["mantequilla"] == manteq["sale"]
 
-    class Ganaderia:                                               # lo que expone la ganadería de la granja
-        leche = 30
 
-        def existencias(self, producto):
-            return self.leche if producto == "leche" else 0
 
-        def quitar(self, producto, cantidad):
-            self.leche -= cantidad
-    g = Ganaderia()
-    p.sis.ganaderia = g
-    assert ai.tienes("leche") == 30
+def test_el_queso_y_la_mantequilla_salen_de_la_leche_de_tus_vacas_y_tus_cabras(robot):
+    """El obrador gasta la leche del almacén de tu ganado (ganaderia.py), la de vaca primero y luego la de cabra."""
+    p = _partida(robot)
+    _granja(p)
+    ai, g = p.sis.agroindustria, p.sis.ganaderia
+    ai.montar()
+    manteq, queso = agroindustria.receta("mantequilla"), agroindustria.receta("queso")
+    p.j.ganaderia.productos = {"vaca": 30.0, "cabra": 40.0}
+    assert ai.tienes("leche") == 70 and g.existencias("leche_cabra") == 40
+    dinero = p.j.dinero
     ai.elaborar(manteq)
-    assert g.leche == 30 - manteq["kg"]
+    assert p.j.agroindustria.producto["mantequilla"] == manteq["sale"] and p.j.dinero <= dinero
+    assert p.j.ganaderia.productos == {"vaca": 30.0 - manteq["kg"], "cabra": 40.0}
+    ai.montar()
+    ai.elaborar(queso)
+    assert p.j.ganaderia.productos["vaca"] == 0 and p.j.ganaderia.productos["cabra"] == 70.0 - manteq["kg"] - queso["kg"]
+    assert p.j.agroindustria.proceso and not p.j.agroindustria.crudo.get("leche")
+    p.cfg["ganaderia"] = False                                     # sin ganadería, su leche no cuenta
+    assert ai.tienes("leche") == 0
 
 
 # ====================================================================== el móvil, las opciones, el editor y el guardado
