@@ -82,3 +82,17 @@ The game looks up every translation by the Spanish text. If the same text is use
 - Some help texts quote values that must be typed by hand (for example `ciudad, campo, costa, montaña`, `madre, padre`, `bebidas`, `calle, deporte, elegante`). The English version translates them, so typing the English word does not have the intended effect. Suggestion: insert them as placeholders or mark them as fixed in the catalogue.
 - wxPython only understands menu shortcuts written as "Ctrl" and "Shift". A note for translators (or separating text and shortcut) would stop them from being translated.
 - Some editor fields ask for a word «en minúscula» (in lower case). German capitalises nouns, so the German version says "as in the middle of a sentence".
+
+## New in 1.8.9 (countryside, hunting, fishing, partner, bank)
+
+- Pronoun and ending placeholders (`{el}`, `{o}`, `{lo}`, `{pa}`) force a gender form for third persons in German. The German version avoids them by rephrasing without pronouns; `{el}` could not be dropped and sits in the first position of its sentence.
+- `aspecto_gente`: German forms depend on case and gender, so the fragments are fixed in dative or accusative.
+- Several texts quote option values in quotation marks ("only if you flirt", "with spare ammunition"). Whoever translates the option label must change the description too. Suggestion: insert the values as placeholders.
+- Different meanings that need separate German words: `reportaje`, `crónica` and `noticia`; `aviso` (call, warning, notice, alert); `armero` (place and person); `pruebas`; `cuidado`, `cariño` and `confianza` as stand-alone labels.
+- `{enf}` has no article. German disease names usually need one.
+- `Lleva una baliza … parad[o|a]` uses the protagonist's gender mark but refers to the vehicle.
+- `Pasan de lo que llevas encima al banco.` (deposit cap) is hard to read, also in the English version ("They go from what you carry into the bank").
+- `Tienes {euros} de gratificación`: "Te dan {euros} de gratificación" is meant.
+- In the mod editor the English version translates seasons the user has to type ("spring, summer, autumn or winter"). The German version follows the English; if that does not match the identifiers, the text should stay Spanish.
+- `En femenino: una perdiz` and `En masculino: un conejo` are hints about Spanish grammar; they stay Spanish in German.
+- The nicknames of the ring fighters (`el Callado de la lonja`, `la Pantera` …) stay Spanish, as do `Manos de Piedra` and `Puño de Ancla`.

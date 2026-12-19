@@ -82,3 +82,17 @@ El juego busca cada traducción por el texto en español. Si el mismo texto sirv
 - Algunos textos de ayuda citan valores que hay que escribir a mano (por ejemplo `ciudad, campo, costa, montaña`, `madre, padre`, `bebidas`, `calle, deporte, elegante`). La versión inglesa los traduce, y quien los escriba en inglés no obtiene el efecto esperado. Propuesta: insertarlos como marcadores o señalarlos en el catálogo como invariables.
 - wxPython solo entiende los atajos de menú como «Ctrl» y «Shift». Una nota para traductores (o separar el texto del atajo) evitaría que se traduzcan.
 - Algunos campos del editor piden una palabra «en minúscula». En alemán los sustantivos van en mayúscula, así que la versión alemana dice «como en mitad de una frase».
+
+## Novedades de la 1.8.9 (campo, caza, pesca, pareja, banco)
+
+- Los marcadores de pronombre y terminación (`{el}`, `{o}`, `{lo}`, `{pa}`) obligan en alemán a una forma de género para la tercera persona. La versión alemana los evita reformulando sin pronombres; `{el}` no se pudo omitir y va en la primera posición de la frase.
+- `aspecto_gente`: en alemán la forma depende del caso y del género; los fragmentos van fijados en dativo o acusativo.
+- Varios textos citan valores de opciones entre comillas («solo si ligas», «con munición de reserva»). Quien traduzca la etiqueta de la opción debe cambiar también la descripción. Propuesta: insertar los valores como marcadores.
+- Significados distintos que en alemán necesitan palabras separadas: `reportaje`, `crónica` y `noticia`; `aviso` (llamada, amonestación, noticia, alerta); `armero` (lugar y persona); `pruebas`; `cuidado`, `cariño` y `confianza` como etiquetas sueltas.
+- `{enf}` va sin artículo. Los nombres alemanes de enfermedades suelen necesitarlo.
+- `Lleva una baliza … parad[o|a]` usa la marca de género del protagonista, pero se refiere al vehículo.
+- `Pasan de lo que llevas encima al banco.` (tope al ingresar) es difícil de interpretar, también en la versión inglesa.
+- `Tienes {euros} de gratificación`: se quiere decir «Te dan {euros} de gratificación».
+- En el editor de mods: la versión inglesa traduce las estaciones que se escriben a mano («spring, summer, autumn or winter»). La alemana sigue al inglés; si no coincide con los identificadores, el texto debería quedar en español.
+- `En femenino: una perdiz` y `En masculino: un conejo` son ayudas de gramática española; quedan en español en alemán.
+- Los apodos de los púgiles del ring (`el Callado de la lonja`, `la Pantera`…) quedan en español, igual que `Manos de Piedra` y `Puño de Ancla`.
