@@ -31,6 +31,7 @@ from .estado_policia_equipo import EstadoPoliciaEquipo
 from .estado_policia_pruebas import EstadoPoliciaPruebas
 from .estado_agresion_social import EstadoAgresionSocial
 from .estado_campo import EstadoAgronomia, EstadoAgroindustria, EstadoAguaCampo, EstadoCertificacionCampo, EstadoHuerto, EstadoRegistroProductos, EstadoSanidadCultivos
+from .estado_despensa_campo import EstadoDespensaCampo
 from .estado_caza import EstadoCazaFurtiva, EstadoCazaMayor, EstadoEncargosCaza, EstadoRastreoCaza
 from .estado_vida_honrada import EstadoCharlaPasajeros, EstadoLicitaciones, EstadoPlantillaOficina, EstadoPuestoMercado
 from .estado_evolucion import (EstadoApagones, EstadoBandaNegocios, EstadoBandaViva, EstadoBandaEncargos, EstadoProteccionVecinos, EstadoSaludVida, EstadoMovilVivo, EstadoFiestasMas, EstadoCarnes, EstadoOficiosJugados, EstadoDeportes, EstadoMetas, EstadoAlquiler, EstadoFamiliaProta, EstadoReglasMundo, EstadoRoboCasas, EstadoBajosFondos, EstadoHeridas, EstadoNegociosVivos, EstadoPescaMas, EstadoCiudadMas, EstadoVidaMas, EstadoMundoVida, EstadoSonidoMas, EstadoHistoriaMas, EstadoAdultosCiudad, EstadoClientela, EstadoNegociosMas, EstadoArsenal, EstadoAscensos, EstadoAvisos, EstadoIntereses, EstadoPlazosFijos, EstadoDesgaste, EstadoJoyas, EstadoMascotasMas, EstadoMercado, EstadoLlamarEncargado, EstadoMercadoPrecios,
@@ -91,6 +92,7 @@ class Jugador:
         self.registro_productos = EstadoRegistroProductos()    # el cuaderno de campo (registro_productos.py)
         self.certificacion_campo = EstadoCertificacionCampo()  # la cámara, la inspección y los sellos (certificacion_campo.py)
         self.agua_campo = EstadoAguaCampo()                    # el agua de riego, el tiempo del campo y el seguro de las cosechas (agua_campo.py)
+        self.despensa_campo = EstadoDespensaCampo()   # la cesta de la granja y el reparto a restaurantes (despensa_campo.py)
         self.ganaderia = EstadoGanaderia()            # el ganado de la granja: pienso, crías, lo que da, el seguro y la ayuda (ganaderia.py)
         self.campo_vida = EstadoCampoVida()           # la casa rural y el prestigio en la cooperativa (campo_vida.py)
         self.campo_conflictos = EstadoCampoConflictos()      # los cuatreros, los jabalíes y el ganado que robas (campo_conflictos.py)

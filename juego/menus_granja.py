@@ -4,8 +4,8 @@ La granja se compra en Villaseca (mundo_vida.py). Se entra a su menú desde la c
 que es el sitio del campo en el mapa. Cada subsistema que hace algo en la granja define opciones_granja(Opcion, refrescar)
 y devuelve sus opciones (vacío si ahora no ofrece nada: la opción apagada, en un servidor que no lo permite...); refrescar
 vuelve a leer el menú después de hacer algo. Están el huerto y los frutales (huerto.py), el obrador (agroindustria.py), el
-ganado (ganaderia.py), la vida rural (campo_vida.py), la guardia contra los cuatreros (campo_conflictos.py) y los tratos
-sucios del campo (campo_crimen.py). Así ninguno añade su propia entrada a la cooperativa ni al móvil."""
+ganado (ganaderia.py), la cesta de lo que te llevas a casa (despensa_campo.py), la vida rural (campo_vida.py), la guardia
+contra los cuatreros (campo_conflictos.py) y los tratos sucios del campo (campo_crimen.py). Así ninguno añade su propia entrada a la cooperativa ni al móvil."""
 from .i18n import tr
 from .menus import Menu, Opcion
 

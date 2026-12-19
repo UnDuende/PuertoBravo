@@ -315,6 +315,7 @@ POR_DEFECTO = {
     "merma_campo": "normal",       # lo fresco de la granja se estropea: normal | poca | no (certificacion_campo.py)
     "agua_riego": True,            # la concesión de agua de riego de la parcela (agua_campo.py)
     "desastres_campo": "normal",   # la sequía, las heladas y el granizo: normal | pocos | muchos | no (agua_campo.py)
+    "despensa_campo": "todo",  # lo de tu granja fuera de ella: todo | casa (la cesta y el compost) | no (despensa_campo.py)
     "ganaderia": True,      # la ganadería de la granja: pienso, crías, pastoreo, veterinario, seguro y lo que da (ganaderia.py)
     "campo_vida": True,     # la vida rural: concurso, verbena, rescates, catástrofes y prestigio en la cooperativa (campo_vida.py)
     "casa_rural": "normal",      # las casas rurales: normal | tranquila | no (campo_vida.py)
@@ -858,6 +859,7 @@ OPCIONES = {
     "pareja_se_entera": ["realista", "al_momento", "dificil"],
     "celos_pareja": ["normales", "solo_ligue", "nunca"],
     "casa_rural": ["normal", "tranquila", "no"],
+    "despensa_campo": ["todo", "casa", "no"],
     "campo_conflictos": ["normal", "pocos", "no"],
     "merma_campo": ["normal", "poca", "no"],
     "desastres_campo": ["normal", "pocos", "muchos", "no"],

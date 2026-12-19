@@ -878,6 +878,7 @@ ESQUEMAS = {
         c("bebida", tr("Es una bebida"), "si_no", tr("Suena a beber y se pide con sed, no con hambre."), grupo=tr("Si se come sin cocinar")),
         c("aseo", tr("Higiene que da, si es de aseo, de 0 a 100"), "entero", tr("Para la droguería: desodorante, toallitas... Se usa desde lo que llevas encima y quita esa suciedad, "
           "pero sin ducha nunca se queda del todo limpio. Solo cuenta con la vida realista. Déjalo vacío si es comida."), minimo=0, maximo=100, grupo=tr("Si se come sin cocinar")),
+        c("solo_granja", tr("Solo se consigue en la granja"), "si_no", tr("No aparece en las estanterías de las tiendas: se obtiene en la granja y se lleva a casa en la cesta o se vende a restaurantes."), grupo=tr("Si se come sin cocinar")),
         c("desc", tr("Explicación con F1"), "largo", tr("El juego añade solo en qué recetas entra, dónde se guarda y cuánto aguanta."), grupo=tr("Si se come sin cocinar"))]},
     "tipo_tienda": {"titulo": tr("Tipo de tienda de comida"), "resumen": lambda d: tr('{get}: {len} pasillos, precios al {get2} por ciento').format(get=(d.get('nombre', '?')), len=(len(d.get('pasillos') or [])), get2=(d.get('recargo', 100))), "campos": [
         c("id", tr("Identificador"), req=True, ayuda=tr("El que se elige en el campo Surtido de un lugar de tipo tienda. Si coincide con uno del juego, lo cambia.")),

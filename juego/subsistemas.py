@@ -42,7 +42,7 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "adicciones_pareja", "pareja_complice", "conocidos_mas", "padrinos", "pareja_altibajos", "pareja_banda",
            "radio_propia", "naturaleza", "casa_encargo", "coaliciones", "asociacion_bandas", "prestigio_vivo", "grada", "sucesos_entorno",
            "periodismo", "furgon_blindado", "sucesos_volante", "agresion_social", "policia_pruebas", "patrulla_operacion",
-           "embarazo_imprevisto", "amistades", "agronomia", "sanidad_cultivos", "huerto", "agroindustria", "registro_productos", "certificacion_campo", "agua_campo", "encargos_caza", "rastreo_caza", "caza_mayor", "caza_furtiva",
+           "embarazo_imprevisto", "amistades", "agronomia", "sanidad_cultivos", "huerto", "agroindustria", "registro_productos", "certificacion_campo", "agua_campo", "despensa_campo", "encargos_caza", "rastreo_caza", "caza_mayor", "caza_furtiva",
            "ganaderia", "campo_vida", "campo_conflictos", "campo_crimen",
            "peinado", "ropa_usada", "plazos_fijos")      # peinarse, y la ropa gastada: renovarla, arreglarla, tirarla o donarla      # la ganadería, la vida rural y lo malo del campo
 

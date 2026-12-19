@@ -234,7 +234,8 @@ def test_recorrer_la_tienda_coger_devolver_y_pagar_en_la_caja(robot, datos_de_se
     robot.tecla(pygame.K_RIGHT)
     robot.tecla(pygame.K_RIGHT)
     assert son.count("paso_acera0") + son.count("paso_acera1") == 6
-    assert _ultimo(robot).startswith("La frutería. Cajas de fruta") and "9 productos" in _ultimo(robot) and "3 de 9" in _ultimo(robot)
+    fruteria = sum(1 for x in C.PRODUCTOS if x["pasillo"] == "fruteria" and not x.get("solo_granja"))       # lo que solo da la granja no está a la venta
+    assert _ultimo(robot).startswith("La frutería. Cajas de fruta") and f"{fruteria} productos" in _ultimo(robot) and "3 de 9" in _ultimo(robot)
     robot.tecla(pygame.K_F1)
     assert "C para saber qué llevas en la cesta" in _ultimo(robot) and "ves lo que hay en este pasillo" in _ultimo(robot)
     robot.tecla(pygame.K_c)
@@ -242,7 +243,7 @@ def test_recorrer_la_tienda_coger_devolver_y_pagar_en_la_caja(robot, datos_de_se
     # el pasillo: cada producto con su precio y para qué es; Intro lo echa a la cesta, con su sonido
     robot.tecla(pygame.K_RETURN)
     pasillo = robot.app.pila[-1]
-    assert pasillo.titulo.startswith("La frutería") and len(pasillo.opciones) == 9 + 2            # los productos, la cesta y volver
+    assert pasillo.titulo.startswith("La frutería") and len(pasillo.opciones) == fruteria + 2     # los productos, la cesta y volver
     tomates = p.producto("tomates")
     precio_t = p.precio_producto(l, tomates)
     assert _texto(pasillo.opciones[0]) == f"Tomates, un kilo: {C.euros(precio_t)}. Para cocinar"
@@ -786,12 +787,12 @@ def test_cocinar_en_la_cocina_recorriendo_la_casa_con_sus_sonidos(robot, datos_d
     assert _ultimo(robot).startswith("La cocina.")
     robot.tecla(pygame.K_RETURN)
     cocina = robot.app.pila[-1]
-    assert _texto(cocina.opciones[0]) == "Cocinar: puedes hacer 4 de 11 recetas"
+    assert _texto(cocina.opciones[0]) == f"Cocinar: puedes hacer 4 de {len(C.RECETAS)} recetas"
     _elegir(robot, "Cocinar")
     recetas = robot.app.pila[-1]
     textos = [_texto(o) for o in recetas.opciones]
     # primero, las que se pueden hacer; de las demás se dice qué falta
-    assert all("Tienes todo" in t for t in textos[:4]) and all("Te falta" in t for t in textos[4:11]) and len(textos) == 12
+    assert all("Tienes todo" in t for t in textos[:4]) and all("Te falta" in t for t in textos[4:-1]) and len(textos) == len(C.RECETAS) + 1
     assert _texto(_opcion(recetas, "Tortilla de patatas")) == "Tortilla de patatas: 4 raciones, 30 minutos. Tienes todo"
     assert _texto(_opcion(recetas, "Hamburguesas caseras")) == "Hamburguesas caseras: 3 raciones, 20 minutos. Te falta carne picada, barra de pan y queso, una cuña"
     assert "Lleva huevos, media docena y patatas, una malla" in _opcion(recetas, "Huevos fritos con patatas").ayuda and "a la sartén" in _opcion(recetas, "Huevos fritos").ayuda

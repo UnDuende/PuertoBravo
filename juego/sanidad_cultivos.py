@@ -381,6 +381,7 @@ class SanidadCultivos(Subsistema):
             out.append(Opcion(tr("Echar el estiércol de tu ganado: {n} kilos").format(n=estiercol), hacer(p.sis.ganaderia.abonar_parcela), callado=True,
                               ayuda=tr("El estiércol que ha ido dejando tu ganado en la granja. Sube la fertilidad como el abono comprado, pero no cuesta nada. "
                                        "Se echa lo que admite el suelo hasta la próxima cosecha; lo demás se queda en la granja.")))
+        out += p.sis.despensa_campo.opciones_parcela(hacer)      # el compost de las sobras de tus cocinas y del huerto (despensa_campo.py)
         if self.cabe_abono() > 0:
             kilos = min(AJ.entero("abono_sacos") * AJ.entero("abono_saco_kg"), self.cabe_abono())
             sacos = -(-kilos // max(1, AJ.entero("abono_saco_kg")))

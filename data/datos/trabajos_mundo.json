@@ -2135,6 +2135,40 @@
       "comprar": 0
     },
     {
+      "id": "tomate_frito",
+      "nombre": "Tomate frito",
+      "crudo": "tomate",
+      "crudo_nombre": "tomates",
+      "kg": 6,
+      "sale": 8,
+      "una": "un tarro de tomate frito",
+      "unidades": "tarros de tomate frito",
+      "coste": 3,
+      "horas": 3,
+      "dias": 0,
+      "precio": 3.5,
+      "precio_mayor": 1.8,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "yogur",
+      "nombre": "Yogur natural",
+      "crudo": "leche",
+      "crudo_nombre": "leche",
+      "kg": 10,
+      "sale": 20,
+      "una": "un paquete de cuatro yogures",
+      "unidades": "paquetes de cuatro yogures",
+      "coste": 2,
+      "horas": 2,
+      "dias": 1,
+      "precio": 1.8,
+      "precio_mayor": 0.9,
+      "nivel": 1,
+      "comprar": 0.5
+    },
+    {
       "id": "cerveza",
       "nombre": "Cerveza",
       "crudo": "cebada",
@@ -2631,6 +2665,305 @@
       "frases_seguro_impago": [
         "No te llega el dinero del banco para la cuota del seguro de las cosechas: te dan de baja."
       ]
+    }
+  ],
+  "despensa_campo": [
+    {
+      "id": "general",
+      "coger_horas": 0.25,
+      "restaurante_pct": 20,
+      "restaurante_tope": 12,
+      "restaurante_horas": 0.5,
+      "menu_platos": 3,
+      "menu_pct": 25,
+      "desayuno_ahorro": 3,
+      "cata_cada": 7,
+      "cata_precio": 12,
+      "cata_personas_hab": 2,
+      "cata_por_unidad": 3,
+      "cata_minimo": 2,
+      "cata_horas": 3,
+      "cata_prestigio": 1,
+      "compost_kg_unidad": 0.4,
+      "compost_bancal_kg": 6,
+      "tipos_restaurante": [
+        "comida",
+        "taberna",
+        "bar",
+        "pizzeria",
+        "hotel"
+      ],
+      "frases_cesta": [
+        "Llenas la cesta en la granja y te lo llevas a casa: {detalle}. Va en la bolsa; guárdalo en tu cocina cuando llegues."
+      ],
+      "frases_falta_sitio": [
+        "No te cabe más encima: guarda antes la compra en la cocina de tu casa."
+      ],
+      "frases_no_queda": [
+        "Ya no queda de eso en la granja."
+      ],
+      "frases_rest": [
+        "En {lugar} se quedan lo de tu granja: {detalle}. Te pagan {euros}.",
+        "La cocina de {lugar} revisa el género y se lo queda: {detalle}. Son {euros}."
+      ],
+      "frases_rest_hecho": [
+        "Hoy los restaurantes ya no te compran más. Vuelve mañana."
+      ],
+      "frases_rest_nada": [
+        "Ahora mismo no tienes nada en la granja que interese a la cocina."
+      ],
+      "frases_desayunos": [
+        "Los desayunos de tu casa rural salen de tu granja: {n}. Te ahorras {euros}."
+      ],
+      "frases_cata": [
+        "Organizas una cata en tu casa rural: {personas} personas prueban {detalle}. Cobras {euros} de entradas."
+      ]
+    }
+  ],
+  "cesta_granja": [
+    {
+      "id": "lechuga",
+      "origen": "huerto",
+      "clave": "lechugas",
+      "kg_por_unidad": 1
+    },
+    {
+      "id": "rabanos",
+      "origen": "huerto",
+      "clave": "rabanos",
+      "kg_por_unidad": 1
+    },
+    {
+      "id": "espinacas",
+      "origen": "huerto",
+      "clave": "espinacas",
+      "kg_por_unidad": 1
+    },
+    {
+      "id": "acelgas",
+      "origen": "huerto",
+      "clave": "acelgas",
+      "kg_por_unidad": 1
+    },
+    {
+      "id": "zanahorias",
+      "origen": "huerto",
+      "clave": "zanahorias",
+      "kg_por_unidad": 1
+    },
+    {
+      "id": "judias",
+      "origen": "huerto",
+      "clave": "judias",
+      "kg_por_unidad": 1
+    },
+    {
+      "id": "calabacines",
+      "origen": "huerto",
+      "clave": "calabacines",
+      "kg_por_unidad": 1
+    },
+    {
+      "id": "pimientos",
+      "origen": "huerto",
+      "clave": "pimientos",
+      "kg_por_unidad": 1
+    },
+    {
+      "id": "fresas",
+      "origen": "huerto",
+      "clave": "fresas",
+      "kg_por_unidad": 1,
+      "desayuno": true
+    },
+    {
+      "id": "manzanas",
+      "origen": "huerto",
+      "clave": "manzanas",
+      "kg_por_unidad": 1,
+      "desayuno": true
+    },
+    {
+      "id": "cerezas",
+      "origen": "huerto",
+      "clave": "cerezas",
+      "kg_por_unidad": 1,
+      "desayuno": true
+    },
+    {
+      "id": "melocotones",
+      "origen": "huerto",
+      "clave": "melocotones",
+      "kg_por_unidad": 1,
+      "desayuno": true
+    },
+    {
+      "id": "higos",
+      "origen": "huerto",
+      "clave": "higos",
+      "kg_por_unidad": 1,
+      "desayuno": true
+    },
+    {
+      "id": "almendras",
+      "origen": "huerto",
+      "clave": "almendras",
+      "kg_por_unidad": 1
+    },
+    {
+      "id": "tomates",
+      "origen": "agronomia",
+      "clave": "tomate",
+      "kg_por_unidad": 1
+    },
+    {
+      "id": "ajos",
+      "origen": "agronomia",
+      "clave": "ajos",
+      "kg_por_unidad": 1,
+      "da": 10
+    },
+    {
+      "id": "melon",
+      "origen": "agronomia",
+      "clave": "melon",
+      "kg_por_unidad": 2
+    },
+    {
+      "id": "habas",
+      "origen": "agronomia",
+      "clave": "habas",
+      "kg_por_unidad": 1
+    },
+    {
+      "id": "leche",
+      "origen": "ganaderia",
+      "clave": "leche",
+      "kg_por_unidad": 1,
+      "desayuno": true
+    },
+    {
+      "id": "leche_cabra",
+      "origen": "ganaderia",
+      "clave": "leche_cabra",
+      "kg_por_unidad": 1,
+      "desayuno": true
+    },
+    {
+      "id": "huevos",
+      "origen": "ganaderia",
+      "clave": "huevos",
+      "kg_por_unidad": 6,
+      "desayuno": true
+    },
+    {
+      "id": "pollo",
+      "origen": "carne",
+      "clave": "gallina",
+      "kg_por_unidad": 1
+    },
+    {
+      "id": "carne_ternera",
+      "producto": "carne_picada",
+      "origen": "carne",
+      "clave": "vaca",
+      "kg_por_unidad": 1
+    },
+    {
+      "id": "carne_cerdo",
+      "producto": "carne_picada",
+      "origen": "carne",
+      "clave": "cerdo",
+      "kg_por_unidad": 1
+    },
+    {
+      "id": "harina",
+      "origen": "agroindustria",
+      "clave": "harina",
+      "kg_por_unidad": 1
+    },
+    {
+      "id": "aceite",
+      "origen": "agroindustria",
+      "clave": "aceite",
+      "kg_por_unidad": 1,
+      "cata": true
+    },
+    {
+      "id": "vino",
+      "origen": "agroindustria",
+      "clave": "vino",
+      "kg_por_unidad": 1,
+      "cata": true
+    },
+    {
+      "id": "mermelada",
+      "origen": "agroindustria",
+      "clave": "mermelada",
+      "kg_por_unidad": 1,
+      "desayuno": true,
+      "cata": true
+    },
+    {
+      "id": "tomate_conserva",
+      "origen": "agroindustria",
+      "clave": "tomate_conserva",
+      "kg_por_unidad": 1
+    },
+    {
+      "id": "queso",
+      "origen": "agroindustria",
+      "clave": "queso",
+      "kg_por_unidad": 1,
+      "da": 4,
+      "cata": true
+    },
+    {
+      "id": "mantequilla",
+      "origen": "agroindustria",
+      "clave": "mantequilla",
+      "kg_por_unidad": 1,
+      "desayuno": true
+    },
+    {
+      "id": "pan",
+      "origen": "agroindustria",
+      "clave": "pan",
+      "kg_por_unidad": 1,
+      "da": 2
+    },
+    {
+      "id": "macarrones",
+      "origen": "agroindustria",
+      "clave": "pasta",
+      "kg_por_unidad": 1
+    },
+    {
+      "id": "tomate_frito",
+      "origen": "agroindustria",
+      "clave": "tomate_frito",
+      "kg_por_unidad": 1
+    },
+    {
+      "id": "yogur",
+      "origen": "agroindustria",
+      "clave": "yogur",
+      "kg_por_unidad": 1,
+      "desayuno": true
+    },
+    {
+      "id": "cerveza",
+      "origen": "agroindustria",
+      "clave": "cerveza",
+      "kg_por_unidad": 1,
+      "cata": true
+    },
+    {
+      "id": "sidra",
+      "origen": "agroindustria",
+      "clave": "sidra",
+      "kg_por_unidad": 1,
+      "cata": true
     }
   ]
 }

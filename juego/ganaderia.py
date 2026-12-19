@@ -274,16 +274,18 @@ class Ganaderia(Subsistema):
         return sum(num(especie(i), "precio") * (int(r.get("adultos", 0) or 0) + 0.5 * len(r.get("crias") or []))
                    for i, r in self.st().rebano.items() if especie(i) and isinstance(r, dict))
 
-    def existencias(self, producto):
+    def existencias(self, producto, exacto=False):
         """Cuánto tienes en el almacén de un producto («leche», «leche_cabra», «huevos», «lana»...) o de «estiercol» (kilos).
-        «leche» es toda la leche (la de vaca y la de cabra, «leche_cabra»): el obrador hace queso y mantequilla con las dos."""
+        «leche» es toda la leche (la de vaca y la de cabra, «leche_cabra»): el obrador hace queso y mantequilla con las dos.
+        Con exacto=True, «leche» es solo la de vaca y «leche_cabra» solo la de cabra (para la cesta de la granja)."""
         if producto == "estiercol":
             return float(self.st().estiercol or 0) if self.activa() else 0.0
         if not self.activa():
             return 0.0
-        return sum(float(self.st().productos.get(sp["id"], 0) or 0) for sp in ESPECIES if es_de(sp, producto))
+        return sum(float(self.st().productos.get(sp["id"], 0) or 0) for sp in ESPECIES
+                   if (str(sp.get("producto") or "") == producto if exacto else es_de(sp, producto)))
 
-    def quitar(self, producto, cantidad):
+    def quitar(self, producto, cantidad, exacto=False):
         """Saca del almacén hasta esa cantidad de un producto, lo mejor primero, y devuelve cuánto ha sacado de verdad."""
         st = self.st()
         cantidad = max(0.0, float(cantidad))
@@ -294,7 +296,8 @@ class Ganaderia(Subsistema):
         sale = 0.0
         productos, calidades = dict(st.productos or {}), dict(st.calidad or {})
         for sp in ESPECIES:
-            if not es_de(sp, producto) or sale >= cantidad:
+            vale = (str(sp.get("producto") or "") == producto) if exacto else es_de(sp, producto)
+            if not vale or sale >= cantidad:
                 continue
             hay = float(productos.get(sp["id"], 0) or 0)
             toma = min(hay, cantidad - sale)
@@ -311,6 +314,18 @@ class Ganaderia(Subsistema):
             sale += toma
         st.productos, st.calidad = productos, calidades
         return round(sale, 2)
+
+    def carne_kg(self, ident):
+        """Kilos de carne de una especie que hay en el almacén, de lo sacrificado (para la cesta de la granja)."""
+        return float((self.st().carne or {}).get(ident, 0) or 0) if self.activa() else 0.0
+
+    def quitar_carne(self, ident, kg):
+        """Saca del almacén hasta esos kilos de carne de una especie y devuelve los que ha sacado."""
+        st = self.st()
+        sale = min(max(0.0, float(kg)), float((st.carne or {}).get(ident, 0) or 0))
+        if sale > 0:
+            st.carne = dict(st.carne or {}, **{ident: round(float(st.carne.get(ident, 0) or 0) - sale, 1)})
+        return round(sale, 1)
 
     def calidad_media(self, ident):
         """De 0 a 100: lo sano y bien comido que está el ganado de esa especie (para el concurso agropecuario)."""

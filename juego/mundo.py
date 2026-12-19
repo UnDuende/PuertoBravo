@@ -111,7 +111,8 @@ SECCIONES_ESTADIO = ("vida_estadio", "grada_estadio", "ligas", "vida_universidad
 # minas, las cooperativas del campo, sus faenas, lo que se siembra en la parcela y las líneas del ferry
 SECCIONES_TRABAJOS_MUNDO = ("trabajos_mundo", "minas", "campos", "faenas_campo", "cultivos", "lineas_ferry",
                             "agronomia", "sanidad_cultivos", "huerto", "hortalizas", "frutales", "agroindustria", "recetas_obrador",
-                            "registro_productos", "certificacion_campo", "agua_campo")
+                            "registro_productos", "certificacion_campo", "agua_campo",
+                            "despensa_campo", "cesta_granja")
 # Los museos y el cementerio (museos.json, museos.py, 1.8.1): los números y las frases, los museos con sus salas y sus piezas, los grupos de
 # visitantes, las exposiciones, lo que el museo compra, los recuerdos del padre y los cementerios
 SECCIONES_MUSEOS = ("vida_museos", "cementerio", "museos", "salas_museo", "piezas_museo", "grupos_museo", "exposiciones_museo", "hallazgos_museo",
@@ -1090,7 +1091,7 @@ def configurar_modulos(d):
     from . import vehiculos_calle                              # noqa: F401  (apunta sus ajustes al cargarse)
     from . import iglesias                                     # noqa: F401  (apunta sus ajustes al cargarse)
     from . import biblioteca, estadio, universidad             # noqa: F401  (apuntan sus ajustes al cargarse)
-    from . import trabajos_mundo, huerto, agroindustria        # noqa: F401  (apuntan sus ajustes al cargarse)
+    from . import trabajos_mundo, huerto, agroindustria, despensa_campo        # noqa: F401  (apuntan sus ajustes al cargarse)
     from . import museos                                       # noqa: F401  (apunta sus ajustes al cargarse)
     from . import justicia                                     # noqa: F401  (apunta sus ajustes al cargarse)
     from . import talleres                                     # noqa: F401  (apunta sus ajustes al cargarse)
@@ -1181,6 +1182,7 @@ def configurar_modulos(d):
     huerto.configurar(d)                                       # las hortalizas y los frutales de la granja
     agroindustria.configurar(d)                                # las recetas del obrador
     litoral.configurar(d)                                      # el marisco, las algas y lo que se elabora con ellas
+    despensa_campo.configurar(d)                               # qué producto de la granja entra en la cesta de casa
     ganaderia.configurar(d)                                    # las especies de ganado de la granja y sus enfermedades
     silvicultura.configurar(d)                                 # los aprovechamientos del bosque y sus recetas
     campo_crimen.configurar(d)                                 # los encargos de sabotaje del campo

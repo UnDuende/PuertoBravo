@@ -171,7 +171,8 @@
     "agroindustria",
     "registro_productos",
     "certificacion_campo",
-    "agua_campo"
+    "agua_campo",
+    "despensa_campo"
    ],
    "estado": "online",
    "version_cambio": "",

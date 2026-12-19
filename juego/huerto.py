@@ -396,6 +396,7 @@ class Huerto(Subsistema):
                     if k in pasa:
                         avisar.setdefault(k, h["nombre"])
                 if "perdida" in pasa:
+                    p.sis.despensa_campo.bancal_seco()                  # lo seco, al compostador de la granja (despensa_campo.py)
                     inv = b.get("invernadero")
                     b.clear()
                     b.update(cultivo=None, invernadero=inv)

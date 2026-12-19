@@ -184,6 +184,23 @@ class Agroindustria(Subsistema):
             self.st.producto = {}
         self.st.producto[rid] = int(self.st.producto.get(rid, 0) or 0) + int(n)
 
+    def existencias(self, rid):
+        """Unidades de una receta del obrador listas para vender o llevar a casa."""
+        return max(0, int((self.st.producto or {}).get(rid, 0) or 0))
+
+    def quitar(self, rid, cantidad):
+        """Saca del obrador hasta esas unidades y devuelve las que han salido de verdad."""
+        if not isinstance(self.st.producto, dict):
+            self.st.producto = {}
+        hay = max(0, int(self.st.producto.get(rid, 0) or 0))
+        n = max(0, min(hay, int(cantidad)))
+        if n:
+            if hay - n > 0:
+                self.st.producto[rid] = hay - n
+            else:
+                self.st.producto.pop(rid, None)
+        return n
+
     def _al_dia(self, dia=None):
         st = self.st
         listos = [x for x in (st.proceso or []) if int(x.get("listo", 0)) <= int(self.p.dia)]
