@@ -307,11 +307,11 @@ class Ganaderia(Subsistema):
         que queda al sacrificar y despiezar («piel», «piel_vaca», «sebo», «plumas»). Un grupo suma los suyos: «leche» es toda
         la leche (la de vaca y la de cabra, «leche_cabra»), y el obrador hace queso y mantequilla con las dos.
         Con exacto=True, «leche» es solo la de vaca y «leche_cabra» solo la de cabra (para la cesta de la granja)."""
+        st = self.st()
+        if producto in ("estiercol", "compost"):      # el montón de la granja: el compost también lo hacen las sobras de tus cocinas (despensa_campo.py)
+            return float(getattr(st, producto) or 0) if self.tiene_granja() else 0.0
         if not self.activa():
             return 0.0
-        st = self.st()
-        if producto in ("estiercol", "compost"):
-            return float(getattr(st, producto) or 0)
         if any(es_de(sp, producto) for sp in ESPECIES):
             return sum(float(st.productos.get(sp["id"], 0) or 0) for sp in ESPECIES
                        if (str(sp.get("producto") or "") == producto if exacto else es_de(sp, producto)))
@@ -923,7 +923,7 @@ class Ganaderia(Subsistema):
             return tr("No hay despojos en el almacén para vender.")
         total = int(round(self.valor_despojos()))
         st.despojos = {}
-        n = self._cobrar(total)
+        n = self._cobrar(self.p.sis.registro_productos.al_vender("ganado", kilos(kg, tr("despojos")), total))
         self._stat("despojos_vendidos", n)
         return AJ.frase("frases_venta_despojos", rng=AZAR, kilos=kilos(kg), euros=euros(n))
 
@@ -936,7 +936,7 @@ class Ganaderia(Subsistema):
             return tr("No tienes bastante estiércol: se vende por remolques de {kilos}.").format(kilos=kilos(AJ.entero("estiercol_lote")))
         kg = lotes * AJ.entero("estiercol_lote")
         self.quitar("estiercol", kg)
-        n = self._cobrar(lotes * AJ.entero("estiercol_precio"))
+        n = self._cobrar(self.p.sis.registro_productos.al_vender("ganado", kilos(kg, tr("estiércol")), lotes * AJ.entero("estiercol_precio")))
         return AJ.frase("frases_venta_estiercol", rng=AZAR, kilos=kilos(kg), euros=euros(n))
 
     # ------------------------------------------------------------------ la salud

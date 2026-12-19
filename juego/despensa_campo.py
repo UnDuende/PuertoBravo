@@ -1,19 +1,21 @@
 """La despensa del campo: lo que da tu granja llega a tu cocina, a los restaurantes, a tu casa rural y al compostador.
 
 No guarda otro inventario: todo sale de donde ya está (el huerto y los frutales, huerto.py; el silo de la parcela,
-agronomia.py; la leche, los huevos y la carne de tu ganado, ganaderia.py; lo elaborado en el obrador, agroindustria.py)
-en el momento de usarlo.
+agronomia.py; la leche, los huevos y la carne de tu ganado, ganaderia.py; la miel de tus colmenas, apicultura.py; lo
+elaborado en el obrador, agroindustria.py) en el momento de usarlo.
 
 - La cesta de la granja (en el menú de Tu granja, menus_granja.py): eliges qué te llevas a casa. Va a la bolsa de la
   compra (j.encima, compra.py) como un lote normal, con su caducidad; en casa se guarda en la nevera o la despensa y se
   cocina con las recetas de siempre.
 - A los bares, tabernas, restaurantes y hoteles: les vendes lo de tu granja algo más caro que a la cooperativa, con un
   tope de unidades al día entre todos los locales. Cada día el menú del día pide unas cuantas
-  cosas de la cesta, que pagan algo más.
+  cosas de la cesta, que pagan algo más. Nunca más que en tu puesto del mercado (agroindustria.py), que vende al precio
+  de la calle. Cada venta queda en el cuaderno de campo (registro_productos.al_vender), con su origen.
 - Tu casa rural (campo_vida.py): los desayunos de los huéspedes salen de tu granja y ahorran lo que costaría comprarlos;
   y de vez en cuando puedes organizar una cata de lo que elaboras en el obrador, que cobra la entrada a cada asistente.
-- El compostador: la comida que se echa a perder en tus cocinas y los bancales que se secan en el huerto se hacen
-  compost, que se echa en la parcela (sanidad_cultivos.abonar) y le sube la fertilidad.
+- El compost: la comida que se echa a perder en tus cocinas y los bancales que se secan en el huerto van al mismo
+  compost de la granja que el estiércol (j.ganaderia.compost); se echa en la parcela de una sola forma, con
+  ganado_aprovecha.abonar_con_compost (sanidad_cultivos.abonar).
 
 Opción «La despensa del campo» (El campo, la caza y la pesca): todo, solo la casa (la cesta y el compost, sin vender
 nada) o no. Números y frases en trabajos_mundo.json (sección despensa_campo); qué producto de la despensa sale de cada
@@ -24,7 +26,7 @@ cobro se justifica con contenido.ingreso. Subsistema p.sis.despensa_campo; el es
 import math
 import random
 
-from . import agroindustria, contenido, cultivo, huerto
+from . import agroindustria, apicultura, contenido, cultivo, huerto
 from . import ganaderia as G
 from . import trabajos_mundo as TM
 from .ajustes import Ajustes
@@ -63,7 +65,9 @@ AJ = Ajustes("despensa_campo", {
     "frases_cata": [tr("Organizas una cata en tu casa rural: {personas} personas prueban {detalle}. Cobras {euros} de entradas.")],
 }, cero=("restaurante_tope", "restaurante_pct", "menu_pct", "desayuno_ahorro", "cata_prestigio", "compost_kg_unidad", "compost_bancal_kg"))
 
-ORIGENES = ("huerto", "agronomia", "ganaderia", "carne", "agroindustria")
+ORIGENES = ("huerto", "agronomia", "ganaderia", "carne", "apicultura", "agroindustria")
+# a qué origen del cuaderno de campo (registro_productos.al_vender) va cada venta a un restaurante
+REGISTRO = {"huerto": "huerto", "agronomia": "silo", "ganaderia": "ganado", "carne": "ganado", "apicultura": "colmenas", "agroindustria": "obrador"}
 GRADOS = ("todo", "casa", "no")
 CESTA = []          # de la tabla cesta_granja: qué producto de la despensa sale de cada cosa de la granja
 
@@ -116,6 +120,8 @@ class DespensaCampo(Subsistema):
             return s.huerto.si() or s.huerto.si_frutales()
         if origen in ("ganaderia", "carne"):
             return s.ganaderia.activa()
+        if origen == "apicultura":
+            return s.apicultura.si()
         return {"agronomia": s.agronomia, "agroindustria": s.agroindustria}[origen].si()
 
     def _existencias(self, e):
@@ -127,6 +133,8 @@ class DespensaCampo(Subsistema):
             return float(s.ganaderia.existencias(k, exacto=True) or 0)
         if e["origen"] == "carne":
             return float(s.ganaderia.carne_kg(k) or 0)
+        if e["origen"] == "apicultura":
+            return float(s.apicultura.existencias(k) or 0)
         if e["origen"] == "agroindustria":
             return float(s.agroindustria.existencias(k))
         return float({"huerto": s.huerto, "agronomia": s.agronomia}[e["origen"]].existencias(k) or 0)
@@ -137,6 +145,8 @@ class DespensaCampo(Subsistema):
             return float(s.ganaderia.quitar(k, cantidad, exacto=True) or 0)
         if e["origen"] == "carne":
             return float(s.ganaderia.quitar_carne(k, cantidad) or 0)
+        if e["origen"] == "apicultura":
+            return float(s.apicultura.quitar(k, cantidad) or 0)
         if e["origen"] == "agroindustria":
             return float(s.agroindustria.quitar(k, int(math.ceil(cantidad - 1e-9))))
         return float({"huerto": s.huerto, "agronomia": s.agronomia}[e["origen"]].quitar(k, int(math.ceil(cantidad - 1e-9))) or 0)
@@ -151,6 +161,8 @@ class DespensaCampo(Subsistema):
             base = self.p.sis.agronomia.precio_kg(k, "normal")
         elif o == "agroindustria":
             base = cultivo.num(agroindustria.receta(k) or {}, "precio_mayor", 0)
+        elif o == "apicultura":
+            base = apicultura.AJ("miel_precio" if k == "miel" else "cera_precio")
         else:
             sp = next((x for x in G.ESPECIES if (x.get("id") if o == "carne" else str(x.get("producto") or "")) == k), None)
             base = cultivo.num(sp or {}, "carne_precio" if o == "carne" else "producto_precio", 0)
@@ -241,13 +253,15 @@ class DespensaCampo(Subsistema):
         app.abrir(m)
         return m
 
-    # ------------------------------------------------------------------ el compostador
+    # ------------------------------------------------------------------ el compost
     def compostar(self, kilos):
-        """Suma kilos al compostador de la granja (la comida que se echa a perder, un bancal seco). Sin granja, nada."""
+        """Suma kilos al compost de la granja, el mismo que el del estiércol (j.ganaderia.compost, ganado_aprovecha.py): la
+        comida que se echa a perder, un bancal seco. Sin granja, nada."""
         if not self.si() or not self.p.sis.huerto.granja() or kilos <= 0:
             return 0.0
-        st = self.st()
-        st.compost = round(float(st.compost or 0) + float(kilos), 2)
+        g = self.p.j.ganaderia
+        g.compost = round(float(g.compost or 0) + float(kilos), 2)
+        self._stat("compost", int(round(kilos)))
         return float(kilos)
 
     def sobras(self, unidades):
@@ -257,31 +271,6 @@ class DespensaCampo(Subsistema):
     def bancal_seco(self):
         """Un bancal del huerto que se ha secado (huerto.py)."""
         return self.compostar(AJ("compost_bancal_kg"))
-
-    def compost_para_parcela(self):
-        """Kilos de compost que puedes echar ahora en la parcela: los que tienes, hasta lo que admite el suelo."""
-        if not self.si():
-            return 0
-        return min(int(float(self.st().compost or 0)), self.p.sis.sanidad_cultivos.cabe_abono())
-
-    def echar_compost(self):
-        p, st = self.p, self.st()
-        kilos = self.compost_para_parcela()
-        usados = p.sis.sanidad_cultivos.abonar(kilos, "compost") if kilos > 0 else 0
-        if usados:
-            st.compost = round(float(st.compost or 0) - usados, 2)
-            self._stat("compost", usados)
-            p.son("tierra_pala", cat="interfaz")
-        return usados
-
-    def opciones_parcela(self, hacer):
-        """En el menú de la parcela (sanidad_cultivos.opciones_parcela), junto al estiércol: echar el compost."""
-        kilos = self.compost_para_parcela()
-        if kilos <= 0:
-            return []
-        return [Opcion(tr("Echar el compost de la granja: {n} kilos").format(n=kilos), hacer(self.echar_compost), callado=True,
-                       ayuda=tr("La comida que se echa a perder en tus cocinas y los bancales que se secan en el huerto se hacen compost en la granja. "
-                                "Sube la fertilidad como el abono comprado, sin pagar nada. Se echa lo que admite el suelo hasta la próxima cosecha."))]
 
     # ------------------------------------------------------------------ los restaurantes y el menú del día
     def es_restaurante(self, l):
@@ -298,8 +287,14 @@ class DespensaCampo(Subsistema):
         return ", ".join(nombres)
 
     def _precio_rest(self, e):
+        """Lo que paga un restaurante por un lote: algo más que la cooperativa, y más si va en el menú del día; pero lo del
+        obrador nunca más que en tu puesto del mercado, al precio de la calle (no hay dos precios sin sentido para lo mismo)."""
         f = (1.0 + AJ("restaurante_pct") / 100.0) * (1.0 + AJ("menu_pct") / 100.0 if e["id"] in self.menu_del_dia() else 1.0)
-        return self._precio_origen(e) * f
+        precio = self._precio_origen(e) * f
+        if e["origen"] == "agroindustria":
+            r = agroindustria.receta(e["clave"]) or {}
+            precio = min(precio, cultivo.num(r, "precio", 0) * cultivo.num(e, "kg_por_unidad", 1) or precio)
+        return precio
 
     def quedan_hoy(self):
         st = self.st()
@@ -326,17 +321,22 @@ class DespensaCampo(Subsistema):
         if self.quedan_hoy() <= 0:
             p.decir(AJ.frase("frases_rest_hecho"), True)
             return 0
-        partes, unidades, total = [], 0, 0.0
+        partes, unidades, por_origen = [], 0, {}
         for e, n, precio in self._pedido():
             hechos = self._tomar(e, n)
             if hechos > 0:
                 unidades += hechos * _da(e)
-                total += hechos * precio
+                o = REGISTRO[e["origen"]]
+                x = por_origen.setdefault(o, [0.0, []])
+                x[0] += hechos * precio
+                x[1].append((self._nombre(e).lower(), hechos * _da(e)))
                 partes.append((self._nombre(e).lower(), hechos * _da(e)))
         if not unidades:
             p.decir(AJ.frase("frases_rest_nada"), True)
             return 0
-        total = max(1, int(round(total)))
+        # cada origen, su lote en el cuaderno de campo (y sus sellos, si los tiene)
+        total = max(1, sum(p.sis.registro_productos.al_vender(o, tr("A {lugar}: {detalle}").format(lugar=l.nombre, detalle=_detalle(det)), int(round(v)))
+                           for o, (v, det) in por_origen.items()))
         st = self.st()
         if int(st.rest_dia) != int(p.dia):
             st.rest_dia, st.rest_hecho = int(p.dia), 0
@@ -422,7 +422,8 @@ class DespensaCampo(Subsistema):
             if hechos:
                 partes.append((self._nombre(e).lower(), hechos))
                 falta -= hechos
-        total = personas * AJ.entero("cata_precio")
+        total = p.sis.registro_productos.al_vender("cata", tr("Una cata en tu casa rural: {detalle}").format(detalle=_detalle(partes)),
+                                                   personas * AJ.entero("cata_precio"))
         st = self.st()
         st.cata_dia = int(p.dia)
         p.pasar_horas(AJ("cata_horas"))

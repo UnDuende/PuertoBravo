@@ -3561,6 +3561,22 @@
       "desayuno": true
     },
     {
+      "id": "huevos_pato",
+      "producto": "huevos",
+      "origen": "ganaderia",
+      "clave": "huevos_pato",
+      "kg_por_unidad": 6,
+      "desayuno": true
+    },
+    {
+      "id": "huevos_oca",
+      "producto": "huevos",
+      "origen": "ganaderia",
+      "clave": "huevos_oca",
+      "kg_por_unidad": 6,
+      "desayuno": true
+    },
+    {
       "id": "pollo",
       "origen": "carne",
       "clave": "gallina",
@@ -3579,6 +3595,14 @@
       "origen": "carne",
       "clave": "cerdo",
       "kg_por_unidad": 1
+    },
+    {
+      "id": "miel_colmena",
+      "producto": "miel",
+      "origen": "apicultura",
+      "clave": "miel",
+      "kg_por_unidad": 0.5,
+      "desayuno": true
     },
     {
       "id": "harina",
@@ -3618,6 +3642,15 @@
       "id": "queso",
       "origen": "agroindustria",
       "clave": "queso",
+      "kg_por_unidad": 1,
+      "da": 4,
+      "cata": true
+    },
+    {
+      "id": "queso_cabra",
+      "producto": "queso",
+      "origen": "agroindustria",
+      "clave": "queso_cabra",
       "kg_por_unidad": 1,
       "da": 4,
       "cata": true
@@ -3667,6 +3700,21 @@
       "origen": "agroindustria",
       "clave": "sidra",
       "kg_por_unidad": 1,
+      "cata": true
+    },
+    {
+      "id": "chorizo",
+      "origen": "agroindustria",
+      "clave": "chorizo",
+      "kg_por_unidad": 1
+    },
+    {
+      "id": "miel_tarro",
+      "producto": "miel",
+      "origen": "agroindustria",
+      "clave": "tarros_miel",
+      "kg_por_unidad": 1,
+      "desayuno": true,
       "cata": true
     }
   ]

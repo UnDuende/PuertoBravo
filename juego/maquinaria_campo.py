@@ -280,7 +280,7 @@ class MaquinariaCampo(Subsistema):
         if self.grado() == "normal" and azar.random() * 100 < AJ("averia_pct") * (2.0 if float(x["estado"]) < 50 else 1.0):
             pago = int(num(m, "alquiler_dia")) * (hechos - 1)
             x.update(averiada=True, alquiler={})
-            self._cobrar(pago)
+            self._cobrar(pago, m)
             self._stat("averias")
             p.son("averia_encendido", vol=0.6)
             p.decir(AJ.frase("frases_averia", rng=azar, maquina=m["nombre"]))
@@ -289,11 +289,12 @@ class MaquinariaCampo(Subsistema):
             x["alquiler"] = {"dias": dias, "hechos": hechos}
             return
         x["alquiler"] = {}
-        pago = self._cobrar(int(num(m, "alquiler_dia")) * dias)
+        pago = self._cobrar(int(num(m, "alquiler_dia")) * dias, m)
         p.decir(AJ.frase("frases_pago", rng=azar, maquina=m["nombre"], dias=dias, euros=euros(pago)))
 
-    def _cobrar(self, n):
-        n = int(n)
+    def _cobrar(self, n, m):
+        """Cobra el alquiler de una máquina: se apunta en el cuaderno de campo, como lo demás que te pagan del campo."""
+        n = self.p.sis.registro_productos.al_vender("maquinaria", tr("Alquiler de la máquina: {maquina}").format(maquina=m["nombre"]), int(n))
         if n > 0:
             contenido.ingreso(self.p, "vida", n)
             self.p.j.banco += n

@@ -355,6 +355,10 @@ class Silvicultura(Subsistema):
     def valor(self):
         return int(round(sum(v for _t, v, _k in self._lineas_venta())))
 
+    def lista_txt(self):
+        """Lo que tienes para vender, dicho cosa a cosa (el cuaderno de campo, registro_productos.py)."""
+        return [t for t, _v, _k in self._lineas_venta()]
+
     def vender(self):
         p, st = self.p, self.st()
         if not self.si():
@@ -367,6 +371,7 @@ class Silvicultura(Subsistema):
             (st.brutos if que == "b" else st.productos).pop(ident, None)
         self._stat("euros", total)
         p.pasar_horas(AJ("vender_horas"))
+        total = p.sis.registro_productos.al_vender("bosque", ", ".join(t for t, _v, _k in lineas), total)      # al cuaderno de campo
         if total > 0:
             contenido.ingreso(p, "vida", total)
             p.dar_dinero(total)

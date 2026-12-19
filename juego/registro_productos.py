@@ -1,8 +1,9 @@
 """El cuaderno de campo: lo que tienes del campo, junto, y la trazabilidad de lo que vendes.
 
 - No es otro almacén: cada cosa sigue donde está (el silo de la cooperativa y el almacén de la parcela, agronomia.py y
-  trabajos_mundo.py; la cosecha de la granja, huerto.py; lo del ganado, ganaderia.py; la madera, bosque.py; lo
-  elaborado, agroindustria.py). El cuaderno lo lee de cada sitio y lo dice junto, por origen, con la calidad que lleve.
+  trabajos_mundo.py; la cosecha de la granja, huerto.py; lo del ganado y lo que se aprovecha de él, ganaderia.py y
+  ganado_aprovecha.py; la miel y la cera, apicultura.py; la madera y lo recogido en el monte, bosque.py y silvicultura.py; el
+  marisco y la sal, litoral.py; lo elaborado, agroindustria.py). El cuaderno lo lee de cada sitio y lo dice junto, por origen, con la calidad que lleve.
 - Cada venta del campo pasa por al_vender(): se apunta como un lote con su código, el día, lo vendido, lo cobrado y los
   sellos con los que salió (certificacion_campo.py, que sube el precio si los tienes). Se guardan los últimos lotes.
 - Se lee en el móvil, en El campo. Llevar el cuaderno es lo que pide la cooperativa para dar los sellos.
@@ -59,8 +60,16 @@ class RegistroProductos(Subsistema):
                    if sp.get("producto") and float((g.productos or {}).get(sp["id"], 0) or 0) > 0]
             gan += [ganaderia.kilos(float(g.carne.get(sp["id"], 0) or 0), sp.get("carne") or tr("carne")) for sp in ganaderia.ESPECIES
                     if float((g.carne or {}).get(sp["id"], 0) or 0) > 0]
+            sub = sis.ganado_aprovecha.subproductos_txt()          # pieles, perniles, sebo y plumas (ganado_aprovecha.py)
+            gan += [sub] if sub else []
+            gan += [ganaderia.kilos(float(g.compost), tr("compost"))] if float(g.compost or 0) >= 1 else []
             if gan:
                 out.append((tr("De tu ganado"), gan))
+        if sis.apicultura.si():
+            col = [ganaderia.kilos(sis.apicultura.existencias(k), nombre) for k, nombre in (("miel", tr("miel")), ("cera", tr("cera")))
+                   if sis.apicultura.existencias(k) > 0]
+            if col:
+                out.append((tr("De tus colmenas"), col))
         if sis.bosque.si():
             b = self.j.bosque
             troncos, tablones = sum(float(v or 0) for v in (b.troncos or {}).values()), sum(float(v or 0) for v in (b.tablones or {}).values())
@@ -68,6 +77,14 @@ class RegistroProductos(Subsistema):
                   ([tr("{kg} kilos de tablones").format(kg=int(round(tablones)))] if tablones >= 1 else [])
             if mad:
                 out.append((tr("De tu bosque"), mad))
+        if sis.silvicultura.si():
+            silv = sis.silvicultura.lista_txt()      # lo recogido en el monte y lo elaborado con ello
+            if silv:
+                out.append((tr("Lo recogido en tu bosque"), silv))
+        if sis.litoral.si():
+            lit = sis.litoral.lista_txt()           # el marisco, las algas, la sal y lo elaborado
+            if lit:
+                out.append((tr("Del litoral"), lit))
         if sis.agroindustria.si():
             ela = [agroindustria.unidades_txt(r, self.j.agroindustria.producto.get(r["id"], 0)) for r in agroindustria.RECETAS
                    if int((self.j.agroindustria.producto or {}).get(r["id"], 0) or 0) > 0]
@@ -84,7 +101,8 @@ class RegistroProductos(Subsistema):
     # ------------------------------------------------------------------ la trazabilidad
     def al_vender(self, origen, que, total):
         """Cada venta del campo pasa por aquí: los sellos que tengas para ese origen suben el precio, y se apunta el lote
-        en el cuaderno. Devuelve lo que se cobra de verdad. `origen`: parcela, silo, pedido, huerto, obrador, ganado o madera."""
+        en el cuaderno. Devuelve lo que se cobra de verdad. `origen`: parcela, silo, pedido, huerto, obrador, ganado, colmenas, madera,
+        bosque, litoral, maquinaria (el alquiler), restaurante o cata (despensa_campo.py)."""
         cert = self.p.sis.certificacion_campo
         sellos = cert.sellos(origen)
         total = int(round(max(0, int(total)) * cert.factor(sellos)))

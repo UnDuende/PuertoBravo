@@ -326,10 +326,11 @@ ESQUEMAS = {
                                                                         "Sin valor, el del identificador.")),
         c("origen", tr("De dónde sale"), "opcion", req=True, defecto="huerto",
           ops=[("huerto", tr("El huerto y los frutales")), ("agronomia", tr("El silo de la parcela")), ("ganaderia", tr("Lo que da tu ganado: leche y huevos")),
-               ("carne", tr("La carne de tu ganado")), ("agroindustria", tr("El obrador"))]),
+               ("carne", tr("La carne de tu ganado")), ("apicultura", tr("Tus colmenas: la miel y la cera")),
+               ("agroindustria", tr("El obrador"))]),
         c("clave", tr("Identificador en su origen"), req=True,
-          ayuda=tr("La hortaliza o el fruto (lechugas, manzanas), el cultivo de la parcela (tomate), lo que da el ganado (leche, leche_cabra, huevos), "
-                   "la especie para la carne (gallina, vaca) o la receta del obrador (harina, queso).")),
+          ayuda=tr("La hortaliza o el fruto (lechugas, manzanas), el cultivo de la parcela (tomate), lo que da el ganado (leche, leche_cabra, huevos, huevos_pato), "
+                   "la especie para la carne (gallina, vaca), lo de tus colmenas (miel) o la receta del obrador (harina, queso).")),
         c("kg_por_unidad", tr("Kilos, litros o unidades de origen de cada lote"), "decimal", tr("Seis huevos hacen media docena; dos kilos, un melón."),
           minimo=0.01, maximo=1000, defecto=1, req=True),
         c("da", tr("Unidades de la despensa que salen de cada lote"), "entero", tr("Un queso curado de un kilo son cuatro cuñas. Sin valor, una."), minimo=1, maximo=100),

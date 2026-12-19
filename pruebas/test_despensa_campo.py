@@ -75,7 +75,8 @@ def test_la_cesta_apunta_a_productos_de_la_despensa_y_a_lo_que_da_la_granja():
         assert (e.get("producto") or e["id"]) in prods, e
         clave = e["clave"]
         assert {"huerto": clave in frutos, "agronomia": clave in {c["id"] for c in d["cultivos"]}, "agroindustria": clave in recetas,
-                "ganaderia": clave in {x.get("producto") for x in especies.values()}, "carne": clave in especies}[e["origen"]], e
+                "ganaderia": clave in {x.get("producto") for x in especies.values()}, "carne": clave in especies,
+                "apicultura": clave in ("miel", "cera")}[e["origen"]], e
     assert len({e["id"] for e in d["cesta_granja"]}) == len(d["cesta_granja"])         # cada entrada, su identificador
     assert {e["clave"] for e in d["cesta_granja"] if e.get("producto") == "carne_picada"} == {"vaca", "cerdo"}
     general = d["despensa_campo"][0]
@@ -259,7 +260,7 @@ def test_la_cata_en_la_casa_rural_cobra_gasta_y_espera_su_turno(robot):
     assert "no tienes tantas" in s.cata(l)
 
 
-# ====================================================================== el compostador
+# ====================================================================== el compost
 def test_la_comida_que_se_echa_a_perder_se_hace_compost_y_abona_la_parcela(robot):
     p = _partida(robot)
     s, sc = p.sis.despensa_campo, p.sis.sanidad_cultivos
@@ -268,21 +269,23 @@ def test_la_comida_que_se_echa_a_perder_se_hace_compost_y_abona_la_parcela(robot
     lote["cad"] = p.dia - 1
     p.despensa(casa).append(lote)
     assert p.tirar_caducado(p.despensa(casa))
-    assert abs(p.j.despensa_campo.compost - 10 * DC.AJ("compost_kg_unidad")) < 1e-6
+    assert abs(p.j.ganaderia.compost - 10 * DC.AJ("compost_kg_unidad")) < 1e-6, "un solo compost: el de la granja, con el del estiércol"
     s.bancal_seco()
-    kilos = int(p.j.despensa_campo.compost)
+    kilos = int(p.j.ganaderia.compost)
     assert kilos == int(10 * DC.AJ("compost_kg_unidad") + DC.AJ("compost_bancal_kg"))
     assert p.parcela_alquilar(_campo())
     fert = sc.fert()
+    n = p.sis.ganado_aprovecha.compost_para_parcela()
+    assert 0 < n <= kilos
     MT.menu_parcela(p, p.lugares["vs_cooperativa"], _campo())
-    elegir(robot, "Echar el compost de la granja: {n} kilos".format(n=kilos))
-    assert sc.fert() > fert and p.j.despensa_campo.compost < 1 and "compost" in robot.dicho()
+    elegir(robot, "Echar el compost de la granja: {n} kilos".format(n=n))
+    assert sc.fert() > fert and p.j.ganaderia.compost < kilos and "compost" in robot.dicho()
 
 
 def test_sin_granja_no_hay_compost(robot):
     p = _partida(robot)
     p.j.mundo_vida.granja = False
-    assert p.sis.despensa_campo.sobras(10) == 0 and p.j.despensa_campo.compost == 0
+    assert p.sis.despensa_campo.sobras(10) == 0 and p.j.ganaderia.compost == 0
 
 
 # ====================================================================== el móvil, la opción y en línea
@@ -313,9 +316,44 @@ def test_la_opcion_tiene_tres_grados_y_vale_en_linea_con_la_vida(robot):
 def test_lo_guardado_vuelve_al_cargar():
     j = Jugador()
     st = j.despensa_campo
-    st.compost, st.rest_dia, st.rest_hecho, st.cata_dia = 7.5, 15, 4, 12
+    st.rest_dia, st.rest_hecho, st.cata_dia = 15, 4, 12
     d = st.a_dict()
-    assert d["dc_compost"] == 7.5 and d["dc_cata_dia"] == 12
+    assert d["dc_cata_dia"] == 12 and "dc_compost" not in d
     otro = Jugador().despensa_campo
     otro.de_dict(d)
-    assert (otro.compost, otro.rest_dia, otro.rest_hecho, otro.cata_dia) == (7.5, 15, 4, 12)
+    assert (otro.rest_dia, otro.rest_hecho, otro.cata_dia) == (15, 4, 12)
+
+
+# ====================================================================== lo nuevo de la granja en la despensa
+def test_la_miel_de_tus_colmenas_va_a_la_cesta_y_a_los_desayunos(robot):
+    p = _partida(robot)
+    p.j.apicultura.miel = 2.0
+    s = p.sis.despensa_campo
+    e = next(x for x in DC.CESTA if x["id"] == "miel_colmena")
+    assert s._lotes(e) == 4 and p.producto("miel") is not None, "cada tarro de la tienda es medio kilo de tu miel"
+    assert s.llevar(e, 1) == 1 and abs(p.j.apicultura.miel - 1.5) < 1e-6
+    assert any(x.get("id") == "miel" for x in p.j.encima)
+    ahorro = s.desayunos(3)
+    assert ahorro == 3 * DC.AJ.entero("desayuno_ahorro") and p.j.apicultura.miel < 1.5
+
+
+def test_lo_vendido_a_un_restaurante_queda_en_el_cuaderno_de_campo(robot):
+    p = _partida(robot)
+    p.j.huerto.cosecha = {"lechugas": 3}
+    p.j.apicultura.miel = 1.0
+    bar = next(l for l in p.lugares.values() if p.sis.despensa_campo.es_restaurante(l))
+    antes = len(p.j.registro_productos.lotes or [])
+    total = p.sis.despensa_campo.vender_restaurante(bar)
+    lotes = (p.j.registro_productos.lotes or [])[antes:]
+    assert total > 0 and {x["origen"] for x in lotes} == {"huerto", "colmenas"}
+    assert sum(x["euros"] for x in lotes) == total
+
+
+def test_el_restaurante_no_paga_lo_del_obrador_mas_que_tu_puesto(robot):
+    p = _partida(robot)
+    s = p.sis.despensa_campo
+    for e in DC.CESTA:
+        if e["origen"] == "agroindustria":
+            r = DC.agroindustria.receta(e["clave"])
+            assert r is not None, e["id"]
+            assert s._precio_rest(e) <= r["precio"] * e["kg_por_unidad"] + 1e-6, e["id"]

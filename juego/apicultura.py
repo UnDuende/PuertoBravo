@@ -205,6 +205,7 @@ class Apicultura(Subsistema):
         if not partes or total <= 0:
             return tr("No tienes miel ni cera que vender.")
         st.miel, st.cera = 0.0, 0.0
+        total = self.p.sis.registro_productos.al_vender("colmenas", ", ".join(partes), total)      # al cuaderno de campo
         contenido.ingreso(self.p, "vida", total)
         self.p.dar_dinero(total)
         self._stat("euros", total)

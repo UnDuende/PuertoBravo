@@ -190,7 +190,7 @@ class GanadoAprovecha(Subsistema):
         if not lista or total <= 0:
             return tr("No tienes pieles, perniles, sebo ni plumas que vender.")
         self.st().subproductos = {}
-        n = self.g._cobrar(total)
+        n = self.g._cobrar(self.p.sis.registro_productos.al_vender("ganado", lista, total))      # al cuaderno de campo
         self._stat("vendido", n)
         self.p.son("dinero", cat="interfaz")
         return AJ.frase("frases_venta_subproductos", lista=lista, euros=euros(n))
@@ -225,13 +225,29 @@ class GanadoAprovecha(Subsistema):
             self._stat("compost_parcela", int(usados / factor))
         return ""
 
+    def compost_para_parcela(self):
+        """Kilos de compost que se echarían ahora en la parcela: los que hay, hasta lo que admite el suelo."""
+        return int(min(self.g.existencias("compost"), self.p.sis.sanidad_cultivos.cabe_abono() / max(0.1, AJ("compost_abono"))))
+
+    def opciones_parcela(self, hacer):
+        """En el menú de la parcela (sanidad_cultivos.opciones_parcela), junto al estiércol: echar el compost de la granja, el
+        del estiércol y el de las sobras de tus cocinas y los bancales secos (despensa_campo.py). Es la misma forma de abonar que
+        la del menú de Aprovechar el ganado."""
+        kilos = self.compost_para_parcela()
+        if kilos <= 0:
+            return []
+        return [Opcion(tr("Echar el compost de la granja: {n} kilos").format(n=kilos), hacer(self.abonar_con_compost), callado=True,
+                       ayuda=tr("El compost de tu granja: el del estiércol y el de la comida que se echa a perder en tus cocinas y los bancales secos del huerto. "
+                                "Cada kilo abona como {n} de estiércol, sin pagar nada. Se echa lo que admite el suelo hasta la próxima cosecha.").format(
+                           n=G.cifra(AJ("compost_abono"))))]
+
     def vender_compost(self):
         kg = self.g.existencias("compost")
         total = int(round(kg * AJ("compost_precio")))
         if kg < 1 or total <= 0:
             return tr("No tienes compost que vender.")
         self.g.quitar("compost", kg)
-        n = self.g._cobrar(total)
+        n = self.g._cobrar(self.p.sis.registro_productos.al_vender("ganado", G.kilos(kg, tr("compost")), total))
         self.p.son("dinero", cat="interfaz")
         return AJ.frase("frases_venta_compost", kilos=G.kilos(kg), euros=euros(n))
 
