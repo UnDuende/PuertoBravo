@@ -64,16 +64,21 @@ def nombre_de(m, h):
 
 
 # ====================================================================== pedir un nombre
-def pedir_nombre(p, sexo, al_aceptar, inicial=""):
-    """El nombre lo eliges tú: se escribe, o Tabulador pasa por los nombres de ejemplo de los datos."""
+def entrada_nombre(p, sexo, al_aceptar, inicial=""):
+    """La entrada de texto del nombre, sin abrir: se escribe, o Tabulador pasa por los nombres de ejemplo de los datos."""
     nombres = list(AJ.lista("nombres_nina" if sexo == "m" else "nombres_nino"))
     random.shuffle(nombres)
 
     def aceptar(texto):
         texto = " ".join(str(texto or "").split())[:30]
         al_aceptar(texto or (nombres[0] if nombres else tr("Sol")))
-    ent = EntradaTexto(p.app, tr("Cómo se va a llamar tu hija") if sexo == "m" else tr("Cómo se va a llamar tu hijo"), aceptar, inicial=inicial, maximo=30,
-                       propuestas=nombres, ayuda=tr("Escribe el nombre y pulsa Intro. Tabulador te propone nombres. Con Escape, se queda para luego."))
+    return EntradaTexto(p.app, tr("Cómo se va a llamar tu hija") if sexo == "m" else tr("Cómo se va a llamar tu hijo"), aceptar, inicial=inicial, maximo=30,
+                        propuestas=nombres, ayuda=tr("Escribe el nombre y pulsa Intro. Tabulador te propone nombres. Con Escape, se queda para luego."))
+
+
+def pedir_nombre(p, sexo, al_aceptar, inicial=""):
+    """El nombre lo eliges tú, fuera de una escena (en la ficha del hijo)."""
+    ent = entrada_nombre(p, sexo, al_aceptar, inicial)
     p.app.abrir(ent)
     return ent
 
@@ -85,22 +90,7 @@ def _ceremonia(p, titulo, **kw):
 
 def _nombrar_en(e, p, sexo, al_nombre):
     """Dentro de una escena: pide el nombre y sigue. Con Escape, sigue sin él (se pone luego)."""
-    def f():
-        e.esperando = True
-
-        def ok(nombre):
-            e._pendiente = None
-            e.esperando = False
-            al_nombre(nombre)
-
-        def nada():
-            if ent.aceptado:                                     # se ha aceptado: el nombre llega justo después
-                return
-            e.esperando = False
-            al_nombre("")
-        e._pendiente = nada
-        ent = pedir_nombre(p, sexo, ok)
-    return f
+    return lambda: e.pedir_texto(entrada_nombre(p, sexo, al_nombre), lambda: al_nombre(""))
 
 
 # ====================================================================== en la ficha de tu pareja
