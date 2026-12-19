@@ -241,7 +241,7 @@ SECCIONES_EVOLUCION = ("joyas_puestas", "arsenal_banda", "taller_modelos", "mode
                        "mundo_abierto", "aperturas", "novatos", "banda_heridos",
                        "ninera", "instituto", "aficiones_material", "ropa_hijos", "prendas_hijos", "clientela", "afluencia", "tratos_hampa", "afluencia_negocios", "eventos_negocio", "llamar_encargado", "mercado_precios", "eventos_mercado", "distritos_mercado",
                        "negocios_mas", "tipos_negocio_mas", "tragaperras", "maquinas_tragaperras",
-                       "banda_negocios", "banda_viva", "banda_tareas", "banda_romance", "banda_chofer", "salud_vida", "enfermedades", "movil_vivo", "fiestas_mas", "carnes", "oficios_jugados", "oficios_jugados_aj", "deportes", "metas_vida", "metas_aj", "alquileres", "familia_protagonista", "familia_prota_aj", "reglas", "robo_casas", "bajos_fondos", "heridas", "combate_mas", "vehiculos_mas", "negocios_vivos", "pesca_mas", "ciudad_mas", "vida_mas", "mundo_vida", "sonido_mas", "historia_mas", "adultos_ciudad", "cruces", "perfiles_casa",
+                       "banda_negocios", "banda_viva", "banda_tareas", "banda_romance", "banda_chofer", "salud_vida", "enfermedades", "movil_vivo", "fiestas_mas", "carnes", "oficios_jugados", "oficios_jugados_aj", "deportes", "metas_vida", "metas_aj", "alquileres", "familia_protagonista", "familia_prota_aj", "reglas", "robo_casas", "bajos_fondos", "heridas", "combate_mas", "vehiculos_mas", "negocios_vivos", "pesca_mas", "acuicultura", "especies_acuicultura", "ciudad_mas", "vida_mas", "mundo_vida", "sonido_mas", "historia_mas", "adultos_ciudad", "cruces", "perfiles_casa",
                        "calle_ausencia",
                        "prestigio_vivo", "cronicas_causas", "enfermedades_cronicas",      # el prestigio que pasa de 100 y se olvida; las crónicas y sus causas
                        "coaliciones_bandas", "asociacion_bandas",      # las coaliciones de bandas contra ti y la asociación de bandas
@@ -1155,6 +1155,8 @@ def configurar_modulos(d):
     from . import familia_peligro                              # noqa: F401  (tu familia en peligro, issue 83: apunta sus ajustes al cargarse)
     from . import llevar_conocido, coche_pareja, suenos, dormir_calle, contactos_carcel, agresion_social      # noqa: F401  (la vida social del foro, 1.8.3: apuntan sus ajustes al cargarse)
     from . import foro_banda, proteccion_barrios, prestamo_vehiculos, tareas_grupo, antiguo_dueno, reserva_policia, duracion_dia, policia_equipo, academia_policia, policia_dureza      # noqa: F401  (tu banda y tu placa, 1.8.3: apuntan sus ajustes al cargarse)
+    from . import acuicultura
+    acuicultura.configurar(d)                                  # el estanque de engorde: alevines, pienso, enfermedades y cosecha (PR 239)
     from . import contrabando_pesado                           # noqa: F401  (el contrabando en los tráileres: apunta sus ajustes al cargarse)
     ajustes.configurar_todos(d)
     from . import acustica                                       # cómo suena el mundo: grupos, ecos, suelas, lluvia y locales

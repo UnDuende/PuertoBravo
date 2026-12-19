@@ -409,7 +409,8 @@
    "capacidad": "pesca",
    "contrato": "liquidacion",
    "sistemas": [
-    "pesca_mas"
+    "pesca_mas",
+    "acuicultura"
    ],
    "estado": "online",
    "version_cambio": "",

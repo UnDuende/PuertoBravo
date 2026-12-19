@@ -317,6 +317,7 @@ POR_DEFECTO = {
     "contaminacion": True,         # la contaminación (ciudad_mas.py)
     "compras_internet": True,      # comprar por internet y el paquete robado (ciudad_mas.py)
     "pesca_real": True,            # la pesca de verdad: mareas, vedas, subasta, vivero y turistas (pesca_mas.py, issue 144)
+    "acuicultura": True,           # estanque de engorde: alevines, pienso, enfermedades y cosecha (acuicultura.py, PR 239)
     "negocios_vivos": True,        # reseñas, limpieza, inspecciones, críticos, plantilla, rivales, traspaso y premios (negocios_vivos.py, issue 144)
     "cambio_manual": False,        # conducir con marchas: Mayúsculas flechas (vehiculos_mas.py, issue 143)
     "carretera_conducir": "preguntar",   # las carreteras entre localidades se conducen: preguntar | siempre | viaje | nunca (carretera.py)
