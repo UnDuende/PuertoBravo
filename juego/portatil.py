@@ -730,6 +730,12 @@ def _quitar(p, frase):
 def opciones(lista_p, si_no, D):
     """Las entradas de la sección «El móvil y el portátil» de Opciones (menus_juego.opciones)."""
     return [
+        lista_p("movil_categorias", tr("El móvil, por categorías"),
+                {"lista": tr("una sola lista"), "categorias": tr("por categorías"), "categorias_ahora": tr("por categorías, con lo de ahora arriba")},
+                tr("Cómo se ven las aplicaciones del móvil y del portátil. Con una sola lista, que es lo de serie, salen todas seguidas, ordenadas por temas. "
+                   "Por categorías, cada tema es un submenú: lo de ahora, moverte, tú, tu gente, el trabajo y la calle, la ciudad, y jugar con amigos y estadísticas. "
+                   "Intro abre una categoría y Escape vuelve a las categorías. Por categorías, con lo de ahora arriba, el objetivo, las misiones, el 112 y la agenda "
+                   "siguen sueltos arriba y lo demás va en categorías. Las llamadas y los avisos que llegan al móvil salen siempre arriba.")),
         lista_p("aparatos_reparto", tr("Dónde están las aplicaciones al empezar"),
                 {"los_dos": tr("todo en el móvil y en el portátil"), "recomendado": tr("el reparto recomendado")},
                 tr("Cada cosa del móvil es una aplicación que puedes tener en el móvil (M), en el portátil (Mayúsculas M) o en los dos. "

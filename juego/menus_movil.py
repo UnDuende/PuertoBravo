@@ -54,10 +54,87 @@ def ordenar_movil(lista):
         for g, lista_g in pref.items():
             for n, x in enumerate(lista_g):
                 if len(x) >= 3 and t.startswith(x):
+                    o.tema_movil = g                 # su categoría, para el móvil por categorías (por_categorias)
                     return (GRUPOS_MOVIL.index(g), n, k)
         g = getattr(o, "grupo_movil", None) or "ciudad"
+        o.tema_movil = g
         return (GRUPOS_MOVIL.index(g), 99, k)
     return [o for _, o in sorted(enumerate(lista), key=clave)]
+
+
+MODOS_CATEGORIAS = ("lista", "categorias", "categorias_ahora")
+
+
+def _nombres_categorias():
+    """El nombre de cada categoría del móvil, con lo que tiene, para que se sepa qué hay dentro sin abrirla."""
+    return {"ahora": tr("Lo de ahora: objetivo, misiones, emergencias y agenda"),
+            "moverse": tr("Moverte: lugares, GPS, vehículos y servicios"),
+            "tu": tr("Tú: inventario, propiedades, el campo, tu cuerpo y tu casa"),
+            "gente": tr("Tu gente: vida social, pareja, familia y conocidos"),
+            "calle": tr("Trabajo y calle: tu carrera, encargos, consecuencias y territorios"),
+            "ciudad": tr("La ciudad: barrios, política, lotería y lo demás"),
+            "final": tr("Jugar con amigos, estadísticas y trucos")}
+
+
+def modo_categorias(p):
+    v = p.cfg["movil_categorias"]
+    return v if v in MODOS_CATEGORIAS else "lista"
+
+
+def por_categorias(p, construir, menu_de):
+    """El móvil o el portátil por categorías (opción «El móvil, por categorías», issue 254). `construir` da la lista de
+    siempre, con las aplicaciones ya en su tema (ordenar_movil); lo que no es una aplicación (las llamadas y avisos de
+    arriba, «Aplicaciones de tus aparatos» al final) se queda suelto donde estaba. Con «categorias_ahora», lo de ahora
+    (objetivo, misiones, el 112, la agenda) va suelto arriba. Cada categoría es un submenú; Escape vuelve a las categorías."""
+    modo = modo_categorias(p)
+    lista = construir()
+    if modo == "lista":
+        return lista
+    app = p.app
+    nombres = _nombres_categorias()
+
+    def partir(lista):
+        arriba, abajo, temas = [], [], {g: [] for g in GRUPOS_MOVIL}
+        for o in lista:
+            g = getattr(o, "tema_movil", None)
+            if g not in temas:
+                (abajo if any(temas.values()) else arriba).append(o)
+            elif modo == "categorias_ahora" and g == "ahora":
+                arriba.append(o)
+            else:
+                temas[g].append(o)
+        return arriba, abajo, temas
+
+    def abrir(g):
+        sub = None
+
+        def envolver(o):
+            hacer = o.accion
+            if not callable(hacer) or getattr(o, "_en_categoria", False):
+                return o
+            o._en_categoria = True
+
+            def f():
+                hacer()
+                if menu_de() not in app.pila and sub in app.pila:          # la opción ha cerrado el móvil (el 112, el GPS): la categoría también
+                    app.cerrar(sub)
+            o.accion = f
+            return o
+
+        def ops():
+            return [envolver(o) for o in partir(construir())[2][g]]
+        sub = Menu(app, lambda: nombres[g], ops)
+        app.abrir(sub)
+
+    arriba, abajo, temas = partir(lista)
+
+    def nombre(g):
+        n = len(temas[g])
+        return (tr("{categoria}. 1 aplicación") if n == 1 else tr("{categoria}. {n} aplicaciones")).format(categoria=nombres[g], n=n)
+    cats = [Opcion(nombre(g), lambda g=g: abrir(g),
+                   ayuda=tr("Una categoría del móvil: Intro la abre, con sus aplicaciones. Escape vuelve a las categorías. Cómo se ordena el móvil, en Opciones, El móvil y el portátil."))
+            for g in GRUPOS_MOVIL if temas[g]]
+    return arriba + cats + abajo
 
 
 def movil(p, aparato="movil", enchufe=None):
@@ -380,6 +457,9 @@ def movil(p, aparato="movil", enchufe=None):
                                   "Cada tabla con lo que mide y su desempate, y la ficha de cada uno con Intro."))]
         return ordenar_movil(lista)
     def ops_y_llamada():
+        return por_categorias(p, todas, lambda: menu)
+
+    def todas():
         lista = _pt.filtrar(p, ops, aparato, lambda: menu)        # cada aplicación en su aparato, y «Aplicaciones de tus aparatos» (portatil.py, 1.8.4)
         if aparato != "movil":                                    # las llamadas y lo que llega por teléfono, solo en el móvil
             return lista
