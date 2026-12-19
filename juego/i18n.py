@@ -343,7 +343,7 @@ def tr_servidor(texto):
 # palabras que el catálogo traduce, así que no se traducen nunca, salvo en los campos que son texto para leer, como el
 # nombre de algo o los rangos de la policía: si no, el código ya no los encontraría («fishing» en vez de «pesca»).
 _IDENTIFICADOR = re.compile(r"[a-z0-9_]+\Z")
-CAMPOS_DE_TEXTO = frozenset(("nombre", "nombres", "nombre_f", "rangos", "texto", "titulo", "descripcion", "frases", "femenino", "desc", "colores", "nombres_perro", "flota_unidad", "flota_unidades"))     # nombre_f: el nombre femenino de los rangos de la banda y de los oficios jugados; femenino y desc: los oficios y caracteres de gente.json; colores y nombres_perro: la radio y los perros de la policía (persecucion.py); flota_unidad y flota_unidades: los negocios nuevos (1.8.6)
+CAMPOS_DE_TEXTO = frozenset(("nombre", "nombres", "nombre_f", "rangos", "texto", "titulo", "descripcion", "frases", "femenino", "desc", "colores", "nombres_perro", "flota_unidad", "flota_unidades", "arboles", "crudo_nombre"))     # nombre_f: el nombre femenino de los rangos de la banda y de los oficios jugados; femenino y desc: los oficios y caracteres de gente.json; colores y nombres_perro: la radio y los perros de la policía (persecucion.py); flota_unidad y flota_unidades: los negocios nuevos (1.8.6); arboles y crudo_nombre: los frutales y las recetas del obrador (huerto.py, agroindustria.py)
 
 
 def es_identificador(valor, clave):

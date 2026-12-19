@@ -39,7 +39,7 @@ SISTEMAS = {
     "heridas": "heridas", "combate_mas": "heridas", "caos": "heridas", "guerra": "heridas",
     "vehiculos_mas": "vehiculos", "realismo": "vehiculos", "combustible": "vehiculos", "desgaste": "vehiculos", "destinos": "vehiculos",
     # la vida
-    "salud": "vida", "movil_vivo": "vida", "carnes": "vida", "deportes": "vida", "metas": "vida", "alquileres": "vida", "familia_prota": "vida",
+    "salud": "vida", "movil_vivo": "vida", "carnes": "vida", "deportes": "vida", "metas": "vida", "parcela_campo": "vida", "agronomia": "vida", "sanidad_cultivos": "vida", "huerto": "vida", "agroindustria": "vida", "alquileres": "vida", "familia_prota": "vida",
     "vida_mas": "vida", "mundo_vida": "vida", "ninera": "vida", "ropa_hijos": "vida", "familia": "vida", "familia_peligro": "vida", "mudanza": "vida",
     "divorcio": "vida", "coche_pareja": "vida", "llevar_conocido": "vida", "suenos": "vida", "esquiva": "vida", "convivencia": "vida",
     "encuentros": "vida", "mascotas": "vida", "recados": "vida", "dormir_calle": "vida", "mente": "vida", "asignaturas": "vida",

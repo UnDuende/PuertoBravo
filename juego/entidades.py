@@ -26,6 +26,7 @@ from .estado_almacenes import EstadoAlmacenes
 from .estado_policia_equipo import EstadoPoliciaEquipo
 from .estado_policia_pruebas import EstadoPoliciaPruebas
 from .estado_agresion_social import EstadoAgresionSocial
+from .estado_campo import EstadoAgronomia, EstadoAgroindustria, EstadoHuerto, EstadoSanidadCultivos
 from .estado_vida_honrada import EstadoCharlaPasajeros, EstadoLicitaciones, EstadoPlantillaOficina, EstadoPuestoMercado
 from .estado_evolucion import (EstadoApagones, EstadoBandaNegocios, EstadoBandaViva, EstadoBandaEncargos, EstadoProteccionVecinos, EstadoSaludVida, EstadoMovilVivo, EstadoFiestasMas, EstadoCarnes, EstadoOficiosJugados, EstadoDeportes, EstadoMetas, EstadoAlquiler, EstadoFamiliaProta, EstadoReglasMundo, EstadoRoboCasas, EstadoBajosFondos, EstadoHeridas, EstadoNegociosVivos, EstadoPescaMas, EstadoCiudadMas, EstadoVidaMas, EstadoMundoVida, EstadoSonidoMas, EstadoHistoriaMas, EstadoAdultosCiudad, EstadoClientela, EstadoNegociosMas, EstadoArsenal, EstadoAscensos, EstadoAvisos, EstadoIntereses, EstadoDesgaste, EstadoJoyas, EstadoMascotasMas, EstadoMercado, EstadoLlamarEncargado, EstadoMercadoPrecios,
                                EstadoMundoAbierto, EstadoNegocios, EstadoSedes, EstadoSeguridad, EstadoTalentos, EstadoTallerArmas, EstadoTratosHampa)
@@ -75,6 +76,10 @@ class Jugador:
         self.historia_mas = EstadoHistoriaMas()       # origen, relaciones, heredero, casos e historias (historia_mas.py, issue 145)
         self.sonido_mas = EstadoSonidoMas()           # enciclopedia de sonidos, grabadora y oído (sonido_mas.py, issue 144)
         self.mundo_vida = EstadoMundoVida()           # viajes, granja, salidas, sociedad y catástrofes (mundo_vida.py, issue 144)
+        self.agronomia = EstadoAgronomia()            # el silo de grano y los pedidos mayoristas (agronomia.py)
+        self.sanidad_cultivos = EstadoSanidadCultivos()  # el suelo y las plagas de la parcela (sanidad_cultivos.py)
+        self.huerto = EstadoHuerto()                  # el huerto y los frutales de la granja (huerto.py)
+        self.agroindustria = EstadoAgroindustria()    # el obrador de la granja (agroindustria.py)
         self.vida_mas = EstadoVidaMas()               # sueño, crédito, seguros, directo, crónicas, tu casa y aficiones (vida_mas.py, issue 144)
         self.ciudad_mas = EstadoCiudadMas()           # cruceros, barrio de moda, aire y compras por internet (ciudad_mas.py, issue 144)
         self.pesca_mas = EstadoPescaMas()             # el vivero de peces (pesca_mas.py, issue 144)

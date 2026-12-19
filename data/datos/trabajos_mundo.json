@@ -494,7 +494,8 @@
       "dias": 6,
       "kg": 120,
       "precio_kg": 1.4,
-      "semilla": 35
+      "semilla": 35,
+      "suelo": -8
     },
     {
       "id": "melon",
@@ -510,7 +511,8 @@
       "dias": 7,
       "kg": 160,
       "precio_kg": 1.0,
-      "semilla": 40
+      "semilla": 40,
+      "suelo": -6
     },
     {
       "id": "girasol",
@@ -525,7 +527,8 @@
       "dias": 8,
       "kg": 180,
       "precio_kg": 0.8,
-      "semilla": 30
+      "semilla": 30,
+      "suelo": -10
     },
     {
       "id": "trigo",
@@ -541,7 +544,8 @@
       "dias": 10,
       "kg": 320,
       "precio_kg": 0.45,
-      "semilla": 30
+      "semilla": 30,
+      "suelo": -8
     },
     {
       "id": "habas",
@@ -558,7 +562,8 @@
       "dias": 7,
       "kg": 90,
       "precio_kg": 1.8,
-      "semilla": 25
+      "semilla": 25,
+      "suelo": 10
     },
     {
       "id": "ajos",
@@ -573,7 +578,8 @@
       "dias": 8,
       "kg": 70,
       "precio_kg": 2.6,
-      "semilla": 35
+      "semilla": 35,
+      "suelo": -4
     }
   ],
   "lineas_ferry": [
@@ -604,6 +610,625 @@
       "metros": 2400,
       "empleo": "naviera",
       "titulo": "patron"
+    }
+  ],
+  "agronomia": [
+    {
+      "id": "general",
+      "capacidad_silo": 2000,
+      "horas_guardar": 0.5,
+      "calidad_buena": 85,
+      "calidad_excelente": 105,
+      "factor_normal": 1,
+      "factor_buena": 1.12,
+      "factor_excelente": 1.28,
+      "precio_var": 8,
+      "pedidos_dia": 3,
+      "pedido_kg_min": 60,
+      "pedido_kg_max": 250,
+      "pedido_prima": 25,
+      "pedido_peso_normal": 50,
+      "pedido_peso_buena": 35,
+      "pedido_peso_excelente": 15,
+      "frases_guardar": [
+        "Guardas {kg} kilos de {cultivo} {calidad} en el silo. Quedan libres {libre} kilos de {capacidad}."
+      ],
+      "frases_guardar_parcial": [
+        "En el silo solo caben {kg} kilos más: los guardas, de {cultivo} {calidad}, y dejas {resto} kilos en el almacén de la parcela."
+      ],
+      "frases_silo_lleno": [
+        "El silo está lleno: caben {capacidad} kilos. Vende algo antes de guardar más."
+      ],
+      "frases_sin_cosecha": [
+        "No tienes cosecha en el almacén de la parcela para guardar en el silo."
+      ],
+      "frases_venta_silo": [
+        "Vendes del silo {kg} kilos de {cultivo} {calidad}: te pagan {euros}."
+      ],
+      "frases_sin_lote": [
+        "No queda nada de eso en el silo."
+      ],
+      "frases_pedido_hecho": [
+        "Entregas el pedido mayorista: {kg} kilos de {cultivo} {calidad}. Te pagan {euros}."
+      ],
+      "frases_sin_existencia": [
+        "No tienes en el silo {kg} kilos de {cultivo} {calidad}."
+      ]
+    }
+  ],
+  "sanidad_cultivos": [
+    {
+      "id": "general",
+      "fert_salud": 4,
+      "fert_kilos": 25,
+      "suelo_serie": -6,
+      "repetir_suelo": 6,
+      "verde_precio": 30,
+      "verde_dias": 3,
+      "verde_suelo": 12,
+      "verde_horas": 2,
+      "abono_kg_punto": 100,
+      "abono_max_ciclo": 20,
+      "abono_salud": 0.5,
+      "abono_saco_kg": 25,
+      "abono_saco_precio": 2,
+      "abono_sacos": 20,
+      "abono_horas": 1,
+      "plaga_pct": 3,
+      "plaga_inicio": 10,
+      "plaga_crece": 8,
+      "plaga_dano": 15,
+      "plaga_visible": 40,
+      "plaga_kilos": 50,
+      "repetir_plaga": 50,
+      "calor_plaga": 30,
+      "inspeccion_horas": 1,
+      "eco_precio": 35,
+      "eco_horas": 2,
+      "eco_pct": 70,
+      "eco_baja": 80,
+      "eco_baja_fallo": 25,
+      "quimico_precio": 60,
+      "quimico_horas": 1,
+      "quimico_pct": 95,
+      "quimico_suelo": 4,
+      "plazo_seguridad": 3,
+      "analisis_precio": 40,
+      "analisis_dias": 7,
+      "ayuda_euros": 30,
+      "ayuda_dias": 7,
+      "ayuda_fert": 65,
+      "ayuda_sin_quimico": 14,
+      "ayuda_analisis": 14,
+      "frases_plaga_vista": [
+        "Al recorrer tu parcela ves hojas comidas y bichos en los brotes: el {cultivo} tiene plaga. Hay que tratarla."
+      ],
+      "frases_plaga_sola": [
+        "La plaga del {cultivo} de tu parcela ya se ve desde el camino: está extendida y se come la cosecha."
+      ],
+      "frases_sano": [
+        "Recorres el {cultivo} surco a surco, mirando el envés de las hojas: está sano, ni plagas ni manchas."
+      ],
+      "frases_eco_bien": [
+        "Sueltas los insectos que se comen la plaga y rocías jabón potásico: la plaga cae y el suelo ni se entera."
+      ],
+      "frases_eco_mal": [
+        "El tratamiento ecológico frena la plaga, pero no acaba con ella. Habrá que repetir."
+      ],
+      "frases_quimico_bien": [
+        "Fumigas con el insecticida: la plaga muere en un día. Hasta dentro de {dias} días no se puede cosechar, por el plazo de seguridad."
+      ],
+      "frases_quimico_mal": [
+        "El insecticida se queda corto: queda plaga, y el suelo lo ha notado igual."
+      ],
+      "frases_verde": [
+        "Siembras veza y avena como abono verde. En {dias} días las enterrarás y el suelo lo agradecerá; mientras, no se puede sembrar."
+      ],
+      "frases_verde_enterrado": [
+        "Entierras el abono verde de tu parcela: la tierra queda más suelta y fértil."
+      ],
+      "frases_abonar": [
+        "Echas {kilos} kilos de {origen} en tu parcela. La fertilidad del suelo sube a {fert} de 100."
+      ],
+      "frases_abono_tope": [
+        "La parcela ya tiene todo el abono que admite hasta la próxima cosecha: más quemaría la planta."
+      ],
+      "frases_ayuda": [
+        "La cooperativa te paga la ayuda de buenas prácticas de esta semana: {euros}."
+      ]
+    }
+  ],
+  "huerto": [
+    {
+      "id": "general",
+      "bancales_serie": 4,
+      "bancales_max": 10,
+      "bancal_precio": 150,
+      "invernadero_precio": 2500,
+      "invernadero_bancales": 4,
+      "goteo_precio": 400,
+      "goteo_pct": 40,
+      "jornal_dia": 20,
+      "cuidar_horas": 1,
+      "sembrar_horas": 0.5,
+      "coger_horas": 0.5,
+      "agua_dia": 30,
+      "agua_verano": 45,
+      "agua_invernadero": 15,
+      "lluvia": 40,
+      "hierba_dia": 10,
+      "dano_seca": 15,
+      "dano_hierba": 8,
+      "dano_fuera": 20,
+      "mejora": 5,
+      "pasada_dias": 3,
+      "dano_pasada": 20,
+      "precio_var": 15,
+      "fila": 10,
+      "frutales_max": 60,
+      "plantar_horas_fila": 2,
+      "coger_horas_arbol": 0.15,
+      "podar_horas_arbol": 0.1,
+      "poda_pct": 25,
+      "frases_sembrar": [
+        "Siembras {cultivo} en el bancal {n}. Estarán para coger en unos {dias} días, si los riegas y los escardas."
+      ],
+      "frases_cuidar": [
+        "Riegas el huerto con la manguera y quitas las malas hierbas de los bancales. Huele a tierra mojada."
+      ],
+      "frases_coger": [
+        "Coges {kg} kilos de {cultivo} del bancal {n}."
+      ],
+      "frases_lista": [
+        "En tu huerto hay {cultivo} para coger. No dejes que se pasen."
+      ],
+      "frases_pasada": [
+        "Se te están pasando {cultivo} en el huerto: espigan y se echan a perder."
+      ],
+      "frases_perdida": [
+        "Se te ha secado un bancal del huerto: {cultivo} perdidos."
+      ],
+      "frases_invernadero": [
+        "Montan el invernadero sobre {n} bancales: arcos de acero y plástico. Dentro hace otro clima."
+      ],
+      "frases_bancal": [
+        "Levantas un bancal nuevo con tablas y tierra buena. Ya tienes {n}."
+      ],
+      "frases_goteo": [
+        "Tiendes las gomas del riego por goteo por todos los bancales: la tierra se secará más despacio."
+      ],
+      "frases_jornalero": [
+        "Contratas a un jornalero del pueblo por {euros} al día: regará y escardará el huerto cada mañana."
+      ],
+      "frases_jornalero_fuera": [
+        "Despides al jornalero del huerto."
+      ],
+      "frases_jornalero_impagado": [
+        "Hoy no has podido pagar al jornalero del huerto: deja la azada y se va."
+      ],
+      "frases_plantar": [
+        "Plantas una fila de {n} {arboles}. Darán su primera cosecha en unos {dias} días, en su estación."
+      ],
+      "frases_frutales_listos": [
+        "Tus {arboles} de la granja tienen la cosecha lista. Si no la recoges esta estación, este año se pierde."
+      ],
+      "frases_coger_frutales": [
+        "Recoges la cosecha de tus {n} {arboles}: {kg} kilos de {fruto}."
+      ],
+      "frases_podar": [
+        "Podas tus {n} {arboles}: fuera las ramas secas y los chupones. El año que viene darán más."
+      ],
+      "frases_venta": [
+        "La cooperativa te compra la cosecha de la granja: {detalle}. Te pagan {euros}."
+      ]
+    }
+  ],
+  "agroindustria": [
+    {
+      "id": "general",
+      "obrador_precio": 3000,
+      "mejora_precio": 2500,
+      "niveles": 3,
+      "nivel_rinde": 10,
+      "demanda_dia": 15,
+      "puesto_horas": 2,
+      "precio_var": 10,
+      "frases_obrador": [
+        "Montas el obrador en la nave de la granja: mesas de acero, un molino de piedra, la prensa y una cámara para curar."
+      ],
+      "frases_mejora": [
+        "Mejoras el obrador: ya es de nivel {n}. Sacas más de cada lote y puedes hacer más cosas."
+      ],
+      "frases_elaborar": [
+        "Pasas {horas} horas en el obrador: {lote}, de {kg} kilos de {crudo}."
+      ],
+      "frases_proceso": [
+        "Queda reposando: estará listo en {dias} días."
+      ],
+      "frases_listo": [
+        "En el obrador de tu granja ya está listo: {lote}."
+      ],
+      "frases_puesto": [
+        "Pones en tu puesto lo de tu granja y la gente se lo lleva: {lista}. Sacas {euros}."
+      ],
+      "frases_mayor": [
+        "La cooperativa te compra lo elaborado al por mayor: {lista}. Te pagan {euros}."
+      ]
+    }
+  ],
+  "hortalizas": [
+    {
+      "id": "lechugas",
+      "nombre": "lechugas",
+      "siembra": [
+        "primavera",
+        "otoño"
+      ],
+      "crece": [
+        "primavera",
+        "otoño",
+        "invierno"
+      ],
+      "dias": 5,
+      "kg": 12,
+      "precio_kg": 1.2,
+      "semilla": 4
+    },
+    {
+      "id": "rabanos",
+      "nombre": "rábanos",
+      "siembra": [
+        "primavera",
+        "otoño",
+        "invierno"
+      ],
+      "crece": [
+        "primavera",
+        "otoño",
+        "invierno"
+      ],
+      "dias": 3,
+      "kg": 8,
+      "precio_kg": 1.5,
+      "semilla": 3
+    },
+    {
+      "id": "espinacas",
+      "nombre": "espinacas",
+      "siembra": [
+        "otoño",
+        "invierno"
+      ],
+      "crece": [
+        "otoño",
+        "invierno",
+        "primavera"
+      ],
+      "dias": 4,
+      "kg": 8,
+      "precio_kg": 2.0,
+      "semilla": 4
+    },
+    {
+      "id": "acelgas",
+      "nombre": "acelgas",
+      "siembra": [
+        "primavera",
+        "otoño"
+      ],
+      "crece": [
+        "primavera",
+        "otoño",
+        "invierno"
+      ],
+      "dias": 5,
+      "kg": 20,
+      "precio_kg": 1.2,
+      "semilla": 4
+    },
+    {
+      "id": "zanahorias",
+      "nombre": "zanahorias",
+      "siembra": [
+        "primavera",
+        "verano",
+        "otoño"
+      ],
+      "crece": [
+        "primavera",
+        "verano",
+        "otoño"
+      ],
+      "dias": 7,
+      "kg": 30,
+      "precio_kg": 0.8,
+      "semilla": 5
+    },
+    {
+      "id": "judias",
+      "nombre": "judías verdes",
+      "siembra": [
+        "primavera",
+        "verano"
+      ],
+      "crece": [
+        "primavera",
+        "verano"
+      ],
+      "dias": 5,
+      "kg": 15,
+      "precio_kg": 2.5,
+      "semilla": 6
+    },
+    {
+      "id": "calabacines",
+      "nombre": "calabacines",
+      "siembra": [
+        "primavera",
+        "verano"
+      ],
+      "crece": [
+        "primavera",
+        "verano"
+      ],
+      "dias": 4,
+      "kg": 40,
+      "precio_kg": 1.0,
+      "semilla": 6
+    },
+    {
+      "id": "pimientos",
+      "nombre": "pimientos",
+      "siembra": [
+        "primavera"
+      ],
+      "crece": [
+        "primavera",
+        "verano"
+      ],
+      "dias": 8,
+      "kg": 25,
+      "precio_kg": 1.8,
+      "semilla": 8
+    },
+    {
+      "id": "fresas",
+      "nombre": "fresas",
+      "siembra": [
+        "otoño"
+      ],
+      "crece": [
+        "otoño",
+        "invierno",
+        "primavera"
+      ],
+      "dias": 8,
+      "kg": 12,
+      "precio_kg": 4.0,
+      "semilla": 10,
+      "grupo": "fruta"
+    }
+  ],
+  "frutales": [
+    {
+      "id": "olivo",
+      "arboles": "olivos",
+      "fruto": "aceituna",
+      "nombre": "aceituna",
+      "grupo": "",
+      "precio": 25,
+      "dias": 28,
+      "kg": 20,
+      "cosecha": [
+        "otoño",
+        "invierno"
+      ],
+      "precio_kg": 0.6
+    },
+    {
+      "id": "vid",
+      "arboles": "cepas",
+      "fruto": "uva",
+      "nombre": "uva",
+      "grupo": "",
+      "precio": 8,
+      "dias": 28,
+      "kg": 4,
+      "cosecha": [
+        "otoño"
+      ],
+      "precio_kg": 0.5
+    },
+    {
+      "id": "manzano",
+      "arboles": "manzanos",
+      "fruto": "manzanas",
+      "nombre": "manzanas",
+      "grupo": "fruta",
+      "precio": 30,
+      "dias": 28,
+      "kg": 40,
+      "cosecha": [
+        "otoño"
+      ],
+      "precio_kg": 0.5
+    },
+    {
+      "id": "cerezo",
+      "arboles": "cerezos",
+      "fruto": "cerezas",
+      "nombre": "cerezas",
+      "grupo": "fruta",
+      "precio": 30,
+      "dias": 28,
+      "kg": 15,
+      "cosecha": [
+        "primavera"
+      ],
+      "precio_kg": 3.0
+    },
+    {
+      "id": "melocotonero",
+      "arboles": "melocotoneros",
+      "fruto": "melocotones",
+      "nombre": "melocotones",
+      "grupo": "fruta",
+      "precio": 25,
+      "dias": 28,
+      "kg": 30,
+      "cosecha": [
+        "verano"
+      ],
+      "precio_kg": 0.8
+    },
+    {
+      "id": "higuera",
+      "arboles": "higueras",
+      "fruto": "higos",
+      "nombre": "higos",
+      "grupo": "fruta",
+      "precio": 20,
+      "dias": 28,
+      "kg": 20,
+      "cosecha": [
+        "verano"
+      ],
+      "precio_kg": 1.5
+    },
+    {
+      "id": "almendro",
+      "arboles": "almendros",
+      "fruto": "almendras",
+      "nombre": "almendras",
+      "grupo": "",
+      "precio": 15,
+      "dias": 28,
+      "kg": 5,
+      "cosecha": [
+        "verano"
+      ],
+      "precio_kg": 2.5
+    }
+  ],
+  "recetas_obrador": [
+    {
+      "id": "harina",
+      "nombre": "Harina de piedra",
+      "crudo": "trigo",
+      "crudo_nombre": "trigo",
+      "kg": 10,
+      "sale": 7,
+      "una": "una bolsa de harina de un kilo",
+      "unidades": "bolsas de harina de un kilo",
+      "coste": 1,
+      "horas": 2,
+      "dias": 0,
+      "precio": 2,
+      "precio_mayor": 1,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "aceite",
+      "nombre": "Aceite de oliva",
+      "crudo": "aceituna",
+      "crudo_nombre": "aceituna",
+      "kg": 25,
+      "sale": 5,
+      "una": "una botella de aceite de un litro",
+      "unidades": "botellas de aceite de un litro",
+      "coste": 5,
+      "horas": 3,
+      "dias": 0,
+      "precio": 9,
+      "precio_mayor": 5,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "vino",
+      "nombre": "Vino",
+      "crudo": "uva",
+      "crudo_nombre": "uva",
+      "kg": 10,
+      "sale": 9,
+      "una": "una botella de vino",
+      "unidades": "botellas de vino",
+      "coste": 6,
+      "horas": 3,
+      "dias": 4,
+      "precio": 6,
+      "precio_mayor": 3,
+      "nivel": 2,
+      "comprar": 0
+    },
+    {
+      "id": "mermelada",
+      "nombre": "Mermelada",
+      "crudo": "fruta",
+      "crudo_nombre": "fruta",
+      "kg": 4,
+      "sale": 10,
+      "una": "un tarro de mermelada",
+      "unidades": "tarros de mermelada",
+      "coste": 6,
+      "horas": 3,
+      "dias": 0,
+      "precio": 4,
+      "precio_mayor": 2,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "tomate_conserva",
+      "nombre": "Tomate en conserva",
+      "crudo": "tomate",
+      "crudo_nombre": "tomates",
+      "kg": 6,
+      "sale": 10,
+      "una": "un tarro de tomate en conserva",
+      "unidades": "tarros de tomate en conserva",
+      "coste": 4,
+      "horas": 3,
+      "dias": 0,
+      "precio": 3,
+      "precio_mayor": 1.5,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "queso",
+      "nombre": "Queso curado",
+      "crudo": "leche",
+      "crudo_nombre": "leche",
+      "kg": 40,
+      "sale": 4,
+      "una": "un queso curado de un kilo",
+      "unidades": "quesos curados de un kilo",
+      "coste": 3,
+      "horas": 3,
+      "dias": 5,
+      "precio": 16,
+      "precio_mayor": 9,
+      "nivel": 2,
+      "comprar": 0.5
+    },
+    {
+      "id": "mantequilla",
+      "nombre": "Mantequilla",
+      "crudo": "leche",
+      "crudo_nombre": "leche",
+      "kg": 22,
+      "sale": 4,
+      "una": "un paquete de mantequilla",
+      "unidades": "paquetes de mantequilla",
+      "coste": 1,
+      "horas": 2,
+      "dias": 0,
+      "precio": 3.5,
+      "precio_mayor": 2,
+      "nivel": 1,
+      "comprar": 0.5
     }
   ]
 }

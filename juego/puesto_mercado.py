@@ -310,7 +310,7 @@ class PuestoMercado(Subsistema):
             return [Opcion(self.estado_txt, ayuda=tr("Tu puesto está en otro mercado."))]
         return [Opcion(self.estado_txt, ayuda=tr("Cómo va tu puesto, quién te ayuda y tu equipo.")),
                 Opcion(tr("Trabajar en tu puesto: {h} horas").format(h=AJ.entero("horas")), self.trabajar, callado=True,
-                       ayuda=tr("Vendes según el día, el género del pescadero, los clientes del banco de alimentos y tu equipo. Una vez al día."))] + self.opciones_equipo(lambda: VH.refrescar_cima(p.app))
+                       ayuda=tr("Vendes según el día, el género del pescadero, los clientes del banco de alimentos y tu equipo. Una vez al día."))] + self.opciones_equipo(lambda: VH.refrescar_cima(p.app)) + p.sis.agroindustria.opciones_puesto()
 
     def hay_movil(self):
         return activo(self.p) and bool(self.st.puesto)
