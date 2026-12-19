@@ -1,7 +1,10 @@
-"""Cada personaje puede traer su propia historia y su propio sitio de inicio."""
+"""Cada personaje puede traer su propia historia, su propio sitio de inicio y su propia narración de apertura."""
 from types import SimpleNamespace
 
-from juego import inicio_personaje
+import pygame
+
+from juego import ayuda, inicio_personaje, menus
+from juego.i18n import tr
 
 
 def _partida(personajes, misiones, j=None):
@@ -101,19 +104,63 @@ def test_un_inicio_sin_lugar_no_rompe_la_partida():
     assert inicio_personaje.mundo_inicio(p, "sh") is None
 
 
+def test_la_narracion_de_apertura_va_por_parrafos():
+    p, _lugar, _mapa = _con_inicio()
+    p.datos["personajes"][0]["inicio"]["intro"] = "Primero.\n\n  Segundo,  \nTercero."
+    assert inicio_personaje.apertura(p, "sh") == ["Primero.", "Segundo,", "Tercero."]
+
+
+def test_sin_intro_o_sin_inicio_no_hay_narracion_propia():
+    p, _lugar, _mapa = _con_inicio()
+    p.datos["personajes"][0]["inicio"].pop("intro")
+    assert inicio_personaje.apertura(p, "sh") == []
+    p.datos["personajes"][0].pop("inicio")
+    assert inicio_personaje.apertura(p, "sh") == []
+
+
+def _abrir_personaje(robot, nombre):
+    """Elige Nueva partida y el personaje, y devuelve la pantalla que se abre (su narración de apertura)."""
+    m = robot.app.pila[-1]
+    m.i = next(k for k, o in enumerate(m.opciones) if o.texto in ("Nueva partida", tr("Nueva partida")))
+    robot.tecla(pygame.K_RETURN)
+    m = robot.app.pila[-1]
+    assert isinstance(m, menus.Menu) and m.titulo in ("Elige tu personaje", tr("Elige tu personaje"))
+    m.i = next((k for k, o in enumerate(m.opciones) if o.texto.startswith(nombre)), 0)
+    robot.tecla(pygame.K_RETURN)
+    return robot.app.pila[-1]
+
+
 def test_una_partida_de_mod_empieza_en_su_lugar_y_su_mision(robot):
     robot.app.datos["personajes"].append({
         "id": "zz_mod", "nombre": "Mod", "apellido": "Prueba", "genero": "h", "historia": "prueba",
         "desc": "Personaje de prueba con su propio inicio.",
-        "inicio": {"lugar": "casa_abuela", "mision": "tut01", "intro": "Empiezas en tu casa."},
+        "inicio": {"lugar": "casa_abuela", "mision": "tut01", "intro": "Empiezas en tu casa.\nLa cocina huele a pan."},
     })
-    p = robot.nueva_partida("Mod")
+    d = _abrir_personaje(robot, "Mod")
+    assert isinstance(d, menus.Dialogo)
+    assert d.lineas == [(tr("Narrador"), "Empiezas en tu casa."), (tr("Narrador"), "La cocina huele a pan.")]      # su narración, no la de serie
+    robot.saltar_dialogos()
+    p = robot.p
     lugar = p.mundo.lugares["casa_abuela"]
     assert p.j.personaje == "zz_mod"
     assert p.mundo.id == "puerto_bravo"
     assert (p.j.x, p.j.y) == (lugar.x, lugar.y)
     assert p.mision_marcada == "tut01"
-    assert "Empiezas en tu casa." in robot.dicho()
+    assert "Estás en la" in robot.dicho()
+
+
+def test_sin_narracion_propia_suena_la_introduccion_de_serie(robot):
+    robot.app.datos["personajes"].append({
+        "id": "zz_mod_mudo", "nombre": "Mudo", "apellido": "Prueba", "genero": "h", "historia": "prueba",
+        "desc": "Personaje de prueba que empieza sin narración propia.",
+        "inicio": {"lugar": "casa_abuela", "mision": "tut01"},
+    })
+    d = _abrir_personaje(robot, "Mudo")
+    assert isinstance(d, menus.Dialogo)
+    assert [t for _, t in d.lineas] == [robot.p.txt(t) for _, t in ayuda.INTRO]
+    robot.saltar_dialogos()
+    lugar = robot.p.mundo.lugares["casa_abuela"]
+    assert (robot.p.j.x, robot.p.j.y) == (lugar.x, lugar.y)
 
 
 def test_una_partida_de_mod_puede_empezar_en_otra_localidad(robot):
