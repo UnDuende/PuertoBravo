@@ -9,6 +9,10 @@
 - Cuando se cumplen los días de engorde se cosecha (lleva su tiempo): se vende en la lonja, al precio del día, o te lo
   llevas como pesca fresca para el ahumadero y las conservas (conservera.py). Lo que pesa la cosecha sale de los peces
   que quedan, de lo que pesa cada uno al llegar a ración y de lo bien que han comido.
+- El agua se ensucia con lo que comen y lo que sueltan los peces: cuanto más lote, antes. Muy sucia, los peces pierden
+  salud cada día y enferman antes. Limpiar el estanque y renovar el agua cuesta un poco y deja el lodo del fondo, que abona
+  tu parcela de cultivo (sanidad_cultivos.abonar). Cada especie se siembra en su época, cuando hay alevines en los
+  criaderos (las angulas, en invierno y en primavera). Opción «El agua y las épocas del estanque» (acuicultura_cuidados).
 - Opción «La acuicultura»: normal (con enfermedades y temporales), tranquila (sin ellos) o no. En un servidor va con la
   pesca (contenido.py), y la venta se justifica con contenido.ingreso(p, "pesca", ...).
 
@@ -34,6 +38,7 @@ AJ = Ajustes("acuicultura", {
     "tratamiento_precio": 180, "tratamiento_salud": 20, "cuidador_dia": 35,
     "horas_alimentar": 0.5, "horas_tratar": 1.0, "horas_cosechar": 3.0, "precio_var": 10,
     "temporal_pct": 3, "temporal_dano": 15,
+    "suciedad_dia": 3, "suciedad_max": 60, "suciedad_dano": 3, "suciedad_enfermedad": 5, "limpiar_precio": 60, "limpiar_horas": 2, "lodo_kg": 2,
 }, {
     "enfermedades": [tr("piojos de mar"), tr("una infección en las branquias"), tr("el agua podrida")],
     "estaciones_temporal": ["otoño", "invierno"],
@@ -57,7 +62,12 @@ AJ = Ajustes("acuicultura", {
     "frases_pierde_todo": [tr("Se ha muerto todo el lote de tu estanque. Toca vaciarlo y empezar de nuevo.")],
     "frases_temporal": [tr("El temporal ha roto parte de la red de tu estanque: se han escapado {n} peces de {especie} y el agua está revuelta.")],
     "frases_listo": [tr("El lote de {especie} de tu estanque ya está para cosechar.")],
-}, cero=("enfermedad_pct", "enfermedad_salud_baja", "temporal_pct", "temporal_dano", "mejora_salud", "cuidador_dia", "precio_var"))
+    "frases_sucia": [tr("El agua de tu estanque está muy sucia y los peces lo notan: conviene limpiarlo y renovar el agua.")],
+    "frases_limpiar": [tr("Limpias el estanque y renuevas el agua: {euros}. Del fondo sacas {kg} kilos de lodo, que sirve de abono.")],
+    "frases_limpia": [tr("El agua del estanque está limpia: no hace falta renovarla.")],
+    "frases_epoca": [tr("Ahora no hay alevines de {especie} en los criaderos: se siembran {cuando}.")],
+}, cero=("enfermedad_pct", "enfermedad_salud_baja", "temporal_pct", "temporal_dano", "mejora_salud", "cuidador_dia", "precio_var",
+         "suciedad_dia", "suciedad_dano", "suciedad_enfermedad", "limpiar_precio", "lodo_kg"))
 
 
 def _num(x, k, serie, minimo):
@@ -76,13 +86,18 @@ def especies(datos):
     return [{"id": str(x["id"]), "nombre": str(x.get("nombre") or x["id"]),
              "precio_alevin": _num(x, "precio_alevin", 300, 0), "dias_engorde": int(_num(x, "dias_engorde", 33, 1)),
              "pienso_dia": _num(x, "pienso_dia", 30, 0), "peso_racion": _num(x, "peso_racion", 0.4, 0.01),
-             "precio_kg": _num(x, "precio_kg", 5.5, 0.1)}
+             "precio_kg": _num(x, "precio_kg", 5.5, 0.1), "estaciones_siembra": [str(e) for e in x.get("estaciones_siembra") or []]}
             for x in datos.get("especies_acuicultura") or [] if isinstance(x, dict) and x.get("id")]
 
 
 def modo(p):
     v = p.cfg["acuicultura"]
     return v if v in MODOS else "normal"
+
+
+def cuidados(p):
+    """¿El agua se ensucia y cada especie se siembra en su época? (opción acuicultura_cuidados)"""
+    return bool(p.cfg["acuicultura_cuidados"])
 
 
 @registrar
@@ -110,6 +125,50 @@ class Acuicultura(Subsistema):
     def _avisar(self, texto):
         self.p.sis.movil.notificar(texto)
         self.p.decir(texto)
+
+    def epoca(self, sp):
+        """¿Hay alevines de esa especie ahora? Siempre, sin la opción o si la especie no dice sus estaciones."""
+        return not cuidados(self.p) or not sp["estaciones_siembra"] or TM.estacion(self.p) in sp["estaciones_siembra"]
+
+    def cuando(self, sp):
+        partes = [TM.en_estacion(e) for e in sp["estaciones_siembra"]]
+        if not partes:
+            return tr("todo el año")
+        return partes[0] if len(partes) == 1 else tr("{a} y {b}").format(a=", ".join(partes[:-1]), b=partes[-1])
+
+    def agua_txt(self):
+        s = float(self.st().suciedad)
+        if s >= AJ("suciedad_max"):
+            return tr("el agua, muy sucia")
+        return tr("el agua, algo sucia") if s >= AJ("suciedad_max") / 2 else tr("el agua, limpia")
+
+    def limpiar(self):
+        """Renueva el agua: baja la suciedad a cero y deja el lodo del fondo, que abona la parcela de cultivo."""
+        p, st = self.p, self.st()
+        if not self.si():
+            return ""
+        if float(st.suciedad) < 1:
+            return AJ.frase("frases_limpia")
+        coste = AJ.entero("limpiar_precio")
+        if coste > 0 and not p.pagar(coste):
+            return ""
+        kg = int(round(float(st.suciedad) * AJ("lodo_kg")))
+        st.suciedad, st.lodo = 0.0, int(st.lodo) + kg
+        st.stats["limpiezas"] = int(st.stats.get("limpiezas", 0)) + 1
+        p.pasar_horas(AJ("limpiar_horas"))
+        p.son("agua_limpia", vol=0.6)
+        return AJ.frase("frases_limpiar", euros=euros(coste), kg=kg)
+
+    def puede_abonar(self):
+        return int(self.st().lodo) > 0 and self.p.sis.sanidad_cultivos.si() and self.p.parcela_tiene()
+
+    def abonar_lodo(self):
+        """Lleva el lodo del estanque a tu parcela de cultivo (sanidad_cultivos dice lo que pasa)."""
+        st = self.st()
+        if not self.puede_abonar():
+            return ""
+        st.lodo = max(0, int(st.lodo) - self.p.sis.sanidad_cultivos.abonar(int(st.lodo), origen="lodo"))
+        return ""
 
     def _vaciar(self, st):
         st.especie, st.cantidad, st.dia_inicio = "", 0, -1
@@ -177,6 +236,8 @@ class Acuicultura(Subsistema):
             partes.append(tr("el pienso lo echa tu cuidador"))
         if st.enfermo:
             partes.append(tr("tienen {e}").format(e=st.enfermo))
+        if cuidados(self.p):
+            partes.append(self.agua_txt())
         return ". ".join(partes) + "."
 
     # ------------------------------------------------------------------ acciones
@@ -190,6 +251,8 @@ class Acuicultura(Subsistema):
         sp = self.especie(ident)
         if not sp:
             return ""
+        if not self.epoca(sp):
+            return AJ.frase("frases_epoca", especie=sp["nombre"], cuando=self.cuando(sp))
         coste = self.coste_lote(sp)
         if not p.pagar(coste):
             return ""
@@ -298,6 +361,15 @@ class Acuicultura(Subsistema):
                 self._avisar(AJ.frase("frases_cuidador_sin_dinero", rng=azar))
         if int(st.alimentado) < dia - 1:                          # ayer no comieron
             st.salud = max(0.0, float(st.salud) - AJ("hambre_salud"))
+        sucia = False
+        if cuidados(p):                                           # el agua se ensucia según los peces que hay
+            antes = float(st.suciedad)
+            st.suciedad = min(100.0, antes + AJ("suciedad_dia") * int(st.cantidad) / float(max(1, AJ.entero("lote") * self.lotes())))
+            sucia = st.suciedad >= AJ("suciedad_max")
+            if sucia:
+                st.salud = max(0.0, float(st.salud) - AJ("suciedad_dano"))
+                if antes < AJ("suciedad_max"):
+                    self._avisar(AJ.frase("frases_sucia", rng=azar))
         riesgos = modo(p) == "normal"
         if riesgos and AJ("temporal_pct") > 0 and TM.estacion(p) in AJ.lista("estaciones_temporal") and azar.random() * 100 < AJ("temporal_pct"):
             perdidos = min(int(st.cantidad), max(1, int(round(int(st.cantidad) * azar.uniform(0.05, 0.15)))))
@@ -307,7 +379,7 @@ class Acuicultura(Subsistema):
             p.son("temporal_ola", vol=0.5)
             self._avisar(AJ.frase("frases_temporal", rng=azar, n=perdidos, especie=sp["nombre"]))
         if riesgos and not st.enfermo and AJ("enfermedad_pct") > 0 and AJ.lista("enfermedades"):
-            prob = AJ("enfermedad_pct") + (AJ("enfermedad_salud_baja") if float(st.salud) < 60 else 0)
+            prob = AJ("enfermedad_pct") + (AJ("enfermedad_salud_baja") if float(st.salud) < 60 else 0) + (AJ("suciedad_enfermedad") if sucia else 0)
             if azar.random() * 100 < prob:
                 st.enfermo = azar.choice(AJ.lista("enfermedades"))
                 self._avisar(AJ.frase("frases_enfermedad", rng=azar, especie=sp["nombre"], enfermedad=st.enfermo))
@@ -330,7 +402,7 @@ class Acuicultura(Subsistema):
             self._vaciar(st)
             self._avisar(AJ.frase("frases_pierde_todo", rng=azar))
             return
-        if not st.enfermo and int(st.alimentado) >= dia - 1 and float(st.salud) < 100:
+        if not st.enfermo and not sucia and int(st.alimentado) >= dia - 1 and float(st.salud) < 100:
             st.salud = min(100.0, float(st.salud) + AJ("mejora_salud"))
         if self.dias_faltan() <= 0 and not st.avisado:
             st.avisado = True
@@ -385,18 +457,31 @@ class Acuicultura(Subsistema):
                 if st.enfermo:
                     lista.append(Opcion(tr("Llamar al veterinario: {euros}").format(euros=euros(AJ.entero("tratamiento_precio"))), accion(self.tratar),
                                         ayuda=tr("Trata el agua, cura la enfermedad y el lote recupera salud. Mientras no venga, se mueren peces cada día.")))
+                if cuidados(p) and float(st.suciedad) >= AJ("suciedad_max") / 2:
+                    lista.append(Opcion(tr("Limpiar el estanque y renovar el agua: {euros}").format(euros=euros(AJ.entero("limpiar_precio"))), accion(self.limpiar),
+                                        ayuda=tr("Muy sucia, los peces pierden salud cada día y enferman antes. Del fondo sale lodo, que abona tu parcela de cultivo.")))
                 if self.dias_faltan() <= 0:
                     lista.append(Opcion(lambda: tr("Cosechar y vender aquí: unos {kg} kilos").format(kg=self.kilos()), accion(self.cosechar),
                                         ayuda=tr("Se vende al precio de hoy en la lonja. Lleva unas horas.")))
                     lista.append(Opcion(tr("Cosechar y llevártelo como pesca fresca"), accion(lambda: self.cosechar(llevar=True)),
                                         ayuda=tr("Para curarlo en el ahumadero o hacer conservas, o venderlo después.")))
             else:
+                if cuidados(p) and float(st.suciedad) >= 1:
+                    lista.append(Opcion(tr("Limpiar el estanque y renovar el agua: {euros}").format(euros=euros(AJ.entero("limpiar_precio"))), accion(self.limpiar),
+                                        ayuda=tr("Antes de sembrar otro lote conviene empezar con el agua limpia. Del fondo sale lodo, que abona tu parcela de cultivo.")))
                 for sp in self.especies():
+                    if not self.epoca(sp):
+                        lista.append(Opcion(tr("Sembrar alevines de {especie}: ahora no hay").format(especie=sp["nombre"]), lambda: None,
+                                            ayuda=AJ.frase("frases_epoca", especie=sp["nombre"], cuando=self.cuando(sp))))
+                        continue
                     lista.append(Opcion(
                         tr("Sembrar {n} alevines de {especie}: {euros}").format(n=AJ.entero("lote") * self.lotes(), especie=sp["nombre"], euros=euros(self.coste_lote(sp))),
                         comprar(sp),
                         ayuda=tr("Engordan en {d} días. El pienso cuesta unos {pienso} al día y en la lonja se paga a unos {precio} el kilo.").format(
                             d=sp["dias_engorde"], pienso=euros(int(round(sp["pienso_dia"] * self.lotes()))), precio=euros(int(round(sp["precio_kg"]))))))
+            if self.puede_abonar():
+                lista.append(Opcion(tr("Echar el lodo del estanque en tu parcela de cultivo: {kg} kilos").format(kg=int(st.lodo)), accion(self.abonar_lodo),
+                                    ayuda=tr("Abona la tierra como el estiércol. Lo que la parcela no admite se queda para otra vez.")))
             lista.append(Opcion(tr("Volver"), cerrar))
             return lista
 
@@ -411,4 +496,9 @@ def opciones(si_no, lista_p, D):
                     tr("Un estanque de engorde en la lonja: siembras alevines de dorada, lubina o trucha, les das pienso cada día o pagas a quien se lo eche, "
                        "y cuando han engordado los cosechas para venderlos o llevarlos al ahumadero. Con normal, que es lo de serie, pueden enfermar si comen "
                        "mal, y en otoño y en invierno un temporal puede llevarse parte del lote. Con tranquila, no hay enfermedades ni temporales. Con no, no "
-                       "hay estanque. En un servidor en línea, si tiene la pesca."))]
+                       "hay estanque. En un servidor en línea, si tiene la pesca.")),
+            si_no("acuicultura_cuidados", tr("El agua y las épocas del estanque"),
+                  tr("Con sí, que es lo de serie, el agua de tu estanque de engorde se ensucia con lo que comen y sueltan los peces, antes cuanto más lote "
+                     "tengas; muy sucia, los peces pierden salud y enferman antes, y hay que limpiarla y renovarla, lo que deja lodo que abona tu parcela de "
+                     "cultivo. Además, cada especie se siembra en su época, cuando hay alevines en los criaderos. Con no, el agua no se ensucia y se siembra "
+                     "cualquier especie en cualquier estación."))]

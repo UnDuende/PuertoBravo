@@ -12351,6 +12351,25 @@
       ],
       "frases_listo": [
         "El lote de {especie} de tu estanque ya está para cosechar."
+      ],
+      "suciedad_dia": 3,
+      "suciedad_max": 60,
+      "suciedad_dano": 3,
+      "suciedad_enfermedad": 5,
+      "limpiar_precio": 60,
+      "limpiar_horas": 2,
+      "lodo_kg": 2,
+      "frases_sucia": [
+        "El agua de tu estanque está muy sucia y los peces lo notan: conviene limpiarlo y renovar el agua."
+      ],
+      "frases_limpiar": [
+        "Limpias el estanque y renuevas el agua: {euros}. Del fondo sacas {kg} kilos de lodo, que sirve de abono."
+      ],
+      "frases_limpia": [
+        "El agua del estanque está limpia: no hace falta renovarla."
+      ],
+      "frases_epoca": [
+        "Ahora no hay alevines de {especie} en los criaderos: se siembran {cuando}."
       ]
     }
   ],
@@ -12362,7 +12381,11 @@
       "dias_engorde": 33,
       "pienso_dia": 30,
       "peso_racion": 0.4,
-      "precio_kg": 5.5
+      "precio_kg": 5.5,
+      "estaciones_siembra": [
+        "primavera",
+        "verano"
+      ]
     },
     {
       "id": "lubina",
@@ -12371,7 +12394,11 @@
       "dias_engorde": 42,
       "pienso_dia": 32,
       "peso_racion": 0.45,
-      "precio_kg": 6.5
+      "precio_kg": 6.5,
+      "estaciones_siembra": [
+        "primavera",
+        "verano"
+      ]
     },
     {
       "id": "trucha",
@@ -12380,7 +12407,36 @@
       "dias_engorde": 23,
       "pienso_dia": 18,
       "peso_racion": 0.3,
-      "precio_kg": 3.8
+      "precio_kg": 3.8,
+      "estaciones_siembra": [
+        "otoño",
+        "invierno"
+      ]
+    },
+    {
+      "id": "carpa",
+      "nombre": "carpa",
+      "precio_alevin": 120,
+      "dias_engorde": 35,
+      "pienso_dia": 16,
+      "peso_racion": 0.6,
+      "precio_kg": 2.4,
+      "estaciones_siembra": [
+        "primavera"
+      ]
+    },
+    {
+      "id": "anguila",
+      "nombre": "anguila",
+      "precio_alevin": 600,
+      "dias_engorde": 45,
+      "pienso_dia": 22,
+      "peso_racion": 0.2,
+      "precio_kg": 13,
+      "estaciones_siembra": [
+        "invierno",
+        "primavera"
+      ]
     }
   ],
   "conservera": [
@@ -12585,6 +12641,58 @@
       "dias": 42,
       "plazas": 1,
       "madera_kg": 350,
+      "troncos_precio": 0.05,
+      "tablon_precio": 0.4,
+      "sonido": "tierra_pala"
+    },
+    {
+      "id": "alcornoque",
+      "nombre": "alcornoques",
+      "uno": "un alcornoque",
+      "madera": "alcornoque",
+      "precio_planton": 5,
+      "dias": 120,
+      "plazas": 2,
+      "madera_kg": 500,
+      "troncos_precio": 0.06,
+      "tablon_precio": 0.5,
+      "sonido": "tierra_pala"
+    },
+    {
+      "id": "nogal",
+      "nombre": "nogales",
+      "uno": "un nogal",
+      "madera": "nogal",
+      "precio_planton": 6,
+      "dias": 150,
+      "plazas": 3,
+      "madera_kg": 800,
+      "troncos_precio": 0.16,
+      "tablon_precio": 1.6,
+      "sonido": "tierra_pala"
+    },
+    {
+      "id": "castano",
+      "nombre": "castaños",
+      "uno": "un castaño",
+      "madera": "castaño",
+      "precio_planton": 4,
+      "dias": 120,
+      "plazas": 2,
+      "madera_kg": 650,
+      "troncos_precio": 0.09,
+      "tablon_precio": 0.9,
+      "sonido": "tierra_pala"
+    },
+    {
+      "id": "avellano",
+      "nombre": "avellanos",
+      "uno": "un avellano",
+      "madera": "avellano",
+      "precio_planton": 3,
+      "dias": 56,
+      "plazas": 1,
+      "madera_kg": 150,
       "troncos_precio": 0.05,
       "tablon_precio": 0.4,
       "sonido": "tierra_pala"
@@ -13410,6 +13518,537 @@
       "sonido": "fuego",
       "ayuda": "Lo más pagado y lo más vigilado. Un incendio se ve desde lejos y la Guardia lo investiga.",
       "hecho": "El pajar arde como una antorcha{con}. Cuando llegan los vecinos con los cubos ya estás lejos. El cacique te paga {euros}, en negro."
+    }
+  ],
+  "silvicultura": [
+    {
+      "id": "general",
+      "precio_var": 8,
+      "vender_horas": 0.5,
+      "plaga_pct": 0.6,
+      "plaga_pierde": 10,
+      "tratamiento_horas": 3,
+      "tratamiento_precio": 180,
+      "tratamiento_dias": 56,
+      "mejora_horas": 4,
+      "mejora_precio": 90,
+      "mejora_dias": 28,
+      "mejora_pct": 20,
+      "certificado_horas": 2,
+      "certificado_precio": 400,
+      "certificado_dias": 112,
+      "certificado_pct": 8,
+      "estaciones_plaga": [
+        "primavera",
+        "verano"
+      ],
+      "sonidos_tratar": [
+        "cultivo_fumigar"
+      ],
+      "sonidos_podar": [
+        "frutal_poda"
+      ],
+      "sonidos_elaborar": [
+        "saco_cargar"
+      ],
+      "frases_temporada": [
+        "Ahora no es temporada de {producto}: se recoge {cuando}."
+      ],
+      "frases_sin_arboles": [
+        "En tu parcela no hay árboles hechos que den {producto}."
+      ],
+      "frases_ya_hoy": [
+        "Por hoy ya has recogido {producto}. Mañana puedes seguir."
+      ],
+      "frases_agotado": [
+        "Ya has recogido todo lo que tus árboles dan de {producto} esta temporada."
+      ],
+      "frases_recoger": [
+        "Recoges {kg} kilos de {producto} en tu bosque. Esta temporada quedan unos {quedan} kilos por recoger."
+      ],
+      "frases_recoger_fin": [
+        "Recoges {kg} kilos de {producto} en tu bosque. Con eso ya no queda más esta temporada."
+      ],
+      "frases_sin_entrada": [
+        "Para eso hacen falta {kg} kilos de {entrada}, y tienes {hay}."
+      ],
+      "frases_elaborar": [
+        "Elaboras {sale}: gastas {kg} kilos de {entrada}."
+      ],
+      "frases_venta": [
+        "La cooperativa te compra lo del bosque: {lista}. Te paga {euros}."
+      ],
+      "frases_nada_vender": [
+        "No tienes nada del bosque para vender."
+      ],
+      "frases_tratamiento": [
+        "Tratas el arbolado contra la plaga y los hongos: {euros}. Durante {dias} días la parcela queda protegida."
+      ],
+      "frases_mejora": [
+        "Podas y abonas los árboles: {euros}. Durante {dias} días darán un {pct} por ciento más."
+      ],
+      "frases_certificado": [
+        "El técnico certifica que tu bosque se cuida bien: {euros}. Durante {dias} días lo del bosque y la madera se pagan un {pct} por ciento más."
+      ],
+      "frases_sigue": [
+        "No hace falta todavía: aún le quedan {dias} días."
+      ],
+      "frases_plaga": [
+        "Ha entrado una plaga en tu parcela forestal: se han secado {n} árboles. Tratar el arbolado evita que vuelva durante un tiempo."
+      ],
+      "frases_mantillo": [
+        "Te llevas {kg} kilos de mantillo del bosque a tu parcela de cultivo."
+      ]
+    }
+  ],
+  "productos_silvicultura": [
+    {
+      "id": "corcho",
+      "nombre": "corcho",
+      "temporada": [
+        "verano"
+      ],
+      "especies": [
+        "alcornoque"
+      ],
+      "kg_arbol": 6,
+      "kg_dia": 80,
+      "precio_kg": 1.8,
+      "horas": 6,
+      "coste": 0,
+      "sonido": "hacha"
+    },
+    {
+      "id": "resina",
+      "nombre": "resina",
+      "temporada": [
+        "verano"
+      ],
+      "especies": [
+        "pino"
+      ],
+      "kg_arbol": 2,
+      "kg_dia": 50,
+      "precio_kg": 1.0,
+      "horas": 5,
+      "coste": 0,
+      "sonido": "hacha"
+    },
+    {
+      "id": "nueces",
+      "nombre": "nueces",
+      "temporada": [
+        "otoño"
+      ],
+      "especies": [
+        "nogal"
+      ],
+      "kg_arbol": 8,
+      "kg_dia": 70,
+      "precio_kg": 2.2,
+      "horas": 5,
+      "coste": 0,
+      "sonido": "hojas_rama"
+    },
+    {
+      "id": "castanas",
+      "nombre": "castañas",
+      "temporada": [
+        "otoño"
+      ],
+      "especies": [
+        "castano"
+      ],
+      "kg_arbol": 12,
+      "kg_dia": 100,
+      "precio_kg": 1.3,
+      "horas": 5,
+      "coste": 0,
+      "sonido": "hojas_rama"
+    },
+    {
+      "id": "avellanas",
+      "nombre": "avellanas",
+      "temporada": [
+        "otoño"
+      ],
+      "especies": [
+        "avellano"
+      ],
+      "kg_arbol": 3,
+      "kg_dia": 60,
+      "precio_kg": 3.0,
+      "horas": 5,
+      "coste": 0,
+      "sonido": "hojas_rama"
+    },
+    {
+      "id": "setas",
+      "nombre": "setas",
+      "temporada": [
+        "otoño"
+      ],
+      "especies": [
+        "pino",
+        "roble",
+        "castano",
+        "alcornoque"
+      ],
+      "kg_arbol": 0.3,
+      "kg_dia": 10,
+      "precio_kg": 5.0,
+      "horas": 4,
+      "coste": 0,
+      "sonido": "hojas_rama"
+    },
+    {
+      "id": "trufa",
+      "nombre": "trufa",
+      "temporada": [
+        "invierno"
+      ],
+      "especies": [
+        "roble",
+        "avellano"
+      ],
+      "kg_arbol": 0.05,
+      "kg_dia": 0.6,
+      "precio_kg": 250,
+      "horas": 4,
+      "coste": 25,
+      "sonido": "perro_olfatea"
+    },
+    {
+      "id": "pinas",
+      "nombre": "piñas",
+      "temporada": [
+        "invierno"
+      ],
+      "especies": [
+        "pino"
+      ],
+      "kg_arbol": 8,
+      "kg_dia": 250,
+      "precio_kg": 0.3,
+      "horas": 5,
+      "coste": 0,
+      "sonido": "hojas_rama"
+    },
+    {
+      "id": "lena",
+      "nombre": "leña",
+      "temporada": [
+        "invierno"
+      ],
+      "especies": [],
+      "kg_arbol": 10,
+      "kg_dia": 400,
+      "precio_kg": 0.12,
+      "horas": 5,
+      "coste": 0,
+      "sonido": "hacha"
+    },
+    {
+      "id": "mantillo",
+      "nombre": "mantillo",
+      "temporada": [
+        "otoño"
+      ],
+      "especies": [],
+      "kg_arbol": 6,
+      "kg_dia": 300,
+      "precio_kg": 0.1,
+      "horas": 4,
+      "coste": 0,
+      "sonido": "tierra_pala",
+      "abono": true
+    }
+  ],
+  "recetas_silvicultura": [
+    {
+      "id": "carbon",
+      "nombre": "Carbón vegetal",
+      "entrada": "lena",
+      "kg": 25,
+      "sale": 1,
+      "una": "un saco de cinco kilos de carbón vegetal",
+      "unidades": "sacos de cinco kilos de carbón vegetal",
+      "horas": 3,
+      "coste": 1,
+      "precio": 9,
+      "sonido": "fuego"
+    },
+    {
+      "id": "pellets",
+      "nombre": "Pellets",
+      "entrada": "lena",
+      "kg": 18,
+      "sale": 1,
+      "una": "un saco de quince kilos de pellets",
+      "unidades": "sacos de quince kilos de pellets",
+      "horas": 1,
+      "coste": 1,
+      "precio": 4.5,
+      "sonido": "saco_cargar"
+    },
+    {
+      "id": "tapones",
+      "nombre": "Tapones de corcho",
+      "entrada": "corcho",
+      "kg": 5,
+      "sale": 1,
+      "una": "una bolsa de cien tapones de corcho",
+      "unidades": "bolsas de cien tapones de corcho",
+      "horas": 3,
+      "coste": 2,
+      "precio": 22,
+      "sonido": "saco_cargar"
+    },
+    {
+      "id": "nueces_peladas",
+      "nombre": "Nueces peladas",
+      "entrada": "nueces",
+      "kg": 4,
+      "sale": 3,
+      "una": "una bolsa de medio kilo de nueces peladas",
+      "unidades": "bolsas de medio kilo de nueces peladas",
+      "horas": 2,
+      "coste": 1,
+      "precio": 5,
+      "sonido": "saco_cargar"
+    },
+    {
+      "id": "castanas_pilongas",
+      "nombre": "Castañas pilongas",
+      "entrada": "castanas",
+      "kg": 5,
+      "sale": 2,
+      "una": "una bolsa de un kilo de castañas pilongas",
+      "unidades": "bolsas de un kilo de castañas pilongas",
+      "horas": 2,
+      "coste": 0,
+      "precio": 5,
+      "sonido": "saco_cargar"
+    },
+    {
+      "id": "setas_desecadas",
+      "nombre": "Setas desecadas",
+      "entrada": "setas",
+      "kg": 5,
+      "sale": 2,
+      "una": "una bolsa de un cuarto de kilo de setas desecadas",
+      "unidades": "bolsas de un cuarto de kilo de setas desecadas",
+      "horas": 2,
+      "coste": 1,
+      "precio": 14,
+      "sonido": "saco_cargar"
+    },
+    {
+      "id": "aguarras",
+      "nombre": "Aguarrás",
+      "entrada": "resina",
+      "kg": 5,
+      "sale": 1,
+      "una": "un bote de un litro de aguarrás",
+      "unidades": "botes de un litro de aguarrás",
+      "horas": 2,
+      "coste": 1,
+      "precio": 8,
+      "sonido": "lata_cierre"
+    },
+    {
+      "id": "pinones",
+      "nombre": "Piñones",
+      "entrada": "pinas",
+      "kg": 25,
+      "sale": 1,
+      "una": "una bolsa de un kilo de piñones",
+      "unidades": "bolsas de un kilo de piñones",
+      "horas": 4,
+      "coste": 1,
+      "precio": 30,
+      "sonido": "saco_cargar"
+    },
+    {
+      "id": "barrica",
+      "nombre": "Barrica de roble",
+      "entrada": "tablones:roble",
+      "kg": 50,
+      "sale": 1,
+      "una": "una barrica de roble",
+      "unidades": "barricas de roble",
+      "horas": 16,
+      "coste": 40,
+      "precio": 260,
+      "sonido": "martillo"
+    }
+  ],
+  "litoral": [
+    {
+      "id": "general",
+      "precio_var": 10,
+      "vender_horas": 0.5,
+      "permiso_precio": 60,
+      "permiso_dias": 28,
+      "eras": 4,
+      "era_precio": 6,
+      "era_horas": 2,
+      "dias_sal": 3,
+      "sal_kg": 30,
+      "flor_kg": 1,
+      "rastrillar_horas": 2,
+      "precio_sal": 0.5,
+      "precio_flor": 9,
+      "estaciones_sal": [
+        "primavera",
+        "verano"
+      ],
+      "sonidos_llenar": [
+        "salpicadura"
+      ],
+      "sonidos_rastrillar": [
+        "palada_mineral"
+      ],
+      "sonidos_golpe": [
+        "temporal_ola"
+      ],
+      "frases_permiso": [
+        "Sacas el permiso de marisqueo en la lonja: {euros}. Vale para {dias} días."
+      ],
+      "frases_sin_permiso": [
+        "Para sacar {producto} hace falta el permiso de marisqueo. Se saca aquí, en la lonja."
+      ],
+      "frases_veda": [
+        "Ahora {producto} está en veda: se saca {cuando}."
+      ],
+      "frases_cupo": [
+        "Ya has sacado hoy tu cupo de {producto}. Mañana puedes volver."
+      ],
+      "frases_sacar": [
+        "Sacas {kg} kilos de {producto}, el cupo de un día."
+      ],
+      "frases_golpe": [
+        "Un golpe de mar te tira de la roca. Te levantas magullad[o|a] y empapad[o|a], y lo que habías arrancado se lo lleva el agua."
+      ],
+      "frases_sin_entrada": [
+        "Para eso hacen falta {kg} kilos de {entrada}, y tienes {hay}."
+      ],
+      "frases_elaborar": [
+        "Elaboras {sale}: gastas {kg} kilos de {entrada}."
+      ],
+      "frases_era": [
+        "Alquilas una era de la salina por {euros} y la llenas de agua de mar. Si hace sol, en {dias} días podrás rastrillar la sal."
+      ],
+      "frases_sin_eras": [
+        "Ya tienes todas las eras que se pueden alquilar: {n}."
+      ],
+      "frases_no_es_tiempo": [
+        "Ahora no es tiempo de salina: el agua solo se evapora bien en primavera y en verano."
+      ],
+      "frases_rastrillar": [
+        "Rastrillas {n} eras: {sal} kilos de sal y {flor} de flor de sal."
+      ],
+      "frases_lluvia": [
+        "Ha llovido sobre la salina: tus eras tardarán un día más en dar la sal."
+      ],
+      "frases_venta": [
+        "En la lonja te compran lo del litoral: {lista}. Te pagan {euros}."
+      ],
+      "frases_nada_vender": [
+        "No tienes nada del litoral para vender."
+      ]
+    }
+  ],
+  "productos_litoral": [
+    {
+      "id": "almejas",
+      "nombre": "almejas",
+      "temporada": [
+        "otoño",
+        "invierno",
+        "primavera"
+      ],
+      "kg": 3,
+      "precio_kg": 9.0,
+      "horas": 3,
+      "permiso": true,
+      "riesgo_pct": 0,
+      "riesgo_salud": 0,
+      "sonido": "tierra_pala"
+    },
+    {
+      "id": "mejillones",
+      "nombre": "mejillones de roca",
+      "temporada": [
+        "otoño",
+        "invierno",
+        "primavera"
+      ],
+      "kg": 8,
+      "precio_kg": 1.5,
+      "horas": 2,
+      "permiso": true,
+      "riesgo_pct": 0,
+      "riesgo_salud": 0,
+      "sonido": "pico_roca"
+    },
+    {
+      "id": "ostras",
+      "nombre": "ostras",
+      "temporada": [
+        "otoño",
+        "invierno",
+        "primavera"
+      ],
+      "kg": 3,
+      "precio_kg": 8.0,
+      "horas": 3,
+      "permiso": true,
+      "riesgo_pct": 0,
+      "riesgo_salud": 0,
+      "sonido": "pico_roca"
+    },
+    {
+      "id": "percebes",
+      "nombre": "percebes",
+      "temporada": [
+        "otoño",
+        "invierno"
+      ],
+      "kg": 2,
+      "precio_kg": 22.0,
+      "horas": 4,
+      "permiso": true,
+      "riesgo_pct": 6,
+      "riesgo_salud": 15,
+      "sonido": "pico_roca"
+    },
+    {
+      "id": "algas",
+      "nombre": "algas",
+      "temporada": [],
+      "kg": 15,
+      "precio_kg": 0.4,
+      "horas": 2,
+      "permiso": false,
+      "riesgo_pct": 0,
+      "riesgo_salud": 0,
+      "sonido": "salpicadura"
+    }
+  ],
+  "recetas_litoral": [
+    {
+      "id": "alga_seca",
+      "nombre": "Algas secas",
+      "entrada": "algas",
+      "kg": 10,
+      "sale": 1,
+      "una": "una bolsa de un kilo de algas secas",
+      "unidades": "bolsas de un kilo de algas secas",
+      "horas": 2,
+      "coste": 0,
+      "precio": 6,
+      "sonido": "saco_cargar"
     }
   ]
 }

@@ -122,6 +122,10 @@ class Bosque(Subsistema):
     def ocupadas(self):
         return sum((int(self.rodal(sp["id"]).get("adultos", 0)) + len(self.rodal(sp["id"]).get("jovenes") or [])) * sp["plazas"] for sp in self.especies())
 
+    def arboles_total(self):
+        """Los árboles que hay en la parcela, hechos y creciendo."""
+        return sum(int(self.rodal(sp["id"]).get("adultos", 0)) + len(self.rodal(sp["id"]).get("jovenes") or []) for sp in self.especies())
+
     def libres(self):
         return max(0, AJ.entero("plazas") - self.ocupadas())
 
@@ -132,7 +136,7 @@ class Bosque(Subsistema):
     def precio_hoy(self, base, clave):
         var = AJ("precio_var") / 100.0
         r = random.Random("bosque:{d}:{c}".format(d=int(self.p.dia), c=clave))
-        return float(base) * (1.0 + r.uniform(-var, var))
+        return float(base) * (1.0 + r.uniform(-var, var)) * self.p.sis.silvicultura.factor_certificado()
 
     def tablones_de(self, ident):
         """Los kilos de tablones de esa madera que tienes (cero sin el bosque)."""
@@ -212,20 +216,41 @@ class Bosque(Subsistema):
         if listos:
             self._avisar(AJ.frase("frases_listos", rng=azar, n=listos))
 
+    def perder_arboles(self, n, azar=None):
+        """Quita n árboles de la parcela (incendios, plagas) y devuelve cuántos se han perdido."""
+        st = self.st()
+        if not st.parcela:
+            return 0
+        arboles = [(ident, "adultos") for ident, r in st.rodales.items() for _ in range(int(r.get("adultos", 0)))]
+        arboles += [(ident, -1 - k) for ident, r in st.rodales.items() for k in range(len(r.get("jovenes") or []))]
+        if not arboles:
+            return 0
+        azar = azar or AZAR
+        quitar = azar.sample(arboles, min(len(arboles), max(1, int(n))))
+        # los jóvenes se quitan de mayor índice a menor para que los índices no bailen
+        orden = sorted(quitar, key=lambda x: (-1, 0) if x[1] == "adultos" else (0, x[1]))
+        for ident, k in orden:
+            r = st.rodales.get(ident)
+            if not isinstance(r, dict):
+                continue
+            if k == "adultos":
+                r["adultos"] = max(0, int(r.get("adultos", 0)) - 1)
+            else:
+                idx = -1 - k
+                js = r.get("jovenes") or []
+                if 0 <= idx < len(js):
+                    js.pop(idx)
+        return len(quitar)
+
     def _incendio(self, azar):
         st = self.st()
-        arboles = [(ident, "adultos") for ident, r in st.rodales.items() for _ in range(int(r.get("adultos", 0)))]
-        arboles += [(ident, k) for ident, r in st.rodales.items() for k in range(len(r.get("jovenes") or []))]
-        quemar = azar.sample(arboles, min(len(arboles), max(1, int(round(len(arboles) * AJ("incendio_pierde") / 100.0)))))
-        for ident, k in sorted(quemar, key=lambda x: -1 if x[1] == "adultos" else -x[1]):
-            r = st.rodales[ident]
-            if k == "adultos":
-                r["adultos"] = max(0, int(r["adultos"]) - 1)
-            else:
-                r["jovenes"].pop(k)
-        st.stats["quemados"] = int(st.stats.get("quemados", 0)) + len(quemar)
+        perder = max(1, int(round(self.arboles_total() * AJ("incendio_pierde") / 100.0)))
+        quemar = self.perder_arboles(perder, azar)
+        if quemar <= 0:
+            return
+        st.stats["quemados"] = int(st.stats.get("quemados", 0)) + quemar
         self.p.son("fuego_propaga", vol=0.6)
-        self._avisar(AJ.frase("frases_incendio", rng=azar, n=len(quemar)))
+        self._avisar(AJ.frase("frases_incendio", rng=azar, n=quemar))
 
     # ------------------------------------------------------------------ acciones
     def comprar_parcela(self):
@@ -347,8 +372,8 @@ class Bosque(Subsistema):
             return []
         return [Opcion(lambda: tr("Tu parcela forestal") if self.st().parcela else tr("Comprar una parcela forestal: {euros}").format(euros=euros(AJ.entero("precio_parcela"))),
                        self.menu,
-                       ayuda=tr("Un bosque tuyo: plantar pinos, robles, eucaliptos o chopos, esperar a que crezcan, talarlos y vender la madera aquí, en troncos o, "
-                                "pasando por la serrería, en tablones."))]
+                       ayuda=tr("Un bosque tuyo: plantar pinos, robles, castaños, nogales, alcornoques y otros árboles, esperar a que crezcan, talarlos y vender la madera "
+                                "aquí, en troncos o, pasando por la serrería, en tablones; o dejarlos en pie y recoger lo que dan."))]
 
     def opciones_campo(self, Opcion_):
         """En el móvil, en El campo: cómo está tu bosque. Se trabaja en la cooperativa."""
@@ -433,6 +458,7 @@ class Bosque(Subsistema):
                 if self.valor_tablones() > 0:
                     lista.append(Opcion(lambda: tr("Vender los tablones: {euros}").format(euros=euros(self.valor_tablones())), decir(self.vender_tablones),
                                         ayuda=tr("La cooperativa los compra al precio de hoy.")))
+            lista += p.sis.silvicultura.opciones_bosque()          # lo que dan los árboles sin talarlos (silvicultura.py)
             lista.append(Opcion(tr("Volver"), lambda: app.cerrar(m)))
             return lista
         m = Menu(app, tr("Tu parcela forestal"), ops)
@@ -443,7 +469,7 @@ class Bosque(Subsistema):
 def opciones(si_no, lista_p, D):
     return [lista_p("bosque", tr("El bosque y la madera"),
                     {"normal": tr("normal"), "sin_incendios": tr("sin incendios"), "no": tr("no")},
-                    tr("En la cooperativa del campo puedes comprar una parcela forestal, plantar pinos, robles, eucaliptos o chopos en otoño y en invierno, esperar "
+                    tr("En la cooperativa del campo puedes comprar una parcela forestal, plantar pinos, robles, castaños, nogales, alcornoques y otros árboles en otoño y en invierno, esperar "
                        "a que crezcan, talarlos y vender la madera en troncos o, pasando por la serrería, en tablones, que valen mucho más. El chopo crece deprisa y "
                        "el roble muy despacio, pero su madera es la más cara. Con normal, que es lo de serie, en verano puede haber un incendio que quema parte de "
                        "los árboles; desbrozar la parcela lo hace mucho menos probable. Con sin incendios, no los hay. Con no, no hay parcela forestal."))]

@@ -420,7 +420,8 @@
    "capacidad": "pesca",
    "contrato": "liquidacion",
    "sistemas": [
-    "pesca_mas"
+    "pesca_mas",
+    "litoral"
    ],
    "estado": "online",
    "version_cambio": "",
@@ -1131,7 +1132,8 @@
    "capacidad": "vida",
    "contrato": "liquidacion",
    "sistemas": [
-    "bosque"
+    "bosque",
+    "silvicultura"
    ],
    "estado": "online",
    "version_cambio": "",

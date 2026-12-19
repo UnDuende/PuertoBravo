@@ -36,7 +36,7 @@ def test_la_opcion_los_datos_y_el_nombre_antiguo_del_precio(robot):
         d = json.load(f)
     assert set(d["acuicultura"][0]) == set(AC.AJ._n) | set(AC.AJ._l) | {"id"}
     esp = {e["id"]: e for e in d["especies_acuicultura"]}
-    assert set(esp) == {"dorada", "lubina", "trucha"} and all("precio_allevin" not in e for e in esp.values())
+    assert set(esp) == {"dorada", "lubina", "trucha", "carpa", "anguila"} and all("precio_allevin" not in e for e in esp.values())
     assert esp["trucha"]["dias_engorde"] < esp["dorada"]["dias_engorde"] < esp["lubina"]["dias_engorde"]
     assert all(0.2 <= e["peso_racion"] <= 0.6 for e in esp.values())                # peces de ración, no de un kilo
     viejo = AC.especies({"especies_acuicultura": [{"id": "rodaballo", "nombre": "rodaballo", "precio_allevin": 420}]})
@@ -47,7 +47,7 @@ def test_la_opcion_los_datos_y_el_nombre_antiguo_del_precio(robot):
 
 
 def test_se_siembra_se_alimenta_y_se_cosecha_en_la_lonja_y_se_justifica(robot, monkeypatch):
-    p = partida(robot, dinero=10000, acuicultura="tranquila")
+    p = partida(robot, dinero=10000, acuicultura="tranquila", acuicultura_cuidados=False)
     l = _lonja(robot, p)
     _estanque(robot, p, l)
     dorada = p.sis.acuicultura.especie("dorada")
@@ -74,7 +74,7 @@ def test_se_siembra_se_alimenta_y_se_cosecha_en_la_lonja_y_se_justifica(robot, m
 
 
 def test_quien_echa_el_pienso_cobra_cada_dia_y_si_no_hay_dinero_se_va(robot):
-    p = partida(robot, dinero=1000, acuicultura="tranquila")
+    p = partida(robot, dinero=1000, acuicultura="tranquila", acuicultura_cuidados=False)
     ac = p.sis.acuicultura
     ac.comprar("trucha")
     assert "18 euros" not in ac.cuidador(True) and p.j.acuicultura.cuidador
@@ -87,7 +87,7 @@ def test_quien_echa_el_pienso_cobra_cada_dia_y_si_no_hay_dinero_se_va(robot):
 
 
 def test_el_descuido_enferma_al_lote_y_el_veterinario_lo_cura(robot):
-    p = partida(robot, dinero=5000)
+    p = partida(robot, dinero=5000, acuicultura_cuidados=False)
     ac = p.sis.acuicultura
     ac.comprar("lubina")
     st = p.j.acuicultura
@@ -107,7 +107,7 @@ def test_el_descuido_enferma_al_lote_y_el_veterinario_lo_cura(robot):
 
 def test_lo_cosechado_puede_llevarse_al_ahumadero_y_el_movil_dice_como_esta(robot):
     from juego import menus_campo
-    p = partida(robot, dinero=5000, acuicultura="tranquila")
+    p = partida(robot, dinero=5000, acuicultura="tranquila", acuicultura_cuidados=False)
     ac = p.sis.acuicultura
     ac.comprar("trucha")
     assert [texto(o) for o in menus_campo.opciones(p) if texto(o).startswith("Tu estanque")]
@@ -116,3 +116,66 @@ def test_lo_cosechado_puede_llevarse_al_ahumadero_y_el_movil_dice_como_esta(robo
     pieza = p.j.pescado[-1]
     assert pieza["estanque"] == "trucha" and pieza["valor"] > 0 and pieza["nombre"].endswith("kilos de trucha de tu estanque")
     assert pieza in p.sis.conservera.crudas()
+
+
+def test_cada_especie_se_siembra_en_su_epoca_y_carpa_y_anguila_tambien_se_crian(robot):
+    assert config.POR_DEFECTO["acuicultura_cuidados"] is True and "acuicultura_cuidados" in opciones_dep.FOTO
+    p = partida(robot, dinero=5000)
+    ac = p.sis.acuicultura
+    p.dia = 1                                                     # otoño: hay truchas, no doradas
+    dinero = p.j.dinero
+    assert ac.comprar("dorada") == "Ahora no hay alevines de dorada en los criaderos: se siembran en primavera y en verano."
+    assert p.j.dinero == dinero and not ac.activo()
+    assert ac.comprar("trucha").startswith("Echas al estanque 1000 alevines de trucha")
+    ac._vaciar(p.j.acuicultura)
+    p.dia = 8                                                     # invierno: angulas
+    assert ac.comprar("anguila").startswith("Echas al estanque 1000 alevines de anguila")
+    ac._vaciar(p.j.acuicultura)
+    p.dia = 15                                                    # primavera
+    assert ac.comprar("carpa").startswith("Echas al estanque 1000 alevines de carpa")
+    carpa, anguila, dorada = ac.especie("carpa"), ac.especie("anguila"), ac.especie("dorada")
+    ganancia = {sp["id"]: 920 * sp["peso_racion"] * sp["precio_kg"] - sp["precio_alevin"] - sp["pienso_dia"] * sp["dias_engorde"]
+                for sp in (carpa, anguila, dorada)}
+    for k in ("carpa", "anguila"):                                # ni regalo ni ruina: lo de un lote de dorada, más o menos
+        assert 0.5 * ganancia["dorada"] <= ganancia[k] <= 1.5 * ganancia["dorada"], ganancia
+    p.cfg["acuicultura_cuidados"] = False
+    ac._vaciar(p.j.acuicultura)
+    p.dia = 1
+    assert ac.comprar("dorada").startswith("Echas al estanque")
+
+
+def test_el_agua_se_ensucia_dana_a_los_peces_y_al_limpiarla_sale_lodo_que_abona_la_parcela(robot):
+    p = partida(robot, dinero=5000, acuicultura="tranquila")
+    ac, st = p.sis.acuicultura, p.j.acuicultura
+    p.dia = 1
+    ac.comprar("trucha")
+    for d in range(2, 2 + 22):                                    # unos tres puntos al día con el lote entero: en tres semanas, muy sucia
+        p.dia = d
+        st.alimentado = d
+        ac._al_dia(d, azar=random.Random(d))
+    assert st.suciedad >= AC.AJ("suciedad_max") and st.salud < 100
+    assert "muy sucia" in robot.dicho() and "muy sucia" in ac.estado_txt()
+    suciedad, dinero = st.suciedad, p.j.dinero
+    assert ac.limpiar() == "Limpias el estanque y renuevas el agua: 60 euros. Del fondo sacas {kg} kilos de lodo, que sirve de abono.".format(
+        kg=int(round(suciedad * AC.AJ("lodo_kg"))))
+    assert st.suciedad == 0 and p.j.dinero == dinero - 60 and st.lodo == int(round(suciedad * AC.AJ("lodo_kg")))
+    assert ac.limpiar() == "El agua del estanque está limpia: no hace falta renovarla."
+    assert not ac.puede_abonar()                                  # sin parcela de cultivo, el lodo espera
+    p.cfg["acuicultura_cuidados"] = False
+    for d in range(30, 40):
+        ac._al_dia(d, azar=random.Random(d))
+    assert st.suciedad == 0
+
+
+def test_el_lodo_del_estanque_abona_la_parcela_de_cultivo(robot, monkeypatch):
+    p = partida(robot, dinero=5000)
+    ac, st = p.sis.acuicultura, p.j.acuicultura
+    st.lodo = 300
+    monkeypatch.setattr(p, "parcela_tiene", lambda: True)
+    llamadas = []
+    monkeypatch.setattr(p.sis.sanidad_cultivos, "abonar", lambda kilos, origen="estiercol": llamadas.append((kilos, origen)) or 200)
+    assert ac.puede_abonar()
+    ac.abonar_lodo()
+    assert llamadas == [(300, "lodo")] and st.lodo == 100
+    from juego import sanidad_cultivos
+    assert sanidad_cultivos.ORIGEN["lodo"] == "lodo del fondo de tu estanque"

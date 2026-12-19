@@ -49,12 +49,18 @@ def test_los_datos_traen_las_especies_con_su_madera_y_el_editor_sus_formularios(
         d = json.load(f)
     assert set(d["bosque"][0]) == set(B.AJ._n) | set(B.AJ._l) | {"id"}
     esp = {e["id"]: e for e in d["especies_bosque"]}
-    assert set(esp) == {"pino", "roble", "eucalipto", "chopo"}
+    assert set(esp) == {"pino", "roble", "eucalipto", "chopo", "alcornoque", "nogal", "castano", "avellano"}
     assert esp["chopo"]["dias"] < esp["eucalipto"]["dias"] < esp["pino"]["dias"] < esp["roble"]["dias"]      # en el orden de la vida real
+    assert esp["avellano"]["dias"] < esp["pino"]["dias"] < esp["castano"]["dias"] <= esp["alcornoque"]["dias"] < esp["nogal"]["dias"]
+    assert esp["nogal"]["tablon_precio"] > esp["roble"]["tablon_precio"] > esp["castano"]["tablon_precio"] > esp["alcornoque"]["tablon_precio"]
+    assert esp["castano"]["madera"] == "castaño" and esp["alcornoque"]["madera"] == "alcornoque"      # el corcho es de la corteza, no de la madera
+    for e in esp.values():                                       # ninguna madera rinde mucho más por sitio y día que el pino
+        rinde = e["madera_kg"] * 0.35 * e["tablon_precio"] / e["plazas"] / e["dias"]
+        assert rinde <= 1.2 * esp["pino"]["madera_kg"] * 0.35 * esp["pino"]["tablon_precio"] / esp["pino"]["dias"], e
     assert esp["roble"]["tablon_precio"] > esp["pino"]["tablon_precio"] and esp["roble"]["plazas"] > 1
     for e in esp.values():
         assert e["uno"].startswith("un ") and not e["nombre"].startswith("el ") and e["tablon_precio"] > 5 * e["troncos_precio"]
-        assert 200 <= e["madera_kg"] <= 1500, e
+        assert 100 <= e["madera_kg"] <= 1500, e
     from editor import esquema
     assert {"ajuste_bosque", "especie_bosque"} <= set(esquema.ESQUEMAS)
     claves = {c["k"] for c in esquema.ESQUEMAS["especie_bosque"]["campos"]}

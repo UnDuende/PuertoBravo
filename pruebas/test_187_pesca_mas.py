@@ -54,6 +54,7 @@ def test_el_vivero_agranda_el_estanque_y_no_da_dinero_solo(robot):
     """El vivero no es una renta: agranda el estanque de engorde, con los alevines y el pienso en proporción."""
     p = robot.nueva_partida()
     pm, ac = p.sis.pesca_mas, p.sis.acuicultura
+    p.cfg["acuicultura_cuidados"] = False                         # sin épocas de siembra: cualquier especie, cualquier día
     sp = ac.especies()[0]
     p.j.dinero = 100000
     pm.comprar_vivero()
