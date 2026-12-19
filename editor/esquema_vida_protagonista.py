@@ -31,6 +31,14 @@ _NUMEROS = {
     "vello_natural_dias": (tr("Días sin depilar hasta que el vello se ve sin arreglar"), _G_ASPECTO,
                            tr("Como la barba: en quien tiene el vello en la lista de géneros con vello que se nota (de serie, las protagonistas)."), 1, 365),
     "cuidado_dura": (tr("Días que dura un cuidado de estética que no dice los suyos"), _G_ASPECTO, tr("Luego pide un repaso, y al doble ya no se nota."), 0.5, 365),
+    "peinado_precio": (tr("Precio de lavar y peinar en una peluquería"), _G_ASPECTO, tr("Lo multiplica el factor de precio del estudio."), 0, 100000),
+    "repaso_precio": (tr("Precio de un repaso al corte de siempre"), _G_ASPECTO, tr("Lo multiplica el factor de precio del estudio."), 0, 100000),
+    "peinado_horas": (tr("Horas que se tarda en lavar y peinar o en un repaso"), _G_ASPECTO, "", 0, 12),
+    "peinado_salon_horas": (tr("Horas que aguanta un peinado de peluquería"), _G_ASPECTO, tr("Mientras dura, dormir no te revuelve el pelo, una vez."), 1, 240),
+    "peinarse_minutos": (tr("Minutos que se tarda en peinarse"), _G_ASPECTO, "", 0, 60),
+    "despeina_dormir_horas": (tr("Horas de sueño desde las que te levantas con el pelo revuelto"), _G_ASPECTO, "", 0.5, 24),
+    "despeina_lluvia_min": (tr("Minutos andando bajo la lluvia hasta que el pelo se revuelve"), _G_ASPECTO, tr("Con la opción del pelo revuelto en realista."), 1, 600),
+    "despeinado_comentario_pct": (tr("Por ciento de que alguien te diga que vas despeinado al saludarle"), _G_ASPECTO, "", 0, 100),
     "comentario_pct": (tr("Probabilidad de que lo comente alguien al saludarte, por ciento"), _G_ASPECTO, "", 0, 100),
     "comentario_calle_cada": (tr("Segundos reales entre comentarios al pasar por la calle, como poco"), _G_ASPECTO, "", 10, 100000),
     "comentario_calle_pct": (tr("Probabilidad de un comentario al pasar, por ciento"), _G_ASPECTO, "", 0, 100),
@@ -132,6 +140,11 @@ _FRASES = {
     "frases_pelo_crece": (tr("Te ha crecido el pelo"), ""), "frases_barba_crece": (tr("La barba está descuidada"), ""), "frases_afeitarte": (tr("Te afeitas en casa"), ""),
     "frases_vello_crece": (tr("El vello ha vuelto y se nota"), ""), "frases_unas_crecen": (tr("Las uñas se han estropeado"), ""),
     "frases_cuidado_casa": (tr("Te haces algo de estética en casa"), "{que}"),
+    "frases_peinarte": (tr("Te peinas con el pelo revuelto"), ""), "frases_peinarte_ya": (tr("Te peinas, aunque ya ibas bien"), ""),
+    "frases_despeina_dormir": (tr("Te levantas con el pelo revuelto, la primera vez"), ""), "frases_despeina_lluvia": (tr("La lluvia te revuelve el pelo"), ""),
+    "frases_despeina_casco": (tr("El casco te aplasta el pelo"), ""), "frases_despeina_mar": (tr("El mar te revuelve el pelo"), ""),
+    "frases_peinado_salon": (tr("Te peinan en la peluquería"), ""), "frases_calle_despeinado": (tr("La gente, de tu pelo revuelto"), "{n}"),
+    "tipos_espejo": (tr("Tipos de lugar donde te puedes peinar"), tr("Uno por línea: hotel, gimnasio... En casa, siempre, en el baño y al vestirte.")),
     "frases_peso_sube": (tr("Has cogido peso"), ""), "frases_peso_baja": (tr("Has perdido peso"), ""), "frases_forma_sube": (tr("Estás en mejor forma"), ""),
     "frases_forma_baja": (tr("Pierdes forma"), ""), "frases_ropa_aprieta": (tr("La ropa aprieta"), ""), "frases_ropa_holgada": (tr("La ropa queda holgada"), ""),
     "frases_tele_encender": (tr("Enciendes la tele"), ""), "frases_noticias_entrada": (tr("Empieza el informativo"), ""), "frases_noticias_cierre": (tr("Acaba el informativo"), ""),
@@ -163,7 +176,7 @@ def _campos():
                         defecto=int(serie) if float(serie).is_integer() else serie))
     for k in aj._l:
         e, huecos = _FRASES[k]
-        ayuda = huecos if k in ("barba_generos", "vello_generos", "descuidos", "estilos_imagen", "estilos_entrevista", "casas_iniciales") else \
+        ayuda = huecos if k in ("barba_generos", "vello_generos", "descuidos", "estilos_imagen", "estilos_entrevista", "casas_iniciales", "tipos_espejo") else \
             (tr("Una por línea; se dice una al azar. ") + (tr("Huecos: ") + huecos + "." if huecos else "")).strip()
         campos.append(c(k, e, "textos", ayuda, grupo=tr("Frases y listas")))
     return campos

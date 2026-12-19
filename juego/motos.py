@@ -126,6 +126,7 @@ class Motos:
             return antes + txt
         if self.mt_tiene_casco():
             self.mt_casco_puesto = True
+            self.sis.peinado.al_subir_con_casco()               # al bajar, el pelo aplastado (peinado.py)
             self.son("casco_moto", vol=0.7)
             return antes + _frase("frases_ponerse_casco") + " " + txt
         if self.cfg["caidas_moto"] != "sin" and not getattr(self, "mt_avisado_casco", False):

@@ -163,6 +163,7 @@ class Necesidades:
         return False
 
     def bano_en_el_mar(self):
+        self.sis.peinado.al_mojarse()                            # el pelo revuelto y con sal (peinado.py)
         if self.vida_realista() and self.j.suciedad > AJ("mar_limpia"):
             self.j.suciedad = AJ("mar_limpia")
 

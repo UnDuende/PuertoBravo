@@ -627,6 +627,8 @@ POR_DEFECTO = {
     "gustos_cumples": True,        # los gustos de cada persona, los cumpleaños y la chispa o el frenazo al hablar (vida_sigue.py)
     "ropa_olor": "suave",          # la ropa que se mancha y se gasta, y el olor en el sigilo: no, suave o realista (vida_sigue.py)
     "ropa_sangre": "explica",      # la sangre de la ropa ante la policía: explica (la tuya, de servicio o en defensa no cuenta) | siempre | nunca (foro)
+    "ropa_arreglos": True,         # zurcir en casa y los arreglos de costura de la ropa gastada (ropa_usada.py)
+    "peinarse": "suave",           # el pelo revuelto al dormir (suave) y también con la lluvia, el casco o el mar (realista), o no (peinado.py)
     "envejecer": "despacio",       # cumplir años: no, despacio o normal (vida_sigue.py)
     "muerte_permanente": False,    # al morir, se lee el testamento y sigue tu heredero; si no hay, acaba la partida (vida_sigue.py)
     "muerte_permanente_relevo": "preguntar",   # con la muerte permanente, al morir: preguntar (quién sigue de los que pueden, partida nueva o fin) o seguir directamente con el heredero de serie (vida_sigue.py)
@@ -924,6 +926,7 @@ OPCIONES = {
     "estres": ["suave", "fuerte", "no"],
     "ropa_olor": ["suave", "realista", "no"],
     "ropa_sangre": ["explica", "siempre", "nunca"],
+    "peinarse": ["suave", "realista", "no"],
     "envejecer": ["despacio", "normal", "no"],
     "muerte_permanente_relevo": ["preguntar", "heredero"],
     "testigos": ["momento", "corren", "no"],

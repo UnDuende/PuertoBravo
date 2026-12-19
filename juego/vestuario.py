@@ -189,6 +189,8 @@ def menu_tienda(p, l, Menu, Opcion, menu_lugar):
         def f():
             nombre = cosa["nombre"]
             tuya = (nombre.lower() in v["prendas"]) if tipo == "prenda" else (nombre.lower() in v["calzado"]) if tipo == "calzado" else (nombre in v["complementos"])
+            if tuya and tipo == "prenda" and p.sis.ropa_usada.para_renovar(nombre):
+                return p.sis.ropa_usada.menu_renovar(cosa, refrescar)      # gastada: ponértela así o comprarla nueva (ropa_usada.py)
             if not tuya:
                 if not p.pagar(int(cosa.get("precio", 0))):
                     return
@@ -207,6 +209,8 @@ def menu_tienda(p, l, Menu, Opcion, menu_lugar):
         tuya = (nombre.lower() in v["prendas"]) if tipo == "prenda" else (nombre.lower() in v["calzado"]) if tipo == "calzado" else (nombre in v["complementos"])
         puesto = (j.ropa == nombre.lower()) if tipo == "prenda" else (j.calzado == nombre.lower()) if tipo == "calzado" else (j.accesorios.get(cosa.get("clase", "otros")) == nombre)
         estado = tr(". Lo llevas puesto") if puesto else tr(". Ya es tuyo: te lo pones gratis") if tuya else ""
+        if tuya and tipo == "prenda" and p.sis.ropa_usada.para_renovar(nombre):
+            estado += tr(", pero la tuya va {e}: aquí la puedes comprar nueva").format(e=p.sis.ropa_usada.estado_txt(nombre))
         return tr('{nombre}: {get} euros').format(nombre=(nombre), get=(cosa.get('precio', 0))) + (f", {ESTILOS.get(cosa.get('estilo'), '')}" if cosa.get("estilo") in ESTILOS else "") + estado
 
     def ayuda(cosa, tipo):
@@ -296,6 +300,8 @@ def menu_vestirte(p, l=None):
             lista.append(Opcion(f"{tr('Quitarte') if puesto else tr('Ponerte')} {n.lower()}", quitar(co.get("clase", "otros")) if puesto else ponerte("complemento", co),
                                 ayuda=tr("Te lo quitas y lo guardas; sigue siendo tuyo.") if puesto else tr("Es tuyo: te lo pones gratis. Se lleva uno de cada clase: si ya llevabas otro de la misma, lo cambia.")))
         lista += p.sis.joyas.opcion_menu(Opcion)                # ponerte y quitarte las joyas del joyero (joyas_puestas.py, 1.8.5)
+        if l is None or getattr(l, "tipo", "") != "ropa":       # en casa: peinarte, y arreglar o deshacerte de tu ropa (peinado.py, ropa_usada.py)
+            lista += p.sis.peinado.opcion_peinarse(Opcion, lambda: m.refrescar(False)) + p.sis.ropa_usada.opcion_casa()
         lista.append(Opcion(tr("Volver"), lambda: app.cerrar(m)))
         return lista
     m = Menu(app, tr("Tu ropa"), ops, intro=tr("Te vistes con lo que ya tienes, sin pagar. Lo que compras en las tiendas de ropa queda aquí"))
