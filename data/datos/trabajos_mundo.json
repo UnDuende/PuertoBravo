@@ -583,6 +583,76 @@
       "precio_kg": 2.6,
       "semilla": 35,
       "suelo": -4
+    },
+    {
+      "id": "cebada",
+      "nombre": "cebada",
+      "siembra": [
+        "otoño"
+      ],
+      "crece": [
+        "otoño",
+        "invierno",
+        "primavera",
+        "verano"
+      ],
+      "dias": 14,
+      "kg": 480,
+      "precio_kg": 0.42,
+      "semilla": 28,
+      "suelo": -7
+    },
+    {
+      "id": "maiz",
+      "nombre": "maíz",
+      "siembra": [
+        "primavera"
+      ],
+      "crece": [
+        "primavera",
+        "verano",
+        "otoño"
+      ],
+      "dias": 11,
+      "kg": 420,
+      "precio_kg": 0.5,
+      "semilla": 32,
+      "suelo": -10
+    },
+    {
+      "id": "patata",
+      "nombre": "patatas",
+      "siembra": [
+        "primavera"
+      ],
+      "crece": [
+        "primavera",
+        "verano",
+        "otoño"
+      ],
+      "dias": 9,
+      "kg": 300,
+      "precio_kg": 0.55,
+      "semilla": 45,
+      "suelo": -5
+    },
+    {
+      "id": "cebolla",
+      "nombre": "cebollas",
+      "siembra": [
+        "invierno",
+        "primavera"
+      ],
+      "crece": [
+        "invierno",
+        "primavera",
+        "verano"
+      ],
+      "dias": 8,
+      "kg": 180,
+      "precio_kg": 0.7,
+      "semilla": 30,
+      "suelo": -4
     }
   ],
   "lineas_ferry": [
@@ -1019,6 +1089,56 @@
       "precio_kg": 4.0,
       "semilla": 10,
       "grupo": "fruta"
+    },
+    {
+      "id": "berenjenas",
+      "nombre": "berenjenas",
+      "siembra": [
+        "primavera"
+      ],
+      "crece": [
+        "primavera",
+        "verano",
+        "otoño"
+      ],
+      "dias": 7,
+      "kg": 35,
+      "precio_kg": 1.6,
+      "semilla": 7
+    },
+    {
+      "id": "guisantes",
+      "nombre": "guisantes",
+      "siembra": [
+        "otoño",
+        "invierno"
+      ],
+      "crece": [
+        "otoño",
+        "invierno",
+        "primavera"
+      ],
+      "dias": 8,
+      "kg": 12,
+      "precio_kg": 3.2,
+      "semilla": 6
+    },
+    {
+      "id": "brocoli",
+      "nombre": "brócoli",
+      "siembra": [
+        "verano",
+        "otoño"
+      ],
+      "crece": [
+        "verano",
+        "otoño",
+        "invierno"
+      ],
+      "dias": 6,
+      "kg": 18,
+      "precio_kg": 2.2,
+      "semilla": 6
     }
   ],
   "frutales": [
@@ -1120,6 +1240,64 @@
         "verano"
       ],
       "precio_kg": 2.5
+    },
+    {
+      "id": "peral",
+      "nombre": "peras",
+      "dias": 28,
+      "kg": 35,
+      "precio_kg": 0.9,
+      "arboles": "perales",
+      "fruto": "peras",
+      "grupo": "fruta",
+      "precio": 28,
+      "cosecha": [
+        "verano",
+        "otoño"
+      ]
+    },
+    {
+      "id": "ciruelo",
+      "nombre": "ciruelas",
+      "dias": 28,
+      "kg": 25,
+      "precio_kg": 1.1,
+      "arboles": "ciruelos",
+      "fruto": "ciruelas",
+      "grupo": "fruta",
+      "precio": 24,
+      "cosecha": [
+        "verano"
+      ]
+    },
+    {
+      "id": "limonero",
+      "nombre": "limones",
+      "dias": 28,
+      "kg": 30,
+      "precio_kg": 1.3,
+      "arboles": "limoneros",
+      "fruto": "limones",
+      "grupo": "fruta",
+      "precio": 26,
+      "cosecha": [
+        "invierno",
+        "primavera"
+      ]
+    },
+    {
+      "id": "naranjo",
+      "nombre": "naranjas",
+      "dias": 28,
+      "kg": 45,
+      "precio_kg": 0.8,
+      "arboles": "naranjos",
+      "fruto": "naranjas",
+      "grupo": "fruta",
+      "precio": 30,
+      "cosecha": [
+        "invierno"
+      ]
     }
   ],
   "recetas_obrador": [
@@ -1244,6 +1422,142 @@
       "precio_mayor": 2,
       "nivel": 1,
       "comprar": 0.5
+    },
+    {
+      "id": "pan",
+      "nombre": "Pan",
+      "crudo": "harina",
+      "crudo_nombre": "harina",
+      "kg": 2,
+      "sale": 8,
+      "una": "una barra de pan",
+      "unidades": "barras de pan",
+      "coste": 1,
+      "horas": 2,
+      "dias": 0,
+      "precio": 2,
+      "precio_mayor": 1,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "pasta",
+      "nombre": "Pasta",
+      "crudo": "harina",
+      "crudo_nombre": "harina",
+      "kg": 2,
+      "sale": 4,
+      "una": "un paquete de pasta",
+      "unidades": "paquetes de pasta",
+      "coste": 1,
+      "horas": 2,
+      "dias": 0,
+      "precio": 3,
+      "precio_mayor": 2,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "cerveza",
+      "nombre": "Cerveza",
+      "crudo": "cebada",
+      "crudo_nombre": "cebada",
+      "kg": 8,
+      "sale": 12,
+      "una": "una botella de cerveza",
+      "unidades": "botellas de cerveza",
+      "coste": 6,
+      "horas": 3,
+      "dias": 3,
+      "precio": 3,
+      "precio_mayor": 2,
+      "nivel": 2,
+      "comprar": 0
+    },
+    {
+      "id": "zumo_manzana",
+      "nombre": "Zumo de manzana",
+      "crudo": "manzanas",
+      "crudo_nombre": "manzanas",
+      "kg": 8,
+      "sale": 10,
+      "una": "una botella de zumo de manzana",
+      "unidades": "botellas de zumo de manzana",
+      "coste": 3,
+      "horas": 2,
+      "dias": 0,
+      "precio": 3,
+      "precio_mayor": 2,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "sidra",
+      "nombre": "Sidra",
+      "crudo": "manzanas",
+      "crudo_nombre": "manzanas",
+      "kg": 12,
+      "sale": 9,
+      "una": "una botella de sidra",
+      "unidades": "botellas de sidra",
+      "coste": 8,
+      "horas": 3,
+      "dias": 4,
+      "precio": 5,
+      "precio_mayor": 3,
+      "nivel": 2,
+      "comprar": 0
+    },
+    {
+      "id": "conserva_pimientos",
+      "nombre": "Pimientos asados en conserva",
+      "crudo": "pimientos",
+      "crudo_nombre": "pimientos",
+      "kg": 6,
+      "sale": 8,
+      "una": "un tarro de pimientos asados",
+      "unidades": "tarros de pimientos asados",
+      "coste": 4,
+      "horas": 3,
+      "dias": 0,
+      "precio": 4,
+      "precio_mayor": 2,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "mermelada_ciruela",
+      "nombre": "Mermelada de ciruela",
+      "crudo": "ciruelas",
+      "crudo_nombre": "ciruelas",
+      "kg": 4,
+      "sale": 10,
+      "una": "un tarro de mermelada de ciruela",
+      "unidades": "tarros de mermelada de ciruela",
+      "coste": 6,
+      "horas": 3,
+      "dias": 0,
+      "precio": 4,
+      "precio_mayor": 2,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "queso_cabra",
+      "nombre": "Queso de cabra curado",
+      "crudo": "leche_cabra",
+      "crudo_nombre": "leche de cabra",
+      "kg": 8,
+      "sale": 4,
+      "una": "una pieza de queso de cabra",
+      "unidades": "piezas de queso de cabra",
+      "coste": 6,
+      "horas": 3,
+      "dias": 3,
+      "precio": 8,
+      "precio_mayor": 5,
+      "nivel": 2,
+      "comprar": 0
     }
   ]
 }

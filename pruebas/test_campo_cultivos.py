@@ -538,7 +538,7 @@ def test_los_datos_y_el_editor_lo_tienen_todo():
     assert all("suelo" in c for c in d["cultivos"]) and "suelo" in {c["k"] for c in esquema.ESQUEMAS["cultivo"]["campos"]}
     crudos = {r["crudo"] for r in d["recetas_obrador"]}
     hay = {c["id"] for c in d["cultivos"]} | {f["fruto"] for f in d["frutales"]} | {h["id"] for h in d["hortalizas"]} | \
-        {x.get("grupo") for x in d["frutales"] + d["hortalizas"]} | {"leche"}
+        {x.get("grupo") for x in d["frutales"] + d["hortalizas"]} | {"leche", "leche_cabra"} | {r["id"] for r in d["recetas_obrador"]}
     assert crudos <= hay, crudos - hay
 
 
@@ -555,3 +555,43 @@ def test_las_cuentas_son_verosimiles():
     assert 8 <= queso["kg"] / queso["sale"] <= 12                   # unos diez litros de leche por kilo de queso
     ayuda = d["sanidad_cultivos"][0]["ayuda_euros"]
     assert ayuda < d["campos"][0]["parcela_precio"]
+
+def test_el_pan_y_la_cerveza_encadenan_lo_elaborado_en_el_obrador(robot):
+    """Harina -> pan: lo que ya salió del obrador vuelve a entrar como crudo; la cebada nueva hace cerveza fermentada."""
+    p = _partida(robot)
+    _granja(p)
+    ai = p.sis.agroindustria
+    ai.montar()
+    p.sis.agronomia.silo()["trigo"] = {"normal": 40}
+    ai.elaborar(agroindustria.receta("harina"))
+    antes = p.j.agroindustria.producto["harina"]
+    assert antes >= 2
+    pan = agroindustria.receta("pan")
+    ai.elaborar(pan)
+    assert p.j.agroindustria.producto["pan"] == pan["sale"]
+    assert p.j.agroindustria.producto["harina"] == antes - pan["kg"]
+    p.sis.agronomia.silo()["cebada"] = {"normal": 20}
+    ai.montar()                                                       # nivel 2: la cerveza fermenta
+    cerveza = agroindustria.receta("cerveza")
+    ai.elaborar(cerveza)
+    assert p.j.agroindustria.proceso and "cerveza" not in p.j.agroindustria.producto
+    for _ in range(cerveza["dias"]):
+        p.dia += 1
+        ai._al_dia(p.dia)
+    assert p.j.agroindustria.producto["cerveza"] == ai.salen(cerveza)
+
+
+def test_los_cultivos_nuevos_tienen_su_ficha_y_su_receta_enlazada():
+    for ident in ("cebada", "maiz", "patata", "cebolla"):
+        c = _cultivo(ident)
+        assert c["dias"] >= 8 and c["kg"] > 0 and c["semilla"] > 0 and c["precio_kg"] > 0
+    d = M.cargar_datos(con_mods=False, traducir=False)
+    for ident in ("berenjenas", "guisantes", "brocoli"):
+        h = next(x for x in d["hortalizas"] if x["id"] == ident)
+        assert h["dias"] >= 6 and h["kg"] > 0 and h["precio_kg"] > 0
+    for ident in ("peral", "ciruelo", "limonero", "naranjo"):
+        f = next(x for x in d["frutales"] if x["id"] == ident)
+        assert f["dias"] >= 21 and len(f["cosecha"]) <= 2 and f["fruto"]
+    for ident in ("pan", "pasta", "cerveza", "zumo_manzana", "sidra", "conserva_pimientos", "mermelada_ciruela", "queso_cabra"):
+        r = agroindustria.receta(ident)
+        assert r and r["kg"] > 0 and r["sale"] > 0 and r["precio"] > 0 and r["crudo"]
