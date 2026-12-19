@@ -61,15 +61,15 @@
       "campo_ramas_max": 4,
       "campo_kg_rama": 7,
       "campo_cubo_kg": 14,
-      "campo_euros_kg": 1.2,
+      "campo_euros_kg": 0.5,
       "campo_sacos": 8,
       "campo_pasos_remolque": 3,
       "campo_euros_saco": 9,
       "campo_cansancio_saco": 7,
       "campo_espalda": 85,
       "campo_dano_espalda": 5,
-      "parcela_precio": 90,
-      "parcela_dias": 7,
+      "parcela_precio": 100,
+      "parcela_dias": 14,
       "parcela_agua_dia": 25,
       "parcela_agua_verano": 40,
       "parcela_hierba_dia": 12,
@@ -395,7 +395,7 @@
       "jefe": "El tío Anselmo",
       "mision_confianza": "v01",
       "empleo": "campo",
-      "parcela_precio": 90
+      "parcela_precio": 100
     }
   ],
   "faenas_campo": [
@@ -440,8 +440,8 @@
       "lluvia": false,
       "confianza": true,
       "arboles": 4,
-      "euros_kg": 1.3,
-      "jornal": 50,
+      "euros_kg": 0.5,
+      "jornal": 115,
       "sonido": "varear",
       "accion": "varear la rama",
       "planta": "el olivo",
@@ -458,8 +458,9 @@
       "lluvia": true,
       "confianza": true,
       "arboles": 5,
-      "euros_kg": 1.1,
-      "jornal": 50,
+      "kg_rama": 2.5,
+      "euros_kg": 0.45,
+      "jornal": 145,
       "sonido": "tijera_vendimia",
       "accion": "cortar el racimo",
       "planta": "la cepa",
@@ -491,7 +492,7 @@
         "primavera",
         "verano"
       ],
-      "dias": 6,
+      "dias": 7,
       "kg": 120,
       "precio_kg": 1.4,
       "semilla": 35,
@@ -501,8 +502,7 @@
       "id": "melon",
       "nombre": "melones",
       "siembra": [
-        "primavera",
-        "verano"
+        "primavera"
       ],
       "crece": [
         "primavera",
@@ -522,7 +522,8 @@
       ],
       "crece": [
         "primavera",
-        "verano"
+        "verano",
+        "otoño"
       ],
       "dias": 8,
       "kg": 180,
@@ -539,10 +540,11 @@
       "crece": [
         "otoño",
         "invierno",
-        "primavera"
+        "primavera",
+        "verano"
       ],
-      "dias": 10,
-      "kg": 320,
+      "dias": 16,
+      "kg": 550,
       "precio_kg": 0.45,
       "semilla": 30,
       "suelo": -8
@@ -559,7 +561,7 @@
         "invierno",
         "primavera"
       ],
-      "dias": 7,
+      "dias": 9,
       "kg": 90,
       "precio_kg": 1.8,
       "semilla": 25,
@@ -573,9 +575,10 @@
       ],
       "crece": [
         "invierno",
-        "primavera"
+        "primavera",
+        "verano"
       ],
-      "dias": 8,
+      "dias": 10,
       "kg": 70,
       "precio_kg": 2.6,
       "semilla": 35,

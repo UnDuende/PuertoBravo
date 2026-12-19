@@ -115,6 +115,9 @@ ESQUEMAS["tarea_cementerio"] = {"titulo": tr("Tarea del cementerio"), "resumen":
 ESQUEMAS["madera_ataud"] = {"titulo": tr("Madera del taller"), "resumen": lambda d: d.get("nombre", d.get("id", "?")), "campos": [
     c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre"), req=True), c("desc", tr("Cómo es"), ayuda=tr("Lo dice la estantería: clara y blanda.")),
     c("coste", tr("Lo que cuesta, trabajando por tu cuenta"), "entero", minimo=0, maximo=1000000, defecto=60),
+    c("kg", tr("Kilos de tablones de cada pieza"), "decimal",
+      tr("Si el identificador es el de un árbol de tu parcela forestal (pino, roble) y tienes esos kilos de tablones, por tu cuenta los usas en "
+         "lugar de pagar la madera. Un ataúd de pino lleva unos 35 kilos."), minimo=0, maximo=1000),
     c("calidad", tr("Lo que vale una pieza de esta madera"), "entero", _PCT, minimo=1, maximo=500, defecto=100),
     c("sonido", tr("Sonido al tocarla"), "texto", tr("Uno de los sonidos del juego."))]}
 ESQUEMAS["paso_carpinteria"] = {"titulo": tr("Paso del taller"), "resumen": lambda d: d.get("nombre", d.get("id", "?")), "campos": [

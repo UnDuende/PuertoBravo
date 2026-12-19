@@ -274,16 +274,6 @@ class Familia:
     def fam_ritmo(self):
         return {"rapido": AJ("ritmo_rapido"), "lento": AJ("ritmo_lento")}.get(self.cfg["familia_ritmo"], 1.0)
 
-    def fam_anios_por_dia(self):
-        """Los años que cumple de media en un día un hijo menor de edad, con el ritmo de la familia: los de la infancia
-        entera (hasta la edad de la última etapa) entre los días que duran sus etapas."""
-        dias = sum(self._fam_duracion(e) for e in ETAPAS[:-1]) * max(0.01, self.fam_ritmo())
-        return ETAPAS[-1]["edad_desde"] / dias if dias > 0 else 0.0
-
-    def fam_crecen(self):
-        """¿Hay algún hijo menor de edad creciendo? Con la familia en pausa (Tener hijos en no) nadie crece."""
-        return activo(self) and any(not self.fam_es_adulto(h) for h in self.fam_hijos())
-
     def fam_cuidados(self):
         return {"poco": AJ("cuidados_poco"), "mucho": AJ("cuidados_mucho"), "nada": 0.0}.get(self.cfg["familia_cuidados"], 1.0)
 
@@ -592,6 +582,17 @@ class Familia:
                 return e["edad_desde"] + min(e["edad_hasta"] - e["edad_desde"], int(d / dur * (e["edad_hasta"] - e["edad_desde"] + 1)))
             d -= dur
         return ETAPAS[-1]["edad_desde"]
+
+    def fam_anios_exactos(self, h, dias=None):
+        """Los años de un hijo con decimales: los de su etapa repartidos por igual entre sus días, hasta la mayoría de edad.
+        Con `dias` (de ritmo normal), los que tendría con lo crecido en esos días."""
+        d = self.fam_edad_dias(h) if dias is None else max(0.0, float(dias))
+        for e in ETAPAS[:-1]:
+            dur = self._fam_duracion(e)
+            if d < dur:
+                return e["edad_desde"] + d / dur * (e["edad_hasta"] - e["edad_desde"] + 1)
+            d -= dur
+        return float(ETAPAS[-1]["edad_desde"])
 
     def fam_dias_para(self, anios):
         """Los días de ritmo normal que lleva vivos quien tiene esa edad."""

@@ -11,7 +11,8 @@ Como las reparaciones del taller mecánico (menus_taller.py), con su misma estan
 4. Al acabar, pasa el tiempo que has tardado y cobras según cómo ha salido y si has llegado al plazo.
 
 Con unos cuantos ataúdes bien hechos puedes montar tu propio taller: trabajas por tu cuenta, pagas la madera y vendes a
-las funerarias de la comarca, haces muebles (mesas, sillas, armarios) o, si la funeraria es tuya, llenas su almacén.
+las funerarias de la comarca, haces muebles (mesas, sillas, armarios) o, si la funeraria es tuya, llenas su almacén. Si
+tienes tablones de esa madera de tu parcela forestal (bosque.py), se usan en lugar de pagarla.
 
 Las maderas, los pasos con su herramienta y su sonido, y las piezas (ataúdes y muebles) están en evolucion.json
 (maderas_ataud, pasos_carpinteria, piezas_carpinteria), con los números y las frases en la sección carpinteria; todo en
@@ -35,7 +36,7 @@ AJ = Ajustes("carpinteria", {
 }, {
     "frases_entrar": [tr("Huele a serrín y a barniz. Sobre los caballetes, tablas a medio cortar; en la pared, la estantería de las herramientas.")],
     "frases_encargo": [tr("Encargo de la funeraria: {pieza}. Lo necesitan en {horas} horas. Primero, la madera: elígela en el montón.")],
-    "frases_por_tu_cuenta": [tr("Por tu cuenta: {pieza}. Primero, la madera: elígela en el montón. La pagas tú.")],
+    "frases_por_tu_cuenta": [tr("Por tu cuenta: {pieza}. Primero, la madera: elígela en el montón. La pagas tú, o la pones con tus tablones si tienes.")],
     "frases_madera": [tr("Coges unas tablas de {madera}. Ahora, la herramienta del primer paso en la estantería.")],
     "frases_madera_mal": [tr("Coges unas tablas de {madera}, pero el encargo pedía otra madera. Lo notarán.")],
     "frases_sin_herramienta": [tr("Con las manos no se puede: coge antes la herramienta de la estantería.")],
@@ -187,7 +188,7 @@ class Carpinteria(Subsistema):
                               ayuda=tr("Cada encargo con su plazo y su paga. Lo que te pagan depende de cómo te salga y de si llegas a tiempo.")))
             if self.propio():
                 out.append(Opcion(tr("Por tu cuenta: hacer una pieza"), lambda: self.menu_por_tu_cuenta(l), callado=True,
-                                  ayuda=tr("Un ataúd para vender a las funerarias de la comarca, o para el almacén de tu funeraria, o un mueble. La madera la pagas tú.")))
+                                  ayuda=tr("Un ataúd para vender a las funerarias de la comarca, o para el almacén de tu funeraria, o un mueble. La madera la pagas tú, o la pones con tus tablones de la parcela forestal.")))
             elif st["buenos"] >= AJ.entero("taller_buenos"):
                 out.append(Opcion(tr("Montar tu propio taller: {euros}").format(euros=euros(AJ.entero("taller_precio"))), lambda: self.montar_taller(), callado=True,
                                   ayuda=tr("Alquilas el taller de atrás para trabajar por tu cuenta: ataúdes para la comarca o para tu funeraria, y muebles.")))
@@ -280,9 +281,22 @@ class Carpinteria(Subsistema):
         p = self.p
         app = p.app
         o = self.obra
-        cosas = [(x["id"], tr("{madera}: {desc}").format(madera=x["nombre"], desc=x.get("desc", "")).rstrip(": ") +
-                  (tr(", {euros}").format(euros=euros(int(_n(x, "coste")))) if o.para != "funeraria" else ""), x.get("sonido") or "") for x in maderas()]
+        cosas = [(x["id"], tr("{madera}: {desc}").format(madera=x["nombre"], desc=x.get("desc", "")).rstrip(": ") + self._precio_madera(x), x.get("sonido") or "")
+                 for x in maderas()]
         app.abrir(Estante(app, tr("El montón de la madera"), cosas, self.coger_madera, intro=tr("Flechas arriba y abajo: suena cada madera. Intro la coge")))
+
+    def _tablones(self, x):
+        """Los kilos de tus tablones (bosque.py) que lleva una pieza de esta madera por tu cuenta, si te llegan; si no, cero."""
+        kg = _n(x, "kg")
+        return kg if self.obra is not None and self.obra.para != "funeraria" and kg > 0 and self.p.sis.bosque.tablones_de(x["id"]) >= kg else 0.0
+
+    def _precio_madera(self, x):
+        if self.obra is None or self.obra.para == "funeraria":
+            return ""
+        kg = self._tablones(x)
+        if kg:
+            return tr(", con {kg} kilos de tus tablones").format(kg=int(round(kg)))
+        return tr(", {euros}").format(euros=euros(int(_n(x, "coste"))))
 
     def coger_madera(self, mid):
         p = self.p
@@ -290,16 +304,20 @@ class Carpinteria(Subsistema):
         x = madera(mid)
         if o is None or x is None:
             return
-        if o.para != "funeraria" and _n(x, "coste") and not p.pagar(int(_n(x, "coste"))):
+        kg, antes = self._tablones(x), ""
+        if kg:
+            p.sis.bosque.usar_tablones(x["id"], kg)
+            antes = tr("Usas {kg} kilos de tus tablones de {madera}: esta vez la madera no la pagas.").format(kg=int(round(kg)), madera=x["nombre"].lower()) + " "
+        elif o.para != "funeraria" and _n(x, "coste") and not p.pagar(int(_n(x, "coste"))):
             return
         o.madera = x
         if x.get("sonido"):
             p.son(x["sonido"], cat="interfaz", vol=0.6)
         if mid not in (o.pieza.get("maderas") or [mid]):
             o.nota -= AJ("nota_madera")
-            p.app.decir(AJ.frase("frases_madera_mal", madera=x["nombre"].lower()), True)
+            p.app.decir(antes + AJ.frase("frases_madera_mal", madera=x["nombre"].lower()), True)
         else:
-            p.app.decir(AJ.frase("frases_madera", madera=x["nombre"].lower()), True)
+            p.app.decir(antes + AJ.frase("frases_madera", madera=x["nombre"].lower()), True)
         self.menu_obra()
 
     def estado_txt(self):

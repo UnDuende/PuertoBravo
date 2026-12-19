@@ -24,7 +24,7 @@ _NUM = {
     "desbroce_dias": (tr("Días que dura el desbroce"), tr("El año del juego son cuatro estaciones."), 1, 1000),
     "desbroce_factor": (tr("Lo que queda de la probabilidad de incendio con la parcela desbrozada"), tr("0,3 deja la probabilidad en menos de un tercio."), 0, 1),
     "aserrado_kg": (tr("Lo que cobra la serrería por cada kilo de troncos"), tr("En euros."), 0, 1000),
-    "aserrado_merma": (tr("Madera que se pierde al aserrar, por ciento"), tr("En serrín y costeros: en una serrería de verdad, cerca de la mitad."), 0, 99),
+    "aserrado_merma": (tr("Madera que se pierde al aserrar, por ciento"), tr("En serrín, costeros y el agua que suelta la madera verde al secarse: en una serrería de verdad, unos dos tercios del peso del tronco."), 0, 99),
     "aserrado_horas": (tr("Horas que lleva la serrería"), "", 0.25, 48),
     "precio_var": (tr("Lo que sube o baja cada día el precio de la madera, por ciento"), "", 0, 100),
 }

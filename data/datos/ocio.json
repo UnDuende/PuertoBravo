@@ -167,10 +167,10 @@
     {"id": "gitana", "nombre": "Gitana", "velocidad": 77, "regularidad": 72}
   ],
   "presas_caza": [
-    {"id": "conejo", "nombre": "conejo", "plural": "conejos", "estaciones": ["otoño", "invierno"], "prob": 40, "distancia": 35, "oido": 40, "tamano": 25, "carne": 18, "piel": 6, "kg": 0.8, "riesgo_sanitario": 2, "sonido": "caza_crujido", "mapas": []},
-    {"id": "perdiz", "nombre": "perdiz", "genero": "m", "plural": "perdices", "estaciones": ["otoño", "invierno"], "prob": 30, "distancia": 40, "oido": 55, "tamano": 20, "carne": 22, "piel": 0, "kg": 0.3, "riesgo_sanitario": 1, "sonido": "caza_crujido", "responde_reclamo": true, "mapas": []},
+    {"id": "conejo", "nombre": "conejo", "plural": "conejos", "estaciones": ["otoño", "invierno"], "prob": 40, "distancia": 35, "oido": 40, "tamano": 25, "carne": 9, "piel": 2, "kg": 0.8, "riesgo_sanitario": 2, "sonido": "caza_crujido", "mapas": []},
+    {"id": "perdiz", "nombre": "perdiz", "genero": "m", "plural": "perdices", "estaciones": ["otoño", "invierno"], "prob": 30, "distancia": 40, "oido": 55, "tamano": 20, "carne": 12, "piel": 0, "kg": 0.3, "riesgo_sanitario": 1, "sonido": "caza_crujido", "responde_reclamo": true, "mapas": []},
     {"id": "jabali", "nombre": "jabalí", "plural": "jabalíes", "estaciones": ["otoño", "invierno", "primavera"], "prob": 18, "distancia": 60, "oido": 50, "tamano": 70, "carne": 160, "piel": 40, "kg": 45, "embiste": 30, "dano": 20, "lesion": "herida", "trofeo": 40, "batida": true, "riesgo_sanitario": 8, "sonido": "jabali_grunido", "mapas": []},
-    {"id": "ciervo", "nombre": "ciervo", "plural": "ciervos", "estaciones": ["otoño"], "prob": 10, "distancia": 80, "oido": 70, "tamano": 80, "carne": 260, "piel": 90, "kg": 55, "embiste": 8, "dano": 15, "lesion": "costillas", "trofeo": 100, "batida": true, "riesgo_sanitario": 3, "sonido": "caza_pasos", "responde_reclamo": true, "mapas": ["fuentefria"]},
+    {"id": "ciervo", "nombre": "ciervo", "plural": "ciervos", "estaciones": ["otoño", "invierno"], "prob": 10, "distancia": 80, "oido": 70, "tamano": 80, "carne": 260, "piel": 90, "kg": 55, "embiste": 8, "dano": 15, "lesion": "costillas", "trofeo": 100, "batida": true, "riesgo_sanitario": 3, "sonido": "caza_pasos", "responde_reclamo": true, "mapas": ["fuentefria"]},
     {"id": "lince", "nombre": "lince", "plural": "linces", "estaciones": [], "protegida": true, "prob": 4, "distancia": 55, "oido": 85, "tamano": 40, "carne": 0, "piel": 0, "sonido": "caza_pasos", "mapas": []},
     {"id": "jabali_rey", "nombre": "jabalí rey", "plural": "jabalíes reyes", "desc": "Un macho viejo y solitario de más de ciento cuarenta kilos, con unos colmillos de leyenda. Herido, no huye: embiste.", "estaciones": ["otoño", "invierno"], "jefe": true, "espera": 14, "prob": 1, "distancia": 90, "oido": 80, "tamano": 85, "carne": 300, "piel": 70, "kg": 80, "embiste": 50, "dano": 30, "lesion": "herida", "trofeo": 120, "riesgo_sanitario": 8, "sonido": "jabali_grunido", "mapas": []},
     {"id": "lobo_alfa", "nombre": "lobo alfa", "plural": "lobos alfa", "desc": "El macho que guía la manada de la sierra, de unos cincuenta kilos: listo, rápido y casi invisible. Solo se permite cazarlo en invierno, para mantener la manada a raya.", "estaciones": ["invierno"], "jefe": true, "espera": 21, "prob": 1, "distancia": 100, "oido": 90, "tamano": 50, "carne": 0, "piel": 220, "kg": 0, "embiste": 10, "dano": 18, "lesion": "herida", "trofeo": 80, "sonido": "lobo_aullido", "mapas": ["fuentefria"]},
@@ -265,7 +265,7 @@
       "presa": "perdiz",
       "cantidad": 3,
       "dias": 3,
-      "recompensa": 150
+      "recompensa": 90
     },
     {
       "id": "ciervo_encargo",

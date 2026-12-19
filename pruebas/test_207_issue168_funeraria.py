@@ -441,6 +441,23 @@ def test_tu_propio_taller_vende_a_la_comarca_y_hace_muebles(robot):
     assert st["vendidos"] == 1
 
 
+def test_por_tu_cuenta_usas_tus_tablones_del_bosque(robot):
+    """Con tablones de roble de tu parcela forestal (bosque.py), el montón lo dice y no pagas la madera."""
+    p, l = _taller(robot)
+    st = p.sis.carpinteria.st()
+    st["buenos"], st["taller"] = CA.AJ.entero("taller_buenos"), True
+    kg = CA.madera("roble")["kg"]
+    p.j.bosque.tablones = {"roble": kg + 10.0}
+    robot.app.pila[-1].refrescar(False)
+    elegir(robot, "Por tu cuenta")
+    elegir(robot, "Mesa de comedor")
+    assert any("tus tablones" in x for x in _textos(robot.app.pila[-1]))
+    dinero = p.j.dinero
+    _coger(robot, "Roble")
+    assert p.j.dinero == dinero and p.j.bosque.tablones == {"roble": 10.0} and "tus tablones de roble" in robot.dicho()
+    assert p.sis.carpinteria.obra.madera["id"] == "roble"
+
+
 # ====================================================================== tu propia funeraria
 def _mia(robot, **opciones):
     p = partida(robot, dinero=200000, **opciones)

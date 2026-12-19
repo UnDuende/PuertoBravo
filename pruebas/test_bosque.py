@@ -95,10 +95,11 @@ def test_se_compra_en_la_cooperativa_se_planta_crece_se_tala_se_asierra_y_se_ven
     dinero = p.j.dinero
     elegir(robot, "Llevar los troncos a la serrería")
     assert p.j.dinero == dinero - int(round(4950 * B.AJ("aserrado_kg")))
-    assert p.j.bosque.troncos == {} and p.j.bosque.tablones["pino"] == 2475.0
-    assert "2475 kilos de tablones" in robot.dicho()
+    sale = round(4950 * (1 - B.AJ("aserrado_merma") / 100.0), 1)          # serrín, costeros y el agua que suelta al secarse
+    assert p.j.bosque.troncos == {} and p.j.bosque.tablones["pino"] == sale and 0.3 <= sale / 4950 <= 0.4
+    assert "{kg} kilos de tablones".format(kg=int(round(sale))) in robot.dicho()
     valor = p.sis.bosque.valor_tablones()
-    assert valor > 5 * precio_troncos
+    assert valor > 3 * precio_troncos
     dinero = p.j.dinero
     elegir(robot, "Vender los tablones")
     assert p.j.dinero == dinero + valor and p.j.bosque.tablones == {}

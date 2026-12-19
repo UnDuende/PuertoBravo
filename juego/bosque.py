@@ -7,7 +7,8 @@
   año son cuatro estaciones y todo va más deprisa que en la vida, pero en el mismo orden.
 - Los árboles para cortar se talan en la cooperativa, unos cuantos al día (lleva su tiempo), y los troncos se apilan en
   el patio, que tiene un tope de kilos. Los troncos se venden tal cual, baratos, o se llevan a la serrería, que cobra por
-  kilo y pierde la mitad en serrín y costeros, pero los tablones valen mucho más.
+  kilo y pierde unos dos tercios del peso entre serrín, costeros y el agua que suelta la madera al secarse, pero los
+  tablones valen mucho más.
 - En verano puede haber un incendio, que quema parte de los árboles; mucho menos el resto del año. Desbrozar la parcela
   (un día de trabajo) lo hace bastante menos probable durante un año.
 - Opción «El bosque y la madera»: normal (con incendios), sin incendios o no. En un servidor, con la vida diaria
@@ -32,7 +33,7 @@ MODOS = ("normal", "sin_incendios", "no")
 AJ = Ajustes("bosque", {
     "precio_parcela": 5000, "plazas": 150, "capacidad_madera": 40000, "plantar_horas": 0.05, "talar_horas": 0.25, "talar_dia": 20,
     "incendio_verano_pct": 1.5, "incendio_pct": 0.2, "incendio_pierde": 30, "desbroce_horas": 8, "desbroce_dias": 28, "desbroce_factor": 0.3,
-    "aserrado_kg": 0.06, "aserrado_merma": 50, "aserrado_horas": 3, "precio_var": 12,
+    "aserrado_kg": 0.06, "aserrado_merma": 65, "aserrado_horas": 3, "precio_var": 12,
 }, {
     "estaciones_plantar": ["otoño", "invierno"],
     "estaciones_incendio": ["verano"],
@@ -132,6 +133,21 @@ class Bosque(Subsistema):
         var = AJ("precio_var") / 100.0
         r = random.Random("bosque:{d}:{c}".format(d=int(self.p.dia), c=clave))
         return float(base) * (1.0 + r.uniform(-var, var))
+
+    def tablones_de(self, ident):
+        """Los kilos de tablones de esa madera que tienes (cero sin el bosque)."""
+        return float(self.st().tablones.get(ident, 0) or 0) if self.si() else 0.0
+
+    def usar_tablones(self, ident, kg):
+        """Gasta esos kilos de tus tablones (la carpintería de ataúdes, por tu cuenta). False si no llegan."""
+        kg = float(kg)
+        if kg <= 0 or self.tablones_de(ident) < kg:
+            return False
+        st = self.st()
+        st.tablones[ident] = round(float(st.tablones[ident]) - kg, 1)
+        if st.tablones[ident] <= 0:
+            del st.tablones[ident]
+        return True
 
     def valor_troncos(self):
         return int(round(sum(float(self.st().troncos.get(sp["id"], 0) or 0) * self.precio_hoy(sp["troncos_precio"], "t" + sp["id"]) for sp in self.especies())))
@@ -412,7 +428,7 @@ class Bosque(Subsistema):
                     lista.append(Opcion(lambda: tr("Llevar los troncos a la serrería: {euros}").format(
                                             euros=euros(max(1, int(round(sum(float(v or 0) for v in st.troncos.values()) * AJ("aserrado_kg")))))),
                                         decir(self.aserrar),
-                                        ayuda=tr("Se pierde la mitad en serrín y costeros, pero los tablones valen mucho más. Lleva unas horas.")))
+                                        ayuda=tr("Se pierden unos dos tercios del peso entre serrín, costeros y el agua que suelta la madera al secarse, pero los tablones valen mucho más. Lleva unas horas.")))
                 if self.valor_tablones() > 0:
                     lista.append(Opcion(lambda: tr("Vender los tablones: {euros}").format(euros=euros(self.valor_tablones())), decir(self.vender_tablones),
                                         ayuda=tr("La cooperativa los compra al precio de hoy.")))
