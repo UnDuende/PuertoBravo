@@ -603,9 +603,12 @@ class Turno:
     def _ladron_paga(self):
         """El ladrón paga lo que pidió y se va con lo que se ha guardado, si nadie le ha parado."""
         c = self.cliente
+        robado = self.arts[c["robado"]][1]["nombre"].lower() if c.get("robado") else ""     # antes de que se vaya con ello
         self._ladron_se_va()
-        return tr("Paga lo poco que ha pedido y sale deprisa.") + ("" if c["sospecha"] else " " + tr("Más tarde echas en falta {cosa} en el estante: te lo han robado.").format(
-            cosa=self.arts[c["robado"]][1]["nombre"].lower()))
+        frase = tr("Paga lo poco que ha pedido y sale deprisa.")
+        if robado and not c["sospecha"]:
+            frase += " " + tr("Más tarde echas en falta {cosa} en el estante: te lo han robado.").format(cosa=robado)
+        return frase
 
     def _ladron_se_va(self):
         c = self.cliente

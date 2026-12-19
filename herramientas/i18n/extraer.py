@@ -15,11 +15,26 @@ import ast
 import glob
 import json
 import os
+import re
 import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from marcar import es_texto                                             # noqa: E402
+from marcar import LETRAS, es_texto                                     # noqa: E402
+
+sys.path.insert(0, RAIZ)
+os.environ.setdefault("PUERTOBRAVO_IDIOMA", "es")
+from juego.i18n import CAMPOS_DE_TEXTO                                  # noqa: E402
+
+# Los campos que el juego traduce siempre (CAMPOS_DE_TEXTO), menos los dos que en algunos datos guardan colores e
+# identificadores («#ffffff», «domino_venganza»): con palabras sueltas, solo los de nombres, plurales y unidades.
+PALABRA_SUELTA = CAMPOS_DE_TEXTO - {"texto", "titulo"}
+
+
+def _palabra(v):
+    """¿Es un texto que leer, aunque sea una palabra suelta? Con letras fuera de los huecos y sin guiones bajos."""
+    return isinstance(v, str) and "_" not in v and bool(LETRAS.search(re.sub(r"\{[^{}]*\}", "", v)))
+
 
 LOTE = 220
 MARCAS = ("tr", "es")             # tr: se traduce donde se dice; es: lo dice el servidor en español y lo traduce cada juego
@@ -131,6 +146,24 @@ def de_los_datos():
                 for v in o:
                     con_descripcion(v)
         con_descripcion(d)
+
+        def palabras_sueltas(o):                                         # una palabra en minúscula en un campo que es texto
+            if isinstance(o, dict):                                      # («jabalíes», «pino», «cóctel|cócteles»): el juego
+                for k, v in o.items():                                   # la traduce (CAMPOS_DE_TEXTO), así que se saca
+                    if k in PALABRA_SUELTA and _palabra(v):
+                        r.setdefault(v, []).append(rel)
+                    elif k in PALABRA_SUELTA and isinstance(v, list):
+                        for x in v:
+                            if _palabra(x):
+                                r.setdefault(x, []).append(rel)
+                            else:
+                                palabras_sueltas(x)
+                    else:
+                        palabras_sueltas(v)
+            elif isinstance(o, list):
+                for v in o:
+                    palabras_sueltas(v)
+        palabras_sueltas(d)
     packs_json = glob.glob(os.path.join(RAIZ, "data", "sonidos", "*", "pack.json"))
     packs_json += glob.glob(os.path.join(RAIZ, "componentes_extra", "sonidos_*", "pack", "pack.json"))   # y los que solo llegan como componente
     for f in sorted(packs_json):     # el nombre y la descripción de cada pack
