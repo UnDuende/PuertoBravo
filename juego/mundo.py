@@ -241,7 +241,7 @@ SECCIONES_EVOLUCION = ("joyas_puestas", "arsenal_banda", "taller_modelos", "mode
                        "mundo_abierto", "aperturas", "novatos", "banda_heridos",
                        "ninera", "instituto", "aficiones_material", "ropa_hijos", "prendas_hijos", "clientela", "afluencia", "tratos_hampa", "afluencia_negocios", "eventos_negocio", "llamar_encargado", "mercado_precios", "eventos_mercado", "distritos_mercado",
                        "negocios_mas", "tipos_negocio_mas", "tragaperras", "maquinas_tragaperras",
-                       "banda_negocios", "banda_viva", "banda_tareas", "banda_romance", "banda_chofer", "salud_vida", "enfermedades", "movil_vivo", "fiestas_mas", "carnes", "oficios_jugados", "oficios_jugados_aj", "deportes", "metas_vida", "metas_aj", "alquileres", "familia_protagonista", "familia_prota_aj", "reglas", "robo_casas", "bajos_fondos", "heridas", "combate_mas", "vehiculos_mas", "negocios_vivos", "pesca_mas", "ciudad_mas", "vida_mas", "mundo_vida", "sonido_mas", "historia_mas", "adultos_ciudad", "cruces", "perfiles_casa", "caza_encargos", "encargos_caza",
+                       "banda_negocios", "banda_viva", "banda_tareas", "banda_romance", "banda_chofer", "salud_vida", "enfermedades", "movil_vivo", "fiestas_mas", "carnes", "oficios_jugados", "oficios_jugados_aj", "deportes", "metas_vida", "metas_aj", "alquileres", "familia_protagonista", "familia_prota_aj", "reglas", "robo_casas", "bajos_fondos", "heridas", "combate_mas", "vehiculos_mas", "negocios_vivos", "pesca_mas", "ciudad_mas", "vida_mas", "mundo_vida", "sonido_mas", "historia_mas", "adultos_ciudad", "cruces", "perfiles_casa",
                        "calle_ausencia",
                        "prestigio_vivo", "cronicas_causas", "enfermedades_cronicas",      # el prestigio que pasa de 100 y se olvida; las crónicas y sus causas
                        "coaliciones_bandas", "asociacion_bandas",      # las coaliciones de bandas contra ti y la asociación de bandas
@@ -249,7 +249,6 @@ SECCIONES_EVOLUCION = ("joyas_puestas", "arsenal_banda", "taller_modelos", "mode
                        "funeraria_propia",      # el trabajo en la funeraria (issue 168)      # los negocios nuevos y las tragaperras (issue 135)         # la niñera, la guardería y la ropa de los hijos (issue 114)         # el mundo que se abre (mundo_abierto.py) y las ayudas para novatos (novatos.py) de la banda en el mapa (sedes_banda.py)
                        "moneda",      # cómo se dice el dinero, en cada localidad o época (formato.py, issue 186)
                        "venta_lugares")      # lo que les hace falta a los lugares de compra para venderse (venta_lugares.py, issue 178)
-SECCIONES_EVOLUCION = SECCIONES_EVOLUCION + ("rastreo_caza",)   # el rastreo de caza y el perro del coto (rastreo_caza.py)
 # El trato con tus inquilinos (inquilinos.json, 1.8.4, foro): los números y las frases, las formas de ser, los perfiles y
 # los sucesos al llamar a la puerta de una casa tuya alquilada (inquilinos_trato.py)
 SECCIONES_INQUILINOS = ("inquilinos_trato", "personalidades_inquilino", "perfiles_inquilino", "sucesos_inquilino")
@@ -298,7 +297,7 @@ SECCIONES_MENTE_VIDA = ("mente", "voces_interiores", "pensamientos", "estres", "
 # puede quitar un truco ("disponible": false) o cambiar sus cantidades y textos, pero no añadir código
 SECCIONES_TRUCOS = ("ajustes_trucos", "categorias_trucos", "trucos", "armas_trucos")
 SECCIONES_OCIO = ("ocio", "juegos_ocio", "rivales_ocio", "zonas_dardos", "palos_golf", "hoyos_golf", "mesas_poquer", "caballos", "presas_caza",
-                  "licencias_ocio", "pruebas_deportivas")
+                  "licencias_ocio", "pruebas_deportivas", "caza_encargos", "encargos_caza", "rastreo_caza", "caza_mayor", "caza_furtiva")      # y lo de la caza que va aparte
 # Contenido para adultos de la noche con alguien: cada archivo y sus secciones. Los mods las suman o las sustituyen por id.
 ARCHIVOS_PRIVADOS = (("escenas_privadas.json", ("escenas_privadas", "acuerdos_privados", "momentos_privados")),
                      ("relatos_privados.json", ("relatos_privados",)),
@@ -1124,7 +1123,7 @@ def configurar_modulos(d):
     vida_honrada.configurar(d)                                 # los rasgos, los concursos, las empresas, las charlas y los datos
     from . import mundo_abierto, novatos, calle_ausencia       # noqa: F401  (calle_ausencia apunta sus ajustes al cargarse)
     mundo_abierto.configurar(d)                                # lo que abre cada localidad (1.8.5)
-    from . import banda_heridos, ninera, ropa_hijos, carretera, carretera_a_pie, parque_rampas, suenos_noche, voluntad, tiempo_real, coche_funebre, sepulturero, carpinteria_ataudes, funeraria_propia, marli, vida_civica, estilos, produccion_legal, adicciones_pareja, pareja_complice, conocidos_mas, padrinos, naturaleza, encargos_caza, casa_encargo, sucesos_entorno, pareja_altibajos, pareja_banda      # noqa: F401  (apuntan sus ajustes al cargarse; vida_civica, los de emergencias, juicios_orales e informante)
+    from . import banda_heridos, ninera, ropa_hijos, carretera, carretera_a_pie, parque_rampas, suenos_noche, voluntad, tiempo_real, coche_funebre, sepulturero, carpinteria_ataudes, funeraria_propia, marli, vida_civica, estilos, produccion_legal, adicciones_pareja, pareja_complice, conocidos_mas, padrinos, naturaleza, casa_encargo, sucesos_entorno, pareja_altibajos, pareja_banda, encargos_caza, rastreo_caza, caza_mayor, caza_furtiva      # noqa: F401  (apuntan sus ajustes al cargarse; vida_civica, los de emergencias, juicios_orales e informante)
     from . import clientela, negocios_mas, tragaperras, banda_negocios, banda_viva, banda_tareas, banda_romance, banda_chofer, salud, movil_vivo, fiestas_mas, carnes, oficios_jugados, deportes, metas, alquileres, familia_prota, reglas, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, ciudad_mas, vida_mas, mundo_vida, sonido_mas, historia_mas      # noqa: F401  (adultos_ciudad y cruces llegan con oficios_jugados)  (1.8.6: issues 134, 135, 139, 140 y 141)
     salud.configurar(d)                                        # las enfermedades (1.8.6, issue 141)
     from . import prestigio_vivo, enfermedades_cronicas, grada        # noqa: F401  (prestigio_vivo y grada apuntan sus ajustes al cargarse)
@@ -1158,7 +1157,6 @@ def configurar_modulos(d):
     from . import llevar_conocido, coche_pareja, suenos, dormir_calle, contactos_carcel, agresion_social      # noqa: F401  (la vida social del foro, 1.8.3: apuntan sus ajustes al cargarse)
     from . import foro_banda, proteccion_barrios, prestamo_vehiculos, tareas_grupo, antiguo_dueno, reserva_policia, duracion_dia, policia_equipo, academia_policia, policia_dureza      # noqa: F401  (tu banda y tu placa, 1.8.3: apuntan sus ajustes al cargarse)
     from . import contrabando_pesado                           # noqa: F401  (el contrabando en los tráileres: apunta sus ajustes al cargarse)
-    from . import rastreo_caza                                 # noqa: F401  (el rastreo de caza y el perro del coto)
     ajustes.configurar_todos(d)
     from . import acustica                                       # cómo suena el mundo: grupos, ecos, suelas, lluvia y locales
     acustica.configurar(d)

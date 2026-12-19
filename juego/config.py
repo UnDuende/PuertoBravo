@@ -300,7 +300,6 @@ POR_DEFECTO = {
     "perdida_oido": False,         # la pérdida de oído (sonido_mas.py)
     "viajes": True,         # mundo_vida.py (1.8.6, issue 144)
     "granja": True,         # mundo_vida.py (1.8.6, issue 144)
-    "rastreo_caza": True,   # rastreo_caza.py: huellas y perro de caza en el coto
     "salidas": True,        # mundo_vida.py (1.8.6, issue 144)
     "sociedad": True,       # mundo_vida.py (1.8.6, issue 144)
     "catastrofes": True,    # mundo_vida.py (1.8.6, issue 144)
@@ -378,6 +377,14 @@ POR_DEFECTO = {
     "celos_pareja": "normales",    # cuándo se pone celosa tu pareja: normales (las salidas de amigos, poco) | solo_ligue | nunca (amistades.py)
     "padrinos": True,              # padrinos y madrinas de tus ceremonias (padrinos.py)
     "naturaleza": True,            # pasear, observar animales y escuchar en los sitios de naturaleza (naturaleza.py, issue 203)
+    "caza_calidad": True,          # la calidad de cada pieza de caza, de 1 a 5 estrellas, y el despiece en la caseta del coto (ocio.py)
+    "encargos_caza": True,         # los encargos del coto y la patrulla contra furtivos (encargos_caza.py)
+    "rastreo_caza": True,          # seguir el rastro de una presa, a pie, con el perro del coto o con el tuyo, y el rastro de sangre (rastreo_caza.py)
+    "caza_mayor": True,            # el rececho de los animales jefe y las batidas del coto (caza_mayor.py)
+    "caza_embestidas": "normales",  # la pieza grande herida o acorralada que se te echa encima: normales | suaves | no (caza_mayor.py)
+    "caza_trofeos": True,          # los trofeos de caza: el taxidermista, los coleccionistas o colgarlos en casa (caza_mayor.py)
+    "caza_guisos": True,           # guisar la carne de caza en la taberna y vendérsela (caza_mayor.py)
+    "caza_furtiva": "todo",        # el mercado negro de la caza furtiva: todo | piezas | no (caza_furtiva.py)
     "naturaleza_sonidos": "normales",  # los sonidos sueltos de las zonas de naturaleza: normales | pocos | muchos | no (naturaleza.py)
     "naturaleza_avistamientos": "normales",  # lo fácil que es ver un animal: normales | faciles | dificiles (naturaleza.py)
     "sucesos_entorno": True,       # cada suceso callejero, solo en sus entornos (sucesos_entorno.py)
@@ -674,7 +681,6 @@ POR_DEFECTO = {
     "vida_iglesias": True,         # la vida en las iglesias (1.8.1): misa, confesión, fiestas, coro, boda por la iglesia y, por el lado oscuro, el cepillo y la congregación
     "boda_iglesia_casados": True,  # casarse por la iglesia también después de la boda civil, con su ceremonia aparte (1.8.3)
     "trabajos_mundo": True,        # la mina de Monteferro, el campo de Villaseca con su parcela y el ferry a las islas (1.8.1, trabajos_mundo.py)
-    "encargos_caza": True,         # los encargos del coto y las rondas contra furtivos (encargos_caza.py)
     "pareja_familiar": True,       # relaciones sentimentales aptas para todos: conocerse, citas, compromiso, convivir y boda
     "citas_interactivas": False,   # al llegar a una cita, elegir cómo pasar el rato y si pagáis a medias; con Escape, irte sin gastar
     "oficio_policia": False,       # modo: poder ingresar en la policía y trabajar de agente
@@ -1027,6 +1033,8 @@ OPCIONES = {
     "pareja_oficio": ["normal", "suave", "no"],                   # tu pareja y tu oficio arriesgado (pareja_banda.py)
     "naturaleza_sonidos": ["normales", "pocos", "muchos", "no"],   # los sonidos sueltos de la naturaleza (naturaleza.py)
     "naturaleza_avistamientos": ["normales", "faciles", "dificiles"],      # los animales que se dejan ver (naturaleza.py)
+    "caza_embestidas": ["normales", "suaves", "no"],      # las piezas que se te echan encima (caza_mayor.py)
+    "caza_furtiva": ["todo", "piezas", "no"],             # el mercado negro de la caza furtiva (caza_furtiva.py)
     "opciones_marcas": ["nuevas", "cambiadas", "todas", "no"],      # lo que dice cada opción al final (opciones_serie.py)
     "sucesos_campo": ["normales", "pocos", "muchos", "nunca"],      # los sucesos del campo (sucesos_entorno.py)
     "sucesos_mar": ["normales", "pocos", "muchos", "nunca"],        # los sucesos del mar (sucesos_entorno.py)

@@ -1786,6 +1786,8 @@ from . import esquema_tren         # noqa: E402  (conducir el tren y el tranvía
 esquema_tren.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_ocio         # noqa: E402  (el tiempo libre: juegos, rivales, golf, póquer, caballos, caza, licencias y carreras deportivas)
 esquema_ocio.aplicar(ESQUEMAS, SECCIONES, TIPOS_LUGAR)
+from . import esquema_caza         # noqa: E402  (la caza aparte: encargos y patrulla, rastreo, caza mayor y caza furtiva)
+esquema_caza.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_vehiculos    # noqa: E402  (más para los vehículos, issue 58: tuneo, claxones, rampas, paracaídas, retos, buceo y pecios)
 esquema_vehiculos.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_locales      # noqa: E402  (trabajar detrás del mostrador y los locales que tomas, issue 55)
@@ -1916,8 +1918,6 @@ from . import esquema_relaciones  # noqa: E402  (las adicciones, el lado malo co
 esquema_relaciones.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_naturaleza  # noqa: E402  (issue 203: la naturaleza, sus entornos y animales, y el entorno de los lugares y los barrios)
 esquema_naturaleza.aplicar(ESQUEMAS, SECCIONES)
-from . import esquema_encargos_caza  # noqa: E402  (los encargos del coto y las rondas contra furtivos)
-esquema_encargos_caza.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_sucesos_entorno  # noqa: E402  (dónde sale cada suceso callejero y las situaciones de la calle, y los sucesos del campo y del mar)
 esquema_sucesos_entorno.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_ambito  # noqa: E402  (issues 173, 174 y 176: dónde vale cada entrada, los tipos de lugar de los mods, el karma y el objeto de un suceso; al final, con todas las secciones)
@@ -1928,8 +1928,6 @@ from . import esquema_ficha_mod  # noqa: E402  (issues 180 a 184: el identificad
 esquema_ficha_mod.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_policia_equipo  # noqa: E402  (la policía: rendirse, el compañero de patrulla, la unidad que recoge, el rango y la cámara corporal)
 esquema_policia_equipo.aplicar(ESQUEMAS, SECCIONES)
-from . import esquema_rastreo_caza  # noqa: E402  (el rastreo de caza y el perro del coto)
-esquema_rastreo_caza.aplicar(ESQUEMAS, SECCIONES)
 
 # Pestañas del formulario de lugar: así cada página tiene pocas letras de acceso y ninguna se repite.
 for _cp in ESQUEMAS["lugar"]["campos"]:

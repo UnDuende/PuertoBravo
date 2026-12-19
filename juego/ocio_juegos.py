@@ -16,6 +16,7 @@ import random
 
 import pygame
 
+from . import caza_mayor
 from . import ocio
 from .ocio import AJ
 
@@ -1153,7 +1154,7 @@ class Caza(JuegoSonoro):
 
     def __init__(self, app, p, ctx, rng=None):
         super().__init__(app, p, ctx, rng)
-        self.tiempo = AJ("caza_segundos")
+        self.tiempo = float(ctx.get("segundos") or AJ("caza_segundos"))
         self.rumbo = 0.0
         self.animales = []
         self.t_nuevo = self.rng.uniform(2.0, 4.0)
@@ -1164,18 +1165,22 @@ class Caza(JuegoSonoro):
         self.t_ultimo = -99.0
         self.cazadas = []
         self.avisos = []
-        self.ventaja = ctx.get("ventaja") or None
-        try:
-            self.ventaja_factor = max(0.3, min(1.0, float(ctx.get("ventaja_factor", 0.7))))
-        except (TypeError, ValueError):
-            self.ventaja_factor = 0.7
-        aqui = p.mundo.id
-        self.presas = [x for x in ocio.lista(p, "presas_caza") if not x.get("mapas") or aqui in x["mapas"]]
+        self.jefe = ocio.presa_de(p, ctx["jefe"]) if ctx.get("jefe") else None      # el rececho de un animal jefe: solo sale él
+        self.presas = [self.jefe] if self.jefe else ocio.presas_normales(p)
+        self.ventaja = ctx.get("ventaja")                        # la pieza que has rastreado: la primera que sale, y más cerca
+        self.ventaja_factor = float(ctx.get("ventaja_factor", 1.0))
 
     def bloquea_cola(self):
         return False
 
     def intro(self):
+        if self.jefe:
+            return (tr("Empieza el rececho. Ten paciencia: un animal así se oye poco y se va al menor ruido. Flechas izquierda y derecha para girarte, flecha arriba para "
+                       "acercarte despacio, flecha abajo para agacharte e Intro para disparar. Escape vuelve a la caseta. Tienes {c}.").format(c=self._cartuchos_txt()))
+        pr = ocio.presa_de(self.p, self.ventaja) if self.ventaja else None
+        if pr:
+            return ocio.segun_genero(pr, tr("Entras en el coto por donde dejaste el rastro del {n}: debe de andar cerca. Tienes {c}."),
+                                     tr("Entras en el coto por donde dejaste el rastro de la {n}: debe de andar cerca. Tienes {c}.")).format(n=pr["nombre"], c=self._cartuchos_txt())
         return (tr("Entras en el coto. {t} Escucha: los animales se oyen de donde están, más fuerte cuanto más cerca, y apagados si están a tu espalda. "
                    "Flechas izquierda y derecha para girarte; cuando miras hacia lo último que has oído, suena el toque doble. Flecha arriba para acercarte despacio, "
                    "flecha abajo para agacharte, la D para el reclamo e Intro para disparar. Escape vuelve al coto. Tienes {c}.").format(t=ocio.temporada_txt(self.p), c=self._cartuchos_txt()))
@@ -1209,15 +1214,11 @@ class Caza(JuegoSonoro):
         if not self.presas:
             return
         reclamo = self.reloj - self.t_reclamo < AJ("caza_reclamo_espera")
-        pr = None
-        cerca = 1.0
-        if self.ventaja:
-            pr = next((x for x in self.presas if x.get("id") == self.ventaja), None)
-            if pr is not None:
-                cerca = self.ventaja_factor
-            self.ventaja = None
+        pr = next((x for x in self.presas if x["id"] == self.ventaja), None) if self.ventaja else None
+        cerca = self.ventaja_factor if pr else 1.0
+        self.ventaja = None
         if pr is None:
-            pesos = [float(x.get("prob", 10)) * (2.5 if reclamo and x.get("responde_reclamo") else 1.0) for x in self.presas]
+            pesos = [max(0.01, float(x.get("prob", 10))) * (2.5 if reclamo and x.get("responde_reclamo") else 1.0) for x in self.presas]
             pr = self.rng.choices(self.presas, weights=pesos)[0]
         base = float(pr.get("distancia", 50))
         self.animales.append({"presa": pr, "ang": self.rumbo + self.rng.uniform(-150, 150), "dist": self.rng.uniform(base * 1.2, base * 2.2) * cerca,
@@ -1239,7 +1240,7 @@ class Caza(JuegoSonoro):
         self.t_nuevo -= dt
         if self.t_nuevo <= 0:
             self.t_nuevo = AJ("caza_cada") * self.rng.uniform(0.6, 1.4)
-            if len(self.animales) < 2:
+            if len(self.animales) < (1 if self.jefe else 2) and not (self.jefe and self.cazadas):
                 self._nuevo()
         reclamo = self.reloj - self.t_reclamo < AJ("caza_reclamo_espera")
         for a in list(self.animales):
@@ -1287,8 +1288,9 @@ class Caza(JuegoSonoro):
             a["dist"] = max(8.0, a["dist"] - AJ("caza_acercarse"))
             oido = float(a["presa"].get("oido", 50)) / 100.0
             if self.rng.random() < oido * (0.2 if self.agachado else 0.45):
-                if not self._embiste(a):
-                    self._huye(a, tr("Te ha oído: el {n} sale corriendo.").format(n=a["presa"]["nombre"]))
+                embiste = self.p.sis.caza_mayor.embestir(a["presa"], False, self.rng) if a["dist"] <= caza_mayor.AJ("embestida_cerca") else ""
+                self._huye(a, embiste or ocio.segun_genero(a["presa"], tr("Te ha oído: el {n} sale corriendo."), tr("Te ha oído: la {n} sale corriendo.")).format(n=a["presa"]["nombre"]),
+                           sonido=not embiste)
             else:
                 self.decir(tr("Te acercas sin hacer ruido. Está a unos {m} metros.").format(m=int(a["dist"])), True)
         elif k == pygame.K_DOWN:
@@ -1302,36 +1304,13 @@ class Caza(JuegoSonoro):
         elif k in INTRO:
             self._disparar()
 
-    def _embiste(self, a):
-        """La pieza grande, si está herida o acorralada, se echa encima en vez de huir. Devuelve si ha embestido."""
-        pr = a["presa"]
-        if not pr.get("embiste"):
-            return False
-        if self.rng.random() * 100 >= AJ("embiste_pct"):
-            return False
-        self._embestida(a)
-        return True
-
-    def _embestida(self, a):
-        pr = a["presa"]
+    def _huye(self, a, frase, sonido=True):
         if a in self.animales:
             self.animales.remove(a)
         if self.ultimo is a:
             self.ultimo = None
-        j = self.p.j
-        dano = float(pr.get("dano", 12))
-        j.salud = max(1.0, float(getattr(j, "salud", 100.0)) - dano)
-        ahora = int(getattr(self.p, "dia", 0) or 0) * 1440 + int(getattr(self.p, "reloj", 0) or 0)
-        j.lesion = {"id": "herida", "hasta": ahora + 180}
-        self.son("golpe", vol=0.9)
-        self.decir(AJ.frase("frases_embestida", rng=self.rng, n=pr["nombre"]), True)
-
-    def _huye(self, a, frase):
-        if a in self.animales:
-            self.animales.remove(a)
-        if self.ultimo is a:
-            self.ultimo = None
-        self.son("caza_huye", pan=_lim(math.sin(math.radians(self._rel(a)))))
+        if sonido:
+            self.son("caza_huye", pan=_lim(math.sin(math.radians(self._rel(a)))))
         self.decir(frase, True)
 
     def _disparar(self):
@@ -1353,47 +1332,47 @@ class Caza(JuegoSonoro):
         a = min(vivos, key=lambda x: abs(self._rel(x)))
         pr = a["presa"]
         alcance = float((arma or {}).get("alcance", 60)) * 2.0
-        q = ocio.calidad(self._rel(a) / 90.0, self._tol() / 90.0) * max(0.0, 1.0 - a["dist"] / max(20.0, alcance)) * (0.55 + float(pr.get("tamano", 40)) / 200.0)
+        limpio = ocio.calidad(self._rel(a) / 90.0, self._tol() / 90.0) * max(0.0, 1.0 - a["dist"] / max(20.0, alcance))      # lo centrado y lo cerca del tiro
+        q = limpio * (0.55 + float(pr.get("tamano", 40)) / 200.0)
         if self.rng.random() < _lim(q * 1.2, 0.02, 0.95):
             self.animales.remove(a)
             if self.ultimo is a:
                 self.ultimo = None
-            self._abatida(a, q)
+            self._abatida(a, limpio)
+            return
+        herida = self.p.sis.rastreo_caza.herida(pr, self.rng)          # con el rastreo encendido, puede quedar herida y dejar rastro
+        embiste = self.p.sis.caza_mayor.embestir(pr, bool(herida), self.rng) if herida or a["dist"] <= caza_mayor.AJ("embestida_cerca") else ""
+        if embiste:
+            self._huye(a, (herida + " " if herida else "") + embiste + " " + tr("Te quedan {c}.").format(c=self._cartuchos_txt()), sonido=False)
+        elif herida:
+            self._huye(a, herida + " " + tr("Te quedan {c}.").format(c=self._cartuchos_txt()))
         else:
-            if not self._embiste(a):
-                self._huye(a, tr("Fallas. El {n} huye entre los matorrales, dejando un rastro de sangre. Te quedan {c}.").format(n=pr["nombre"], c=self._cartuchos_txt()))
-                rastreo = getattr(getattr(self.p, "sis", None), "rastreo_caza", None)
-                if rastreo is not None and hasattr(rastreo, "marcar_sangre"):
-                    rastreo.marcar_sangre(pr.get("id"))
+            self._huye(a, ocio.segun_genero(pr, tr("Fallas. El {n} huye entre los matorrales. Te quedan {c}."),
+                                            tr("Fallas. La {n} huye entre los matorrales. Te quedan {c}.")).format(n=pr["nombre"], c=self._cartuchos_txt()))
 
-    def _abatida(self, a, punteria=0.5):
+    def _abatida(self, a, limpio=0.5):
         p = self.p
         pr = a["presa"]
-        frase = tr("¡Abates un {n} a {m} metros!").format(n=pr["nombre"], m=int(a["dist"]))
-        maxc = max(1, ocio.AJ.entero("caza_calidad_max"))
-        cal = max(1, min(maxc, 1 + int(round(_lim(punteria, 0.0, 1.0) * (maxc - 1)))))
-        frase += " " + tr("Pieza de calidad {n} de {max}.").format(n=cal, max=maxc)
+        frase = ocio.segun_genero(pr, tr("¡Abates un {n} a {m} metros!"), tr("¡Abates una {n} a {m} metros!")).format(n=pr["nombre"], m=int(a["dist"]))
         motivo = "protegida" if pr.get("protegida") else ("licencia" if ocio.licencia_para(p, pr) else None) or (None if ocio.en_temporada(p, pr) else "veda")
         if motivo:
             if self.rng.random() * 100 < AJ("caza_guarda_prob"):
                 self.decir(frase + " " + ocio.multa_caza(p, pr, motivo), True)
                 return
             frase += " " + AJ.frase("frases_caza_sin_guarda")
+        if self.jefe:
+            p.sis.caza_mayor.jefe_abatido(pr)
+            self.tiempo = min(self.tiempo, 4.0)                  # cobrado el animal, se acaba el rececho
         if pr.get("carne", 0) or pr.get("piel", 0):
-            c = {"presa": pr["id"], "nombre": pr["nombre"], "carne": int(pr.get("carne", 0) * self.rng.uniform(0.8, 1.2)),
-                 "piel": int(pr.get("piel", 0) * self.rng.uniform(0.8, 1.2)), "calidad": cal, "aderezada": False}
-            # La calidad de la pieza depende del tiro, no de un sorteo aparte; el bonus se aplica al venderla.
+            c = ocio.nueva_pieza(p, pr, limpio, self.rng, furtiva=bool(motivo) and p.sis.caza_furtiva.si())
             ocio.estado(p)["capturas"].append(c)
             self.cazadas.append(c)
             p.j.stats["caza"] = p.j.stats.get("caza", 0) + 1
-            sis = getattr(getattr(p, "sis", None), "encargos_caza", None)
-            aviso = sis.al_abatida(pr, legal=(motivo is None)) if sis is not None else ""
-            if aviso:
-                frase += " " + aviso
-        if pr.get("trofeo", 0) and self.rng.random() * 100 < AJ("trofeo_pct"):
-            ocio.estado(p)["trofeos"].append({"presa": pr["id"], "nombre": pr["nombre"],
-                                              "puntos": int(pr.get("trofeo", 0)), "montado": False})
-            frase += " " + tr("Reservas el trofeo para el taxidermista.")
+            if ocio.calidad_activa(p):
+                frase += " " + tr("Pieza de calidad {c} de {max}.").format(c=c["calidad"], max=AJ.entero("caza_calidad_max"))
+            for t in (p.sis.encargos_caza.al_abatir(pr, legal=not motivo), p.sis.caza_mayor.al_abatir(c, pr, self.rng)):
+                if t:
+                    frase += " " + t
         self.son("recoger", vol=0.6)
         self.decir(frase + " " + tr("Te quedan {c}.").format(c=self._cartuchos_txt()), True)
 

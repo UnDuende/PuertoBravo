@@ -54,6 +54,11 @@
       "caza_acercarse": 12,
       "caza_giro": 15,
       "caza_reclamo_espera": 20,
+      "caza_calidad_max": 5,
+      "caza_calidad_venta": 10,
+      "caza_despiece_horas": 0.5,
+      "caza_despiece_kg_hora": 30,
+      "caza_despiece_mejora": 25,
       "prueba_escala": 40,
       "prueba_sprint_seg": 3,
       "prueba_sprint_aguante": 18,
@@ -162,20 +167,250 @@
     {"id": "gitana", "nombre": "Gitana", "velocidad": 77, "regularidad": 72}
   ],
   "presas_caza": [
-    {"id": "conejo", "nombre": "conejo", "estaciones": ["otoño", "invierno"], "prob": 40, "distancia": 35, "oido": 40, "tamano": 25, "carne": 18, "piel": 6, "trofeo": 0, "sonido": "caza_crujido", "mapas": []},
-    {"id": "perdiz", "nombre": "perdiz", "estaciones": ["otoño", "invierno"], "prob": 30, "distancia": 40, "oido": 55, "tamano": 20, "carne": 22, "piel": 0, "trofeo": 0, "sonido": "caza_crujido", "responde_reclamo": true, "mapas": []},
-    {"id": "jabali", "nombre": "jabalí", "estaciones": ["otoño", "invierno", "primavera"], "prob": 18, "distancia": 60, "oido": 50, "tamano": 70, "carne": 160, "piel": 40, "embiste": true, "dano": 18, "trofeo": 45, "sonido": "caza_pasos", "mapas": []},
-    {"id": "ciervo", "nombre": "ciervo", "estaciones": ["otoño"], "prob": 10, "distancia": 80, "oido": 70, "tamano": 80, "carne": 260, "piel": 90, "embiste": true, "dano": 12, "trofeo": 80, "sonido": "caza_pasos", "responde_reclamo": true, "mapas": ["fuentefria"]},
-    {"id": "lince", "nombre": "lince", "estaciones": [], "protegida": true, "prob": 4, "distancia": 55, "oido": 85, "tamano": 40, "carne": 0, "piel": 0, "trofeo": 0, "sonido": "caza_pasos", "mapas": []}
+    {"id": "conejo", "nombre": "conejo", "plural": "conejos", "estaciones": ["otoño", "invierno"], "prob": 40, "distancia": 35, "oido": 40, "tamano": 25, "carne": 18, "piel": 6, "kg": 0.8, "riesgo_sanitario": 2, "sonido": "caza_crujido", "mapas": []},
+    {"id": "perdiz", "nombre": "perdiz", "genero": "m", "plural": "perdices", "estaciones": ["otoño", "invierno"], "prob": 30, "distancia": 40, "oido": 55, "tamano": 20, "carne": 22, "piel": 0, "kg": 0.3, "riesgo_sanitario": 1, "sonido": "caza_crujido", "responde_reclamo": true, "mapas": []},
+    {"id": "jabali", "nombre": "jabalí", "plural": "jabalíes", "estaciones": ["otoño", "invierno", "primavera"], "prob": 18, "distancia": 60, "oido": 50, "tamano": 70, "carne": 160, "piel": 40, "kg": 45, "embiste": 30, "dano": 20, "lesion": "herida", "trofeo": 40, "batida": true, "riesgo_sanitario": 8, "sonido": "caza_pasos", "mapas": []},
+    {"id": "ciervo", "nombre": "ciervo", "plural": "ciervos", "estaciones": ["otoño"], "prob": 10, "distancia": 80, "oido": 70, "tamano": 80, "carne": 260, "piel": 90, "kg": 55, "embiste": 8, "dano": 15, "lesion": "costillas", "trofeo": 100, "batida": true, "riesgo_sanitario": 3, "sonido": "caza_pasos", "responde_reclamo": true, "mapas": ["fuentefria"]},
+    {"id": "lince", "nombre": "lince", "plural": "linces", "estaciones": [], "protegida": true, "prob": 4, "distancia": 55, "oido": 85, "tamano": 40, "carne": 0, "piel": 0, "sonido": "caza_pasos", "mapas": []},
+    {"id": "jabali_rey", "nombre": "jabalí rey", "plural": "jabalíes reyes", "desc": "Un macho viejo y solitario de más de ciento cuarenta kilos, con unos colmillos de leyenda. Herido, no huye: embiste.", "estaciones": ["otoño", "invierno"], "jefe": true, "espera": 14, "prob": 1, "distancia": 90, "oido": 80, "tamano": 85, "carne": 300, "piel": 70, "kg": 80, "embiste": 50, "dano": 30, "lesion": "herida", "trofeo": 120, "riesgo_sanitario": 8, "sonido": "caza_pasos", "mapas": []},
+    {"id": "lobo_alfa", "nombre": "lobo alfa", "plural": "lobos alfa", "desc": "El macho que guía la manada de la sierra, de unos cincuenta kilos: listo, rápido y casi invisible. Solo se permite cazarlo en invierno, para mantener la manada a raya.", "estaciones": ["invierno"], "jefe": true, "espera": 21, "prob": 1, "distancia": 100, "oido": 90, "tamano": 50, "carne": 0, "piel": 220, "kg": 0, "embiste": 10, "dano": 18, "lesion": "herida", "trofeo": 80, "sonido": "caza_pasos", "mapas": ["fuentefria"]},
+    {"id": "oso_pardo", "nombre": "oso pardo", "plural": "osos pardos", "desc": "Un macho enorme, de más de doscientos kilos, que baja de la sierra en primavera y en otoño. Herido es lo más peligroso del monte.", "estaciones": ["primavera", "otoño"], "jefe": true, "espera": 28, "prob": 1, "distancia": 110, "oido": 75, "tamano": 95, "carne": 250, "piel": 400, "kg": 90, "embiste": 40, "dano": 40, "lesion": "costillas", "trofeo": 250, "riesgo_sanitario": 10, "sonido": "caza_pasos", "mapas": ["fuentefria"]}
   ],
   "licencias_ocio": [
     {"id": "caza", "nombre": "Licencia de caza", "precio": 180, "dias": 28, "tipos": ["comisaria", "armeria"], "desc": "Te deja cazar en los cotos, en temporada, durante cuatro semanas."},
-    {"id": "caza_mayor", "nombre": "Permiso de caza mayor", "precio": 350, "dias": 28, "tipos": ["comisaria"], "requiere": "caza", "desc": "Además de la licencia: para el jabalí y el ciervo. Sin él, una pieza de caza mayor es una multa.", "presas": ["jabali", "ciervo"]}
+    {"id": "caza_mayor", "nombre": "Permiso de caza mayor", "precio": 350, "dias": 28, "tipos": ["comisaria"], "requiere": "caza", "desc": "Además de la licencia: para el jabalí, el ciervo y los animales jefe, y para salir de batida. Sin él, una pieza de caza mayor es una multa.", "presas": ["jabali", "ciervo", "jabali_rey", "lobo_alfa", "oso_pardo"]}
   ],
   "pruebas_deportivas": [
     {"id": "carrera_10k", "nombre": "Carrera popular de diez kilómetros", "tipos": ["club_deportivo"], "inscripcion": 15, "tramos": [{"modo": "correr", "metros": 10000}], "rivales": 5, "premios": [300, 150, 60], "record": 1950, "record_de": "Irene Mar"},
     {"id": "bici_vuelta", "nombre": "Vuelta ciclista a la comarca, veinte kilómetros", "tipos": ["club_deportivo"], "inscripcion": 25, "tramos": [{"modo": "bici", "metros": 20000}], "rivales": 5, "premios": [400, 200, 80], "record": 1900, "record_de": "Sara la Atleta"},
     {"id": "travesia", "nombre": "Travesía a nado de la bahía, mil quinientos metros", "tipos": [], "lugares": ["pistas_playa"], "inscripcion": 20, "tramos": [{"modo": "nadar", "metros": 1500}], "rivales": 4, "premios": [350, 170, 70], "record": 1100, "record_de": "Irene Mar"},
     {"id": "triatlon", "nombre": "Triatlón de Puerto Bravo", "tipos": [], "lugares": ["pistas_playa", "club_deportivo_pb"], "inscripcion": 50, "tramos": [{"modo": "nadar", "metros": 750}, {"modo": "bici", "metros": 20000}, {"modo": "correr", "metros": 5000}], "rivales": 5, "premios": [900, 450, 200], "record": 3900, "record_de": "Sara la Atleta"}
+  ],
+  "caza_encargos": [
+    {
+      "id": "general",
+      "furtivos_pct": 30,
+      "patrulla_horas": 2,
+      "patrulla_pct": 70,
+      "patrulla_recompensa": 80,
+      "patrulla_fama": 1,
+      "patrulla_riesgo": 15,
+      "patrulla_dano": 12,
+      "frases_aceptado": [
+        "Aceptas el encargo «{nombre}»: {piezas} en {dias} días. Paga {euros}."
+      ],
+      "frases_ya_activo": [
+        "Ya llevas un encargo del coto. Termínalo o deja que venza antes de aceptar otro."
+      ],
+      "frases_sin_encargo": [
+        "No llevas ningún encargo del coto."
+      ],
+      "frases_encargo_progreso": [
+        "Encargo «{nombre}»: llevas {n} de {total}."
+      ],
+      "frases_encargo_listo": [
+        "¡Encargo «{nombre}» completo! Vuelve a la caseta del coto para cobrar."
+      ],
+      "frases_falta": [
+        "Todavía falta para completar «{nombre}»: llevas {n} de {total}."
+      ],
+      "frases_vencido": [
+        "El plazo de «{nombre}» ha vencido: el coto lo da por fallido."
+      ],
+      "frases_cobrado": [
+        "Entregas «{nombre}» y cobras {euros}."
+      ],
+      "frases_ronda_hoy": [
+        "Ya has patrullado hoy contra los furtivos. Vuelve mañana."
+      ],
+      "frases_ronda_exito": [
+        "Sorprendes a unos furtivos colgando una pieza en el monte. Avisas al guarda, que los multa, y el coto te paga {euros} por el aviso.",
+        "Encuentras lazos de alambre y a un furtivo revisándolos. El guarda se lo lleva y el coto te paga {euros} por el aviso."
+      ],
+      "frases_ronda_herido": [
+        "Das con un furtivo, que no se deja coger: forcejeáis y te llevas un golpe antes de que llegue el guarda. Aun así, el coto te paga {euros} por el aviso."
+      ],
+      "frases_ronda_escapan": [
+        "Oyes un disparo lejos y encuentras sangre fresca en un sendero, pero los furtivos se te escapan monte arriba."
+      ],
+      "frases_ronda_nada": [
+        "Recorres los senderos del coto sin encontrar rastro de furtivos esta vez.",
+        "Patrullas las lindes y los bebederos: hoy el monte está tranquilo, sin furtivos."
+      ]
+    }
+  ],
+  "encargos_caza": [
+    {
+      "id": "control_jabalies",
+      "nombre": "Control de jabalíes",
+      "desc": "Los jabalíes están destrozando los huertos de los vecinos. El coto pide dos en tres días.",
+      "presa": "jabali",
+      "cantidad": 2,
+      "dias": 3,
+      "recompensa": 300
+    },
+    {
+      "id": "conejos_huerta",
+      "nombre": "Conejos en la huerta",
+      "desc": "Los conejos se comen lo que se siembra junto al coto. Piden cuatro antes de que vuelvan a criar.",
+      "presa": "conejo",
+      "cantidad": 4,
+      "dias": 3,
+      "recompensa": 120
+    },
+    {
+      "id": "perdices_taberna",
+      "nombre": "Perdices para la taberna",
+      "desc": "La taberna pide perdices de temporada para su escabeche. Tres en tres días.",
+      "presa": "perdiz",
+      "cantidad": 3,
+      "dias": 3,
+      "recompensa": 150
+    },
+    {
+      "id": "ciervo_encargo",
+      "nombre": "Un ciervo para la sociedad de cazadores",
+      "desc": "En Fuentefría hace falta un ciervo en regla para la comida anual de la sociedad de cazadores. Uno en cuatro días.",
+      "presa": "ciervo",
+      "cantidad": 1,
+      "dias": 4,
+      "recompensa": 400
+    }
+  ],
+  "rastreo_caza": [
+    {
+      "id": "general",
+      "rastreo_horas": 1.5,
+      "rastreo_prob": 45,
+      "rastreo_perro": 25,
+      "rastreo_precio_perro": 25,
+      "rastreo_punteria": 3,
+      "rastreo_cerca": 60,
+      "rastreo_sangre": 20,
+      "herida_pct": 35,
+      "perro_olfato_min": 8,
+      "perro_olfato_extra": 3,
+      "frases_sin_presas": [
+        "Ahora no hay en este coto ninguna presa que se pueda cazar: todo está en veda."
+      ],
+      "frases_ya_siguiendo": [
+        "Ya tienes una pieza localizada para hoy. Sal a cazarla."
+      ],
+      "frases_sigue": [
+        "Sigues las huellas durante {h}: te llevan cerca de la pieza. La próxima salida a cazar de hoy empezará con ella a tiro.",
+        "Encuentras sus excrementos frescos y unas huellas claras en el barro, y das con su querencia en {h}. Sal a cazar hoy y la tendrás cerca."
+      ],
+      "frases_pierde": [
+        "Sigues las huellas durante {h}, pero se borran en un pedregal y pierdes la pieza.",
+        "Tras {h} de rastro, el viento cambia: la pieza te huele y se va lejos."
+      ],
+      "frases_sangre": [
+        "La sangre en las hojas confirma que va herida: es fácil de seguir."
+      ],
+      "frases_herida": [
+        "Le das, pero no cae: huye herida y deja un rastro de sangre que hoy se puede seguir."
+      ]
+    }
+  ],
+  "caza_mayor": [
+    {
+      "id": "general",
+      "rececho_cuota": 150,
+      "rececho_segundos": 240,
+      "batida_cuota": 90,
+      "batida_horas": 6,
+      "batida_ocasiones": 3,
+      "batida_prob": 30,
+      "batida_punteria": 2,
+      "batida_caballo": 10,
+      "batida_caballo_forma": 50,
+      "batida_caballo_horas": 1,
+      "batida_perro": 10,
+      "batida_embestida": 30,
+      "embestida_cerca": 25,
+      "embestida_acorralada": 50,
+      "embestida_suaves": 50,
+      "trofeo_pct": 40,
+      "taxidermia_precio": 150,
+      "taxidermia_dias": 3,
+      "trofeo_punto": 5,
+      "guiso_kg": 5,
+      "guiso_horas": 2,
+      "guiso_precio": 50,
+      "guiso_ollas_dia": 2,
+      "frases_embestida": [
+        "¡El animal se revuelve y se te echa encima! Te derriba y te llevas un buen golpe.",
+        "¡Carga contra ti entre los matorrales! No te da tiempo a apartarte del todo."
+      ],
+      "frases_trofeo": [
+        "Tiene buena cabeza: te la guardas como trofeo para el taxidermista."
+      ],
+      "frases_batida_inicio": [
+        "Suena la caracola: los batidores entran en el monte con la rehala y tú esperas en tu puesto."
+      ],
+      "frases_batida_nada": [
+        "Oyes ladrar a la rehala y algún disparo lejano, pero a tu puesto no entra ninguna pieza."
+      ],
+      "tipos_guiso": [
+        "taberna"
+      ],
+      "frases_guiso": [
+        "En la cocina de la taberna guisas {kg} kilos de carne de caza con vino, laurel y verduras durante {h}. La taberna te paga {euros} por la olla."
+      ]
+    }
+  ],
+  "caza_furtiva": [
+    {
+      "id": "general",
+      "negro_pct": 55,
+      "negro_trofeo_pct": 50,
+      "negro_riesgo": 10,
+      "negro_multa": 900,
+      "carne_kg_precio": 3,
+      "carne_riesgo": 6,
+      "carne_multa": 1500,
+      "carne_puntos": 4,
+      "comer_hambre": 35,
+      "comer_intox_pct": 25,
+      "medicinas_coste": 90,
+      "medicinas_min": 200,
+      "medicinas_max": 320,
+      "medicinas_riesgo": 30,
+      "medicinas_multa": 600,
+      "medicinas_dias": 3,
+      "medicinas_horas": 2,
+      "tipos_mercado_negro": [
+        "empenos",
+        "contrabando"
+      ],
+      "tipos_carne": [
+        "taberna"
+      ],
+      "tipos_medicinas": [
+        "contrabando"
+      ],
+      "frases_venta": [
+        "El comprador mira la mercancía sin hacer preguntas, cuenta los billetes y te paga {euros}.",
+        "Lo envuelven en un saco en la trastienda y te dan {euros}, sin factura ni preguntas."
+      ],
+      "frases_pillado_venta": [
+        "Al ir a cobrar, el comprador enseña una placa: era un agente de paisano. Te requisan todo lo que llevabas sin precinto."
+      ],
+      "frases_carne": [
+        "El cocinero pesa la carne en la puerta de atrás y te paga {euros} por {kg} kilos, sin preguntar de dónde sale."
+      ],
+      "frases_carne_brote": [
+        "Días después, varios clientes de la taberna enferman por la carne. El cocinero da tu nombre: te denuncian por vender carne sin inspeccionar."
+      ],
+      "frases_comer": [
+        "Asas un trozo de carne en las brasas de la caseta. Sabe a monte."
+      ],
+      "frases_medicinas": [
+        "Colocas el lote de medicinas para el ganado a unos ganaderos de la comarca, sin receta y sin preguntas: ganas {euros} limpios."
+      ],
+      "frases_pillado_medicinas": [
+        "El veterinario oficial rastrea el lote hasta ti: lo pierdes todo."
+      ]
+    }
   ]
 }

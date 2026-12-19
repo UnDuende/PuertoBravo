@@ -12,7 +12,7 @@ import os
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Los que había al poner la regla (1.8.5, tras los arreglos de la issue 123). Solo pueden bajar.
-TOPES = {"juego": 255, "servidor": 25, "panel_servidor": 13, "editor": 7}
+TOPES = {"juego": 254, "servidor": 25, "panel_servidor": 13, "editor": 7}
 
 AMPLIAS = {"Exception", "BaseException"}
 # Lo que cuenta como dejar rastro: el registro del juego (registro.error, .aviso, .excepcion...), el del servidor

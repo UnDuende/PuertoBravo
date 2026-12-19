@@ -26,8 +26,7 @@ from .estado_almacenes import EstadoAlmacenes
 from .estado_policia_equipo import EstadoPoliciaEquipo
 from .estado_policia_pruebas import EstadoPoliciaPruebas
 from .estado_agresion_social import EstadoAgresionSocial
-from .estado_encargos_caza import EstadoEncargosCaza
-from .estado_rastreo_caza import EstadoRastreo
+from .estado_caza import EstadoCazaFurtiva, EstadoCazaMayor, EstadoEncargosCaza, EstadoRastreoCaza
 from .estado_vida_honrada import EstadoCharlaPasajeros, EstadoLicitaciones, EstadoPlantillaOficina, EstadoPuestoMercado
 from .estado_evolucion import (EstadoApagones, EstadoBandaNegocios, EstadoBandaViva, EstadoBandaEncargos, EstadoProteccionVecinos, EstadoSaludVida, EstadoMovilVivo, EstadoFiestasMas, EstadoCarnes, EstadoOficiosJugados, EstadoDeportes, EstadoMetas, EstadoAlquiler, EstadoFamiliaProta, EstadoReglasMundo, EstadoRoboCasas, EstadoBajosFondos, EstadoHeridas, EstadoNegociosVivos, EstadoPescaMas, EstadoCiudadMas, EstadoVidaMas, EstadoMundoVida, EstadoSonidoMas, EstadoHistoriaMas, EstadoAdultosCiudad, EstadoClientela, EstadoNegociosMas, EstadoArsenal, EstadoAscensos, EstadoAvisos, EstadoIntereses, EstadoDesgaste, EstadoJoyas, EstadoMascotasMas, EstadoMercado, EstadoLlamarEncargado, EstadoMercadoPrecios,
                                EstadoMundoAbierto, EstadoNegocios, EstadoSedes, EstadoSeguridad, EstadoTalentos, EstadoTallerArmas, EstadoTratosHampa)
@@ -72,7 +71,6 @@ class Jugador:
         self.historia_mas = EstadoHistoriaMas()       # origen, relaciones, heredero, casos e historias (historia_mas.py, issue 145)
         self.sonido_mas = EstadoSonidoMas()           # enciclopedia de sonidos, grabadora y oído (sonido_mas.py, issue 144)
         self.mundo_vida = EstadoMundoVida()           # viajes, granja, salidas, sociedad y catástrofes (mundo_vida.py, issue 144)
-        self.rastreo_caza = EstadoRastreo()           # la ventaja de rastreo y sus estadísticas (rastreo_caza.py)
         self.vida_mas = EstadoVidaMas()               # sueño, crédito, seguros, directo, crónicas, tu casa y aficiones (vida_mas.py, issue 144)
         self.ciudad_mas = EstadoCiudadMas()           # cruceros, barrio de moda, aire y compras por internet (ciudad_mas.py, issue 144)
         self.pesca_mas = EstadoPescaMas()             # el vivero de peces (pesca_mas.py, issue 144)
@@ -124,7 +122,10 @@ class Jugador:
         self.padrinos = EstadoPadrinos()  # los padrinos y madrinas de tus ceremonias (padrinos.py)
         self.pareja_viva = EstadoParejaViva()  # los altibajos de tu pareja, si te es infiel, tu banda y tu oficio (pareja_altibajos.py, pareja_banda.py)
         self.naturaleza = EstadoNaturaleza()  # tu cuaderno de campo y tus paseos por la naturaleza (naturaleza.py)
-        self.encargos_caza = EstadoEncargosCaza()  # el encargo del coto, su avance y las rondas (encargos_caza.py)
+        self.encargos_caza = EstadoEncargosCaza()  # el encargo del coto, su avance y la patrulla contra furtivos (encargos_caza.py)
+        self.rastreo_caza = EstadoRastreoCaza()  # la pieza localizada para hoy y los rastros de sangre (rastreo_caza.py)
+        self.caza_mayor = EstadoCazaMayor()  # los animales jefe, las batidas, los trofeos y los guisos (caza_mayor.py)
+        self.caza_furtiva = EstadoCazaFurtiva()  # el mercado negro de la caza y lo que te ha costado (caza_furtiva.py)
         self.asociacion = EstadoAsociacion()  # tu banda en la asociación de bandas: cuota, acuerdos, fondo y congresos (asociacion_bandas.py)
         self.prestigio = EstadoPrestigio()  # lo que pasa de 100 de prestigio y tu última buena obra (prestigio_vivo.py)
         self.ropa = tr("ropa de calle")
