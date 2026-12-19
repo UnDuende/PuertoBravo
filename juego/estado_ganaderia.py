@@ -16,7 +16,6 @@ class EstadoGanaderia(Estado):
               ("calidad", "gb_calidad", {}),            # {especie: {"buena": cantidad, "excelente": cantidad}}
               ("brotes", "gb_brotes", {}),              # {especie: {"id", "dias", "enfermos"}}
               ("vacuna", "gb_vacuna", {}),              # {especie: días de protección que quedan}
-              ("retirada", "gb_retirada", {}),          # {especie: día en que acaba su periodo de retirada tras un tratamiento}
               ("cuarentena", "gb_cuarentena", False),   # sin brotes nuevos, pero se da algo menos
               ("estiercol", "gb_estiercol", 0.0),       # kilos de estiércol
               ("ultimo", "gb_ultimo", -1),              # el último día pasado por el ganado
@@ -25,7 +24,7 @@ class EstadoGanaderia(Estado):
               ("seguro_dia", "gb_seguro_dia", -1),      # el día del alta: la cuota se paga cada siete
               ("ayuda", "gb_ayuda", ""),                # la temporada de la última ayuda por cabeza pedida
               ("aviso", "gb_aviso", {}),                # {"pienso": día}: para no repetir el aviso cada día
-              ("retirada", "gb_retirada", {}),          # {especie: [último día sin leche, último día sin sacrificar]}: el medicamento del veterinario
+              ("retirada", "gb_retirada", {}),          # {especie: [último día sin leche, último día sin sacrificar]}: el medicamento del veterinario o del remedio de hierbas
               ("subproductos", "gb_subproductos", {}),  # {"piel_vaca": pieles, "sebo": kilos, "plumas": kilos}: lo que queda al sacrificar y despiezar
               ("despiezada", "gb_despiezada", {}),      # {especie: kilos de la cámara ya despiezados en cortes}
               ("compost", "gb_compost", 0.0),           # kilos de compost hecho

@@ -1,4 +1,4 @@
-"""La despensa del campo: lo que da tu granja llega a tu cocina, a los restaurantes, a tu casa rural y al compostador.
+"""La despensa del campo: lo que da tu granja llega a tu cocina, a los restaurantes, a tu casa rural y al compost de la granja.
 
 No guarda otro inventario: todo sale de donde ya está (el huerto y los frutales, huerto.py; el silo de la parcela,
 agronomia.py; la leche, los huevos y la carne de tu ganado, ganaderia.py; la miel de tus colmenas, apicultura.py; lo
@@ -477,5 +477,5 @@ def opciones(lista_p, D):
                     tr("Lo que da tu granja fuera de la granja. Con todo, que es lo de serie: en el menú de Tu granja lo llevas a casa en la cesta para cocinarlo, "
                        "lo vendes a bares, tabernas, restaurantes y hoteles (mejor que a la cooperativa, con un tope al día y el menú del día, que paga más), "
                        "los desayunos de tu casa rural salen de tu granja y puedes organizar catas de lo que elaboras; y la comida que se echa a perder va al "
-                       "compostador para la parcela. Con solo para casa, la cesta y el compost, sin vender nada. Con no, nada de esto."),
+                       "compost de la granja, para la parcela. Con solo para casa, la cesta y el compost, sin vender nada. Con no, nada de esto."),
                     depende=D("granja"))]
