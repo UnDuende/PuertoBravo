@@ -1786,6 +1786,8 @@ from . import esquema_tren         # noqa: E402  (conducir el tren y el tranvía
 esquema_tren.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_ocio         # noqa: E402  (el tiempo libre: juegos, rivales, golf, póquer, caballos, caza, licencias y carreras deportivas)
 esquema_ocio.aplicar(ESQUEMAS, SECCIONES, TIPOS_LUGAR)
+from . import esquema_caza         # noqa: E402  (la caza aparte: encargos y patrulla, rastreo, caza mayor y caza furtiva)
+esquema_caza.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_vehiculos    # noqa: E402  (más para los vehículos, issue 58: tuneo, claxones, rampas, paracaídas, retos, buceo y pecios)
 esquema_vehiculos.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_locales      # noqa: E402  (trabajar detrás del mostrador y los locales que tomas, issue 55)

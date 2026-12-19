@@ -7,14 +7,22 @@ presas, las licencias y las pruebas deportivas, cada uno en su sección. Aquí e
 el dinero, la amistad o la afinidad, los récords y los retos con los amigos conectados. Los minijuegos que se juegan de
 oído están en ocio_juegos.py, y el póquer en ocio_poquer.py.
 
-Lo que se guarda en la partida va en j.ocio: {"licencias": {id: día hasta el que vale}, "capturas": [{"presa", "carne",
-"piel"}], "records": {clave: marca}, "circuito": {prueba: marca}, "jugadas": {juego: partidas}, "ganadas": {juego: n}}.
+Lo que se guarda en la partida va en j.ocio: {"licencias": {id: día hasta el que vale}, "capturas": [pieza], "records":
+{clave: marca}, "circuito": {prueba: marca}, "jugadas": {juego: partidas}, "ganadas": {juego: n}}. Cada pieza cazada es
+{"presa", "nombre", "carne" y "piel" (lo que pagan, en euros), "kg" (kilos de carne), "calidad" (estrellas por lo limpio
+del tiro), "aderezada" (despiezada en la caseta) y "furtiva" (sin precinto: cazada fuera de la ley y sin que te viera el
+guarda)}. Las de partidas anteriores, sin esos campos, cuentan como calidad 1, enteras, legales y con los kilos de su presa.
+
+Lo demás de la caza vive en sus subsistemas: los encargos y la patrulla contra furtivos (encargos_caza.py), el rastreo y
+el perro (rastreo_caza.py), los animales jefe, las batidas, las embestidas, los trofeos y los guisos (caza_mayor.py) y la
+caza furtiva con su mercado negro (caza_furtiva.py). La caseta del coto (menu_coto) junta lo de todos.
 """
 from .i18n import tr
 from .formato import euros
 import random
 
 from . import azar_comun
+from . import contenido
 from .ajustes import Ajustes
 from .menus import Menu, Opcion, SALIDAS
 
@@ -29,7 +37,8 @@ AJ = Ajustes("ocio", {
     "caballos_corredores": 6, "caballos_carreras_dia": 4, "caballos_margen": 15, "caballos_duracion": 36, "caballos_colocado": 35,
     "caza_segundos": 150, "caza_horas": 3, "caza_dias_estacion": 7, "caza_alquiler": 40, "caza_cartuchos": 8, "caza_guarda_prob": 55,
     "caza_multa_licencia": 600, "caza_multa_veda": 900, "caza_multa_protegida": 2500, "caza_cada": 7, "caza_acercarse": 12, "caza_giro": 15,
-    "caza_reclamo_espera": 20,
+    "caza_reclamo_espera": 20, "caza_calidad_max": 5, "caza_calidad_venta": 10, "caza_despiece_horas": 0.5, "caza_despiece_kg_hora": 30,
+    "caza_despiece_mejora": 25,
     "prueba_escala": 40, "prueba_sprint_seg": 3, "prueba_sprint_aguante": 18, "prueba_respirar_cada": 4, "prueba_aviso_cada": 18,
     "ritmo_correr": 0.34, "ritmo_bici": 0.28, "ritmo_nadar": 0.5, "vel_correr": 4.2, "vel_bici": 10.5, "vel_nadar": 1.5,
 }, {
@@ -339,8 +348,10 @@ def opciones(p, l):
     for lic in licencias_aqui(p, l):
         ops.append(Opcion((lambda lic=lic: licencia_txt(p, lic) + ". " + tr("Sacarla: {v}").format(v=euros(precio_licencia(p, lic)))), (lambda lic=lic: sacar_licencia(p, lic)),
                           ayuda=lic.get("desc", "")))
-    if l.tipo in AJ.lista("tipos_venta_caza") and estado(p)["capturas"]:
-        ops.append(Opcion(lambda: venta_caza_txt(p), lambda: vender_caza(p), ayuda=tr("Te compran la carne y las pieles de lo que has cazado.")))
+    if l.tipo in AJ.lista("tipos_venta_caza") and legales(p):
+        ops.append(Opcion(lambda: venta_caza_txt(p), lambda: vender_caza(p), ayuda=tr("Te compran la carne y las pieles de lo que has cazado con precinto.")))
+    if l.tipo != "coto":                                         # lo del coto va en su caseta (menu_coto)
+        ops += p.sis.caza_mayor.opciones_local(l) + p.sis.caza_furtiva.opciones_local(l)      # los guisos en la taberna; el mercado negro
     return ops
 
 
@@ -528,32 +539,177 @@ def jugar_desafio(p, juego, extra):
 
 
 # ===================================================================== caza
-def capturas_txt(p):
-    c = estado(p)["capturas"]
-    if not c:
-        return tr("No llevas nada cazado.")
+def segun_genero(presa, masc, fem):
+    """La frase entera que toca según el género del nombre de la presa: «un conejo», «una perdiz» («genero»: «m»)."""
+    return fem if str(presa.get("genero", "h") or "h") == "m" else masc
+
+
+def presa_de(p, ident):
+    """La presa de los datos por su identificador, o {} si ya no está (un mod que la quitó)."""
+    return de(p, "presas_caza", ident) or {}
+
+
+def cuantas(presa, n):
+    """«un conejo», «una perdiz», «3 conejos»: una cantidad de una presa, entera."""
+    if int(n) == 1:
+        return segun_genero(presa, tr("un {nombre}"), tr("una {nombre}")).format(nombre=presa.get("nombre", ""))
+    return tr("{n} {plural}").format(n=int(n), plural=presa.get("plural") or presa.get("nombre", ""))
+
+
+def presas_normales(p, aqui=None):
+    """Las presas que salen en una jornada normal en esta localidad: los animales jefe solo salen en su rececho."""
+    aqui = p.mundo.id if aqui is None else aqui
+    return [x for x in lista(p, "presas_caza") if not x.get("jefe") and (not x.get("mapas") or aqui in x["mapas"])]
+
+
+def calidad_activa(p):
+    return bool(p.cfg["caza_calidad"])
+
+
+def estrellas(punteria):
+    """Las estrellas de una pieza, de 1 al máximo, por lo limpio del tiro (de 0 a 1: lo centrado y lo cerca)."""
+    maxc = max(1, AJ.entero("caza_calidad_max"))
+    return max(1, min(maxc, 1 + int(round(max(0.0, min(1.0, float(punteria))) * (maxc - 1)))))
+
+
+def nueva_pieza(p, presa, punteria=0.5, rng=random, furtiva=False):
+    """Una pieza recién cobrada: lo que pagan por su carne y su piel, sus kilos de carne y su calidad."""
+    f = rng.uniform(0.8, 1.2)                                    # cada animal pesa lo suyo: la carne y los kilos van a la par
+    return {"presa": presa["id"], "nombre": presa["nombre"], "carne": int(round(float(presa.get("carne", 0) or 0) * f)),
+            "piel": int(round(float(presa.get("piel", 0) or 0) * rng.uniform(0.8, 1.2))), "kg": round(float(presa.get("kg", 0) or 0) * f, 1),
+            "calidad": estrellas(punteria) if calidad_activa(p) else 1, "aderezada": False, "furtiva": bool(furtiva)}
+
+
+def calidad_pieza(x):
+    try:
+        return max(1, int(x.get("calidad", 1) or 1))
+    except (TypeError, ValueError):
+        return 1
+
+
+def kg_pieza(p, x):
+    """Los kilos de carne de una pieza; una de una partida de antes, los de su presa."""
+    try:
+        return max(0.0, float(x["kg"]))
+    except (KeyError, TypeError, ValueError):
+        return max(0.0, float(presa_de(p, x.get("presa")).get("kg", 0) or 0))
+
+
+def valor_pieza(p, x):
+    """Lo que pagan por una pieza: la carne y la piel, más lo que suben su calidad y el despiece."""
+    base = int(x.get("carne", 0) or 0) + int(x.get("piel", 0) or 0)
+    if base <= 0:
+        return 0
+    extra = 0.0
+    if calidad_activa(p):
+        extra = (calidad_pieza(x) - 1) * AJ("caza_calidad_venta") + (AJ("caza_despiece_mejora") if x.get("aderezada") else 0)
+    return int(round(base * (1.0 + extra / 100.0)))
+
+
+def legales(p):
+    """Las piezas con su precinto: las que se cazaron en regla, o fuera de ella sin la caza furtiva encendida."""
+    return [x for x in estado(p)["capturas"] if not x.get("furtiva")]
+
+
+def furtivas(p):
+    return [x for x in estado(p)["capturas"] if x.get("furtiva")]
+
+
+def valor_capturas(p, piezas=None):
+    return sum(valor_pieza(p, x) for x in (legales(p) if piezas is None else piezas))
+
+
+def _grupo_txt(p, presa, n, cal, aderezada):
+    """Una línea de lo que llevas, entera: «2 piezas de conejo de calidad 3 de 5, despiezadas»."""
+    maxc = AJ.entero("caza_calidad_max")
+    nombre = presa.get("nombre", "")
+    if not calidad_activa(p):
+        return tr("una pieza de {nombre}").format(nombre=nombre) if n == 1 else tr("{n} piezas de {nombre}").format(n=n, nombre=nombre)
+    if n == 1:
+        t = tr("una pieza de {nombre} de calidad {c} de {max}, despiezada") if aderezada else tr("una pieza de {nombre} de calidad {c} de {max}")
+    else:
+        t = tr("{n} piezas de {nombre} de calidad {c} de {max}, despiezadas") if aderezada else tr("{n} piezas de {nombre} de calidad {c} de {max}")
+    return t.format(n=n, nombre=nombre, c=cal, max=maxc)
+
+
+def _lista_piezas(p, piezas):
     cuenta = {}
-    for x in c:
-        cuenta[x["nombre"]] = cuenta.get(x["nombre"], 0) + 1
-    return tr("Llevas: {v}.").format(v=", ".join(f"{k}: {n}" for k, n in cuenta.items()))
+    for x in piezas:
+        clave = (x.get("presa"), x.get("nombre", ""), calidad_pieza(x) if calidad_activa(p) else 1, bool(x.get("aderezada")) and calidad_activa(p))
+        cuenta[clave] = cuenta.get(clave, 0) + 1
+    return ", ".join(_grupo_txt(p, presa_de(p, k[0]) or {"nombre": k[1]}, n, k[2], k[3]) for k, n in cuenta.items())
+
+
+def capturas_txt(p):
+    if not estado(p)["capturas"]:
+        return tr("No llevas nada cazado.")
+    t = tr("Llevas: {v}.").format(v=_lista_piezas(p, legales(p))) if legales(p) else ""
+    if furtivas(p):
+        t = (t + " " if t else "") + tr("Sin precinto, porque las cazaste fuera de la ley: {v}.").format(v=_lista_piezas(p, furtivas(p)))
+    return t
 
 
 def venta_caza_txt(p):
-    c = estado(p)["capturas"]
-    return tr("Vender la carne y las pieles: {n} piezas por {v}").format(n=len(c), v=euros(sum(int(x.get("carne", 0)) + int(x.get("piel", 0)) for x in c)))
+    n = len(legales(p))
+    if n == 1:
+        return tr("Vender la carne y la piel: una pieza por {v}").format(v=euros(valor_capturas(p)))
+    return tr("Vender la carne y las pieles: {n} piezas por {v}").format(n=n, v=euros(valor_capturas(p)))
 
 
 def vender_caza(p):
     o = estado(p)
-    if not o["capturas"]:
+    venta = legales(p)
+    if not venta:
         p.app.son("error")
-        p.decir(tr("No llevas nada que vender. Se caza en los cotos."), True)
+        p.decir(tr("No llevas piezas con precinto. Las que cazaste fuera de la ley no te las compra nadie que trabaje en regla.") if o["capturas"]
+                else tr("No llevas nada que vender. Se caza en los cotos."), True)
         return
-    total = sum(int(x.get("carne", 0)) + int(x.get("piel", 0)) for x in o["capturas"])
-    n = len(o["capturas"])
-    o["capturas"] = []
+    total = valor_capturas(p, venta)
+    o["capturas"] = [x for x in o["capturas"] if x.get("furtiva")]
+    contenido.ingreso(p, "vida", total)                         # en un servidor que lleva la cuenta, el dinero se justifica
     p.dar_dinero(total)
-    p.decir(tr("Vendes {n} piezas por {v}.").format(n=n, v=euros(total)), True)
+    p.son("dinero", cat="interfaz", vol=0.6)
+    p.decir((tr("Vendes una pieza por {v}.") if len(venta) == 1 else tr("Vendes {n} piezas por {v}.")).format(n=len(venta), v=euros(total)), True)
+
+
+def por_despiezar(p):
+    """Las piezas con precinto que aún están enteras: las sin precinto no pasan por la sala del coto."""
+    return [x for x in legales(p) if not x.get("aderezada") and (int(x.get("carne", 0) or 0) or kg_pieza(p, x))]
+
+
+def horas_despiece(p, piezas=None):
+    kg = sum(kg_pieza(p, x) for x in (por_despiezar(p) if piezas is None else piezas))
+    return round(max(AJ("caza_despiece_horas"), kg / max(1.0, AJ("caza_despiece_kg_hora"))) * 4) / 4      # en cuartos de hora
+
+
+def horas_txt(h):
+    """«media hora», «una hora», «2,5 horas»: lo que se tarda, dicho entero."""
+    if h == 0.5:
+        return tr("media hora")
+    if h == 1:
+        return tr("una hora")
+    if h < 1:
+        return tr("{m} minutos").format(m=int(round(h * 60)))
+    return tr("{h} horas").format(h=(str(int(h)) if float(h).is_integer() else str(h).replace(".", ",")))
+
+
+def despiezar(p):
+    """Despieza y prepara en la sala de la caseta las piezas enteras con precinto: valen más al venderlas. Tarda según los
+    kilos: un conejo, un rato; un ciervo, un par de horas."""
+    piezas = por_despiezar(p)
+    if not calidad_activa(p) or not piezas:
+        p.app.son("error")
+        p.decir(tr("No llevas piezas con precinto por despiezar."), True)
+        return False
+    h = horas_despiece(p, piezas)
+    for x in piezas:
+        x["aderezada"] = True
+    p.pasar_horas(h)
+    p.son("cocina_cortar", vol=0.7)
+    p.decir((tr("Despiezas la pieza en la sala de la caseta en {h}: ahora vale un {pct} por ciento más.") if len(piezas) == 1 else
+             tr("Despiezas {n} piezas en la sala de la caseta en {h}: ahora valen un {pct} por ciento más.")).format(
+        n=len(piezas), h=horas_txt(h), pct=int(AJ("caza_despiece_mejora"))), True)
+    return True
 
 
 ARMAS_CAZA_SERIE = ("escopeta", "escopeta_corredera", "escopeta_combate", "rifle", "rifle_palanca", "carabina", "ballesta", "fusil_semi")
@@ -569,20 +725,49 @@ def arma_de_caza(p):
     return None
 
 
+def salir_a_cazar(p, l, extra=None):
+    """Abre la jornada de caza: con tu arma, o alquilando la escopeta del coto. extra: lo que añaden el rastreo (la pieza
+    localizada) o el rececho de un animal jefe."""
+    from . import ocio_juegos as oj
+    arma = arma_de_caza(p)
+    cartuchos = 0
+    if arma is None:
+        if not p.pagar(AJ.entero("caza_alquiler")):
+            return False
+        cartuchos = AJ.entero("caza_cartuchos")
+        arma = "escopeta"
+        p.decir(tr("Alquilas una escopeta con {n} cartuchos.").format(n=cartuchos), True)
+    ctx = {"juego": "caza", "lugar": l.id, "arma": arma, "cartuchos": cartuchos, "alquilada": cartuchos > 0, "rival": {"tipo": "solo"}, "apuesta": 0}
+    ctx.update(extra or {})
+    p.app.abrir(oj.Caza(p.app, p, ctx))
+    return True
+
+
+class Arriba:
+    """El menú de la caseta, para que lo refresquen los subsistemas: se les piden sus opciones mientras se crea."""
+
+    def __init__(self, dar):
+        self.dar = dar
+
+    def refrescar(self, hablar=False):
+        self.dar().refrescar(hablar)
+
+
 def menu_coto(p, l, g, intro=None):
+    """La caseta del coto: la temporada, las licencias, salir a cazar, y lo de cada parte de la caza (el rastreo, los
+    animales jefe y las batidas, los encargos y la patrulla, el despiece, la venta y los trofeos)."""
     app = p.app
 
+    def hacer(f):
+        def g_():
+            f()
+            m.refrescar(False)
+        return g_
+
     def salir():
-        arma = arma_de_caza(p)
-        cartuchos = 0
-        if arma is None:
-            if not p.pagar(AJ.entero("caza_alquiler")):
-                return
-            cartuchos = AJ.entero("caza_cartuchos")
-            arma = "escopeta"
-            p.decir(tr("Alquilas una escopeta con {n} cartuchos.").format(n=cartuchos), True)
-        from . import ocio_juegos as oj
-        app.abrir(oj.Caza(app, p, {"juego": "caza", "lugar": l.id, "arma": arma, "cartuchos": cartuchos, "alquilada": cartuchos > 0, "rival": {"tipo": "solo"}, "apuesta": 0}))
+        salir_a_cazar(p, l, p.sis.rastreo_caza.contexto_caza())
+
+    arriba = Arriba(lambda: m)
 
     def ops():
         o = [Opcion(lambda: temporada_txt(p), ayuda=tr("Qué se puede cazar ahora. Fuera de temporada, o una especie protegida, es una multa si te ve el guarda."))]
@@ -592,9 +777,18 @@ def menu_coto(p, l, g, intro=None):
         o.append(Opcion(tr("Salir a cazar") + ("" if arma else ": " + tr("alquilar escopeta y cartuchos, {v}").format(v=euros(AJ.entero("caza_alquiler")))), salir,
                         ayuda=tr("Una jornada de caza de oído. Flechas izquierda y derecha para girarte, flecha arriba para acercarte despacio, flecha abajo para agacharte, "
                                  "D para usar el reclamo e Intro para disparar. F1 lo repite allí.")))
+        o += p.sis.rastreo_caza.opciones_coto(arriba)
+        o += p.sis.caza_mayor.opciones_coto(l, arriba)
         o.append(Opcion(lambda: capturas_txt(p), ayuda=tr("Lo que has cazado y aún no has vendido.")))
-        if estado(p)["capturas"]:
-            o.append(Opcion(lambda: venta_caza_txt(p), lambda: (vender_caza(p), m.refrescar(False)), ayuda=tr("El coto te compra la carne y las pieles.")))
+        if por_despiezar(p) and calidad_activa(p):
+            o.append(Opcion(lambda: tr("Despiezar las piezas en la sala de la caseta: {h}").format(h=horas_txt(horas_despiece(p))), hacer(lambda: despiezar(p)),
+                            ayuda=tr("Despiezas y preparas las piezas con precinto. Tarda según los kilos de carne, y luego cada pieza vale un {pct} por ciento más.").format(
+                                pct=int(AJ("caza_despiece_mejora")))))
+        if legales(p):
+            o.append(Opcion(lambda: venta_caza_txt(p), hacer(lambda: vender_caza(p)), ayuda=tr("El coto te compra la carne y las pieles de las piezas con precinto.")))
+        o += p.sis.caza_mayor.opciones_trofeos(arriba)
+        o += p.sis.caza_furtiva.opciones_coto(arriba)
+        o += p.sis.encargos_caza.opciones_coto(arriba)
         o.append(Opcion(tr("Volver"), lambda: app.cerrar(m)))
         return o
     m = Menu(app, lambda: l.nombre + ". " + tr("Tienes {v}").format(v=euros(p.j.dinero)), ops, intro=intro)
@@ -606,28 +800,37 @@ def _tipo_txt(t):
     return {"comisaria": tr("el cuartel o la comisaría"), "armeria": tr("una armería"), "coto": tr("un coto")}.get(t, tr(t))
 
 
+def cobrar_multa(p, importe):
+    """Cobra una multa de lo que llevas y, si no llega, del banco. Devuelve lo que se ha podido cobrar."""
+    j = p.j
+    pagado = min(max(0, j.dinero), importe)
+    j.dinero -= pagado
+    resto = importe - pagado
+    if resto and j.banco > 0:
+        b = min(j.banco, resto)
+        j.banco -= b
+        pagado += b
+    p.son("multa", cat="interfaz")
+    return pagado
+
+
+def multa_txt(p, importe, pagado):
+    """La multa dicha con lo que de verdad se ha cobrado. Si no llega, se dice lo que pagas y lo mal que queda."""
+    if pagado >= importe:
+        return tr("Multa de {v}.").format(v=euros(importe))
+    p.cambiar_ciudadania(-1.0)
+    return tr("Te ponen una multa de {v}, pero solo te llega para pagar {pagado}: los vecinos se enteran y no te miran bien.").format(
+        v=euros(importe), pagado=euros(pagado))
+
+
 def multa_caza(p, presa, motivo):
     """El guarda te ha pillado: la multa y te quitan la pieza. motivo: licencia, veda o protegida."""
     importe = AJ.entero({"licencia": "caza_multa_licencia", "veda": "caza_multa_veda", "protegida": "caza_multa_protegida"}[motivo])
-    j = p.j
-    pagado = min(j.dinero, importe)
-    j.dinero -= pagado
-    resto = importe - pagado
-    if resto and j.banco:
-        b = min(j.banco, resto)
-        j.banco -= b
-        resto -= b
-    j.stats["multas_caza"] = j.stats.get("multas_caza", 0) + 1
-    p.son("multa", cat="interfaz")
-    try:
-        p.hon_antecedente(2 if motivo == "protegida" else 1, tr("Caza furtiva"))
-    except Exception:
-        pass
-    t = AJ.frase("frases_caza_" + motivo) + " " + tr("Multa de {v} y te quitan el {nombre}.").format(v=euros(importe), nombre=presa["nombre"])
-    if resto:
-        t += " " + tr("No te llega: quedan {v} a deber.").format(v=euros(resto))
-        p.cambiar_ciudadania(-1.0)
-    return t
+    pagado = cobrar_multa(p, importe)
+    p.j.stats["multas_caza"] = p.j.stats.get("multas_caza", 0) + 1
+    p.hon_antecedente(2 if motivo == "protegida" else 1, tr("Caza furtiva"))
+    quitan = segun_genero(presa, tr("Te quitan el {nombre}."), tr("Te quitan la {nombre}.")).format(nombre=presa["nombre"])
+    return AJ.frase("frases_caza_" + motivo) + " " + multa_txt(p, importe, pagado) + " " + quitan
 
 
 # ===================================================================== caballos
@@ -834,3 +1037,11 @@ def cita_con_juego(p, pers, act, lugar, al_acabar):
     lanzar(p, ctx)
     return True
 
+
+
+def opciones_caza(si_no):
+    """Las opciones de la caza de aquí, para la sección El campo, la caza y la pesca (opciones_campo.py)."""
+    return [si_no("caza_calidad", tr("Calidad de las piezas de caza y despiece"),
+                  tr("Con sí, que es lo de serie, cada pieza que abates tiene de una a cinco estrellas según lo limpio del tiro: centrado y de cerca. "
+                     "Cada estrella de más sube lo que pagan por ella, y en la sala de la caseta del coto puedes despiezar las piezas, que tarda según los kilos "
+                     "y las hace valer más. Con no, todas las piezas valen lo mismo y no se despiezan."))]

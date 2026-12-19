@@ -77,18 +77,21 @@
   {
    "id": "deportes",
    "n": 5,
-   "nombre": "El deporte y las competiciones del gimnasio",
+   "nombre": "El deporte, las competiciones del gimnasio y la caza del coto",
    "version": "1.8.6",
    "clase": "B",
    "oleada": 1,
    "capacidad": "vida",
    "contrato": "liquidacion",
    "sistemas": [
-    "deportes"
+    "deportes",
+    "encargos_caza",
+    "rastreo_caza",
+    "caza_mayor"
    ],
    "estado": "online",
-   "version_cambio": "",
-   "entrada": "En el gimnasio, las playas y la cuadra",
+   "version_cambio": "1.8.9",
+   "entrada": "En el gimnasio, las playas, la cuadra y la caseta del coto",
    "prueba": "pruebas/test_187_deportes.py",
    "perfil_min": "rol_completo"
   },
@@ -482,7 +485,7 @@
   {
    "id": "bajos_fondos",
    "n": 26,
-   "nombre": "Los bajos fondos",
+   "nombre": "Los bajos fondos y la caza furtiva",
    "version": "1.8.6",
    "clase": "D",
    "oleada": 2,
@@ -490,11 +493,12 @@
    "contrato": "instancia",
    "sistemas": [
     "bajos_fondos",
-    "disfraces"
+    "disfraces",
+    "caza_furtiva"
    ],
    "estado": "private",
-   "version_cambio": "1.8.7",
-   "entrada": "En el móvil, Bajos fondos",
+   "version_cambio": "1.8.9",
+   "entrada": "En el móvil, Bajos fondos; el mercado negro de la caza, en las casas de empeños, el contrabando, la taberna y la caseta del coto",
    "prueba": "pruebas/test_199_issue154_pendiente.py",
    "perfil_min": "rol_completo"
   },

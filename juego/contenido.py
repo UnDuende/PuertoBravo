@@ -35,7 +35,7 @@ SISTEMAS = {
     "robo_casas": "delitos", "trabajos_turbios": "delitos", "bajos_fondos": "delitos", "disfraces": "delitos", "suplantacion": "delitos",
     "robo_vehiculos": "delitos", "carreras_ilegales": "delitos", "duelos": "delitos", "fraude_seguro": "delitos", "reconocimiento": "delitos",
     "tactica": "delitos", "crimen_memoria": "delitos", "testigos": "delitos", "poder": "delitos", "sitios_abandonados": "delitos",
-    "torneos": "delitos", "joyeria": "delitos", "menus_crimen": "delitos", "golpes_grandes": "delitos", "criptas": "delitos", "ring_calle": "delitos",
+    "torneos": "delitos", "joyeria": "delitos", "menus_crimen": "delitos", "golpes_grandes": "delitos", "criptas": "delitos", "ring_calle": "delitos", "caza_furtiva": "delitos",
     "heridas": "heridas", "combate_mas": "heridas", "caos": "heridas", "guerra": "heridas",
     "vehiculos_mas": "vehiculos", "realismo": "vehiculos", "combustible": "vehiculos", "desgaste": "vehiculos", "destinos": "vehiculos",
     # la vida
@@ -43,7 +43,7 @@ SISTEMAS = {
     "vida_mas": "vida", "mundo_vida": "vida", "ninera": "vida", "ropa_hijos": "vida", "familia": "vida", "familia_peligro": "vida", "mudanza": "vida",
     "divorcio": "vida", "coche_pareja": "vida", "llevar_conocido": "vida", "suenos": "vida", "esquiva": "vida", "convivencia": "vida",
     "encuentros": "vida", "mascotas": "vida", "recados": "vida", "dormir_calle": "vida", "mente": "vida", "asignaturas": "vida",
-    "muelle_gente": "vida",
+    "muelle_gente": "vida", "encargos_caza": "vida", "rastreo_caza": "vida", "caza_mayor": "vida",
     "oficios_jugados": "oficios", "rituales": "oficios", "grabaciones": "oficios", "seguridad_privada": "oficios",
     # la ciudad
     "ciudad_mas": "ciudad", "cruces": "ciudad", "adultos_ciudad": "ciudad", "noches": "ciudad", "apagones": "ciudad", "cronica": "ciudad",

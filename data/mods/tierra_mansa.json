@@ -1097,6 +1097,9 @@
   {
    "id": "liebre",
    "nombre": "liebre",
+   "genero": "m",
+   "plural": "liebres",
+   "kg": 2.5,
    "estaciones": [
     "otoño",
     "invierno"
@@ -1115,6 +1118,9 @@
   {
    "id": "codorniz",
    "nombre": "codorniz",
+   "genero": "m",
+   "plural": "codornices",
+   "kg": 0.1,
    "estaciones": [
     "verano",
     "otoño"

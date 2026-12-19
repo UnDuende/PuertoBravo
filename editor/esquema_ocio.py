@@ -64,6 +64,11 @@ _NUMEROS = {
     "caza_acercarse": (tr("Caza: metros que te acercas con cada paso"), tr("Caza"), "", 1, 50),
     "caza_giro": (tr("Caza: grados que te giras con cada pulsación"), tr("Caza"), "", 5, 90),
     "caza_reclamo_espera": (tr("Caza: segundos que dura el efecto del reclamo"), tr("Caza"), "", 1, 120),
+    "caza_calidad_max": (tr("Caza: estrellas de la mejor pieza"), tr("Caza"), tr("La calidad de cada pieza va de una a estas estrellas, según lo centrado y lo cerca del tiro."), 1, 10),
+    "caza_calidad_venta": (tr("Caza: cuánto sube lo que pagan por cada estrella de más, por ciento"), tr("Caza"), "", 0, 100),
+    "caza_despiece_horas": (tr("Caza: horas que se tarda como poco en despiezar"), tr("Caza"), tr("Aunque sea una perdiz."), 0.25, 12),
+    "caza_despiece_kg_hora": (tr("Caza: kilos de carne que se despiezan en una hora"), tr("Caza"), tr("Un ciervo de cincuenta kilos, con treinta, son casi dos horas."), 1, 500),
+    "caza_despiece_mejora": (tr("Caza: cuánto sube lo que pagan por una pieza despiezada, por ciento"), tr("Caza"), "", 0, 200),
     "prueba_escala": (tr("Carreras: segundos de carrera que pasan en cada segundo de juego"), tr("Carreras deportivas"), tr("Con cuarenta, diez kilómetros a pie son poco más de un minuto."), 1, 300),
     "prueba_sprint_seg": (tr("Carreras: segundos que dura apretar o aflojar"), tr("Carreras deportivas"), "", 1, 20),
     "prueba_sprint_aguante": (tr("Carreras: fuerzas que gasta apretar, por ciento"), tr("Carreras deportivas"), "", 1, 100),
@@ -79,7 +84,7 @@ _NUMEROS = {
 _ENTEROS = ("amistad_minima", "amistad_gana", "afinidad_gana", "billar_bolas", "dardos_rondas", "dardos_por_ronda", "bolos_tiradas", "bolos_pleno_extra",
             "bolos_semipleno_extra", "golf_agua_prob", "golf_golpes_tope", "tenis_juegos", "poquer_rivales", "poquer_simulaciones", "caballos_corredores",
             "caballos_carreras_dia", "caza_dias_estacion", "caza_alquiler", "caza_cartuchos", "caza_guarda_prob", "caza_multa_licencia", "caza_multa_veda",
-            "caza_multa_protegida", "prueba_respirar_cada")
+            "caza_multa_protegida", "caza_calidad_max", "prueba_respirar_cada")
 # clave: (etiqueta, pestaña, huecos)
 _FRASES = {
     "frases_amigo_viene": (tr("Un amigo acepta venir a jugar"), tr("Frases"), "{n}"),
@@ -176,6 +181,9 @@ ESQUEMAS = {
         c("regularidad", tr("Regularidad, de 0 a 100"), "entero", tr("Con poca, tan pronto gana como llega el último; con mucha, remata bien al final."), minimo=0, maximo=100, defecto=60)]},
     "presa_caza": {"titulo": tr("Presa de caza"), "resumen": lambda d: tr("{n}: carne {c}, piel {p}").format(n=d.get("nombre", "?"), c=d.get("carne", 0), p=d.get("piel", 0)), "campos": [
         c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre"), req=True, ayuda=tr("En singular y en minúsculas: «un jabalí».")),
+        c("genero", tr("Cómo se dice"), "opcion", tr("Para decir bien «un conejo» o «una perdiz»."), ops=[("h", tr("En masculino: un conejo")), ("m", tr("En femenino: una perdiz"))], defecto="h"),
+        c("plural", tr("Nombre en plural"), ayuda=tr("En minúsculas: «jabalíes». Sin valor, el del singular.")),
+        c("desc", tr("Descripción"), "largo", tr("Se oye con la ayuda de la opción, en el rececho de los animales jefe.")),
         c("estaciones", tr("Estaciones en las que se caza"), "textos", tr("Una por línea, con los nombres de las estaciones de los números y frases. Fuera de ellas está en veda.")),
         c("protegida", tr("Especie protegida"), "si_no", tr("No se caza nunca: es la multa más alta.")),
         c("prob", tr("Lo que abunda"), "entero", tr("Peso al sortear qué animal aparece."), minimo=0, maximo=100, defecto=20),
@@ -184,6 +192,17 @@ ESQUEMAS = {
         c("tamano", tr("Tamaño, de 0 a 100"), "entero", tr("Más grande, más fácil de acertar."), minimo=0, maximo=100, defecto=40),
         c("carne", tr("Lo que pagan por su carne"), "entero", minimo=0, maximo=100000),
         c("piel", tr("Lo que pagan por su piel"), "entero", minimo=0, maximo=100000),
+        c("kg", tr("Kilos de carne que da"), "decimal", tr("La carne que se aprovecha, no lo que pesa vivo: un jabalí de setenta kilos da unos cuarenta y cinco. Para los guisos y el despiece."),
+          minimo=0, maximo=2000),
+        c("embiste", tr("Probabilidad de que se te eche encima, por ciento"), "entero", tr("Si la hieres sin abatirla; acorralada al acercarte, menos. Con cero, siempre huye."), minimo=0, maximo=100),
+        c("dano", tr("Daño de su embestida"), "entero", tr("Salud que te quita."), minimo=0, maximo=90),
+        c("lesion", tr("Lesión que te deja su embestida"), "texto", tr("El identificador de una de las lesiones de los atropellos: herida, costillas, pierna o brazo. Sin valor, solo el golpe.")),
+        c("trofeo", tr("Puntos de su trofeo"), "entero", tr("Con cero, no deja trofeo. El coleccionista paga por punto."), minimo=0, maximo=1000),
+        c("batida", tr("Sale en las batidas"), "si_no", tr("Caza mayor que levantan los batidores y los perros.")),
+        c("jefe", tr("Es un animal jefe"), "si_no", tr("No sale en una jornada normal: solo en su rececho con el guía del coto, y siempre deja trofeo.")),
+        c("espera", tr("Días hasta que el guía lo vuelve a localizar"), "entero", tr("Solo para los animales jefe."), minimo=1, maximo=365, defecto=14),
+        c("riesgo_sanitario", tr("Riesgo de su carne sin inspeccionar, por ciento"), "entero", tr("Lo que suma a que alguien enferme si se vende o se come sin el control del veterinario: el jabalí, por ejemplo."),
+          minimo=0, maximo=100),
         c("sonido", tr("Sonido que hace al moverse"), "ref", tr("Sin valor, un crujido entre los matorrales."), ref="sonido"),
         c("responde_reclamo", tr("Acude al reclamo"), "si_no", tr("Con el reclamo, se acerca y se oye más a menudo.")),
         c("mapas", tr("Solo en estas localidades"), "refs", tr("Sin ninguna, en todos los cotos."), ref="mapa")]},
