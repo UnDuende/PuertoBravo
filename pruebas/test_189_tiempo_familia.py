@@ -3,6 +3,8 @@
 
 También: las partidas de antes no saltan de golpe, los hijos mayores cumplen años con los adultos, tu familia cumple
 años contigo y, con la edad, ya no se puede gestar."""
+import pytest
+
 from juego import config
 from juego import familia as F
 from juego.vida_sigue import AJV
@@ -137,3 +139,27 @@ def test_con_la_edad_ya_no_se_puede_gestar(robot):
     assert ("natural", "tu") not in vias and ("adopcion", "") in vias
     p.cfg["envejecer"] = "no"                                    # sin envejecer, la edad no cuenta
     assert ("natural", "tu") in p.fam_vias(pers)
+
+
+@pytest.mark.parametrize("ritmo", config.OPCIONES["familia_ritmo"])
+def test_de_bebe_a_mayor_de_edad_tu_y_tu_pareja_cumplis_sus_dieciocho(robot, ritmo):
+    """Con cualquier ritmo de la familia y todos al mismo ritmo: cuando tu hija cumple dieciocho, tú tienes los que tenías al
+    tenerla y dieciocho más (con un año de margen por el redondeo), y tu pareja también; después seguís a la par."""
+    p = _partida(robot, familia_ritmo=ritmo, envejecer="normal")
+    pers = _pareja(p)
+    _dias(p, 1)                                                  # la primera medianoche de la partida, antes de que nazca
+    edad, edad_pareja = p.vs_edad(), p.vs_edad_de(pers)
+    h = p.fam_nacer("Lucía", sexo="m", pareja=pers["id"])
+    dias = 0
+    while not p.fam_es_adulto(h) and dias < 400:
+        _dias(p, 1)
+        dias += 1
+    assert p.fam_es_adulto(h) and p.vs_anios_hijo(h) == 18
+    assert abs((p.vs_edad() - edad) - 18) <= 1 and abs((p.vs_edad_de(pers) - edad_pareja) - 18) <= 1
+    _dias(p, AJV.entero("normal_dias"))                         # ya sin hijos que crecer: un año por cada año del calendario
+    assert p.vs_anios_hijo(h) == 19 and abs((p.vs_edad() - edad) - p.vs_anios_hijo(h)) <= 1
+
+
+def test_envejecer_normal_es_un_ano_del_calendario():
+    from juego import ganaderia
+    assert AJV.entero("normal_dias") == ganaderia.dias_ano() and AJV.entero("despacio_dias") == 2 * ganaderia.dias_ano()

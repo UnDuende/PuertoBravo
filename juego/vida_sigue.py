@@ -74,7 +74,7 @@ AJR = Ajustes("ropa_olor", {
          "perfume_trato", "barro_cantidad"))
 
 AJV = Ajustes("envejecer", {
-    "edad_inicial": 32, "edad_azar": 4, "despacio_dias": 60, "normal_dias": 30, "madura": 50, "mayor": 65, "anciano": 80,
+    "edad_inicial": 32, "edad_azar": 4, "despacio_dias": 56, "normal_dias": 28, "madura": 50, "mayor": 65, "anciano": 80,
     "velocidad_mayor": 0.95, "velocidad_anciano": 0.9, "notario_precio": 300, "herencia_habilidad": 0.5, "duelo_dias": 4, "duelo_animo": 6,
     "relevo_estres": 50, "relevo_salud_max": 100, "relevo_animo": 55, "relevo_peso": 45, "relevo_peso_anio": 0.3, "relevo_forma": 50,
     "relevo_forma_anio": 0.5, "relevo_cuerpo_azar": 6, "herencia_afinidad": 0.4, "herencia_afinidad_max": 30,
@@ -540,19 +540,33 @@ class VidaSigue:
         """Los años de una persona de tu vida (tu pareja, alguien que conoces): los de sus datos y los que han pasado."""
         return int(_num(pers.get("edad"), AJV("edad_inicial"))) + int(self.vs_anios_pasados())
 
+    def _vs_crecido(self, dias):
+        """Los años que ha crecido en esos días el hijo que más ha crecido, con lo que de verdad ha crecido cada uno (también
+        el día en que nace o en que cumple los dieciocho). Deja apuntado en cada hijo lo crecido, para la próxima vez."""
+        ritmo = max(0.01, self.fam_ritmo())
+        mas = 0.0
+        for h in self.fam_hijos():
+            ahora = self.fam_edad_dias(h)
+            antes = min(ahora, _num(h.get("dias_vistos"), max(0.0, ahora - dias / ritmo)))
+            h["dias_vistos"] = ahora
+            mas = max(mas, self.fam_anios_exactos(h, ahora) - self.fam_anios_exactos(h, antes))
+        return mas
+
     def _vs_anios_en(self, dias):
         """Los años que pasan para los adultos en esos días. Con la opción «El paso del tiempo en la familia» en todos al
-        mismo ritmo (de serie), mientras crece un hijo menor de edad, al ritmo de los hijos: si él cumple diez años, tú y
-        tu pareja también. Si no, o con los hijos más deprisa, al ritmo de Envejecer."""
+        mismo ritmo (de serie), mientras crece un hijo menor de edad, los que crece él: si cumple diez años, tú y tu pareja
+        también. Si no, o con los hijos más deprisa, al ritmo de Envejecer."""
         normal = dias / self._vs_dias_anio()
-        if self.cfg["familia_tiempo"] == "juntos" and self.fam_crecen():
-            return max(normal, dias * self.fam_anios_por_dia())
+        crecido = self._vs_crecido(dias)
+        if self.cfg["familia_tiempo"] == "juntos" and self.fam_activa():
+            return max(normal, crecido)
         return normal
 
     def _vs_dia_edad(self):
         d = self.mv()
         if not envejecer_activo(self):
             d["edad_visto"] = self.dia                           # sin envejecer no se acumula nada para luego
+            self._vs_crecido(0)                                  # ni lo que crecen los hijos
             return
         edad = self.vs_edad()
         if "edad_visto" not in d:                                # una partida de antes: lo que llevaba desde su último cumpleaños, al ritmo de Envejecer
@@ -560,11 +574,11 @@ class VidaSigue:
             d["edad_visto"] = self.dia
         dias = max(0, self.dia - int(_num(d.get("edad_visto"), self.dia)))
         d["edad_visto"] = self.dia
-        self._vs_hijos_mayores()                                 # los ya mayores de edad, con los años de antes de hoy
-        anios = self._vs_anios_en(dias) if dias else 0.0
+        anios = self._vs_anios_en(dias)                          # con cero días, solo apunta lo crecido por los hijos
         d["anios"] = self.vs_anios_pasados() + anios
+        self._vs_hijos_mayores()                                 # quien cumple hoy los dieciocho, con los años de hoy ya contados
         frac = _num(d.get("edad_frac"), 0.0) + anios
-        n = int(frac)
+        n = int(frac + 1e-9)                                     # un año que llega por sumas de decimales no se queda en 0,9999
         d["edad_frac"] = frac - n
         if n <= 0:
             return
@@ -624,7 +638,7 @@ class VidaSigue:
         a = self.fam_anios(h)
         if self.fam_es_adulto(h) and envejecer_activo(self):
             if "anios_18" in h:
-                return a + int(max(0.0, self.vs_anios_pasados() - _num(h.get("anios_18"), 0.0)))
+                return a + int(max(0.0, self.vs_anios_pasados() - _num(h.get("anios_18"), 0.0)) + 1e-9)
             a += int(max(0.0, self.fam_edad_dias(h) - self.fam_dias_para(a)) / self._vs_dias_anio())
         return a
 

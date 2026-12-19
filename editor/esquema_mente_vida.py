@@ -90,7 +90,8 @@ _NUM = {
     "perfume_trato": (tr("Confianza de más con perfume"), "", 0, 100),
     # envejecer
     "edad_inicial": (tr("Edad al empezar"), "", 16, 90), "edad_azar": (tr("Años de más o de menos al azar"), "", 0, 20),
-    "despacio_dias": (tr("Días por año, con envejecer despacio"), "", 1, 1000), "normal_dias": (tr("Días por año, con envejecer normal"), "", 1, 1000),
+    "despacio_dias": (tr("Días por año, con envejecer despacio"), tr("El doble que con normal: un año de edad cada dos años del calendario."), 1, 1000),
+    "normal_dias": (tr("Días por año, con envejecer normal"), tr("Lo coherente es lo que dura el año del calendario del juego: cuatro estaciones de siete días, 28."), 1, 1000),
     "madura": (tr("Edad de la primera frase de la madurez"), "", 18, 120), "mayor": (tr("Edad desde la que vas más despacio"), "", 18, 120),
     "anciano": (tr("Edad desde la que vas aún más despacio"), "", 18, 120),
     "velocidad_mayor": (tr("Velocidad a pie desde esa edad"), tr("1 es la normal."), 0.5, 1), "velocidad_anciano": (tr("Velocidad a pie de anciano"), "", 0.5, 1),
