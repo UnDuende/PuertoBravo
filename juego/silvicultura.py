@@ -25,6 +25,10 @@ from .subsistemas import Subsistema, registrar
 AJ = Ajustes("silvicultura", {
     "precio_var": 8,              # cuánto cambia el precio de un día a otro, por ciento
     "vender_horas": 1.0,          # horas que lleva vender la producción del día
+    "cortafuegos_horas": 6, "cortafuegos_precio": 250, "cortafuegos_dias": 120, "cortafuegos_factor": 0.3,
+    "plaga_pct": 2.0, "plaga_pierde": 10, "tratamiento_horas": 3, "tratamiento_precio": 180, "tratamiento_dias": 90,
+    "mejora_horas": 3, "mejora_precio": 90, "mejora_dias": 60, "mejora_pct": 25,
+    "certificado_horas": 2, "certificado_precio": 600, "certificado_dias": 180, "certificado_pct": 15,
 }, {
     "frases_sin_parcela": ["Primero compra una parcela forestal en la cooperativa: sin bosque no hay aprovechamientos."],
     "frases_temporada": ["Ahora no es temporada de {producto}: se recoge en {temporada}."],
@@ -34,7 +38,17 @@ AJ = Ajustes("silvicultura", {
     "frases_elaborar": ["Elaboras {salida}: gastas {cantidad} kilos de {entrada}."],
     "frases_venta": ["La cooperativa te compra lo del bosque: {lista}. Te paga {euros}."],
     "frases_nada_vender": ["No tienes nada del bosque para vender."],
-})
+    "frases_cortafuegos": ["Abres una faja cortafuegos alrededor de la parcela: {euros}. Durante {dias} días el fuego lo tendrá mucho más difícil."],
+    "frases_cortafuegos_ya": ["El cortafuegos todavía está abierto: quedan {dias} días."],
+    "frases_tratamiento": ["Tratas el arbolado contra plagas y hongos: {euros}. Durante {dias} días la parcela queda protegida."],
+    "frases_tratamiento_ya": ["El tratamiento contra plagas sigue vigente: quedan {dias} días."],
+    "frases_mejora": ["Podas y abonas la parcela: {euros}. Durante {dias} días los aprovechamientos dan un {pct}% más."],
+    "frases_mejora_ya": ["La poda y el abono aún hacen efecto: quedan {dias} días."],
+    "frases_certificado": ["El técnico certifica la gestión sostenible de tu bosque: {euros}. Durante {dias} días la madera y lo del bosque se pagan un {pct}% más."],
+    "frases_certificado_ya": ["La certificación sigue en vigor: quedan {dias} días."],
+    "frases_plaga": ["¡Plaga en tu parcela forestal! Los técnicos retiran {n} árboles afectados. Tratarla a tiempo evita que vuelva."],
+    "frases_sin_arboles": ["Tu parcela no tiene árboles que cuidar."],
+}, cero=("precio_var", "cortafuegos_factor", "plaga_pct", "plaga_pierde", "mejora_pct", "certificado_pct", "vender_horas"))
 
 PRODUCTOS = []      # los de los datos, en orden
 RECETAS = []        # las de los datos, en orden
@@ -65,6 +79,9 @@ def _nombre_entrada(ident):
 class Silvicultura(Subsistema):
     nombre = "silvicultura"
 
+    def conectar(self, eventos):
+        eventos.escuchar("dia_nuevo", self._al_dia)
+
     def st(self):
         return self.p.j.silvicultura
 
@@ -79,6 +96,74 @@ class Silvicultura(Subsistema):
 
     def tiene_bosque(self):
         return bool(self.si() and self.p.sis.bosque.si() and self.p.j.bosque.parcela)
+
+    # ------------------------------------------------------------------ gestión del bosque
+    def _gestion(self):
+        st = self.st()
+        if not isinstance(st.gestion, dict):
+            st.gestion = {}
+        return st.gestion
+
+    def gestion_activa(self, clave):
+        g = self._gestion()
+        if clave not in g:
+            return False
+        return int(self.p.dia) - int(g[clave]) < AJ.entero(clave + "_dias")
+
+    def dias_gestion(self, clave):
+        if not self.gestion_activa(clave):
+            return 0
+        return AJ.entero(clave + "_dias") - (int(self.p.dia) - int(self._gestion()[clave]))
+
+    def factor_incendio(self):
+        """Lo que multiplica al riesgo de incendio del bosque si el cortafuegos está abierto."""
+        if not self.tiene_bosque():
+            return 1.0
+        return AJ("cortafuegos_factor") if self.gestion_activa("cortafuegos") else 1.0
+
+    def factor_mejora(self):
+        return 1.0 + AJ("mejora_pct") / 100.0 if self.tiene_bosque() and self.gestion_activa("mejora") else 1.0
+
+    def factor_certificado(self):
+        return 1.0 + AJ("certificado_pct") / 100.0 if self.si() and self.gestion_activa("certificado") else 1.0
+
+    def _empezar_gestion(self, clave, precio, horas, frase, frase_ya, params):
+        p = self.p
+        if not self.tiene_bosque():
+            p.decir(AJ.frase("frases_sin_parcela"), True)
+            return False
+        if self.gestion_activa(clave):
+            p.decir(AJ.frase(frase_ya, dias=self.dias_gestion(clave)), True)
+            return False
+        if not self.si():
+            return False
+        if self.p.sis.bosque.ocupadas() <= 0:
+            p.decir(AJ.frase("frases_sin_arboles"), True)
+            return False
+        coste = AJ.entero(precio)
+        if coste > 0 and not p.pagar(coste):
+            return False
+        self._gestion()[clave] = int(p.dia)
+        p.pasar_horas(AJ(horas))
+        self._stat("gestion_" + clave)
+        p.decir(AJ.frase(frase, euros=euros(coste), **params), True)
+        return True
+
+    def cortafuegos(self):
+        return self._empezar_gestion("cortafuegos", "cortafuegos_precio", "cortafuegos_horas", "frases_cortafuegos", "frases_cortafuegos_ya",
+                                     {"dias": AJ.entero("cortafuegos_dias")})
+
+    def tratar_plagas(self):
+        return self._empezar_gestion("tratamiento", "tratamiento_precio", "tratamiento_horas", "frases_tratamiento", "frases_tratamiento_ya",
+                                     {"dias": AJ.entero("tratamiento_dias")})
+
+    def podar_abonar(self):
+        return self._empezar_gestion("mejora", "mejora_precio", "mejora_horas", "frases_mejora", "frases_mejora_ya",
+                                     {"dias": AJ.entero("mejora_dias"), "pct": AJ.entero("mejora_pct")})
+
+    def certificar(self):
+        return self._empezar_gestion("certificado", "certificado_precio", "certificado_horas",
+                                     "frases_certificado", "frases_certificado_ya", {"dias": AJ.entero("certificado_dias"), "pct": AJ.entero("certificado_pct")})
 
     def _hay(self, ident):
         if ident == "tablones_roble":
@@ -105,6 +190,28 @@ class Silvicultura(Subsistema):
                 st.brutos.pop(ident, None)
         return toma
 
+    def _al_dia(self, dia=None, azar=None):
+        p, st = self.p, self.st()
+        if not self.tiene_bosque():
+            return
+        dia = int(p.dia if dia is None else dia)
+        if int(st.ultimo) == dia:
+            return
+        st.ultimo = dia
+        if self.gestion_activa("tratamiento") or TM.estacion(p) not in ("primavera", "verano"):
+            return
+        rng = random.Random("silvicultura:plaga:{d}".format(d=dia))
+        if rng.random() * 100 >= AJ("plaga_pct"):
+            return
+        arboles = p.sis.bosque.ocupadas()
+        if arboles <= 0:
+            return
+        n = max(1, int(round(arboles * AJ("plaga_pierde") / 100.0)))
+        perdidos = p.sis.bosque.perder_arboles(n, rng)
+        if perdidos > 0:
+            self._stat("perdidos_plaga", perdidos)
+            p.decir(AJ.frase("frases_plaga", n=perdidos), True)
+
     # ------------------------------------------------------------------ recoger
     def recolectar(self, x):
         p = self.p
@@ -128,7 +235,7 @@ class Silvicultura(Subsistema):
         coste = float(x.get("coste", 0) or 0)
         if coste > 0 and not p.pagar(coste):
             return 0.0
-        kg = float(x.get("kg", 0) or 0)
+        kg = round(float(x.get("kg", 0) or 0) * self.factor_mejora(), 2)
         if not isinstance(st.brutos, dict):
             st.brutos = {}
         st.brutos[x["id"]] = round(float(st.brutos.get(x["id"], 0) or 0) + kg, 2)
@@ -170,7 +277,8 @@ class Silvicultura(Subsistema):
 
     # ------------------------------------------------------------------ vender
     def _factor(self, clave):
-        return 1.0 + random.Random(int(self.p.dia) * 10111 + sum(ord(x) for x in str(clave))).uniform(-1, 1) * AJ("precio_var") / 100.0
+        f = 1.0 + random.Random(int(self.p.dia) * 10111 + sum(ord(x) for x in str(clave))).uniform(-1, 1) * AJ("precio_var") / 100.0
+        return f * self.factor_certificado()
 
     def existencias(self, rid):
         return max(0, int((self.st().productos or {}).get(rid, 0) or 0)) if self.si() else 0
@@ -258,6 +366,22 @@ class Silvicultura(Subsistema):
                 else:
                     falta = tr("Te falta {falta} kg de {entrada}.").format(falta=round(float(r.get("kg", 0) or 0) - hay, 2), entrada=entrada)
                     res.append(Opcion(etiqueta + " · " + falta, lambda: None, ayuda=falta))
+            res.append(Opcion(lambda: tr("Cortafuegos: {euros}, {horas} h").format(euros=euros(AJ.entero("cortafuegos_precio")), horas=AJ.entero("cortafuegos_horas"))
+                              + (tr(" · quedan {d} días").format(d=self.dias_gestion("cortafuegos")) if self.gestion_activa("cortafuegos") else ""),
+                              lambda: hacer(self.cortafuegos), callado=True,
+                              ayuda=tr("Durante {dias} días el fuego lo tendrá mucho más difícil.").format(dias=AJ.entero("cortafuegos_dias"))))
+            res.append(Opcion(lambda: tr("Tratar plagas y hongos: {euros}, {horas} h").format(euros=euros(AJ.entero("tratamiento_precio")), horas=AJ.entero("tratamiento_horas"))
+                              + (tr(" · quedan {d} días").format(d=self.dias_gestion("tratamiento")) if self.gestion_activa("tratamiento") else ""),
+                              lambda: hacer(self.tratar_plagas), callado=True,
+                              ayuda=tr("Durante {dias} días la parcela queda protegida contra plagas.").format(dias=AJ.entero("tratamiento_dias"))))
+            res.append(Opcion(lambda: tr("Podar y abonar: {euros}, {horas} h").format(euros=euros(AJ.entero("mejora_precio")), horas=AJ.entero("mejora_horas"))
+                              + (tr(" · quedan {d} días").format(d=self.dias_gestion("mejora")) if self.gestion_activa("mejora") else ""),
+                              lambda: hacer(self.podar_abonar), callado=True,
+                              ayuda=tr("Durante {dias} días los aprovechamientos dan un {pct}% más.").format(dias=AJ.entero("mejora_dias"), pct=AJ.entero("mejora_pct"))))
+            res.append(Opcion(lambda: tr("Certificar la gestión: {euros}, {horas} h").format(euros=euros(AJ.entero("certificado_precio")), horas=AJ.entero("certificado_horas"))
+                              + (tr(" · quedan {d} días").format(d=self.dias_gestion("certificado")) if self.gestion_activa("certificado") else ""),
+                              lambda: hacer(self.certificar), callado=True,
+                              ayuda=tr("Durante {dias} días lo vendido se paga un {pct}% más.").format(dias=AJ.entero("certificado_dias"), pct=AJ.entero("certificado_pct"))))
             if self.valor() > 0:
                 res.append(Opcion(tr("Vender lo del bosque: {euros}").format(euros=euros(self.valor())),
                                   lambda: hacer(self.vender), callado=True,

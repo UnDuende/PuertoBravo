@@ -9,4 +9,6 @@ class EstadoSilvicultura(Estado):
     CAMPOS = (("recogidos", "sv_ultimo", {}),         # {producto: día en que se recogió por última vez}
               ("brutos", "sv_brutos", {}),             # {producto: kilos en el almacén}
               ("productos", "sv_productos", {}),       # {receta: unidades listas para vender}
-              ("stats", "sv_stats", {}))               # lo recogido, elaborado y vendido
+              ("stats", "sv_stats", {}),               # lo recogido, elaborado y vendido
+              ("gestion", "sv_gestion", {}),           # {cortafuegos, plaga, mejora, certificado: día en que se hizo}
+              ("ultimo", "sv_ultimo_dia", -1))         # último día revisado (plagas)

@@ -7,6 +7,23 @@ from .esquema_ganaderia import _campos, c, _HORAS, _PCT
 _NUM_SILVICULTURA = {
     "precio_var": (tr("Lo que sube o baja cada día el precio de lo del bosque"), _PCT, 0, 100),
     "vender_horas": (tr("Horas que lleva vender lo del bosque en la cooperativa"), _HORAS, 0, 24),
+    "cortafuegos_horas": (tr("Horas que lleva abrir un cortafuegos"), _HORAS, 0, 24),
+    "cortafuegos_precio": (tr("Euros que cuesta abrir el cortafuegos"), tr("Euros"), 0, 100000),
+    "cortafuegos_dias": (tr("Días que protege el cortafuegos"), tr("Días"), 0, 3650),
+    "cortafuegos_factor": (tr("Lo que multiplica al riesgo de incendio con cortafuegos"), _PCT, 0, 100),
+    "plaga_pct": (tr("Probabilidad diaria de plaga en primavera y verano (con 0 no hay plagas)"), _PCT, 0, 100),
+    "plaga_pierde": (tr("Porcentaje de árboles que se pierden en cada plaga"), _PCT, 0, 100),
+    "tratamiento_horas": (tr("Horas que lleva tratar la parcela contra plagas"), _HORAS, 0, 24),
+    "tratamiento_precio": (tr("Euros que cuesta el tratamiento contra plagas"), tr("Euros"), 0, 100000),
+    "tratamiento_dias": (tr("Días que protege el tratamiento"), tr("Días"), 0, 3650),
+    "mejora_horas": (tr("Horas que lleva podar y abonar la parcela"), _HORAS, 0, 24),
+    "mejora_precio": (tr("Euros que cuestan la poda y el abono"), tr("Euros"), 0, 100000),
+    "mejora_dias": (tr("Días que dura la mejora de los aprovechamientos"), tr("Días"), 0, 3650),
+    "mejora_pct": (tr("Porcentaje extra que dan los aprovechamientos con poda y abono"), _PCT, 0, 500),
+    "certificado_horas": (tr("Horas que lleva tramitar la certificación"), _HORAS, 0, 24),
+    "certificado_precio": (tr("Euros que cuesta la certificación"), tr("Euros"), 0, 100000),
+    "certificado_dias": (tr("Días que dura la certificación"), tr("Días"), 0, 3650),
+    "certificado_pct": (tr("Porcentaje extra que se paga con la certificación"), _PCT, 0, 500),
 }
 
 _PRODUCTO = [

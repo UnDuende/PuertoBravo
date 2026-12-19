@@ -102,3 +102,64 @@ def test_sin_parcela_o_apagada_no_hay_aprovechamientos(robot):
     p.cfg["silvicultura"] = False
     assert not p.sis.silvicultura.si()
     assert S.opciones(lambda k, n, a: {"k": k, "n": n, "a": a})[0]["k"] == "silvicultura"
+
+# ====================================================================== gestión del bosque
+def _con_arboles(robot, dinero=50000):
+    p = _bosque(robot, dinero=dinero)
+    p.j.bosque.rodales = {"pino": {"adultos": 10, "jovenes": [3, 5, 7]}}
+    return p
+
+
+def test_cortafuegos_poda_y_certificado_mejoran_bosque(robot):
+    p = _con_arboles(robot)
+    s = p.sis.silvicultura
+    assert s.cortafuegos() and s.gestion_activa("cortafuegos")
+    assert s.dias_gestion("cortafuegos") == 120
+    assert s.factor_incendio() == 0.3
+    assert not s.cortafuegos() and "todavía está abierto" in robot.dicho()
+    p.dia += 121
+    assert not s.gestion_activa("cortafuegos") and s.factor_incendio() == 1.0
+    # poda y abono: los aprovechamientos dan un 25 % más
+    assert s.recolectar(S.producto("lena")) == 60
+    p.j.bosque.parcela = True
+    p.j.silvicultura.recogidos = {}
+    assert s.podar_abonar() and s.factor_mejora() == 1.25
+    assert s.recolectar(S.producto("lena")) == 75
+    # certificación: lo vendido se paga un 15 % más
+    assert s.certificar() and abs(s.factor_certificado() - 1.15) < 1e-9
+    assert not s.certificar() and "sigue en vigor" in robot.dicho()
+    g = s._gestion()
+    guardado = g.pop("certificado")
+    sin = s._factor("lena")
+    g["certificado"] = guardado
+    con = s._factor("lena")
+    assert abs(con / sin - 1.15) < 1e-9
+
+
+def test_sin_arboles_no_se_hace_gestion(robot):
+    p = _bosque(robot)
+    s = p.sis.silvicultura
+    assert not s.cortafuegos() and "no tiene árboles" in robot.dicho()
+    assert not s.certificar()
+
+
+def test_la_plaga_retira_arboles_y_el_tratamiento_protege(robot):
+    p = _con_arboles(robot, dinero=50000)
+    s = p.sis.silvicultura
+    p.dia = _dia_de(p, "verano")
+    antes = S.AJ.n["plaga_pct"]
+    try:
+        S.AJ.n["plaga_pct"] = 100.0
+        S.AJ.n["plaga_pierde"] = 20.0
+        assert s.tratar_plagas() and s.gestion_activa("tratamiento")
+        s._al_dia()
+        assert p.sis.bosque.ocupadas() == 13
+        p.j.silvicultura.gestion["tratamiento"] = p.dia - 91
+        p.j.silvicultura.ultimo = -1
+        s._al_dia()
+        assert p.sis.bosque.ocupadas() == 10
+        assert p.j.silvicultura.stats["perdidos_plaga"] == 3
+        assert "Plaga" in robot.dicho()
+    finally:
+        S.AJ.n["plaga_pct"] = antes
+        S.AJ.n["plaga_pierde"] = 10.0

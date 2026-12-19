@@ -13416,7 +13416,24 @@
     {
       "id": "general",
       "precio_var": 8,
-      "vender_horas": 1.0
+      "vender_horas": 1.0,
+      "cortafuegos_horas": 6,
+      "cortafuegos_precio": 250,
+      "cortafuegos_dias": 120,
+      "cortafuegos_factor": 0.3,
+      "plaga_pct": 2.0,
+      "plaga_pierde": 10,
+      "tratamiento_horas": 3,
+      "tratamiento_precio": 180,
+      "tratamiento_dias": 90,
+      "mejora_horas": 3,
+      "mejora_precio": 90,
+      "mejora_dias": 60,
+      "mejora_pct": 25,
+      "certificado_horas": 2,
+      "certificado_precio": 600,
+      "certificado_dias": 180,
+      "certificado_pct": 15
     }
   ],
   "productos_silvicultura": [
@@ -13583,5 +13600,4 @@
       "precio": 90
     }
   ]
-
 }
