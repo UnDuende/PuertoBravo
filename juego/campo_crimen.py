@@ -13,10 +13,15 @@ Todo se engancha a lo que ya hay, sin contadores sueltos:
 - El soborno es caro (mucho más que la multa), solo se intenta de tarde en tarde y puede salir mal: si el inspector no lo
   acepta, es otro delito más. Se paga en efectivo y se come antes el dinero negro que lleves.
 - Tu gente de la banda te acompaña en la protección y en los sabotajes.
+- Los golpes del campo por tu cuenta, que no piden granja, en la cooperativa: robar gasóleo o cobre del riego, despiezar
+  un tractor robado, vender semilla falsa, reetiquetar partidas, aceite cortado, el matadero clandestino, la tala sin
+  permiso, deshacerse de residuos en el río, las peleas de animales, la usura con las tierras... Cada uno con sus horas,
+  su espera, su riesgo según el grado y, si te pillan, la multa, la denuncia y el antecedente; entre golpe y golpe, unos
+  días de calma.
 
-En el menú de tu granja (menus_granja.py). Opción «Delitos del campo» con grados. En un servidor, con la capacidad «delitos»
-(el fraude al seguro, nunca). Los números, las frases y los encargos de sabotaje, en evolucion.json (ajuste «campo_crimen»
-y «sabotajes_campo»), con el editor. Subsistema p.sis.campo_crimen; el estado en j.campo_crimen (estado_campo_crimen.py).
+En el menú de tu granja (menus_granja.py), y los golpes por tu cuenta en la cooperativa. Opción «Delitos del campo» con grados. En un servidor, con la capacidad «delitos»
+(el fraude al seguro, nunca). Los números, las frases, los encargos de sabotaje y los golpes, en evolucion.json (ajuste
+«campo_crimen», «sabotajes_campo» y «delitos_campo»), con el editor. Subsistema p.sis.campo_crimen; el estado en j.campo_crimen (estado_campo_crimen.py).
 """
 import random
 
@@ -24,6 +29,7 @@ from . import campo_lances as L
 from . import contenido
 from . import fraude_seguro
 from . import ganaderia as G
+from . import trabajos_mundo as TM
 from .ajustes import Ajustes, quien_es
 from .formato import euros
 from .i18n import tr
@@ -34,8 +40,8 @@ AJ = Ajustes("campo_crimen", {
     # la protección
     "proteccion_cada": 7, "proteccion_horas": 3, "proteccion_min": 60, "proteccion_max": 140, "agricultores_min": 2, "agricultores_max": 4,
     "proteccion_fuerza": 2.0, "proteccion_denuncia_pct": 10, "proteccion_busqueda": 2, "herida_min": 8, "herida_max": 20,
-    # los sabotajes
-    "sabotaje_cada": 3, "sabotaje_denuncia_pct": 15,
+    # los sabotajes y los golpes por tu cuenta
+    "sabotaje_cada": 3, "sabotaje_denuncia_pct": 15, "golpe_cada": 2, "golpe_ciudadania": 2,
     # el fraude al seguro agrario y a la ayuda
     "fraude_cada": 14, "fraude_cabezas": 2, "fraude_pillado_pct": 30, "fraude_busqueda": 1, "inflar_pct": 50, "ayuda_inspeccion_pct": 25,
     "ayuda_multa_veces": 3, "ayuda_busqueda": 1,
@@ -64,6 +70,8 @@ AJ = Ajustes("campo_crimen", {
     "frases_soborno_bien": [tr("El inspector cuenta los billetes sin mirarte y rompe el acta. Te ha costado {euros}.")],
     "frases_soborno_mal": [tr("El inspector se queda mirando el sobre: «Esto también va en el acta». Ahora es soborno, además de lo otro.")],
     "frases_inspeccion_vence": [tr("No has pagado la multa de la inspección: el inspector te denuncia y te la cobran del banco, {euros}.")],
+    "frases_golpe_calma": [tr("Después del último golpe la guardia rural anda por los caminos. Deja pasar unos días.")],
+    "frases_golpe_multa": [tr("Te denuncian por {delito} y te ponen una multa de {euros}, que sale del banco.")],
 }, cero=("proteccion_denuncia_pct", "sabotaje_denuncia_pct", "fraude_pillado_pct", "ayuda_inspeccion_pct", "engorde_pillado_pct", "lavado_riesgo_pct",
          "lavado_comision", "soborno_acepta_pct", "proteccion_busqueda", "fraude_busqueda", "ayuda_busqueda", "engorde_busqueda", "lavado_busqueda",
          "soborno_busqueda"))
@@ -71,11 +79,13 @@ AJ = Ajustes("campo_crimen", {
 AZAR = random.Random()                 # sus tiradas no tocan el azar del resto del juego
 GRADOS = ("normal", "suave", "realista", "no")
 SABOTAJES = []                         # los encargos de sabotaje de los datos (sabotajes_campo): se llenan en configurar()
+GOLPES = []                            # los golpes del campo por tu cuenta (delitos_campo)
 
 
 def configurar(datos):
-    """Los encargos de sabotaje de los datos (evolucion.json) y de los mods que los traigan."""
+    """Los encargos de sabotaje y los golpes de los datos (evolucion.json) y de los mods que los traigan."""
     SABOTAJES[:] = [dict(e) for e in datos.get("sabotajes_campo", []) if isinstance(e, dict) and e.get("id") and e.get("nombre")]
+    GOLPES[:] = [dict(e) for e in datos.get("delitos_campo", []) if isinstance(e, dict) and e.get("id") and e.get("nombre") and e.get("hecho")]
 
 
 @registrar
@@ -213,6 +223,70 @@ class CampoCrimen(Subsistema):
             self._denuncia(int(G.num(s, "busqueda", 2)), delito)
             t += " " + AJ.frase("frases_sabotaje_denuncia", rng=azar)
         return t
+
+    # ------------------------------------------------------------------ los golpes por tu cuenta, en la cooperativa
+    def golpe_motivo(self, g):
+        """Por qué no se puede dar ahora ese golpe; cadena vacía si se puede."""
+        if not self._listo("golpe", AJ("golpe_cada")):
+            return AJ.frase("frases_golpe_calma")
+        falta = int(G.num(g, "cada", 7)) - (int(self.p.dia) - int((self.st().ultima or {}).get("g_" + g["id"], -9999)))
+        if falta > 0:
+            return tr("Ese golpe ya lo diste hace poco: espera {dias} días.").format(dias=falta)
+        return ""
+
+    def golpe(self, g, azar=AZAR):
+        """Un golpe del campo de los datos: si sale bien, dinero negro; si te pillan, la multa del banco, la denuncia y el antecedente."""
+        motivo = self.golpe_motivo(g)
+        if motivo:
+            self.p.app.son("error")
+            return motivo
+        self._marcar("golpe")
+        self._marcar("g_" + g["id"])
+        L.horas(self.p, G.num(g, "horas", 3))
+        delito = str(g.get("delito") or g["nombre"])
+        if azar.random() * 100 < self._riesgo(G.num(g, "riesgo", 20)):
+            multa = int(G.num(g, "multa", 500))
+            self.p.j.banco -= multa
+            self._denuncia(int(G.num(g, "busqueda", 2)), delito)
+            self.p.cambiar_ciudadania(-AJ("golpe_ciudadania"))
+            self.p.son("multa", vol=0.6)
+            self._stat("golpes_pillado")
+            return quien_es(str(g.get("pillado") or "")) + " " + AJ.frase("frases_golpe_multa", rng=azar, delito=delito, euros=euros(multa))
+        botin = self._negro(azar.uniform(G.num(g, "botin_min", 100), max(G.num(g, "botin_min", 100), G.num(g, "botin_max", 200))))
+        self.p.son(str(g.get("sonido") or "sabotaje"), vol=0.6)
+        self._stat("golpes")
+        return quien_es(str(g["hecho"]).replace("{euros}", euros(botin)))
+
+    def opciones_lugar(self, l):
+        """En la cooperativa del campo (oficios_jugados.extras): los golpes por tu cuenta, que no piden granja."""
+        if not self.si() or l is None or TM.campo_de(l) is None or not GOLPES:
+            return []
+        p = self.p
+
+        def abrir():
+            def hacer(g):
+                def f():
+                    t = self.golpe(g)
+                    if t:
+                        p.app.decir(t, True)
+                    m.refrescar(False)
+                return f
+
+            def ops():
+                res = []
+                for g in GOLPES:
+                    texto = tr("{golpe}: unos {euros} en negro").format(golpe=g["nombre"], euros=euros(int((G.num(g, "botin_min", 100) + G.num(g, "botin_max", 200)) / 2)))
+                    mot = self.golpe_motivo(g)
+                    res.append(Opcion(texto if not mot else tr("{texto}. Ahora no: {motivo}").format(texto=texto, motivo=mot.rstrip(".")), hacer(g), callado=True,
+                                      ayuda=tr("{ayuda} Si te pillan, multa de {euros}, denuncia y antecedentes.").format(ayuda=str(g.get("ayuda") or ""),
+                                                                                                                  euros=euros(int(G.num(g, "multa", 500))))))
+                return res + [Opcion(tr("Volver"), lambda: p.app.cerrar(m), ayuda=tr("Vuelve a la cooperativa. También sirve Escape."))]
+            m = Menu(p.app, tr("Los golpes del campo"), ops)
+            p.app.abrir(m)
+        return [Opcion(tr("Los golpes del campo"), abrir,
+                       ayuda=tr("Delitos por tu cuenta que no piden granja: el gasóleo y el cobre de otros, un tractor robado, semilla falsa, aceite cortado, la "
+                                "tala sin permiso, las peleas de animales, la usura... Es dinero negro, cada golpe tiene su riesgo y entre uno y otro hay que "
+                                "dejar pasar unos días."))]
 
     # ------------------------------------------------------------------ los fraudes
     def fraude_motivo(self):
@@ -432,7 +506,9 @@ def opciones(lista_p):
     return [lista_p("campo_crimen", tr("Delitos del campo"), {"normal": tr("normal"), "suave": tr("suave"), "realista": tr("realista"), "no": tr("no")},
                     tr("En el menú de tu granja, Los tratos sucios del campo: cobrar la protección a los agricultores, encargos de sabotaje, partes falsos al "
                        "seguro agrario, inflar la ayuda de la temporada, anabolizantes en el ganado y pasar dinero negro por las cuentas de la granja. Lo que se "
-                       "cobra es dinero negro, que hay que blanquear; si te pillan, te denuncian y te buscan, y una inspección te deja una multa que puedes pagar o "
+                       "cobra es dinero negro, que hay que blanquear. En la cooperativa, los golpes del campo por tu cuenta (robar gasóleo o cobre, un "
+                       "tractor robado, semilla falsa, aceite cortado, la tala sin permiso, las peleas de animales, la usura...). Si te pillan, te denuncian y "
+                       "te buscan, y una inspección te deja una multa que puedes pagar o "
                        "intentar arreglar con un soborno caro y arriesgado. Con normal, que es lo de serie, el riesgo de siempre; con suave, la mitad; con "
                        "realista, más. Con no, nada de esto. En un servidor en línea, con los delitos encendidos, y nunca el fraude al seguro."),
                     depende="ganaderia")]
