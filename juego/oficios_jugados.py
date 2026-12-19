@@ -250,11 +250,14 @@ def aplicar_efectos(p, ef):
 
 
 def extras(p, l):
-    """Lo que ponen los subsistemas en el menú de un sitio: los oficios, los deportes, los alquileres, la familia..."""
+    """Lo que ponen los subsistemas en el menú de un sitio: los oficios, los deportes, los alquileres, la familia...
+    Llega también a los menús propios de un sitio (el museo, el hotel, el golf) y, si hay algo, un sitio sin menú abre uno
+    (menus_lugar.lugar): por eso la persona que no se deja conquistar va aquí, para que se llegue a ella en todos sus sitios."""
     if l is None or not hasattr(p, "sis"):
         return []
     return (p.sis.oficios.opciones_lugar(l) + p.sis.deportes.opciones_lugar(l) + p.sis.alquileres.opciones_lugar(l)
-            + p.sis.familia_prota.opciones_lugar(l) + p.sis.vehiculos_mas.opciones_lugar(l) + p.sis.negocios_vivos.opciones_lugar(l) + p.sis.afluencia.opciones_lugar(l) + p.sis.ciudad_mas.opciones_lugar(l) + p.sis.vida_mas.opciones_lugar(l) + p.sis.mundo_vida.opciones_lugar(l) + p.sis.adultos_ciudad.opciones_lugar(l) + p.sis.clasif.opciones_lugar(l) + p.sis.tratos_hampa.opciones_lugar(l) + p.sis.naturaleza.opciones_lugar(l) + p.sis.asociacion.opciones_lugar(l))
+            + p.sis.familia_prota.opciones_lugar(l) + p.sis.vehiculos_mas.opciones_lugar(l) + p.sis.negocios_vivos.opciones_lugar(l) + p.sis.afluencia.opciones_lugar(l) + p.sis.ciudad_mas.opciones_lugar(l) + p.sis.vida_mas.opciones_lugar(l) + p.sis.mundo_vida.opciones_lugar(l) + p.sis.adultos_ciudad.opciones_lugar(l) + p.sis.clasif.opciones_lugar(l) + p.sis.tratos_hampa.opciones_lugar(l) + p.sis.naturaleza.opciones_lugar(l) + p.sis.asociacion.opciones_lugar(l)
+            + p.sis.esquiva.opciones_lugar(l))
 
 
 def con_lugar(p, l, ops):
