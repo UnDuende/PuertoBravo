@@ -32,7 +32,7 @@ from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
 from .menus import Menu, Opcion
 from .formato import euros
-from . import dependiente, locales
+from . import dependiente, locales, a_deber
 from .encuentros import dia_semana
 
 AJ = Ajustes("clientela", {
@@ -710,12 +710,13 @@ class Clientela(Subsistema):
         p = self.p
         self._quitar(a)
         if como == "multa":
-            return tr("Pagas la multa.") if p.pagar_sin_fiar(AJ.entero("inspector_multa")) else tr("No te llega: el inspector te la manda por correo, con recargo.")
+            if p.pagar_sin_fiar(AJ.entero("inspector_multa")):
+                return tr("Pagas la multa.")
+            return tr("El inspector te la deja puesta.") + a_deber.apuntar(p, p.hon_cobrar_de_cuentas(AJ.entero("inspector_multa")))
         if not p.pagar_sin_fiar(AJ.entero("inspector_soborno")):
             return tr("No te llega para eso.")
         if random.random() * 100 < AJ("inspector_pillado_pct"):
-            p.pagar_sin_fiar(AJ.entero("inspector_multa") * 2)
-            return tr("El inspector se guarda el sobre y además te pone la multa doble. Mal negocio.")
+            return tr("El inspector se guarda el sobre y además te pone la multa doble. Mal negocio.") + a_deber.apuntar(p, p.hon_cobrar_de_cuentas(AJ.entero("inspector_multa") * 2))
         return tr("El inspector se guarda el sobre y se va silbando.")
 
     def _averia(self, a):
@@ -730,7 +731,25 @@ class Clientela(Subsistema):
         self._quitar(a)
         if a["local"] not in self.j.clientela.averias:
             self.j.clientela.averias.append(a["local"])
-        return tr("Se queda así hasta que lo arregles. Mientras, da algo menos.")
+        return tr("Se queda así hasta que lo arregles desde el menú del local. Mientras, da algo menos.")
+
+    def opciones_lugar(self, l):
+        """En el menú de un local tuyo con la avería sin arreglar (la que dejaste para otro día): que la arreglen."""
+        st = self.j.clientela
+        if getattr(l, "id", None) not in st.averias:
+            return []
+        p = self.p
+
+        def arreglar():
+            if l.id not in st.averias:
+                p.app.son("menu_borde")
+                return p.app.decir(tr("Ya está arreglado."), True)
+            if p.pagar_sin_fiar(AJ.entero("averia_precio")):
+                st.averias.remove(l.id)
+                p.son("taller_golpe", cat="interfaz")
+                p.app.decir(tr("Viene un técnico y lo deja como nuevo."), True)
+        return [Opcion(tr("Arreglar la avería del local: {euros}").format(euros=euros(AJ.entero("averia_precio"))), arreglar,
+                       ayuda=tr("Mientras no se arregle, el negocio vende algo menos."))]
 
     def _incendio(self, a, bomberos):
         self._quitar(a)
@@ -751,18 +770,19 @@ class Clientela(Subsistema):
         for a in [a for a in st.avisos if a["hasta"] <= ahora]:
             st.avisos.remove(a)
             l = p.lugares.get(a["local"])
-            que = {"averia": tr("la avería sigue ahí"), "incendio": tr("los daños son mayores"), "rival": tr("el rival se queda con parte de tu clientela"),
+            falta = 0
+            que = {"averia": tr("la avería sigue ahí; se arregla desde el menú del local"), "incendio": tr("los daños son mayores"), "rival": tr("el rival se queda con parte de tu clientela"),
                    "inspector": tr("llega la multa por correo")}.get(a["tipo"], tr("se ha quedado como estaba"))
             if a["tipo"] == "averia" and a["local"] not in st.averias:
                 st.averias.append(a["local"])
             elif a["tipo"] == "incendio" and a["local"] not in st.incendio:
                 st.incendio.append(a["local"])
-                p.j.banco -= AJ.entero("bomberos_precio")
+                falta = p.hon_cobrar_de_cuentas(AJ.entero("bomberos_precio"))      # sin dejar el banco en negativo: lo que falta, a deber (a_deber.py)
             elif a["tipo"] == "rival":
                 st.rival[a["local"]] = p.dia + AJ.entero("rival_dias")
             elif a["tipo"] == "inspector":
-                p.j.banco -= AJ.entero("inspector_multa")
-            p.decir(AJ.frase("frases_caduca", local=l.nombre if l else "", que=que))
+                falta = p.hon_cobrar_de_cuentas(AJ.entero("inspector_multa"))
+            p.decir(AJ.frase("frases_caduca", local=l.nombre if l else "", que=que) + a_deber.apuntar(p, falta))
             if a.get("uid"):
                 p.sis.movil.resuelta(self.nombre, a["uid"], AJ.frase("frases_caduca", local=l.nombre if l else "", que=que))
 

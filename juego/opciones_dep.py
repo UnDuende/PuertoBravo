@@ -306,7 +306,7 @@ FOTO = ("dificultad", "velocidad_juego", "tiempo_extra", "reflejos_solos", "punt
         "golpe_reconocimiento", "disfraces", "duelos_navaja", "oficio_detective", "sitios_abandonados", "fraude_seguro", "recados_vecinos",
         "rituales_oficio", "asignaturas_sueltas", "carreras_ilegales", "carreras_riesgo", "joyeria", "joyeria_seguridad", "joyeria_investigacion",
         "constructor", "constructor_inspecciones", "constructor_tiempo", "constructor_precios",
-        "voces_interiores", "estres", "diario_personal", "gustos_cumples", "ropa_olor", "ropa_sangre", "envejecer", "muerte_permanente", "muerte_permanente_relevo", "fans_prensa",
+        "voces_interiores", "estres", "diario_personal", "gustos_cumples", "ropa_olor", "ropa_sangre", "ropa_arreglos", "peinarse", "envejecer", "muerte_permanente", "muerte_permanente_relevo", "fans_prensa",
         "testigos", "rivales", "pruebas_crimen", "rumores_calle", "conspiraciones", "familia_peligro", "secuestro_hijos", "precios_receptador", "localizador_receptadores", "vigilancia_fondo", "grupos_ciudad",
         "secretos_favores", "politica_municipal", "alcaldia", "alcaldia_campana", "alcaldia_crisis", "alcaldia_asuntos", "alcaldia_corrupcion", "alcaldia_sin_elecciones", "aparatos_reparto", "portatil_bateria", "portatil_perdida",
         "mesa_brisca", "mesa_tute", "mesa_mus", "mesa_parchis", "mesa_ajedrez", "mesa_truco", "mesa_chinchon", "mesa_escoba", "mesa_guerra", "bingo", "tragaperras_historia", "casino_caballos", "mesa_dificultad", "mesa_apuestas", "mus_senas", "karaoke", "torneos", "modo_guardar", "exploracion",

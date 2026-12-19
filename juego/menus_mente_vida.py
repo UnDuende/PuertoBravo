@@ -2,6 +2,7 @@
 gustos de tu gente, cómo estás por dentro, la crisis de estrés, la terapia, la lavadora y la lavandería, la notaría con
 el testamento, las respuestas que abren las voces interiores y los temas de conversación con chispa o frenazo."""
 from .i18n import tr
+from .formato import euros
 from . import mente as MN
 from . import vida_sigue as VS
 from .menus import Menu, Opcion
@@ -22,6 +23,9 @@ def opciones_movil(p, Opcion_=Opcion):
     if VS.gustos_activo(p) and p.vs_gente():
         ops.append(Opcion_(tr("Gustos y cumpleaños de tu gente"), lambda: menu_gustos(p),
                            ayuda=tr("Lo que sabes de lo que le gusta y no le gusta a cada amistad y a quien conoces de tu vida social, y cuándo es su cumpleaños. Se descubre hablando.")))
+    if MN.estres_activo(p) and any(MN.afrontar(i) for i in p.mv()["habitos"]):
+        ops.append(Opcion_(lambda: tr("Dejar un hábito: tienes {n}").format(n=len([i for i in p.mv()["habitos"] if MN.afrontar(i)])), lambda: menu_habitos(p),
+                           ayuda=tr("Las costumbres que se te han quedado al afrontar el estrés, con su ventaja, su lastre y lo que cuestan. Dejar una te sube el estrés.")))
     if MN.estres_activo(p) or VS.ropa_activa(p) or VS.envejecer_activo(p):
         ops.append(Opcion_(lambda: estado_txt(p), ayuda=tr("Cómo estás por dentro, cómo va tu ropa y tu edad. Intro lo vuelve a leer."),
                            accion=lambda: p.app.decir(estado_txt(p), True)))
@@ -43,6 +47,33 @@ def estado_txt(p):
     if VS.envejecer_activo(p):
         partes.append(tr("Tienes {e} años.").format(e=p.vs_edad()))
     return " ".join(x for x in partes if x) or tr("Nada que contar.")
+
+
+def menu_habitos(p):
+    """Dejar un hábito de afrontar el estrés."""
+    app = p.app
+
+    def dejar(ident):
+        def f():
+            app.decir(p.mv_habito_dejar(ident), True)
+            if not any(MN.afrontar(i) for i in p.mv()["habitos"]):
+                app.cerrar(m)
+            else:
+                m.refrescar(False)
+        return f
+
+    def ops():
+        lista = []
+        for ident in list(p.mv()["habitos"]):
+            a = MN.afrontar(ident)
+            if a:
+                gasto = int(MN._num(a.get("gasto_semana"), 0))
+                lista.append(Opcion(tr("Dejar lo de {n}").format(n=a.get("habito", ident)), dejar(ident), callado=True,
+                                    ayuda=tr("Ventaja: {v} Lastre: {l}").format(v=a.get("ventaja", ""), l=a.get("lastre", "")) + (" " + tr("Cuesta {e} cada semana.").format(e=euros(gasto)) if gasto else "")))
+        lista.append(Opcion(tr("Volver"), lambda: app.cerrar(m), ayuda=tr("Vuelve atrás. También sirve Escape.")))
+        return lista
+    m = Menu(app, tr("Dejar un hábito"), ops, intro=tr("Dejarlo te sube el estrés unos días; para que vuelva, tendrías que elegirlo otra vez varias veces"))
+    app.abrir(m)
 
 
 def menu_pensamientos(p):

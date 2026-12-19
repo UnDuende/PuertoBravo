@@ -26,7 +26,7 @@ from .i18n import tr
 from .formato import euros
 from .ajustes import Ajustes, quien_es
 from .subsistemas import Subsistema, registrar
-from . import estadio
+from . import estadio, a_deber
 
 AJ = Ajustes("grada_estadio", {
     # la ropa del equipo
@@ -290,8 +290,6 @@ def _multa(p, importe):
         b = min(j.banco, resto)
         j.banco -= b
         resto -= b
-    if resto:
-        p.cambiar_ciudadania(-1.0)
     j.stats["multas_estadio"] = j.stats.get("multas_estadio", 0) + 1
     return resto
 
@@ -315,7 +313,7 @@ def castigo(p, gravedad, que, rng=random):
                 resto = _multa(p, importe)
                 partes.append(AJ.frase("frases_multa", rng=rng, euros=euros(importe)))
                 if resto:
-                    partes.append(tr("No te llega: quedan {v} a deber.").format(v=euros(resto)))
+                    partes.append(a_deber.apuntar(p, resto).strip())
         if grado == "duras":
             p.hon_antecedente(min(2, gravedad), tr("Altercado en el estadio") if que == "altercado" else tr("Lanzar objetos al campo"))
     return quien_es(" ".join(x for x in partes if x))

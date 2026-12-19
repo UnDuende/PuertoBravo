@@ -241,7 +241,10 @@ class Adultos:
 
     # ---------------------------------------------------------------- consumo
     def _abstinencia(self):
+        """El mono: solo con el modo adulto, que es donde se cura (la desintoxicación del hospital) y donde baja con los días."""
         j = self.j
+        if not self.modo_adulto():
+            return False
         return any(nivel >= 40 and self.dia - j.ultima_dosis.get(s, self.dia) >= 1 for s, nivel in j.adiccion.items())
 
     def consumir(self, ident, de_inventario=True):
@@ -389,7 +392,7 @@ class Adultos:
                 if dias >= 3:
                     r["afinidad"] = max(0, r["afinidad"] - 3)
                     if dias in (3, 6):
-                        self.decir(tr('{nombre} te escribe: hace días que no sabe de ti.').format(nombre=(p['nombre'])))
+                        self.decir(tr('{nombre} te escribe: hace días que no sabe de ti. Llámale o quedad, desde el móvil, en Vida social.').format(nombre=(p['nombre'])))
                 else:
                     j.animo += 3
                     if random.random() < 0.12:

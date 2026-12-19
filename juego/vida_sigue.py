@@ -56,11 +56,20 @@ AJR = Ajustes("ropa_olor", {
     "barro_cantidad": 4, "barro_cada": 5, "visible": 30, "comentario_prob": 30, "trato_pct": 30, "policia_prob": 20, "policia_metros": 14,
     "policia_cada": 30, "sangre_umbral": 40, "desgaste_dia": 2, "desgaste_lavado": 3, "gastada": 80, "lavanderia_precio": 8, "lavado_horas": 1,
     "suave": 0.5, "realista": 1.0, "olor_metros": 4, "perfume_horas": 6, "perfume_trato": 3,
+    "renovar_desde": 40, "zurcir_desde": 40, "zurcir_casa": 25, "zurcir_minimo": 45, "zurcir_horas": 1, "arreglo_sastre": 60, "arreglo_minimo": 15,
+    "arreglo_pct": 30, "arreglo_precio_min": 8, "donar_animo": 2,
 }, {
     "suelos_barro": ["hierba", "arena"], "lugares_lavanderia": ["lavanderia"],
     "frases_lavar": [tr("Pones la lavadora con todo lo tuyo. Una hora después, la ropa huele a limpio.")],
     "frases_lavanderia": [tr("Echas las monedas, esperas con una revista vieja y sacas la ropa limpia y caliente.")],
     "frases_gastada": [tr("Esa ropa ya está muy gastada: se le notan los años. Quizás toca otra.")],
+    "frases_gastada_aviso": [tr("La ropa que llevas ya está muy gastada y se nota. Zúrcela en casa, desde Tu ropa, llévala a arreglar a la sastrería o cómprala nueva en una tienda de ropa.")],
+    "frases_renovar": [tr("Estrenas {prenda}. La gastada se queda en el contenedor de ropa usada de la tienda.")],
+    "frases_zurcir": [tr("Aguja, hilo y paciencia: zurces {prenda} donde más se notaba. No queda nueva, pero ya no da pena.")],
+    "frases_arreglo": [tr("Te arreglan {prenda}: costuras nuevas, los bajos y los codos repasados. Queda casi como nueva.")],
+    "frases_tirar": [tr("Metes {prenda} en una bolsa y a la basura. Ya no es tuya.")],
+    "frases_donar": [tr("Lo dejas bien doblado para quien lo necesite. Te dan las gracias, y sales con buen sabor de boca.")],
+    "lugares_arreglos": ["sl_ropa", "mf_ropa", "ropa_pb"], "tipos_donar": ["ong", "ropa"],
     "frases_olisquea": [tr("Un vigilante olisquea el aire y se vuelve hacia donde estás. Te ha olido antes de verte.")],
     "frases_perfume": [tr("Unas gotas de perfume. Te sientes otra persona: la gente lo notará un rato.")],
     "frases_policia_sangre": [tr("Un agente se fija en la mancha de sangre de tu ropa y se lleva la mano a la radio.")],
@@ -71,7 +80,7 @@ AJR = Ajustes("ropa_olor", {
     "frases_sangre_defensa": [tr("Un agente se fija en la sangre de tu ropa. Le cuentas que te atacaron y te defendiste; lo apunta y te deja ir."),
                               tr("«¿Y esa sangre?» Explicas a un agente que alguien fue a por ti primero. Te mira un momento y asiente.")],
 }, cero=("comentario_prob", "trato_pct", "policia_prob", "desgaste_dia", "desgaste_lavado", "lavanderia_precio", "lavado_horas", "olor_metros",
-         "perfume_trato", "barro_cantidad"))
+         "perfume_trato", "barro_cantidad", "zurcir_minimo", "zurcir_horas", "arreglo_minimo", "arreglo_precio_min", "donar_animo"))
 
 AJV = Ajustes("envejecer", {
     "edad_inicial": 32, "edad_azar": 4, "despacio_dias": 56, "normal_dias": 28, "madura": 50, "mayor": 65, "anciano": 80,
@@ -417,7 +426,7 @@ class VidaSigue:
         if manchas:
             partes.append(tr("Llevas la ropa manchada de {l}.").format(l=", ".join(manchas)))
         if _num(e.get("g")) >= AJR("gastada"):
-            partes.append(tr("La ropa está muy gastada."))
+            partes.append(tr("La ropa está muy gastada: se zurce en casa, se arregla en la sastrería o se compra nueva."))
         if self.vs_perfumado():
             partes.append(tr("Llevas perfume."))
         return " ".join(partes)
@@ -1119,7 +1128,7 @@ class VidaSigue:
             antes = _num(e.get("g"))
             e["g"] = min(100.0, antes + AJR("desgaste_dia") * self._vs_factor())
             if antes < AJR("gastada") <= e["g"]:
-                self.decir(quien_es(AJR.frase("frases_gastada")))
+                self.decir(quien_es(AJR.frase("frases_gastada_aviso")))      # con dónde se arregla (ropa_usada.py)
 
 
 class MenuMuerte(Menu):

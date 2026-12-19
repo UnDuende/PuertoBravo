@@ -15,7 +15,7 @@ Subsistema p.sis.desgaste; el estado en j.desgaste (estado_evolucion.py). Los n�
 """
 import random
 
-from . import contenido
+from . import contenido, combustible
 from .i18n import tr
 from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
@@ -26,10 +26,10 @@ AJ = Ajustes("desgaste", {
     "motor_km": 400, "motor_pct": 15, "motor_vel": 0.75,
     "averia_local_pct": 2, "averia_local_ingreso": 80, "averia_local_precio": 250, "averia_local_animo": 2,
 }, {
-    "frases_aviso_arma": [tr("Tu {arma} necesita limpieza: se ha ensuciado de tanto disparar.")],
+    "frases_aviso_arma": [tr("Tu {arma} necesita limpieza: se ha ensuciado de tanto disparar. Se limpia gratis en el armario de casa o pagando en una armería.")],
     "frases_limpia": [tr("Limpias y engrasas {armas}. Como nuevas.")],
-    "frases_motor_aviso": [tr("El motor de {coche} hace un ruido raro. Llévalo al taller antes de que vaya a más.")],
-    "frases_motor": [tr("El motor de {coche} falla: no pasa de tres cuartos de su velocidad hasta que lo arreglen en un taller.")],
+    "frases_motor_aviso": [tr("El motor de {coche} hace un ruido raro. Llévalo al taller antes de que vaya a más: se arregla al repararlo o al pasar la revisión.")],
+    "frases_motor": [tr("El motor de {coche} falla: no pasa de tres cuartos de su velocidad hasta que lo arreglen en un taller, al repararlo o al pasar la revisión.")],
     "frases_averia_local": [tr("En {lugar} hay {averia}. Se arregla desde el menú del sitio.")],
     "averias_local": [tr("una gotera"), tr("la caldera rota"), tr("un problema con la luz"), tr("una tubería que pierde")],
 }, cero=("por_disparo_suave", "por_disparo_realista", "punteria_sucia", "motor_pct", "averia_local_pct", "averia_local_animo"))
@@ -114,7 +114,7 @@ class Desgaste(Subsistema):
     # ------------------------------------------------------------------ el motor
     def rodar(self, v, metros):
         """realismo.rodar, con las averías: con los kilómetros, el motor puede avisar y fallar."""
-        if getattr(v, "motor_roto", False):
+        if getattr(v, "motor_roto", False) or combustible.deposito(v.modelo) <= 0:      # la bici no tiene motor que falle
             return
         km = float(getattr(v, "km", 0.0))
         tramo = AJ("motor_km")
@@ -176,7 +176,8 @@ class Desgaste(Subsistema):
             self.j.desgaste.locales.pop(l.id, None)
             p.son("taller_golpe", cat="interfaz")
             p.app.decir(tr("Arreglado: {a}.").format(a=av), True)
-        return [Opcion(tr("Arreglar {a}: {e} euros").format(a=av, e=AJ.entero("averia_local_precio")), arreglar,
+        seguro = p.sis.vida_mas.seguro("hogar")
+        return [Opcion(tr("Arreglar {a}: gratis, con tu seguro de hogar").format(a=av) if seguro else tr("Arreglar {a}: {e} euros").format(a=av, e=AJ.entero("averia_local_precio")), arreglar,
                        ayuda=tr("Mientras no se arregle, en casa no descansas igual y un negocio da algo menos."))]
 
 

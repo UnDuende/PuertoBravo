@@ -363,7 +363,7 @@
         "Algo se rompe y algo se templa: de pronto todo está muy claro. Sangre fría."
       ],
       "frases_habito": [
-        "Lo de {nombre} ya es costumbre. {ventaja} Pero {lastre}"
+        "Lo de {nombre} ya es costumbre. {ventaja} Pero {lastre} Si quieres dejarlo, en el móvil, en Dejar un hábito."
       ],
       "frases_terapia": [
         "Una hora hablando con la terapeuta. Sales más liger[o|a], como si hubieras dejado una maleta en la consulta.",
@@ -597,6 +597,24 @@
   "ropa_olor": [
     {
       "id": "general",
+      "renovar_desde": 40,
+      "zurcir_desde": 40,
+      "zurcir_casa": 25,
+      "zurcir_minimo": 45,
+      "zurcir_horas": 1,
+      "arreglo_sastre": 60,
+      "arreglo_minimo": 15,
+      "arreglo_pct": 30,
+      "arreglo_precio_min": 8,
+      "donar_animo": 2,
+      "frases_gastada_aviso": ["La ropa que llevas ya está muy gastada y se nota. Zúrcela en casa, desde Tu ropa, llévala a arreglar a la sastrería o cómprala nueva en una tienda de ropa."],
+      "frases_renovar": ["Estrenas {prenda}. La gastada se queda en el contenedor de ropa usada de la tienda."],
+      "frases_zurcir": ["Aguja, hilo y paciencia: zurces {prenda} donde más se notaba. No queda nueva, pero ya no da pena."],
+      "frases_arreglo": ["Te arreglan {prenda}: costuras nuevas, los bajos y los codos repasados. Queda casi como nueva."],
+      "frases_tirar": ["Metes {prenda} en una bolsa y a la basura. Ya no es tuya."],
+      "frases_donar": ["Lo dejas bien doblado para quien lo necesite. Te dan las gracias, y sales con buen sabor de boca."],
+      "lugares_arreglos": ["sl_ropa", "mf_ropa", "ropa_pb"],
+      "tipos_donar": ["ong", "ropa"],
       "barro_cantidad": 4,
       "barro_cada": 5,
       "visible": 30,
