@@ -539,8 +539,10 @@ _NUMEROS["pesca_mas"] = {
     "veda_multa": (tr("Multa por vender lo vedado"), "", 0, 100000), "precio_min": (tr("Precio de la lonja, como poco, en veces"), "", 0.1, 5),
     "precio_max": (tr("Y como mucho"), "", 0.1, 5), "pujas": (tr("Pujas de una subasta, como mucho"), "", 1, 20), "puja_sube": (tr("Lo que sube cada puja, en veces"), "", 0, 1),
     "puja_cae_pct": (tr("Probabilidad de que nadie suba"), _PCT, 0, 100), "vivero_precio": (tr("Precio del vivero"), "", 0, 10000000),
-    "vivero_dia": (tr("Lo que da el vivero cada día"), "", 0, 100000), "temporal_pct": (tr("Probabilidad de un temporal cada día"), _PCT, 0, 100),
-    "temporal_resta": (tr("Lo que da con temporal, en veces"), "", 0, 1), "turistas_horas": (tr("Horas de una salida con turistas"), "", 1, 12),
+    "vivero_lotes": (tr("Lotes de alevines que caben en el estanque de engorde con el vivero"),
+                     tr("Con el vivero, cada lote del estanque es este número de veces el de los datos de la acuicultura, con los alevines y el "
+                        "pienso en proporción. El vivero no da dinero solo."), 1, 20),
+    "turistas_horas": (tr("Horas de una salida con turistas"), "", 1, 12),
     "turistas_paga": (tr("Lo que pagan"), "", 0, 100000), "turistas_fama": (tr("Prestigio de cada salida"), "", 0, 10)}
 _NUMEROS["ciudad_mas"] = {
     "crucero_pct": (tr("Probabilidad de un crucero cada día"), _PCT, 0, 100), "feria_pct": (tr("Probabilidad de feria cada día"), _PCT, 0, 100),

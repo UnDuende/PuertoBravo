@@ -1,4 +1,4 @@
-"""Issue 144 (1.8.6): la pesca de verdad: mareas, vedas, subasta, vivero y turistas."""
+"""La pesca de verdad: mareas, vedas, subasta, vivero y turistas."""
 import random
 
 from juego import config, pesca_mas as PM
@@ -45,7 +45,25 @@ def test_la_subasta_y_el_vivero(robot):
     next(o for o in m.opciones if "Aceptar" in o.texto).accion()
     assert p.j.dinero > dinero and not p.j.pescado
     p.j.dinero = 100000
+    texto = pm.comprar_vivero()
+    n = PM.AJ.entero("vivero_lotes")
+    assert p.j.pesca_mas.vivero and pm.lotes_vivero() == n > 1 and str(1000 * n) in texto and "alevines" in texto
+
+
+def test_el_vivero_agranda_el_estanque_y_no_da_dinero_solo(robot):
+    """El vivero no es una renta: agranda el estanque de engorde, con los alevines y el pienso en proporción."""
+    p = robot.nueva_partida()
+    pm, ac = p.sis.pesca_mas, p.sis.acuicultura
+    sp = ac.especies()[0]
+    p.j.dinero = 100000
     pm.comprar_vivero()
-    banco = p.j.banco
-    pm._al_dia(azar=random.Random(3))
-    assert p.j.banco > banco
+    n = PM.AJ.entero("vivero_lotes")
+    dinero = p.j.dinero
+    ac.comprar(sp["id"])
+    assert p.j.acuicultura.cantidad == ac.lote_base() * n
+    assert dinero - p.j.dinero == int(round(sp["precio_alevin"] * n))
+    assert ac.coste_pienso() == int(round(sp["pienso_dia"] * n))
+    p.j.acuicultura.cuidador = False
+    banco, dinero = p.j.banco, p.j.dinero
+    p.eventos.emitir("dia_nuevo", dia=p.dia + 1)
+    assert p.j.banco == banco and p.j.dinero == dinero

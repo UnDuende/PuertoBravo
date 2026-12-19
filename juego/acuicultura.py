@@ -1,7 +1,8 @@
 """La acuicultura: un estanque de engorde en la lonja, con alevines, pienso, enfermedades, temporales y cosecha.
 
 - En la lonja (la pescadería) se siembra un lote de alevines de una especie de los datos (dorada, lubina, trucha...). El
-  estanque admite un lote a la vez.
+  estanque admite un lote a la vez; con el vivero de jaulas en la bahía (pesca_mas.py), cada lote es varias veces mayor,
+  con los alevines y el pienso en proporción.
 - Cada día hay que echar pienso: a mano, en la lonja, o pagando a quien se lo eche (el cuidador, que cobra su jornal
   cada día). Un día sin pienso baja la salud del lote; con la salud baja enferman antes y, enfermos, se mueren algunos
   cada día hasta que el veterinario trata el agua. En otoño e invierno un temporal puede llevarse parte del lote.
@@ -113,6 +114,17 @@ class Acuicultura(Subsistema):
         st.especie, st.cantidad, st.dia_inicio = "", 0, -1
         st.salud, st.alimentado, st.enfermo, st.tratado, st.avisado = AJ("salud_inicial"), -1, "", -1, False
 
+    def lote_base(self):
+        """Los alevines de un lote de los datos, sin el vivero."""
+        return AJ.entero("lote")
+
+    def lotes(self):
+        """Cuántos lotes de los datos caben de una vez: uno, o los del vivero de la lonja si lo tienes (pesca_mas.py)."""
+        return self.p.sis.pesca_mas.lotes_vivero()
+
+    def coste_lote(self, sp):
+        return int(round(sp["precio_alevin"] * self.lotes()))
+
     def dias_faltan(self):
         sp = self.especie(self.st().especie)
         return max(0, sp["dias_engorde"] - (int(self.p.dia) - int(self.st().dia_inicio))) if sp else 0
@@ -177,12 +189,12 @@ class Acuicultura(Subsistema):
         sp = self.especie(ident)
         if not sp:
             return ""
-        coste = int(round(sp["precio_alevin"]))
+        coste = self.coste_lote(sp)
         if not p.pagar(coste):
             return ""
         self._vaciar(st)
         st.especie, st.dia_inicio = sp["id"], int(p.dia)
-        st.cantidad = AJ.entero("lote")
+        st.cantidad = AJ.entero("lote") * self.lotes()
         st.alimentado = int(p.dia)
         st.stats["lotes"] = int(st.stats.get("lotes", 0)) + 1
         p.son("salpicadura", vol=0.6)
@@ -380,10 +392,10 @@ class Acuicultura(Subsistema):
             else:
                 for sp in self.especies():
                     lista.append(Opcion(
-                        tr("Sembrar {n} alevines de {especie}: {euros}").format(n=AJ.entero("lote"), especie=sp["nombre"], euros=euros(int(round(sp["precio_alevin"])))),
+                        tr("Sembrar {n} alevines de {especie}: {euros}").format(n=AJ.entero("lote") * self.lotes(), especie=sp["nombre"], euros=euros(self.coste_lote(sp))),
                         comprar(sp),
                         ayuda=tr("Engordan en {d} días. El pienso cuesta unos {pienso} al día y en la lonja se paga a unos {precio} el kilo.").format(
-                            d=sp["dias_engorde"], pienso=euros(int(round(sp["pienso_dia"]))), precio=euros(int(round(sp["precio_kg"]))))))
+                            d=sp["dias_engorde"], pienso=euros(int(round(sp["pienso_dia"] * self.lotes()))), precio=euros(int(round(sp["precio_kg"]))))))
             lista.append(Opcion(tr("Volver"), cerrar))
             return lista
 

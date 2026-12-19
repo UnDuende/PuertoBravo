@@ -1,12 +1,12 @@
-"""La pesca de verdad (1.8.6, issue 144): mareas, vedas, la subasta de la lonja, el vivero y los turistas.
+"""La pesca de verdad: mareas, vedas, la subasta de la lonja, el vivero y los turistas.
 
 - Las mareas: con la marea subiendo pican más los peces buenos; con la bajamar, menos. Se dice al lanzar.
 - Las vedas: algunos peces no se pueden pescar en ciertas estaciones (los datos dicen cuáles). Si sacas uno y lo vendes,
   a veces hay un inspector en la lonja: multa y se lo quedan.
 - La subasta de la lonja: además de vender de una vez, puedes subastar tu pesca. Cada día el precio es otro, y las pujas
   se oyen una a una: aceptas la que te convenga o esperas a la siguiente, que puede subir o no llegar.
-- El vivero: compras una granja de peces en la lonja y cada día da pescado que se vende solo. A veces un temporal se lleva
-  parte de las redes.
+- El vivero: compras unas jaulas en la bahía, en la lonja, y tu estanque de engorde (acuicultura.py) admite lotes varias
+  veces mayores. Los peces hay que sembrarlos, darles pienso y cosecharlos igual: el vivero no da dinero solo.
 - Los turistas: con tu barco amarrado, en el embarcadero puedes sacar a turistas a ver la costa unas horas y cobrar.
 
 Los números, las vedas y las frases están en los datos (evolucion.json, ajuste_pesca_mas) y en el editor. Opción «La
@@ -27,7 +27,7 @@ AJ = Ajustes("pesca_mas", {
     "marea_buenos": 1.3, "bajamar_buenos": 0.8, "valor_bueno": 30,
     "inspector_pct": 30, "veda_multa": 300,
     "precio_min": 0.7, "precio_max": 1.5, "pujas": 4, "puja_sube": 0.08, "puja_cae_pct": 25,
-    "vivero_precio": 15000, "vivero_dia": 180, "temporal_pct": 5, "temporal_resta": 0.5,
+    "vivero_precio": 15000, "vivero_lotes": 4,
     "turistas_horas": 3, "turistas_paga": 250, "turistas_fama": 0.5,
 }, {
     "vedas": ["un atún rojo|primavera", "una langosta|verano", "un pulpo|invierno", "una anguila|otoño"],
@@ -38,10 +38,9 @@ AJ = Ajustes("pesca_mas", {
     "frases_puja": [tr("Pujan {euros}.")],
     "frases_puja_cae": [tr("Nadie sube. La subasta se queda en lo último.")],
     "frases_vendido": [tr("¡Adjudicado! {euros} por tu pesca.")],
-    "frases_vivero": [tr("Tu vivero da hoy {euros} en pescado.")],
-    "frases_temporal": [tr("Un temporal ha roto parte de las redes de tu vivero: hoy da la mitad.")],
+    "frases_vivero": [tr("Las jaulas del vivero son tuyas. Desde el próximo lote, en tu estanque de engorde caben {n} alevines en lugar de {m}, con su pienso y sus riesgos.")],
     "frases_turistas": [tr("Sacas a un grupo de turistas a ver la costa. Fotos, risas y algún mareo. Te pagan {euros}.")],
-}, cero=("inspector_pct", "temporal_pct", "puja_cae_pct", "turistas_fama"))
+}, cero=("inspector_pct", "puja_cae_pct", "turistas_fama"))
 _AZAR = random.Random()                                         # sus tiradas no tocan el azar del resto del juego
 
 
@@ -64,9 +63,6 @@ def vedas():
 @registrar
 class PescaMas(Subsistema):
     nombre = "pesca_mas"
-
-    def conectar(self, eventos):
-        eventos.escuchar("dia_nuevo", self._al_dia)
 
     def activo(self):
         p = self.p
@@ -161,8 +157,12 @@ class PescaMas(Subsistema):
             return tr("Ya tienes un vivero.")
         if not p.pagar(AJ.entero("vivero_precio")):
             return ""
-        st.vivero = True
-        return tr("El vivero es tuyo. Cada día da pescado que se vende solo en la lonja.")
+        st.vivero = True                                         # pagar ya suena a caja
+        return AJ.frase("frases_vivero", n=self.p.sis.acuicultura.lote_base() * self.lotes_vivero(), m=self.p.sis.acuicultura.lote_base())
+
+    def lotes_vivero(self):
+        """Los lotes de alevines que caben de una vez en tu estanque de engorde: uno, o los del vivero si lo tienes."""
+        return max(1, AJ.entero("vivero_lotes")) if self.st().vivero else 1
 
     def opciones_lonja(self, refrescar):
         p, st = self.p, self.st()
@@ -170,25 +170,19 @@ class PescaMas(Subsistema):
         if self.activo():
             out.append(Opcion(lambda: tr("Subastar tu pesca. Hoy la lonja paga a {f} veces").format(f=str(self.precio_hoy()).replace(".", ",")), self.subastar,
                               ayuda=tr("Las pujas se oyen una a una: aceptas la que te convenga o esperas a la siguiente.")))
-            if not st.vivero:
-                out.append(Opcion(tr("Comprar un vivero de peces: {euros}").format(euros=euros(AJ.entero("vivero_precio"))),
+            base = p.sis.acuicultura.lote_base()
+            if not p.sis.acuicultura.si():                           # sin estanque de engorde, las jaulas no sirven de nada
+                base = 0
+            if base and not st.vivero:
+                out.append(Opcion(tr("Comprar un vivero de jaulas en la bahía: {euros}").format(euros=euros(AJ.entero("vivero_precio"))),
                                   lambda: (p.app.decir(self.comprar_vivero() or "", True), refrescar()),
-                                  ayuda=tr("Una granja de peces en la bahía: cada día da pescado que se vende solo.")))
-            else:
-                out.append(Opcion(tr("Tu vivero: da unos {euros} al día").format(euros=euros(AJ.entero("vivero_dia"))), ayuda=tr("Se cobra a medianoche, en el banco.")))
+                                  ayuda=tr("Agranda tu estanque de engorde: cada lote, {n} alevines en lugar de {m}. Los alevines y el pienso cuestan en proporción, y "
+                                           "hay que cuidarlos y cosecharlos igual.").format(n=base * max(1, AJ.entero("vivero_lotes")), m=base)))
+            elif base:
+                out.append(Opcion(tr("Tu vivero: lotes de {n} alevines en tu estanque de engorde").format(n=base * self.lotes_vivero()),
+                                  ayuda=tr("Las jaulas de la bahía. Los peces se siembran, se cuidan y se cosechan en Tu estanque de engorde.")))
         out += p.sis.acuicultura.opciones_lonja(refrescar)          # tu estanque de engorde (acuicultura.py)
         return out
-
-    def _al_dia(self, dia=None, azar=_AZAR):
-        p, st = self.p, self.st()
-        if not st.vivero or not self.activo():
-            return
-        n = AJ.entero("vivero_dia")
-        if azar.random() * 100 < AJ("temporal_pct"):
-            n = int(n * AJ("temporal_resta"))
-            p.decir(AJ.frase("frases_temporal", rng=azar))
-        contenido.ingreso(p, "pesca", n)      # en un servidor que lo tiene en privado, se justifica (contenido.py)
-        p.j.banco += n
 
     # ------------------------------------------------------------------ los turistas, desde el embarcadero
     def opciones_embarcadero(self, l, cerrar):
@@ -214,4 +208,4 @@ class PescaMas(Subsistema):
 def opciones(si_no):
     return [si_no("pesca_real", tr("La pesca de verdad"),
                   tr("Con sí, que es lo de serie, la marea cambia lo que pica, hay peces en veda según la estación (si los vendes, a veces hay multa), en la lonja puedes "
-                     "subastar tu pesca puja a puja, comprar un vivero que da pescado cada día y sacar a turistas en tu barco. Con no, se pesca y se vende como siempre."))]
+                     "subastar tu pesca puja a puja, comprar un vivero que agranda tu estanque de engorde y sacar a turistas en tu barco. Con no, se pesca y se vende como siempre."))]

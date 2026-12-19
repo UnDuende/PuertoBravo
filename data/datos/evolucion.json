@@ -11464,6 +11464,7 @@
       "nombre": "Pino",
       "desc": "clara, ligera y blanda",
       "coste": 60,
+      "kg": 35,
       "calidad": 100,
       "sonido": "carga_cajas"
     },
@@ -11472,6 +11473,7 @@
       "nombre": "Roble",
       "desc": "dura, pesada y de veta marcada",
       "coste": 180,
+      "kg": 50,
       "calidad": 125,
       "sonido": "golpe"
     },
@@ -11480,6 +11482,7 @@
       "nombre": "Nogal",
       "desc": "oscura, noble y cara",
       "coste": 320,
+      "kg": 45,
       "calidad": 150,
       "sonido": "taller_golpe"
     }
@@ -12452,7 +12455,7 @@
       "desbroce_dias": 28,
       "desbroce_factor": 0.3,
       "aserrado_kg": 0.06,
-      "aserrado_merma": 50,
+      "aserrado_merma": 65,
       "aserrado_horas": 3,
       "precio_var": 12,
       "estaciones_plantar": [
