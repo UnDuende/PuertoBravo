@@ -7,14 +7,16 @@ presas, las licencias y las pruebas deportivas, cada uno en su sección. Aquí e
 el dinero, la amistad o la afinidad, los récords y los retos con los amigos conectados. Los minijuegos que se juegan de
 oído están en ocio_juegos.py, y el póquer en ocio_poquer.py.
 
-Lo que se guarda en la partida va en j.ocio: {"licencias": {id: día hasta el que vale}, "capturas": [{"presa", "carne",
-"piel"}], "records": {clave: marca}, "circuito": {prueba: marca}, "jugadas": {juego: partidas}, "ganadas": {juego: n}}.
+Lo que se guarda en la partida va en j.ocio: {"licencias": {id: día hasta el que vale}, "capturas": [{"presa", "nombre",
+"carne", "piel", "calidad", "aderezada"}], "records": {clave: marca}, "circuito": {prueba: marca}, "jugadas": {juego: partidas},
+"ganadas": {juego: n}}. Las capturas de partidas anteriores sin «calidad» cuentan como calidad 1 y sin despiezar.
 """
 from .i18n import tr
 from .formato import euros
 import random
 
 from . import azar_comun
+from . import contenido
 from .ajustes import Ajustes
 from .menus import Menu, Opcion, SALIDAS
 
@@ -29,7 +31,7 @@ AJ = Ajustes("ocio", {
     "caballos_corredores": 6, "caballos_carreras_dia": 4, "caballos_margen": 15, "caballos_duracion": 36, "caballos_colocado": 35,
     "caza_segundos": 150, "caza_horas": 3, "caza_dias_estacion": 7, "caza_alquiler": 40, "caza_cartuchos": 8, "caza_guarda_prob": 55,
     "caza_multa_licencia": 600, "caza_multa_veda": 900, "caza_multa_protegida": 2500, "caza_cada": 7, "caza_acercarse": 12, "caza_giro": 15,
-    "caza_reclamo_espera": 20,
+    "caza_reclamo_espera": 20, "caza_calidad_max": 5, "caza_calidad_venta": 10, "caza_despiece_horas": 1, "caza_despiece_mejora": 25,
     "prueba_escala": 40, "prueba_sprint_seg": 3, "prueba_sprint_aguante": 18, "prueba_respirar_cada": 4, "prueba_aviso_cada": 18,
     "ritmo_correr": 0.34, "ritmo_bici": 0.28, "ritmo_nadar": 0.5, "vel_correr": 4.2, "vel_bici": 10.5, "vel_nadar": 1.5,
 }, {
@@ -528,19 +530,52 @@ def jugar_desafio(p, juego, extra):
 
 
 # ===================================================================== caza
+def _calidad_pieza(x):
+    try:
+        return max(1, int(x.get("calidad", 1) or 1))
+    except (TypeError, ValueError):
+        return 1
+
+
+def calidad_pieza_txt(x):
+    return tr("calidad {n} de {max}").format(n=_calidad_pieza(x), max=AJ.entero("caza_calidad_max"))
+
+
+def valor_pieza(x):
+    """Lo que paga el coto por una pieza: carne y piel, más lo que sube su calidad y el despiece."""
+    base = int(x.get("carne", 0) or 0) + int(x.get("piel", 0) or 0)
+    if base <= 0:
+        return 0
+    extra = max(0, _calidad_pieza(x) - 1) * AJ("caza_calidad_venta")
+    if x.get("aderezada"):
+        extra += AJ("caza_despiece_mejora")
+    return int(round(base * (1.0 + extra / 100.0)))
+
+
+def valor_capturas(p):
+    return sum(valor_pieza(x) for x in estado(p)["capturas"])
+
+
 def capturas_txt(p):
     c = estado(p)["capturas"]
     if not c:
         return tr("No llevas nada cazado.")
     cuenta = {}
     for x in c:
-        cuenta[x["nombre"]] = cuenta.get(x["nombre"], 0) + 1
-    return tr("Llevas: {v}.").format(v=", ".join(f"{k}: {n}" for k, n in cuenta.items()))
+        clave = (x["nombre"], _calidad_pieza(x), bool(x.get("aderezada")))
+        cuenta[clave] = cuenta.get(clave, 0) + 1
+    partes = []
+    for (nombre, cal, preparada), n in cuenta.items():
+        t = f"{nombre} ({cal}/{AJ.entero('caza_calidad_max')}"
+        t += tr(", despiezada") if preparada else ""
+        t += f") x{n}"
+        partes.append(t)
+    return tr("Llevas: {v}.").format(v=", ".join(partes))
 
 
 def venta_caza_txt(p):
     c = estado(p)["capturas"]
-    return tr("Vender la carne y las pieles: {n} piezas por {v}").format(n=len(c), v=euros(sum(int(x.get("carne", 0)) + int(x.get("piel", 0)) for x in c)))
+    return tr("Vender la carne y las pieles: {n} piezas por {v}").format(n=len(c), v=euros(valor_capturas(p)))
 
 
 def vender_caza(p):
@@ -549,11 +584,34 @@ def vender_caza(p):
         p.app.son("error")
         p.decir(tr("No llevas nada que vender. Se caza en los cotos."), True)
         return
-    total = sum(int(x.get("carne", 0)) + int(x.get("piel", 0)) for x in o["capturas"])
+    total = valor_capturas(p)
     n = len(o["capturas"])
     o["capturas"] = []
+    contenido.ingreso(p, "vida", total)
     p.dar_dinero(total)
     p.decir(tr("Vendes {n} piezas por {v}.").format(n=n, v=euros(total)), True)
+
+
+def aderezar_caza(p):
+    """Despieza y prepara en la caseta del coto las piezas que aún están enteras: valen más al venderlas."""
+    o = estado(p)
+    if not o["capturas"]:
+        p.app.son("error")
+        p.decir(tr("No llevas nada que despiezar."), True)
+        return False
+    pendientes = [x for x in o["capturas"] if not x.get("aderezada")]
+    if not pendientes:
+        p.app.son("error")
+        p.decir(tr("Ya llevas todas las piezas despiezadas."), True)
+        return False
+    for x in pendientes:
+        x["aderezada"] = True
+    if hasattr(p, "pasar_horas"):
+        p.pasar_horas(AJ("caza_despiece_horas"))
+    p.son("recoger", vol=0.6)
+    p.decir(tr("Despiezas {n} piezas y las preparas para venderlas: valen un {p} por ciento más.").format(
+        n=len(pendientes), p=int(AJ("caza_despiece_mejora"))), True)
+    return True
 
 
 ARMAS_CAZA_SERIE = ("escopeta", "escopeta_corredera", "escopeta_combate", "rifle", "rifle_palanca", "carabina", "ballesta", "fusil_semi")
@@ -594,6 +652,11 @@ def menu_coto(p, l, g, intro=None):
                                  "D para usar el reclamo e Intro para disparar. F1 lo repite allí.")))
         o.append(Opcion(lambda: capturas_txt(p), ayuda=tr("Lo que has cazado y aún no has vendido.")))
         if estado(p)["capturas"]:
+            if any(not x.get("aderezada") for x in estado(p)["capturas"]):
+                o.append(Opcion(tr("Despiezar las piezas en la caseta del coto"),
+                                lambda: (aderezar_caza(p), m.refrescar(False)),
+                                ayuda=tr("Tarda {h} horas. Las prepara: cada pieza vale un {p} por ciento más al venderla.").format(
+                                    h=AJ("caza_despiece_horas"), p=int(AJ("caza_despiece_mejora")))))
             o.append(Opcion(lambda: venta_caza_txt(p), lambda: (vender_caza(p), m.refrescar(False)), ayuda=tr("El coto te compra la carne y las pieles.")))
         o.append(Opcion(tr("Volver"), lambda: app.cerrar(m)))
         return o

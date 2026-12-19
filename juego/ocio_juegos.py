@@ -1320,14 +1320,17 @@ class Caza(JuegoSonoro):
             self.animales.remove(a)
             if self.ultimo is a:
                 self.ultimo = None
-            self._abatida(a)
+            self._abatida(a, q)
         else:
             self._huye(a, tr("Fallas. El {n} huye entre los matorrales. Te quedan {c}.").format(n=pr["nombre"], c=self._cartuchos_txt()))
 
-    def _abatida(self, a):
+    def _abatida(self, a, punteria=0.5):
         p = self.p
         pr = a["presa"]
         frase = tr("¡Abates un {n} a {m} metros!").format(n=pr["nombre"], m=int(a["dist"]))
+        maxc = max(1, ocio.AJ.entero("caza_calidad_max"))
+        cal = max(1, min(maxc, 1 + int(round(_lim(punteria, 0.0, 1.0) * (maxc - 1)))))
+        frase += " " + tr("Pieza de calidad {n} de {max}.").format(n=cal, max=maxc)
         motivo = "protegida" if pr.get("protegida") else ("licencia" if ocio.licencia_para(p, pr) else None) or (None if ocio.en_temporada(p, pr) else "veda")
         if motivo:
             if self.rng.random() * 100 < AJ("caza_guarda_prob"):
@@ -1335,7 +1338,9 @@ class Caza(JuegoSonoro):
                 return
             frase += " " + AJ.frase("frases_caza_sin_guarda")
         if pr.get("carne", 0) or pr.get("piel", 0):
-            c = {"presa": pr["id"], "nombre": pr["nombre"], "carne": int(pr.get("carne", 0) * self.rng.uniform(0.8, 1.2)), "piel": int(pr.get("piel", 0) * self.rng.uniform(0.8, 1.2))}
+            c = {"presa": pr["id"], "nombre": pr["nombre"], "carne": int(pr.get("carne", 0) * self.rng.uniform(0.8, 1.2)),
+                 "piel": int(pr.get("piel", 0) * self.rng.uniform(0.8, 1.2)), "calidad": cal, "aderezada": False}
+            # La calidad de la pieza depende del tiro, no de un sorteo aparte; el bonus se aplica al venderla.
             ocio.estado(p)["capturas"].append(c)
             self.cazadas.append(c)
             p.j.stats["caza"] = p.j.stats.get("caza", 0) + 1
