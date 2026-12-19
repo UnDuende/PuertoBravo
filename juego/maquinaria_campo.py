@@ -57,6 +57,11 @@ def modelo(ident):
     return next((x for x in MAQUINAS if x["id"] == ident), None)
 
 
+def sonido(m):
+    """El motor de la máquina (su campo «sonido» en los datos); sin él, el del tractor."""
+    return str(m.get("sonido") or "motor_tractor")
+
+
 def num(x, k, serie=0.0):
     try:
         v = x.get(k)
@@ -117,7 +122,7 @@ class MaquinariaCampo(Subsistema):
             return ""
         self.st().maquinas = dict(self.st().maquinas or {}, **{ident: {"estado": 100.0, "gasoil": 0.0, "averiada": False, "alquiler": {}}})
         self._stat("compradas")
-        p.son("motor_tractor", vol=0.6)
+        p.son(sonido(m), vol=0.6)
         return AJ.frase("frases_comprada", rng=AZAR, maquina=m["nombre"], euros=euros(precio))
 
     def valor_venta(self, ident):
@@ -217,7 +222,7 @@ class MaquinariaCampo(Subsistema):
         x["alquiler"] = {"dias": dias, "hechos": 0}
         p.pasar_horas(AJ("horas_alquilar"))
         self._stat("alquileres")
-        p.son("motor_tractor", vol=0.5)
+        p.son(sonido(m), vol=0.5)
         return AJ.frase("frases_alquiler", rng=AZAR, maquina=m["nombre"], dias=dias)
 
     def dias_que_quedan(self, ident):
@@ -245,7 +250,7 @@ class MaquinariaCampo(Subsistema):
         x["gasoil"] = round(float(x["gasoil"]) - num(m, "consumo_dia") / 2, 2)
         x["estado"] = max(0.0, float(x.get("estado", 100)) - AJ("desgaste_dia") / 2)
         self._stat("cosechas")
-        self.p.son("motor_tractor", vol=0.5)
+        self.p.son(sonido(m), vol=0.5)
         self.p.decir(AJ.frase("frases_cosecha", rng=AZAR, maquina=m["nombre"]))
         return horas * AJ("cosecha_horas_pct") / 100.0
 

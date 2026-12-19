@@ -38,8 +38,8 @@ AJ = Ajustes("agua_campo", {
     "granizo_pct": 3, "granizo_dano": 35, "malla_precio": 1500, "malla_pct": 70,
     "seguro_pct": 3, "seguro_cubre": 70, "seguro_min": 15,
 }, {
-    "sonidos_helada": ["notificacion"],
-    "sonidos_granizo": ["trueno"],
+    "sonidos_helada": ["helada_campo"],
+    "sonidos_granizo": ["granizo_campo"],
     "sonidos_agua": ["riego"],
     "frases_sin_agua": [tr("La comunidad de regantes ya no te da más agua esta estación: te quedan {m3} metros cúbicos y un riego pide {riego}. Compra un turno de agua en la cooperativa.")],
     "frases_turno": [tr("Compras a la comunidad de regantes un turno de agua de {m3} metros cúbicos por {euros}.")],

@@ -75,7 +75,7 @@ def test_los_frutos_salen_de_sus_arboles_en_su_estacion_una_vez_por_temporada(ro
     assert s.recoger("setas").startswith("Recoges 1,5 kilos de setas")
 
 
-def test_la_trufa_cuesta_el_perro_y_el_corcho_suena_al_hacha(robot, monkeypatch):
+def test_la_trufa_cuesta_el_perro_y_el_corcho_suena_al_descorche(robot, monkeypatch):
     p = _bosque(robot, {"roble": 20, "alcornoque": 10})
     s = p.sis.silvicultura
     oidos = []
@@ -85,7 +85,7 @@ def test_la_trufa_cuesta_el_perro_y_el_corcho_suena_al_hacha(robot, monkeypatch)
     assert s.recoger("trufa") == "Recoges 0,6 kilos de trufa en tu bosque. Esta temporada quedan unos 0,4 kilos por recoger."
     assert p.j.dinero == dinero - S.producto("trufa")["coste"] and oidos[-1] == "perro_olfatea"
     p.dia = VERANO
-    assert s.recoger("corcho").startswith("Recoges 60 kilos de corcho") and oidos[-1] == "hacha"
+    assert s.recoger("corcho").startswith("Recoges 60 kilos de corcho") and oidos[-1] == "corcho_descorche"
 
 
 def test_se_elabora_con_lo_recogido_y_con_los_tablones_de_la_serreria(robot):

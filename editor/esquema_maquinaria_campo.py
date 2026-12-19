@@ -67,6 +67,7 @@ ESQUEMAS = {
         c("gasto_dia", tr("Seguro y revisiones de cada día"), "entero", tr("En euros, se use o no."), minimo=0, maximo=100000, defecto=3),
         c("temporada", tr("Estaciones en las que los vecinos la alquilan"), "textos", tr("Una por línea: primavera, verano, otoño o invierno.")),
         c("cosecha", tr("Sirve para cosechar tu parcela"), "si_no", tr("Con sí, cosechar tu parcela de la cooperativa lleva mucho menos tiempo.")),
+        c("sonido", tr("Cómo suena su motor"), "ref", tr("Al comprarla, al alquilarla y al cosechar con ella. Sin valor, el motor del tractor."), ref="sonido"),
     ]},
 }
 SECCIONES = [("maquinaria_campo", tr("La maquinaria agrícola: números y frases"), "ajuste_maquinaria_campo"),
