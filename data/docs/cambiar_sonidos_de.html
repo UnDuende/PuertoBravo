@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Die Klänge und die Musik von Puerto Bravo austauschen</title>
+<title>Die Sounds und die Musik von Puerto Bravo austauschen</title>
 <style>
 body { font-family: Segoe UI, Arial, sans-serif; max-width: 54em; margin: 1em auto; padding: 0 1em; line-height: 1.6; background: #111; color: #f2f2f2; font-size: 1.1em; }
 h1, h2, h3 { color: #ffd84d; }
@@ -13,13 +13,13 @@ li { margin-bottom: .3em; }
 </style>
 </head>
 <body>
-<h1>Die Klänge und die Musik von Puerto Bravo austauschen</h1>
-<p>Alle Klänge des Spiels sind gewöhnliche Dateien im Ordner <code>data</code> neben dem Programm. Jede davon kannst du durch eine eigene Aufnahme ersetzen. Dieses Dokument erklärt, wie, und beschreibt jede Datei. Es ist nach Überschriften gegliedert: Mit deinem Screenreader springst du mit der Taste H von einer zur nächsten.</p>
+<h1>Die Sounds und die Musik von Puerto Bravo austauschen</h1>
+<p>Alle Sounds des Spiels sind gewöhnliche Dateien im Ordner <code>data</code> neben dem Programm. Jede davon kannst du durch eine eigene Aufnahme ersetzen. Dieses Dokument erklärt, wie, und beschreibt jede Datei. Es ist nach Überschriften gegliedert: Mit deinem Screenreader springst du mit der Taste H von einer zur nächsten.</p>
 
 <h2>1. Wo alles ist</h2>
 <ul>
 <li><code>data\sonidos</code>: alle Geräusche, auf Unterordner verteilt.</li>
-<li><code>data\sonidos\por_defecto</code>: die Standardklänge, eine Datei je Klang. Es sind 869 Dateien. Fehlt eine oder löschst du sie, erzeugt das Spiel sie neu.</li>
+<li><code>data\sonidos\por_defecto</code>: die Standardsounds, eine Datei je Sound. Es sind 869 Dateien. Fehlt eine oder löschst du sie, erzeugt das Spiel sie neu.</li>
 <li><code>data\radio</code>: die Musik der Radiosender, eine Datei je Sender.</li>
 <li><code>data\radio\mi_musica</code>: dein eigener Sender. Kopiere die Lieder, die du willst, hierher.</li>
 <li><code>data\musica</code>: die Hintergrundmusik, mit einem Ordner je Situation und mehreren Stücken in jedem.</li>
@@ -28,57 +28,57 @@ li { margin-bottom: .3em; }
 
 <h2>2. So tauschst du ein Geräusch aus</h2>
 <ol>
-<li>Suche in der Liste am Ende den Namen des Klangs, den du ändern willst, zum Beispiel <code>claxon</code>.</li>
+<li>Suche in der Liste am Ende den Namen des Sounds, den du ändern willst, zum Beispiel <code>claxon</code>.</li>
 <li>Bereite deine Aufnahme vor und gib ihr genau diesen Namen: <code>claxon.wav</code>.</li>
 <li>Kopiere sie nach <code>data\sonidos\por_defecto</code>. Die Datei des Spiels, die <code>claxon.flac</code> heißt, musst du nicht löschen: Gibt es zwei mit demselben Namen, erklingt deine.</li>
-<li>Schließe das Spiel und öffne es wieder. Die Klänge werden beim Start geladen.</li>
+<li>Schließe das Spiel und öffne es wieder. Die Sounds werden beim Start geladen.</li>
 </ol>
 <h3>Unterstützte Formate</h3>
 <ul>
-<li>WAV, OGG, FLAC und MP3. Die Klänge, die mit dem Spiel kommen, sind FLAC. Gibt es zwei Dateien mit demselben Namen und verschiedener Endung, wird die genommen, die nicht FLAC ist, also deine. Um zum Klang des Spiels zurückzukehren, lösche deine.</li>
-<li>Warum FLAC: Es komprimiert ohne Verlust. Beim Lesen ergibt es genau dieselben Abtastwerte wie ein WAV, braucht aber weniger als halb so viel Platz. Bis Version 1.6.1 waren die Klänge des Spiels WAV; beim Aktualisieren löscht das Spiel die alten WAV-Dateien, die mit den neuen identisch sind, und behält die, die du geändert hast. OGG und MP3 brauchen noch weniger Platz, verlieren aber etwas Qualität: Für deine Aufnahmen sind sie in Ordnung, wenn dich das nicht stört, und das Spiel nutzt sie nur, wo das Original schon so kam, bei Musik, Radio, Stimmen und den langen Klangkulissen des Raumklang-Pakets.</li>
+<li>WAV, OGG, FLAC und MP3. Die Sounds, die mit dem Spiel kommen, sind FLAC. Gibt es zwei Dateien mit demselben Namen und verschiedener Endung, wird die genommen, die nicht FLAC ist, also deine. Um zum Sound des Spiels zurückzukehren, lösche deine.</li>
+<li>Warum FLAC: Es komprimiert ohne Verlust. Beim Lesen ergibt es genau dieselben Abtastwerte wie ein WAV, braucht aber weniger als halb so viel Platz. Bis Version 1.6.1 waren die Sounds des Spiels WAV; beim Aktualisieren löscht das Spiel die alten WAV-Dateien, die mit den neuen identisch sind, und behält die, die du geändert hast. OGG und MP3 brauchen noch weniger Platz, verlieren aber etwas Qualität: Für deine Aufnahmen sind sie in Ordnung, wenn dich das nicht stört, und das Spiel nutzt sie nur, wo das Original schon so kam, bei Musik, Radio, Stimmen und den langen Klangkulissen des Raumklang-Pakets.</li>
 <li>Jede Abtastrate: Das Spiel wandelt sie in 44100 Hertz um.</li>
-<li>Mono oder Stereo. Geräusche werden immer in Mono umgewandelt, weil das Spiel jeden Klang links, rechts, vor oder hinter dich setzt.</li>
+<li>Mono oder Stereo. Geräusche werden immer in Mono umgewandelt, weil das Spiel jeden Sound links, rechts, vor oder hinter dich setzt.</li>
 </ul>
-<h3>Einen Originalklang zurückholen</h3>
-<p>Lösche die Datei. Beim nächsten Start erzeugt das Spiel den Originalklang neu. Um alle zurückzuholen, lösche den ganzen Ordner <code>data\sonidos\por_defecto</code>.</p>
+<h3>Einen Originalsound zurückholen</h3>
+<p>Lösche die Datei. Beim nächsten Start erzeugt das Spiel den Originalsound neu. Um alle zurückzuholen, lösche den ganzen Ordner <code>data\sonidos\por_defecto</code>.</p>
 <h3>Tipps, damit es gut klingt</h3>
 <ul>
-<li>Schneide die Stille am Anfang weg: Braucht der Klang einen Moment zum Einsetzen, wirkt das Spiel, als reagiere es spät.</li>
+<li>Schneide die Stille am Anfang weg: Braucht der Sound einen Moment zum Einsetzen, wirkt das Spiel, als reagiere es spät.</li>
 <li>Behalte eine ähnliche Länge wie das Original, vor allem bei Schritten, Hinweisen und Signalen. Die Liste nennt die Länge jedes einzelnen.</li>
 <li>Lass ihn nicht auf voller Lautstärke. Die Originale erreichen je nach Wichtigkeit zwischen 30 und 90 Prozent. Klingt deiner zu laut oder zu leise, passe ihn in deinem Editor an.</li>
-<li>Vermeide langen Nachhall bei Orientierungsklängen: Er verwischt die Richtung, aus der sie kommen.</li>
-<li>Als Schleife gekennzeichnete Klänge wiederholen sich ohne Pause. Das Ende muss ohne Knacksen oder Sprung an den Anfang anschließen: Schneide an einem Nulldurchgang oder nutze eine Überblendung.</li>
+<li>Vermeide langen Nachhall bei Orientierungssounds: Er verwischt die Richtung, aus der sie kommen.</li>
+<li>Als Schleife gekennzeichnete Sounds wiederholen sich ohne Pause. Das Ende muss ohne Knacksen oder Sprung an den Anfang anschließen: Schneide an einem Nulldurchgang oder nutze eine Überblendung.</li>
 <li>Motoren nimmt man im Leerlauf und mit gleichmäßiger Drehzahl auf. Das Spiel hebt beim Beschleunigen die Tonhöhe, bis etwas über das Doppelte.</li>
 </ul>
 <h3>Die Lautstärke gleicht sich von selbst an</h3>
-<p>Jede Aufnahme kommt mit anderer Lautstärke. Damit das die Abstimmung des Spiels nicht stört, bringt es einen von dir geänderten Klang beim Laden auf den Pegel des Originals: Es misst die lauteste Stelle deiner Datei, vergleicht sie mit der des Originals und hebt oder senkt sie passend, ohne sie übersteuern zu lassen. So können Schritte nicht lauter werden als ein Schuss und ein Signal nicht unhörbar. Abschalten kannst du das in Optionen, Ton und Musik, Lautstärke der ausgetauschten Geräusche angleichen.</p>
-<p>Kommt dir ein bestimmter Klang trotzdem zu laut oder leise vor, geh zu Optionen, Ton und Musik, Lautstärke jedes Geräuschs anpassen. Dort sind alle, in denselben Gruppen wie in der Liste am Ende dieses Dokuments: Enter spielt ihn ab, und die Pfeiltasten links und rechts senken oder heben ihn, von 30 bis 200 Prozent. Ein Geräusch suchen findet ihn über ein Wort seines Namens, ohne dass du die Gruppe kennen musst. Das Menü sagt, wie viele Klänge du geändert hast, insgesamt und je Gruppe, und lässt dich einen einzelnen, eine ganze Gruppe oder alle auf die Standardlautstärke zurücksetzen. Die Einstellung wird mit deinen Optionen gespeichert und hängt am Dateinamen, geht also beim Aktualisieren des Spiels nicht verloren.</p>
-<h3>Jeden Klang im Spiel anhören</h3>
-<p>Im Hauptmenü und im Pausenmenü hat Die Geräusche lernen die 869 Klänge des Spiels: zuerst die Gruppe Die wichtigsten, dann Ein Geräusch suchen und dann alle, in denselben Gruppen wie in der Liste am Ende dieses Dokuments und in derselben Reihenfolge. Geh in eine Gruppe und drücke Enter auf einem Klang: Das Spiel sagt, wie er heißt und was er bedeutet, und spielt ihn allein ab, mit dem gewählten Paket. Bei Ein Geräusch suchen tippst du ein Wort, zum Beispiel Sirene, und bekommst alle, die es im Namen oder in der Erklärung haben. Das ist nützlich, um zu prüfen, wie eine eigene Aufnahme geworden ist, ohne den Klang beim Spielen auslösen zu müssen.</p>
+<p>Jede Aufnahme kommt mit anderer Lautstärke. Damit das die Abstimmung des Spiels nicht stört, bringt es einen von dir geänderten Sound beim Laden auf den Pegel des Originals: Es misst die lauteste Stelle deiner Datei, vergleicht sie mit der des Originals und hebt oder senkt sie passend, ohne sie übersteuern zu lassen. So können Schritte nicht lauter werden als ein Schuss und ein Signal nicht unhörbar. Abschalten kannst du das in Optionen, Ton und Musik, Lautstärke der ausgetauschten Geräusche angleichen.</p>
+<p>Kommt dir ein bestimmter Sound trotzdem zu laut oder leise vor, geh zu Optionen, Ton und Musik, Lautstärke jedes Geräuschs anpassen. Dort sind alle, in denselben Gruppen wie in der Liste am Ende dieses Dokuments: Enter spielt ihn ab, und die Pfeiltasten links und rechts senken oder heben ihn, von 30 bis 200 Prozent. Ein Geräusch suchen findet ihn über ein Wort seines Namens, ohne dass du die Gruppe kennen musst. Das Menü sagt, wie viele Sounds du geändert hast, insgesamt und je Gruppe, und lässt dich einen einzelnen, eine ganze Gruppe oder alle auf die Standardlautstärke zurücksetzen. Die Einstellung wird mit deinen Optionen gespeichert und hängt am Dateinamen, geht also beim Aktualisieren des Spiels nicht verloren.</p>
+<h3>Jeden Sound im Spiel anhören</h3>
+<p>Im Hauptmenü und im Pausenmenü hat Die Geräusche lernen die 869 Sounds des Spiels: zuerst die Gruppe Die wichtigsten, dann Ein Geräusch suchen und dann alle, in denselben Gruppen wie in der Liste am Ende dieses Dokuments und in derselben Reihenfolge. Geh in eine Gruppe und drücke Enter auf einem Sound: Das Spiel sagt, wie er heißt und was er bedeutet, und spielt ihn allein ab, mit dem gewählten Paket. Bei Ein Geräusch suchen tippst du ein Wort, zum Beispiel Sirene, und bekommst alle, die es im Namen oder in der Erklärung haben. Das ist nützlich, um zu prüfen, wie eine eigene Aufnahme geworden ist, ohne den Sound beim Spielen auslösen zu müssen.</p>
 
 <h2>3. Soundpakete</h2>
-<p>Ein Paket ist ein Ordner mit Dateien, die wie die Klänge des Spiels heißen. Pakete liegen in <code>data\sonidos</code>, jedes in seinem Unterordner neben <code>por_defecto</code>, und du wählst sie im Spiel in Optionen, Ton und Musik, Soundpaket, mit den Pfeiltasten links und rechts. Der Wechsel ist sofort zu hören und rührt deine Dateien in <code>data\sonidos\por_defecto</code> nicht an: Zum Zurückkehren wähle „Vorgabe“.</p>
+<p>Ein Paket ist ein Ordner mit Dateien, die wie die Sounds des Spiels heißen. Pakete liegen in <code>data\sonidos</code>, jedes in seinem Unterordner neben <code>por_defecto</code>, und du wählst sie im Spiel in Optionen, Ton und Musik, Soundpaket, mit den Pfeiltasten links und rechts. Der Wechsel ist sofort zu hören und rührt deine Dateien in <code>data\sonidos\por_defecto</code> nicht an: Zum Zurückkehren wähle „Vorgabe“.</p>
 <ul>
-<li>Ein eigenes Paket muss nicht alle mitbringen: Die fehlenden Klänge spielen weiter mit dem Original.</li>
-<li>Die Lautstärke jedes Klangs im Paket wird an die des Originals angeglichen, wie oben erklärt.</li>
+<li>Ein eigenes Paket muss nicht alle mitbringen: Die fehlenden Sounds spielen weiter mit dem Original.</li>
+<li>Die Lautstärke jedes Sounds im Paket wird an die des Originals angeglichen, wie oben erklärt.</li>
 <li>Die Pakete, die dem Spiel beiliegen, bringen genau dieselben Dateien wie <code>por_defecto</code>, mit denselben Namen: nicht eine mehr und nicht eine weniger. Ihre Aufnahmen sind gemeinfrei (Lizenz CC0) und stammen von kenney.nl, opengameart.org, freesound.org und bigsoundbank.com.</li>
 <li>Die Töne der Rollenspielkanäle (<code>chat_personaje</code>, <code>chat_fuera</code> und <code>chat_accion</code>) und der für das Warten auf den Server (<code>espera_servidor</code>) sind absichtlich in jedem Paket die Standardtöne: Sie sind ein Tonkode, und es hilft, wenn sie immer gleich klingen.</li>
-<li>Standardmäßig installiert sind die Pakete „Alternativ“ mit 869 Klängen, „Raumklang“ mit 869 Klängen, „Realistisch“ mit 869 Klängen und „Retro“ mit 869 Klängen. Jedes bringt alle Klänge des Spiels: Es ersetzt mit gemeinfreien Aufnahmen alles, was nicht der Orientierung dient, und behält für die Orientierungsklänge das Original: Signale, Töne, Ampeln, Radar, Ortungen und die Geräusche der Orte. Die Datei <code>CREDITOS.txt</code> jedes Pakets sagt, woher jeder Klang stammt und welche Originale sind.</li>
+<li>Standardmäßig installiert sind die Pakete „Alternativ“ mit 869 Sounds, „Raumklang“ mit 869 Sounds, „Realistisch“ mit 869 Sounds und „Retro“ mit 869 Sounds. Jedes bringt alle Sounds des Spiels: Es ersetzt mit gemeinfreien Aufnahmen alles, was nicht der Orientierung dient, und behält für die Orientierungssounds das Original: Signale, Töne, Ampeln, Radar, Ortungen und die Geräusche der Orte. Die Datei <code>CREDITOS.txt</code> jedes Pakets sagt, woher jeder Sound stammt und welche Originale sind.</li>
 </ul>
 <h3>Normale und erweiterte Pakete</h3>
-<p>Wählst du ein Paket in den Optionen, sagt das Spiel, welche Art es ist. Ein normales Paket bringt Spielklänge mit denselben Namen. Ein erweitertes bringt außerdem Klänge, die das Spiel nur nutzt, wenn das Paket sie hat:</p>
+<p>Wählst du ein Paket in den Optionen, sagt das Spiel, welche Art es ist. Ein normales Paket bringt Spielsounds mit denselben Namen. Ein erweitertes bringt außerdem Sounds, die das Spiel nur nutzt, wenn das Paket sie hat:</p>
 <ul>
-<li><code>&lt;sonido&gt;_lejos</code>: derselbe Klang von weitem gehört, etwa <code>disparo_pistola_lejos</code> oder <code>explosion_lejos</code>: ohne den Knall aus der Nähe und ohne Höhen. Er spielt ab der gewählten Entfernung statt des normalen.</li>
-<li><code>&lt;sonido&gt;_interior</code>: derselbe Klang aus dem Inneren eines Lokals gehört, durch Wand und Fenster: tief und dumpf. Er spielt, wenn du in einem Lokal bist und das Geräusch draußen.</li>
+<li><code>&lt;sonido&gt;_lejos</code>: derselbe Sound von weitem gehört, etwa <code>disparo_pistola_lejos</code> oder <code>explosion_lejos</code>: ohne den Knall aus der Nähe und ohne Höhen. Er spielt ab der gewählten Entfernung statt des normalen.</li>
+<li><code>&lt;sonido&gt;_interior</code>: derselbe Sound aus dem Inneren eines Lokals gehört, durch Wand und Fenster: tief und dumpf. Er spielt, wenn du in einem Lokal bist und das Geräusch draußen.</li>
 <li><code>pitido_oidos_1</code>, <code>pitido_oidos_2</code> ...: Ohrenpfeifen. Nach einer sehr nahen Explosion spielt eines davon zufällig, mittig und ohne Echo.</li>
 </ul>
-<p>Jeder Spielklang kann eine Fern- oder Innenfassung haben, nicht nur Schüsse und die Explosion: Liegt sie im Paket, nutzt das Spiel sie. Sie werden auf die Lautstärke des normalen Klangs angeglichen, weil das Spiel Entfernung und Wand schon hinzurechnet. Die Varianten im Ordner <code>tomas</code> gehen in jedem Paket, normal oder erweitert.</p>
-<p>Bei einem erweiterten Paket erscheinen seine Optionen in Optionen, Ton und Musik, direkt unter Soundpaket: Die erweiterten Geräusche des Pakets benutzen, und davon abhängig Schüsse und Explosionen aus der Ferne (mit Meter, ab denen es fern klingt), Schüsse und Explosionen aus dem Inneren eines Lokals und Ohrenpfeifen nach einer nahen Explosion. Bei einem normalen Paket oder den Standardklängen werden sie nicht angezeigt.</p>
+<p>Jeder Spielsound kann eine Fern- oder Innenfassung haben, nicht nur Schüsse und die Explosion: Liegt sie im Paket, nutzt das Spiel sie. Sie werden auf die Lautstärke des normalen Sounds angeglichen, weil das Spiel Entfernung und Wand schon hinzurechnet. Die Varianten im Ordner <code>tomas</code> gehen in jedem Paket, normal oder erweitert.</p>
+<p>Bei einem erweiterten Paket erscheinen seine Optionen in Optionen, Ton und Musik, direkt unter Soundpaket: Die erweiterten Geräusche des Pakets benutzen, und davon abhängig Schüsse und Explosionen aus der Ferne (mit Meter, ab denen es fern klingt), Schüsse und Explosionen aus dem Inneren eines Lokals und Ohrenpfeifen nach einer nahen Explosion. Bei einem normalen Paket oder den Standardsounds werden sie nicht angezeigt.</p>
 <h3>Ein eigenes Paket machen</h3>
 <ol>
 <li>Erstelle in <code>data\sonidos</code> einen Ordner mit dem Namen des Pakets, ohne ungewöhnliche Leerzeichen: zum Beispiel <code>mi_pack</code>.</li>
-<li>Kopiere deine Aufnahmen mit dem genauen Namen des ersetzten Klangs hinein: <code>claxon.wav</code>, <code>paso_acera0.ogg</code>. Die Liste am Ende dieses Dokuments nennt alle Namen.</li>
+<li>Kopiere deine Aufnahmen mit dem genauen Namen des ersetzten Sounds hinein: <code>claxon.wav</code>, <code>paso_acera0.ogg</code>. Die Liste am Ende dieses Dokuments nennt alle Namen.</li>
 <li>Öffne das Spiel und wähle das Paket in den Optionen.</li>
 </ol>
 <p>Wenn du magst, lege eine Datei <code>pack.json</code> mit dem in den Optionen vorgelesenen Namen und ein paar Einstellungen dazu:</p>
@@ -91,8 +91,8 @@ li { margin-bottom: .3em; }
   "volumenes": {"claxon": 0.8, "ladrido": 1.3}
 }</code></pre>
 <ul>
-<li><code>igualar</code>: mit <code>false</code> kommen die Klänge dieses Pakets so, wie sie sind, ohne Angleichen der Lautstärke. Nutze es nur, wenn du sie selbst schon eingepegelt hast.</li>
-<li><code>volumenes</code>: eine Nachbesserung je Klang, die nach dem Angleichen angewandt wird. 1 lässt ihn, wie er ist, 0.8 senkt ihn um zwanzig Prozent.</li>
+<li><code>igualar</code>: mit <code>false</code> kommen die Sounds dieses Pakets so, wie sie sind, ohne Angleichen der Lautstärke. Nutze es nur, wenn du sie selbst schon eingepegelt hast.</li>
+<li><code>volumenes</code>: eine Nachbesserung je Sound, die nach dem Angleichen angewandt wird. 1 lässt ihn, wie er ist, 0.8 senkt ihn um zwanzig Prozent.</li>
 </ul>
 <p>Um ein Paket weiterzugeben, packe seinen Ordner. Wer es bekommt, entpackt ihn in sein <code>data\sonidos</code>.</p>
 
@@ -133,49 +133,49 @@ li { margin-bottom: .3em; }
 <li>Die Hintergrundmusik schaltest du in Optionen, Ton und Musik ein und aus und stellst dort ihre Lautstärke ein.</li>
 </ul>
 
-<h2>6. Vollständige Liste der Klänge</h2>
+<h2>6. Vollständige Liste der Sounds</h2>
 <p>Der Dateiname steht am Anfang jeder Zeile, mit der Endung <code>.flac</code> bei denen des Spiels. Deine können jede unterstützte haben. Danach kommt der Name, den das Spiel ansagt, und was es bedeutet, ihn zu hören.</p>
-<p>Die Gruppen sind dieselben, mit denselben Namen und in derselben Reihenfolge, wie in Die Geräusche lernen und in Optionen, Ton und Musik, Lautstärke jedes Geräuschs anpassen. Sie folgen dem, was du im Spiel tust. Innerhalb jeder Gruppe stehen die Klänge alphabetisch nach dem gesprochenen Namen. Jede Gruppe ist eine Überschrift: Spring mit der Taste H von einer zur nächsten, oder suche ein Wort mit der Suche deines Browsers.</p>
+<p>Die Gruppen sind dieselben, mit denselben Namen und in derselben Reihenfolge, wie in Die Geräusche lernen und in Optionen, Ton und Musik, Lautstärke jedes Geräuschs anpassen. Sie folgen dem, was du im Spiel tust. Innerhalb jeder Gruppe stehen die Sounds alphabetisch nach dem gesprochenen Namen. Jede Gruppe ist eine Überschrift: Spring mit der Taste H von einer zur nächsten, oder suche ein Wort mit der Suche deines Browsers.</p>
 
 <p>Es gibt 34 Gruppen:</p>
 <ol>
-<li>Orientierung und GPS: 38 Klänge.</li>
-<li>Geräusche der Orte: 40 Klänge.</li>
-<li>Zu Fuß bewegen und schwimmen: 27 Klänge.</li>
-<li>Fahrzeuge und Fahren: 43 Klänge.</li>
-<li>Pannen, Werkstatt, Benzin und Fahrzeugdiebstahl: 16 Klänge.</li>
-<li>Boote, Hubschrauber, Zug, Straßenbahn und Flugzeug: 25 Klänge.</li>
-<li>Tuning, Sprünge, Fallschirm und Tauchen: 27 Klänge.</li>
-<li>Waffen, der Schuss jeder einzelnen: 16 Klänge.</li>
-<li>Kampf, Zielen und Verletzungen: 35 Klänge.</li>
-<li>Polizei und Notdienste: 44 Klänge.</li>
-<li>Leute auf der Straße und Tiere: 24 Klänge.</li>
-<li>Haus, Küche und Essen: 32 Klänge.</li>
-<li>Läden, Geld und Gegenstände: 14 Klänge.</li>
-<li>Menüs, Handy und Hinweise des Spiels: 35 Klänge.</li>
-<li>Missionen, Arbeit, Ruf und Stimmung: 21 Klänge.</li>
-<li>Gebiete und Banden: 26 Klänge.</li>
-<li>Online und im Rollenspiel spielen: 13 Klänge.</li>
-<li>Brett- und Kartenspiele, Karaoke und Turniere: 25 Klänge.</li>
-<li>Angeln, Casino und Spiele: 42 Klänge.</li>
-<li>Spielautomaten und neue Geschäfte: 13 Klänge.</li>
-<li>Kirchen, Messe, Feste und Hochzeiten: 22 Klänge.</li>
-<li>Stadion, Theater, Konzerte, Universität und Bibliothek: 34 Klänge.</li>
-<li>Bergwerk, Feld und Fähre: 26 Klänge.</li>
-<li>Museen und Friedhof: 15 Klänge.</li>
-<li>Prozess und Gefängnis: 11 Klänge.</li>
-<li>Die Werkstatt des Mechanikers: 32 Klänge.</li>
-<li>Dein Aussehen, Fernseher, Konsole und Handy: 23 Klänge.</li>
-<li>Die Cheats: 9 Klänge.</li>
-<li>Familie und Kinder: 26 Klänge.</li>
-<li>Innere Stimmen, Stress, Vorlieben und Testament: 16 Klänge.</li>
-<li>Coups, Berufe und Aufträge: 22 Klänge.</li>
-<li>Umgebung und Wetter: 45 Klänge.</li>
-<li>Beziehungen, nur mit Inhalten für Erwachsene: 12 Klänge.</li>
-<li>Substanzen und Handel, nur mit Inhalten für Erwachsene: 20 Klänge.</li>
+<li>Orientierung und GPS: 38 Sounds.</li>
+<li>Geräusche der Orte: 40 Sounds.</li>
+<li>Zu Fuß bewegen und schwimmen: 27 Sounds.</li>
+<li>Fahrzeuge und Fahren: 43 Sounds.</li>
+<li>Pannen, Werkstatt, Benzin und Fahrzeugdiebstahl: 16 Sounds.</li>
+<li>Boote, Hubschrauber, Zug, Straßenbahn und Flugzeug: 25 Sounds.</li>
+<li>Tuning, Sprünge, Fallschirm und Tauchen: 27 Sounds.</li>
+<li>Waffen, der Schuss jeder einzelnen: 16 Sounds.</li>
+<li>Kampf, Zielen und Verletzungen: 35 Sounds.</li>
+<li>Polizei und Notdienste: 44 Sounds.</li>
+<li>Leute auf der Straße und Tiere: 24 Sounds.</li>
+<li>Haus, Küche und Essen: 32 Sounds.</li>
+<li>Läden, Geld und Gegenstände: 14 Sounds.</li>
+<li>Menüs, Handy und Hinweise des Spiels: 35 Sounds.</li>
+<li>Missionen, Arbeit, Ruf und Stimmung: 21 Sounds.</li>
+<li>Gebiete und Banden: 26 Sounds.</li>
+<li>Online und im Rollenspiel spielen: 13 Sounds.</li>
+<li>Brett- und Kartenspiele, Karaoke und Turniere: 25 Sounds.</li>
+<li>Angeln, Casino und Spiele: 42 Sounds.</li>
+<li>Spielautomaten und neue Geschäfte: 13 Sounds.</li>
+<li>Kirchen, Messe, Feste und Hochzeiten: 22 Sounds.</li>
+<li>Stadion, Theater, Konzerte, Universität und Bibliothek: 34 Sounds.</li>
+<li>Bergwerk, Feld und Fähre: 26 Sounds.</li>
+<li>Museen und Friedhof: 15 Sounds.</li>
+<li>Prozess und Gefängnis: 11 Sounds.</li>
+<li>Die Werkstatt des Mechanikers: 32 Sounds.</li>
+<li>Dein Aussehen, Fernseher, Konsole und Handy: 23 Sounds.</li>
+<li>Die Cheats: 9 Sounds.</li>
+<li>Familie und Kinder: 26 Sounds.</li>
+<li>Innere Stimmen, Stress, Vorlieben und Testament: 16 Sounds.</li>
+<li>Coups, Berufe und Aufträge: 22 Sounds.</li>
+<li>Umgebung und Wetter: 45 Sounds.</li>
+<li>Beziehungen, nur mit Inhalten für Erwachsene: 12 Sounds.</li>
+<li>Substanzen und Handel, nur mit Inhalten für Erwachsene: 20 Sounds.</li>
 </ol>
 <h3>Orientierung und GPS</h3>
-<p>38 Klänge. Sie sind die Grundlage der Barrierefreiheit des Spiels. Änderst du sie, sollten sie kurz, klar und leicht im Raum zu orten bleiben. Die Ortungsklänge laufen in Schleife von der Position eines Gegenstands oder einer Mission.</p>
+<p>38 Sounds. Sie sind die Grundlage der Barrierefreiheit des Spiels. Änderst du sie, sollten sie kurz, klar und leicht im Raum zu orten bleiben. Die Ortungssounds laufen in Schleife von der Position eines Gegenstands oder einer Mission.</p>
 <ul>
 <li><code>sonar</code>: Abstandswarner. Beim Fahren ist ein Fahrzeug vor dir: Es piept schneller und höher, je näher es ist. Es ist auch das Kalt- oder Heiß-Piepen bei der Schatzsuche. Dauert 0,05 Sekunden.</li>
 <li><code>tono_pared</code>: Abtastung, Wand. Die Richtungsabtastung hat eine Wand gefunden. Je näher sie ist, desto höher der Ton. Dauert 0,15 Sekunden.</li>
@@ -217,7 +217,7 @@ li { margin-bottom: .3em; }
 <li><code>explorado_barrio</code>: Viertel ganz erkundet. Ein aufsteigendes Arpeggio aus Glöckchen: Du bist jede Straße eines Viertels abgelaufen. Dauert 1,60 Sekunden.</li>
 </ul>
 <h3>Geräusche der Orte</h3>
-<p>40 Klänge. Jede Art von Ort spielt ihren Klang in Schleife, damit du sie im Vorbeigehen erkennst. Sie müssen sich voneinander unterscheiden und dürfen nicht ermüden: Denk daran, dass man sie oft hört.</p>
+<p>40 Sounds. Jede Art von Ort spielt ihren Sound in Schleife, damit du sie im Vorbeigehen erkennst. Sie müssen sich voneinander unterscheiden und dürfen nicht ermüden: Denk daran, dass man sie oft hört.</p>
 <ul>
 <li><code>lugar_academia</code>: Akademie oder Fahrschule. Du bist neben einer Akademie oder Fahrschule: die Klingel zum Unterricht. Läuft in einer Schleife. Dauert 3,50 Sekunden.</li>
 <li><code>lugar_boya</code>: Anlegestelle, Boje oder Angelplatz. Du bist neben einer Anlegestelle, einer Boje, einem Angelplatz oder einem Schatz im Meer: eine Glockenboje in den Wellen. Läuft in einer Schleife. Dauert 3,50 Sekunden.</li>
@@ -261,7 +261,7 @@ li { margin-bottom: .3em; }
 <li><code>lugar_periodico</code>: Zeitung oder Buchhandlung. Du bist neben einer Zeitung oder Buchhandlung: das Klappern von Schreibmaschinen. Läuft in einer Schleife. Dauert 2,00 Sekunden.</li>
 </ul>
 <h3>Zu Fuß bewegen und schwimmen</h3>
-<p>27 Klänge. Für jeden Untergrund gibt es zwei Schrittvarianten, linker und rechter Fuß im Wechsel. Sie müssen kürzer als eine Viertelsekunde sein.</p>
+<p>27 Sounds. Für jeden Untergrund gibt es zwei Schrittvarianten, linker und rechter Fuß im Wechsel. Sie müssen kürzer als eine Viertelsekunde sein.</p>
 <ul>
 <li><code>choque_pared</code>: Aufprall gegen eine Wand. Du wolltest gegen eine Wand laufen. Dauert 0,12 Sekunden.</li>
 <li><code>levantarse</code>: Aufstehen. Du stehst aus der Hocke auf. Dauert 0,25 Sekunden.</li>
@@ -292,7 +292,7 @@ li { margin-bottom: .3em; }
 <li><code>suela_blanda</code>: Weiche Sohle. Das begleitet deine Schritte, wenn du Turnschuhe, Sandalen oder Flipflops trägst: ein weiches Gummischleifen. Dauert 0,09 Sekunden.</li>
 </ul>
 <h3>Fahrzeuge und Fahren</h3>
-<p>43 Klänge. Motoren laufen in Schleife, und das Spiel hebt ihre Tonhöhe mit der Geschwindigkeit. Nimm den Motor im Leerlauf mit konstanter Drehzahl auf.</p>
+<p>43 Sounds. Motoren laufen in Schleife, und das Spiel hebt ihre Tonhöhe mit der Geschwindigkeit. Nimm den Motor im Leerlauf mit konstanter Drehzahl auf.</p>
 <ul>
 <li><code>claxon</code>: Autohupe. Du hupst, oder jemand anderes hupt dich an. Dein Fahrer hupt bei der Ankunft zweimal, ebenso dein Mechaniker, wenn er ein Fahrzeug bringt. Dauert 0,45 Sekunden.</li>
 <li><code>motor_coche</code>: Automotor. Der Motor eines Autos. Mit dem Tempo steigt die Tonhöhe. Läuft in einer Schleife. Dauert 1,00 Sekunden.</li>
@@ -339,7 +339,7 @@ li { margin-bottom: .3em; }
 <li><code>frenazo</code>: Vollbremsung. Ein Fahrzeug bremst scharf oder schlittert. Dauert 0,90 Sekunden.</li>
 </ul>
 <h3>Pannen, Werkstatt, Benzin und Fahrzeugdiebstahl</h3>
-<p>16 Klänge. Was mit einem Fahrzeug passiert, wenn du es nicht einfach nur fährst.</p>
+<p>16 Sounds. Was mit einem Fahrzeug passiert, wenn du es nicht einfach nur fährst.</p>
 <ul>
 <li><code>ventanilla</code>: Aus dem Fenster sehen. Du schaust mit Umschalt I in ein geparktes Auto: zwei Klopfer mit den Knöcheln an die Scheibe und aufgelegte Hände. Auch der Beamte bei einer Polizeikontrolle, der an die Scheibe klopft. Dauert 0,70 Sekunden.</li>
 <li><code>alarma</code>: Autoalarm. Die Alarmanlage eines Fahrzeugs oder Lokals ist losgegangen. Läuft in einer Schleife. Dauert 1,00 Sekunden.</li>
@@ -359,7 +359,7 @@ li { margin-bottom: .3em; }
 <li><code>cristal</code>: Zerbrochenes Glas. Glas zerbricht: eine Autoscheibe oder ein Schaufenster. Dauert 0,70 Sekunden.</li>
 </ul>
 <h3>Boote, Hubschrauber, Zug, Straßenbahn und Flugzeug</h3>
-<p>25 Klänge. Zug, Straßenbahn und Flugzeugkabine laufen in Schleife, genau wie die Motoren.</p>
+<p>25 Sounds. Zug, Straßenbahn und Flugzeugkabine laufen in Schleife, genau wie die Motoren.</p>
 <ul>
 <li><code>tono_alineacion</code>: Ausrichtungston. Beim Fliegen ohne Autopilot zwei Klicks auf der Seite, zu der du lenken musst. In der Mitte und höher bist du gut ausgerichtet. Dauert 0,11 Sekunden.</li>
 <li><code>paso_nivel</code>: Bahnübergang. Als Lokführer die Glocken des nächsten Bahnübergangs: Je näher er ist, desto lauter klingen sie. Hup, bevor du ihn überquerst. Läuft in einer Schleife. Dauert 1,20 Sekunden.</li>
@@ -388,7 +388,7 @@ li { margin-bottom: .3em; }
 <li><code>megafonia_tren</code>: Zugdurchsagen. Drei aufsteigende Glockentöne vor einer Durchsage: im Zug, wenn du die nächste Station ansagst, und etwas tiefer auf dem Bahnsteig. Dauert 1,90 Sekunden.</li>
 </ul>
 <h3>Tuning, Sprünge, Fallschirm und Tauchen</h3>
-<p>27 Klänge. Was du mit den Teilen der Tuningwerkstatt hörst, auf den Rampen, beim Fallschirmspringen und beim Tauchen an den versunkenen Schiffen. Sportauspuff, freier Fall, Gleiten und Roller laufen nahtlos in Schleife: Das Ende muss an den Anfang anschließen.</p>
+<p>27 Sounds. Was du mit den Teilen der Tuningwerkstatt hörst, auf den Rampen, beim Fallschirmspringen und beim Tauchen an den versunkenen Schiffen. Sportauspuff, freier Fall, Gleiten und Roller laufen nahtlos in Schleife: Das Ende muss an den Anfang anschließen.</p>
 <ul>
 <li><code>turbo</code>: Ablassventil des Turbos. Mit eingebautem Turbo, wenn du vom Gas gehst: das Fauchen des Ablassventils und ein fallendes Pfeifen. Dauert 0,50 Sekunden.</li>
 <li><code>ecosonda</code>: Das Echolot. Ein ausgehender Ping, sein Echo vom Grund und zwei kurze Piepser: Das Sonar deines Bootes hat Fische gefunden. Dauert 1,80 Sekunden.</li>
@@ -419,7 +419,7 @@ li { margin-bottom: .3em; }
 <li><code>claxon_doble</code>: Zweitonhupe. Die Zweiklanghupe, beide Töne gleichzeitig, wie bei einem europäischen Auto, in der Tuning-Werkstatt eingebaut. Dauert 0,70 Sekunden.</li>
 </ul>
 <h3>Waffen, der Schuss jeder einzelnen</h3>
-<p>16 Klänge. Den Schuss jeder Waffe sollte man ohne Hinsehen erkennen: Achte darauf, dass sie nicht ähnlich klingen.</p>
+<p>16 Sounds. Den Schuss jeder Waffe sollte man ohne Hinsehen erkennen: Achte darauf, dass sie nicht ähnlich klingen.</p>
 <ul>
 <li><code>disparo_rifle</code>: Gewehrschuss. Jemand schießt mit einem Scharfschützengewehr oder Karabiner: trocken und mit Echo. Dauert 0,80 Sekunden.</li>
 <li><code>espray</code>: Pfefferspray. Du benutzt das Pfefferspray: das Klicken des Knopfes und das Zischen des Treibgases. Dauert 0,70 Sekunden.</li>
@@ -439,7 +439,7 @@ li { margin-bottom: .3em; }
 <li><code>lanzar</code>: Wurf. Jemand wirft eine Granate oder einen Molotowcocktail oder schießt mit einer Armbrust. Dauert 0,30 Sekunden.</li>
 </ul>
 <h3>Kampf, Zielen und Verletzungen</h3>
-<p>35 Klänge. Nachladen, Einschläge, Treffer, die Zieltöne und was du hörst, wenn jemand verletzt wird.</p>
+<p>35 Sounds. Nachladen, Einschläge, Treffer, die Zieltöne und was du hörst, wenn jemand verletzt wird.</p>
 <ul>
 <li><code>alarma_robo</code>: Alarm beim bewachten Diebstahl. Zwei Pfiffe und eine Glocke: Du hast genommen, was bewacht wurde, und die Wachen kommen auf dich zu. Häng sie ab oder schalte sie aus. Dauert 2,40 Sekunden.</li>
 <li><code>a_tiro_sale</code>: Außer Reichweite. Derselbe Ton, absteigend: Deine Waffe erreicht das Ziel nicht mehr. Dauert 0,16 Sekunden.</li>
@@ -478,7 +478,7 @@ li { margin-bottom: .3em; }
 <li><code>tono_mira</code>: Zielen von Hand. Ein winziges, sich wiederholendes Klicken: Beim Zielen von Hand wird es schneller und höher, je näher das Visier am Gegner ist. Dauert 0,02 Sekunden.</li>
 </ul>
 <h3>Polizei und Notdienste</h3>
-<p>44 Klänge. Hinweise zur Fahndungsstufe, Sirenen und der Polizeihubschrauber.</p>
+<p>44 Sounds. Hinweise zur Fahndungsstufe, Sirenen und der Polizeihubschrauber.</p>
 <ul>
 <li><code>reserva_encargo</code>: Auftrag der Reserve. Das Piepen eines verschlüsselten Funkgeräts: Als Sonderreserve bekommst du einen Auftrag. Oben im Handy nimmst du ihn an oder lehnst ab. Dauert 1,10 Sekunden.</li>
 <li><code>restos_ardiendo</code>: Brennende Trümmer. Ein tiefes Knistern von Plastik und Gummi: die Trümmer eines Fahrzeugs oder ein Geschäft, das brennt. Kommst du zu nah, verbrennst du dich. Läuft in einer Schleife. Dauert 3,85 Sekunden.</li>
@@ -526,7 +526,7 @@ li { margin-bottom: .3em; }
 <li><code>motor_ralenti</code>: Zivilwagen im Leerlauf. Ein tiefes, gleichmäßiges Brummen in Schleife von einem geparkten Auto: ein Zivilstreifenwagen mit laufendem Motor. Was immer du davor tust, sie sehen es. Läuft in einer Schleife. Dauert 1,98 Sekunden.</li>
 </ul>
 <h3>Leute auf der Straße und Tiere</h3>
-<p>24 Klänge. Stimmen ohne Worte, fremde Schritte und der Hund.</p>
+<p>24 Sounds. Stimmen ohne Worte, fremde Schritte und der Hund.</p>
 <ul>
 <li><code>ladrido</code>: Bellen. Ein Hund bellt. Wenn es deiner ist, warnt er dich vor einem Gegner in der Nähe oder dass er etwas erschnüffelt hat. Dauert 1,00 Sekunden.</li>
 <li><code>mordisco</code>: Biss des Polizeihunds. Ein Polizeihund erwischt dich: ein Knurren und ein Biss. Er bremst dich oder wirft dich kurz zu Boden. Dauert 0,70 Sekunden.</li>
@@ -554,7 +554,7 @@ li { margin-bottom: .3em; }
 <li><code>mascota_perro</code>: Verlorener Hund. Zweimal Bellen und ein Winseln, dann Stille bis zum nächsten Mal: Es läuft in Schleife von dort, wo der verlorene Hund ist, den du suchst. Folge ihm, um näher zu kommen. Dauert 4,60 Sekunden.</li>
 </ul>
 <h3>Haus, Küche und Essen</h3>
-<p>32 Klänge. Essen, Trinken, Kochen zu Hause und jemand, der an die Tür klopft.</p>
+<p>32 Sounds. Essen, Trinken, Kochen zu Hause und jemand, der an die Tür klopft.</p>
 <ul>
 <li><code>casa_pareja_enfado</code>: Deine Partnerperson wird bei sich zu Hause wütend. Eine zugeschlagene Schranktür, ein Schnauben und zwei fallende Töne: Du hast eine ihrer Hausregeln gebrochen. Dauert 1,50 Sekunden.</li>
 <li><code>cisterna</code>: Der Spülkasten. Du warst auf der Toilette: der Spülknopf, das rauschende Wasser und der sich wieder füllende Spülkasten. Dauert 3,40 Sekunden.</li>
@@ -590,7 +590,7 @@ li { margin-bottom: .3em; }
 <li><code>timbre</code>: Türklingel. Es klingelt bei dir: Das bestellte Essen ist da. Zwei Töne, ding, dong. Dauert 1,30 Sekunden.</li>
 </ul>
 <h3>Läden, Geld und Gegenstände</h3>
-<p>14 Klänge. Kaufen, Bezahltwerden und Sachen aufheben.</p>
+<p>14 Sounds. Kaufen, Bezahltwerden und Sachen aufheben.</p>
 <ul>
 <li><code>bolsa</code>: Börse. Du hast Aktien an der Börse gekauft. Dauert 0,49 Sekunden.</li>
 <li><code>cesta</code>: Einkaufskorb. Du wirfst ein Produkt in den Korb: ein dumpfer Schlag und zitternder Draht. Tiefer im Ton legst du es ins Regal zurück. Dauert 0,40 Sekunden.</li>
@@ -608,7 +608,7 @@ li { margin-bottom: .3em; }
 <li><code>suministro_entrega</code>: Warenlieferung. Du lieferst einen Auftrag ab oder lädst die Ware aus einem Lager: zwei Kartons, die abgestellt werden, und drei aufsteigende Töne. Dauert 1,20 Sekunden.</li>
 </ul>
 <h3>Menüs, Handy und Hinweise des Spiels</h3>
-<p>35 Klänge. Kurze Klänge der Oberfläche. Sie sollten knapp und dezent sein.</p>
+<p>35 Sounds. Kurze Sounds der Oberfläche. Sie sollten knapp und dezent sein.</p>
 <ul>
 <li><code>tertulia_llamada</code>: Anruf in der Gesprächsrunde. Das doppelte Klingeln eines Telefons, im Radio gehört: Jemand ruft in der Gesprächsrunde an, oder du tust es. Dauert 1,50 Sekunden.</li>
 <li><code>reloj</code>: Countdown. Noch weniger als zehn Sekunden: Es klingt jede Sekunde. Dauert 0,03 Sekunden.</li>
@@ -647,7 +647,7 @@ li { margin-bottom: .3em; }
 <li><code>periodico_diario</code>: Tagblatt von Puerto Bravo. Der dumpfe Schlag der Druckpresse und aufgeschlagenes Papier: Du kaufst die Zeitung von heute. Dauert 1,30 Sekunden.</li>
 </ul>
 <h3>Missionen, Arbeit, Ruf und Stimmung</h3>
-<p>21 Klänge. Was beim Abschluss einer Mission, bei ehrlicher Arbeit und bei Änderungen daran erklingt, wie die Leute dich sehen oder wie du dich fühlst.</p>
+<p>21 Sounds. Was beim Abschluss einer Mission, bei ehrlicher Arbeit und bei Änderungen daran erklingt, wie die Leute dich sehen oder wie du dich fühlst.</p>
 <ul>
 <li><code>titulo</code>: Abschluss erworben. Du hast ein Studium abgeschlossen: eine kurze Fanfare und ein langer Akkord. Dauert 1,50 Sekunden.</li>
 <li><code>fama</code>: Ändert deinen Ruf auf der Straße. Ändert, wie man dich auf der Straße sieht. Dauert 0,68 Sekunden.</li>
@@ -672,7 +672,7 @@ li { margin-bottom: .3em; }
 <li><code>cliente_contento</code>: Zufriedene Kundschaft. Hinter der Theke geht ein Kunde zufrieden: zwei aufsteigende Marimbatöne. Dauert 0,55 Sekunden.</li>
 </ul>
 <h3>Gebiete und Banden</h3>
-<p>26 Klänge. Die Warnungen für die Viertel, die dir gehören.</p>
+<p>26 Sounds. Die Warnungen für die Viertel, die dir gehören.</p>
 <ul>
 <li><code>prot_revuelta</code>: Aufruhr in einem Viertel. Eine wütende Menge und Schläge auf Metall: Eines deiner Viertel rebelliert gegen den überzogenen Preis für den Schutz. Dauert 2,40 Sekunden.</li>
 <li><code>banda_disuelta</code>: Bande aufgelöst. Du löst deine Bande auf: eine zuschlagende Metalltür, Schritte, die sich entfernen, und drei tiefe, verklingende Töne. Dauert 2,60 Sekunden.</li>
@@ -702,7 +702,7 @@ li { margin-bottom: .3em; }
 <li><code>barrio_defendido</code>: Viertel verteidigt. Du hast einen Überfall abgewehrt oder das Versteck einer Bande ausgehoben: ein Trommelwirbel und drei aufsteigende Töne. Dauert 1,25 Sekunden.</li>
 </ul>
 <h3>Online und im Rollenspiel spielen</h3>
-<p>13 Klänge. Hinweise aus dem gemeinsamen Spiel und von den Rollenspielkanälen des Servers.</p>
+<p>13 Sounds. Hinweise aus dem gemeinsamen Spiel und von den Rollenspielkanälen des Servers.</p>
 <ul>
 <li><code>chat_accion</code>: Aktion einer Figur. Auf einem Server beschreibt jemand in der Nähe, was die Spielfigur tut, zum Beispiel eine Tür öffnen: ein kurzes Rascheln mit einem Ton darauf. Dauert 0,45 Sekunden.</li>
 <li><code>temporada_fin</code>: Ein Saisonereignis endet. Auf einem Server endet das Saisonereignis: ein abbrechendes Senderrauschen und zwei fallende Töne. Dann heißt es, wie es ausgegangen ist. Dauert 1,40 Sekunden.</li>
@@ -719,7 +719,7 @@ li { margin-bottom: .3em; }
 <li><code>social_nota</code>: Zettel von jemand anderem. Auf einem Server kommst du an einem Zettel vorbei, den jemand anderes hinterlassen hat, oder du hinterlässt selbst einen: ein Papier, das sich mit zwei Knistern entfaltet. Es klingt von dort, wo der Zettel liegt, und dann wird er vorgelesen. Dauert 0,90 Sekunden.</li>
 </ul>
 <h3>Brett- und Kartenspiele, Karaoke und Turniere</h3>
-<p>25 Klänge. Die Karten, der Würfel, die Parchís-Steine und Schachfiguren, die Karaoke-Töne und -Begleitungen, der Applaus und die Turniermelodie. Die Karaoke-Töne müssen nach Höhe unterscheidbar sein: tief, mittel und hoch. Die Begleitungen laufen ohne Unterbrechung in Schleife und dauern genau acht Schläge: Änderst du eine, halte ihren Rhythmus.</p>
+<p>25 Sounds. Die Karten, der Würfel, die Parchís-Steine und Schachfiguren, die Karaoke-Töne und -Begleitungen, der Applaus und die Turniermelodie. Die Karaoke-Töne müssen nach Höhe unterscheidbar sein: tief, mittel und hoch. Die Begleitungen laufen ohne Unterbrechung in Schleife und dauern genau acht Schläge: Änderst du eine, halte ihren Rhythmus.</p>
 <ul>
 <li><code>mesa_cante</code>: Ansagen beim Tute. Zwei Karten klatschen auf den Tisch und zwei aufsteigende Töne: Jemand sagt die Zwanzig oder die Vierzig an. Dauert 0,90 Sekunden.</li>
 <li><code>aplausos</code>: Applaus. Eine ganze Bar applaudiert: Du hast beim Karaoke gut gesungen oder ein Turnier gewonnen. Dauert 2,60 Sekunden.</li>
@@ -748,7 +748,7 @@ li { margin-bottom: .3em; }
 <li><code>mus_ordago</code>: Órdago beim Mus. Eine auf den Tisch knallende Faust, die die Gläser hüpfen lässt, und ein tiefer Akkord: Jemand geht All-in, die ganze Partie auf einen Zug. Dauert 1,30 Sekunden.</li>
 </ul>
 <h3>Angeln, Casino und Spiele</h3>
-<p>42 Klänge. Angeln und die Spiele in Casino, Jahrmarkt und Sporthalle.</p>
+<p>42 Sounds. Angeln und die Spiele in Casino, Jahrmarkt und Sporthalle.</p>
 <ul>
 <li><code>silbato</code>: Abfahrtspfiff. Ein Sportrennen beginnt. Dauert 0,60 Sekunden.</li>
 <li><code>pesca_lanzar</code>: Angeln, Haken auswerfen. Du wirfst die Angel aus: Der Haken fällt ins Wasser. Dauert 1,15 Sekunden.</li>
@@ -776,10 +776,10 @@ li { margin-bottom: .3em; }
 <li><code>caza_crujido</code>: Jagd, Rascheln. Etwas Kleines bewegt sich im trockenen Laub, dort, wo es ist. Dauert 0,50 Sekunden.</li>
 <li><code>caza_pasos</code>: Jagd, Schritte eines Tiers. Ein großes Tier geht durchs Gebüsch, dort, wo es ist. Dauert 0,90 Sekunden.</li>
 <li><code>cartas</code>: Karten werden ausgeteilt. Beim Poker werden die Karten ausgeteilt, oder eine kommt auf den Tisch. Dauert 0,40 Sekunden.</li>
-<li><code>simon_2</code>: Memory-Maschine, Pfeil ab. Der tiefste Ton des Klang-Memorys. Dauert 0,45 Sekunden.</li>
-<li><code>simon_0</code>: Memory-Maschine, Pfeil auf. Der höchste Ton des Klang-Memorys. Dauert 0,45 Sekunden.</li>
-<li><code>simon_3</code>: Memory-Maschine, Pfeil links. Der zweittiefste Ton des Klang-Memorys. Dauert 0,45 Sekunden.</li>
-<li><code>simon_1</code>: Memory-Maschine, Pfeil rechts. Der zweithöchste Ton des Klang-Memorys. Dauert 0,45 Sekunden.</li>
+<li><code>simon_2</code>: Memory-Maschine, Pfeil ab. Der tiefste Ton des Sound-Memorys. Dauert 0,45 Sekunden.</li>
+<li><code>simon_0</code>: Memory-Maschine, Pfeil auf. Der höchste Ton des Sound-Memorys. Dauert 0,45 Sekunden.</li>
+<li><code>simon_3</code>: Memory-Maschine, Pfeil links. Der zweittiefste Ton des Sound-Memorys. Dauert 0,45 Sekunden.</li>
+<li><code>simon_1</code>: Memory-Maschine, Pfeil rechts. Der zweithöchste Ton des Sound-Memorys. Dauert 0,45 Sekunden.</li>
 <li><code>basura_sacar</code>: Müll aus dem Wasser holen. Du fischst ein Stück Müll aus dem Wasser: das Platschen und das abtropfende Wasser. Dauert 1,00 Sekunden.</li>
 <li><code>basura_bolsa</code>: Müll in den Sack. Du hast etwas an der Angel, das kein Fisch ist, etwa einen alten Stiefel: Es kommt in deinen Müllsack, der raschelt. Dauert 0,60 Sekunden.</li>
 <li><code>ruleta</code>: Roulette. Das Roulette im Casino dreht sich. Dauert 2,40 Sekunden.</li>
@@ -794,7 +794,7 @@ li { margin-bottom: .3em; }
 <li><code>diana</code>: Zielscheibe der Schießbude. Ein Ziel erscheint: Schieß zu der Seite, von der es klingt. Dauert 0,25 Sekunden.</li>
 </ul>
 <h3>Spielautomaten und neue Geschäfte</h3>
-<p>13 Klänge. Die Spielautomaten jedes Ortes (Walzen, Gewinn, Jackpot und Glücksrad) und was du bei den neuen Geschäften hörst: Waschanlage, Kino, Druckerei, Behördenservice, Spielhalle und dein Radiosender.</p>
+<p>13 Sounds. Die Spielautomaten jedes Ortes (Walzen, Gewinn, Jackpot und Glücksrad) und was du bei den neuen Geschäften hörst: Waschanlage, Kino, Druckerei, Behördenservice, Spielhalle und dein Radiosender.</p>
 <ul>
 <li><code>lavado_coches</code>: Autowäsche. Der Hochdruckstrahl und die sich drehenden Bürsten: Du wäschst dein Fahrzeug. Dauert 3,00 Sekunden.</li>
 <li><code>rueda_fortuna</code>: Das Glücksrad. Das Rad dreht sich mit klackender Zunge, wird langsamer und bleibt auf einem Feld stehen. Dauert 3,40 Sekunden.</li>
@@ -811,7 +811,7 @@ li { margin-bottom: .3em; }
 <li><code>tragaperras_premio</code>: Spielautomaten, Gewinn. Ein Gewinndreh: kleine, aufsteigende Glöckchen und Münzen, die in die Schale fallen. Dauert 1,50 Sekunden.</li>
 </ul>
 <h3>Kirchen, Messe, Feste und Hochzeiten</h3>
-<p>22 Klänge. Was du in einer Kirche und bei ihren Zeremonien hörst: das steinerne Kirchenschiff, die Glocken, die Orgel, der Gesang, die Prozession durch die Straßen und die Hochzeit. Kirchenschiff und Prozessionskapelle laufen nahtlos in Schleife: Das Ende muss an den Anfang anschließen.</p>
+<p>22 Sounds. Was du in einer Kirche und bei ihren Zeremonien hörst: das steinerne Kirchenschiff, die Glocken, die Orgel, der Gesang, die Prozession durch die Straßen und die Hochzeit. Kirchenschiff und Prozessionskapelle laufen nahtlos in Schleife: Das Ende muss an den Anfang anschließen.</p>
 <ul>
 <li><code>campanilla</code>: Altarglöckchen. Drei Schläge eines Handglöckchens, hoch und klar: der feierlichste Moment der Messe, in Stille. Dauert 2,80 Sekunden.</li>
 <li><code>confesionario</code>: Beichtstuhl. Das Holztürchen des Beichtstuhls, das aufgleitende Gitter und jemand, der sich niederkniet. Dauert 1,50 Sekunden.</li>
@@ -837,7 +837,7 @@ li { margin-bottom: .3em; }
 <li><code>toque_difuntos</code>: Totenglocke. Eine tiefe, einzelne, sehr langsame Glocke: eine Beerdigung. Dauert 7,50 Sekunden.</li>
 </ul>
 <h3>Stadion, Theater, Konzerte, Universität und Bibliothek</h3>
-<p>34 Klänge. Fußball im Städtischen Stadion, Theater und Konzerte, Vorlesungen und Prüfungen an der Universität und der Lesesaal der Bibliothek. Die Mengen in Stadion und Lokalen, Hörsaal und Lesesaal laufen nahtlos in Schleife: Das Ende muss an den Anfang anschließen.</p>
+<p>34 Sounds. Fußball im Städtischen Stadion, Theater und Konzerte, Vorlesungen und Prüfungen an der Universität und der Lesesaal der Bibliothek. Die Mengen in Stadion und Lokalen, Hörsaal und Lesesaal laufen nahtlos in Schleife: Das Ende muss an den Anfang anschließen.</p>
 <ul>
 <li><code>graduacion</code>: Abschlussfeier. Eine Bläserfanfare und Applaus in der Aula: Du machst deinen Abschluss an der Universität. Dauert 5,00 Sekunden.</li>
 <li><code>aplausos_teatro</code>: Applaus im Theater. Ein ganzes Publikum applaudiert: Ein Teil der Vorstellung endet, oder die Mitwirkenden verbeugen sich. Dauert 4,00 Sekunden.</li>
@@ -875,7 +875,7 @@ li { margin-bottom: .3em; }
 <li><code>estadio_ocasion</code>: Vertane Chance. Ein „Oooh!“ der ganzen Tribüne, das ansteigt und plötzlich abbricht: Der Ball ging knapp am Pfosten vorbei. Dauert 1,80 Sekunden.</li>
 </ul>
 <h3>Bergwerk, Feld und Fähre</h3>
-<p>26 Klänge. Die Arbeiten im Bergwerk La Esperanza, in der Genossenschaft Villaseca und auf der Fähre zu den Inseln: was dich führt, was vor Gefahr warnt und was du beim Arbeiten hörst. Stollen, Bohrer, Grubengasmelder, Ackerfurche, Fährmotor und Wellen laufen ohne Unterbrechung in Schleife: Das Ende muss an den Anfang anschließen.</p>
+<p>26 Sounds. Die Arbeiten im Bergwerk La Esperanza, in der Genossenschaft Villaseca und auf der Fähre zu den Inseln: was dich führt, was vor Gefahr warnt und was du beim Arbeiten hörst. Stollen, Bohrer, Grubengasmelder, Ackerfurche, Fährmotor und Wellen laufen ohne Unterbrechung in Schleife: Das Ende muss an den Anfang anschließen.</p>
 <ul>
 <li><code>riego</code>: Bewässerung. Das Wasser läuft aus dem Bewässerungsgraben durch die Furchen deiner Parzelle. Dauert 2,50 Sekunden.</li>
 <li><code>perforadora</code>: Bohrer. Der Presslufthammer gegen den Fels: Du bohrst ein Sprengloch. An den Stollenkreuzungen klingt das Bohren deiner Kumpel Richtung Abbau: Folge ihm. Läuft in einer Schleife. Dauert 1,92 Sekunden.</li>
@@ -905,7 +905,7 @@ li { margin-bottom: .3em; }
 <li><code>hojas_rama</code>: Zweig mit Früchten. Rascheln von Laub: Der Zweig mit Früchten, den du abschlagen oder schneiden musst, klingt links, rechts oder vor dir. Auch beim Säen. Dauert 0,80 Sekunden.</li>
 </ul>
 <h3>Museen und Friedhof</h3>
-<p>15 Klänge. Was du in den Museen, im Planetarium, bei der Arbeit des Restaurators und auf dem Alameda-Friedhof hörst. Museumssaal, Planetarium, Besuchergruppe und Friedhof laufen ohne Schnitt in Schleife: Das Ende muss an den Anfang anschließen.</p>
+<p>15 Sounds. Was du in den Museen, im Planetarium, bei der Arbeit des Restaurators und auf dem Alameda-Friedhof hörst. Museumssaal, Planetarium, Besuchergruppe und Friedhof laufen ohne Schnitt in Schleife: Das Ende muss an den Anfang anschließen.</p>
 <ul>
 <li><code>audioguia</code>: Audioguide. Ein Klick und zwei sanfte, aufsteigende Töne: Der Audioguide beginnt, ein Stück zu erklären. Dauert 0,60 Sekunden.</li>
 <li><code>grupo_visita</code>: Besuchergruppe. Viele Stimmen, die gleichzeitig leise reden, und schlurfende Füße: Eine Gruppe folgt dir durch das Museum. Läuft in einer Schleife. Dauert 5,80 Sekunden.</li>
@@ -924,7 +924,7 @@ li { margin-bottom: .3em; }
 <li><code>ballena_canto</code>: Walgesang. Tiefe Klagelaute, die unter Wasser steigen und fallen: der Gesang eines Wals. Dauert 6,00 Sekunden.</li>
 </ul>
 <h3>Prozess und Gefängnis</h3>
-<p>11 Klänge. Was du im Gericht und im Gefängnis Monteferro hörst: Gerichtssaal, Richterhammer, Gitter, Zählappell, Hof, Speisesaal, Werkstatt, Besuchsraum und Flucht. Die Galerie und der Gerichtssaal laufen ohne Unterbrechung in Schleife: Das Ende muss an den Anfang anschließen.</p>
+<p>11 Sounds. Was du im Gericht und im Gefängnis Monteferro hörst: Gerichtssaal, Richterhammer, Gitter, Zählappell, Hof, Speisesaal, Werkstatt, Besuchsraum und Flucht. Die Galerie und der Gerichtssaal laufen ohne Unterbrechung in Schleife: Das Ende muss an den Anfang anschließen.</p>
 <ul>
 <li><code>cancela_prision</code>: Das Gefängnisgitter. Ein schweres Gittertor, das auf Rollen läuft, der Eisenschlag und der Riegel: Du kommst ins Gefängnis, wieder heraus oder wirst verlegt. Dauert 3,20 Sekunden.</li>
 <li><code>patio_carcel</code>: Der Gefängnishof. Ein Ball, der gegen die Mauer prallt, Gewichte, die auf den Beton fallen, und Stimmen im Freien: Du gehst auf den Hof. Dauert 4,40 Sekunden.</li>
@@ -939,7 +939,7 @@ li { margin-bottom: .3em; }
 <li><code>alarma_fuga</code>: Ein Fluchtalarm. Eine langsame, tiefe Sirene, die auf- und abschwillt und in den Bergen widerhallt: Jemand ist ausgebrochen oder wurde beim Versuch erwischt. Dauert 5,00 Sekunden.</li>
 </ul>
 <h3>Die Werkstatt des Mechanikers</h3>
-<p>32 Klänge. Was du in einer Mechanikerschicht und in deiner Werkstatt hörst: jeden am Gehör gefundenen Fehler, die Werkzeuge, die Hebebühne, das Diagnosegerät, den Lack und den Abschleppwagen. Radio und Werkstattkulisse laufen ohne Unterbrechung in Schleife: Das Ende muss an den Anfang anschließen.</p>
+<p>32 Sounds. Was du in einer Mechanikerschicht und in deiner Werkstatt hörst: jeden am Gehör gefundenen Fehler, die Werkzeuge, die Hebebühne, das Diagnosegerät, den Lack und den Abschleppwagen. Radio und Werkstattkulisse laufen ohne Unterbrechung in Schleife: Das Ende muss an den Anfang anschließen.</p>
 <ul>
 <li><code>taller_aceptado</code>: Anfrage angenommen. Drei klare, aufsteigende Töne: Ein Mechaniker hat dein Auto oder deinen Anruf angenommen, oder du hast einen angenommen. Dauert 0,90 Sekunden.</li>
 <li><code>taller_cliente</code>: Das Auto einer anderen Person am Server kommt. Ein Motor im Leerlauf und zwei Huper an der Tür: Jemand anderes aus der Spielerschaft lässt sein Auto in deiner Werkstatt. Dauert 1,60 Sekunden.</li>
@@ -975,7 +975,7 @@ li { margin-bottom: .3em; }
 <li><code>averia_encendido</code>: Zündaussetzer. Der Leerlauf hustet, ruckelt und setzt aus: die Zündkerzen oder beim Traktor die Einspritzdüsen. Dauert 3,00 Sekunden.</li>
 </ul>
 <h3>Dein Aussehen, Fernseher, Konsole und Handy</h3>
-<p>23 Klänge. Friseursalon, Pflege und Tattoostudio, Fernseher und Konsole zu Hause, das soziale Netzwerk und die Dating-App, die Waage und der Wechsel der Hauptfigur. Die Tätowiernadel wiederholt sich ohne Unterbrechung: Das Ende muss an den Anfang anschließen.</p>
+<p>23 Sounds. Friseursalon, Pflege und Tattoostudio, Fernseher und Konsole zu Hause, das soziale Netzwerk und die Dating-App, die Waage und der Wechsel der Hauptfigur. Die Tätowiernadel wiederholt sich ohne Unterbrechung: Das Ende muss an den Anfang anschließen.</p>
 <ul>
 <li><code>red_notificacion</code>: Benachrichtigung aus dem sozialen Netz. Ein Tropfen und zwei Töne: etwas Neues auf El Muelle oder eine Nachricht in der Dating-App. Dauert 0,70 Sekunden.</li>
 <li><code>tele_encender</code>: Der Fernseher geht an. Der Knopf, ein hohes Pfeifen und das Summen des Fernsehers: Du schaltest zu Hause den Fernseher ein. Dauert 1,10 Sekunden.</li>
@@ -1002,7 +1002,7 @@ li { margin-bottom: .3em; }
 <li><code>cambio_protagonista</code>: Wechsel der Hauptfigur. Ein Luftzug und ein tiefer Schlag: Du wechselst zu einer anderen deiner Hauptfiguren oder triffst sie. Dauert 1,50 Sekunden.</li>
 </ul>
 <h3>Die Cheats</h3>
-<p>9 Klänge. Cheats ein- und ausschalten, sofortige Aktionen und was die Cheats bringen: anderswo auftauchen, der Feuerlöscher, der Flammenwerfer, Minen und sich ausbreitendes Feuer.</p>
+<p>9 Sounds. Cheats ein- und ausschalten, sofortige Aktionen und was die Cheats bringen: anderswo auftauchen, der Feuerlöscher, der Flammenwerfer, Minen und sich ausbreitendes Feuer.</p>
 <ul>
 <li><code>truco_activar</code>: Cheat an. Aufsteigende Glöckchen: Du hast gerade einen Cheat eingeschaltet. Dauert 0,90 Sekunden.</li>
 <li><code>truco_desactivar</code>: Cheat aus. Dieselben kleinen Glöckchen, absteigend: Du hast einen Cheat ausgeschaltet. Dauert 0,80 Sekunden.</li>
@@ -1015,7 +1015,7 @@ li { margin-bottom: .3em; }
 <li><code>teletransporte</code>: Woanders erscheinen. Ein ansaugendes Zischen und ein weicher Schlag: Du erscheinst sofort, wo du hinwolltest, oder im abgeschlossenen Fahrzeug. Dauert 1,00 Sekunden.</li>
 </ul>
 <h3>Familie und Kinder</h3>
-<p>26 Klänge. Was mit deinen Kindern erklingt: das Weinen oder Brabbeln des Babys, ein Kinderlachen, der Ultraschall, das Schlaflied, die Rassel, die Geschichte, die Schule, der Geburtstag und der erste Schrei bei der Geburt. Der Herzschlag im Ultraschall läuft nahtlos in Schleife: Das Ende muss an den Anfang anschließen.</p>
+<p>26 Sounds. Was mit deinen Kindern erklingt: das Weinen oder Brabbeln des Babys, ein Kinderlachen, der Ultraschall, das Schlaflied, die Rassel, die Geschichte, die Schule, der Geburtstag und der erste Schrei bei der Geburt. Der Herzschlag im Ultraschall läuft nahtlos in Schleife: Das Ende muss an den Anfang anschließen.</p>
 <ul>
 <li><code>fp_llamada</code>: Anruf von dem, der deine Lieben bedroht. Zwei drängende Klingeltöne: Die Leute, die deine Familie bedrohen, rufen an, oder die, die sie mitgenommen haben. Dauert 2,40 Sekunden.</li>
 <li><code>fp_denuncia</code>: Anzeige auf der Wache. Ein Stempel auf Papier und eine Schreibmaschine: Du zeigst die Drohungen an oder rufst wegen der Entführung die Polizei. Dauert 1,40 Sekunden.</li>
@@ -1045,7 +1045,7 @@ li { margin-bottom: .3em; }
 <li><code>bebe_balbuceo</code>: Zufriedenes Baby. Brabbeln und Glucksen: Dein Baby ist zufrieden mit dir. Dauert 1,80 Sekunden.</li>
 </ul>
 <h3>Innere Stimmen, Stress, Vorlieben und Testament</h3>
-<p>16 Klänge. Was in deiner Hauptfigur und ihrem Leben erklingt: die inneren Stimmen, ein reifender Gedanke, Stress und seine Entlastung, das Funkeln oder Bremsenquietschen beim Gespräch über Vorlieben, Geburtstage, die Testamentseröffnung und das Foto eines Fans. Herzschlag und Atem des Stresses müssen sehr leise sein: Man hört sie oft.</p>
+<p>16 Sounds. Was in deiner Hauptfigur und ihrem Leben erklingt: die inneren Stimmen, ein reifender Gedanke, Stress und seine Entlastung, das Funkeln oder Bremsenquietschen beim Gespräch über Vorlieben, Geburtstage, die Testamentseröffnung und das Foto eines Fans. Herzschlag und Atem des Stresses müssen sehr leise sein: Man hört sie oft.</p>
 <ul>
 <li><code>gusto_chispa</code>: Chispa. Ein kurzes, aufsteigendes Funkeln aus Glöckchen: Dieser Person gefällt sehr, was du gerade gesagt hast. Dauert 0,60 Sekunden.</li>
 <li><code>camara_foto</code>: Das Foto eines Fans. Zwei Auslöseklicks einer Handykamera: Jemand, der dir auf El Muelle folgt, macht ein Foto mit dir. Dauert 0,40 Sekunden.</li>
@@ -1065,7 +1065,7 @@ li { margin-bottom: .3em; }
 <li><code>estres_alivio</code>: Erleichterung. Ein langes Ausatmen und ein sich öffnender Akkord: Der Stress sinkt. Dauert 1,60 Sekunden.</li>
 </ul>
 <h3>Coups, Berufe und Aufträge</h3>
-<p>22 Klänge. Das Auskundschaften vor einem Coup, Uniformen und Verdacht, das Messerduell, die Schichtaufnahme des Detektivs, verlassene Orte, der Versicherungsbetrug, Botengänge, die Rituale des Berufs und illegale Rennen. Was an einem Ort auf der Karte klingt (Kamera, Dienstbotentür, Stromkasten, Hund, Schutt, Baustelle, verlassener Ort und die Großmutter), läuft in Schleife: Lass am Ende eine Stille. Klinge, Parade und Blöße im Duell hört man von einer Seite: Mach sie sehr kurz und knackig.</p>
+<p>22 Sounds. Das Auskundschaften vor einem Coup, Uniformen und Verdacht, das Messerduell, die Schichtaufnahme des Detektivs, verlassene Orte, der Versicherungsbetrug, Botengänge, die Rituale des Berufs und illegale Rennen. Was an einem Ort auf der Karte klingt (Kamera, Dienstbotentür, Stromkasten, Hund, Schutt, Baustelle, verlassener Ort und die Großmutter), läuft in Schleife: Lass am Ende eine Stille. Klinge, Parade und Blöße im Duell hört man von einer Seite: Mach sie sehr kurz und knackig.</p>
 <ul>
 <li><code>go_obras</code>: Bauarbeiten. Hämmern und ein Winkelschleifer: ein verlassener Ort im Bau, während du seine Ladungen lieferst. Es läuft in Schleife. Dauert 3,20 Sekunden.</li>
 <li><code>go_acero</code>: Der Stahl, der auf dich zukommt. Ein näher kommendes metallisches Pfeifen, von links, rechts oder oben: Im Messerduell parierst du mit dem Pfeil auf dieser Seite, bevor es ankommt. Dauert 0,45 Sekunden.</li>
@@ -1091,12 +1091,12 @@ li { margin-bottom: .3em; }
 <li><code>go_perro_guardia</code>: Wachhund. Ein tiefes Knurren und zweimaliges Bellen eines großen Hundes: ein Wachhund im Lager, bei einer Erkundung. Es läuft in Schleife. Dauert 4,40 Sekunden.</li>
 </ul>
 <h3>Umgebung und Wetter</h3>
-<p>45 Klänge. Lange Schleifen, die in jedem Viertel, bei Regen und nachts im Hintergrund laufen, und einzelne Klänge, die ab und zu um dich auftauchen.</p>
+<p>45 Sounds. Lange Schleifen, die in jedem Viertel, bei Regen und nachts im Hintergrund laufen, und einzelne Sounds, die ab und zu um dich auftauchen.</p>
 <ul>
 <li><code>niebla_sirena</code>: Die Fährsirene im Nebel. Ein langes, tiefes Tuten von der Seeseite: Bei Nebel zeigen Schiffe an, wo sie sind. Dauert 3,00 Sekunden.</li>
 <li><code>temporal_ola</code>: Eine Welle trifft dein Boot. Ein hohler Schlag und Wasser, das aufs Deck fällt: Im Sturm beschädigt jede Welle das Boot. Dauert 1,80 Sekunden.</li>
-<li><code>claxon_lejano</code>: Ferne Hupe. Eine ferne Autohupe als Umgebungsklang: Sie gilt nicht dir. Dauert 0,45 Sekunden.</li>
-<li><code>sirena_lejana</code>: Ferne Sirene. Eine ferne Sirene als Umgebungsklang: Sie kommen nicht wegen dir. Klingt sie oft, ist die Überwachung hoch, und dort, wo du gehst, kommen mehr Streifen vorbei. Dauert 2,00 Sekunden.</li>
+<li><code>claxon_lejano</code>: Ferne Hupe. Eine ferne Autohupe als Umgebungssound: Sie gilt nicht dir. Dauert 0,45 Sekunden.</li>
+<li><code>sirena_lejana</code>: Ferne Sirene. Eine ferne Sirene als Umgebungssound: Sie kommen nicht wegen dir. Klingt sie oft, ist die Überwachung hoch, und dort, wo du gehst, kommen mehr Streifen vorbei. Dauert 2,00 Sekunden.</li>
 <li><code>charla</code>: Gemurmel aus einem Lokal. Du kommst an der Tür einer offenen Bar, eines Restaurants oder Casinos vorbei: Du hörst die Leute drinnen. Läuft in einer Schleife. Dauert 5,80 Sekunden.</li>
 <li><code>multitud</code>: Gemurmel vieler Leute. Um dich herum sind viele Leute. Läuft in einer Schleife. Dauert 5,70 Sekunden.</li>
 <li><code>martillo</code>: Hämmern auf der Baustelle. Bauarbeiten in der Ferne, am Hafen und in den Gewerbegebieten. Dauert 1,20 Sekunden.</li>
@@ -1140,7 +1140,7 @@ li { margin-bottom: .3em; }
 <li><code>viento_playa</code>: Wind. Wind im Gesicht, wenn du in einem Hubschrauber bist. Dauert 8,70 Sekunden.</li>
 </ul>
 <h3>Beziehungen, nur mit Inhalten für Erwachsene</h3>
-<p>12 Klänge. Liebesleben.</p>
+<p>12 Sounds. Liebesleben.</p>
 <ul>
 <li><code>noche_para</code>: Bittet aufzuhören. Mitten in einer Fantasie bittet deine Partnerperson dich aufzuhören: zwei fallende Töne und ein Seufzer. Dauert 1,00 Sekunden.</li>
 <li><code>cita</code>: Date. Du hast ein Date oder einen Moment der Nähe mit deiner Partnerperson. Dauert 1,30 Sekunden.</li>
@@ -1156,7 +1156,7 @@ li { margin-bottom: .3em; }
 <li><code>afinidad_sube</code>: Zuneigung steigt. Jemand mag dich mehr, durch ein Gespräch, ein Date oder ein Geschenk. Dauert 1,09 Sekunden.</li>
 </ul>
 <h3>Substanzen und Handel, nur mit Inhalten für Erwachsene</h3>
-<p>20 Klänge. Jede Substanz hat beim Nehmen ihren eigenen Klang, damit du sie ohne Hinsehen erkennst.</p>
+<p>20 Sounds. Jede Substanz hat beim Nehmen ihren eigenen Sound, damit du sie ohne Hinsehen erkennst.</p>
 <ul>
 <li><code>rechazo</code>: Ablehnung. Diese Person interessiert sich nicht für das, was du anbietest. Dauert 0,22 Sekunden.</li>
 <li><code>tomar_tranquilizantes</code>: Beruhigungsmittel nehmen. Du nimmst Beruhigungsmittel: das geschüttelte Fläschchen, der Verschluss und ein Schlucken. Dauert 1,20 Sekunden.</li>
