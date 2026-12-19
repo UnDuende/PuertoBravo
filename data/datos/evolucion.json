@@ -13411,5 +13411,37 @@
       "ayuda": "Lo más pagado y lo más vigilado. Un incendio se ve desde lejos y la Guardia lo investiga.",
       "hecho": "El pajar arde como una antorcha{con}. Cuando llegan los vecinos con los cubos ya estás lejos. El cacique te paga {euros}, en negro."
     }
+  ],
+  "estanque_cuidados": [
+    {
+      "id": "general",
+      "contaminacion_dia": 3,
+      "contaminacion_max": 60,
+      "dano_salud": 3,
+      "limpiar_precio": 80,
+      "limpiar_baja": 75,
+      "limpiar_horas": 2,
+      "veda_inicio": 90,
+      "veda_fin": 120,
+      "huevas_kg": 0.05,
+      "fertilizante_kg": 0.25,
+      "precio_hueva": 18,
+      "precio_fertilizante": 3,
+      "frases_contaminada": [
+        "El agua del estanque está muy sucia: conviene limpiarlo."
+      ],
+      "frases_veda": [
+        "Estamos en veda: no se siembran nuevos lotes hasta dentro de {dias} días."
+      ],
+      "frases_limpiar": [
+        "Limpias el estanque y renuevas parte del agua. Pagas {euros}."
+      ],
+      "frases_sin_nada": [
+        "No tienes huevas ni abono de pescado que vender."
+      ],
+      "frases_vender": [
+        "Vendes {h} huevas y {f} kilos de abono de pescado por {euros}."
+      ]
+    }
   ]
 }

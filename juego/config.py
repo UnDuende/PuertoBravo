@@ -412,6 +412,7 @@ POR_DEFECTO = {
     "casas_encargo": True,         # encargar una casa llave en mano en una inmobiliaria o en urbanismo (casa_encargo.py, issue 203)
     "carnes": "realista",          # carnés y licencias: realista (moto y armas se sacan) | desde_cero (también el de coche) | no (carnes.py, issue 141)
     "fiestas_mas": True,           # lo que se vive en las fiestas: Navidad, enamorados, Todos los Santos... (fiestas_mas.py, issue 141)
+    "estanque_cuidados": True,       # contaminación, veda y subproductos del estanque (estanque_cuidados.py)
     "enfermedades": "normales",    # enfermedades comunes: normales | suaves | no (salud.py, 1.8.6, issue 141)
     "banda_viva": True,            # una banda viva: charlas, relaciones, peleas, la sede que se oye, llamadas, opiniones y momentos juntos (1.8.6, issue 139)
     "llamadas_banda": "todas",     # los tuyos te llaman: todas | pocas | no (banda_viva.py)

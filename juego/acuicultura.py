@@ -18,6 +18,7 @@ mods. Subsistema p.sis.acuicultura; lo tuyo, en j.acuicultura (estado_acuicultur
 import random
 
 from . import contenido
+from . import estanque_cuidados
 from . import trabajos_mundo as TM
 from .ajustes import Ajustes
 from .formato import euros
@@ -190,6 +191,8 @@ class Acuicultura(Subsistema):
         sp = self.especie(ident)
         if not sp:
             return ""
+        if not p.sis.estanque_cuidados.puede_sembrar():
+            return estanque_cuidados.AJ.frase("frases_veda", dias=p.sis.estanque_cuidados.dias_veda())
         coste = self.coste_lote(sp)
         if not p.pagar(coste):
             return ""
@@ -263,6 +266,7 @@ class Acuicultura(Subsistema):
             self._vaciar(st)
             return AJ.frase("frases_pierde_todo")
         total = max(1, int(round(kg * self.precio_kg(sp))))
+        p.sis.estanque_cuidados.registrar_cosecha(sp, kg)
         st.stats["cosechas"] = int(st.stats.get("cosechas", 0)) + 1
         st.stats["kg"] = int(st.stats.get("kg", 0)) + kg
         self._vaciar(st)
@@ -287,6 +291,7 @@ class Acuicultura(Subsistema):
         if not sp:
             return
         dia = int(dia)
+        p.sis.estanque_cuidados.al_dia(st, dia)
         if st.cuidador and int(st.alimentado) < dia:
             coste = self.coste_pienso() + AJ.entero("cuidador_dia")
             if p.j.dinero >= coste:
@@ -397,6 +402,9 @@ class Acuicultura(Subsistema):
                         comprar(sp),
                         ayuda=tr("Engordan en {d} días. El pienso cuesta unos {pienso} al día y en la lonja se paga a unos {precio} el kilo.").format(
                             d=sp["dias_engorde"], pienso=euros(int(round(sp["pienso_dia"] * self.lotes()))), precio=euros(int(round(sp["precio_kg"]))))))
+            extra = p.sis.estanque_cuidados.opciones_estanque(refrescar)
+            if extra:
+                lista.extend(extra)
             lista.append(Opcion(tr("Volver"), cerrar))
             return lista
 
