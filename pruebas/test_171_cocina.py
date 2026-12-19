@@ -234,7 +234,8 @@ def test_recorrer_la_tienda_coger_devolver_y_pagar_en_la_caja(robot, datos_de_se
     robot.tecla(pygame.K_RIGHT)
     robot.tecla(pygame.K_RIGHT)
     assert son.count("paso_acera0") + son.count("paso_acera1") == 6
-    assert _ultimo(robot).startswith("La frutería. Cajas de fruta") and "9 productos" in _ultimo(robot) and "3 de 9" in _ultimo(robot)
+    fruteria = sum(1 for x in C.PRODUCTOS if x["pasillo"] == "fruteria" and not x.get("solo_granja"))       # lo que solo da la granja no está a la venta
+    assert _ultimo(robot).startswith("La frutería. Cajas de fruta") and f"{fruteria} productos" in _ultimo(robot) and "3 de 9" in _ultimo(robot)
     robot.tecla(pygame.K_F1)
     assert "C para saber qué llevas en la cesta" in _ultimo(robot) and "ves lo que hay en este pasillo" in _ultimo(robot)
     robot.tecla(pygame.K_c)
@@ -242,7 +243,7 @@ def test_recorrer_la_tienda_coger_devolver_y_pagar_en_la_caja(robot, datos_de_se
     # el pasillo: cada producto con su precio y para qué es; Intro lo echa a la cesta, con su sonido
     robot.tecla(pygame.K_RETURN)
     pasillo = robot.app.pila[-1]
-    assert pasillo.titulo.startswith("La frutería") and len(pasillo.opciones) == 9 + 2            # los productos, la cesta y volver
+    assert pasillo.titulo.startswith("La frutería") and len(pasillo.opciones) == fruteria + 2     # los productos, la cesta y volver
     tomates = p.producto("tomates")
     precio_t = p.precio_producto(l, tomates)
     assert _texto(pasillo.opciones[0]) == f"Tomates, un kilo: {C.euros(precio_t)}. Para cocinar"
