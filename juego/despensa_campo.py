@@ -87,7 +87,7 @@ class DespensaCampo(Subsistema):
         if callable(f):
             try:
                 return bool(f())
-            except Exception:
+            except (AttributeError, KeyError, TypeError):
                 return False
         return bool(p.cfg[origen]) and contenido.permite(p, origen)
 
