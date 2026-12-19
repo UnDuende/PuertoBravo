@@ -595,3 +595,42 @@ def test_los_cultivos_nuevos_tienen_su_ficha_y_su_receta_enlazada():
     for ident in ("pan", "pasta", "cerveza", "zumo_manzana", "sidra", "conserva_pimientos", "mermelada_ciruela", "queso_cabra"):
         r = agroindustria.receta(ident)
         assert r and r["kg"] > 0 and r["sale"] > 0 and r["precio"] > 0 and r["crudo"]
+
+def test_la_huerta_y_el_campo_amplian_cereales_legumbres_hortalizas_y_conservas(robot):
+    """Avena, centeno, legumbres, alfalfa, colza, remolacha y lúpulo; más hortalizas y frutales; y sus recetas encadenadas."""
+    d = M.cargar_datos(con_mods=False, traducir=False)
+    cultivos = {c["id"]: c for c in d["cultivos"]}
+    for ident in ("avena", "centeno", "garbanzos", "lentejas", "alfalfa", "colza", "remolacha_azucarera", "lupulo"):
+        c = cultivos[ident]
+        assert c["dias"] >= 10 and c["kg"] > 100 and c["precio_kg"] > 0 and c["semilla"] > 0
+    hortalizas = {h["id"]: h for h in d["hortalizas"]}
+    for ident in ("coliflor", "apio", "puerro", "calabaza", "pepino", "alcachofa", "esparrago", "rucula"):
+        h = hortalizas[ident]
+        assert h["dias"] >= 5 and h["kg"] > 0 and h["precio_kg"] > 0
+    frutales = {f["id"]: f for f in d["frutales"]}
+    for ident in ("albaricoquero", "granado", "membrillero"):
+        f = frutales[ident]
+        assert f["dias"] >= 21 and f["cosecha"] and f["fruto"] and f["arboles"]
+    for ident in ("aceite_girasol", "aceite_colza", "azucar_remolacha", "harina_avena", "harina_centeno",
+                  "pan_centeno", "galletas_avena", "vinagre_manzana", "zumo_naranja", "mermelada_albaricoque", "conserva_garbanzos"):
+        r = agroindustria.receta(ident)
+        assert r and r["kg"] > 0 and r["sale"] > 0 and r["precio"] > 0 and r["crudo"]
+    # cadena de dos pasos: centeno -> harina de centeno -> pan de centeno, y sidra -> vinagre de manzana
+    p = _partida(robot)
+    _granja(p)
+    ai = p.sis.agroindustria
+    ai.montar()
+    p.sis.agronomia.silo()["centeno"] = {"normal": 20}
+    ai.elaborar(agroindustria.receta("harina_centeno"))
+    ai.montar()                                                       # nivel 2: el pan de centeno ya se hornea
+    ai.elaborar(agroindustria.receta("pan_centeno"))
+    assert p.j.agroindustria.producto.get("pan_centeno") == agroindustria.receta("pan_centeno")["sale"]
+    p.j.agroindustria.producto = {"sidra": 8}
+    vin = agroindustria.receta("vinagre_manzana")
+    ai.elaborar(vin)
+    assert p.j.agroindustria.proceso and "vinagre_manzana" not in p.j.agroindustria.producto
+    for _ in range(vin["dias"]):
+        p.dia += 1
+        ai._al_dia(p.dia)
+    assert p.j.agroindustria.producto.get("vinagre_manzana") == ai.salen(vin)
+

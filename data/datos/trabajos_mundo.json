@@ -653,6 +653,147 @@
       "precio_kg": 0.7,
       "semilla": 30,
       "suelo": -4
+    },
+    {
+      "id": "avena",
+      "nombre": "avena",
+      "siembra": [
+        "otoño"
+      ],
+      "crece": [
+        "otoño",
+        "invierno",
+        "primavera",
+        "verano"
+      ],
+      "dias": 13,
+      "kg": 430,
+      "precio_kg": 0.4,
+      "semilla": 26,
+      "suelo": -6
+    },
+    {
+      "id": "centeno",
+      "nombre": "centeno",
+      "siembra": [
+        "otoño"
+      ],
+      "crece": [
+        "otoño",
+        "invierno",
+        "primavera",
+        "verano"
+      ],
+      "dias": 15,
+      "kg": 440,
+      "precio_kg": 0.38,
+      "semilla": 25,
+      "suelo": -7
+    },
+    {
+      "id": "garbanzos",
+      "nombre": "garbanzos",
+      "siembra": [
+        "invierno",
+        "primavera"
+      ],
+      "crece": [
+        "invierno",
+        "primavera",
+        "verano"
+      ],
+      "dias": 10,
+      "kg": 160,
+      "precio_kg": 1.3,
+      "semilla": 30,
+      "suelo": 8
+    },
+    {
+      "id": "lentejas",
+      "nombre": "lentejas",
+      "siembra": [
+        "invierno",
+        "primavera"
+      ],
+      "crece": [
+        "invierno",
+        "primavera",
+        "verano"
+      ],
+      "dias": 10,
+      "kg": 130,
+      "precio_kg": 1.5,
+      "semilla": 28,
+      "suelo": 8
+    },
+    {
+      "id": "alfalfa",
+      "nombre": "alfalfa",
+      "siembra": [
+        "otoño",
+        "primavera"
+      ],
+      "crece": [
+        "otoño",
+        "invierno",
+        "primavera",
+        "verano"
+      ],
+      "dias": 12,
+      "kg": 220,
+      "precio_kg": 0.5,
+      "semilla": 22,
+      "suelo": 12
+    },
+    {
+      "id": "colza",
+      "nombre": "colza",
+      "siembra": [
+        "otoño"
+      ],
+      "crece": [
+        "otoño",
+        "invierno",
+        "primavera"
+      ],
+      "dias": 13,
+      "kg": 350,
+      "precio_kg": 0.55,
+      "semilla": 24,
+      "suelo": -6
+    },
+    {
+      "id": "remolacha_azucarera",
+      "nombre": "remolacha azucarera",
+      "siembra": [
+        "primavera"
+      ],
+      "crece": [
+        "primavera",
+        "verano",
+        "otoño"
+      ],
+      "dias": 12,
+      "kg": 420,
+      "precio_kg": 0.48,
+      "semilla": 38,
+      "suelo": -9
+    },
+    {
+      "id": "lupulo",
+      "nombre": "lúpulo",
+      "siembra": [
+        "primavera"
+      ],
+      "crece": [
+        "primavera",
+        "verano"
+      ],
+      "dias": 12,
+      "kg": 140,
+      "precio_kg": 3.5,
+      "semilla": 45,
+      "suelo": -5
     }
   ],
   "lineas_ferry": [
@@ -1139,6 +1280,137 @@
       "kg": 18,
       "precio_kg": 2.2,
       "semilla": 6
+    },
+    {
+      "id": "coliflor",
+      "nombre": "coliflores",
+      "siembra": [
+        "verano",
+        "otoño"
+      ],
+      "crece": [
+        "verano",
+        "otoño",
+        "invierno"
+      ],
+      "dias": 7,
+      "kg": 22,
+      "precio_kg": 2.1,
+      "semilla": 6
+    },
+    {
+      "id": "apio",
+      "nombre": "apio",
+      "siembra": [
+        "invierno",
+        "primavera"
+      ],
+      "crece": [
+        "invierno",
+        "primavera",
+        "verano"
+      ],
+      "dias": 7,
+      "kg": 18,
+      "precio_kg": 1.8,
+      "semilla": 5
+    },
+    {
+      "id": "puerro",
+      "nombre": "puerros",
+      "siembra": [
+        "otoño",
+        "invierno"
+      ],
+      "crece": [
+        "otoño",
+        "invierno",
+        "primavera"
+      ],
+      "dias": 8,
+      "kg": 20,
+      "precio_kg": 1.6,
+      "semilla": 5
+    },
+    {
+      "id": "calabaza",
+      "nombre": "calabazas",
+      "siembra": [
+        "primavera"
+      ],
+      "crece": [
+        "primavera",
+        "verano",
+        "otoño"
+      ],
+      "dias": 7,
+      "kg": 45,
+      "precio_kg": 0.8,
+      "semilla": 8
+    },
+    {
+      "id": "pepino",
+      "nombre": "pepinos",
+      "siembra": [
+        "primavera",
+        "verano"
+      ],
+      "crece": [
+        "primavera",
+        "verano"
+      ],
+      "dias": 6,
+      "kg": 30,
+      "precio_kg": 1.4,
+      "semilla": 7
+    },
+    {
+      "id": "alcachofa",
+      "nombre": "alcachofas",
+      "siembra": [
+        "otoño",
+        "invierno"
+      ],
+      "crece": [
+        "otoño",
+        "invierno",
+        "primavera"
+      ],
+      "dias": 8,
+      "kg": 16,
+      "precio_kg": 2.6,
+      "semilla": 8
+    },
+    {
+      "id": "esparrago",
+      "nombre": "espárragos",
+      "siembra": [
+        "primavera"
+      ],
+      "crece": [
+        "primavera",
+        "verano"
+      ],
+      "dias": 8,
+      "kg": 10,
+      "precio_kg": 4.8,
+      "semilla": 12
+    },
+    {
+      "id": "rucula",
+      "nombre": "rúcula",
+      "siembra": [
+        "primavera",
+        "otoño"
+      ],
+      "crece": [
+        "primavera",
+        "otoño"
+      ],
+      "dias": 5,
+      "kg": 8,
+      "precio_kg": 3.0,
+      "semilla": 4
     }
   ],
   "frutales": [
@@ -1297,6 +1569,48 @@
       "precio": 30,
       "cosecha": [
         "invierno"
+      ]
+    },
+    {
+      "id": "albaricoquero",
+      "nombre": "albaricoques",
+      "dias": 28,
+      "kg": 25,
+      "precio_kg": 1.8,
+      "arboles": "albaricoqueros",
+      "fruto": "albaricoques",
+      "grupo": "fruta",
+      "precio": 26,
+      "cosecha": [
+        "verano"
+      ]
+    },
+    {
+      "id": "granado",
+      "nombre": "granadas",
+      "dias": 28,
+      "kg": 28,
+      "precio_kg": 1.6,
+      "arboles": "granados",
+      "fruto": "granadas",
+      "grupo": "fruta",
+      "precio": 24,
+      "cosecha": [
+        "otoño"
+      ]
+    },
+    {
+      "id": "membrillero",
+      "nombre": "membrillos",
+      "dias": 28,
+      "kg": 30,
+      "precio_kg": 1.2,
+      "arboles": "membrilleros",
+      "fruto": "membrillos",
+      "grupo": "fruta",
+      "precio": 24,
+      "cosecha": [
+        "otoño"
       ]
     }
   ],
@@ -1557,6 +1871,193 @@
       "precio": 8,
       "precio_mayor": 5,
       "nivel": 2,
+      "comprar": 0
+    },
+    {
+      "id": "aceite_girasol",
+      "nombre": "Aceite de girasol",
+      "crudo": "girasol",
+      "crudo_nombre": "girasol",
+      "kg": 20,
+      "sale": 5,
+      "una": "una botella de aceite de girasol",
+      "unidades": "botellas de aceite de girasol",
+      "coste": 6,
+      "horas": 3,
+      "dias": 0,
+      "precio": 5,
+      "precio_mayor": 3,
+      "nivel": 2,
+      "comprar": 0
+    },
+    {
+      "id": "aceite_colza",
+      "nombre": "Aceite de colza",
+      "crudo": "colza",
+      "crudo_nombre": "colza",
+      "kg": 20,
+      "sale": 5,
+      "una": "una botella de aceite de colza",
+      "unidades": "botellas de aceite de colza",
+      "coste": 5,
+      "horas": 3,
+      "dias": 0,
+      "precio": 4,
+      "precio_mayor": 2,
+      "nivel": 2,
+      "comprar": 0
+    },
+    {
+      "id": "azucar_remolacha",
+      "nombre": "Azúcar de remolacha",
+      "crudo": "remolacha_azucarera",
+      "crudo_nombre": "remolacha azucarera",
+      "kg": 25,
+      "sale": 8,
+      "una": "un paquete de azúcar",
+      "unidades": "paquetes de azúcar",
+      "coste": 4,
+      "horas": 3,
+      "dias": 0,
+      "precio": 3,
+      "precio_mayor": 1,
+      "nivel": 2,
+      "comprar": 0
+    },
+    {
+      "id": "harina_avena",
+      "nombre": "Harina de avena",
+      "crudo": "avena",
+      "crudo_nombre": "avena",
+      "kg": 10,
+      "sale": 8,
+      "una": "un paquete de harina de avena",
+      "unidades": "paquetes de harina de avena",
+      "coste": 2,
+      "horas": 2,
+      "dias": 0,
+      "precio": 2.5,
+      "precio_mayor": 1,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "harina_centeno",
+      "nombre": "Harina de centeno",
+      "crudo": "centeno",
+      "crudo_nombre": "centeno",
+      "kg": 10,
+      "sale": 8,
+      "una": "un paquete de harina de centeno",
+      "unidades": "paquetes de harina de centeno",
+      "coste": 2,
+      "horas": 2,
+      "dias": 0,
+      "precio": 2.4,
+      "precio_mayor": 1,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "pan_centeno",
+      "nombre": "Pan de centeno",
+      "crudo": "harina_centeno",
+      "crudo_nombre": "harina de centeno",
+      "kg": 2,
+      "sale": 8,
+      "una": "una hogaza de pan de centeno",
+      "unidades": "hogazas de pan de centeno",
+      "coste": 1,
+      "horas": 2,
+      "dias": 0,
+      "precio": 3,
+      "precio_mayor": 2,
+      "nivel": 2,
+      "comprar": 0
+    },
+    {
+      "id": "galletas_avena",
+      "nombre": "Galletas de avena",
+      "crudo": "harina_avena",
+      "crudo_nombre": "harina de avena",
+      "kg": 2,
+      "sale": 8,
+      "una": "un paquete de galletas de avena",
+      "unidades": "paquetes de galletas de avena",
+      "coste": 2,
+      "horas": 2,
+      "dias": 0,
+      "precio": 3,
+      "precio_mayor": 2,
+      "nivel": 2,
+      "comprar": 0
+    },
+    {
+      "id": "vinagre_manzana",
+      "nombre": "Vinagre de manzana",
+      "crudo": "sidra",
+      "crudo_nombre": "sidra",
+      "kg": 4,
+      "sale": 8,
+      "una": "una botella de vinagre de manzana",
+      "unidades": "botellas de vinagre de manzana",
+      "coste": 1,
+      "horas": 2,
+      "dias": 2,
+      "precio": 3,
+      "precio_mayor": 2,
+      "nivel": 2,
+      "comprar": 0
+    },
+    {
+      "id": "zumo_naranja",
+      "nombre": "Zumo de naranja",
+      "crudo": "naranjas",
+      "crudo_nombre": "naranjas",
+      "kg": 8,
+      "sale": 10,
+      "una": "una botella de zumo de naranja",
+      "unidades": "botellas de zumo de naranja",
+      "coste": 2,
+      "horas": 2,
+      "dias": 0,
+      "precio": 3,
+      "precio_mayor": 2,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "mermelada_albaricoque",
+      "nombre": "Mermelada de albaricoque",
+      "crudo": "albaricoques",
+      "crudo_nombre": "albaricoques",
+      "kg": 4,
+      "sale": 10,
+      "una": "un tarro de mermelada de albaricoque",
+      "unidades": "tarros de mermelada de albaricoque",
+      "coste": 6,
+      "horas": 3,
+      "dias": 0,
+      "precio": 4,
+      "precio_mayor": 2,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "conserva_garbanzos",
+      "nombre": "Garbanzos cocidos en conserva",
+      "crudo": "garbanzos",
+      "crudo_nombre": "garbanzos",
+      "kg": 5,
+      "sale": 8,
+      "una": "un tarro de garbanzos cocidos",
+      "unidades": "tarros de garbanzos cocidos",
+      "coste": 3,
+      "horas": 3,
+      "dias": 0,
+      "precio": 3,
+      "precio_mayor": 2,
+      "nivel": 1,
       "comprar": 0
     }
   ]
