@@ -258,6 +258,7 @@ def extras(p, l):
     return (p.sis.oficios.opciones_lugar(l) + p.sis.deportes.opciones_lugar(l) + p.sis.alquileres.opciones_lugar(l)
             + p.sis.conservera.opciones_lugar(l)                 # el ahumadero, en la pescadería y en tu local con cocina (conservera.py)
             + p.sis.bosque.opciones_lugar(l)                     # tu parcela forestal, en la cooperativa del campo (bosque.py)
+            + p.sis.silvicultura.opciones_lugar(l)               # los aprovechamientos del bosque, en la cooperativa (silvicultura.py)
             + p.sis.criptas.opciones_lugar(l)                    # bajar a las criptas, en el cementerio; entregar lo hallado, en un museo (criptas.py)
             + p.sis.ring_calle.opciones_lugar(l)                 # el ring clandestino de noche, y denunciarlo en la comisaría (ring_calle.py)
             + p.sis.familia_prota.opciones_lugar(l) + p.sis.vehiculos_mas.opciones_lugar(l) + p.sis.negocios_vivos.opciones_lugar(l) + p.sis.afluencia.opciones_lugar(l) + p.sis.ciudad_mas.opciones_lugar(l) + p.sis.vida_mas.opciones_lugar(l) + p.sis.mundo_vida.opciones_lugar(l) + p.sis.adultos_ciudad.opciones_lugar(l) + p.sis.clasif.opciones_lugar(l) + p.sis.tratos_hampa.opciones_lugar(l) + p.sis.naturaleza.opciones_lugar(l) + p.sis.asociacion.opciones_lugar(l)

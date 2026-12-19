@@ -195,6 +195,7 @@ class Bosque(Subsistema):
             pct = AJ("incendio_verano_pct") if TM.estacion(p) in AJ.lista("estaciones_incendio") else AJ("incendio_pct")
             if int(st.desbrozado) >= 0 and dia - int(st.desbrozado) < AJ.entero("desbroce_dias"):
                 pct *= AJ("desbroce_factor")
+            pct *= p.sis.silvicultura.factor_incendio()
             if azar.random() * 100 < pct:
                 self._incendio(azar)
         listos = 0
@@ -212,20 +213,41 @@ class Bosque(Subsistema):
         if listos:
             self._avisar(AJ.frase("frases_listos", rng=azar, n=listos))
 
+    def perder_arboles(self, n, azar=None):
+        """Quita n árboles de la parcela (incendios, plagas) y devuelve cuántos se han perdido."""
+        st = self.st()
+        if not st.parcela or self.ocupadas() <= 0:
+            return 0
+        arboles = [(ident, "adultos") for ident, r in st.rodales.items() for _ in range(int(r.get("adultos", 0)))]
+        arboles += [(ident, -1 - k) for ident, r in st.rodales.items() for k in range(len(r.get("jovenes") or []))]
+        if not arboles:
+            return 0
+        azar = azar or AZAR
+        quitar = azar.sample(arboles, min(len(arboles), max(1, int(n))))
+        # los jóvenes se quitan de mayor índice a menor para que los índices no bailen
+        orden = sorted(quitar, key=lambda x: (-1, 0) if x[1] == "adultos" else (0, x[1]))
+        for ident, k in orden:
+            r = st.rodales.get(ident)
+            if not isinstance(r, dict):
+                continue
+            if k == "adultos":
+                r["adultos"] = max(0, int(r.get("adultos", 0)) - 1)
+            else:
+                idx = -1 - k
+                js = r.get("jovenes") or []
+                if 0 <= idx < len(js):
+                    js.pop(idx)
+        return len(quitar)
+
     def _incendio(self, azar):
         st = self.st()
-        arboles = [(ident, "adultos") for ident, r in st.rodales.items() for _ in range(int(r.get("adultos", 0)))]
-        arboles += [(ident, k) for ident, r in st.rodales.items() for k in range(len(r.get("jovenes") or []))]
-        quemar = azar.sample(arboles, min(len(arboles), max(1, int(round(len(arboles) * AJ("incendio_pierde") / 100.0)))))
-        for ident, k in sorted(quemar, key=lambda x: -1 if x[1] == "adultos" else -x[1]):
-            r = st.rodales[ident]
-            if k == "adultos":
-                r["adultos"] = max(0, int(r["adultos"]) - 1)
-            else:
-                r["jovenes"].pop(k)
-        st.stats["quemados"] = int(st.stats.get("quemados", 0)) + len(quemar)
+        perder = max(1, int(round(self.ocupadas() * AJ("incendio_pierde") / 100.0)))
+        quemar = self.perder_arboles(perder, azar)
+        if quemar <= 0:
+            return
+        st.stats["quemados"] = int(st.stats.get("quemados", 0)) + quemar
         self.p.son("fuego_propaga", vol=0.6)
-        self._avisar(AJ.frase("frases_incendio", rng=azar, n=len(quemar)))
+        self._avisar(AJ.frase("frases_incendio", rng=azar, n=quemar))
 
     # ------------------------------------------------------------------ acciones
     def comprar_parcela(self):
