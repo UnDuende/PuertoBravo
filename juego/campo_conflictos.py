@@ -185,12 +185,12 @@ class CampoConflictos(Subsistema):
                 nombre = p.parcela_cultivo()["nombre"]
                 self.danar_cultivo(AJ("jabali_dano"))
                 self._stat("jabalies")
-                self._aviso(AJ.frase("frases_jabali", rng=azar, cultivo=nombre), "cerdo")
+                self._aviso(AJ.frase("frases_jabali", rng=azar, cultivo=nombre), "jabali_grunido")
         if p.sis.huerto.al_aire() and self._jabali_aqui(azar, AJ("jabali_granja_pct") * self._factor(), "frases_jabali_granja_perro"):
             danado = p.sis.huerto.danar_monte(AJ("jabali_dano"))
             if danado:
                 self._stat("jabalies")
-                self._aviso(AJ.frase("frases_jabali_granja", rng=azar, lista=", ".join(danado)), "cerdo")
+                self._aviso(AJ.frase("frases_jabali_granja", rng=azar, lista=", ".join(danado)), "jabali_grunido")
 
     def poner_cerca(self):
         if self.st().cerca:
@@ -198,7 +198,7 @@ class CampoConflictos(Subsistema):
         if not self.p.pagar(AJ.entero("cerca_precio")):
             return ""
         self.st().cerca = True
-        self.p.son("chispas_cable", vol=0.6)
+        self.p.son("pastor_electrico", vol=0.6)
         return AJ.frase("frases_cerca", euros=euros(AJ.entero("cerca_precio")))
 
     # ------------------------------------------------------------------ robar ganado tú

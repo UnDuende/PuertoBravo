@@ -392,12 +392,14 @@ class Ganaderia(Subsistema):
             return ""
         perros = self.perros_pastores()
         if perros and azar.random() * 100 < max(10.0, min(95.0, 40.0 + (self.fuerza_perros() - AJ("lobos_fuerza") / 3.0) * 25.0)):
+            self.p.son("lobo_aullido", vol=0.6)
             self.p.son("ladrido", vol=0.8)
             self._stat("lobos_ahuyentados")
             return AJ.frase("frases_lobos_ahuyentados", rng=azar, perro=self.perro_pastor_txt())
         sp = min(presas, key=lambda s: num(s, "ugm", 1.0))           # van a por lo más pequeño
         n = min(self.adultos(sp["id"]), 1 + int(azar.random() * max(1, AJ.entero("lobos_bajas_max"))))
         self.bajas(sp["id"], n, "lobos")
+        self.p.son("lobo_aullido", vol=0.7)
         self.p.son("mordisco", vol=0.7)
         return AJ.frase("frases_lobos_noche" if noche else "frases_lobos_bajas", rng=azar, bajas=cuantos(sp, n))
 
