@@ -256,3 +256,25 @@ def test_en_un_servidor_no_hay_nada_de_esto(robot):
         assert p.sis.ropa_usada.opciones_lugar(p.lugares["comedor_social"]) == [] and p.sis.ropa_usada.opcion_casa() == []
     finally:
         p.en_servidor = False
+
+
+def test_la_ropa_que_se_les_queda_pequena_a_los_hijos_se_dona(robot):
+    from juego import ropa_hijos as R
+    from test_183_familia_peligro import _pareja, _partida
+    p = _partida(robot)
+    _pareja(p)
+    h = p.fam_nacer("Vega", sexo="m", via="parto", pareja=p.j.pareja)
+    s = p.sis.ropa_hijos
+    s.comprar(h, R.prenda("pelele"))
+    assert p.sis.ropa_usada.ropa_pequena_hijos() == []            # aún es de su edad: no se ofrece
+    s._al_dia()
+    h["nacio"] -= p._fam_duracion(p.fam_etapa(h)) + 2              # crece
+    s._al_dia()
+    assert "comedor social" in robot.dicho()                      # el aviso dice dónde se dona
+    assert [i for _, x in p.sis.ropa_usada.ropa_pequena_hijos() for i in x] == ["pelele"]
+    l = _ir(robot, p, "comedor_social")
+    menus_juego.lugar(p, l)
+    elegir(robot, "Donar ropa que ya no usas")
+    elegir(robot, "La ropa que se les ha quedado pequeña")
+    assert "pelele" not in s.ropa(h)["armario"] and p.sis.ropa_usada.ropa_pequena_hijos() == []
+    al_juego(robot)
