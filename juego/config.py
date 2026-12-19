@@ -713,6 +713,7 @@ POR_DEFECTO = {
     "aparatos_reparto": "los_dos",  # dónde van las aplicaciones del móvil que no has movido a mano: los_dos | recomendado (1.8.4, portatil.py)
     "portatil_bateria": "normal",  # la batería del portátil: normal | larga | corta | no
     "portatil_perdida": "normal",  # te pueden robar el portátil (en la calle durmiendo o en casa): normal | a_menudo | no
+    "cocina_vacia": "come",        # Intro en la cocina de casa sin nada guardado: come | menu (menus_cocina.usar_cocina, PR 255)
     "movil_categorias": "lista",   # el móvil y el portátil: lista | categorias | categorias_ahora (issue 254, menus_movil.por_categorias)
     "caza_pistas": True,           # cazarrecompensas: los vecinos dan pistas y la zona del GPS se estrecha con el tiempo (1.8.3, recompensas.py)
     "radio_coches": True,          # en un servidor, oír floja la emisora del juego que lleva el vehículo de otro jugador que está cerca
@@ -812,6 +813,7 @@ OPCIONES = {
     "epoca_presente": ["pausa", "sigue"],
     "aparatos_reparto": ["los_dos", "recomendado"],
     "movil_categorias": ["lista", "categorias", "categorias_ahora"],
+    "cocina_vacia": ["come", "menu"],
     "portatil_bateria": ["normal", "larga", "corta", "no"],
     "pareja_se_entera": ["realista", "al_momento", "dificil"],
     "celos_pareja": ["normales", "solo_ligue", "nunca"],
