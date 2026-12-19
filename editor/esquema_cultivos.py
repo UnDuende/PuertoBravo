@@ -389,7 +389,7 @@ SECCIONES = [("agronomia", tr("El silo de grano: números y frases"), "ajuste_ag
              ("recetas_obrador", tr("Recetas del obrador"), "receta_obrador"),
              ("registro_productos", tr("El cuaderno de campo: números y frases"), "ajuste_registro_productos"),
              ("certificacion_campo", tr("La cámara, la inspección y los sellos: números y frases"), "ajuste_certificacion_campo"),
-             ("agua_campo", tr("El agua de riego, el tiempo del campo y el seguro de las cosechas: números y frases"), "ajuste_agua_campo")
+             ("agua_campo", tr("El agua de riego, el tiempo del campo y el seguro de las cosechas: números y frases"), "ajuste_agua_campo"),
              ("despensa_campo", tr("La despensa del campo: números y frases"), "ajuste_despensa_campo"),
              ("cesta_granja", tr("De la granja a la despensa de casa"), "cesta_granja")]
 CAMPO_SUELO = c("suelo", tr("Fertilidad que deja o se lleva al cosecharlo"), "entero",
