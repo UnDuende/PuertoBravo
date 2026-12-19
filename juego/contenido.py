@@ -35,7 +35,7 @@ SISTEMAS = {
     "robo_casas": "delitos", "trabajos_turbios": "delitos", "bajos_fondos": "delitos", "disfraces": "delitos", "suplantacion": "delitos",
     "robo_vehiculos": "delitos", "carreras_ilegales": "delitos", "duelos": "delitos", "fraude_seguro": "delitos", "reconocimiento": "delitos",
     "tactica": "delitos", "crimen_memoria": "delitos", "testigos": "delitos", "poder": "delitos", "sitios_abandonados": "delitos",
-    "torneos": "delitos", "joyeria": "delitos", "menus_crimen": "delitos", "golpes_grandes": "delitos",
+    "torneos": "delitos", "joyeria": "delitos", "menus_crimen": "delitos", "golpes_grandes": "delitos", "criptas": "delitos", "ring_calle": "delitos",
     "heridas": "heridas", "combate_mas": "heridas", "caos": "heridas", "guerra": "heridas",
     "vehiculos_mas": "vehiculos", "realismo": "vehiculos", "combustible": "vehiculos", "desgaste": "vehiculos", "destinos": "vehiculos",
     # la vida
@@ -48,7 +48,7 @@ SISTEMAS = {
     # la ciudad
     "ciudad_mas": "ciudad", "cruces": "ciudad", "adultos_ciudad": "ciudad", "noches": "ciudad", "apagones": "ciudad", "cronica": "ciudad",
     "periodico": "ciudad", "votar": "ciudad", "avisos_juego": "ciudad",
-    "pesca_mas": "pesca", "reglas": "reglas", "fiestas": "fiestas", "nochevieja": "fiestas", "iglesias": "fiestas",
+    "pesca_mas": "pesca", "acuicultura": "pesca", "conservera": "pesca", "bosque": "vida", "reglas": "reglas", "fiestas": "fiestas", "nochevieja": "fiestas", "iglesias": "fiestas",
     "historia_mas": "historias", "historias": "historias",
     "tragaperras": "azar", "caballos": "azar", "bolsa": "azar",
     "epocas": "epocas",

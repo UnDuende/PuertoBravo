@@ -12256,5 +12256,426 @@
       "gasta": true,
       "sonido": ""
     }
+  ],
+  "acuicultura": [
+    {
+      "id": "general",
+      "lote": 1000,
+      "supervivencia": 92,
+      "salud_inicial": 100,
+      "hambre_salud": 12,
+      "mejora_salud": 4,
+      "enfermedad_pct": 2,
+      "enfermedad_salud_baja": 10,
+      "enfermedad_muerte_pct": 6,
+      "tratamiento_precio": 180,
+      "tratamiento_salud": 20,
+      "cuidador_dia": 35,
+      "horas_alimentar": 0.5,
+      "horas_tratar": 1,
+      "horas_cosechar": 3,
+      "precio_var": 10,
+      "temporal_pct": 3,
+      "temporal_dano": 15,
+      "enfermedades": [
+        "piojos de mar",
+        "una infección en las branquias",
+        "el agua podrida"
+      ],
+      "estaciones_temporal": [
+        "otoño",
+        "invierno"
+      ],
+      "frases_compra": [
+        "Echas al estanque {n} alevines de {especie}. Te cuestan {euros}."
+      ],
+      "frases_estanque_lleno": [
+        "Tu estanque ya tiene un lote de {especie}, con {n} peces. Cosecha antes de sembrar otro."
+      ],
+      "frases_sin_lote": [
+        "No tienes ningún lote en el estanque."
+      ],
+      "frases_alimentar": [
+        "Echas el pienso al estanque y el agua hierve de bocas. Te cuesta {euros}."
+      ],
+      "frases_ya_alimentado": [
+        "Hoy ya han comido."
+      ],
+      "frases_cuidador": [
+        "Contratas a quien eche el pienso cada mañana: cobra {euros} al día, más el pienso."
+      ],
+      "frases_cuidador_fuera": [
+        "Ya no hay quien eche el pienso por ti: desde mañana tendrás que venir tú."
+      ],
+      "frases_cuidador_sin_dinero": [
+        "No tenías para pagar el pienso y el jornal del estanque: hoy los peces se han quedado sin comer."
+      ],
+      "frases_sin_enfermedad": [
+        "El estanque está sano: no hay nada que tratar."
+      ],
+      "frases_tratado_hoy": [
+        "Hoy ya ha venido el veterinario. Vuelve mañana si hace falta."
+      ],
+      "frases_tratamiento": [
+        "El veterinario trata el agua del estanque y cura {enfermedad}. Te cobra {euros}."
+      ],
+      "frases_espera": [
+        "Todavía tienen que engordar: les faltan {dias} días."
+      ],
+      "frases_cosecha": [
+        "Sacas el lote con la red: {kg} kilos de {especie}. Los vendes en la lonja por {euros}."
+      ],
+      "frases_cosecha_llevar": [
+        "Sacas el lote con la red: {kg} kilos de {especie}, en cajas con hielo. Te los llevas como pesca fresca."
+      ],
+      "frases_enfermedad": [
+        "En tu estanque, el lote de {especie} tiene {enfermedad}. Llama al veterinario desde la lonja."
+      ],
+      "frases_muertes": [
+        "En tu estanque se han muerto {n} peces de {especie}. Quedan {vivos}."
+      ],
+      "frases_pierde_todo": [
+        "Se ha muerto todo el lote de tu estanque. Toca vaciarlo y empezar de nuevo."
+      ],
+      "frases_temporal": [
+        "El temporal ha roto parte de la red de tu estanque: se han escapado {n} peces de {especie} y el agua está revuelta."
+      ],
+      "frases_listo": [
+        "El lote de {especie} de tu estanque ya está para cosechar."
+      ]
+    }
+  ],
+  "especies_acuicultura": [
+    {
+      "id": "dorada",
+      "nombre": "dorada",
+      "precio_alevin": 300,
+      "dias_engorde": 33,
+      "pienso_dia": 30,
+      "peso_racion": 0.4,
+      "precio_kg": 5.5
+    },
+    {
+      "id": "lubina",
+      "nombre": "lubina",
+      "precio_alevin": 350,
+      "dias_engorde": 42,
+      "pienso_dia": 32,
+      "peso_racion": 0.45,
+      "precio_kg": 6.5
+    },
+    {
+      "id": "trucha",
+      "nombre": "trucha",
+      "precio_alevin": 150,
+      "dias_engorde": 23,
+      "pienso_dia": 18,
+      "peso_racion": 0.3,
+      "precio_kg": 3.8
+    }
+  ],
+  "conservera": [
+    {
+      "id": "general",
+      "materiales_pct": 40,
+      "tandas": 3,
+      "tipos_local": [
+        "bar",
+        "taberna",
+        "comida",
+        "pizzeria",
+        "hotel",
+        "pescaderia"
+      ],
+      "frases_sin_pesca": [
+        "No traes pesca fresca para curar."
+      ],
+      "frases_veda": [
+        "Lo que traes está en veda: aquí no se cura, sería blanquear una captura ilegal."
+      ],
+      "frases_dejar": [
+        "Dejas {n} piezas para {receta}. Pagas {euros} y estarán listas dentro de {horas}."
+      ],
+      "frases_tandas": [
+        "Ya tienes {n} tandas curándose. Recoge alguna antes de dejar más."
+      ],
+      "frases_no_lista": [
+        "Todavía no está: faltan {horas}."
+      ],
+      "frases_recoger": [
+        "Ya está tu tanda para {receta}: recoges {n} piezas, que ahora valen {euros}."
+      ]
+    }
+  ],
+  "recetas_conservera": [
+    {
+      "id": "salazon",
+      "nombre": "la salazón",
+      "plantilla": "{pez} en salazón",
+      "coste_pct": 15,
+      "horas": 48,
+      "factor": 1.6,
+      "sonido": "saco_cargar"
+    },
+    {
+      "id": "ahumado",
+      "nombre": "el ahumado",
+      "plantilla": "{pez} al humo",
+      "coste_pct": 25,
+      "horas": 24,
+      "factor": 2.0,
+      "sonido": "fuego"
+    },
+    {
+      "id": "conserva",
+      "nombre": "la conserva en lata",
+      "plantilla": "{pez} en lata",
+      "coste_pct": 35,
+      "horas": 6,
+      "factor": 1.8,
+      "sonido": "cocina_hervir"
+    }
+  ],
+  "bosque": [
+    {
+      "id": "general",
+      "precio_parcela": 5000,
+      "plazas": 150,
+      "capacidad_madera": 40000,
+      "plantar_horas": 0.05,
+      "talar_horas": 0.25,
+      "talar_dia": 20,
+      "incendio_verano_pct": 1.5,
+      "incendio_pct": 0.2,
+      "incendio_pierde": 30,
+      "desbroce_horas": 8,
+      "desbroce_dias": 28,
+      "desbroce_factor": 0.3,
+      "aserrado_kg": 0.06,
+      "aserrado_merma": 50,
+      "aserrado_horas": 3,
+      "precio_var": 12,
+      "estaciones_plantar": [
+        "otoño",
+        "invierno"
+      ],
+      "estaciones_incendio": [
+        "verano"
+      ],
+      "frases_sin_parcela": [
+        "Primero tienes que comprar una parcela forestal aquí, en la cooperativa: cuesta {euros}."
+      ],
+      "frases_compra_parcela": [
+        "Firmas en la cooperativa: la parcela forestal es tuya. Caben {plazas} árboles, y la tierra está esperando."
+      ],
+      "frases_no_es_tiempo": [
+        "Ahora no es tiempo de plantar: los árboles se plantan en otoño y en invierno, con la tierra húmeda."
+      ],
+      "frases_plantar": [
+        "Plantas {n} {especie}. Estarán para cortar dentro de {dias} días."
+      ],
+      "frases_plantar_uno": [
+        "Plantas {uno}. Estará para cortar dentro de {dias} días."
+      ],
+      "frases_sin_sitio": [
+        "Ya no caben tantos: en tu parcela queda sitio para {libres}."
+      ],
+      "frases_talar": [
+        "Talas {n} {especie} y apilas {kg} kilos de troncos en el patio de la cooperativa."
+      ],
+      "frases_talar_uno": [
+        "Talas {uno} y apilas {kg} kilos de troncos en el patio de la cooperativa."
+      ],
+      "frases_tope_dia": [
+        "Por hoy ya has talado bastante. Mañana puedes seguir."
+      ],
+      "frases_sin_madera": [
+        "En el patio no cabe más madera: caben {n} kilos. Vende o asierra antes."
+      ],
+      "frases_listos": [
+        "En tu parcela forestal ya hay {n} árboles para cortar."
+      ],
+      "frases_incendio": [
+        "¡Fuego en tu parcela forestal! Cuando los bomberos lo apagan, se han quemado {n} árboles."
+      ],
+      "frases_desbrozar": [
+        "Te pasas el día desbrozando la parcela: sin maleza seca, un incendio prende mucho peor."
+      ],
+      "frases_aserrar": [
+        "La serrería convierte tus troncos en {kg} kilos de tablones. Te cobra {euros}."
+      ],
+      "frases_sin_troncos": [
+        "No tienes troncos en el patio."
+      ],
+      "frases_venta_troncos": [
+        "La cooperativa te compra {kg} kilos de troncos por {euros}."
+      ],
+      "frases_venta_tablones": [
+        "La cooperativa te compra {kg} kilos de tablones por {euros}."
+      ],
+      "frases_sin_tablones": [
+        "No tienes tablones que vender."
+      ]
+    }
+  ],
+  "especies_bosque": [
+    {
+      "id": "pino",
+      "nombre": "pinos",
+      "uno": "un pino",
+      "madera": "pino",
+      "precio_planton": 2,
+      "dias": 84,
+      "plazas": 1,
+      "madera_kg": 450,
+      "troncos_precio": 0.05,
+      "tablon_precio": 0.55,
+      "sonido": "tierra_pala"
+    },
+    {
+      "id": "roble",
+      "nombre": "robles",
+      "uno": "un roble",
+      "madera": "roble",
+      "precio_planton": 4,
+      "dias": 140,
+      "plazas": 3,
+      "madera_kg": 900,
+      "troncos_precio": 0.12,
+      "tablon_precio": 1.4,
+      "sonido": "tierra_pala"
+    },
+    {
+      "id": "eucalipto",
+      "nombre": "eucaliptos",
+      "uno": "un eucalipto",
+      "madera": "eucalipto",
+      "precio_planton": 1,
+      "dias": 56,
+      "plazas": 1,
+      "madera_kg": 300,
+      "troncos_precio": 0.04,
+      "tablon_precio": 0.45,
+      "sonido": "tierra_pala"
+    },
+    {
+      "id": "chopo",
+      "nombre": "chopos",
+      "uno": "un chopo",
+      "madera": "chopo",
+      "precio_planton": 2,
+      "dias": 42,
+      "plazas": 1,
+      "madera_kg": 350,
+      "troncos_precio": 0.05,
+      "tablon_precio": 0.4,
+      "sonido": "tierra_pala"
+    }
+  ],
+  "ring_calle": [
+    {
+      "id": "general",
+      "abre": 22,
+      "cierra": 4,
+      "redada_pct": 8,
+      "redada_puntos": 2,
+      "cierre_dias": 56,
+      "recompensa_denuncia": 150,
+      "prestigio_denuncia": 3,
+      "represalia_pct": 30,
+      "represalia_dano": 25,
+      "fama_victoria": 1.5,
+      "tipos_lugar": [
+        "taberna",
+        "desguace"
+      ],
+      "frases_cerrado_hora": [
+        "A estas horas no hay nadie abajo. El ring abre de noche, de las {abre} a las {cierra}."
+      ],
+      "frases_hoy": [
+        "Esta noche ya has peleado. Vuelve otra noche."
+      ],
+      "frases_clausurado": [
+        "El ring está precintado por la policía desde tu denuncia. Abrirá otra vez dentro de {dias} días, si es que vuelve."
+      ],
+      "frases_entrada": [
+        "Bajas a la trastienda. Humo, gritos y un círculo de serrín. Pagas tu parte de la bolsa, {euros}, y te quitas la chaqueta."
+      ],
+      "frases_gana": [
+        "Te llevas la bolsa: {euros}. En la calle ya se habla de ti."
+      ],
+      "frases_redada": [
+        "¡La policía! Entran por la puerta de atrás y todo el mundo sale corriendo. La bolsa se queda en la mesa y tú te vas con la policía detrás."
+      ],
+      "frases_denuncia": [
+        "Cuentas en la comisaría lo del ring de {lugar}. Esa misma noche lo precintan. Te dan las gracias y una recompensa de {euros}."
+      ],
+      "frases_ya_denunciado": [
+        "Ese ring ya está precintado."
+      ],
+      "frases_represalia": [
+        "Los del ring de {lugar} se han enterado de quién los denunció. Te esperaban en un portal: te dan una paliza y pierdes {dano} de salud."
+      ]
+    }
+  ],
+  "luchas_ring": [
+    {
+      "id": "callejera",
+      "nombre": "una pelea a puño limpio",
+      "entrada": 50,
+      "premio": 250,
+      "premio_victoria": 40,
+      "victorias_tope": 10,
+      "asaltos": 1,
+      "salud": 55,
+      "salud_asalto": 0,
+      "salud_victoria": 15,
+      "rivales": [
+        "el Toro del muelle",
+        "la Pantera",
+        "el Sastre",
+        "Manos de Piedra",
+        "la Sombra"
+      ]
+    },
+    {
+      "id": "jaula",
+      "nombre": "la jaula del almacén",
+      "entrada": 150,
+      "premio": 700,
+      "premio_victoria": 100,
+      "victorias_tope": 10,
+      "asaltos": 2,
+      "salud": 60,
+      "salud_asalto": 15,
+      "salud_victoria": 15,
+      "rivales": [
+        "el Carbonero",
+        "la Grúa",
+        "el Callado de la lonja",
+        "Cabeza de Yunque",
+        "la Marinera"
+      ]
+    },
+    {
+      "id": "noche_grande",
+      "nombre": "la noche grande del ring",
+      "entrada": 400,
+      "premio": 2000,
+      "premio_victoria": 250,
+      "victorias_tope": 10,
+      "asaltos": 3,
+      "salud": 65,
+      "salud_asalto": 20,
+      "salud_victoria": 18,
+      "rivales": [
+        "el Campeón del barrio",
+        "la Apisonadora Negra",
+        "el Matarife",
+        "la Tormenta",
+        "el Último Turno",
+        "Puño de Ancla"
+      ]
+    }
   ]
 }

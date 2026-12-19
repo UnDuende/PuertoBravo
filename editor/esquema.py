@@ -1926,6 +1926,15 @@ from . import esquema_ficha_mod  # noqa: E402  (issues 180 a 184: el identificad
 esquema_ficha_mod.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_policia_equipo  # noqa: E402  (la policía: rendirse, el compañero de patrulla, la unidad que recoge, el rango y la cámara corporal)
 esquema_policia_equipo.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_acuicultura  # noqa: E402  (la acuicultura: el estanque de engorde y sus especies)
+esquema_acuicultura.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_conservera  # noqa: E402  (el ahumadero y las conservas: el ajuste y las recetas)
+esquema_conservera.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_bosque  # noqa: E402  (el bosque y la madera: la parcela forestal y las especies de árbol)
+esquema_bosque.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_criptas, esquema_ring_calle  # noqa: E402  (las criptas del cementerio y las peleas clandestinas)
+esquema_criptas.aplicar(ESQUEMAS, SECCIONES)
+esquema_ring_calle.aplicar(ESQUEMAS, SECCIONES)
 
 # Pestañas del formulario de lugar: así cada página tiene pocas letras de acceso y ninguna se repite.
 for _cp in ESQUEMAS["lugar"]["campos"]:

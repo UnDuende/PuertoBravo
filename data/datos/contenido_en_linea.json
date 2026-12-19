@@ -1072,6 +1072,96 @@
    "entrada": "En el móvil, En línea, La calle",
    "prueba": "pruebas/test_212_issue171_paridad.py",
    "perfil_min": "basico"
+  },
+  {
+   "id": "acuicultura",
+   "n": 58,
+   "nombre": "El estanque de engorde: alevines, pienso, enfermedades y cosecha",
+   "version": "1.8.9",
+   "clase": "B",
+   "oleada": 2,
+   "capacidad": "pesca",
+   "contrato": "liquidacion",
+   "sistemas": [
+    "acuicultura"
+   ],
+   "estado": "online",
+   "version_cambio": "",
+   "entrada": "En la lonja y en la pescadería",
+   "prueba": "pruebas/test_acuicultura.py",
+   "perfil_min": "rol_completo"
+  },
+  {
+   "id": "conservera",
+   "n": 59,
+   "nombre": "El ahumadero y las conservas de pescado",
+   "version": "1.8.9",
+   "clase": "B",
+   "oleada": 2,
+   "capacidad": "pesca",
+   "contrato": "gasto",
+   "sistemas": [
+    "conservera"
+   ],
+   "estado": "online",
+   "version_cambio": "",
+   "entrada": "En la pescadería, en la lonja y en un local tuyo con cocina",
+   "prueba": "pruebas/test_conservera.py",
+   "perfil_min": "rol_completo"
+  },
+  {
+   "id": "bosque",
+   "n": 60,
+   "nombre": "El bosque y la madera: la parcela forestal, la tala y la serrería",
+   "version": "1.8.9",
+   "clase": "B",
+   "oleada": 1,
+   "capacidad": "vida",
+   "contrato": "liquidacion",
+   "sistemas": [
+    "bosque"
+   ],
+   "estado": "online",
+   "version_cambio": "",
+   "entrada": "En la cooperativa del campo",
+   "prueba": "pruebas/test_bosque.py",
+   "perfil_min": "rol_completo"
+  },
+  {
+   "id": "criptas",
+   "n": 61,
+   "nombre": "Las criptas del cementerio y lo que se saca de ellas",
+   "version": "1.8.9",
+   "clase": "B",
+   "oleada": 2,
+   "capacidad": "delitos",
+   "contrato": "estado",
+   "sistemas": [
+    "criptas"
+   ],
+   "estado": "online",
+   "version_cambio": "",
+   "entrada": "En el cementerio; lo hallado, en un museo o en una casa de empeños",
+   "prueba": "pruebas/test_criptas.py",
+   "perfil_min": "rol_completo"
+  },
+  {
+   "id": "ring_calle",
+   "n": 62,
+   "nombre": "Las peleas clandestinas y denunciarlas",
+   "version": "1.8.9",
+   "clase": "B",
+   "oleada": 2,
+   "capacidad": "delitos",
+   "contrato": "liquidacion",
+   "sistemas": [
+    "ring_calle"
+   ],
+   "estado": "online",
+   "version_cambio": "",
+   "entrada": "De noche, en las tabernas y los desguaces; la denuncia, en una comisaría",
+   "prueba": "pruebas/test_ring_calle.py",
+   "perfil_min": "rol_completo"
   }
  ],
  "nunca_en_linea": [
