@@ -659,6 +659,7 @@ class FaenaRecoleccion(Faena):
         self.titulo = str(faena.get("nombre", tr("Recolección")))
         self.cubo = bool(faena.get("cubo"))
         self.arboles = int(TM._num(faena, "arboles", AJ("campo_arboles")))
+        self.kg_rama = TM._num(faena, "kg_rama", AJ("campo_kg_rama"))     # lo que da cada golpe de vara o cada corte de tijera
         self.a = 0
         self.ramas = self._ramas()
         self.pos = 0
@@ -738,7 +739,7 @@ class FaenaRecoleccion(Faena):
             self.son("golpe_aire", vol=0.5)
             return self.decir(tr("Ahí no hay fruto: la rama suena a tu {lado}.").format(lado=TM.lado_txt(self.ramas[0] - self.pos)), True)
         self.ramas.pop(0)
-        kg = AJ("campo_kg_rama") * self.rng.uniform(0.7, 1.3)
+        kg = self.kg_rama * self.rng.uniform(0.7, 1.3)
         self.kg += kg
         self.en_cubo += kg
         self.son(sonido, vol=0.8, pan=PAN[self.pos] * 0.5)

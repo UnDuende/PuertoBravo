@@ -50,10 +50,10 @@ AJ = Ajustes("trabajos_mundo", {
     "campo_horas": 6, "campo_jornal": 60, "campo_sin_confianza": 70,
     "campo_surcos": 4, "campo_largo": 90, "campo_vel": 4, "campo_deriva": 0.35, "campo_deriva_lluvia": 0.6, "campo_volante": 0.25,
     "campo_margen": 0.5, "campo_fuera": 1.4, "campo_cabecera": 12, "campo_paga_surco": 30,
-    "campo_arboles": 4, "campo_ramas_min": 2, "campo_ramas_max": 4, "campo_kg_rama": 7, "campo_cubo_kg": 14, "campo_euros_kg": 1.2,
+    "campo_arboles": 4, "campo_ramas_min": 2, "campo_ramas_max": 4, "campo_kg_rama": 7, "campo_cubo_kg": 14, "campo_euros_kg": 0.5,
     "campo_sacos": 8, "campo_pasos_remolque": 3, "campo_euros_saco": 9, "campo_cansancio_saco": 7, "campo_espalda": 85, "campo_dano_espalda": 5,
     # la parcela
-    "parcela_precio": 90, "parcela_dias": 7, "parcela_agua_dia": 25, "parcela_agua_verano": 40, "parcela_hierba_dia": 12,
+    "parcela_precio": 100, "parcela_dias": 14, "parcela_agua_dia": 25, "parcela_agua_verano": 40, "parcela_hierba_dia": 12,
     "parcela_dano_seca": 15, "parcela_dano_hierba": 10, "parcela_dano_fuera": 20, "parcela_mejora": 5, "parcela_labrada": 15,
     "parcela_pasada_dias": 4, "parcela_regar_horas": 1, "parcela_escardar_horas": 2, "parcela_cosechar_horas": 3, "parcela_labrar_surcos": 2,
     "parcela_precio_var": 15,
