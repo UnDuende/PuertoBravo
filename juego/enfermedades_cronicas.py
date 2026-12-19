@@ -31,7 +31,7 @@ AJ = Ajustes("cronicas_causas", {
     "edad_desde": 45, "edad_hasta": 80, "peso_alto": 70, "forma_baja": 20, "estres_alto": 60,
     "excesos_tope": 10, "excesos_olvido_pct": 3, "heridas_tope": 5, "heridas_olvido_pct": 2, "aire_desde": 50,
 }, {
-    "frases_sintoma": [tr("{sintoma} Algo no va bien: quizá deberías ir al médico.")],
+    "frases_sintoma": [tr("{sintoma} Algo no va bien: pásate por el hospital a que te miren, con un chequeo o con el médico de cabecera.")],
     "frases_medico_cronica": [tr("El médico te escucha con calma y lo ve claro: {enf}. Necesitas su medicación cada semana; la tienes en la farmacia.")],
     "frases_medico_sospecha": [tr("El médico no te ve nada urgente, pero algo no le acaba de cuadrar. Te aconseja un chequeo completo en el hospital.")],
     "frases_sigue": [tr("Sigues con {enf}. Con tu medicación de cada semana lo llevas bien; sin ella, se nota.")],

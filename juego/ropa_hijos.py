@@ -30,7 +30,7 @@ AJ = Ajustes("ropa_hijos", {
     "frases_no_gusta": [tr("{n} mira {prenda} y pone mala cara: «¿En serio?». Se lo pondrá, pero sin ganas.")],
     "frases_conjunto": [tr("Y todo a juego: va conjuntad{o} de arriba abajo.")],
     "frases_viste": [tr("Vistes a {n} con {prenda}.")],
-    "frases_pequena": [tr("A {n} se le ha quedado pequeña la ropa: toca comprarle ropa nueva, de su edad.")],
+    "frases_pequena": [tr("A {n} se le ha quedado pequeña la ropa: toca comprarle ropa nueva, de su edad, en una tienda de ropa, en Ropa para tus hijos. La pequeña se puede donar en el comedor social o en el contenedor de las tiendas de ropa.")],
 }, cero=("carino_estrenar", "animo_estrenar", "carino_conjunto", "adolescente_no_gusta_pct"))
 
 # Las prendas de serie: «tipo» es ropa o calzado; «etapas», las edades a las que les vale.

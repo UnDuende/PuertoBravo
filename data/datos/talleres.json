@@ -400,8 +400,8 @@
      "frases_chapuza_mal": ["{vecino} te mira el coche con cara larga. «Pues casi estaba mejor antes»."],
      "frases_chapuza_se_sabe": ["Al día siguiente, medio barrio sabe que a {vecino} le dejaste el coche peor que estaba.", "{vecino} se lo cuenta a quien quiera oírlo: que de mecánica, poco."],
      "frases_chapuza_caduca": ["{vecino} te escribe: «Al final lo he llevado al taller. ¡Otra vez será!»."],
-     "frases_herramienta_gastada": ["{herramienta} está muy gastada: no aguantará mucho más."],
-     "frases_herramienta_rota": ["¡Crac! {herramienta} se ha roto. Tendrás que comprar otra."],
+     "frases_herramienta_gastada": ["{herramienta} está muy gastada: no aguantará mucho más. En cualquier taller, en Tu caja de herramientas, compras otra que la sustituye."],
+     "frases_herramienta_rota": ["¡Crac! {herramienta} se ha roto. En cualquier taller, en Tu caja de herramientas, compras otra."],
      "frases_caja_comprar": ["Compras {herramienta} para tu caja por {euros}."],
      "contento_domicilio": ["«¡Qué alivio! No sabes el favor que me has hecho»."],
      "enfado_domicilio": ["«Para esto, mejor llamo a la grúa la próxima vez»."]}

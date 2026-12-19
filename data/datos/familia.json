@@ -132,11 +132,11 @@
         "No llegas al hospital: una ambulancia te recoge y {n} va contigo. El parto es en el hospital."
       ],
       "frases_descuido_pareja": [
-        "{pareja} te dice que {n} te echa de menos: últimamente no le haces caso y lo nota.",
+        "{pareja} te dice que {n} te echa de menos: últimamente no le haces caso y lo nota. En casa, desde su menú, pasad un rato juntos.",
         "{pareja} está cansad{pa} de ocuparse de todo: {n} necesita también de ti."
       ],
       "frases_descuido_hijo": [
-        "{n} está triste y apagad{o}: hace días que nadie le hace caso."
+        "{n} está triste y apagad{o}: hace días que nadie le hace caso. En casa, desde su menú, pasad un rato juntos."
       ],
       "frases_colegio_falta_pareja": [
         "{pareja} ha llevado a {n} al colegio: hoy te tocaba a ti."
@@ -151,7 +151,7 @@
         "Del colegio llaman: nadie ha ido a recoger a {n}. Una maestra se queda con {el} hasta que llega un vecino."
       ],
       "frases_recordar_colegio": [
-        "Son las {hora}: hora de llevar a {n} al colegio."
+        "Son las {hora}: hora de llevar a {n} al colegio. Se hace desde casa, en el menú de {n}."
       ],
       "frases_recordar_recoger": [
         "A las {hora} sale {n} del colegio: alguien tiene que ir a recogerl{lo}."

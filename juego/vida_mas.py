@@ -49,6 +49,7 @@ AJ = Ajustes("vida_mas", {
     "frases_cuota": [tr("Se ha cobrado la cuota de tu crédito: {euros}.")],
     "frases_mora": [tr("No había saldo para la cuota de tu crédito. Te ponen un recargo.")],
     "frases_moroso": [tr("Llevas demasiadas cuotas sin pagar: estás en la lista de morosos y te embargan {euros} del banco.")],
+    "frases_seguro_baja": [tr("No había saldo en el banco para la cuota de un seguro: te dan de baja. Se vuelve a contratar en la sucursal del banco.")],
     "frases_seguro_coche": [tr("Tu seguro te paga {euros} por el coche robado.")],
     "frases_seguro_vida": [tr("Tu seguro de vida cubre el hospital.")],
     "frases_directo_empieza": [tr("Empiezas a emitir en directo. Hola a todos.")],
@@ -178,7 +179,11 @@ class VidaMas(Subsistema):
                 st.deuda, st.moroso = 0, False
         for k in ("coche", "vida", "hogar"):
             if self.seguro(k):
-                p.j.banco -= self.cuota_seguro(k)
+                if p.j.banco >= self.cuota_seguro(k):
+                    p.j.banco -= self.cuota_seguro(k)
+                else:                                            # sin saldo no se cobra en negativo: te dan de baja, como el seguro médico
+                    st.seguros.remove(k)
+                    self._aviso(AJ.frase("frases_seguro_baja"))
 
     # ------------------------------------------------------------------ los seguros
     def seguro(self, k):

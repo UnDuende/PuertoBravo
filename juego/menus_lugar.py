@@ -13,6 +13,7 @@ from . import bingo, tragaperras
 from . import menus_carretera, menus_contrabando
 from . import locales, venta_lugares
 from . import taxi_alquilado
+from . import heridas
 from . import vehiculos_electricos as EL
 from .formato import euros
 
@@ -735,6 +736,8 @@ def _armeria(p, l):
         def f():
             if p.pagar(int(precio * factor)):
                 j.armas[a["id"]][cual] = True
+                if cual == "silenciador":
+                    j.armas[a["id"]].pop("silenciador_usos", None)       # uno nuevo, sin gastar (heridas.py)
                 p.son("recarga", cat="interfaz")
                 app.decir(tr('{v} montado en {nombre}.').format(v=(tr('Silenciador') if cual == 'silenciador' else tr('Cargador ampliado')), nombre=(a['nombre'])), True)
                 m.refrescar(False)
@@ -760,6 +763,10 @@ def _armeria(p, l):
         for a in p.datos["armas"]:                              # mejoras para las armas de fuego que ya tienes
             if a["id"] in j.armas and a["tipo"] == "fuego":
                 mio = j.armas[a["id"]]
+                gastado = mio.get("silenciador") and int(mio.get("silenciador_usos", heridas.AJ.entero("silenciador_usos"))) <= heridas.AJ.entero("silenciador_aviso")
+                if gastado:                                      # el tuyo está muy gastado: uno nuevo, sin esperar a que se rompa
+                    lista.append(Opcion(tr('Silenciador nuevo para {nombre}, que el tuyo está gastado: {int} euros').format(nombre=(a['nombre']), int=(int(p.precio('silenciador', 900) * factor))), mejorar(a, "silenciador", p.precio("silenciador", 900)),
+                                        ayuda=tr("Cambia el silenciador gastado por uno nuevo, que vuelve a aguantar todos sus disparos.")))
                 if not mio.get("silenciador") and a.get("ruido", 2) > 0 and a["id"] not in SIN_SILENCIADOR and not a.get("sin_silenciador"):
                     lista.append(Opcion(tr('Silenciador para {nombre}: {int} euros').format(nombre=(a['nombre']), int=(int(p.precio('silenciador', 900) * factor))), mejorar(a, "silenciador", p.precio("silenciador", 900)),
                                         ayuda=tr("Los disparos dejan de oírse desde lejos: la gente no huye y nadie llama a la policía por el ruido. Lo que hagas a la vista de alguien se sigue viendo. Se pierde con el arma si te detienen.")))
@@ -1010,14 +1017,16 @@ def _taller(p, l):
 
     def reparar():
         reventada = getattr(v, "reventada", False) and getattr(v, "pinchada", False)
-        if v.salud >= v.salud_max and not reventada:
+        motor = getattr(v, "motor_roto", False) or getattr(v, "motor_aviso", False)      # el ruido raro o el fallo del motor (desgaste.py)
+        if v.salud >= v.salud_max and not reventada and not motor:
             app.decir(tr("El vehículo está perfecto."), True)
         elif p.pagar(coste()):
             if reventada:                                        # una rueda reventada a tiros se cambia al reparar (tuneo.py)
                 v.pinchada = v.reventada = False
             v.salud = v.salud_max
+            p.sis.desgaste.reparar_motor(v)
             p.son("reparar", cat="interfaz")
-            app.decir(tr("Vehículo reparado al 100 por ciento."), True)
+            app.decir(tr("Vehículo reparado al 100 por ciento, motor incluido.") if motor else tr("Vehículo reparado al 100 por ciento."), True)
 
     def pintar():
         x, y = p.pos()
@@ -1064,13 +1073,13 @@ def _taller(p, l):
     averias = [Opcion(lambda: tr('Cambiar la rueda pinchada: {int} euros').format(int=(int(R.aj('precio_cambio_rueda')))) if getattr(v, "pinchada", False) else tr("Ruedas: ninguna pinchada"), rueda,
                       ayuda=tr("Si tu vehículo tiene una rueda pinchada, te la cambian y vuelve a rodar bien. Si no, no pagas nada.")),
                Opcion(lambda: tr('Pasar la revisión: {int} euros. Lleva {int2} kilómetros').format(int=(int(R.aj('precio_revision'))), int2=(int(getattr(v, 'km', 0)))) + (tr(". Le toca") if getattr(v, "revision_debida", False) else ""), revision,
-                      ayuda=tr("Aceite, frenos y ruedas. Si le toca y no la pasas, los frenos van perdiendo. Arregla también un pinchazo.")),
+                      ayuda=tr("Aceite, frenos y ruedas. Si le toca y no la pasas, los frenos van perdiendo. Arregla también un pinchazo y el motor que hace ruidos raros o falla.")),
                Opcion(lambda: tr('Rueda de repuesto: {int} euros. Llevas {get}').format(int=(int(R.aj('precio_rueda'))), get=(j.objetos.get('rueda', 0))), repuesto,
                       ayuda=tr("Para llevarla encima. Si pinchas, la cambias tú desde el móvil, en Servicios, con el vehículo parado."))] if p.averias_activas() else         [Opcion(lambda: tr('Cambiar la rueda que reventaron los pinchos de la policía: {int} euros').format(int=(int(R.aj('precio_cambio_rueda')))), rueda,
                 ayuda=tr("Te cambian la rueda que pisó la banda de pinchos y el vehículo vuelve a correr y a frenar como siempre."))] if getattr(v, "pinchos", False) and getattr(v, "pinchada", False) else []
     _menu_lugar(p, l, [Opcion(lambda: (tr('{nombre}, aparcado aquí al lado. ').format(nombre=v.nombre) if aparcado is not None else "")
                               + tr('Reparar {nombre}: {coste} euros. Estado {int} por ciento').format(nombre=(v.nombre), coste=(coste()), int=(int(100 * v.salud / v.salud_max))), reparar,
-                              ayuda=tr("Lo dejan al 100 por ciento. Cuanto más dañado está y más vale, más cuesta.")),
+                              ayuda=tr("Lo dejan al 100 por ciento, también el motor si hace ruidos raros o falla. Cuanto más dañado está y más vale, más cuesta.")),
                        Opcion(tr('Pintar y cambiar matrículas: {precio} euros. Elimina la búsqueda policial').format(precio=(p.precio('pintura', 300))), pintar,
                               ayuda=tr("Pintura y matrículas nuevas: la policía deja de buscarte y de buscar este vehículo. No se puede con agentes o una patrulla cerca."))] + averias + sistemas.opciones_taller(p, v, Opcion) +
                 [Opcion(lambda: tr('Ponerle nombre: se llama {nombre}').format(nombre=(v.nombre)), nombre,

@@ -20,7 +20,7 @@ _ENTEROS = {"secreto_prob", "voz_prob_siempre", "momento_cada", "huecos", "quita
             "lavanderia_precio", "edad_inicial", "edad_azar", "despacio_dias", "normal_dias", "madura", "mayor", "anciano", "notario_precio",
             "duelo_dias", "relevo_estres", "relevo_salud_max", "relevo_animo", "seguidores_fans", "seguidores_prensa", "cada_min", "prob", "seguidores_foto", "prensa_prob",
             "barro_cantidad", "renovar_desde", "zurcir_desde", "zurcir_casa", "zurcir_minimo", "arreglo_sastre", "arreglo_minimo", "arreglo_pct",
-            "arreglo_precio_min", "donar_animo"}
+            "arreglo_precio_min", "donar_animo", "dejar_habito_estres"}
 
 # clave: (etiqueta, ayuda, mínimo, máximo)
 _NUM = {
@@ -89,6 +89,7 @@ _NUM = {
     "olor_metros": (tr("Metros de más a los que huelen los vigilantes"), tr("Con poca higiene y sin perfume."), 0, 50),
     "perfume_horas": (tr("Horas que dura el perfume, si el producto no lo dice"), "", 0.25, 48),
     "perfume_trato": (tr("Confianza de más con perfume"), "", 0, 100),
+    "dejar_habito_estres": (tr("Estrés que sube al dejar un hábito"), "", 0, 100),
     "renovar_desde": (tr("Desgaste desde el que la tienda te ofrece comprar nueva una prenda tuya"), tr("De 0 a 100. Por debajo, te la pones gratis."), 1, 100),
     "zurcir_desde": (tr("Desgaste desde el que se puede zurcir en casa"), "", 1, 100),
     "zurcir_casa": (tr("Desgaste que quita un zurcido en casa"), "", 0, 100),
@@ -141,7 +142,7 @@ _HUECOS = {"frases_surge": "{nombre}", "frases_empieza": "{nombre}, {dias}", "fr
            "frases_gusta": "{n}, {cosa}", "frases_disgusta": "{n}, {cosa}", "frases_lectura": "{difunto}", "frases_fin": "{difunto}", "frases_fin_elegido": "{difunto}",
            "frases_duelo_pareja": "{n}, {difunto}", "frases_cumple": "{edad}", "frases_titular": "{tu}, {n}, {plan}",
            "frases_renovar": "{prenda}", "frases_zurcir": "{prenda}", "frases_arreglo": "{prenda}", "frases_tirar": "{prenda}", "frases_donar": tr("ninguno"),
-           "frases_gastada_aviso": tr("ninguno")}
+           "frases_gastada_aviso": tr("ninguno"), "frases_dejar_habito": "{nombre}"}
 
 
 _NUM_ESTRES = {"suave": (tr("Lo que sube el estrés con la opción suave"), tr("1 es lo que dicen los sucesos."), 0.05, 10)}

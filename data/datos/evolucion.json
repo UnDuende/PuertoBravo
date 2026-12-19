@@ -806,16 +806,16 @@
       "averia_local_precio": 250,
       "averia_local_animo": 2,
       "frases_aviso_arma": [
-        "Tu {arma} necesita limpieza: se ha ensuciado de tanto disparar."
+        "Tu {arma} necesita limpieza: se ha ensuciado de tanto disparar. Se limpia gratis en el armario de casa o pagando en una armería."
       ],
       "frases_limpia": [
         "Limpias y engrasas {armas}. Como nuevas."
       ],
       "frases_motor_aviso": [
-        "El motor de {coche} hace un ruido raro. Llévalo al taller antes de que vaya a más."
+        "El motor de {coche} hace un ruido raro. Llévalo al taller antes de que vaya a más: se arregla al repararlo o al pasar la revisión."
       ],
       "frases_motor": [
-        "El motor de {coche} falla: no pasa de tres cuartos de su velocidad hasta que lo arreglen en un taller."
+        "El motor de {coche} falla: no pasa de tres cuartos de su velocidad hasta que lo arreglen en un taller, al repararlo o al pasar la revisión."
       ],
       "frases_averia_local": [
         "En {lugar} hay {averia}. Se arregla desde el menú del sitio."
@@ -1330,7 +1330,7 @@
         "Vistes a {n} con {prenda}."
       ],
       "frases_pequena": [
-        "A {n} se le ha quedado pequeña la ropa: toca comprarle ropa nueva, de su edad."
+        "A {n} se le ha quedado pequeña la ropa: toca comprarle ropa nueva, de su edad, en una tienda de ropa, en Ropa para tus hijos. La pequeña se puede donar en el comedor social o en el contenedor de las tiendas de ropa."
       ]
     }
   ],
@@ -12012,7 +12012,7 @@
       "heridas_olvido_pct": 2,
       "aire_desde": 50,
       "frases_sintoma": [
-        "{sintoma} Algo no va bien: quizá deberías ir al médico."
+        "{sintoma} Algo no va bien: pásate por el hospital a que te miren, con un chequeo o con el médico de cabecera."
       ],
       "frases_medico_cronica": [
         "El médico te escucha con calma y lo ve claro: {enf}. Necesitas su medicación cada semana; la tienes en la farmacia."

@@ -15,7 +15,7 @@ from . import contenido
 from .i18n import tr
 import random
 
-from . import palmares, vehiculo_ajustado, ventanillas
+from . import palmares, vehiculo_ajustado, ventanillas, a_deber
 
 AJUSTES = {
     "sed_horas": 9, "higiene_horas": 30,
@@ -146,6 +146,10 @@ class Realismo:
             t += tr(" Tiene una rueda pinchada.")
         if getattr(v, "revision_debida", False):
             t += tr(" Le toca revisión.")
+        if getattr(v, "motor_roto", False):
+            t += tr(" El motor falla: en un taller lo arreglan, al repararlo o al pasar la revisión.")
+        elif getattr(v, "motor_aviso", False):
+            t += tr(" El motor hace un ruido raro: llévalo a un taller.")
         return t
 
     def averias_a_dict(self, v, d):
@@ -158,6 +162,9 @@ class Realismo:
                 d["pinchos"] = True
         if getattr(v, "revision_debida", False):
             d["revision"] = True
+        for k in ("motor_aviso", "motor_roto"):                  # el motor que avisa o falla sigue así hasta el taller (desgaste.py)
+            if getattr(v, k, False):
+                d[k] = True
         if getattr(v, "queroseno", None) is not None:            # el combustible de una aeronave (vuelo.py)
             d["queroseno"] = round(float(v.queroseno), 1)
         if getattr(v, "robado", False):                          # para el desguace (1.7.4)
@@ -178,6 +185,7 @@ class Realismo:
         v.pinchada = bool(d.get("pinchada"))
         v.pinchos = bool(d.get("pinchos")) and v.pinchada
         v.revision_debida = bool(d.get("revision"))
+        v.motor_aviso, v.motor_roto = bool(d.get("motor_aviso")), bool(d.get("motor_roto"))
         if "queroseno" in d:
             try:
                 v.queroseno = max(0.0, min(100.0, float(d["queroseno"])))
@@ -226,9 +234,7 @@ class Realismo:
         j.carne_puntos = max(0, j.carne_puntos - int(puntos))
         self.son("multa", cat="interfaz")
         t = tr('Multa por {motivo}: {importe} euros y {int} puntos del carné.').format(motivo=(motivo), importe=(importe), int=(int(puntos)))
-        if resto:
-            t += tr(' No te llega: quedan {resto} euros a deber, y eso no gusta entre los vecinos.').format(resto=(resto))
-            self.cambiar_ciudadania(-1.0)
+        t += a_deber.apuntar(self, resto)                          # lo que falta, como deuda que se cobra de verdad (a_deber.py)
         if j.carne_puntos <= 0 and antes > 0:
             t += tr(" Te has quedado sin puntos: te retiran el carné. Si un agente te ve conducir, irá a por ti. Se recupera con un curso en una academia.")
         else:

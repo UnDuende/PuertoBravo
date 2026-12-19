@@ -40,7 +40,7 @@ AJE = Ajustes("estres", {
     "crisis": 85, "aviso": 60, "baja_hora": 1.2, "suave": 0.6, "fuerte": 1.4, "cada_seg": 20, "crisis_dias": 1, "habito_veces": 3,
     "tras_crisis": 45, "temblor_prob": 35, "temblor_dias": 2, "temblor_punteria": 0.08, "insomnio_prob": 25, "insomnio_dias": 2,
     "insomnio_sueno": 20, "sangre_fria_prob": 15, "sangre_fria_dias": 3, "sangre_fria_punteria": 0.05, "latido_cada": 9,
-    "animo_dia_alto": 3, "terapia_precio": 80, "terapia_alivio": 40, "terapia_horas": 1,
+    "animo_dia_alto": 3, "terapia_precio": 80, "terapia_alivio": 40, "terapia_horas": 1, "dejar_habito_estres": 15,
 }, {
     "sucesos": ["disparo_=2", "explosion=4", "estrella_sube=3", "esposas=10", "hospital_despertar=15", "ruptura=12", "tomar_copa=-6", "cita=-8"],
     "lugares_terapia": ["clinica"],
@@ -50,10 +50,11 @@ AJE = Ajustes("estres", {
     "frases_temblor": [tr("Las manos no te dejan de temblar. Unos días vas a apuntar peor.")],
     "frases_insomnio": [tr("Esta noche no vas a pegar ojo, y la siguiente tampoco.")],
     "frases_sangre_fria": [tr("Algo se rompe y algo se templa: de pronto todo está muy claro. Sangre fría.")],
-    "frases_habito": [tr("Lo de {nombre} ya es costumbre. {ventaja} Pero {lastre}")],
+    "frases_habito": [tr("Lo de {nombre} ya es costumbre. {ventaja} Pero {lastre} Si quieres dejarlo, en el móvil, en Dejar un hábito.")],
+    "frases_dejar_habito": [tr("Te propones dejar lo de {nombre}. Los primeros días cuestan: te notas más tens[o|a], pero ya no es costumbre.")],
     "frases_terapia": [tr("Una hora hablando con la terapeuta. Sales más liger[o|a], como si hubieras dejado una maleta en la consulta.")],
 }, cero=("temblor_prob", "insomnio_prob", "sangre_fria_prob", "temblor_punteria", "sangre_fria_punteria", "insomnio_sueno",
-         "animo_dia_alto", "terapia_precio", "crisis_dias", "baja_hora", "cada_seg"))
+         "animo_dia_alto", "terapia_precio", "crisis_dias", "baja_hora", "cada_seg", "dejar_habito_estres"))
 
 AJD = Ajustes("diario", {"max_entradas": 120}, {
     "frases_calma": [tr("Hoy ha sido un día tranquilo. Hacía falta.")],
@@ -572,6 +573,17 @@ class Mente:
             d["secuelas"]["insomnio"] = self.dia + AJE.entero("insomnio_dias")
             partes.append(quien_es(AJE.frase("frases_insomnio")))
         return " ".join(x for x in partes if x)
+
+    def mv_habito_dejar(self, ident):
+        """Dejas un hábito de afrontar el estrés: deja de dar su ventaja, su lastre y su gasto, y cuesta algo de estrés. Para
+        que vuelva, tendrías que elegirlo otra vez varias veces. Devuelve la frase."""
+        d = self.mv()
+        a = afrontar(ident) or {}
+        d["habitos"].pop(ident, None)
+        d["afronta"][ident] = 0
+        d["estres"] = min(100.0, d["estres"] + AJE("dejar_habito_estres"))
+        self.son("animo_baja", cat="interfaz", vol=0.5)
+        return quien_es(huecos(AJE.frase("frases_dejar_habito"), nombre=a.get("habito", ident)))
 
     def mv_lugar_terapia(self):
         cand = [self.lug(i) for i in AJE.lista("lugares_terapia") if self.lug(i) is not None]
