@@ -324,6 +324,48 @@
       ]
     }
   ],
+  "plazos_fijos": [
+    {
+      "id": "general",
+      "minimo": 1000,
+      "maximo_total": 200000,
+      "maximo_plazos": 5,
+      "anos_min": 1,
+      "anos_max": 5,
+      "tasa_base": 3,
+      "tasa_por_ano": 0.5,
+      "ajuste_mensual": 0.2,
+      "ajuste_trimestral": 0.1,
+      "penalizacion_meses": 6,
+      "retencion_pct": 15,
+      "generosos_pct": 150,
+      "generosos_penalizacion_pct": 50,
+      "frases_contratar": [
+        "Firmas un plazo fijo de {capital} a {anos} al {tasa} por ciento al año. Los intereses irán a tu cuenta {pago}, hasta el día {vence}."
+      ],
+      "frases_intereses": [
+        "Tu plazo fijo de {capital} te ha dado {euros} de intereses, ya descontada la retención."
+      ],
+      "frases_intereses_varios": [
+        "Tus plazos fijos te han dado {euros} de intereses, ya descontada la retención."
+      ],
+      "frases_vence": [
+        "Ha vencido tu plazo fijo de {capital}. Pasa por el banco a cobrarlo o a renovarlo."
+      ],
+      "frases_cobrar": [
+        "Cobras tu plazo fijo: vuelven a tu cuenta {capital}."
+      ],
+      "frases_renovar": [
+        "Renuevas tu plazo fijo de {capital} por {anos} más, al {tasa} por ciento al año."
+      ],
+      "frases_cancelar": [
+        "Rompes tu plazo fijo antes de tiempo. El banco se queda {penalizacion} de penalización y vuelven a tu cuenta {euros}."
+      ],
+      "frases_devueltos": [
+        "El banco ya no ofrece plazos fijos: te devuelve a la cuenta {euros}, sin penalización."
+      ]
+    }
+  ],
   "avisos_juego": [
     {
       "id": "general",

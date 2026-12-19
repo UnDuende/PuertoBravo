@@ -235,7 +235,7 @@ SECCIONES_VIDA_COTIDIANA = ("pareja_se_entera", "cafeina", "venta_casa", "ventan
                             "aspecto_gente")                                                  # cómo es la gente (aspecto_gente.py, issue 213)
 # Lo que salió del foro (mensajes 1012 y 1013) y del estudio de otros juegos accesibles (evolucion.json, 1.8.5): las joyas
 # que llevas puestas, el armero de tu banda, el taller de armas por modelos, los ascensos que no caben y los intereses del banco
-SECCIONES_EVOLUCION = ("joyas_puestas", "arsenal_banda", "taller_modelos", "modelos_taller", "mejoras_taller", "ascensos_banda", "intereses_banco",
+SECCIONES_EVOLUCION = ("joyas_puestas", "arsenal_banda", "taller_modelos", "modelos_taller", "mejoras_taller", "ascensos_banda", "intereses_banco", "plazos_fijos",
                        "avisos_juego", "retos_semana", "apagones",      # y los avisos, los retos y los apagones (avisos_juego.py y apagones.py)
                        "sedes_mapa", "seguridad_privada", "niveles_seguridad",      # las sedes, la seguridad
                        "habilidades_mas", "talentos", "mascotas_mas", "desgaste", "mercado_vivo", "negocios_vida", "especialidades_negocio",      # la vida

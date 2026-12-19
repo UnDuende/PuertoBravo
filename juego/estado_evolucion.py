@@ -53,6 +53,11 @@ class EstadoIntereses(Estado):
               ("dia", "bi_dia", -1))
 
 
+class EstadoPlazosFijos(Estado):
+    """j.plazos_fijos (plazos_fijos.py): tus plazos fijos del banco."""
+    CAMPOS = (("lista", "pf_lista", []),)             # [{"capital", "anos", "pago", "tasa", "inicio", "cobrado", "vencido"}]
+
+
 class EstadoApagones(Estado):
     """j.apagones (apagones.py): el apagón de hoy, si lo hay."""
     CAMPOS = (("mapa", "apg_mapa", ""),

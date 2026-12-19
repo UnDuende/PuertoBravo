@@ -25,7 +25,7 @@ from . import marli      # Marli, la curandera de Fuentefría, y su historia
 from . import vida_honrada      # la Oficina de Empleo, las licitaciones, lo que se oye trabajando y el puesto del mercado
 from . import vida_civica, estilos, gestion_locales, casino_juegos, naturaleza, casa_encargo, coaliciones, asociacion_bandas, sucesos_entorno      # los rescates graves, los juicios orales y el informante del periódico; los estilos de juego
 from . import adicciones_pareja, agresion_social, amistades, conocidos_mas, menus_capo, menus_familia, padrinos, pareja_altibajos, pareja_banda, pareja_complice      # las relaciones que se tuercen o se estrechan (foro)
-from . import aspecto_gente, peinado, ropa_usada      # cómo es la gente (issue 213); peinarse y la ropa gastada
+from . import aspecto_gente, peinado, plazos_fijos, ropa_usada      # cómo es la gente (issue 213); peinarse y la ropa gastada; los plazos fijos del banco (issue 258)
 from . import vehiculos_calle    # el atropello con escena (PR 226)
 from . import radio_propia, taxi_alquilado, voz_canales      # Mi música como emisora y las noticias a pie; el taxi alquilado; la radio de la policía y el GPS con su voz
 from . import instituto      # el instituto y el permiso para salir de tus hijos adolescentes (issue 224)
@@ -1168,7 +1168,7 @@ def opciones(app, abrir=True, construir=False):
             si_no("antecedentes", tr("Antecedentes penales"),
                   tr('Con sí, cada detención y cada multa que pagas a un agente queda en tu ficha, más grave cuanto más te buscaban. Los antecedentes cierran los empleos de confianza, el ingreso en la policía y, si son graves, los créditos; y cada delito cuenta algo más mientras estés fichado. Caducan solos: a los {entero} días los leves, a los {entero2} los medios y a los {entero3} los graves, y se atenúan con servicios a la comunidad o con un abogado. Lo que hiciste antes de esta versión no cuenta. Con no, no se apunta nada, como antes.').format(entero=(HON.entero('caduca_leve')), entero2=(HON.entero('caduca_media')), entero3=(HON.entero('caduca_grave')))),
             *prestigio_vivo.opciones(lista_p),      # el prestigio pasa de 100 y se olvida si dejas de hacer el bien
-            *banco_intereses.opciones(lista_p, si_no),      # los intereses del banco, con tope (1.8.5)
+            *banco_intereses.opciones(lista_p, si_no), *plazos_fijos.opciones(lista_p),      # los intereses del banco, con tope (1.8.5), y los plazos fijos (issue 258)
             *menus_capo.opciones(lista_p),      # el tope diario de ingresos en cajeros y en el banco
             *seguridad_privada.opciones(si_no),      # seguridad contratada y almacenes más grandes (1.8.5)
             *negocios_vida.opciones(si_no),      # plantilla, especialidad, barrio y cómo te ven (1.8.5)

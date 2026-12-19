@@ -1295,6 +1295,15 @@
    "prueba": "pruebas/test_212_issue171_paridad.py"
   },
   {
+   "id": "plazos_fijos",
+   "nombre": "Los plazos fijos del banco",
+   "motivo": "el dinero del banco lo lleva el servidor, y no ofrece plazos fijos: allí el banco guarda, ingresa y retira.",
+   "estado": "offline_by_design",
+   "version": "1.8.9",
+   "entrada": "En el banco",
+   "prueba": "pruebas/test_plazos_fijos.py"
+  },
+  {
    "id": "presente_pausa",
    "nombre": "Parar el presente mientras viajas a otra época",
    "motivo": "el reloj del servidor no se para por nadie.",
