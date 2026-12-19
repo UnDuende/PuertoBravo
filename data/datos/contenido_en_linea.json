@@ -1092,7 +1092,8 @@
    "capacidad": "pesca",
    "contrato": "liquidacion",
    "sistemas": [
-    "acuicultura"
+    "acuicultura",
+    "estanque_cuidados"
    ],
    "estado": "online",
    "version_cambio": "",
