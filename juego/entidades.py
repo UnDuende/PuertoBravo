@@ -38,6 +38,7 @@ from .estado_evolucion import (EstadoApagones, EstadoBandaNegocios, EstadoBandaV
 from .estado_acuicultura import EstadoAcuicultura
 from .estado_conservera import EstadoConservera
 from .estado_bosque import EstadoBosque
+from .estado_maquinaria_campo import EstadoMaquinariaCampo
 from .estado_criptas import EstadoCriptas
 from .estado_ring_calle import EstadoRingCalle
 from .subsistemas import Estado
@@ -95,6 +96,7 @@ class Jugador:
         self.acuicultura = EstadoAcuicultura()        # el estanque de engorde de la lonja (acuicultura.py)
         self.conservera = EstadoConservera()          # la pesca que se cura en el ahumadero (conservera.py)
         self.bosque = EstadoBosque()                  # la parcela forestal, sus árboles y la madera (bosque.py)
+        self.maquinaria_campo = EstadoMaquinariaCampo()  # tractor, cosechadora y alquileres de la granja (maquinaria_campo.py)
         self.criptas = EstadoCriptas()                # las bajadas a las criptas del cementerio (criptas.py)
         self.ring_calle = EstadoRingCalle()           # los rings clandestinos que conoces y los que has denunciado (ring_calle.py)
         self.negocios_vivos = EstadoNegociosVivos()   # reseñas, limpieza, críticos y premios de tus negocios (negocios_vivos.py, issue 144)

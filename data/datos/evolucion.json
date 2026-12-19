@@ -13411,5 +13411,96 @@
       "ayuda": "Lo más pagado y lo más vigilado. Un incendio se ve desde lejos y la Guardia lo investiga.",
       "hecho": "El pajar arde como una antorcha{con}. Cuando llegan los vecinos con los cubos ya estás lejos. El cacique te paga {euros}, en negro."
     }
+  ],
+  "maquinaria_campo": [
+    {
+      "id": "general",
+      "gasoil_precio": 1.25,
+      "desgaste_dia": 2.0,
+      "estado_min": 30,
+      "dias_max": 7,
+      "reparacion_base": 80,
+      "reparacion_punto": 12,
+      "averia_pct": 3,
+      "robo_gasoil_pct": 2,
+      "robo_gasoil_l": 25,
+      "horas_alquilar": 0.5,
+      "horas_repostar": 0.25,
+      "horas_reparar": 1.0,
+      "frases_comprada": [
+        "Compras {maquina}: te cuesta {euros}. Queda en la granja, lista para trabajar."
+      ],
+      "frases_ya_tienes": [
+        "Ya tienes {maquina} en la granja."
+      ],
+      "frases_sin_maquina": [
+        "No tienes esa máquina."
+      ],
+      "frases_alquilada": [
+        "{maquina} está alquilada: quedan {dias} días."
+      ],
+      "frases_averiada": [
+        "{maquina} está averiada: repárala antes de alquilarla."
+      ],
+      "frases_sin_estado": [
+        "{maquina} está demasiado gastada (estado {estado}): repárala antes de alquilarla."
+      ],
+      "frases_sin_gasoil": [
+        "A {maquina} le falta gasóleo para {dias} días: hacen falta {litros} litros y tiene {hay}."
+      ],
+      "frases_alquiler": [
+        "Alquilas {maquina} a unos vecinos por {dias} días. Ya tiene el gasóleo descontado."
+      ],
+      "frases_pago": [
+        "Los vecinos devuelven {maquina} y pagan el alquiler de {dias} días: {euros}, al banco."
+      ],
+      "frases_averia": [
+        "{maquina} se avería en pleno alquiler: los vecinos la devuelven y no cobras lo que faltaba."
+      ],
+      "frases_repostada": [
+        "Llenas el depósito de {maquina}: {litros} litros por {euros}."
+      ],
+      "frases_deposito_lleno": [
+        "El depósito de {maquina} ya está lleno."
+      ],
+      "frases_reparada": [
+        "Reparas {maquina}: vuelve a estar como nueva por {euros}."
+      ],
+      "frases_sin_reparacion": [
+        "{maquina} no necesita reparación: está entera."
+      ],
+      "frases_sin_averia": [
+        "{maquina} no está averiada."
+      ],
+      "frases_robo_gasoil": [
+        "Por la noche alguien ha sifonado el depósito de {maquina}: faltan {litros} litros de gasóleo."
+      ],
+      "frases_vendida": [
+        "Vendes {maquina} por {euros}."
+      ],
+      "frases_en_alquiler_vender": [
+        "No puedes vender {maquina} mientras está alquilada."
+      ]
+    }
+  ],
+  "maquinas_campo": [
+    {
+      "id": "tractor",
+      "nombre": "tractor",
+      "precio": 6000,
+      "precio_reventa": 3000,
+      "alquiler_dia": 110,
+      "consumo_dia": 18.0,
+      "capacidad_gasoil": 120.0
+    },
+    {
+      "id": "cosechadora",
+      "nombre": "cosechadora",
+      "precio": 15000,
+      "precio_reventa": 7500,
+      "alquiler_dia": 190,
+      "consumo_dia": 35.0,
+      "capacidad_gasoil": 300.0
+    }
   ]
 }

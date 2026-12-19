@@ -334,6 +334,7 @@ POR_DEFECTO = {
     "acuicultura": "normal",       # el estanque de engorde de la lonja: normal (con enfermedades y temporales) | tranquila | no (acuicultura.py)
     "conservera": "normal",        # curar la pesca en salazón, al humo o en lata: normal | corta (la mitad de espera) | no (conservera.py)
     "bosque": "normal",            # la parcela forestal de la cooperativa: normal (con incendios en verano) | sin_incendios | no (bosque.py)
+    "maquinaria_campo": "normal",  # la maquinaria agrícola de la granja: normal | tranquila | no (maquinaria_campo.py)
     "criptas": "normal",           # bajar a las criptas del cementerio: normal | suave (la mitad de derrumbes y de que te pillen) | no (criptas.py)
     "ring_calle": "normal",        # el ring clandestino de noche y denunciarlo: normal | suave (la mitad de redadas y represalias) | no (ring_calle.py)
     "negocios_vivos": True,        # reseñas, limpieza, inspecciones, críticos, plantilla, rivales, traspaso y premios (negocios_vivos.py, issue 144)
@@ -962,6 +963,7 @@ OPCIONES = {
     "acuicultura": ["normal", "tranquila", "no"],
     "conservera": ["normal", "corta", "no"],
     "bosque": ["normal", "sin_incendios", "no"],
+    "maquinaria_campo": ["normal", "tranquila", "no"],
     "criptas": ["normal", "suave", "no"],
     "ring_calle": ["normal", "suave", "no"],
     "proteccion_consecuencias": ["normales", "suaves", "duras", "ninguna"],
