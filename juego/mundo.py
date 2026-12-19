@@ -1181,6 +1181,7 @@ def configurar_modulos(d):
     agroindustria.configurar(d)                                # las recetas del obrador
     ganaderia.configurar(d)                                    # las especies de ganado de la granja y sus enfermedades
     campo_crimen.configurar(d)                                 # los encargos de sabotaje del campo
+    maquinaria_campo.configurar(d)                             # el tractor y la cosechadora de la granja
     museos.configurar(d)                                       # los museos, sus salas y piezas, los grupos, las exposiciones y los recuerdos del padre
     justicia.configurar(d)                                     # los cargos, los abogados, los jueces, los juzgados, los presos y la fuga
     talleres.configurar(d)                                     # los talleres, las averías, las herramientas, las piezas y los clientes (issue 72)

@@ -630,7 +630,7 @@ class TrabajosMundo:
         pa.update(cultivo=None, labrada=False, hierba=0.0)
         self.j.stats["cosechas"] = self.j.stats.get("cosechas", 0) + 1
         self.j.stats["kilos_cosechados"] = self.j.stats.get("kilos_cosechados", 0) + kg
-        self.pasar_horas(AJ("parcela_cosechar_horas"))
+        self.pasar_horas(self.sis.maquinaria_campo.horas_cosechar(AJ("parcela_cosechar_horas")))      # con tu cosechadora, mucho menos (maquinaria_campo.py)
         self.son("saco_cargar", cat="interfaz")
         self.cambiar_animo(6)
         self.decir(AJ.frase("frases_parcela_cosecha", cultivo=c["nombre"], kg=kg), True)

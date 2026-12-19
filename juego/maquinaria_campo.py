@@ -1,17 +1,24 @@
-"""La maquinaria agrícola de la granja: comprar tractor o cosechadora, repostar, reparar, alquilar a los vecinos y vender.
+"""La maquinaria agrícola de tu granja: el tractor y la cosechadora, el gasóleo, el desgaste, las averías y alquilarla.
 
-- En «Tu granja» se compra la máquina (los modelos y sus números están en datos: maquinas_campo, con su ajuste en
-  evolucion.json). Cada máquina tiene depósito de gasóleo y estado (0-100).
-- El alquiler se cobra al terminar los días pactados y entra en el banco con ingreso auditado (contenido.ingreso,
-  «vida»). El gasóleo de los días alquilados se descuenta al empezar y el uso gasta estado.
-- En modo normal puede averiarse una máquina en alquiler (se pierde lo que quede del alquiler hasta repararla) y pueden
-  robar gasóleo del depósito por la noche. En modo tranquila no pasan esas cosas.
-- La opción «La maquinaria agrícola» admite normal, tranquila o no; en un servidor va con la capacidad «vida».
-Subsistema p.sis.maquinaria_campo; estado en j.maquinaria_campo (estado_maquinaria_campo.py).
+Son máquinas de la granja, no vehículos del mapa: no se conducen por la calle ni cambian el mundo en línea.
+
+- Se compran en el menú de tu granja (menus_granja.py). Cada una tiene su depósito de gasóleo y su estado, de 0 a 100, y
+  sus gastos fijos de cada día (el seguro y las revisiones), se use o no.
+- Se alquilan a los vecinos por días, pero solo en su temporada (el tractor, en las labores de primavera y otoño; la
+  cosechadora, en la siega del verano): fuera de ella nadie la necesita. El gasóleo de esos días se gasta al salir, cada
+  día de trabajo gasta estado y el alquiler se cobra al devolverla, en el banco (contenido.ingreso, «vida»).
+- Con normal puede averiarse en pleno alquiler (te la devuelven y no cobras lo que faltaba) y, de noche, pueden sifonarte
+  el gasóleo del depósito; con sin averías ni robos, no. Una máquina gastada o averiada no sale hasta repararla.
+- Si tienes una que sirve para cosechar (la cosechadora), cosechar tu parcela de la cooperativa lleva mucho menos tiempo,
+  a cambio de su gasóleo y su desgaste (trabajos_mundo.parcela_cosechar).
+
+Las máquinas (maquinas_campo) y los números y frases (maquinaria_campo) están en evolucion.json, con el editor. Opción «La
+maquinaria agrícola» (El campo, la caza y la pesca). En un servidor, con la capacidad «vida». Subsistema
+p.sis.maquinaria_campo; el estado en j.maquinaria_campo (estado_maquinaria_campo.py).
 """
 import random
 
-from . import contenido
+from . import contenido, ocio
 from .ajustes import Ajustes
 from .formato import euros
 from .i18n import tr
@@ -19,45 +26,53 @@ from .menus import Menu, Opcion
 from .subsistemas import Subsistema, registrar
 
 AJ = Ajustes("maquinaria_campo", {
-    "gasoil_precio": 1.25,
-    "desgaste_dia": 2.0,
-    "estado_min": 30,
-    "dias_max": 7,
-    "reparacion_base": 80,
-    "reparacion_punto": 12,
-    "averia_pct": 3,
-    "robo_gasoil_pct": 2,
-    "robo_gasoil_l": 25,
-    "horas_alquilar": 0.5,
-    "horas_repostar": 0.25,
-    "horas_reparar": 1.0,
+    "gasoil_centimos": 105, "desgaste_dia": 2, "estado_min": 30, "dias_max": 7, "reparacion_base": 120, "reparacion_punto": 15,
+    "averia_pct": 3, "robo_gasoil_pct": 2, "robo_gasoil_l": 40, "reventa_pct": 50, "cosecha_horas_pct": 35,
+    "horas_alquilar": 0.5, "horas_repostar": 0.25, "horas_reparar": 2,
 }, {
-    "frases_comprada": ["Compras {maquina}: te cuesta {euros}. Queda en la granja, lista para trabajar."],
-    "frases_ya_tienes": ["Ya tienes {maquina} en la granja."],
-    "frases_sin_maquina": ["No tienes esa máquina."],
-    "frases_alquilada": ["{maquina} está alquilada: quedan {dias} días."],
-    "frases_averiada": ["{maquina} está averiada: repárala antes de alquilarla."],
-    "frases_sin_estado": ["{maquina} está demasiado gastada (estado {estado}): repárala antes de alquilarla."],
-    "frases_sin_gasoil": ["A {maquina} le falta gasóleo para {dias} días: hacen falta {litros} litros y tiene {hay}."],
-    "frases_alquiler": ["Alquilas {maquina} a unos vecinos por {dias} días. Ya tiene el gasóleo descontado."],
-    "frases_pago": ["Los vecinos devuelven {maquina} y pagan el alquiler de {dias} días: {euros}, al banco."],
-    "frases_averia": ["{maquina} se avería en pleno alquiler: los vecinos la devuelven y no cobras lo que faltaba."],
-    "frases_repostada": ["Llenas el depósito de {maquina}: {litros} litros por {euros}."],
-    "frases_deposito_lleno": ["El depósito de {maquina} ya está lleno."],
-    "frases_reparada": ["Reparas {maquina}: vuelve a estar como nueva por {euros}."],
-    "frases_sin_reparacion": ["{maquina} no necesita reparación: está entera."],
-    "frases_sin_averia": ["{maquina} no está averiada."],
-    "frases_robo_gasoil": ["Por la noche alguien ha sifonado el depósito de {maquina}: faltan {litros} litros de gasóleo."],
-    "frases_vendida": ["Vendes {maquina} por {euros}."],
-    "frases_en_alquiler_vender": ["No puedes vender {maquina} mientras está alquilada."],
-})
+    "frases_comprada": [tr("Te traen {maquina} a la granja: {euros}. Ya está en la nave, con el depósito vacío.")],
+    "frases_alquiler": [tr("Unos vecinos se llevan {maquina} {dias} días para sus labores. Pagarán al devolverla.")],
+    "frases_pago": [tr("Los vecinos te devuelven {maquina} y pagan los {dias} días de alquiler: {euros}, al banco.")],
+    "frases_averia": [tr("Se rompe {maquina} en pleno alquiler: los vecinos te la devuelven y no cobras lo que faltaba. Habrá que repararla.")],
+    "frases_repostada": [tr("Llenas el depósito {del_maquina}: {litros} litros de gasóleo agrícola por {euros}.")],
+    "frases_reparada": [tr("El mecánico repasa {maquina}: cambia lo gastado y lo deja a punto por {euros}.")],
+    "frases_robo_gasoil": [tr("Por la noche alguien ha sifonado el depósito {del_maquina}: faltan {litros} litros de gasóleo.")],
+    "frases_vendida": [tr("Vendes {maquina} a un tratante de maquinaria por {euros}.")],
+    "frases_gastos": [tr("No te llegaba para el seguro y las revisiones de tu maquinaria: la deuda sale del banco.")],
+    "frases_cosecha": [tr("Cosechas tu parcela con {maquina}: en un rato está todo segado y en el remolque.")],
+}, cero=("averia_pct", "robo_gasoil_pct", "reparacion_base", "cosecha_horas_pct", "desgaste_dia"))
 
-MAQUINAS = []
-AZAR = random.Random()
+MAQUINAS = []          # las de los datos (maquinas_campo): se llenan en configurar()
+AZAR = random.Random()                 # sus tiradas no tocan el azar del resto del juego
+GRADOS = ("normal", "tranquila", "no")
+# Las estaciones de los datos de serie, para el catálogo de traducciones (las de los datos van en español, sin traducir).
+EN_TEMPORADA = {"primavera": tr("en primavera"), "verano": tr("en verano"), "otoño": tr("en otoño"), "invierno": tr("en invierno")}
 
 
-def maquinas_de(datos):
-    return [dict(x) for x in (datos.get("maquinas_campo") or []) if isinstance(x, dict) and x.get("id") and x.get("nombre")]
+def configurar(datos):
+    MAQUINAS[:] = [dict(x) for x in datos.get("maquinas_campo", []) if isinstance(x, dict) and x.get("id") and x.get("nombre")]
+
+
+def modelo(ident):
+    return next((x for x in MAQUINAS if x["id"] == ident), None)
+
+
+def num(x, k, serie=0.0):
+    try:
+        v = x.get(k)
+        return float(serie if v is None or v == "" else v)
+    except (TypeError, ValueError):
+        return float(serie)
+
+
+def del_(m):
+    """«del tractor», «de la cosechadora»: como lo dicen los datos."""
+    return str(m.get("del") or tr("de {maquina}").format(maquina=m["nombre"]))
+
+
+def litros_txt(n):
+    n = float(n or 0)
+    return str(int(round(n))) if abs(n - round(n)) < 0.05 else f"{n:.1f}"
 
 
 @registrar
@@ -67,285 +82,303 @@ class MaquinariaCampo(Subsistema):
     def conectar(self, eventos):
         eventos.escuchar("dia_nuevo", self._al_dia)
 
-    def modo(self):
-        m = self.p.cfg["maquinaria_campo"]
-        return m if m in ("normal", "tranquila", "no") else "normal"
+    def grado(self):
+        g = self.p.cfg["maquinaria_campo"]
+        return g if g in GRADOS else "normal"
 
     def si(self):
         p = self.p
-        return (self.modo() != "no" and bool(p.cfg["granja"]) and bool(p.j.mundo_vida.granja)
-                and contenido.permite(p, "maquinaria_campo"))
+        return self.grado() != "no" and bool(p.cfg["granja"]) and bool(p.j.mundo_vida.granja) and contenido.permite(p, "maquinaria_campo")
 
     def st(self):
-        return self.p.j.maquinaria_campo
+        return self.j.maquinaria_campo
 
-    def maquinas(self):
-        return maquinas_de(self.p.datos)
+    def maquina(self, ident):
+        """Lo tuyo de esa máquina ({"estado", "gasoil", "averiada", "alquiler"}), o None si no la tienes."""
+        x = (self.st().maquinas or {}).get(ident)
+        return x if isinstance(x, dict) else None
 
-    def modelo(self, ident):
-        return next((x for x in self.maquinas() if x.get("id") == ident), None)
+    def tuyas(self):
+        return [m for m in MAQUINAS if self.maquina(m["id"]) is not None]
 
-    def tengo(self, ident):
-        return dict((self.st().maquinas or {}).get(ident) or {})
+    def _stat(self, k, n=1):
+        self.st().stats = dict(self.st().stats or {}, **{k: int((self.st().stats or {}).get(k, 0) or 0) + int(n)})
 
-    def _stat(self, que, n=1):
-        st = self.st()
-        if not isinstance(st.stats, dict):
-            st.stats = {}
-        st.stats[que] = int(st.stats.get(que, 0) or 0) + int(n)
+    def _precio_gasoil(self, litros):
+        return max(0, int(round(float(litros) * AJ("gasoil_centimos") / 100.0)))
 
-    def _guardar(self, ident, datos):
-        st = self.st()
-        if not isinstance(st.maquinas, dict):
-            st.maquinas = {}
-        st.maquinas[ident] = dict(datos)
-
-    def _quitar(self, ident):
-        if isinstance(self.st().maquinas, dict):
-            self.st().maquinas.pop(ident, None)
-
-    # ------------------------------------------------------------------ compra y venta
+    # ------------------------------------------------------------------ comprar y vender
     def comprar(self, ident):
-        p, mod = self.p, self.modelo(ident)
-        if not self.si() or not mod:
-            return 0
-        if self.tengo(ident):
-            p.decir(AJ.frase("frases_ya_tienes", maquina=mod["nombre"]), True)
-            return 0
-        precio = int(mod.get("precio", 0) or 0)
+        p, m = self.p, modelo(ident)
+        if m is None or self.maquina(ident) is not None:
+            return tr("Ya tienes esa máquina en la granja.")
+        precio = int(num(m, "precio"))
         if not p.pagar(precio):
-            return 0
-        self._guardar(ident, {"estado": 100.0, "gasoil": 0.0, "averiada": False, "alquiler": {}})
+            return ""
+        self.st().maquinas = dict(self.st().maquinas or {}, **{ident: {"estado": 100.0, "gasoil": 0.0, "averiada": False, "alquiler": {}}})
         self._stat("compradas")
-        p.son("dinero", cat="interfaz")
-        p.decir(AJ.frase("frases_comprada", maquina=mod["nombre"], euros=euros(precio)), True)
-        return 1
+        p.son("motor_tractor", vol=0.6)
+        return AJ.frase("frases_comprada", rng=AZAR, maquina=m["nombre"], euros=euros(precio))
 
     def valor_venta(self, ident):
-        m, x = self.modelo(ident), self.tengo(ident)
-        if not m or not x:
+        m, x = modelo(ident), self.maquina(ident)
+        if m is None or x is None:
             return 0
-        return max(1, int(round(float(m.get("precio_reventa", 0) or 0) * float(x.get("estado", 0) or 0) / 100.0)))
+        estado = float(x.get("estado", 0) or 0) * (0.6 if x.get("averiada") else 1.0)
+        return max(1, int(round(num(m, "precio") * AJ("reventa_pct") / 100.0 * estado / 100.0)))
 
     def vender(self, ident):
-        p, m, x = self.p, self.modelo(ident), self.tengo(ident)
-        if not self.si() or not m or not x:
-            return 0
-        if x.get("alquiler"):
-            p.decir(AJ.frase("frases_en_alquiler_vender", maquina=m["nombre"]), True)
-            return 0
-        importe = self.valor_venta(ident)
-        self._quitar(ident)
-        contenido.ingreso(p, "vida", importe)
-        p.dar_dinero(importe)
-        self._stat("vendidas")
-        p.decir(AJ.frase("frases_vendida", maquina=m["nombre"], euros=euros(importe)), True)
-        return importe
-
-    # ------------------------------------------------------------------ repostar y reparar
-    def coste_repostar(self, ident):
-        m, x = self.modelo(ident), self.tengo(ident)
-        if not m or not x:
-            return 0
-        falta = max(0.0, float(m.get("capacidad_gasoil", 0) or 0) - float(x.get("gasoil", 0) or 0))
-        return int(round(falta * AJ("gasoil_precio")))
-
-    def repostar(self, ident):
-        p, m, x = self.p, self.modelo(ident), self.tengo(ident)
-        if not self.si() or not m or not x:
-            return 0
-        cap = float(m.get("capacidad_gasoil", 0) or 0)
-        hay = float(x.get("gasoil", 0) or 0)
-        falta = max(0.0, cap - hay)
-        if falta <= 0.01:
-            p.decir(AJ.frase("frases_deposito_lleno", maquina=m["nombre"]), True)
-            return 0
-        coste = int(round(falta * AJ("gasoil_precio")))
-        if not p.pagar(coste):
-            return 0
-        self._guardar(ident, dict(x, gasoil=cap))
-        p.pasar_horas(AJ("horas_repostar"))
-        self._stat("repostados")
-        p.decir(AJ.frase("frases_repostada", maquina=m["nombre"], litros=round(falta, 1), euros=euros(coste)), True)
-        return 1
-
-    def coste_reparar(self, ident):
-        x = self.tengo(ident)
-        if not x:
-            return 0
-        estado = float(x.get("estado", 100) or 0)
-        coste = AJ("reparacion_base") + max(0.0, 100.0 - estado) * AJ("reparacion_punto")
-        return max(1, int(round(coste)))
-
-    def reparar(self, ident):
-        p, m, x = self.p, self.modelo(ident), self.tengo(ident)
-        if not self.si() or not m or not x:
-            return 0
-        estado = float(x.get("estado", 100) or 0)
-        if estado >= 99.9 and not x.get("averiada"):
-            p.decir(AJ.frase("frases_sin_reparacion", maquina=m["nombre"]), True)
-            return 0
-        coste = self.coste_reparar(ident)
-        if not p.pagar(coste):
-            return 0
-        self._guardar(ident, dict(x, estado=100.0, averiada=False))
-        p.pasar_horas(AJ("horas_reparar"))
-        self._stat("reparaciones")
-        p.decir(AJ.frase("frases_reparada", maquina=m["nombre"], euros=euros(coste)), True)
-        return 1
-
-    # ------------------------------------------------------------------ alquiler
-    def dias_alquiler(self, ident):
-        x = self.tengo(ident)
-        return int((x.get("alquiler") or {}).get("dias", 0) or 0) - int((x.get("alquiler") or {}).get("hechos", 0) or 0) if x.get("alquiler") else 0
-
-    def puede_alquilar(self, ident, dias=1):
-        m, x = self.modelo(ident), self.tengo(ident)
-        if not m or not x:
+        p, m, x = self.p, modelo(ident), self.maquina(ident)
+        if m is None or x is None:
             return tr("No tienes esa máquina.")
         if x.get("alquiler"):
-            return AJ.frase("frases_alquilada", maquina=m["nombre"], dias=max(0, self.dias_alquiler(ident)))
+            return tr("No puedes venderla mientras la tienen alquilada.")
+        importe = self.valor_venta(ident)
+        st = self.st()
+        st.maquinas = {k: v for k, v in (st.maquinas or {}).items() if k != ident}
+        contenido.ingreso(p, "vida", importe)
+        p.j.banco += importe
+        self._stat("vendidas")
+        p.son("dinero", cat="interfaz")
+        return AJ.frase("frases_vendida", rng=AZAR, maquina=m["nombre"], euros=euros(importe))
+
+    # ------------------------------------------------------------------ el gasóleo y el taller
+    def falta_gasoil(self, ident):
+        m, x = modelo(ident), self.maquina(ident)
+        return max(0.0, num(m, "deposito") - float(x.get("gasoil", 0) or 0)) if m and x else 0.0
+
+    def repostar(self, ident):
+        p, m, x = self.p, modelo(ident), self.maquina(ident)
+        if m is None or x is None:
+            return tr("No tienes esa máquina.")
+        falta = self.falta_gasoil(ident)
+        if falta < 0.5:
+            return tr("El depósito ya está lleno.")
+        coste = self._precio_gasoil(falta)
+        if not p.pagar(coste):
+            return ""
+        x["gasoil"] = num(m, "deposito")
+        p.pasar_horas(AJ("horas_repostar"))
+        p.son("repostar", cat="interfaz")
+        return AJ.frase("frases_repostada", rng=AZAR, del_maquina=del_(m), litros=litros_txt(falta), euros=euros(coste))
+
+    def coste_reparar(self, ident):
+        x = self.maquina(ident)
+        if x is None:
+            return 0
+        return int(round(AJ("reparacion_base") + max(0.0, 100.0 - float(x.get("estado", 100) or 0)) * AJ("reparacion_punto")))
+
+    def reparar(self, ident):
+        p, m, x = self.p, modelo(ident), self.maquina(ident)
+        if m is None or x is None:
+            return tr("No tienes esa máquina.")
+        if x.get("alquiler"):
+            return tr("La tienen alquilada: se repara cuando vuelva.")
+        if float(x.get("estado", 100) or 0) >= 99.5 and not x.get("averiada"):
+            return tr("No le hace falta ningún arreglo.")
+        coste = self.coste_reparar(ident)
+        if not p.pagar(coste):
+            return ""
+        x.update(estado=100.0, averiada=False)
+        p.pasar_horas(AJ("horas_reparar"))
+        self._stat("reparaciones")
+        p.son("martillo", cat="interfaz")
+        return AJ.frase("frases_reparada", rng=AZAR, maquina=m["nombre"], euros=euros(coste))
+
+    # ------------------------------------------------------------------ el alquiler
+    def temporada(self, m):
+        return ocio.estacion(self.p)[0] in (m.get("temporada") or [])
+
+    def motivo_alquiler(self, ident, dias):
+        """Por qué no se puede alquilar ahora; cadena vacía si se puede."""
+        m, x = modelo(ident), self.maquina(ident)
+        if m is None or x is None:
+            return tr("No tienes esa máquina.")
+        if x.get("alquiler"):
+            return tr("Ya la tienen alquilada.")
+        if not self.temporada(m):
+            return tr("No es su temporada: ahora ningún vecino la necesita.")
         if x.get("averiada"):
-            return AJ.frase("frases_averiada", maquina=m["nombre"])
+            return tr("Está averiada: hay que repararla antes.")
         if float(x.get("estado", 0) or 0) < AJ("estado_min"):
-            return AJ.frase("frases_sin_estado", maquina=m["nombre"], estado=int(x.get("estado", 0) or 0))
-        falta = float(m.get("consumo_dia", 0) or 0) * int(dias)
-        hay = float(x.get("gasoil", 0) or 0)
-        if hay + 1e-9 < falta:
-            return AJ.frase("frases_sin_gasoil", maquina=m["nombre"], dias=int(dias), litros=round(falta, 1), hay=round(hay, 1))
+            return tr("Está muy gastada: hay que repararla antes.")
+        if float(x.get("gasoil", 0) or 0) + 1e-6 < num(m, "consumo_dia") * dias:
+            return tr("No tiene gasóleo para tantos días: llena el depósito.")
         return ""
 
-    def alquilar(self, ident, dias=1):
-        p, m, x = self.p, self.modelo(ident), self.tengo(ident)
-        if not self.si() or not m or not x:
-            return 0
-        dias = max(1, min(int(AJ.entero("dias_max")), int(dias)))
-        motivo = self.puede_alquilar(ident, dias)
+    def alquilar(self, ident, dias):
+        p, m, x = self.p, modelo(ident), self.maquina(ident)
+        dias = max(1, min(AJ.entero("dias_max"), int(dias)))
+        motivo = self.motivo_alquiler(ident, dias)
         if motivo:
-            p.decir(motivo, True)
-            return 0
-        gasto = round(float(m.get("consumo_dia", 0) or 0) * dias, 2)
-        self._guardar(ident, dict(x, gasoil=round(float(x.get("gasoil", 0) or 0) - gasto, 2),
-                                  alquiler={"dias": dias, "hechos": 0}))
+            p.app.son("error")
+            return motivo
+        x["gasoil"] = round(float(x.get("gasoil", 0) or 0) - num(m, "consumo_dia") * dias, 2)
+        x["alquiler"] = {"dias": dias, "hechos": 0}
         p.pasar_horas(AJ("horas_alquilar"))
         self._stat("alquileres")
-        p.decir(AJ.frase("frases_alquiler", maquina=m["nombre"], dias=dias), True)
-        return 1
+        p.son("motor_tractor", vol=0.5)
+        return AJ.frase("frases_alquiler", rng=AZAR, maquina=m["nombre"], dias=dias)
 
-    def _al_dia(self, dia=None):
-        p, st = self.p, self.st()
+    def dias_que_quedan(self, ident):
+        alq = (self.maquina(ident) or {}).get("alquiler") or {}
+        return max(0, int(alq.get("dias", 0) or 0) - int(alq.get("hechos", 0) or 0))
+
+    # ------------------------------------------------------------------ cosechar tu parcela
+    def cosechadora_lista(self):
+        """La máquina tuya que sirve para cosechar y está en casa, entera y con gasóleo, o None."""
+        for m in self.tuyas():
+            x = self.maquina(m["id"])
+            if m.get("cosecha") and not x.get("alquiler") and not x.get("averiada") and float(x.get("estado", 0) or 0) >= AJ("estado_min") \
+                    and float(x.get("gasoil", 0) or 0) >= num(m, "consumo_dia") / 2:
+                return m
+        return None
+
+    def horas_cosechar(self, horas):
+        """Las horas de cosechar tu parcela: muchas menos con tu cosechadora, que gasta medio día de gasóleo y de desgaste."""
         if not self.si():
+            return horas
+        m = self.cosechadora_lista()
+        if m is None:
+            return horas
+        x = self.maquina(m["id"])
+        x["gasoil"] = round(float(x["gasoil"]) - num(m, "consumo_dia") / 2, 2)
+        x["estado"] = max(0.0, float(x.get("estado", 100)) - AJ("desgaste_dia") / 2)
+        self._stat("cosechas")
+        self.p.son("motor_tractor", vol=0.5)
+        self.p.decir(AJ.frase("frases_cosecha", rng=AZAR, maquina=m["nombre"]))
+        return horas * AJ("cosecha_horas_pct") / 100.0
+
+    # ------------------------------------------------------------------ cada día
+    def _al_dia(self, dia=None, azar=AZAR):
+        if not self.si() or not self.tuyas():
             return
-        for ident in list((st.maquinas or {}).keys()):
-            m, x = self.modelo(ident), self.tengo(ident)
-            if not m or not x:
-                continue
+        p = self.p
+        gastos = sum(int(num(m, "gasto_dia")) for m in self.tuyas())
+        if gastos > 0:
+            p.j.banco -= gastos
+            if p.j.banco < 0 and not self.st().aviso_gastos:
+                self.st().aviso_gastos = True
+                p.decir(AJ.frase("frases_gastos", rng=azar))
+            elif p.j.banco >= 0:
+                self.st().aviso_gastos = False
+        for m in self.tuyas():
+            x = self.maquina(m["id"])
             alq = x.get("alquiler") or {}
             if alq:
-                hechos = int(alq.get("hechos", 0) or 0) + 1
-                dias = int(alq.get("dias", 0) or 0)
-                estado = max(0.0, float(x.get("estado", 0) or 0) - AJ("desgaste_dia"))
-                averia = self.modo() != "tranquila" and AZAR.random() * 100 < float(AJ("averia_pct") or 0)
-                if averia:
-                    self._guardar(ident, dict(x, estado=estado, averiada=True, alquiler={}))
-                    self._stat("averias")
-                    p.decir(AJ.frase("frases_averia", maquina=m["nombre"]), True)
-                    continue
-                if hechos >= dias:
-                    pago = int(m.get("alquiler_dia", 0) or 0) * max(1, dias)
-                    self._guardar(ident, dict(x, estado=estado, alquiler={}))
-                    contenido.ingreso(p, "vida", pago)
-                    p.j.banco += pago
-                    self._stat("pagas")
-                    self._stat("euros", pago)
-                    p.decir(AJ.frase("frases_pago", maquina=m["nombre"], dias=dias, euros=euros(pago)), True)
-                else:
-                    self._guardar(ident, dict(x, estado=estado, alquiler={"dias": dias, "hechos": hechos}))
-                continue
-            if self.modo() != "tranquila" and float(x.get("gasoil", 0) or 0) > 0:
-                if AZAR.random() * 100 < float(AJ("robo_gasoil_pct") or 0):
-                    robado = min(float(x.get("gasoil", 0) or 0), float(AJ("robo_gasoil_l") or 0))
-                    if robado > 0:
-                        self._guardar(ident, dict(x, gasoil=round(float(x.get("gasoil", 0) or 0) - robado, 2)))
-                        self._stat("robos")
-                        p.decir(AJ.frase("frases_robo_gasoil", maquina=m["nombre"], litros=round(robado, 1)), True)
+                self._dia_de_alquiler(m, x, alq, azar)
+            elif self.grado() == "normal" and float(x.get("gasoil", 0) or 0) > 0 and azar.random() * 100 < AJ("robo_gasoil_pct"):
+                robado = min(float(x["gasoil"]), AJ("robo_gasoil_l"))
+                x["gasoil"] = round(float(x["gasoil"]) - robado, 2)
+                self._stat("robos")
+                p.decir(AJ.frase("frases_robo_gasoil", rng=azar, del_maquina=del_(m), litros=litros_txt(robado)))
 
-    # ------------------------------------------------------------------ menú
-    def opciones_granja(self, Opcion_, refrescar=None):
+    def _dia_de_alquiler(self, m, x, alq, azar):
+        p = self.p
+        hechos, dias = int(alq.get("hechos", 0) or 0) + 1, int(alq.get("dias", 1) or 1)
+        x["estado"] = max(0.0, float(x.get("estado", 100)) - AJ("desgaste_dia"))
+        if self.grado() == "normal" and azar.random() * 100 < AJ("averia_pct") * (2.0 if float(x["estado"]) < 50 else 1.0):
+            pago = int(num(m, "alquiler_dia")) * (hechos - 1)
+            x.update(averiada=True, alquiler={})
+            self._cobrar(pago)
+            self._stat("averias")
+            p.decir(AJ.frase("frases_averia", rng=azar, maquina=m["nombre"]))
+            return
+        if hechos < dias:
+            x["alquiler"] = {"dias": dias, "hechos": hechos}
+            return
+        x["alquiler"] = {}
+        pago = self._cobrar(int(num(m, "alquiler_dia")) * dias)
+        p.decir(AJ.frase("frases_pago", rng=azar, maquina=m["nombre"], dias=dias, euros=euros(pago)))
+
+    def _cobrar(self, n):
+        n = int(n)
+        if n > 0:
+            contenido.ingreso(self.p, "vida", n)
+            self.p.j.banco += n
+            self._stat("euros", n)
+        return n
+
+    # ------------------------------------------------------------------ textos y menús
+    def estado_txt(self, ident):
+        m, x = modelo(ident), self.maquina(ident)
+        partes = [tr("{maquina}: estado {n} de 100, {litros} de {deposito} litros de gasóleo").format(
+            maquina=m["nombre"][:1].upper() + m["nombre"][1:], n=int(x.get("estado", 0) or 0), litros=litros_txt(x.get("gasoil", 0)), deposito=litros_txt(num(m, "deposito")))]
+        if x.get("alquiler"):
+            partes.append(tr("alquilada, le quedan {n} días").format(n=self.dias_que_quedan(ident)))
+        elif x.get("averiada"):
+            partes.append(tr("averiada"))
+        return ", ".join(partes)
+
+    def opciones_campo(self, Opcion_):
+        """En «El campo» del móvil: cómo está cada máquina (se maneja en el menú de tu granja)."""
         if not self.si():
             return []
-        st = self.st()
-        n = len(st.maquinas or {})
-        etiqueta = (tr("La maquinaria agrícola: {n} máquinas").format(n=n) if n
-                    else tr("La maquinaria agrícola: comprar tractor o cosechadora"))
-        return [Opcion_(lambda: etiqueta, lambda: self._menu(refrescar), callado=True,
-                        ayuda=tr("Compra maquinaria para la granja, reposta el gasóleo, repárala y alquílala a los vecinos por días."))]
+        return [Opcion_(lambda m=m: self.estado_txt(m["id"]), ayuda=tr("Tu maquinaria se compra, se reposta, se repara y se alquila en el menú de tu granja."))
+                for m in self.tuyas()]
 
-    def _menu(self, refrescar=None):
+    def opciones_granja(self, Opcion_, refrescar=lambda: None):
+        if not self.si() or not MAQUINAS:
+            return []
+        n = len(self.tuyas())
+        return [Opcion_(lambda: tr("La maquinaria agrícola: tienes {n}").format(n=n) if n else tr("La maquinaria agrícola: comprar un tractor o una cosechadora"),
+                        lambda: self.menu(refrescar),
+                        ayuda=tr("Compra maquinaria para la granja, llénale el depósito, llévala al taller y alquílala a los vecinos en su temporada. Con tu "
+                                 "cosechadora, cosechar tu parcela lleva mucho menos tiempo."))]
+
+    def menu(self, refrescar=lambda: None):
         p, app = self.p, self.p.app
-        m = None
 
         def hacer(fn, *args):
-            res = fn(*args)
-            if m is not None:
-                m.refrescar(False)
-            if refrescar is not None:
+            def f():
+                t = fn(*args)
+                if t:
+                    app.decir(t, True)
+                m_.refrescar(False)
                 refrescar()
-            return res
+            return f
 
         def ops():
             res = []
-            propias = self.st().maquinas or {}
-            for mod in self.maquinas():
-                ident, nombre = mod["id"], mod["nombre"]
-                x = self.tengo(ident)
-                if not x:
-                    res.append(Opcion(tr("Comprar {maquina}: {euros}").format(maquina=nombre, euros=euros(int(mod.get("precio", 0) or 0))),
-                                      lambda ident=ident: hacer(self.comprar, ident), callado=True,
-                                      ayuda=tr("Alquiler {euros}/día, gasta {litros} litros de gasóleo al día y {cap} litros de depósito.").format(
-                                          euros=euros(int(mod.get("alquiler_dia", 0) or 0)), litros=mod.get("consumo_dia", 0), cap=mod.get("capacidad_gasoil", 0))))
+            for m in MAQUINAS:
+                ident, x = m["id"], self.maquina(m["id"])
+                cuando = ", ".join(EN_TEMPORADA.get(e, e) for e in (m.get("temporada") or []))
+                if x is None:
+                    res.append(Opcion(tr("Comprar {maquina}: {euros}").format(maquina=m["nombre"], euros=euros(int(num(m, "precio")))), hacer(self.comprar, ident),
+                                      callado=True,
+                                      ayuda=tr("Los vecinos la alquilan a {alquiler} el día {cuando}. Gasta {litros} litros de gasóleo al día de trabajo, y el seguro y "
+                                               "las revisiones cuestan {gasto} cada día.").format(
+                                          alquiler=euros(int(num(m, "alquiler_dia"))), cuando=cuando, litros=litros_txt(num(m, "consumo_dia")),
+                                          gasto=euros(int(num(m, "gasto_dia"))))))
                     continue
-                alq = self.dias_alquiler(ident)
-                estado = tr("alquilada, quedan {dias} días").format(dias=alq) if alq else (
-                    tr("averiada") if x.get("averiada") else tr("lista"))
-                res.append(Opcion(tr("{maquina}: estado {estado} %, gasóleo {litros} L, {situacion}").format(
-                    maquina=nombre, estado=int(x.get("estado", 0) or 0), litros=round(float(x.get("gasoil", 0) or 0), 1), situacion=estado),
-                    ayuda=tr("Se alquila a {euros}/día. El uso gasta estado y el gasóleo se descuenta al empezar el alquiler.").format(
-                        euros=euros(int(mod.get("alquiler_dia", 0) or 0)))))
-                if not x.get("alquiler"):
-                    falta = max(0.0, float(mod.get("capacidad_gasoil", 0) or 0) - float(x.get("gasoil", 0) or 0))
-                    if falta > 0.01:
-                        res.append(Opcion(tr("Repostar {maquina}: {euros}").format(maquina=nombre, euros=euros(self.coste_repostar(ident))),
-                                          lambda ident=ident: hacer(self.repostar, ident), callado=True,
-                                          ayuda=tr("Llena el depósito: {litros} litros a {precio} euros el litro.").format(
-                                              litros=round(falta, 1), precio=AJ("gasoil_precio"))))
-                    if float(x.get("estado", 0) or 0) < 99.9 or x.get("averiada"):
-                        res.append(Opcion(tr("Reparar {maquina}: {euros}").format(maquina=nombre, euros=euros(self.coste_reparar(ident))),
-                                          lambda ident=ident: hacer(self.reparar, ident), callado=True,
-                                          ayuda=tr("Deja la máquina como nueva y quita la avería.")))
-                    for dias in (1, 3):
-                        motivo = self.puede_alquilar(ident, dias)
-                        etiqueta = tr("Alquilar {maquina} {dias} días ({euros})").format(
-                            maquina=nombre, dias=dias, euros=euros(int(mod.get("alquiler_dia", 0) or 0) * dias))
-                        if motivo:
-                            res.append(Opcion(etiqueta + " · " + motivo, lambda: None, ayuda=motivo))
-                        else:
-                            res.append(Opcion(etiqueta, lambda ident=ident, dias=dias: hacer(self.alquilar, ident, dias), callado=True,
-                                              ayuda=tr("Los vecinos se la llevan y pagan al terminar el alquiler, con ingreso auditado.")))
-                    res.append(Opcion(tr("Vender {maquina}: {euros}").format(maquina=nombre, euros=euros(self.valor_venta(ident))),
-                                      lambda ident=ident: hacer(self.vender, ident), callado=True,
-                                      ayuda=tr("La vendes según el estado en que esté.")))
-            if not propias and not self.maquinas():
-                res.append(Opcion(tr("No hay máquinas en los datos."), ayuda=tr("Revisa maquinas_campo en los datos o en un mod.")))
-            res.append(Opcion(tr("Volver"), lambda: app.cerrar(m), ayuda=tr("Vuelve a Tu granja.")))
-            return res
-
-        m = Menu(app, tr("La maquinaria agrícola"), ops)
-        app.abrir(m)
-        return m
+                res.append(Opcion(lambda i=ident: self.estado_txt(i), ayuda=tr("Cómo está. Intro lo vuelve a leer.")))
+                if x.get("alquiler"):
+                    continue
+                if self.falta_gasoil(ident) >= 0.5:
+                    res.append(Opcion(tr("Llenar el depósito {del_maquina}: {euros}").format(del_maquina=del_(m), euros=euros(self._precio_gasoil(self.falta_gasoil(ident)))),
+                                      hacer(self.repostar, ident), callado=True,
+                                      ayuda=tr("{litros} litros de gasóleo agrícola.").format(litros=litros_txt(self.falta_gasoil(ident)))))
+                if float(x.get("estado", 100) or 0) < 99.5 or x.get("averiada"):
+                    res.append(Opcion(tr("Llevar {maquina} al taller: {euros}").format(maquina=m["nombre"], euros=euros(self.coste_reparar(ident))),
+                                      hacer(self.reparar, ident), callado=True, ayuda=tr("La deja como nueva y le quita la avería, si la tiene.")))
+                for dias in sorted({1, 3, AJ.entero("dias_max")}):
+                    motivo = self.motivo_alquiler(ident, dias)
+                    texto = tr("Alquilar {maquina} {dias} días: {euros}").format(maquina=m["nombre"], dias=dias, euros=euros(int(num(m, "alquiler_dia")) * dias))
+                    res.append(Opcion(texto if not motivo else tr("{texto}. Ahora no: {motivo}").format(texto=texto, motivo=motivo.rstrip(".")),
+                                      hacer(self.alquilar, ident, dias), callado=True,
+                                      ayuda=tr("Solo {cuando}. Pagan al devolverla; cada día de trabajo la desgasta y puede romperse.").format(cuando=cuando)))
+                res.append(Opcion(tr("Vender {maquina}: {euros}").format(maquina=m["nombre"], euros=euros(self.valor_venta(ident))), hacer(self.vender, ident),
+                                  callado=True, ayuda=tr("Un tratante te la compra según cómo esté.")))
+            return res + [Opcion(tr("Volver"), lambda: app.cerrar(m_), ayuda=tr("Vuelve a tu granja. También sirve Escape."))]
+        m_ = Menu(app, tr("La maquinaria agrícola"), ops)
+        app.abrir(m_)
+        return m_
 
 
-def opciones(si_no, lista_p, D):
+def opciones(lista_p):
     return [lista_p("maquinaria_campo", tr("La maquinaria agrícola"), {"normal": tr("normal"), "tranquila": tr("sin averías ni robos"), "no": tr("no")},
-                    tr("Tractor y cosechadora de la granja: se reposta el gasóleo, se reparan y se alquilan a los vecinos por días con ingreso auditado. "
-                       "En modo normal puede haber averías en alquiler y robo de gasóleo; en tranquila no. En un servidor, si tiene la vida diaria."))]
+                    tr("En el menú de tu granja compras un tractor o una cosechadora: le llenas el depósito, la llevas al taller y la alquilas a los vecinos por "
+                       "días en su temporada, cobrando al devolverla. Cada máquina tiene su seguro y sus revisiones cada día. Con tu cosechadora, cosechar tu "
+                       "parcela lleva mucho menos tiempo. Con normal, que es lo de serie, puede romperse en pleno alquiler y de noche pueden robarte el gasóleo; "
+                       "con sin averías ni robos, no. Con no, no hay maquinaria. En un servidor en línea, con la vida diaria encendida."),
+                    depende="granja")]

@@ -13415,92 +13415,81 @@
   "maquinaria_campo": [
     {
       "id": "general",
-      "gasoil_precio": 1.25,
-      "desgaste_dia": 2.0,
+      "gasoil_centimos": 105,
+      "desgaste_dia": 2,
       "estado_min": 30,
       "dias_max": 7,
-      "reparacion_base": 80,
-      "reparacion_punto": 12,
+      "reparacion_base": 120,
+      "reparacion_punto": 15,
       "averia_pct": 3,
       "robo_gasoil_pct": 2,
-      "robo_gasoil_l": 25,
+      "robo_gasoil_l": 40,
+      "reventa_pct": 50,
+      "cosecha_horas_pct": 35,
       "horas_alquilar": 0.5,
       "horas_repostar": 0.25,
-      "horas_reparar": 1.0,
+      "horas_reparar": 2,
       "frases_comprada": [
-        "Compras {maquina}: te cuesta {euros}. Queda en la granja, lista para trabajar."
-      ],
-      "frases_ya_tienes": [
-        "Ya tienes {maquina} en la granja."
-      ],
-      "frases_sin_maquina": [
-        "No tienes esa máquina."
-      ],
-      "frases_alquilada": [
-        "{maquina} está alquilada: quedan {dias} días."
-      ],
-      "frases_averiada": [
-        "{maquina} está averiada: repárala antes de alquilarla."
-      ],
-      "frases_sin_estado": [
-        "{maquina} está demasiado gastada (estado {estado}): repárala antes de alquilarla."
-      ],
-      "frases_sin_gasoil": [
-        "A {maquina} le falta gasóleo para {dias} días: hacen falta {litros} litros y tiene {hay}."
+        "Te traen {maquina} a la granja: {euros}. Ya está en la nave, con el depósito vacío."
       ],
       "frases_alquiler": [
-        "Alquilas {maquina} a unos vecinos por {dias} días. Ya tiene el gasóleo descontado."
+        "Unos vecinos se llevan {maquina} {dias} días para sus labores. Pagarán al devolverla."
       ],
       "frases_pago": [
-        "Los vecinos devuelven {maquina} y pagan el alquiler de {dias} días: {euros}, al banco."
+        "Los vecinos te devuelven {maquina} y pagan los {dias} días de alquiler: {euros}, al banco."
       ],
       "frases_averia": [
-        "{maquina} se avería en pleno alquiler: los vecinos la devuelven y no cobras lo que faltaba."
+        "Se rompe {maquina} en pleno alquiler: los vecinos te la devuelven y no cobras lo que faltaba. Habrá que repararla."
       ],
       "frases_repostada": [
-        "Llenas el depósito de {maquina}: {litros} litros por {euros}."
-      ],
-      "frases_deposito_lleno": [
-        "El depósito de {maquina} ya está lleno."
+        "Llenas el depósito {del_maquina}: {litros} litros de gasóleo agrícola por {euros}."
       ],
       "frases_reparada": [
-        "Reparas {maquina}: vuelve a estar como nueva por {euros}."
-      ],
-      "frases_sin_reparacion": [
-        "{maquina} no necesita reparación: está entera."
-      ],
-      "frases_sin_averia": [
-        "{maquina} no está averiada."
+        "El mecánico repasa {maquina}: cambia lo gastado y lo deja a punto por {euros}."
       ],
       "frases_robo_gasoil": [
-        "Por la noche alguien ha sifonado el depósito de {maquina}: faltan {litros} litros de gasóleo."
+        "Por la noche alguien ha sifonado el depósito {del_maquina}: faltan {litros} litros de gasóleo."
       ],
       "frases_vendida": [
-        "Vendes {maquina} por {euros}."
+        "Vendes {maquina} a un tratante de maquinaria por {euros}."
       ],
-      "frases_en_alquiler_vender": [
-        "No puedes vender {maquina} mientras está alquilada."
+      "frases_gastos": [
+        "No te llegaba para el seguro y las revisiones de tu maquinaria: la deuda sale del banco."
+      ],
+      "frases_cosecha": [
+        "Cosechas tu parcela con {maquina}: en un rato está todo segado y en el remolque."
       ]
     }
   ],
   "maquinas_campo": [
     {
       "id": "tractor",
-      "nombre": "tractor",
-      "precio": 6000,
-      "precio_reventa": 3000,
-      "alquiler_dia": 110,
-      "consumo_dia": 18.0,
-      "capacidad_gasoil": 120.0
+      "nombre": "el tractor",
+      "del": "del tractor",
+      "precio": 14000,
+      "alquiler_dia": 120,
+      "consumo_dia": 20,
+      "deposito": 150,
+      "gasto_dia": 3,
+      "temporada": [
+        "primavera",
+        "otoño"
+      ],
+      "cosecha": false
     },
     {
       "id": "cosechadora",
-      "nombre": "cosechadora",
-      "precio": 15000,
-      "precio_reventa": 7500,
-      "alquiler_dia": 190,
-      "consumo_dia": 35.0,
-      "capacidad_gasoil": 300.0
+      "nombre": "la cosechadora",
+      "del": "de la cosechadora",
+      "precio": 42000,
+      "alquiler_dia": 380,
+      "consumo_dia": 45,
+      "deposito": 400,
+      "gasto_dia": 9,
+      "temporada": [
+        "verano"
+      ],
+      "cosecha": true
     }
   ]
 }
