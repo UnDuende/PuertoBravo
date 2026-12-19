@@ -282,6 +282,7 @@ class MaquinariaCampo(Subsistema):
             x.update(averiada=True, alquiler={})
             self._cobrar(pago)
             self._stat("averias")
+            p.son("averia_encendido", vol=0.6)
             p.decir(AJ.frase("frases_averia", rng=azar, maquina=m["nombre"]))
             return
         if hechos < dias:
