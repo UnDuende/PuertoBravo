@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Vị trí của các thư mục</h2>
 <ul>
 <li><code>data\sonidos</code>: Tất cả các hiệu ứng âm thanh, được phân bổ vào các thư mục con.</li>
-<li><code>data\sonidos\por_defecto</code>: Các âm thanh mặc định nguyên bản, mỗi âm thanh là một tệp. Bao gồm 910 tệp. Nếu thiếu hoặc bị xóa, trò chơi sẽ tự động tái tạo lại.</li>
+<li><code>data\sonidos\por_defecto</code>: Các âm thanh mặc định nguyên bản, mỗi âm thanh là một tệp. Bao gồm 914 tệp. Nếu thiếu hoặc bị xóa, trò chơi sẽ tự động tái tạo lại.</li>
 <li><code>data\radio</code>: Nhạc của các đài phát thanh, mỗi đài là một tệp.</li>
 <li><code>data\radio\mi_musica</code>: Đài phát thanh của riêng bạn. Hãy sao chép những bài hát bạn yêu thích vào đây.</li>
 <li><code>data\musica</code>: Nhạc nền môi trường, mỗi tình huống có một thư mục riêng với nhiều bản nhạc bên trong.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Mỗi bản ghi âm có thể có mức âm lượng khác nhau. Để điều đó không phá vỡ sự cân bằng của trò chơi, khi tải một âm thanh do bạn thay thế, trò chơi sẽ tự động đưa nó về cùng mức âm lượng với âm thanh gốc: hệ thống đo đoạn âm thanh lớn nhất trong tệp của bạn, so sánh với âm thanh gốc và tự động tăng hoặc giảm âm lượng cho phù hợp mà không gây vỡ tiếng (clipping). Nhờ vậy, tiếng bước chân không bao giờ bị kêu to hơn tiếng súng, và âm định vị không bao giờ bị chìm nghỉm. Bạn có thể tắt tính năng này trong Tùy chọn, Âm thanh và âm nhạc, Cân bằng âm lượng các âm thanh tùy chỉnh.</p>
 <p>Nếu bạn vẫn thấy một âm thanh cụ thể kêu quá to hoặc quá nhỏ, hãy vào Tùy chọn, Âm thanh và âm nhạc, Điều chỉnh âm lượng từng âm thanh. Tất cả các âm thanh đều có ở đây, chia theo các nhóm giống hệt danh sách ở cuối tài liệu này: nhấn Enter để nghe thử và dùng phím Mũi tên trái / phải để giảm hoặc tăng từ 30% đến 200%. Mục Tìm kiếm âm thanh cho phép tìm nhanh theo từ khóa trong tên mà không cần biết nó thuộc nhóm nào. Menu sẽ hiển thị bạn đã thay đổi bao nhiêu âm thanh (tổng số và trong từng nhóm), cho phép đặt lại âm lượng mặc định cho một âm thanh, cả nhóm hoặc tất cả. Thiết lập này được lưu trong tùy chọn của bạn theo tên tệp nên sẽ không bị mất khi cập nhật game.</p>
 <h3>Nghe thử bất kỳ âm thanh nào ngay trong trò chơi</h3>
-<p>Tại menu chính và menu tạm dừng, mục Học các âm thanh chứa toàn bộ 910 âm thanh của trò chơi: đầu tiên là nhóm Các âm thanh quan trọng nhất, tiếp theo là Tìm kiếm âm thanh và sau đó là toàn bộ các âm thanh, chia theo các nhóm và thứ tự giống hệt danh sách ở cuối tài liệu này. Hãy vào một nhóm và nhấn Enter trên một âm thanh: trò chơi sẽ đọc tên và ý nghĩa của âm thanh đó, đồng thời phát thử riêng âm thanh đó với gói âm thanh bạn đang dùng. Với Tìm kiếm âm thanh, bạn chỉ cần gõ một từ (ví dụ: còi xe), trò chơi sẽ liệt kê tất cả các âm thanh có từ đó trong tên hoặc mô tả, không phân biệt dấu. Tính năng này giúp bạn kiểm tra ngay bản thu âm của mình mà không cần phải vào game tạo tình huống.</p>
+<p>Tại menu chính và menu tạm dừng, mục Học các âm thanh chứa toàn bộ 914 âm thanh của trò chơi: đầu tiên là nhóm Các âm thanh quan trọng nhất, tiếp theo là Tìm kiếm âm thanh và sau đó là toàn bộ các âm thanh, chia theo các nhóm và thứ tự giống hệt danh sách ở cuối tài liệu này. Hãy vào một nhóm và nhấn Enter trên một âm thanh: trò chơi sẽ đọc tên và ý nghĩa của âm thanh đó, đồng thời phát thử riêng âm thanh đó với gói âm thanh bạn đang dùng. Với Tìm kiếm âm thanh, bạn chỉ cần gõ một từ (ví dụ: còi xe), trò chơi sẽ liệt kê tất cả các âm thanh có từ đó trong tên hoặc mô tả, không phân biệt dấu. Tính năng này giúp bạn kiểm tra ngay bản thu âm của mình mà không cần phải vào game tạo tình huống.</p>
 
 <h2>3. Các gói âm thanh (Sound packs)</h2>
 <p>Một gói âm thanh là một thư mục chứa các tệp có tên giống hệt các âm thanh của trò chơi. Các gói nằm bên trong <code>data\sonidos</code>, mỗi gói nằm trong một thư mục con riêng bên cạnh thư mục <code>por_defecto</code>, và có thể chuyển đổi trong trò chơi tại mục Tùy chọn, Âm thanh và âm nhạc, Gói âm thanh bằng các phím Mũi tên trái và phải. Sự thay đổi có hiệu lực ngay lập tức và không đụng chạm đến các tệp trong <code>data\sonidos\por_defecto</code>: để quay lại, chỉ cần chọn «Mặc định».</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>Âm lượng của từng âm thanh trong gói sẽ được tự động cân bằng theo âm thanh gốc như đã giải thích ở trên.</li>
 <li>Các gói âm thanh đi kèm trò chơi có đầy đủ chính xác các tệp giống như <code>por_defecto</code>, trùng khớp từng tên gọi: không thừa, không thiếu một tệp nào. Các bản thu âm này đều thuộc phạm vi công cộng (giấy phép CC0) và được tổng hợp từ kenney.nl, opengameart.org, freesound.org và bigsoundbank.com.</li>
 <li>Các âm báo của các kênh roleplay (<code>chat_personaje</code>, <code>chat_fuera</code> và <code>chat_accion</code>) cũng như âm báo chờ máy chủ (<code>espera_servidor</code>) trong mọi gói âm thanh đều được giữ nguyên mặc định: đây là quy ước âm thanh chuẩn và cần phải luôn đồng nhất.</li>
-<li>Trò chơi đi kèm sẵn các gói âm thanh «Thay thế», với 910 âm thanh, «Âm thanh vòm», với 910 âm thanh, «Chân thực», với 910 âm thanh, «Retro», với 910 âm thanh. Mỗi gói đều có đầy đủ toàn bộ âm thanh của trò chơi: thay thế bằng các bản thu âm phạm vi công cộng cho mọi âm thanh ngoại trừ âm định hướng, và giữ nguyên âm thanh gốc cho các âm định hướng: âm định vị, tín hiệu âm thanh, đèn giao thông, radar, định vị vị trí và âm thanh các địa điểm. Tệp <code>CREDITOS.txt</code> trong mỗi gói nêu rõ nguồn gốc của từng âm thanh và âm thanh nào là nguyên bản.</li>
+<li>Trò chơi đi kèm sẵn các gói âm thanh «Thay thế», với 914 âm thanh, «Âm thanh vòm», với 914 âm thanh, «Chân thực», với 914 âm thanh, «Retro», với 914 âm thanh. Mỗi gói đều có đầy đủ toàn bộ âm thanh của trò chơi: thay thế bằng các bản thu âm phạm vi công cộng cho mọi âm thanh ngoại trừ âm định hướng, và giữ nguyên âm thanh gốc cho các âm định hướng: âm định vị, tín hiệu âm thanh, đèn giao thông, radar, định vị vị trí và âm thanh các địa điểm. Tệp <code>CREDITOS.txt</code> trong mỗi gói nêu rõ nguồn gốc của từng âm thanh và âm thanh nào là nguyên bản.</li>
 </ul>
 <h3>Gói thường và gói mở rộng</h3>
 <p>Khi chọn một gói trong Tùy chọn, trò chơi cho biết đó là loại gói nào. Gói thường mang các âm thanh của trò chơi với cùng tên. Gói mở rộng mang thêm những âm thanh mà trò chơi chỉ dùng nếu gói có:</p>
@@ -165,7 +165,7 @@ li { margin-bottom: .3em; }
 <li>Bảo tàng và nghĩa trang: 15 âm thanh.</li>
 <li>Phiên tòa và nhà tù: 11 âm thanh.</li>
 <li>Xưởng của thợ máy: 32 âm thanh.</li>
-<li>Hình ảnh của bạn, tivi, máy chơi game và điện thoại: 23 âm thanh.</li>
+<li>Hình ảnh của bạn, tivi, máy chơi game và điện thoại: 27 âm thanh.</li>
 <li>Mã gian lận: 9 âm thanh.</li>
 <li>Gia đình và con cái: 26 âm thanh.</li>
 <li>Giọng nói nội tâm, căng thẳng, sở thích và di chúc: 16 âm thanh.</li>
@@ -1012,11 +1012,12 @@ li { margin-bottom: .3em; }
 <li><code>telefono_taller</code>: Điện thoại của xưởng. Tiếng chuông cổ reo hai lần: có người gọi để hẹn lịch. Thời lượng 2.40 giây.</li>
 </ul>
 <h3>Hình ảnh của bạn, tivi, máy chơi game và điện thoại</h3>
-<p>23 âm thanh. Tiệm làm tóc, chăm sóc sắc đẹp và tiệm xăm, TV và máy chơi game ở nhà, mạng xã hội và ứng dụng hẹn hò, chiếc cân và việc đổi nhân vật chính. Kim xăm lặp lại liên tục: phần cuối phải nối liền với phần đầu.</p>
+<p>27 âm thanh. Tiệm làm tóc, chăm sóc sắc đẹp và tiệm xăm, TV và máy chơi game ở nhà, mạng xã hội và ứng dụng hẹn hò, chiếc cân và việc đổi nhân vật chính. Kim xăm lặp lại liên tục: phần cuối phải nối liền với phần đầu.</p>
 <ul>
 <li><code>bascula</code>: Cân. Bạn bước lên chiếc cân trong phòng tắm: một tiếng cộc, tiếng lò xo và hai tiếng bíp. Thời lượng 1.30 giây.</li>
 <li><code>concurso_fallo</code>: Câu trả lời sai. Một tiếng còi trầm: bạn đã trả lời sai câu hỏi. Thời lượng 0.55 giây.</li>
 <li><code>concurso_acierto</code>: Câu trả lời đúng. Hai nốt nhạc đi lên: bạn đã trả lời đúng. Cũng là một điểm trong các trò chơi trên máy chơi game. Thời lượng 0.48 giây.</li>
+<li><code>peine_pelo</code>: Chiếc lược. Răng lược hoặc lông bàn chải lướt qua tóc, bốn lần, và chiếc lược đặt xuống bồn rửa mặt: bạn chải tóc, ở nhà, ở khách sạn, ở phòng tập hoặc ở tiệm làm tóc. Thời lượng 2.00 giây.</li>
 <li><code>lima_unas</code>: Giũa móng. Những đường giũa qua lại và tiếng tách của lọ sơn móng: bạn làm móng. Thời lượng 1.70 giây.</li>
 <li><code>tijeras_pelo</code>: Kéo cắt tóc. Những nhát kéo khô khốc bên tai: bạn đang được cắt tóc. Thời lượng 1.20 giây.</li>
 <li><code>consola_victoria</code>: Kết thúc ván chơi. Một giai điệu tám bit ngắn: một ván chơi trên máy chơi game kết thúc. Thời lượng 1.60 giây.</li>
@@ -1025,16 +1026,19 @@ li { margin-bottom: .3em; }
 <li><code>consola_choque</code>: Lỗi trong trò chơi. Một âm thanh tám bit đi xuống: bạn đã trượt nốt nhạc hoặc bị va chạm. Thời lượng 0.45 giây.</li>
 <li><code>citas_deslizar</code>: Lướt hồ sơ. Ngón tay lướt trên mặt kính: bạn chuyển sang hồ sơ tiếp theo. Thời lượng 0.25 giây.</li>
 <li><code>consola_encender</code>: Máy chơi game khởi động. Một hợp âm tám bit đi lên: bạn bật máy chơi game hoặc mua một trò chơi. Thời lượng 1.30 giây.</li>
+<li><code>secador_pelo</code>: Máy sấy tóc. Tiếng vù vù của máy sấy cầm tay và luồng gió thổi; giữa chừng, một tiếng tách và gió thổi mạnh hơn: bạn được sấy tóc ở tiệm làm tóc. Thời lượng 4.00 giây.</li>
 <li><code>tele_noticias</code>: Nhạc hiệu bản tin thời sự. Tiếng trống timpani và một hợp âm kèn đồng: bản tin thời sự trên tivi bắt đầu. Thời lượng 2.40 giây.</li>
 <li><code>tele_concurso</code>: Nhạc hiệu trò chơi truyền hình. Vài nốt nhạc vui tươi và tiếng vỗ tay: trò chơi truyền hình trên tivi bắt đầu. Thời lượng 2.20 giây.</li>
 <li><code>consola_nota</code>: Nốt nhạc của trò chơi. Trong các trò chơi trên máy chơi game: nốt nhạc hoặc vật lao thẳng tới. Vang lên ở bên này hay bên kia, và đổi cao độ. Thời lượng 0.14 giây.</li>
 <li><code>tele_pelicula</code>: Phim bắt đầu. Tiếng dây đàn trầm dâng lên và một tiếng trống timpani: một bộ phim điện ảnh hoặc phim bộ bắt đầu trên tivi. Thời lượng 2.60 giây.</li>
+<li><code>ropa_donar</code>: Quyên góp quần áo. Một túi vải đầy rơi nhẹ vào trong thùng tôn và nắp thùng bật trở lại: bạn quyên góp quần áo không còn dùng. Thời lượng 2.00 giây.</li>
 <li><code>depilacion_cera</code>: Tẩy lông. Miếng dán được miết phẳng rồi một cú giật xé dứt khoát: bạn tẩy lông, bằng sáp ở trung tâm thẩm mỹ hoặc ở nhà. Thời lượng 1.50 giây.</li>
 <li><code>red_notificacion</code>: Thông báo của mạng xã hội. Một giọt nước và hai nốt nhạc: có gì đó mới trên El Muelle hoặc một tin nhắn trên ứng dụng hẹn hò. Thời lượng 0.70 giây.</li>
 <li><code>tele_encender</code>: Tivi bật lên. Tiếng nút bấm, một tiếng rít cao và tiếng rì rầm của tivi: bạn bật tivi ở nhà. Thời lượng 1.10 giây.</li>
 <li><code>maquinilla_pelo</code>: Tông đơ. Tiếng rè rè của tông đơ điện: cạo đầu, tỉa fade hoặc tỉa râu. Thời lượng 1.60 giây.</li>
 <li><code>maquillaje_brocha</code>: Trang điểm. Ba đường cọ nhẹ nhàng và tiếng hộp phấn đóng lại: bạn trang điểm. Thời lượng 1.80 giây.</li>
 <li><code>citas_match</code>: Tương hợp trên ứng dụng hẹn hò. Một nhịp tim và ba nốt nhạc ngọt ngào: người bạn thích cũng thích bạn trên Brava Cita. Thời lượng 1.40 giây.</li>
+<li><code>zurcir_ropa</code>: Vá quần áo. Mũi kim xuyên qua vải, sợi chỉ kéo căng, ba mũi khâu và hai nhát kéo: bạn vá quần áo ở nhà hoặc được sửa ở tiệm may. Thời lượng 3.00 giây.</li>
 <li><code>red_publicar</code>: Đăng bài. Một tiếng thổi đi lên và một tiếng gõ: bạn đã đăng gì đó lên El Muelle. Thời lượng 0.80 giây.</li>
 <li><code>cambio_protagonista</code>: Đổi nhân vật chính. Một luồng gió vút qua và một tiếng đập trầm: bạn chuyển sang điều khiển một nhân vật chính khác của mình, hoặc gặp người đó. Thời lượng 1.50 giây.</li>
 </ul>

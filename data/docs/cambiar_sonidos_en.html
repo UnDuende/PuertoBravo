@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Where everything is</h2>
 <ul>
 <li><code>data\sonidos</code>: all the sound effects, spread over subfolders.</li>
-<li><code>data\sonidos\por_defecto</code>: the standard sounds, one file per sound. There are 910 files. If one is missing or you delete it, the game creates it again.</li>
+<li><code>data\sonidos\por_defecto</code>: the standard sounds, one file per sound. There are 914 files. If one is missing or you delete it, the game creates it again.</li>
 <li><code>data\radio</code>: the music of the radio stations, one file per station.</li>
 <li><code>data\radio\mi_musica</code>: your own station. Copy here the songs you want.</li>
 <li><code>data\musica</code>: the ambient music, with one folder per situation and several pieces in each.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Every recording comes at a different volume. So that this doesn't spoil the game's balance, when it loads a sound you have changed the game brings it to the same level the original had: it measures the loudest stretch of your file, compares it with the original sound's and raises or lowers it as needed, without letting it clip. That way some footsteps can't end up louder than a gunshot, or a beacon inaudible. You can turn this off in Options, Sound and music, Even out the volume of the changed sounds.</p>
 <p>If a particular sound still seems loud or soft to you, go to Options, Sound and music, Adjust the volume of each sound. They are all there, in the same groups as the list at the end of this document: Enter plays it and the left and right arrows lower or raise it, from 30 to 200 percent. Search for a sound finds it by a word of its name, without having to know which group it is in. The menu says how many sounds you have changed, in total and in each group, and lets you return a single one, a whole group or all of them to their standard volume. The setting is saved with your options and goes by the file name, so it isn't lost when you update the game.</p>
 <h3>Listening to any sound inside the game</h3>
-<p>In the main menu and the pause menu, Learn the sounds has the game's 910 sounds: first the group The most important, then Search for a sound and then all of them, in the same groups as the list at the end of this document and in the same order. Go into a group and press Enter on a sound: the game says what it is called and what it means, and plays it on its own, with the pack you have chosen. With Search for a sound you type a word, for example siren, and you get all the ones that have it in their name or in their explanation. It is useful to check how one of your recordings turned out without having to trigger the sound while playing.</p>
+<p>In the main menu and the pause menu, Learn the sounds has the game's 914 sounds: first the group The most important, then Search for a sound and then all of them, in the same groups as the list at the end of this document and in the same order. Go into a group and press Enter on a sound: the game says what it is called and what it means, and plays it on its own, with the pack you have chosen. With Search for a sound you type a word, for example siren, and you get all the ones that have it in their name or in their explanation. It is useful to check how one of your recordings turned out without having to trigger the sound while playing.</p>
 
 <h2>3. Sound packs</h2>
 <p>A pack is a folder with files named the same as the game's sounds. Packs go inside <code>data\sonidos</code>, each in its own subfolder, next to <code>por_defecto</code>, and you choose them inside the game in Options, Sound and music, Sound pack, with the left and right arrows. The change is heard at once and doesn't touch your files in <code>data\sonidos\por_defecto</code>: to go back, choose «default».</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>The volume of each sound in the pack is evened out to the original's, as explained above.</li>
 <li>The packs that come with the game bring exactly the same files as <code>por_defecto</code>, with the same names: not one more and not one less. Their recordings are public domain (CC0 licence) and come from kenney.nl, opengameart.org, freesound.org and bigsoundbank.com.</li>
 <li>The tones of the role-play channels (<code>chat_personaje</code>, <code>chat_fuera</code> and <code>chat_accion</code>) and the one for waiting for the server (<code>espera_servidor</code>) are the standard ones in every pack, on purpose: they are a code of tones and it helps if they always sound the same.</li>
-<li>The packs installed as standard are «Alternative», with 910 sounds, «Surround», with 910 sounds, «Realistic», with 910 sounds, «Retro», with 910 sounds. Each one brings all the game's sounds: they replace with public domain recordings everything that is not orientation, and keep the original for the orientation sounds: beacons, tones, traffic lights, radar, locators and the sounds of places. Each pack's <code>CREDITOS.txt</code> file says where each sound comes from and which ones are original.</li>
+<li>The packs installed as standard are «Alternative», with 914 sounds, «Surround», with 914 sounds, «Realistic», with 914 sounds, «Retro», with 914 sounds. Each one brings all the game's sounds: they replace with public domain recordings everything that is not orientation, and keep the original for the orientation sounds: beacons, tones, traffic lights, radar, locators and the sounds of places. Each pack's <code>CREDITOS.txt</code> file says where each sound comes from and which ones are original.</li>
 </ul>
 <h3>Normal and extended packs</h3>
 <p>When you choose a pack in Options, the game says what kind of pack it is. A normal pack brings game sounds with the same names. An extended pack also brings sounds the game only uses if the pack has them:</p>
@@ -165,7 +165,7 @@ li { margin-bottom: .3em; }
 <li>Museums and cemetery: 15 sounds.</li>
 <li>Trial and prison: 11 sounds.</li>
 <li>The mechanic&#x27;s repair shop: 32 sounds.</li>
-<li>Your look, the TV, the console and the phone: 23 sounds.</li>
+<li>Your look, the TV, the console and the phone: 27 sounds.</li>
 <li>Cheats: 9 sounds.</li>
 <li>Family and children: 26 sounds.</li>
 <li>Inner voices, stress, tastes and will: 16 sounds.</li>
@@ -1012,12 +1012,14 @@ li { margin-bottom: .3em; }
 <li><code>taller_listo</code>: Your car, ready. Jingling keys and a rising ding: another player has fixed your car. It lasts 1.60 seconds.</li>
 </ul>
 <h3>Your look, the TV, the console and the phone</h3>
-<p>23 sounds. The hair salon, grooming and the tattoo studio, the TV and the console at home, the social network and the dating app, the scales and switching protagonist. The tattoo needle repeats without a break: the end must join up with the beginning.</p>
+<p>27 sounds. The hair salon, grooming and the tattoo studio, the TV and the console at home, the social network and the dating app, the scales and switching protagonist. The tattoo needle repeats without a break: the end must join up with the beginning.</p>
 <ul>
 <li><code>bascula</code>: Bathroom scale. You step on the bathroom scale: a thud, the spring and two beeps. It lasts 1.30 seconds.</li>
 <li><code>maquinilla_pelo</code>: Clippers. The buzz of electric clippers: a buzz cut, a fade or the beard. It lasts 1.60 seconds.</li>
 <li><code>concurso_acierto</code>: Correct answer. Two rising notes: you got it right. It&#x27;s also a point in the console games. It lasts 0.48 seconds.</li>
+<li><code>zurcir_ropa</code>: Darning clothes. The needle going through the fabric, the thread running taut, three stitches and two snips of the scissors: you darn your clothes at home or have them mended at the tailor&#x27;s. It lasts 3.00 seconds.</li>
 <li><code>citas_match</code>: Dating match. A heartbeat and three sweet notes: someone you like likes you back on Brava Cita. It lasts 1.40 seconds.</li>
+<li><code>ropa_donar</code>: Donating clothes. A full cloth bag dropping softly into a metal container and the flap swinging back: you donate clothes you no longer use. It lasts 2.00 seconds.</li>
 <li><code>consola_choque</code>: Game miss. A falling eight-bit noise: you missed the note or crashed. It lasts 0.45 seconds.</li>
 <li><code>consola_nota</code>: Game note. In the console games: the note or what&#x27;s coming head-on. It sounds on one side or the other, and changes pitch. It lasts 0.14 seconds.</li>
 <li><code>consola_victoria</code>: Game over. A short eight-bit melody: a game on the console ends. It lasts 1.60 seconds.</li>
@@ -1033,7 +1035,9 @@ li { margin-bottom: .3em; }
 <li><code>red_notificacion</code>: Social network notification. A drop and two notes: something new on El Muelle or a message on the dating app. It lasts 0.70 seconds.</li>
 <li><code>citas_deslizar</code>: Swipe a profile. A finger brushing the glass: you move on to the next profile. It lasts 0.25 seconds.</li>
 <li><code>aguja_tatuaje</code>: Tattoo needle. The buzzing pulses of the tattoo machine, while the tattoo lasts. It lasts 1.00 seconds.</li>
+<li><code>peine_pelo</code>: The comb. The teeth of a comb or the bristles of a brush running through hair, four times, and the comb set down on the sink: you comb your hair, at home, at the hotel, at the gym or at the hair salon. It lasts 2.00 seconds.</li>
 <li><code>consola_encender</code>: The console starts up. A rising eight-bit chord: you turn on the console or buy a game. It lasts 1.30 seconds.</li>
+<li><code>secador_pelo</code>: The hair dryer. The hum of a handheld dryer and its stream of air; halfway through, a click and it blows harder: your hair is being dried at the hair salon. It lasts 4.00 seconds.</li>
 <li><code>tele_pelicula</code>: The movie starts. Deep strings that swell and a timpani hit: a movie or series starts on TV. It lasts 2.60 seconds.</li>
 <li><code>tele_encender</code>: The TV turns on. The button, a high whine and the hum of the TV: you turn on the TV at home. It lasts 1.10 seconds.</li>
 <li><code>concurso_fallo</code>: Wrong answer. A low buzzer: you got the question wrong. It lasts 0.55 seconds.</li>

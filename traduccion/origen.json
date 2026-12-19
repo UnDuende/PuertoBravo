@@ -341,6 +341,12 @@
 " El detalle está en la carpeta de registros, en el archivo actualizacion punto log: se llega desde Opciones, Registro para informar de fallos, Abrir la carpeta con todas las sesiones.": [
 "juego/menus_actualizar.py"
 ],
+" El motor falla: en un taller lo arreglan, al repararlo o al pasar la revisión.": [
+"juego/realismo.py"
+],
+" El motor hace un ruido raro: llévalo a un taller.": [
+"juego/realismo.py"
+],
 " El negocio queda limpio y regularizado.": [
 "juego/honrado.py"
 ],
@@ -827,9 +833,6 @@
 ],
 " No te cabe todo en la mochila: {resto} se quedan en el armario de la casa.": [
 "juego/laboratorio.py"
-],
-" No te llega: quedan {resto} euros a deber, y eso no gusta entre los vecinos.": [
-"juego/realismo.py"
 ],
 " No te queda ninguna misión pendiente.": [
 "juego/partida.py"
@@ -2965,6 +2968,9 @@
 ", pero espera en los semáforos.": [
 "juego/conduccion.py"
 ],
+", pero la tuya va {e}: aquí la puedes comprar nueva": [
+"juego/vestuario.py"
+],
 ", pero todavía no está a tu nombre": [
 "juego/misvehiculos.py"
 ],
@@ -4014,6 +4020,9 @@
 "juego/ferrocarril.py",
 "juego/reconexion.py",
 "juego/tiempo_real.py"
+],
+"1 misión hecha": [
+"juego/menus_partidas.py"
 ],
 "1 no cambia nada; 1,15 es un 15 por ciento más.": [
 "editor/esquema.py"
@@ -5477,7 +5486,7 @@
 "A {n} se le ha quedado mala cara: eso no era necesario.": [
 "juego/banda_viva.py"
 ],
-"A {n} se le ha quedado pequeña la ropa: toca comprarle ropa nueva, de su edad.": [
+"A {n} se le ha quedado pequeña la ropa: toca comprarle ropa nueva, de su edad, en una tienda de ropa, en Ropa para tus hijos. La pequeña se puede donar en el comedor social o en el contenedor de las tiendas de ropa.": [
 "juego/ropa_hijos.py",
 "data/datos/evolucion.json"
 ],
@@ -5819,6 +5828,9 @@
 "Abre un mod de la carpeta de mods.": [
 "editor/ventana.py"
 ],
+"Abre {donde} en el Explorador de Windows, para copiar ahí los archivos o sacarlos.": [
+"juego/menus_partidas.py"
+],
 "Abre {nombre}: casetas, tómbolas, churros y la noria iluminada.": [
 "juego/fiestas.py",
 "data/datos/mundo_cuenta.json"
@@ -6024,6 +6036,9 @@
 "Abrir la carpeta de mi música: {_canciones_txt}": [
 "juego/menus_ajustes.py",
 "juego/menus_opciones.py"
+],
+"Abrir la carpeta de partidas exportadas": [
+"juego/menus_partidas.py"
 ],
 "Abrir la carpeta del juego": [
 "juego/menus_actualizar.py"
@@ -6378,7 +6393,7 @@
 "Aceite y filtro": [
 "data/datos/talleres.json"
 ],
-"Aceite, frenos y ruedas. Si le toca y no la pasas, los frenos van perdiendo. Arregla también un pinchazo.": [
+"Aceite, frenos y ruedas. Si le toca y no la pasas, los frenos van perdiendo. Arregla también un pinchazo y el motor que hace ruidos raros o falla.": [
 "juego/menus_lugar.py"
 ],
 "Aceite, hace dos mil años.": [
@@ -7783,6 +7798,13 @@
 ],
 "Aguja de tatuar": [
 "juego/catalogo_sonidos.py"
+],
+"Aguja e hilo en casa: tapa lo más gastado y la gente deja de notarlo, pero no queda nueva. En la sastrería la dejan casi como nueva, pagando; en una tienda de ropa la compras otra vez.": [
+"juego/ropa_usada.py"
+],
+"Aguja, hilo y paciencia: zurces {prenda} donde más se notaba. No queda nueva, pero ya no da pena.": [
+"juego/vida_sigue.py",
+"data/datos/mente_vida.json"
 ],
 "Agáchate con la X.": [
 "juego/misiones.py"
@@ -9410,6 +9432,9 @@
 "Al grabar una cosa": [
 "editor/esquema_golpes_oficios.py"
 ],
+"Al guardar encima de otra partida, preguntar": [
+"juego/menus_partidas.py"
+],
 "Al guardar soñando": [
 "editor/esquema_suenos_noche.py"
 ],
@@ -9867,6 +9892,10 @@
 ],
 "Al quitarla, el péndulo arrancó con un suspiro y el reloj, después de cuarenta años, dio las siete en punto. Abajo, en la plaza, la gente se quedó quieta mirando hacia arriba, como si hubiera nevado.": [
 "data/datos/estadio_universidad.json"
+],
+"Al quitarte el casco, el pelo se te queda aplastado y revuelto. Con un peine en casa, o en una peluquería, se arregla.": [
+"juego/vida_protagonista.py",
+"data/datos/vida_protagonista.json"
 ],
 "Al quitarte la placa, cuándo puedes volver": [
 "editor/esquema.py"
@@ -14317,12 +14346,25 @@
 "Arreglan volquetes, quads y lo que suba hasta aquí.": [
 "data/mods/penas_altas.json"
 ],
+"Arreglar la avería del local: {euros}": [
+"juego/clientela.py"
+],
+"Arreglar la ropa gastada": [
+"juego/ropa_usada.py"
+],
 "Arreglar lo de la policía: {precio} euros": [
 "juego/sistemas.py"
+],
+"Arreglar o deshacerte de tu ropa": [
+"juego/ropa_usada.py",
+"juego/ropa_usada.py"
 ],
 "Arreglar tu vehículo en un taller": [
 "juego/agenda.py",
 "data/datos/agenda_ayudas.json"
+],
+"Arreglar {a}: gratis, con tu seguro de hogar": [
+"juego/desgaste.py"
 ],
 "Arreglar {a}: {e}": [
 "juego/menus_constructor.py"
@@ -14357,6 +14399,12 @@
 ],
 "Arreglo coches. Lo de las conversaciones lo llevo peor. Pregúntame algo.": [
 "data/datos/vida_protagonista.json"
+],
+"Arreglos de costura": [
+"juego/ropa_usada.py"
+],
+"Arreglos de costura en {n}": [
+"juego/ropa_usada.py"
 ],
 "Arreglos, de media: {e}.": [
 "juego/mercado_precios.py"
@@ -18443,6 +18491,9 @@
 "editor/formulario.py",
 "editor/formulario.py"
 ],
+"Borrar esta partida": [
+"juego/menus_partidas.py"
+],
 "Borrar este marcador": [
 "juego/marcadores.py"
 ],
@@ -18454,6 +18505,9 @@
 ],
 "Borrar mi historial en este servidor": [
 "juego/menus_clasificaciones.py"
+],
+"Borrar solo esta copia anterior": [
+"juego/menus_partidas.py"
 ],
 "Borrar t&odas...": [
 "panel_servidor/ventana.py"
@@ -18468,6 +18522,7 @@
 "data/datos/trucos.json"
 ],
 "Borrar una partida guardada": [
+"juego/menus_partidas.py",
 "juego/menus_partidas.py"
 ],
 "Borrar una partida guardada. Elige cuál": [
@@ -20119,7 +20174,7 @@
 "juego/menus_constructor.py"
 ],
 "Cada partida en su ranura, con su guardado automático y el rápido": [
-"juego/menus_opciones.py"
+"juego/menus_partidas.py"
 ],
 "Cada partido al que vas suma uno; esto, por prenda. Se nota la temporada siguiente.": [
 "editor/esquema_estadio_universidad.py"
@@ -20175,6 +20230,9 @@
 ],
 "Cada pocos segundos, para guiarte de oído: un silbato, el casco que cruje, un fuego.": [
 "editor/esquema_sucesos_entorno.py"
+],
+"Cada prenda con lo gastada que está. La gastada se zurce aquí, se arregla en la sastrería o se compra otra vez en una tienda de ropa": [
+"juego/ropa_usada.py"
 ],
 "Cada primavera contamos los pájaros de La Espesura. Yo me quedo aquí con el libro; tú ve a los tres sitios y escucha.": [
 "data/mods/tierra_mansa.json"
@@ -21384,6 +21442,9 @@
 "Cambia el que hubiera.": [
 "editor/esquema_suenos_noche.py"
 ],
+"Cambia el silenciador gastado por uno nuevo, que vuelve a aguantar todos sus disparos.": [
+"juego/menus_lugar.py"
+],
 "Cambia el sonido del motor: un rugido grave y rasposo que se suma al de siempre, y petardazos al levantar el pie. La contra: la policía te oye de más lejos.": [
 "data/datos/vida.json"
 ],
@@ -22498,9 +22559,6 @@
 "Carga información desde un archivo.": [
 "editor/accesibilidad/ayuda.py"
 ],
-"Carga la partida guardada en esta ranura y sigues desde ahí. Si estabas jugando, lo que no hayas guardado se pierde.": [
-"juego/menus_partidas.py"
-],
 "Carga la partida guardada más reciente.": [
 "juego/menus_juego.py"
 ],
@@ -22555,6 +22613,9 @@
 ],
 "Cargar diez kilovatios hora: {euros}": [
 "juego/menus_lugar.py"
+],
+"Cargar esta partida": [
+"juego/menus_partidas.py"
 ],
 "Cargar partida": [
 "juego/menus_juego.py",
@@ -22904,6 +22965,7 @@
 ],
 "Carpeta abierta en el Explorador de Windows.": [
 "juego/asistente.py",
+"juego/menus_partidas.py",
 "juego/menus_registro.py"
 ],
 "Carpeta de datos": [
@@ -24385,6 +24447,10 @@
 "juego/compra.py",
 "data/datos/vida.json",
 "data/datos/vida.json"
+],
+"Cepillo, un poco de agua y listo: ya no parece que te acabes de levantar.": [
+"juego/vida_protagonista.py",
+"data/datos/vida_protagonista.json"
 ],
 "Cera tibia y un tirón seco por zona. Escuece un momento, pero dura semanas.": [
 "data/datos/vida_protagonista.json"
@@ -28084,6 +28150,9 @@
 "Comprar una mochila grande: {entero} euros": [
 "juego/mochila.py"
 ],
+"Comprar una nueva: {e}": [
+"juego/ropa_usada.py"
+],
 "Comprar una parcela forestal: {euros}": [
 "juego/bosque.py"
 ],
@@ -30031,6 +30100,9 @@
 "Con la opción del karaoke, aquí se canta.": [
 "editor/esquema_ocio_mesa.py"
 ],
+"Con la opción del pelo revuelto en realista.": [
+"editor/esquema_vida_protagonista.py"
+],
 "Con la opción en a menudo.": [
 "editor/esquema_epocas.py"
 ],
@@ -31481,6 +31553,9 @@
 "Con suave, multiplica lo que sube": [
 "editor/esquema_crimen_memoria.py"
 ],
+"Con suave, que es lo de serie, al levantarte después de dormir llevas el pelo revuelto; con realista, también después de un rato andando bajo la lluvia, al quitarte el casco de la moto o al nadar en el mar. Se nota en cómo vas, alguien te lo dice por la calle y en una entrevista resta un poco. Peinarte es gratis y un momento: en el baño de casa, al vestirte en casa, en el hotel y en los vestuarios del gimnasio. En las peluquerías y barberías, Lavar y peinar aguanta una noche, y Un repaso a tu corte de siempre deja como recién cortado el pelo que ha crecido. Igual para protagonistas hombres y mujeres. Con no, el pelo no se revuelve. En un servidor en línea se hace igual, con tu aspecto.": [
+"juego/peinado.py"
+],
 "Con suerte, lo escondido no se ve entre la carga. Si lo encuentran, te lo requisan y te multan.": [
 "juego/menus_contrabando.py"
 ],
@@ -31689,7 +31764,7 @@
 "editor/esquema_contenido.py"
 ],
 "Con sí, que es como viene, cada partida es la de su ranura: el guardado automático, el rápido y el de un cierre inesperado van a la ranura de la partida que juegas, y nunca pisan la de otro personaje. Una partida nueva toma la primera ranura libre al guardarse. Antes de escribir encima, lo que había queda como copia anterior, y en Cargar partida puedes volver a ella. Con no, como antes de la versión 1.7.4: el guardado automático y el rápido van a dos archivos que comparten todas las partidas.": [
-"juego/menus_opciones.py"
+"juego/menus_partidas.py"
 ],
 "Con sí, que es como viene, cuando cambias a otra ventana el juego deja de hablar, para no interrumpir a tu lector de pantalla en lo que estés haciendo. Lo que pase mientras tanto va al historial: al volver, lo repasas con Re Pág. Los sonidos siguen. Con no, habla aunque estés en otra ventana, como antes.": [
 "juego/menus_opciones.py"
@@ -32198,7 +32273,7 @@
 "Con sí, que es lo de serie, en las tiendas de ropa puedes comprar ropa y calzado de su edad para tus hijos, del bebé al adolescente, cada cosa con su estilo, y en casa vestirles con lo suyo. Estrenar les hace ilusión, ir conjuntados un poco más, y al cambiar de etapa la ropa se les queda pequeña. Con no, no aparece.": [
 "juego/ropa_hijos.py"
 ],
-"Con sí, que es lo de serie, en las tiendas de ropa te cortan el pelo y te arreglan la barba, en los bazares de la playa y oriental te tatúas (por zonas, con su dolor, y para siempre salvo con el láser de la Clínica La Colina), y el pelo y la barba crecen con los días. La estética es para todos: depilación, uñas y maquillaje en el salón de belleza de Las Torres, en la peluquería de Modas Carmela y en la clínica, o gratis en casa; el vello vuelve con los días como la barba crece (en las protagonistas, como la barba en los protagonistas), las uñas se estropean y el maquillaje dura el día. La gente lo nota: los peatones, tu pareja, tu banda y quien te entrevista para un contrato fijo lo comentan; según el estilo, impones más en la calle o das mejor o peor impresión en la entrevista. En el baño de casa te afeitas, te depilas, te arreglas las uñas, te maquillas y te miras al espejo. Con no, nada de esto. En un servidor en línea se hace igual, y los demás oyen tu aspecto con Mayúsculas J.": [
+"Con sí, que es lo de serie, en las tiendas de ropa te cortan el pelo y te arreglan la barba, en los bazares de la playa y oriental te tatúas (por zonas, con su dolor, y para siempre salvo con el láser de la Clínica La Colina), y el pelo y la barba crecen con los días. La estética es para todos: depilación, uñas y maquillaje en el salón de belleza de Las Torres, en la peluquería de Modas Carmela y en la clínica, o gratis en casa; el vello vuelve con los días como la barba crece (en las protagonistas, como la barba en los protagonistas), las uñas se estropean y el maquillaje dura el día. La gente lo nota: los peatones, tu pareja, tu banda y quien te entrevista para un contrato fijo lo comentan; según el estilo, impones más en la calle o das mejor o peor impresión en la entrevista. En el baño de casa te afeitas, te peinas, te depilas, te arreglas las uñas, te maquillas y te miras al espejo. Con no, nada de esto. En un servidor en línea se hace igual, y los demás oyen tu aspecto con Mayúsculas J.": [
 "juego/menus_opciones.py"
 ],
 "Con sí, que es lo de serie, en lo alto de La Colina de Puerto Bravo abre el parque de rampas: un recinto sin tráfico ni policía, con solo rampas para saltar con lo que lleves, tandas pagadas por cada salto limpio y tu récord. Con no, está cerrado. En un servidor en línea no abre.": [
@@ -32281,6 +32356,9 @@
 ],
 "Con sí, que es lo de serie, la mercancía escondida y los cargamentos por avión son también dinero de una banda: si te la requisan, la abandonas o se derrama, la banda se fía menos de ti y te reclama una parte. Hasta que no la pagas, no te da más. Con no, solo pierdes tú.": [
 "juego/contrabando_pesado.py"
+],
+"Con sí, que es lo de serie, la ropa que se gasta se zurce en casa, gratis y en una hora (tapa lo más gastado, pero no queda nueva), o se arregla pagando en las tiendas de ropa con arreglos de costura, como la sastrería, donde queda casi como nueva. Con no, solo se renueva: en la tienda de ropa, lo tuyo que está gastado se compra otra vez, nuevo. Siempre puedes tirar lo que ya no quieres, desde Tu ropa en casa, o donarlo en el comedor social, en el banco de alimentos o en el contenedor de ropa usada de las tiendas de ropa. En un servidor en línea la ropa no se gasta.": [
+"juego/ropa_usada.py"
 ],
 "Con sí, que es lo de serie, las aficiones que lo necesitan piden su material: tocar la guitarra, una guitarra; la fotografía, una cámara; pintar, pinturas, y la jardinería, semillas, que se gastan en cada rato. Se compran en las tiendas, y si te falta algo, el juego te dice qué es y dónde se vende. La cocina y la escritura no piden nada. Con no, como antes: se practica todo sin tener nada.": [
 "juego/vida_mas.py"
@@ -32391,7 +32469,7 @@
 "juego/menus_registro.py"
 ],
 "Con sí, que es lo de serie, si el juego se cierra por un fallo o para actualizarse mientras juegas, lo que llevabas sin guardar se guarda aparte, como Recuperado tras un cierre, y tu ranura queda como estaba. Al volver al menú principal el juego te pregunta si lo recuperas, que lo pone en su ranura con lo que había como copia anterior, si lo dejas para más tarde, que también está en Cargar partida, o si lo descartas, por ejemplo si estabas probando trucos que no querías guardar. Con no, como antes: va directo a la ranura de la partida, con su copia anterior.": [
-"juego/menus_opciones.py"
+"juego/menus_partidas.py"
 ],
 "Con sí, que es lo de serie, si eres agente con rango suficiente, o vives honradamente y te llevas bien con la policía, en la comisaría puedes pasar a la reserva como agente especial. De vez en cuando te llega al móvil un encargo especial: seguir a alguien, vigilar un sitio, detener a un fugitivo o proteger a un testigo. Arriba del móvil lo aceptas o lo rechazas; caduca a las pocas horas. Cada encargo cumplido se paga y te acerca a la placa siguiente, que paga más. Con no, no hay reserva. En un servidor en línea no hay.": [
 "juego/menus_opciones.py"
@@ -34727,8 +34805,14 @@
 "Copia un archivo de sonido tuyo a la carpeta de sonidos de los mods, para elegirlo en las armas, los vehículos o los lugares.": [
 "editor/ventana.py"
 ],
+"Copiada en la ranura {r}. Es otra partida: lo que guardes en una no toca la otra.": [
+"juego/menus_partidas.py"
+],
 "Copiada la dirección %s. Vale para quien juegue en tu misma casa; para quien juegue desde fuera, mira la guía con F1.": [
 "panel_servidor/ventana.py"
+],
+"Copiar a una ranura libre": [
+"juego/menus_partidas.py"
 ],
 "Copiar del juego original": [
 "editor/ventana.py",
@@ -35136,6 +35220,9 @@
 "Cosechas tu {cultivo}: {kg} kilos, guardados en el almacén de la cooperativa.": [
 "juego/trabajos_mundo.py",
 "data/datos/trabajos_mundo.json"
+],
+"Cosen, cambian lo roto y repasan las costuras: queda casi como nueva. Tarda una hora.": [
+"juego/ropa_usada.py"
 ],
 "Costa Dorada": [
 "data/mods/costa_dorada.json",
@@ -35800,6 +35887,9 @@
 "Cuando se escapa": [
 "editor/esquema_vida_protagonista.py"
 ],
+"Cuando se gaste, aquí te la arreglan.": [
+"juego/ropa_usada.py"
+],
 "Cuando se hace el silencio, Íñigo firma con la mano temblando y Salcedo sonríe. Por la ventana se ve el embalse, quieto, verde, esperando.": [
 "data/mods/rocaviva.json"
 ],
@@ -36462,6 +36552,9 @@
 "Cuesta {euros} y los tuyos lo notan": [
 "juego/estilos_menus.py"
 ],
+"Cuesta {e} cada semana.": [
+"juego/menus_mente_vida.py"
+],
 "Cueva del Tuerto": [
 "data/datos/mapas/isla_tortuga.json",
 "data/datos/mapas/isla_tortuga.json"
@@ -37007,6 +37100,9 @@
 ],
 "Cuántas preguntas tiene la prueba teórica": [
 "editor/esquema_policia_equipo.py"
+],
+"Cuántas ranuras hay en Guardar partida y en Cargar partida, una por partida. De serie, 10. Con más, caben más personajes o más copias para probar cosas. Si bajas el número y alguna ranura de más arriba tiene una partida, esa ranura sigue saliendo hasta que la borres: nunca se pierde nada. La copia anterior de cada ranura y lo recuperado tras un cierre no ocupan ranura.": [
+"juego/menus_partidas.py"
 ],
 "Cuántas unidades": [
 "juego/menus_constructor.py"
@@ -38676,6 +38772,9 @@
 "Cómo suena desbrozar": [
 "editor/esquema_bosque.py"
 ],
+"Cómo suena donar ropa": [
+"editor/esquema_mente_vida.py"
+],
 "Cómo suena echar abono": [
 "editor/esquema_cultivos.py"
 ],
@@ -38695,6 +38794,9 @@
 "editor/esquema_acustica.py",
 "editor/esquema_acustica.py"
 ],
+"Cómo suena el secador de la peluquería": [
+"editor/esquema_vida_protagonista.py"
+],
 "Cómo suena el sitio desde entonces": [
 "editor/esquema_golpes_oficios.py"
 ],
@@ -38703,6 +38805,9 @@
 ],
 "Cómo suena la serrería": [
 "editor/esquema_bosque.py"
+],
+"Cómo suena peinarte": [
+"editor/esquema_vida_protagonista.py"
 ],
 "Cómo suena podar los frutales": [
 "editor/esquema_cultivos.py"
@@ -38728,8 +38833,14 @@
 "Cómo suena y cómo va: la fase, lo que falta y quién trabaja.": [
 "juego/menus_constructor.py"
 ],
+"Cómo suena zurcir la ropa en casa": [
+"editor/esquema_mente_vida.py"
+],
 "Cómo suena, explicado": [
 "editor/esquema_vehiculos.py"
+],
+"Cómo suenan los arreglos de costura": [
+"editor/esquema_mente_vida.py"
 ],
 "Cómo te cuenta que le gustaría probarla": [
 "editor/esquema_noches.py"
@@ -40012,6 +40123,9 @@
 ],
 "De 0 a 100. Con cero, solo al agotarte.": [
 "editor/esquema_aliento_motos.py"
+],
+"De 0 a 100. Por debajo, te la pones gratis.": [
+"editor/esquema_mente_vida.py"
 ],
 "De 0 a 100. Se mira de mayor a menor: el primero cuyo desde no pasa de la chispa.": [
 "editor/esquema_relaciones.py"
@@ -41870,6 +41984,9 @@
 "Deja de salir en Vida social. No se pierde lo que habéis vivido: al final de la lista, en Personas que has quitado, la puedes recuperar.": [
 "juego/menus_adultos.py"
 ],
+"Deja de ser tuya. Si te sirve a otra persona, mejor dónala en el comedor social, en el banco de alimentos o en el contenedor de ropa usada de una tienda de ropa. Lo que llevas puesto no se tira: antes te cambias.": [
+"juego/ropa_usada.py"
+],
 "Deja de ser tuyo. No se deshace.": [
 "juego/negocios_vivos.py"
 ],
@@ -42122,6 +42239,9 @@
 "Dejar las ayudas como están": [
 "juego/asistente.py"
 ],
+"Dejar lo de {n}": [
+"juego/menus_mente_vida.py"
+],
 "Dejar los sobres": [
 "juego/menus_alcaldia.py"
 ],
@@ -42184,6 +42304,12 @@
 ],
 "Dejar un donativo. Llevas {dinero} euros": [
 "juego/menus_iglesia.py"
+],
+"Dejar un hábito": [
+"juego/menus_mente_vida.py"
+],
+"Dejar un hábito: tienes {n}": [
+"juego/menus_mente_vida.py"
 ],
 "Dejar una herramienta en el banco": [
 "juego/catalogo_sonidos.py"
@@ -42306,6 +42432,9 @@
 ],
 "Dejarlo por ahora": [
 "juego/misiones.py"
+],
+"Dejarlo te sube el estrés unos días; para que vuelva, tendrías que elegirlo otra vez varias veces": [
+"juego/menus_mente_vida.py"
 ],
 "Dejarlos en el cobertizo hasta mañana": [
 "data/datos/evolucion.json"
@@ -43651,6 +43780,9 @@
 "Desde 0, agente en prácticas.": [
 "editor/esquema_foro_banda.py"
 ],
+"Desde Cargar partida o Guardar partida, Intro en una partida y Exportar a un archivo la escribe en un archivo .pbpartida, con sus opciones propias y sus mods, para guardarla en otro sitio o pasársela a alguien. Con en Documentos, que es lo de serie, va a la carpeta Documentos de Windows, en Puerto Bravo, Partidas exportadas, fácil de encontrar y que no se borra al quitar el juego. Con en la carpeta del juego, va dentro de data, en partidas_exportadas, para llevarlo todo junto en una memoria. Para importar, Cargar partida, Importar una partida, busca en las dos carpetas. Las partidas de un servidor en línea las guarda el servidor y no se exportan.": [
+"juego/menus_partidas.py"
+],
 "Desde Puerto Bravo, que está en cero. Negativo, hacia el oeste.": [
 "editor/esquema_vuelo.py"
 ],
@@ -44064,8 +44196,26 @@
 "Desgaste desde el que la ropa está gastada": [
 "editor/esquema_mente_vida.py"
 ],
+"Desgaste desde el que la tienda te ofrece comprar nueva una prenda tuya": [
+"editor/esquema_mente_vida.py"
+],
+"Desgaste desde el que se puede zurcir en casa": [
+"editor/esquema_mente_vida.py"
+],
 "Desgaste más alto": [
 "editor/esquema_evolucion.py"
+],
+"Desgaste por debajo del que no baja un arreglo de costura": [
+"editor/esquema_mente_vida.py"
+],
+"Desgaste por debajo del que no baja un zurcido en casa": [
+"editor/esquema_mente_vida.py"
+],
+"Desgaste que quita un arreglo de costura en la tienda": [
+"editor/esquema_mente_vida.py"
+],
+"Desgaste que quita un zurcido en casa": [
+"editor/esquema_mente_vida.py"
 ],
 "Desguace": [
 "juego/negocios_mas.py",
@@ -46084,6 +46234,9 @@
 "Documentación": [
 "juego/componentes.py"
 ],
+"Documentos, en Puerto Bravo, Partidas exportadas": [
+"juego/partidas_exportar.py"
+],
 "Dolores Prieto": [
 "data/datos/vida_civica.json"
 ],
@@ -46178,6 +46331,13 @@
 ],
 "Donar o vender lo que has encontrado: ": [
 "juego/menus_museo.py"
+],
+"Donar ropa": [
+"juego/catalogo_sonidos.py"
+],
+"Donar ropa que ya no usas": [
+"juego/ropa_usada.py",
+"juego/ropa_usada.py"
 ],
 "Donar sangre": [
 "juego/mundo_vida.py"
@@ -48708,6 +48868,9 @@
 "editor/esquema_ambito.py",
 "editor/esquema_trucos.py"
 ],
+"Dónde van las partidas exportadas": [
+"juego/menus_partidas.py"
+],
 "Dónde vives": [
 "data/datos/golpes_oficios.json"
 ],
@@ -49954,6 +50117,10 @@
 "El agua del barrio se abre y se cierra desde una sala de la desaladora.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"El agua del mar te deja el pelo revuelto y tieso de sal. Una ducha y el peine en casa, o una peluquería, y como nuevo.": [
+"juego/vida_protagonista.py",
+"data/datos/vida_protagonista.json"
+],
 "El agua dulce activa los restos de la medusa. Le duele más, aunque al final se calma.": [
 "data/datos/evolucion.json"
 ],
@@ -50242,6 +50409,9 @@
 "El archivo con tus claves de IA está dañado o es de otro usuario u otro ordenador, y no se puede leer. Vuelve a escribir la clave.": [
 "juego/ia.py"
 ],
+"El archivo dañado se guarda aparte, por si se puede rescatar.": [
+"juego/menus_partidas.py"
+],
 "El archivo de pruebas/ que lo comprueba. Hace falta en todo lo que se juega en línea.": [
 "editor/esquema_contenido.py"
 ],
@@ -50254,11 +50424,34 @@
 "El archivo descargado no coincide con el que se publicó. No se instala.": [
 "juego/actualizador.py"
 ],
+"El archivo es demasiado grande o está dañado.": [
+"juego/cifrado.py"
+],
+"El archivo es demasiado grande para ser una partida.": [
+"juego/partidas_exportar.py",
+"juego/partidas_exportar.py"
+],
 "El archivo está dañado o ha sido modificado.": [
 "juego/cifrado.py"
 ],
+"El archivo está dañado o no es una partida exportada del juego.": [
+"juego/partidas_exportar.py",
+"juego/partidas_exportar.py"
+],
+"El archivo está dañado: lo que lleva dentro no cuadra con su suma de comprobación.": [
+"juego/partidas_exportar.py"
+],
 "El archivo no contiene un mod: debe ser un objeto JSON.": [
 "editor/modelo.py"
+],
+"El archivo no es una partida exportada del juego.": [
+"juego/partidas_exportar.py"
+],
+"El archivo no está protegido: el juego solo importa partidas exportadas por el propio juego.": [
+"juego/partidas_exportar.py"
+],
+"El archivo no lleva una partida del juego.": [
+"juego/partidas_exportar.py"
 ],
 "El archivo no tiene el formato protegido del juego.": [
 "juego/cifrado.py"
@@ -51200,6 +51393,9 @@
 "El casco se lleva el golpe en la cabeza.": [
 "juego/motos.py",
 "data/datos/aliento_motos.json"
+],
+"El casco te aplasta el pelo": [
+"editor/esquema_vida_protagonista.py"
 ],
 "El casino de los emigrantes: dominó, gaitas los domingos, una biblioteca de periódicos atrasados de España y una mesa del fondo donde se presta dinero a quien no tiene.": [
 "data/mods/new_calder.json"
@@ -54116,6 +54312,9 @@
 "juego/campo_crimen.py",
 "data/datos/evolucion.json"
 ],
+"El inspector te la deja puesta.": [
+"juego/clientela.py"
+],
 "El instalador no dejó apuntado el motivo.": [
 "juego/actualizador.py"
 ],
@@ -54681,6 +54880,9 @@
 "juego/clima.py",
 "data/datos/mundo_cuenta.json"
 ],
+"El mar te revuelve el pelo": [
+"editor/esquema_vida_protagonista.py"
+],
 "El margen de la puntería para acertar en ella. Más pequeño, más difícil.": [
 "editor/esquema_ocio.py"
 ],
@@ -54969,11 +55171,11 @@
 "El motor de una moto.": [
 "juego/catalogo_sonidos.py"
 ],
-"El motor de {coche} falla: no pasa de tres cuartos de su velocidad hasta que lo arreglen en un taller.": [
+"El motor de {coche} falla: no pasa de tres cuartos de su velocidad hasta que lo arreglen en un taller, al repararlo o al pasar la revisión.": [
 "juego/desgaste.py",
 "data/datos/evolucion.json"
 ],
-"El motor de {coche} hace un ruido raro. Llévalo al taller antes de que vaya a más.": [
+"El motor de {coche} hace un ruido raro. Llévalo al taller antes de que vaya a más: se arregla al repararlo o al pasar la revisión.": [
 "juego/desgaste.py",
 "data/datos/evolucion.json"
 ],
@@ -55738,8 +55940,14 @@
 "El pedido tarda, como poco, estos minutos del juego": [
 "editor/esquema.py"
 ],
+"El peine": [
+"juego/catalogo_sonidos.py"
+],
 "El pelo de un bebé": [
 "editor/esquema_aspecto_gente.py"
+],
+"El pelo revuelto: peinarte": [
+"juego/peinado.py"
 ],
 "El pelo y la barba crecen con los días. Los tatuajes se quedan, salvo con láser.": [
 "juego/menus_vida_prot.py"
@@ -56964,6 +57172,12 @@
 "juego/agente.py",
 "data/datos/vida.json"
 ],
+"El secador de pelo": [
+"juego/catalogo_sonidos.py"
+],
+"El secador zumba mientras te pasan el cepillo, mechón a mechón.": [
+"juego/peinado.py"
+],
 "El seco": [
 "editor/esquema.py"
 ],
@@ -57237,10 +57451,10 @@
 "El silbido largo de la bola del péndulo al pasar y un bolo de madera que cae.": [
 "juego/catalogo_sonidos.py"
 ],
-"El silenciador de {arma} está muy gastado: cada vez suena más.": [
+"El silenciador de {arma} está muy gastado: cada vez suena más. En una armería te ponen uno nuevo.": [
 "juego/heridas.py"
 ],
-"El silenciador de {arma} se rompe. Ahora se te oye.": [
+"El silenciador de {arma} se rompe. Ahora se te oye. En una armería te montan otro.": [
 "juego/heridas.py"
 ],
 "El silenciador se gasta": [
@@ -58446,6 +58660,9 @@
 "El zumbido de un motor que gira, se para y vuelve: en un reconocimiento, una cámara que deja un punto muerto. Suena en bucle desde donde está.": [
 "juego/catalogo_sonidos.py"
 ],
+"El zumbido de un secador de mano y su chorro de aire; a mitad, un clic y sopla más fuerte: te secan el pelo en la peluquería.": [
+"juego/catalogo_sonidos.py"
+],
 "El zumbido de una maquinilla eléctrica: un rapado, un degradado o la barba.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -58874,16 +59091,10 @@
 "Elige una categoría. Dentro, F1 explica cada truco; los interruptores se ponen y se quitan con Intro o con las flechas izquierda y derecha": [
 "juego/menus_trucos.py"
 ],
-"Elige una de las diez ranuras para guardar la partida tal como está.": [
-"juego/menus_lugar.py"
-],
-"Elige una de las diez ranuras para guardar la partida tal como está. Durante una misión no se puede.": [
+"Elige una de tus partidas guardadas y sigues desde ahí. Lo que no hayas guardado de esta partida se pierde. También se le pone una nota, se copia, se exporta, se borra o se importa una de un archivo.": [
 "juego/menus_juego.py"
 ],
-"Elige una de tus partidas guardadas y sigues desde ahí. Lo que no hayas guardado de esta partida se pierde.": [
-"juego/menus_juego.py"
-],
-"Elige una de tus partidas guardadas: cada ranura es una partida, y debajo están las copias anteriores de cada una.": [
+"Elige una de tus partidas guardadas: cada ranura es una partida, y debajo están las copias anteriores de cada una. Intro en una partida la carga o le pone una nota, la copia, la exporta o la borra; al final, importar una partida de un archivo.": [
 "juego/menus_juego.py"
 ],
 "Elige una frase para tu nota": [
@@ -58894,6 +59105,12 @@
 ],
 "Elige una pieza para «{titulo}»: quedan {n}": [
 "juego/menus_museo.py"
+],
+"Elige una ranura para guardar la partida tal como está. Si todas están ocupadas, eliges cuál sustituir o borras alguna.": [
+"juego/menus_lugar.py"
+],
+"Elige una ranura para guardar la partida tal como está. Si todas están ocupadas, eliges cuál sustituir o borras alguna. Durante una misión no se puede.": [
+"juego/menus_juego.py"
 ],
 "Elige una receta. Gasta sus ingredientes, de lo guardado aquí o de lo que traes, y tarda su tiempo del juego. Salen varias raciones: te comes una y las demás van a la nevera. Lo cocinado alimenta mucho más que lo envasado, y con la práctica sale mejor.": [
 "juego/menus_cocina.py"
@@ -59078,6 +59295,12 @@
 "juego/casa_encargo.py"
 ],
 "Eliges una partida y, tras confirmarlo, se borra para siempre con su copia anterior. Pide confirmación.": [
+"juego/menus_partidas.py"
+],
+"Eliges una partida y, tras confirmarlo, se borra para siempre con su copia anterior. Sirve para hacer sitio.": [
+"juego/menus_partidas.py"
+],
+"Eliges una ranura ocupada; lo que tenía queda como copia anterior. Pide confirmación.": [
 "juego/menus_partidas.py"
 ],
 "Eliges una ranura y la partida que juegas toma las opciones de juego que se guardaron con aquella. Sirve, por ejemplo, para empezar una partida nueva como otra que ya tienes.": [
@@ -60788,6 +61011,9 @@
 "En el laboratorio, cada reactivo suena distinto: escucha el orden en que se echan y repítelo con las flechas.": [
 "data/datos/golpes_oficios.json"
 ],
+"En el lavacabezas de {n}": [
+"juego/peinado.py"
+],
 "En el lío te llevas un empujón contra el asiento y un golpe en la cara.": [
 "juego/grada.py",
 "data/datos/estadio_universidad.json"
@@ -61109,7 +61335,8 @@
 ],
 "En el sillón de {n}": [
 "juego/menus_vida_prot.py",
-"juego/menus_vida_prot.py"
+"juego/menus_vida_prot.py",
+"juego/peinado.py"
 ],
 "En el silo solo caben {kg} kilos más: los guardas, de {cultivo} {calidad}, y dejas {resto} kilos en el almacén de la parcela.": [
 "juego/agronomia.py",
@@ -67254,6 +67481,9 @@
 "Esa partida no se puede leer con esta versión del juego.": [
 "juego/menus_partidas.py"
 ],
+"Esa partida no se puede leer, así que no se puede exportar.": [
+"juego/menus_partidas.py"
+],
 "Esa persona": [
 "juego/charla.py",
 "juego/charla.py"
@@ -67652,6 +67882,9 @@
 "Escribe la cantidad.": [
 "juego/menus_mercado.py",
 "juego/menus_mercado.py"
+],
+"Escribe la partida, con sus opciones propias y sus mods, en un archivo de {donde}, para guardarla en otro sitio o compartirla. La ranura no se toca. Las partidas de un servidor en línea no están aquí: tu personaje lo guarda el servidor, así que ni va a una ranura ni se exporta.": [
+"juego/menus_partidas.py"
 ],
 "Escribe mercado, el producto y su precio en tanto por ciento: mercado coches_robados 90.": [
 "servidor/social.py"
@@ -69222,12 +69455,19 @@
 "Esta partida es de una versión más nueva del juego, formato {v}. Actualiza el juego para cargarla.": [
 "juego/partida.py"
 ],
+"Esta partida está dañada y no se puede leer. Puedes borrarla o, desde Guardar partida, guardar encima; el archivo dañado se guarda aparte.": [
+"juego/menus_partidas.py"
+],
 "Esta partida no tenía sus propias opciones de juego: empieza con las generales y desde ahora guarda las suyas.": [
 "juego/opciones_propias.py"
 ],
 "Esta partida queda marcada con trucos: desde ahora no gana logros.": [
 "juego/trucos.py",
 "data/datos/trucos.json"
+],
+"Esta partida se exportó con una versión más nueva del juego, la {v}. Actualiza el juego para importarla.": [
+"juego/partidas_exportar.py",
+"juego/partidas_exportar.py"
 ],
 "Esta partida se guarda desde ahora en la ranura {r}.": [
 "juego/menus_partidas.py"
@@ -70202,6 +70442,13 @@
 "data/datos/noches.json",
 "data/datos/noches.json"
 ],
+"Estrenas la prenda: la gastada se queda en el contenedor de ropa usada de la tienda.": [
+"juego/ropa_usada.py"
+],
+"Estrenas {prenda}. La gastada se queda en el contenedor de ropa usada de la tienda.": [
+"juego/vida_sigue.py",
+"data/datos/mente_vida.json"
+],
 "Estrenáis lo que compraste, entre risas.": [
 "data/datos/noches.json"
 ],
@@ -70236,6 +70483,9 @@
 "editor/esquema_mente_vida.py"
 ],
 "Estrés que quita una sesión de terapia": [
+"editor/esquema_mente_vida.py"
+],
+"Estrés que sube al dejar un hábito": [
 "editor/esquema_mente_vida.py"
 ],
 "Estrés que suma o resta": [
@@ -70425,6 +70675,9 @@
 ],
 "Está bastante abollado.": [
 "juego/tactica.py"
+],
+"Está bien así: no le hace falta ningún arreglo.": [
+"juego/ropa_usada.py"
 ],
 "Está bien, está bien. Me rindo. Pero que conste en tu periódico, Lowenthal, que yo solo cobraba. Los que pagaban son peores que yo.": [
 "data/mods/new_calder.json"
@@ -71768,6 +72021,9 @@
 ],
 "Exportación de coches robados": [
 "juego/imperio.py"
+],
+"Exportar a un archivo": [
+"juego/menus_partidas.py"
 ],
 "Exportar coches: la nave del puerto": [
 "editor/esquema_imperio.py"
@@ -76870,6 +77126,9 @@
 "Gratis y cargada. Lo que no tenías te lo prestan para el turno y se devuelve al acabarlo; si ya tenías uno tuyo, te lo recargan y sigue siendo tuyo. Con la pistola aturdidora o el espray, a un sospechoso aturdido le cuesta poco rendirse.": [
 "juego/agente_servicio.py"
 ],
+"Gratis y en un momento, frente al espejo. Al dormir, y con la opción en realista también con la lluvia, el casco o el mar, el pelo se revuelve y se nota. El corte que ha crecido no se arregla peinándose: eso, en una peluquería o una barbería.": [
+"juego/peinado.py"
+],
 "Gratis, con la manguera y la esponja. Lleva un rato.": [
 "juego/vehiculos_mas.py"
 ],
@@ -77203,12 +77462,6 @@
 "Guarda aquí la cosecha de la parcela: se clasifica por calidad, normal, buena o excelente, y la calidad sube el precio. La excelente solo se logra con la parcela labrada antes de sembrar y el cultivo bien cuidado; con químico llega como mucho a buena. Desde aquí se vende al contado o se entregan los pedidos mayoristas, que pagan más.": [
 "juego/agronomia.py"
 ],
-"Guarda aquí la partida tal como está ahora. Desde entonces, su guardado automático y el rápido van también a esta ranura. Si tenía otra partida, la sustituye; lo que había queda como copia anterior, y se recupera en Cargar partida.": [
-"juego/menus_partidas.py"
-],
-"Guarda aquí la partida tal como está ahora. Si la ranura ya tenía una partida, la sustituye.": [
-"juego/menus_partidas.py"
-],
 "Guarda aquí objetos de la mochila, mercancía y armas, y sácalos cuando los necesites. Lo que está en casa no te lo quita la policía ni se pierde si te tumban.": [
 "juego/menus_lugar.py"
 ],
@@ -77268,6 +77521,9 @@
 "editor/esquema_imperio.py",
 "editor/esquema_imperio.py",
 "editor/esquema_imperio.py"
+],
+"Guardada el {fecha}": [
+"juego/menus_partidas.py"
 ],
 "Guardado automático": [
 "juego/menus_partidas.py"
@@ -77333,6 +77589,9 @@
 ],
 "Guardar ahora": [
 "juego/menus_enlinea.py"
+],
+"Guardar aquí tu partida": [
+"juego/menus_partidas.py"
 ],
 "Guardar cada tantos minutos": [
 "servidor/opciones.py"
@@ -77451,6 +77710,12 @@
 ],
 "Guardas": [
 "juego/mochila.py"
+],
+"Guardas aquí tu partida en lugar de la que hay. Según la opción «Al guardar encima de otra partida, preguntar», pide confirmación; la primera respuesta es no.": [
+"juego/menus_partidas.py"
+],
+"Guardas aquí tu partida tal como está. Es la de esta ranura: lo de antes queda como copia anterior.": [
+"juego/menus_partidas.py"
 ],
 "Guardas dinero como prueba": [
 "editor/esquema_policia_equipo.py"
@@ -78618,6 +78883,9 @@
 ],
 "Hace una copia de seguridad de los datos en la carpeta copias.": [
 "panel_servidor/ventana.py"
+],
+"Hace una copia en la primera ranura libre. La copia es otra partida: sus guardados no tocan esta. Sirve para probar algo sin perder la buena.": [
+"juego/menus_partidas.py"
 ],
 "Hace una pregunta de prueba y te dice qué servicio y qué modelo han contestado y cuánto han tardado.": [
 "juego/menus_charla.py"
@@ -81824,6 +82092,9 @@
 "Horas de salida a la vuelta": [
 "editor/esquema_trabajos_mundo.py"
 ],
+"Horas de sueño desde las que te levantas con el pelo revuelto": [
+"editor/esquema_vida_protagonista.py"
+],
 "Horas de sueño para que cuente como noche": [
 "editor/esquema_suenos_noche.py"
 ],
@@ -81986,6 +82257,9 @@
 ],
 "Horas por delante en que una quedada se da por hecha si ya estás con esa persona": [
 "editor/esquema.py"
+],
+"Horas que aguanta un peinado de peluquería": [
+"editor/esquema_vida_protagonista.py"
 ],
 "Horas que ahorras con tu caballo": [
 "editor/esquema_caza.py"
@@ -82383,6 +82657,12 @@
 ],
 "Horas que se tarda en guisar": [
 "editor/esquema_caza.py"
+],
+"Horas que se tarda en lavar y peinar o en un repaso": [
+"editor/esquema_vida_protagonista.py"
+],
+"Horas que se tarda en zurcir": [
+"editor/esquema_mente_vida.py"
 ],
 "Horas que tarda": [
 "editor/esquema_conservera.py"
@@ -84480,6 +84760,7 @@
 "editor/esquema_mente_vida.py",
 "editor/esquema_mente_vida.py",
 "editor/esquema_mente_vida.py",
+"editor/esquema_mente_vida.py",
 "editor/esquema_vida_civica.py",
 "editor/esquema_vida_civica.py",
 "editor/esquema_vida_civica.py",
@@ -84673,11 +84954,26 @@
 "Imponer suma confianza al saludar y más fama; dar risa resta.": [
 "juego/menus_vida_prot.py"
 ],
+"Importar a la ranura {r}, la primera libre": [
+"juego/menus_partidas.py"
+],
+"Importar en lugar de otra partida": [
+"juego/menus_partidas.py"
+],
 "Importar opciones de un archivo": [
 "juego/asistente.py"
 ],
 "Importar opciones: elige el archivo": [
 "juego/asistente.py"
+],
+"Importar una partida desde un archivo": [
+"juego/menus_partidas.py"
+],
+"Importar una partida. Elige el archivo": [
+"juego/menus_partidas.py"
+],
+"Importar {info}. Exportada con la versión {v} del juego": [
+"juego/menus_partidas.py"
 ],
 "Importe de la multa": [
 "editor/esquema.py"
@@ -85358,8 +85654,14 @@
 "Intro abre lo que puedes hacer con esta banda: darle un golpe a su escondite o pactar una tregua. Su fuerza crece cada día; cuando es bastante, prepara un asalto. Con informantes de nivel 2 ves la cifra exacta.": [
 "juego/reconquista.py"
 ],
+"Intro abre lo que puedes hacer con esta partida: cargarla, ponerle una nota, copiarla a una ranura libre, exportarla o borrarla.": [
+"juego/menus_partidas.py"
+],
 "Intro abre lo que puedes hacer con esta persona: el GPS, un mensaje, darle cosas o invitarla.": [
 "juego/menus_enlinea.py"
+],
+"Intro abre lo que puedes hacer con esta ranura: guardar aquí tu partida, ponerle una nota, copiarla, exportarla o borrarla.": [
+"juego/menus_partidas.py"
 ],
 "Intro abre lo que puedes hacer con él: marcarlo en el GPS, que te lo traigan, mandarlo a un garaje o cambiarle el nombre.": [
 "juego/misvehiculos.py"
@@ -85471,6 +85773,9 @@
 ],
 "Intro compra una unidad y te la llevas encima": [
 "juego/menus_cocina.py"
+],
+"Intro comprueba el archivo y pregunta a qué ranura va.": [
+"juego/menus_partidas.py"
 ],
 "Intro dice cada tienda con su precio, de la más barata a la más cara.": [
 "juego/menus_mercado.py"
@@ -85824,6 +86129,9 @@
 ],
 "Intro para volver a jugar esta misión. Repetirla no da recompensa ni cambia la historia.": [
 "juego/menus_movil.py"
+],
+"Intro para zurcir o tirar.": [
+"juego/ropa_usada.py"
 ],
 "Intro pasa a la frase siguiente; Escape lo termina.": [
 "juego/menus_museo.py"
@@ -87071,8 +87379,20 @@
 "Jugabais a eso en los atascos. Él decía que cada calle suena distinta: la de la Sal, a cuchillos de pescadero; la Mayor, a campanas; el Paseo Marítimo, a gaviotas y a frenos.": [
 "data/datos/museos.json"
 ],
+"Jugada 1 hora": [
+"juego/menus_partidas.py"
+],
+"Jugada 1 hora y 1 minuto": [
+"juego/menus_partidas.py"
+],
+"Jugada 1 hora y {m} minutos": [
+"juego/menus_partidas.py"
+],
 "Jugada a jugada: chutar, pasar o regatear. Sale mejor cuanto más en forma estás.": [
 "juego/deportes.py"
+],
+"Jugada menos de un minuto": [
+"juego/menus_partidas.py"
 ],
 "Jugada {n}.": [
 "juego/mesa_ajedrez.py"
@@ -87088,6 +87408,18 @@
 ],
 "Jugadas tuyas en un partido": [
 "editor/esquema_evolucion.py"
+],
+"Jugadas {h} horas": [
+"juego/menus_partidas.py"
+],
+"Jugadas {h} horas y 1 minuto": [
+"juego/menus_partidas.py"
+],
+"Jugadas {h} horas y {m} minutos": [
+"juego/menus_partidas.py"
+],
+"Jugado 1 minuto": [
+"juego/menus_partidas.py"
 ],
 "Jugador ": [
 "juego/menus_enlinea.py"
@@ -87112,6 +87444,9 @@
 ],
 "Jugadores: {n}": [
 "juego/ocio_mesa.py"
+],
+"Jugados {m} minutos": [
+"juego/menus_partidas.py"
 ],
 "Jugando con amigos el mundo va a la velocidad de todos: tu velocidad del juego vuelve a contar cuando juegues por tu cuenta. El tiempo de más sí se aplica.": [
 "juego/accesibilidad.py",
@@ -88323,6 +88658,9 @@
 "juego/suplantacion.py",
 "data/datos/policia_golpes.json"
 ],
+"La aguja que atraviesa la tela, el hilo que corre tirante, tres puntadas y dos cortes de tijera: zurces tu ropa en casa o te la arreglan en la sastrería.": [
+"juego/catalogo_sonidos.py"
+],
 "La alarma de la fuga": [
 "editor/esquema_justicia.py"
 ],
@@ -89324,6 +89662,9 @@
 "La carga ya va en el camión: no hay que recoger nada. Se lleva por carretera a {nombre}: {camino}. El GPS te guía hasta la salida de la localidad; allí, sin bajarte, pulsa Intro para tomar la carretera, y al llegar te sigue guiando. Se entrega sola al parar delante del destino. No cojas el autobús ni te bajes: si dejas el camión, se acaba el trabajo.": [
 "juego/trabajos.py"
 ],
+"La cargas y sigues desde ahí. Si estabas jugando, lo que no hayas guardado se pierde.": [
+"juego/menus_partidas.py"
+],
 "La carne que se aprovecha, no lo que pesa vivo: un jabalí de setenta kilos da unos cuarenta y cinco. Para los guisos y el despiece.": [
 "editor/esquema_ocio.py"
 ],
@@ -90300,6 +90641,9 @@
 "La dejas fuera, lista para subir y volar. Si debes alquiler de este hangar, no te dejan sacarla hasta pagar.": [
 "juego/vuelo_pantalla.py"
 ],
+"La dejas para quien la necesite. Lo que llevas puesto no: antes te cambias.": [
+"juego/ropa_usada.py"
+],
 "La dejas, que es su decisión, y sigues con la calle": [
 "data/datos/evolucion.json"
 ],
@@ -91226,6 +91570,9 @@
 "La gente, de tu cambio, si impones": [
 "editor/esquema_vida_protagonista.py"
 ],
+"La gente, de tu pelo revuelto": [
+"editor/esquema_vida_protagonista.py"
+],
 "La gente, de un cambio que ni fu ni fa": [
 "editor/esquema_vida_protagonista.py"
 ],
@@ -91889,6 +92236,13 @@
 "La lluvia te cala hasta los huesos. Te levantas tiritando.": [
 "juego/dormir_calle.py",
 "data/datos/social_foro.json"
+],
+"La lluvia te ha dejado el pelo empapado y revuelto. Péinate en casa, en el hotel o en el gimnasio, o pásate por una peluquería.": [
+"juego/vida_protagonista.py",
+"data/datos/vida_protagonista.json"
+],
+"La lluvia te revuelve el pelo": [
+"editor/esquema_vida_protagonista.py"
 ],
 "La localidad": [
 "editor/esquema_evolucion.py"
@@ -92777,12 +93131,22 @@
 "La parte nueva de San Lucero: bancos, la estación, la comisaría y el bingo.": [
 "data/datos/mapas/san_lucero.json"
 ],
+"La partida de esta ranura pasa a ser su copia anterior y la importada ocupa la ranura.": [
+"juego/menus_partidas.py"
+],
 "La partida de la trastienda": [
 "data/datos/ocio.json",
 "data/datos/ocio.json"
 ],
+"La partida del archivo tiene datos que no son lo que deben: está dañada o retocada a mano.": [
+"juego/partidas_exportar.py",
+"juego/partidas_exportar.py"
+],
 "La partida está llena.": [
 "juego/red.py"
+],
+"La partida importada ocupa esa ranura como una partida tuya más.": [
+"juego/menus_partidas.py"
 ],
 "La partida que estás jugando sigue abierta: si la guardas, vuelve a esta ranura.": [
 "juego/menus_partidas.py"
@@ -94087,11 +94451,18 @@
 "La ropa empieza a sobrar.": [
 "juego/laboratorio.py"
 ],
-"La ropa está muy gastada.": [
+"La ropa está muy gastada: se zurce en casa, se arregla en la sastrería o se compra nueva.": [
 "juego/vida_sigue.py"
 ],
 "La ropa que llevas se mancha (barro al andar por el campo con lluvia, grasa en el taller, sangre de cerca, comida) y se gasta con los días. La gente lo comenta y te coge menos confianza, y, en realista, una mancha de sangre puede delatarte ante un policía cercano. Se lava en casa, con Poner la lavadora, o en la Lavandería Burbuja, pagando. Con la vida realista y oliendo mal, en un paso de sigilo los vigilantes te huelen antes de descubrirte, salvo con perfume, que venden en la droguería del súper y sube el trato unas horas. Con suave, que es lo de serie, se mancha y se gasta la mitad; con realista, del todo; con no, la ropa no se mancha. En un servidor en línea no cuenta.": [
 "juego/menus_opciones.py"
+],
+"La ropa que llevas ya está muy gastada y se nota. Zúrcela en casa, desde Tu ropa, llévala a arreglar a la sastrería o cómprala nueva en una tienda de ropa.": [
+"juego/vida_sigue.py",
+"data/datos/mente_vida.json"
+],
+"La ropa que se les ha quedado pequeña a tus hijos: {n} prendas": [
+"juego/ropa_usada.py"
 ],
 "La ropa queda holgada": [
 "editor/esquema_vida_protagonista.py"
@@ -95901,6 +96272,9 @@
 "Las cosas vuelven poco a poco a su sitio. Te sientes cansad[o|a] y muy pensativ[o|a].": [
 "data/datos/sustancias.json"
 ],
+"Las costumbres que se te han quedado al afrontar el estrés, con su ventaja, su lastre y lo que cuestan. Dejar una te sube el estrés.": [
+"juego/menus_mente_vida.py"
+],
 "Las criptas del cementerio": [
 "juego/criptas.py"
 ],
@@ -96799,8 +97173,14 @@
 "Las pujas se oyen una a una: aceptas la que te convenga o esperas a la siguiente.": [
 "juego/pesca_mas.py"
 ],
+"Las puntas y la forma, sin cambiar de estilo: el pelo que ha crecido queda como recién cortado. También sirve si nunca te has hecho un corte.": [
+"juego/peinado.py"
+],
 "Las páginas que se salvaron del diario del pirata. En la última escribió: «Lo que no cupo en la cueva lo dejé en la cala, a la sombra de las tres palmas».": [
 "data/datos/museos.json"
+],
+"Las púas de un peine o las cerdas de un cepillo que pasan por el pelo, cuatro veces, y el peine que se deja en el lavabo: te peinas, en casa, en el hotel, en el gimnasio o en la peluquería.": [
+"juego/catalogo_sonidos.py"
 ],
 "Las que aún no se han jugado. Se apuesta en el estadio o en una casa de apuestas.": [
 "juego/menus_estadio.py"
@@ -97278,6 +97658,9 @@
 ],
 "Lavar tu vehículo en el túnel: {n} euros": [
 "juego/vehiculos_mas.py"
+],
+"Lavar y peinar: {e}": [
+"juego/peinado.py"
 ],
 "Lavar {euros} de dinero negro": [
 "juego/tratos_hampa.py"
@@ -100604,11 +100987,17 @@
 "Listo": [
 "juego/portatil.py"
 ],
+"Listo. Pagas {e}. Este peinado aguanta una noche sin revolverse.": [
+"juego/peinado.py"
+],
 "Listo. Todo se retoca cuando quieras en Opciones, y el asistente se vuelve a abrir desde Opciones, al principio. Jugando, Control F1 te deja aprender las teclas: cada una dice lo que hace sin hacerlo.": [
 "juego/asistente.py"
 ],
 "Listo. Tu sonido se llama {nombre} y ya sale en las listas de sonidos, por ejemplo en el sonido de un arma, el motor o el claxon de un vehículo o el sonido propio de un lugar. Está en data, mods, sonidos: si compartes tu mod, comparte también ese archivo.": [
 "editor/ventana.py"
+],
+"Listo: tu corte de siempre, como recién hecho. Pagas {e}.": [
+"juego/peinado.py"
 ],
 "Listo: {c}. Pagas {e}. {a}": [
 "juego/menus_vida_prot.py",
@@ -103051,7 +103440,7 @@
 "Lo de {donde} fue una desgracia, dicen. Nadie sabe bien cómo pasó.": [
 "data/datos/crimen_memoria.json"
 ],
-"Lo de {nombre} ya es costumbre. {ventaja} Pero {lastre}": [
+"Lo de {nombre} ya es costumbre. {ventaja} Pero {lastre} Si quieres dejarlo, en el móvil, en Dejar un hábito.": [
 "juego/mente.py",
 "data/datos/mente_vida.json"
 ],
@@ -103077,7 +103466,7 @@
 "Lo deja sin daños ni averías.": [
 "juego/menus_trucos.py"
 ],
-"Lo dejan al 100 por ciento. Cuanto más dañado está y más vale, más cuesta.": [
+"Lo dejan al 100 por ciento, también el motor si hace ruidos raros o falla. Cuanto más dañado está y más vale, más cuesta.": [
 "juego/menus_lugar.py"
 ],
 "Lo dejas": [
@@ -103108,6 +103497,10 @@
 ],
 "Lo dejas atado a la puerta del cuartel con una nota.": [
 "data/datos/misiones_extra.json"
+],
+"Lo dejas bien doblado para quien lo necesite. Te dan las gracias, y sales con buen sabor de boca.": [
+"juego/vida_sigue.py",
+"data/datos/mente_vida.json"
 ],
 "Lo dejas como está.": [
 "juego/clientela.py"
@@ -103733,6 +104126,9 @@
 "Lo llevas contigo hasta el sitio y lo entregas allí con Intro.": [
 "juego/sitios_abandonados.py"
 ],
+"Lo llevas puesto: antes ponte otra cosa.": [
+"juego/ropa_usada.py"
+],
 "Lo malo del campo: cuatreros, jabalíes y los delitos del campo": [
 "data/datos/contenido_en_linea.json"
 ],
@@ -103750,6 +104146,9 @@
 ],
 "Lo menos que cuesta el servicio de un local": [
 "editor/esquema_vida_185.py"
+],
+"Lo menos que cuesta un arreglo de costura": [
+"editor/esquema_mente_vida.py"
 ],
 "Lo menos que dan por la gente, por ciento": [
 "editor/esquema_evolucion.py"
@@ -103840,6 +104239,10 @@
 ],
 "Lo mismo, y parte de la escolta llega en un vehículo": [
 "editor/esquema.py"
+],
+"Lo multiplica el factor de precio del estudio.": [
+"editor/esquema_vida_protagonista.py",
+"editor/esquema_vida_protagonista.py"
 ],
 "Lo multiplica.": [
 "editor/esquema_poder.py"
@@ -104557,6 +104960,9 @@
 "Lo que comenta mientras va contigo": [
 "editor/esquema.py"
 ],
+"Lo que compras en las tiendas de ropa queda en tu vestuario.": [
+"juego/ropa_usada.py"
+],
 "Lo que compras en una tienda de comida lo llevas encima hasta que lo guardas en la cocina de una casa tuya.": [
 "juego/menus_cocina.py"
 ],
@@ -104950,6 +105356,9 @@
 ],
 "Lo que cuesta tu puesto en la batida": [
 "editor/esquema_caza.py"
+],
+"Lo que cuesta un arreglo de costura, por ciento del precio de la prenda": [
+"editor/esquema_mente_vida.py"
 ],
 "Lo que cuesta un arreglo prometido, en días de renta": [
 "editor/esquema_inquilinos.py"
@@ -105702,7 +106111,7 @@
 "Lo que habéis decidido juntos. Si lo dejáis, se puede volver a hablar cuando queráis.": [
 "juego/menus_familia.py"
 ],
-"Lo que había en esta ranura antes de su último guardado. Si lo cargas, sigues desde ahí, en la misma ranura; al volver a guardar, lo que hay ahora pasa a ser la copia anterior.": [
+"Lo que había en esta ranura antes de su último guardado; no ocupa otra ranura. Si la cargas, sigues desde ahí, en la misma ranura; al volver a guardar, lo que hay ahora pasa a ser la copia anterior. Intro abre lo que puedes hacer con ella.": [
 "juego/menus_partidas.py"
 ],
 "Lo que hace": [
@@ -105901,6 +106310,12 @@
 "Lo que hay a los lados": [
 "editor/esquema_carretera.py"
 ],
+"Lo que hay ahora queda como copia anterior, y se recupera en Cargar partida.": [
+"juego/menus_partidas.py"
+],
+"Lo que hay ahora se pierde.": [
+"juego/menus_partidas.py"
+],
 "Lo que hay en cada planta y lo que le falta.": [
 "juego/menus_constructor.py"
 ],
@@ -106095,7 +106510,7 @@
 "Lo que llevabas se ha guardado aparte, sin tocar tu ranura: al volver a abrir el juego te preguntará si lo recuperas. ": [
 "juego/app.py"
 ],
-"Lo que llevabas sin guardar cuando el juego se cerró. Tu ranura no se ha tocado: aquí eliges si lo recuperas o lo descartas.": [
+"Lo que llevabas sin guardar cuando el juego se cerró. No ocupa ninguna ranura y tu ranura no se ha tocado: aquí eliges si lo recuperas o lo descartas.": [
 "juego/menus_partidas.py"
 ],
 "Lo que llevas de la academia: las clases, una al día, y luego las tres pruebas.": [
@@ -106141,6 +106556,9 @@
 ],
 "Lo que llevas puesto ahora. Hay quien se fija en tu estilo, y en una cita se nota si vas a su gusto.": [
 "juego/menus_lugares.py"
+],
+"Lo que llevas puesto no se dona: antes te cambias.": [
+"juego/ropa_usada.py"
 ],
 "Lo que llevas se guarda: si te vuelves a matricular, sigues donde lo dejaste.": [
 "juego/universidad.py"
@@ -106268,6 +106686,9 @@
 ],
 "Lo que no le cuenta a nadie.": [
 "juego/banda_viva.py"
+],
+"Lo que no llevas puesto, y la ropa que se les ha quedado pequeña a tus hijos. No da dinero; ayuda a quien lo necesita y te sube un poco el ánimo, una vez al día.": [
+"juego/ropa_usada.py"
 ],
 "Lo que no necesita frío: latas, pasta, arroz, legumbres, patatas, pan y fruta.": [
 "juego/menus_cocina.py"
@@ -108945,6 +109366,9 @@
 ],
 "Lo que vuelve cada día la opinión de los grupos hacia su punto de reposo": [
 "editor/esquema_alcaldia.py"
+],
+"Lo que ya no es de su edad. A otros niños les vendrá bien.": [
+"juego/ropa_usada.py"
 ],
 "Lo que yo me pongo, se pone de moda.": [
 "juego/respuestas_datos2.py"
@@ -115459,6 +115883,10 @@
 "juego/policia_equipo.py",
 "data/datos/vida.json"
 ],
+"Metes {prenda} en una bolsa y a la basura. Ya no es tuya.": [
+"juego/vida_sigue.py",
+"data/datos/mente_vida.json"
+],
 "Metros": [
 "editor/esquema_ocio.py"
 ],
@@ -116910,6 +117338,9 @@
 "Mientras dura no decides nada: puedes acabar tirad[o|a] en la calle o, con la opción completa, metid[o|a] en un lío. Con un depresor, el riesgo se suma.": [
 "data/datos/sustancias.json"
 ],
+"Mientras dura, dormir no te revuelve el pelo, una vez.": [
+"editor/esquema_vida_protagonista.py"
+],
 "Mientras dura, lo que hacéis juntos acerca la mitad, y si vuelve a pasar, rompe.": [
 "editor/esquema.py"
 ],
@@ -117013,6 +117444,9 @@
 ],
 "Mientras no sabes lo que le pasa.": [
 "editor/esquema_relaciones.py"
+],
+"Mientras no se arregle, el negocio vende algo menos.": [
+"juego/clientela.py"
 ],
 "Mientras no se arregle, en casa no descansas igual y un negocio da algo menos.": [
 "juego/desgaste.py"
@@ -117231,6 +117665,9 @@
 "Minuto {minuto}. ¡Al larguero! El disparo de {jugador} hace temblar la portería.": [
 "juego/estadio.py",
 "data/datos/estadio_universidad.json"
+],
+"Minutos andando bajo la lluvia hasta que el pelo se revuelve": [
+"editor/esquema_vida_protagonista.py"
 ],
 "Minutos antes de la cita en que sale a buscarte": [
 "editor/esquema.py"
@@ -117535,6 +117972,9 @@
 ],
 "Minutos que se tarda en llevarle o recogerle": [
 "editor/esquema_evolucion.py"
+],
+"Minutos que se tarda en peinarse": [
+"editor/esquema_vida_protagonista.py"
 ],
 "Minutos que se tarda en preparar algo": [
 "editor/esquema_marli.py"
@@ -122811,6 +123251,9 @@
 "No es tu paciente, no te metes": [
 "data/datos/evolucion.json"
 ],
+"No es un archivo normal.": [
+"juego/partidas_exportar.py"
+],
 "No es una banda: {bandas} se han aliado contra ti. Mandas en {barrios} barrios y eso les ha puesto de acuerdo. Es un asalto a gran escala: esta vez, al llamar a los tuyos, acuden más de los que suelen caber.": [
 "juego/coaliciones.py",
 "data/datos/evolucion.json"
@@ -122983,6 +123426,9 @@
 ],
 "No había nada que aplicar al momento.": [
 "servidor/nucleo.py"
+],
+"No había saldo en el banco para la cuota de un seguro: te dan de baja. Se vuelve a contratar en la sucursal del banco.": [
+"juego/vida_mas.py"
 ],
 "No había saldo para la cuota de tu crédito. Te ponen un recargo.": [
 "juego/vida_mas.py"
@@ -123351,6 +123797,9 @@
 "No hay nada que descartar.": [
 "juego/ajustes_servidor.py"
 ],
+"No hay nada que donar.": [
+"juego/ropa_usada.py"
+],
 "No hay nada que enganchar": [
 "editor/esquema_vehiculos_calle.py"
 ],
@@ -123510,6 +123959,9 @@
 ],
 "No hay ninguna partida guardada": [
 "juego/menus_partidas.py",
+"juego/menus_partidas.py"
+],
+"No hay ninguna partida para importar": [
 "juego/menus_partidas.py"
 ],
 "No hay ninguna patrulla a menos de {metros}.": [
@@ -123883,6 +124335,9 @@
 ],
 "No le gusta tu mensaje": [
 "editor/esquema_vida_protagonista.py"
+],
+"No le hace falta: un zurcido ahora no se notaría.": [
+"juego/ropa_usada.py"
 ],
 "No le haces nada. A veces se va a casa y no cuenta nada; lo normal es que vaya a la policía.": [
 "juego/testigos.py"
@@ -124684,6 +125139,12 @@
 "No queda ninguna parcela libre para encargar.": [
 "juego/casa_encargo.py"
 ],
+"No queda ninguna ranura libre para la copia. Borra alguna partida o pon más ranuras en Opciones, Partidas guardadas.": [
+"juego/menus_partidas.py"
+],
+"No queda ninguna ranura libre.": [
+"juego/menus_partidas.py"
+],
 "No queda ninguna ranura libre: el guardado automático y el rápido de esta partida van a sus archivos de siempre hasta que la guardes en una ranura.": [
 "juego/menus_partidas.py"
 ],
@@ -124904,6 +125365,9 @@
 "No se guarda nada y vuelves a la pregunta anterior.": [
 "juego/menus_vida_prot.py"
 ],
+"No se guarda nada. Vuelves a la lista de ranuras.": [
+"juego/menus_partidas.py"
+],
 "No se ha cambiado nada: sigues con la versión que tenías.": [
 "juego/actualizador.py"
 ],
@@ -124943,6 +125407,9 @@
 "No se ha podido copiar al portapapeles.": [
 "juego/menus_clasificaciones.py"
 ],
+"No se ha podido copiar la partida.": [
+"juego/menus_partidas.py"
+],
 "No se ha podido crear el certificado: %s: %s": [
 "servidor/nucleo.py"
 ],
@@ -124960,6 +125427,12 @@
 ],
 "No se ha podido escribir el archivo en la carpeta data.": [
 "juego/asistente.py"
+],
+"No se ha podido escribir el archivo en {donde}. Prueba a exportar a la carpeta del juego en Opciones, Partidas guardadas.": [
+"juego/menus_partidas.py"
+],
+"No se ha podido escribir la partida en la ranura {r}.": [
+"juego/menus_partidas.py"
 ],
 "No se ha podido generar la prueba.": [
 "juego/app.py"
@@ -124988,6 +125461,12 @@
 "No se ha podido hacer: ": [
 "panel_servidor/ventana.py",
 "panel_servidor/ventana.py"
+],
+"No se ha podido leer el archivo.": [
+"juego/partidas_exportar.py"
+],
+"No se ha podido poner la nota: la partida no se puede leer o escribir.": [
+"juego/menus_partidas.py"
 ],
 "No se ha podido preparar el informe: no se puede escribir en la carpeta data.": [
 "juego/informe_fallo.py"
@@ -125077,6 +125556,7 @@
 ],
 "No se pudo abrir la carpeta.": [
 "juego/asistente.py",
+"juego/menus_partidas.py",
 "juego/menus_registro.py"
 ],
 "No se pudo abrir la carpeta. Es la carpeta desde la que abres el juego.": [
@@ -125194,6 +125674,9 @@
 "No se puede guardar: solo en casa": [
 "editor/esquema_ocio_mesa.py"
 ],
+"No se puede importar {a}: {motivo}": [
+"juego/menus_partidas.py"
+],
 "No se puede legalizar: {e}.": [
 "juego/constructor.py"
 ],
@@ -125234,6 +125717,7 @@
 "juego/sistemas.py"
 ],
 "No se toca nada.": [
+"juego/menus_partidas.py",
 "juego/recuperado.py"
 ],
 "No se toca nada. La versión queda descargada: se instala cuando quieras desde Opciones, Actualizaciones, Instalar la versión descargada.": [
@@ -125388,6 +125872,9 @@
 "No te da de comer": [
 "editor/esquema_inquilinos.py"
 ],
+"No te dan dinero, pero ayuda a quien lo necesita": [
+"juego/ropa_usada.py"
+],
 "No te dan dinero, pero son tuyos: se dicen en tus trofeos de caza.": [
 "juego/caza_mayor.py"
 ],
@@ -125541,11 +126028,11 @@
 "juego/honrado.py",
 "data/datos/vida.json"
 ],
-"No te llega: el inspector te la manda por correo, con recargo.": [
-"juego/clientela.py"
-],
 "No te llega: entre el bolsillo y el banco tienes {n}.": [
 "juego/justicia.py"
+],
+"No te llega: faltan {e}. Nadie te los va a cobrar, pero los vecinos se enteran y tu prestigio baja.": [
+"juego/a_deber.py"
 ],
 "No te llega: hacen falta %d euros y llevas %d.": [
 "servidor/ciudad.py",
@@ -125559,8 +126046,8 @@
 "juego/compra.py",
 "data/datos/vida.json"
 ],
-"No te llega: quedan {v} a deber.": [
-"juego/grada.py"
+"No te llega: quedan {e} a deber, que se cobran con recargo junto a las próximas facturas. Lo ves en el móvil, en Vida, reputación y consecuencias.": [
+"juego/a_deber.py"
 ],
 "No te llegaba para la cuota: el seguro médico te da de baja.": [
 "juego/salud.py"
@@ -125982,6 +126469,9 @@
 "No tienes nada que doblar.": [
 "juego/tragaperras.py"
 ],
+"No tienes nada que donar": [
+"juego/ropa_usada.py"
+],
 "No tienes nada que le interese al prestamista": [
 "juego/menus_lugares.py"
 ],
@@ -126178,6 +126668,9 @@
 "No tienes reproductor con auriculares. Se compra en las tiendas.": [
 "juego/conduccion.py"
 ],
+"No tienes ropa guardada": [
+"juego/ropa_usada.py"
+],
 "No tienes seguro": [
 "editor/esquema_mundo_cuenta.py"
 ],
@@ -126358,6 +126851,10 @@
 ],
 "No, despedirte por hoy": [
 "juego/escenas_privadas.py"
+],
+"No, elegir otra": [
+"juego/menus_partidas.py",
+"juego/menus_partidas.py"
 ],
 "No, gracias": [
 "juego/taller_red.py"
@@ -127029,6 +127526,9 @@
 "Nombre interno, único, sin espacios ni tildes. Si coincide con un lugar del juego, lo sustituye.": [
 "editor/esquema.py"
 ],
+"Nombre o nota de la partida. Escríbelo y pulsa Intro; déjalo vacío para quitarla": [
+"juego/menus_partidas.py"
+],
 "Nombre para tu perro, que ahora se llama {perro}": [
 "juego/menus_extra.py"
 ],
@@ -127407,6 +127907,9 @@
 "Nota por debajo de la que es mala": [
 "editor/esquema_locales.py"
 ],
+"Nota puesta: {nota}.": [
+"juego/menus_partidas.py"
+],
 "Nota que baja": [
 "editor/esquema_evolucion.py"
 ],
@@ -127429,7 +127932,8 @@
 "editor/esquema_estadio_universidad.py"
 ],
 "Nota quitada.": [
-"juego/marcadores.py"
+"juego/marcadores.py",
+"juego/menus_partidas.py"
 ],
 "Nota: {nota}. Suspenso. {profesor}: «Estudia un poco más y vuelve a presentarte dentro de {dias} días».": [
 "juego/universidad.py",
@@ -132567,6 +133071,9 @@
 "Partida del presupuesto": [
 "editor/esquema_alcaldia.py"
 ],
+"Partida exportada a {donde}, en el archivo {a}. Cópialo donde quieras para guardarlo o compartirlo; para importarlo, ponlo en esa carpeta y entra en Cargar partida, Importar una partida.": [
+"juego/menus_partidas.py"
+],
 "Partida guardada": [
 "juego/catalogo_sonidos.py"
 ],
@@ -132574,6 +133081,9 @@
 "juego/menus_partidas.py"
 ],
 "Partida guardada en la ranura {r}.": [
+"juego/menus_partidas.py"
+],
+"Partida importada en la ranura {r}: {info}. Ya la puedes cargar desde Cargar partida.": [
 "juego/menus_partidas.py"
 ],
 "Partida marcada con trucos: no gana logros.": [
@@ -134059,6 +134569,12 @@
 "Peinados de los hombres": [
 "editor/esquema_aspecto_gente.py"
 ],
+"Peinarte": [
+"juego/peinado.py"
+],
+"Peinarte, que llevas el pelo revuelto": [
+"juego/peinado.py"
+],
 "Peldaños que suben y bajan de planta.": [
 "data/datos/constructor.json"
 ],
@@ -135082,6 +135598,12 @@
 ],
 "Pide ayuda a una banda": [
 "editor/esquema_locales.py"
+],
+"Pide confirmación; la primera respuesta es no.": [
+"juego/menus_partidas.py"
+],
+"Pide confirmación; la primera respuesta es no. La partida de la ranura no se toca.": [
+"juego/menus_partidas.py"
 ],
 "Pide descuento": [
 "editor/esquema_locales.py"
@@ -136611,6 +137133,9 @@
 "Pon dinero en las arcas del ayuntamiento que elijas, sin sacarlo del tuyo: para pagar obras, servicios y lo que haga falta, gobiernes o no. Elige la cantidad con las flechas izquierda y derecha y el ayuntamiento con Intro.": [
 "data/datos/trucos.json"
 ],
+"Pon el archivo .pbpartida en {donde} y vuelve aquí. La carpeta se crea al exportar una partida, o con la opción siguiente.": [
+"juego/menus_partidas.py"
+],
 "Pone el servidor en marcha.": [
 "panel_servidor/ventana.py"
 ],
@@ -136628,6 +137153,9 @@
 ],
 "Pone en todos tus locales por debajo de cuánta limpieza la hace el encargado al cierre. No toca el género ni las cajas.": [
 "juego/menus_gestion_locales.py"
+],
+"Pone en una ranura una partida exportada, tuya o que te han pasado. El archivo tiene que estar en {donde}. ": [
+"juego/menus_partidas.py"
 ],
 "Pone la misma política a todos tus negocios con mostrador. Luego puedes ajustar cada uno.": [
 "juego/menus_gestion_locales.py"
@@ -136828,6 +137356,9 @@
 "Ponerle otro nombre al perro": [
 "juego/menus_extra.py"
 ],
+"Ponerle un nombre o una nota": [
+"juego/menus_partidas.py"
+],
 "Ponerle una multa de {euros} euros": [
 "juego/agente.py"
 ],
@@ -136866,6 +137397,9 @@
 ],
 "Ponerte la mascarilla": [
 "data/datos/suenos_noche.json"
+],
+"Ponerte la tuya, gratis": [
+"juego/ropa_usada.py"
 ],
 "Ponerte un chaleco antibalas nuevo": [
 "data/datos/trucos.json"
@@ -137247,6 +137781,9 @@
 "editor/esquema_mente_vida.py"
 ],
 "Por ciento de que alguien pierda su mascota cada día": [
+"editor/esquema_vida_protagonista.py"
+],
+"Por ciento de que alguien te diga que vas despeinado al saludarle": [
 "editor/esquema_vida_protagonista.py"
 ],
 "Por ciento de que aparezca la policía en cada punto": [
@@ -138801,6 +139338,9 @@
 "Precio de las reparaciones entre jugadores, por ciento": [
 "servidor/opciones.py"
 ],
+"Precio de lavar y peinar en una peluquería": [
+"editor/esquema_vida_protagonista.py"
+],
 "Precio de limpiar a fondo": [
 "editor/esquema_evolucion.py"
 ],
@@ -138866,6 +139406,9 @@
 ],
 "Precio de un paracaídas": [
 "editor/esquema_vehiculos.py"
+],
+"Precio de un repaso al corte de siempre": [
+"editor/esquema_vida_protagonista.py"
 ],
 "Precio de un saco de abono": [
 "editor/esquema_cultivos.py"
@@ -146397,6 +146940,9 @@
 "editor/esquema_evolucion.py",
 "editor/esquema_tren.py"
 ],
+"Qué pasa al elegir en Guardar partida una ranura que ya tiene una partida. Con si es de otra partida, que es lo de serie, se pregunta antes de guardar encima de otro personaje o de otra partida, con no como primera respuesta; en la ranura de la partida que juegas se guarda sin preguntar, porque lo de antes queda como copia anterior. Con siempre, se pregunta también en la suya. Con nunca, no se pregunta. Una ranura libre nunca pregunta.": [
+"juego/menus_partidas.py"
+],
 "Qué pasa al esposar a alguien de servicio. Con «se los lleva una unidad», que es lo de serie, como siempre: una unidad se lo lleva a comisaría en el acto. Con «los llevas tú», se queda esposado a tu lado y te sigue: Intro junto a tu coche patrulla le mete en el asiento de atrás, o súbete con él al lado. Caben {plazas}. El GPS te lleva a la comisaría más cercana; al parar junto a ella, o al llegar a pie con él, le entregas y cobras {extra} euros más por cada uno, con el extra de tu rango. Tienes {plazo} segundos: si tardas más, quien va a pie se te escapa y a quien va en el coche se lo lleva otra unidad sin extra; si te destrozan la patrulla, se pierden. Mientras llevas detenidos no entran avisos nuevos. Al acabar el turno, una unidad recoge a los que queden, sin extra. Solo jugando en solitario.": [
 "juego/agente_servicio.py"
 ],
@@ -147027,7 +147573,16 @@
 "Rangos: {lista}": [
 "juego/menus_banda.py"
 ],
+"Ranura libre: Intro guarda aquí la partida tal como está.": [
+"juego/menus_partidas.py"
+],
+"Ranura libre: Intro guarda aquí la partida tal como está. Desde entonces, su guardado automático y el rápido van también a esta ranura.": [
+"juego/menus_partidas.py"
+],
 "Ranura {ranura}": [
+"juego/menus_partidas.py"
+],
+"Ranuras para partidas": [
 "juego/menus_partidas.py"
 ],
 "Rapado a los lados y una cresta de color en el centro.": [
@@ -154292,6 +154847,12 @@
 "Se borra del todo. Cuesta más que hacerlo.": [
 "juego/menus_vida_prot.py"
 ],
+"Se borra para siempre, con su copia anterior. Pide confirmación; la primera respuesta es no.": [
+"juego/menus_partidas.py"
+],
+"Se borra solo esta copia anterior. La partida de la ranura sigue como está. No se puede deshacer.": [
+"juego/menus_partidas.py"
+],
 "Se borra un apercibimiento": [
 "editor/esquema.py"
 ],
@@ -154449,6 +155010,9 @@
 ],
 "Se compran yendo a ellos, al contado o con hipoteca. Cuando tengas alguno, aparecerá aquí.": [
 "juego/menus_honrado.py"
+],
+"Se comprueba antes que es una partida del juego, que no está dañada y que no es de una versión más nueva.": [
+"juego/menus_partidas.py"
 ],
 "Se conquista en la calle: marcar en el GPS": [
 "juego/menus_extra.py"
@@ -155913,7 +156477,7 @@
 "Se queda aquí, con comida y agua, hasta que vuelvas a por él o lo llames desde el móvil.": [
 "juego/menus_lugar.py"
 ],
-"Se queda así hasta que lo arregles. Mientras, da algo menos.": [
+"Se queda así hasta que lo arregles desde el menú del local. Mientras, da algo menos.": [
 "juego/clientela.py"
 ],
 "Se queda con la duda y con tu cara. Quizás algún día te busque.": [
@@ -160817,6 +161381,9 @@
 "data/datos/vida.json",
 "data/datos/vida.json"
 ],
+"Silenciador nuevo para {nombre}, que el tuyo está gastado: {int} euros": [
+"juego/menus_lugar.py"
+],
 "Silenciador para {nombre}: {int} euros": [
 "juego/menus_lugar.py"
 ],
@@ -163006,7 +163573,7 @@
 "Son las {hora}. Amistad {a} de 100.": [
 "juego/amistades.py"
 ],
-"Son las {hora}: hora de llevar a {n} al colegio.": [
+"Son las {hora}: hora de llevar a {n} al colegio. Se hace desde casa, en el menú de {n}.": [
 "juego/familia.py",
 "data/datos/familia.json"
 ],
@@ -163287,11 +163854,13 @@
 "editor/esquema_bosque.py",
 "editor/esquema_caza.py",
 "editor/esquema_cultivos.py",
+"editor/esquema_mente_vida.py",
 "editor/esquema_ring_calle.py",
 "editor/esquema_tren.py",
 "editor/esquema_tren.py",
 "editor/esquema_tren.py",
-"editor/esquema_tren.py"
+"editor/esquema_tren.py",
+"editor/esquema_vida_protagonista.py"
 ],
 "Sonidos (*.wav;*.ogg;*.flac;*.mp3)|*.wav;*.ogg;*.flac;*.mp3": [
 "editor/ventana.py"
@@ -165561,6 +166130,9 @@
 "Sí, guardar": [
 "juego/ajustes_servidor.py"
 ],
+"Sí, guardar encima": [
+"juego/menus_partidas.py"
+],
 "Sí, guardar y cambiar": [
 "juego/menus_vida_prot.py"
 ],
@@ -165599,6 +166171,9 @@
 ],
 "Sí, pide más: {euros}": [
 "juego/clientela.py"
+],
+"Sí, poner la importada": [
+"juego/menus_partidas.py"
 ],
 "Sí, ponerlas": [
 "juego/asistente.py"
@@ -166973,6 +167548,10 @@
 "Te arreglan el coche en la carretera": [
 "editor/esquema_talleres.py"
 ],
+"Te arreglan {prenda}: costuras nuevas, los bajos y los codos repasados. Queda casi como nueva.": [
+"juego/vida_sigue.py",
+"data/datos/mente_vida.json"
+],
 "Te arrodillas en el confesionario de madera. Al otro lado de la rejilla, la voz de {cura}: «Ave María Purísima».": [
 "juego/iglesias.py",
 "data/datos/iglesias.json"
@@ -167455,6 +168034,10 @@
 ],
 "Te dan la mitad de lo que vale, y puede verte un agente de paisano.": [
 "juego/ciudad_mas.py"
+],
+"Te dan la vuelta al sillón para que te veas: el pelo limpio, con volumen y bien peinado.": [
+"juego/vida_protagonista.py",
+"data/datos/vida_protagonista.json"
 ],
 "Te dan las llaves de la grúa. Cuando acabes, devuélvela en cualquier negocio de grúas y te devuelven la fianza.": [
 "juego/taxi_alquilado.py"
@@ -167967,6 +168550,9 @@
 "Te echa de su casa": [
 "editor/esquema_mudanza.py"
 ],
+"Te echan la cabeza atrás en el lavacabezas. Agua tibia y champú.": [
+"juego/peinado.py"
+],
 "Te echan, te prohíben volver y el periódico se lleva una queja formal.": [
 "data/datos/evolucion.json"
 ],
@@ -168368,7 +168954,7 @@
 "Te ha crecido el pelo": [
 "editor/esquema_vida_protagonista.py"
 ],
-"Te ha crecido el pelo: el corte ya no es lo que era. Una visita a la peluquería no te vendría mal.": [
+"Te ha crecido el pelo: el corte ya no es lo que era. En una peluquería o una barbería te hacen un corte nuevo o un repaso del de siempre.": [
 "juego/vida_protagonista.py",
 "data/datos/vida_protagonista.json"
 ],
@@ -168845,6 +169431,9 @@
 "juego/enfermedades_cronicas.py",
 "data/datos/evolucion.json"
 ],
+"Te lavan el pelo, te lo secan y te peinan. Quita el pelo revuelto y aguanta una noche sin revolverse; no cambia tu corte.": [
+"juego/peinado.py"
+],
 "Te lavas bien y sigues trabajando, no ha sido nada": [
 "data/datos/evolucion.json"
 ],
@@ -168880,6 +169469,13 @@
 ],
 "Te levantas antes de que acabe: se queda a medias y durará menos.": [
 "juego/menus_vida_prot.py"
+],
+"Te levantas con el pelo revuelto, la primera vez": [
+"editor/esquema_vida_protagonista.py"
+],
+"Te levantas con el pelo revuelto. Péinate en el baño o al vestirte en casa: es gratis y un momento.": [
+"juego/vida_protagonista.py",
+"data/datos/vida_protagonista.json"
 ],
 "Te levantas con {f} fichas: {r}. Tienes {v}.": [
 "juego/ocio_poquer.py"
@@ -169782,6 +170378,10 @@
 "juego/bosque.py",
 "data/datos/evolucion.json"
 ],
+"Te pasas el peine frente al espejo, con calma. El pelo, otra vez en su sitio.": [
+"juego/vida_protagonista.py",
+"data/datos/vida_protagonista.json"
+],
 "Te pasas la lengua por la boca.": [
 "data/datos/suenos_noche.json"
 ],
@@ -169797,6 +170397,18 @@
 ],
 "Te pega": [
 "editor/esquema.py"
+],
+"Te peinan como siempre y te enseñan la nuca con el espejo.": [
+"juego/peinado.py"
+],
+"Te peinan en la peluquería": [
+"editor/esquema_vida_protagonista.py"
+],
+"Te peinas con el pelo revuelto": [
+"editor/esquema_vida_protagonista.py"
+],
+"Te peinas, aunque ya ibas bien": [
+"editor/esquema_vida_protagonista.py"
 ],
 "Te persiguen {n}. El más cercano, a {metros} metros.": [
 "juego/robo_guardias.py",
@@ -170052,6 +170664,9 @@
 "Te pones guantes sin lavarte las manos": [
 "data/datos/evolucion.json"
 ],
+"Te pones la que ya tienes, tal como está.": [
+"juego/ropa_usada.py"
+],
 "Te pones los cascos, compruebas la mesa de mezclas y la pista empieza a llenarse. Es tu noche.": [
 "data/datos/evolucion.json"
 ],
@@ -170177,6 +170792,9 @@
 ],
 "Te propone el suyo a cambio": [
 "editor/esquema_mejoras.py"
+],
+"Te propones dejar lo de {nombre}. Los primeros días cuestan: te notas más tens[o|a], pero ya no es costumbre.": [
+"juego/mente.py"
 ],
 "Te propongo un trato. El contable de los Varrone sale cada tarde del Caffè Varrone con una cartera. Síguele sin que te vea y dime adónde la lleva.": [
 "data/mods/new_calder.json"
@@ -170541,6 +171159,10 @@
 "Te reparan el vehículo en un taller.": [
 "juego/catalogo_sonidos.py"
 ],
+"Te repasas el pelo con el peine. Ya estaba bien, pero así va mejor.": [
+"juego/vida_protagonista.py",
+"data/datos/vida_protagonista.json"
+],
 "Te respetan todos. Quien cura sin bandos vive más.": [
 "data/datos/evolucion.json"
 ],
@@ -170687,6 +171309,9 @@
 "Te sientas en el banco de piedra junto a los cipreses. Pasa un rato y te sientes más tranquil[o|a].": [
 "juego/museos.py",
 "data/datos/museos.json"
+],
+"Te sientas en el sillón y pides lo de siempre, solo un repaso.": [
+"juego/peinado.py"
 ],
 "Te sientas en el sillón y te ponen la capa. Pides: {c}.": [
 "juego/menus_vida_prot.py"
@@ -172144,6 +172769,9 @@
 "Tiendas de comida que lo tienen": [
 "editor/esquema_locales.py"
 ],
+"Tiendas de ropa con arreglos de costura": [
+"editor/esquema_mente_vida.py"
+],
 "Tiendas de ropa que lo venden": [
 "editor/esquema.py",
 "editor/esquema.py"
@@ -172678,6 +173306,9 @@
 "juego/menus_iglesia.py",
 "juego/menus_museo.py"
 ],
+"Tienes {d} euros": [
+"juego/ropa_usada.py"
+],
 "Tienes {d} euros y llevas esta vida.": [
 "juego/menus_vida_prot.py"
 ],
@@ -173062,6 +173693,9 @@
 "Tipos de lugar donde se consigue": [
 "editor/esquema_golpes_oficios.py"
 ],
+"Tipos de lugar donde se dona ropa": [
+"editor/esquema_mente_vida.py"
+],
 "Tipos de lugar donde se entrega el encargo": [
 "editor/esquema_vuelo.py"
 ],
@@ -173099,6 +173733,9 @@
 ],
 "Tipos de lugar donde siempre hay pique de noche": [
 "editor/esquema_golpes_oficios.py"
+],
+"Tipos de lugar donde te puedes peinar": [
+"editor/esquema_vida_protagonista.py"
 ],
 "Tipos de lugar donde tocas": [
 "editor/esquema_golpes_oficios.py"
@@ -173226,6 +173863,9 @@
 ],
 "Tirando.": [
 "juego/respuestas_datos1.py"
+],
+"Tirar a la basura": [
+"juego/ropa_usada.py"
 ],
 "Tirar correo es lo peor que puede hacer un cartero. Alguien la estaba esperando.": [
 "data/datos/evolucion.json"
@@ -173545,6 +174185,9 @@
 ],
 "Todas las que dé el material: {n}": [
 "juego/taller_modelos.py"
+],
+"Todas las ranuras están ocupadas. Elige una para guardar encima, que pide confirmación si es de otra partida, o borra alguna con «Borrar una partida guardada», al final. En Opciones, Partidas guardadas, puedes tener más ranuras.": [
+"juego/menus_partidas.py"
 ],
 "Todas las teclas": [
 "juego/ayuda_teclas.py",
@@ -175244,7 +175887,7 @@
 "editor/esquema_vida_honrada.py"
 ],
 "Tras un cierre inesperado o al actualizar, guardar aparte sin pisar tu ranura": [
-"juego/menus_opciones.py"
+"juego/menus_partidas.py"
 ],
 "Tras un cierre inesperado, ofrecer el informe del fallo": [
 "juego/asistente.py"
@@ -177368,6 +178011,9 @@
 "Tu partida no tiene contraseña: entra cualquiera que tenga la dirección": [
 "juego/menus_online.py"
 ],
+"Tu partida se guarda en esta ranura en lugar de la que había.": [
+"juego/menus_partidas.py"
+],
 "Tu partida se ha guardado automáticamente. ": [
 "juego/app.py"
 ],
@@ -177627,6 +178273,12 @@
 "Tu ropa está limpia.": [
 "juego/menus_mente_vida.py"
 ],
+"Tu ropa gastada, casi como nueva, por una parte de lo que costó. En casa también la puedes zurcir, gratis, pero queda peor.": [
+"juego/ropa_usada.py"
+],
+"Tu ropa no necesita arreglos": [
+"juego/ropa_usada.py"
+],
 "Tu ropa, tu calzado y tus complementos: todo lo que has comprado alguna vez. Te lo pones sin pagar. Cambiarte de ropa despista a la policía si te busca poco y no hay agentes cerca.": [
 "juego/menus_lugar.py"
 ],
@@ -177824,7 +178476,7 @@
 "Tu voz en las escenas: {v}, {v2}": [
 "juego/menus_vida.py"
 ],
-"Tu {arma} necesita limpieza: se ha ensuciado de tanto disparar.": [
+"Tu {arma} necesita limpieza: se ha ensuciado de tanto disparar. Se limpia gratis en el armario de casa o pagando en una armería.": [
 "juego/desgaste.py",
 "data/datos/evolucion.json"
 ],
@@ -179114,6 +179766,9 @@
 ],
 "Un apunte de la caja: quién metió o sacó dinero, cuánto y por qué.": [
 "juego/menus_enlinea.py"
+],
+"Un archivo de guardado compartido de antes, que no ocupa ninguna de tus ranuras. ": [
+"juego/menus_partidas.py"
 ],
 "Un archivo de la carpeta data, {c}.": [
 "juego/asistente.py"
@@ -181675,6 +182330,12 @@
 "Un nombre para las entradas con perfil: en esta localidad valen las que lo llevan, y las de su localidad y su época. Sirve para que varias localidades de una misma conversión compartan sueldos, precios y frases sin repetirlos. Vacío: ninguno.": [
 "editor/esquema_ambito.py"
 ],
+"Un nombre para reconocer esta partida al recorrer las ranuras, como «la buena» o «antes del atraco». Se dice al principio de la ranura.": [
+"juego/menus_partidas.py"
+],
+"Un nombre para reconocerla, como «la buena» o «antes del atraco». Se dice al principio de la ranura y viaja con la partida.": [
+"juego/menus_partidas.py"
+],
 "Un nombre por línea.": [
 "editor/esquema_golpes_oficios.py"
 ],
@@ -182382,6 +183043,9 @@
 ],
 "Un repartidor del barrio te paga {euros} euros por los atajos que le enseñas.": [
 "data/datos/accesibilidad.json"
+],
+"Un repaso a tu corte de siempre: {e}": [
+"juego/peinado.py"
 ],
 "Un rescate a medias": [
 "editor/esquema_marli.py"
@@ -183723,6 +184387,9 @@
 "data/datos/mapas/villaseca.json"
 ],
 "Una bolsa de deporte que cae al suelo y su cremallera: dejas el dinero del rescate donde te dijeron.": [
+"juego/catalogo_sonidos.py"
+],
+"Una bolsa de tela llena que cae blanda dentro de un contenedor de chapa y la trampilla que vuelve: donas ropa que ya no usas.": [
 "juego/catalogo_sonidos.py"
 ],
 "Una bolsa. Con eso no se convence a ningún juez. Necesito oírselo decir. Te llamo.": [
@@ -188255,7 +188922,9 @@
 "editor/esquema_acuicultura.py",
 "editor/esquema_bosque.py",
 "editor/esquema_caza.py",
-"editor/esquema_cultivos.py"
+"editor/esquema_cultivos.py",
+"editor/esquema_mente_vida.py",
+"editor/esquema_vida_protagonista.py"
 ],
 "Uno pide perdón, el otro se sacude la ropa. Aquí no ha pasado nada.": [
 "juego/agente.py",
@@ -188682,6 +189351,9 @@
 "Uno por línea: hospital... Se va al más cercano.": [
 "editor/esquema_sucesos_entorno.py"
 ],
+"Uno por línea: hotel, gimnasio... En casa, siempre, en el baño y al vestirte.": [
+"editor/esquema_vida_protagonista.py"
+],
 "Uno por línea: la Coja.": [
 "editor/esquema_crimen_memoria.py"
 ],
@@ -188724,6 +189396,9 @@
 ],
 "Uno por línea: nombre|h o nombre|m, para hablar de cada uno en masculino o en femenino.": [
 "editor/esquema_golpes_oficios.py"
+],
+"Uno por línea: ong (el comedor social, el banco de alimentos), ropa (el contenedor de las tiendas de ropa)...": [
+"editor/esquema_mente_vida.py"
 ],
 "Uno por línea: patrón=peso, como baja=30. Cuanto más peso, más probable.": [
 "editor/esquema_crimen_memoria.py"
@@ -188999,6 +189674,9 @@
 "Unos sobres en los bolsillos adecuados. Las preguntas sobre la funeraria se enfrían.": [
 "juego/funeraria_propia.py",
 "data/datos/evolucion.json"
+],
+"Unos tijeretazos en las puntas y por detrás de las orejas, sin cambiar nada.": [
+"juego/peinado.py"
 ],
 "Unos tijeretazos secos junto a la oreja: te están cortando el pelo.": [
 "juego/catalogo_sonidos.py"
@@ -190885,6 +191563,9 @@
 "Vehículo quitado del reparto.": [
 "juego/menus_almacenes_locales.py"
 ],
+"Vehículo reparado al 100 por ciento, motor incluido.": [
+"juego/menus_lugar.py"
+],
 "Vehículo reparado al 100 por ciento.": [
 "juego/menus_lugar.py"
 ],
@@ -191799,6 +192480,9 @@
 "Ventaja: sale por donde no os esperan. Nivel de búsqueda {estrellas}.": [
 "juego/golpes.py"
 ],
+"Ventaja: {v} Lastre: {l}": [
+"juego/menus_mente_vida.py"
+],
 "Ventanas": [
 "editor/esquema_constructor.py"
 ],
@@ -192337,6 +193021,7 @@
 "juego/catalogo_sonidos.py"
 ],
 "Viene un técnico y lo deja como nuevo.": [
+"juego/clientela.py",
 "juego/clientela.py"
 ],
 "Viene un vehículo: esperas en el bordillo a que pase.": [
@@ -193255,6 +193940,7 @@
 "juego/menus_mente_vida.py",
 "juego/menus_mente_vida.py",
 "juego/menus_mente_vida.py",
+"juego/menus_mente_vida.py",
 "juego/menus_online.py",
 "juego/menus_online.py",
 "juego/menus_online.py",
@@ -193350,6 +194036,11 @@
 "juego/robo_casas.py",
 "juego/ropa_hijos.py",
 "juego/ropa_hijos.py",
+"juego/ropa_usada.py",
+"juego/ropa_usada.py",
+"juego/ropa_usada.py",
+"juego/ropa_usada.py",
+"juego/ropa_usada.py",
 "juego/sedes_banda.py",
 "juego/sedes_banda.py",
 "juego/sedes_banda.py",
@@ -194103,8 +194794,14 @@
 "juego/menus.py",
 "juego/menus_ajustes.py",
 "juego/menus_contenido.py",
+"juego/menus_mente_vida.py",
 "juego/ropa_hijos.py",
 "juego/ropa_hijos.py",
+"juego/ropa_usada.py",
+"juego/ropa_usada.py",
+"juego/ropa_usada.py",
+"juego/ropa_usada.py",
+"juego/ropa_usada.py",
 "juego/sedes_banda.py",
 "juego/sedes_banda.py",
 "juego/seguridad_privada.py",
@@ -195345,6 +196042,7 @@
 "data/datos/foro_banda.json"
 ],
 "Ya está arreglado.": [
+"juego/clientela.py",
 "juego/desgaste.py"
 ],
 "Ya está decidido.": [
@@ -197113,6 +197811,18 @@
 "juego/compra.py",
 "data/datos/vida.json",
 "data/datos/vida.json"
+],
+"Zurcir la ropa": [
+"juego/catalogo_sonidos.py"
+],
+"Zurcir la ropa gastada, gratis, y tirar lo que ya no quieres. Lo que se puede aprovechar, mejor donarlo en el comedor social, en el banco de alimentos o en el contenedor de ropa usada de las tiendas de ropa.": [
+"juego/ropa_usada.py"
+],
+"Zurcir tapa lo gastado, pero no deja la ropa nueva.": [
+"editor/esquema_mente_vida.py"
+],
+"Zurcir tú: gratis, una hora": [
+"juego/ropa_usada.py"
 ],
 "[Así que tú eres el sobrino de Encarna. O la sobrina.|Así que tú eres la sobrina de Encarna. O el sobrino.] Con este ruido no me entero de nada.": [
 "data/datos/misiones.json"
@@ -199988,6 +200698,9 @@
 "con algo de cansancio": [
 "juego/necesidades.py"
 ],
+"con algo de desgaste": [
+"juego/ropa_usada.py"
+],
 "con algo de hambre": [
 "juego/extras3.py",
 "juego/necesidades.py",
@@ -200170,6 +200883,9 @@
 "con mucha prisa, sin parar en los semáforos": [
 "juego/menus_opciones.py"
 ],
+"con mucho desgaste": [
+"juego/ropa_usada.py"
+],
 "con mucho estrés": [
 "juego/mente.py"
 ],
@@ -200284,7 +201000,8 @@
 "juego/ocio_poquer.py"
 ],
 "con trucos": [
-"juego/clasificaciones.py"
+"juego/clasificaciones.py",
+"juego/menus_partidas.py"
 ],
 "con tu nombre": [
 "juego/menus_clasificaciones.py"
@@ -201887,6 +202604,7 @@
 "juego/vida_protagonista.py"
 ],
 "día {dia}": [
+"juego/menus_partidas.py",
 "juego/partida.py"
 ],
 "días": [
@@ -203102,7 +203820,8 @@
 ],
 "el espejo": [
 "juego/menus_vida_prot.py",
-"juego/menus_vida_prot.py"
+"juego/menus_vida_prot.py",
+"juego/peinado.py"
 ],
 "el establo": [
 "data/datos/constructor.json",
@@ -203314,6 +204033,9 @@
 ],
 "el latido": [
 "juego/menus_familia.py"
+],
+"el lavacabezas": [
+"juego/peinado.py"
 ],
 "el libro de caja": [
 "data/mods/bahia_del_ocaso.json"
@@ -203590,7 +204312,17 @@
 "el pedal del freno se le va hasta el fondo": [
 "data/datos/vida.json"
 ],
+"el peine": [
+"juego/peinado.py"
+],
 "el pelo de siempre": [
+"juego/vida_protagonista.py"
+],
+"el pelo revuelto": [
+"juego/vida_protagonista.py",
+"juego/vida_protagonista.py"
+],
+"el pelo revuelto: péinate": [
 "juego/vida_protagonista.py"
 ],
 "el pelo sin arreglar": [
@@ -203916,6 +204648,9 @@
 ],
 "el sargento borracho": [
 "data/mods/new_calder.json"
+],
+"el secador": [
+"juego/peinado.py"
 ],
 "el sedán blanco de Gabriel": [
 "data/mods/el_diablo.json"
@@ -204355,6 +205090,9 @@
 "en %s": [
 "servidor/clasificaciones.py"
 ],
+"en Documentos, Puerto Bravo, Partidas exportadas": [
+"juego/menus_partidas.py"
+],
 "en Mi música, pasan a la canción siguiente y a la anterior": [
 "juego/ayuda.py"
 ],
@@ -204529,6 +205267,9 @@
 ],
 "en la calle y en tu coche": [
 "juego/menus_opciones.py"
+],
+"en la carpeta del juego, data, partidas_exportadas": [
+"juego/menus_partidas.py"
 ],
 "en la carrera, alternando, para empujar": [
 "juego/ayuda.py"
@@ -207257,7 +207998,7 @@
 "data/datos/carreteras.json",
 "data/datos/carreteras.json"
 ],
-"la avería sigue ahí": [
+"la avería sigue ahí; se arregla desde el menú del local": [
 "juego/clientela.py"
 ],
 "la avioneta hundida": [
@@ -207529,6 +208270,9 @@
 "juego/compra.py",
 "data/datos/vida.json",
 "data/datos/vida.json"
+],
+"la carpeta data del juego, en partidas_exportadas": [
+"juego/partidas_exportar.py"
 ],
 "la carpeta de hipotecas del concejal Pell": [
 "data/mods/new_calder.json"
@@ -209518,7 +210262,8 @@
 "juego/respuestas_datos2.py"
 ],
 "las tijeras": [
-"juego/menus_vida_prot.py"
+"juego/menus_vida_prot.py",
+"juego/peinado.py"
 ],
 "las tuercas de las ruedas": [
 "juego/talleres.py",
@@ -209927,6 +210672,9 @@
 "juego/compra.py",
 "data/datos/vida.json",
 "data/datos/vida.json"
+],
+"lo llevas puesto": [
+"juego/ropa_usada.py"
 ],
 "lo llevas tú": [
 "juego/locales.py",
@@ -211574,6 +212322,9 @@
 "ninguna en el juego": [
 "juego/menus_adultos.py"
 ],
+"ninguna misión hecha": [
+"juego/menus_partidas.py"
+],
 "ninguna, de momento": [
 "juego/reconquista.py"
 ],
@@ -211598,6 +212349,8 @@
 "juego/paridad.py",
 "editor/esquema_contenido.py",
 "editor/esquema_evolucion.py",
+"editor/esquema_mente_vida.py",
+"editor/esquema_mente_vida.py",
 "servidor/alcaldia.py",
 "servidor/alcaldia.py",
 "servidor/paridad.py",
@@ -211766,6 +212519,7 @@
 "juego/pareja_banda.py",
 "juego/pareja_complice.py",
 "juego/partida.py",
+"juego/peinado.py",
 "juego/periodismo.py",
 "juego/ring_calle.py",
 "juego/salud.py",
@@ -212383,6 +213137,7 @@
 "juego/menus_opciones.py",
 "juego/menus_opciones.py",
 "juego/menus_opciones.py",
+"juego/menus_partidas.py",
 "juego/policia_golpes.py",
 "juego/sucesos_entorno.py",
 "juego/suenos_noche.py"
@@ -213992,6 +214747,7 @@
 "juego/desgaste.py",
 "juego/menus_opciones.py",
 "juego/pareja_se_entera.py",
+"juego/peinado.py",
 "juego/ventanillas.py",
 "editor/esquema_accesibilidad.py"
 ],
@@ -214931,6 +215687,9 @@
 "si es de noche": [
 "juego/reglas.py"
 ],
+"si es de otra partida": [
+"juego/menus_partidas.py"
+],
 "si es hombre o mujer, o que dice él mismo, tienen más formas: se indican debajo de cada una.": [
 "juego/voces.py"
 ],
@@ -214976,6 +215735,7 @@
 "juego/menus_opciones.py",
 "juego/menus_opciones.py",
 "juego/menus_opciones.py",
+"juego/menus_partidas.py",
 "juego/policia_golpes.py"
 ],
 "siempre a las buenas": [
@@ -215612,6 +216372,7 @@
 "juego/ninera.py",
 "juego/ocio_juegos.py",
 "juego/pareja_banda.py",
+"juego/peinado.py",
 "juego/ring_calle.py",
 "juego/suplantacion.py"
 ],
@@ -216227,7 +216988,8 @@
 ],
 "te sientas": [
 "juego/menus_vida_prot.py",
-"juego/menus_vida_prot.py"
+"juego/menus_vida_prot.py",
+"juego/peinado.py"
 ],
 "te sientas un rato": [
 "juego/sistemas.py"
@@ -222278,6 +223040,12 @@
 "juego/vida_sigue.py",
 "data/datos/mente_vida.json"
 ],
+"{dinero} encima": [
+"juego/menus_partidas.py"
+],
+"{dinero} encima y {banco} en el banco": [
+"juego/menus_partidas.py"
+],
 "{director} corta la cinta. Han venido {gente} personas a la inauguración de «{titulo}».": [
 "juego/museos.py",
 "data/datos/museos.json"
@@ -223201,7 +223969,7 @@
 "{hechas} de {meta}.": [
 "juego/vozgen.py"
 ],
-"{herramienta} está muy gastada: no aguantará mucho más.": [
+"{herramienta} está muy gastada: no aguantará mucho más. En cualquier taller, en Tu caja de herramientas, compras otra que la sustituye.": [
 "juego/mecanico_mas.py",
 "data/datos/talleres.json"
 ],
@@ -224797,7 +225565,7 @@
 "juego/golpes.py",
 "data/datos/vida.json"
 ],
-"{nombre} te escribe: hace días que no sabe de ti.": [
+"{nombre} te escribe: hace días que no sabe de ti. Llámale o quedad, desde el móvil, en Vida social.": [
 "juego/adultos.py"
 ],
 "{nombre} te espera en": [
@@ -224998,6 +225766,9 @@
 ],
 "{nombre}, aparcado aquí al lado. ": [
 "juego/menus_lugar.py"
+],
+"{nombre}, aparte de tus ranuras": [
+"juego/menus_partidas.py"
 ],
 "{nombre}, aquí mismo": [
 "juego/partida.py"
@@ -225825,7 +226596,7 @@
 "{nombre}: {get}, {_euros}. Intro devuelve uno": [
 "juego/compra.py"
 ],
-"{nombre}: {get}. {get2}. Guardada el {get3}": [
+"{nombre}: {info}": [
 "juego/menus_partidas.py"
 ],
 "{nombre}: {int} euros": [
@@ -226697,6 +227468,9 @@
 "{n} de {total}": [
 "juego/marli_historia.py"
 ],
+"{n} de {t} ranuras ocupadas.": [
+"juego/menus_partidas.py"
+],
 "{n} declara como testigo. Habla despacio y no se contradice: {que}.": [
 "juego/justicia.py",
 "data/datos/justicia.json"
@@ -226996,7 +227770,7 @@
 "{n} está peleándose con un armario por la escalera: «¿Me echas una mano?»": [
 "data/datos/inquilinos.json"
 ],
-"{n} está triste y apagad{o}: hace días que nadie le hace caso.": [
+"{n} está triste y apagad{o}: hace días que nadie le hace caso. En casa, desde su menú, pasad un rato juntos.": [
 "juego/familia.py",
 "data/datos/familia.json"
 ],
@@ -227619,6 +228393,9 @@
 ],
 "{n} misiones en grupo": [
 "data/datos/clasificaciones.json"
+],
+"{n} misiones hechas": [
+"juego/menus_partidas.py"
 ],
 "{n} montones de escombros": [
 "editor/esquema_golpes_oficios.py"
@@ -229965,6 +230742,10 @@
 "{n} te mira divertid{o}.": [
 "data/datos/ocio_mesa.json"
 ],
+"{n} te mira el pelo y sonríe: «¿Te acabas de levantar? Pásate un peine, anda».": [
+"juego/vida_protagonista.py",
+"data/datos/vida_protagonista.json"
+],
 "{n} te mira hoy de una manera que hacía tiempo que no veías. Lo vuestro está en su mejor momento.": [
 "data/datos/relaciones.json"
 ],
@@ -230592,6 +231373,10 @@
 "{n}, caído el día {d}": [
 "juego/funeraria.py"
 ],
+"{n}, con confianza: «Llevas el pelo hecho un desastre. Con un peine en casa se arregla en un momento».": [
+"juego/vida_protagonista.py",
+"data/datos/vida_protagonista.json"
+],
 "{n}, con confianza: «Te veo más rellenit[o|a]. Será la buena vida».": [
 "juego/vida_protagonista.py",
 "data/datos/vida_protagonista.json"
@@ -230883,6 +231668,9 @@
 "{n}. Escucha la base: tras unos pulsos de entrada empiezan las notas. Izquierda, arriba o derecha, según el lado por el que suenen. F1 dice las teclas.": [
 "juego/karaoke.py"
 ],
+"{n}. La prenda que ya tienes va {e}": [
+"juego/ropa_usada.py"
+],
 "{n}. Tienes {d} euros": [
 "juego/menus_vida_prot.py",
 "juego/menus_vida_prot.py"
@@ -231131,7 +231919,7 @@
 "{n}: ciegas de {a} y {b}, entrada de {e}": [
 "juego/ocio_poquer.py"
 ],
-"{n}: cortarte el pelo{b}": [
+"{n}: cortarte el pelo, peinarte{b}": [
 "juego/menus_vida_prot.py"
 ],
 "{n}: desde {a}": [
@@ -231776,7 +232564,7 @@
 "{pareja} te abraza fuerte y te pregunta, al oído, si quieres que se quede esta noche.": [
 "data/datos/suenos_noche.json"
 ],
-"{pareja} te dice que {n} te echa de menos: últimamente no le haces caso y lo nota.": [
+"{pareja} te dice que {n} te echa de menos: últimamente no le haces caso y lo nota. En casa, desde su menú, pasad un rato juntos.": [
 "juego/familia.py",
 "data/datos/familia.json"
 ],
@@ -233528,7 +234316,7 @@
 "{semana}, día {dia}": [
 "juego/partida.py"
 ],
-"{sintoma} Algo no va bien: quizá deberías ir al médico.": [
+"{sintoma} Algo no va bien: pásate por el hospital a que te miren, con un chequeo o con el médico de cabecera.": [
 "juego/enfermedades_cronicas.py",
 "data/datos/evolucion.json"
 ],
@@ -234624,10 +235412,8 @@
 "juego/vida_protagonista.py",
 "data/datos/vida_protagonista.json"
 ],
-"¡Crac! {herramienta} se ha roto.": [
-"juego/mecanico_mas.py"
-],
-"¡Crac! {herramienta} se ha roto. Tendrás que comprar otra.": [
+"¡Crac! {herramienta} se ha roto. En cualquier taller, en Tu caja de herramientas, compras otra.": [
+"juego/mecanico_mas.py",
 "data/datos/talleres.json"
 ],
 "¡Cruje el entibado a tu {lado}! Apártate ya: flecha abajo.": [
@@ -237753,6 +238539,9 @@
 "«{nombre}»: ya no es una idea, es parte de ti. {ventaja} Eso sí, {lastre}": [
 "data/datos/mente_vida.json"
 ],
+"«{nota}»": [
+"juego/menus_partidas.py"
+],
 "«{n}»": [
 "juego/opciones_dep.py",
 "juego/opciones_dep.py"
@@ -238223,6 +239012,9 @@
 "¿Bajas el alquiler de {r} a {n} euros al día?": [
 "juego/inquilinos_trato.py"
 ],
+"¿Borrar para siempre {t}? La partida de la ranura no se toca. No se puede deshacer.": [
+"juego/menus_partidas.py"
+],
 "¿Borrar para siempre {t}? No se puede deshacer.": [
 "juego/menus_partidas.py"
 ],
@@ -238573,6 +239365,9 @@
 "¿En cuál de tus barrios ponéis la sede nueva?": [
 "juego/sedes_banda.py"
 ],
+"¿En lugar de qué partida? Elige la ranura": [
+"juego/menus_partidas.py"
+],
 "¿En qué sala va {pieza}?": [
 "juego/menus_museo.py"
 ],
@@ -238597,6 +239392,9 @@
 ],
 "¿Eso te ofreció? ¿Mi almacén, a cambio de mi pellejo? Bien. Que vengan. Les esperaremos con todos los estibadores del puerto.": [
 "data/mods/new_calder.json"
+],
+"¿Guardar encima de {t}? {queda}": [
+"juego/menus_partidas.py"
 ],
 "¿Hacer {titulo}, que te saltaste? Te lleva al lugar donde empieza. Si la acabas, cobras la recompensa pendiente": [
 "juego/menus_movil.py"
@@ -238739,6 +239537,9 @@
 ],
 "¿Poner el perfil {nombre}?": [
 "juego/asistente.py"
+],
+"¿Poner la partida importada en lugar de {t}? Lo que hay ahora queda como copia anterior.": [
+"juego/menus_partidas.py"
 ],
 "¿Poner las opciones de {a}?": [
 "juego/asistente.py"
@@ -239765,6 +240566,9 @@
 ],
 "Ánimo que sube al decirle que sí": [
 "editor/esquema_mudanza.py"
+],
+"Ánimo que sube al donar ropa, una vez al día": [
+"editor/esquema_mente_vida.py"
 ],
 "Ánimo que sube al formar": [
 "editor/esquema_vida_honrada.py"

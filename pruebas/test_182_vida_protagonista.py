@@ -723,7 +723,7 @@ def test_los_sonidos_nuevos_estan_en_todos_los_packs_y_en_genny(app):
     S = sintesis.generar()
     assert sintesis.VERSION_CACHE >= 41 and set(NUEVOS) <= set(S) and len(S) == SONIDOS
     grupo = {s for _, _, g in catalogo_sonidos.GRUPOS for s in [g]}
-    assert "vida_prot" in grupo and [x[0] for x in catalogo_sonidos.SONIDOS["vida_prot"] if x[0] not in ("depilacion_cera", "lima_unas", "maquillaje_brocha")] == list(NUEVOS)      # y la estética de la 1.8.3
+    assert "vida_prot" in grupo and [x[0] for x in catalogo_sonidos.SONIDOS["vida_prot"] if x[0] not in ("depilacion_cera", "lima_unas", "maquillaje_brocha", "peine_pelo", "secador_pelo", "zurcir_ropa", "ropa_donar")] == list(NUEVOS)      # y la estética de la 1.8.3 y el peine, el secador, zurcir y donar ropa de la 1.8.9
     for carpeta in ("por_defecto", "realista", "alternativo", "retro", "envolvente"):
         archivos = {os.path.splitext(f)[0] for f in os.listdir(os.path.join(rutas.PACKS, carpeta)) if f.lower().endswith(rutas.EXT_AUDIO)}
         assert set(NUEVOS) <= archivos and len(archivos) == SONIDOS, carpeta
