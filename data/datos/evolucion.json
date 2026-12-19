@@ -13411,5 +13411,177 @@
       "ayuda": "Lo más pagado y lo más vigilado. Un incendio se ve desde lejos y la Guardia lo investiga.",
       "hecho": "El pajar arde como una antorcha{con}. Cuando llegan los vecinos con los cubos ya estás lejos. El cacique te paga {euros}, en negro."
     }
+  ],
+  "silvicultura": [
+    {
+      "id": "general",
+      "precio_var": 8,
+      "vender_horas": 1.0
+    }
+  ],
+  "productos_silvicultura": [
+    {
+      "id": "lena",
+      "nombre": "leña",
+      "temporada": [],
+      "kg": 60,
+      "precio_kg": 0.3,
+      "horas": 2,
+      "coste": 0
+    },
+    {
+      "id": "corcho",
+      "nombre": "corcho",
+      "temporada": [
+        "verano"
+      ],
+      "kg": 35,
+      "precio_kg": 1.2,
+      "horas": 2,
+      "coste": 0
+    },
+    {
+      "id": "nueces",
+      "nombre": "nueces",
+      "temporada": [
+        "otoño"
+      ],
+      "kg": 30,
+      "precio_kg": 2.0,
+      "horas": 2,
+      "coste": 0
+    },
+    {
+      "id": "castanas",
+      "nombre": "castañas",
+      "temporada": [
+        "otoño"
+      ],
+      "kg": 35,
+      "precio_kg": 1.4,
+      "horas": 2,
+      "coste": 0
+    },
+    {
+      "id": "setas",
+      "nombre": "setas",
+      "temporada": [
+        "otoño"
+      ],
+      "kg": 12,
+      "precio_kg": 5.0,
+      "horas": 2,
+      "coste": 0
+    },
+    {
+      "id": "resina",
+      "nombre": "resina",
+      "temporada": [
+        "verano"
+      ],
+      "kg": 14,
+      "precio_kg": 2.5,
+      "horas": 2,
+      "coste": 0
+    }
+  ],
+  "recetas_silvicultura": [
+    {
+      "id": "carbon_vegetal",
+      "nombre": "Carbón vegetal",
+      "entrada": "lena",
+      "kg": 24,
+      "sale": 8,
+      "una": "un saco de carbón vegetal",
+      "unidades": "sacos de carbón vegetal",
+      "horas": 4,
+      "coste": 4,
+      "precio": 6
+    },
+    {
+      "id": "pellets",
+      "nombre": "Pellets de madera",
+      "entrada": "lena",
+      "kg": 20,
+      "sale": 10,
+      "una": "un saco de pellets",
+      "unidades": "sacos de pellets",
+      "horas": 3,
+      "coste": 6,
+      "precio": 4
+    },
+    {
+      "id": "tapones_corcho",
+      "nombre": "Tapones de corcho",
+      "entrada": "corcho",
+      "kg": 4,
+      "sale": 24,
+      "una": "un tapón de corcho",
+      "unidades": "tapones de corcho",
+      "horas": 2,
+      "coste": 2,
+      "precio": 1.5
+    },
+    {
+      "id": "nueces_peladas",
+      "nombre": "Nueces peladas",
+      "entrada": "nueces",
+      "kg": 4,
+      "sale": 3,
+      "una": "una bolsa de nueces peladas",
+      "unidades": "bolsas de nueces peladas",
+      "horas": 1,
+      "coste": 1,
+      "precio": 8
+    },
+    {
+      "id": "castanas_asadas",
+      "nombre": "Castañas asadas",
+      "entrada": "castanas",
+      "kg": 5,
+      "sale": 6,
+      "una": "un cartucho de castañas asadas",
+      "unidades": "cartuchos de castañas asadas",
+      "horas": 2,
+      "coste": 1,
+      "precio": 4
+    },
+    {
+      "id": "setas_desecadas",
+      "nombre": "Setas desecadas",
+      "entrada": "setas",
+      "kg": 4,
+      "sale": 2,
+      "una": "una bolsa de setas desecadas",
+      "unidades": "bolsas de setas desecadas",
+      "horas": 3,
+      "coste": 1,
+      "precio": 12
+    },
+    {
+      "id": "aguarras",
+      "nombre": "Aguarrás",
+      "entrada": "resina",
+      "kg": 5,
+      "sale": 4,
+      "una": "un bote de aguarrás",
+      "unidades": "botes de aguarrás",
+      "horas": 3,
+      "coste": 3,
+      "precio": 7
+    },
+    {
+      "id": "barrica_roble",
+      "nombre": "Barrica de roble",
+      "entrada": "tablones_roble",
+      "kg": 15,
+      "sale": 1,
+      "una": "una barrica de roble",
+      "unidades": "barricas de roble",
+      "horas": 6,
+      "coste": 10,
+      "precio": 90
+    }
   ]
+
 }
