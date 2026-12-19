@@ -1926,7 +1926,7 @@ from . import esquema_ficha_mod  # noqa: E402  (issues 180 a 184: el identificad
 esquema_ficha_mod.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_policia_equipo  # noqa: E402  (la policía: rendirse, el compañero de patrulla, la unidad que recoge, el rango y la cámara corporal)
 esquema_policia_equipo.aplicar(ESQUEMAS, SECCIONES)
-from . import esquema_acuicultura  # noqa: E402  (PR 239: estanque de engorde, alevines, pienso, enfermedades y cosecha)
+from . import esquema_acuicultura  # noqa: E402  (la acuicultura: el estanque de engorde y sus especies)
 esquema_acuicultura.aplicar(ESQUEMAS, SECCIONES)
 
 # Pestañas del formulario de lugar: así cada página tiene pocas letras de acceso y ninguna se repite.

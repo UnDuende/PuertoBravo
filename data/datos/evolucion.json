@@ -12260,69 +12260,88 @@
   "acuicultura": [
     {
       "id": "general",
-      "lote": 100,
+      "lote": 1000,
+      "supervivencia": 92,
       "salud_inicial": 100,
       "hambre_salud": 12,
       "mejora_salud": 4,
-      "enfermedad_pct": 4,
-      "enfermedad_muerte_pct": 8,
-      "tratamiento_precio": 120,
+      "enfermedad_pct": 2,
+      "enfermedad_salud_baja": 10,
+      "enfermedad_muerte_pct": 6,
+      "tratamiento_precio": 180,
       "tratamiento_salud": 20,
+      "cuidador_dia": 35,
       "horas_alimentar": 0.5,
-      "horas_tratar": 1.0,
-      "horas_cosechar": 2.0,
+      "horas_tratar": 1,
+      "horas_cosechar": 3,
       "precio_var": 10,
-      "temporal_pct": 4,
+      "temporal_pct": 3,
       "temporal_dano": 15,
       "enfermedades": [
         "piojos de mar",
-        "infección branquial",
-        "agua podrida"
+        "una infección en las branquias",
+        "el agua podrida"
+      ],
+      "estaciones_temporal": [
+        "otoño",
+        "invierno"
       ],
       "frases_compra": [
-        "Compras un lote de {n} alevines de {especie} por {euros}. Ya están en tu estanque."
+        "Echas al estanque {n} alevines de {especie}. Te cuestan {euros}."
       ],
       "frases_estanque_lleno": [
-        "Tu estanque ya tiene un lote de {especie} ({n} ejemplares). Cosecha antes de meter otro lote."
+        "Tu estanque ya tiene un lote de {especie}, con {n} peces. Cosecha antes de sembrar otro."
       ],
       "frases_sin_lote": [
         "No tienes ningún lote en el estanque."
       ],
       "frases_alimentar": [
-        "Echas el pienso al estanque por {euros}. El lote de {especie} come y el agua se mantiene limpia."
+        "Echas el pienso al estanque y el agua hierve de bocas. Te cuesta {euros}."
       ],
       "frases_ya_alimentado": [
-        "Ya has alimentado el estanque hoy."
+        "Hoy ya han comido."
+      ],
+      "frases_cuidador": [
+        "Contratas a quien eche el pienso cada mañana: cobra {euros} al día, más el pienso."
+      ],
+      "frases_cuidador_fuera": [
+        "Ya no hay quien eche el pienso por ti: desde mañana tendrás que venir tú."
+      ],
+      "frases_cuidador_sin_dinero": [
+        "No tenías para pagar el pienso y el jornal del estanque: hoy los peces se han quedado sin comer."
       ],
       "frases_sin_enfermedad": [
-        "El estanque está sano; no hay nada que tratar."
+        "El estanque está sano: no hay nada que tratar."
       ],
       "frases_tratado_hoy": [
-        "Hoy ya ha venido el veterinario; vuelve mañana si hace falta."
+        "Hoy ya ha venido el veterinario. Vuelve mañana si hace falta."
       ],
       "frases_tratamiento": [
-        "Tratas el agua del estanque durante {h} h y curas la enfermedad. Te cuesta {euros}."
+        "El veterinario trata el agua del estanque y cura {enfermedad}. Te cobra {euros}."
       ],
       "frases_espera": [
         "Todavía tienen que engordar: les faltan {dias} días."
       ],
       "frases_cosecha": [
-        "Cosechas {kg} kilos de {especie} y los vendes en la lonja por {euros}."
+        "Sacas el lote con la red: {kg} kilos de {especie}. Los vendes en la lonja por {euros}."
+      ],
+      "frases_cosecha_llevar": [
+        "Sacas el lote con la red: {kg} kilos de {especie}, en cajas con hielo. Te los llevas como pesca fresca."
       ],
       "frases_enfermedad": [
-        "El estanque se ha contaminado: el lote de {especie} tiene {enfermedad}. Avisa al veterinario o trata el agua."
+        "En tu estanque, el lote de {especie} tiene {enfermedad}. Llama al veterinario desde la lonja."
       ],
       "frases_muertes": [
-        "La enfermedad o el descuido se ha llevado {n} ejemplares de {especie}: quedan {vivos}."
+        "En tu estanque se han muerto {n} peces de {especie}. Quedan {vivos}."
       ],
       "frases_pierde_todo": [
-        "Se te ha muerto todo el lote del estanque: toca vaciarlo y empezar de nuevo."
+        "Se ha muerto todo el lote de tu estanque. Toca vaciarlo y empezar de nuevo."
       ],
       "frases_temporal": [
-        "Un temporal golpea el estanque: se pierden {n} ejemplares de {especie} y el agua se estropea."
+        "El temporal ha roto parte de la red de tu estanque: se han escapado {n} peces de {especie} y el agua está revuelta."
       ],
       "frases_listo": [
-        "El lote de {especie} del estanque ya está listo para cosechar."
+        "El lote de {especie} de tu estanque ya está para cosechar."
       ]
     }
   ],
@@ -12330,29 +12349,29 @@
     {
       "id": "dorada",
       "nombre": "dorada",
-      "precio_allevin": 45,
-      "dias_engorde": 5,
-      "pienso_dia": 12,
-      "kg_100": 90,
-      "precio_kg": 3.2
+      "precio_alevin": 300,
+      "dias_engorde": 33,
+      "pienso_dia": 30,
+      "peso_racion": 0.4,
+      "precio_kg": 5.5
     },
     {
       "id": "lubina",
       "nombre": "lubina",
-      "precio_allevin": 55,
-      "dias_engorde": 6,
-      "pienso_dia": 14,
-      "kg_100": 100,
-      "precio_kg": 3.8
+      "precio_alevin": 350,
+      "dias_engorde": 42,
+      "pienso_dia": 32,
+      "peso_racion": 0.45,
+      "precio_kg": 6.5
     },
     {
       "id": "trucha",
       "nombre": "trucha",
-      "precio_allevin": 40,
-      "dias_engorde": 4,
-      "pienso_dia": 10,
-      "kg_100": 75,
-      "precio_kg": 2.8
+      "precio_alevin": 150,
+      "dias_engorde": 23,
+      "pienso_dia": 18,
+      "peso_racion": 0.3,
+      "precio_kg": 3.8
     }
   ]
 }

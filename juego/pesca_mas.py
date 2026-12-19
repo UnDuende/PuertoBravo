@@ -176,9 +176,7 @@ class PescaMas(Subsistema):
                                   ayuda=tr("Una granja de peces en la bahía: cada día da pescado que se vende solo.")))
             else:
                 out.append(Opcion(tr("Tu vivero: da unos {euros} al día").format(euros=euros(AJ.entero("vivero_dia"))), ayuda=tr("Se cobra a medianoche, en el banco.")))
-        acui = getattr(getattr(p, "sis", None), "acuicultura", None)
-        if acui is not None:
-            out += acui.opciones_lonja(refrescar)
+        out += p.sis.acuicultura.opciones_lonja(refrescar)          # tu estanque de engorde (acuicultura.py)
         return out
 
     def _al_dia(self, dia=None, azar=_AZAR):
