@@ -235,7 +235,7 @@ def test_el_pack_alquimia_es_extendido_y_trae_todo_lo_de_modelado_fisico():
     meta = json.load(open(os.path.join(pack, "pack.json"), encoding="utf-8"))
     assert meta["nombre"] == "Alquimia" and meta["tipo"] == "extendido" and meta["sonidos"] == len(packs.sonidos_del_juego())
     spec = json.load(open(os.path.join(base, "componente.json"), encoding="utf-8"))
-    assert spec["id"] == "sonidos-alquimia" and set(spec["descripciones"]) >= {"en", "pt", "ru", "vi", "pl", "zh"} and set(spec["nombres"]) >= {"en", "zh"}
+    assert spec["id"] == "sonidos-alquimia" and set(spec["descripciones"]) >= {"en", "pt", "ru", "vi", "pl", "zh", "de"} and set(spec["nombres"]) >= {"en", "zh"}
     comp = next(x for x in PC.definir_extra() if x[0] == "sonidos-alquimia")
     assert any(a.startswith("data/sonidos/alquimia/tomas/") for a in comp[3])
     assert all(os.path.isfile(PC.ORIGEN[a]) for a in comp[3])

@@ -8,7 +8,8 @@
     "ru": "Алхимия",
     "vi": "Giả kim",
     "pl": "Alchemia",
-    "zh": "炼金术"
+    "zh": "炼金术",
+    "de": "Alchemie"
   },
   "descripcion": "Pack de sonidos Alquimia, un pack extendido: los 914 sonidos del juego generados por código con el Generador de Sonidos Extendidos, sin grabaciones, con la física del pack Modelado físico y un acabado nuevo, y sonidos de su catálogo propio donde hacía falta; 225 variaciones de los que más se repiten, y disparos, explosiones, truenos, sirenas y claxon oídos de lejos y desde dentro de un local, y pitido de oídos tras un estallido cercano. Necesita la 1.8.3 o posterior. Se elige en Opciones, Sonido y música, Pack de sonidos; al elegirlo aparecen debajo sus opciones.",
   "descripciones": {
@@ -17,7 +18,8 @@
     "ru": "Набор звуков «Алхимия», расширенный набор: все 914 звуков игры, созданные кодом в «Генераторе расширенных звуков», без записей, с физикой набора «Физическое моделирование» и новой отделкой, а где нужно — со звуками из его собственного каталога; 225 вариант самых частых звуков, а также выстрелы, взрывы, гром, сирены и клаксоны, слышимые издалека и изнутри заведения, и звон в ушах после близкого взрыва. Нужна версия 1.8.3 или новее. Выбирается в разделе «Настройки», «Звук и музыка», «Набор звуков»; после выбора ниже появляются его настройки.",
     "vi": "Gói âm thanh Giả kim, một gói mở rộng: toàn bộ 914 âm thanh của trò chơi được tạo bằng mã với Trình tạo âm thanh mở rộng, không có bản ghi âm, dùng phần vật lý của gói Mô phỏng vật lý với cách hoàn thiện mới, và âm thanh từ danh mục riêng của nó khi cần; 225 biến thể của những âm thanh lặp lại nhiều nhất, cùng tiếng súng, tiếng nổ, sấm, còi hú và còi xe nghe từ xa và từ bên trong một cơ sở, và tiếng ù tai sau một vụ nổ gần. Cần phiên bản 1.8.3 trở lên. Chọn trong Tùy chọn, Âm thanh và âm nhạc, Gói âm thanh; khi chọn, các tùy chọn của gói hiện ngay bên dưới.",
     "pl": "Pakiet dźwięków Alchemia, pakiet rozszerzony: wszystkie 914 dźwięków gry wygenerowanych kodem w Generatorze Dźwięków Rozszerzonych, bez nagrań, z fizyką pakietu Modelowanie fizyczne i nowym wykończeniem, a tam, gdzie było trzeba, z dźwiękami z jego własnego katalogu; 225 wariantów najczęściej powtarzanych dźwięków oraz strzały, wybuchy, grzmoty, syreny i klaksony słyszane z daleka i z wnętrza lokalu, a także dzwonienie w uszach po bliskim wybuchu. Wymaga wersji 1.8.3 lub nowszej. Wybierz go w Opcjach, Dźwięk i muzyka, Pakiet dźwięków; po wybraniu jego opcje pojawią się poniżej.",
-    "zh": "炼金术音效包，属于扩展包：游戏的全部 914 个音效由「扩展音效生成器」用代码生成，没有录音，采用物理建模音效包的物理模型并重新打磨，必要处使用生成器自带目录中的音效；最常重复的音效另有 225 种变化，还有从远处和从室内听到的枪声、爆炸、雷声、警笛和喇叭，以及近处爆炸后的耳鸣。需要 1.8.3 或更高版本。在“选项 → 声音与音乐 → 音效包”中选择；选中后，它的选项会出现在下方。"
+    "zh": "炼金术音效包，属于扩展包：游戏的全部 914 个音效由「扩展音效生成器」用代码生成，没有录音，采用物理建模音效包的物理模型并重新打磨，必要处使用生成器自带目录中的音效；最常重复的音效另有 225 种变化，还有从远处和从室内听到的枪声、爆炸、雷声、警笛和喇叭，以及近处爆炸后的耳鸣。需要 1.8.3 或更高版本。在“选项 → 声音与音乐 → 音效包”中选择；选中后，它的选项会出现在下方。",
+    "de": "Soundpaket Alchemie, ein erweitertes Paket: alle 914 Sounds des Spiels, per Code mit dem Generator für erweiterte Sounds erzeugt, ohne Aufnahmen, mit der Physik des Pakets Physikalische Modellierung und einem neuen Feinschliff, und wo nötig mit Sounds aus seinem eigenen Katalog; 225 Varianten der am häufigsten wiederholten Sounds sowie Schüsse, Explosionen, Donner, Sirenen und Hupen aus der Ferne und aus dem Inneren eines Lokals gehört, und Ohrenpfeifen nach einer Explosion in der Nähe. Benötigt Version 1.8.3 oder neuer. Auswählbar unter Optionen, Ton und Musik, Soundpaket; nach der Auswahl erscheinen darunter seine Optionen."
   },
   "archivos": [
     {

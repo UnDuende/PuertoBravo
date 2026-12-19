@@ -20,7 +20,7 @@ def test_el_mod_y_su_ficha_dicen_que_solo_se_juega_sin_conexion():
     assert info["sin_conexion"] is True and info["descripcion"].endswith("Solo se juega sin conexión.")
     spec = json.load(open(os.path.join(BASE, "componente.json"), encoding="utf-8"))
     assert spec["descripcion"].endswith("Solo se juega sin conexión.")
-    assert set(spec["descripciones"]) == {"en", "vi", "pt", "ru", "pl", "zh"}
+    assert set(spec["descripciones"]) == {"en", "vi", "pt", "ru", "pl", "zh", "de"}
 
 
 def test_con_el_mod_instalado_no_va_al_servidor(tmp_path, monkeypatch):

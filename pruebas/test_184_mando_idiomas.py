@@ -1,5 +1,5 @@
 """Mando (1.8.4): las teclas que nombra el juego se dicen como botones del mando también en inglés, portugués, ruso,
-vietnamita, polaco y chino (motor de idiomas de juego/mando.py con data/idiomas/<código>/mando_teclas.json).
+vietnamita, polaco, chino y alemán (motor de idiomas de juego/mando.py con data/idiomas/<código>/mando_teclas.json).
 
 El idioma se fija al arrancar (los nombres de los botones se traducen al importar mando.py), así que cada idioma va en
 su propio proceso. Dos cosas: ejemplos fijos de cada idioma (lo que tiene que cambiar y lo que no: palabras que se
@@ -15,11 +15,11 @@ import subprocess
 import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-IDIOMAS = ("en", "pt", "ru", "vi", "pl", "zh")
+IDIOMAS = ("en", "pt", "ru", "vi", "pl", "zh", "de")
 # lo que se pide de cobertura (textos que el español cambia y el idioma también, en todos sus contextos), un punto por
 # debajo de lo medido en la 1.8.4, con los nombres de las teclas ya corregidos en los catálogos ruso, portugués y
-# vietnamita: en 96,7 %, pt 97 %, ru 93,9 %, vi 97,9 %, pl 95 %, zh 96,7 %
-COBERTURA = {"en": 0.95, "pt": 0.96, "ru": 0.92, "vi": 0.96, "pl": 0.94, "zh": 0.95}
+# vietnamita: en 96,7 %, pt 97 %, ru 93,9 %, vi 97,9 %, pl 95 %, zh 96,7 %; el alemán, en la 1.8.9, 91,8 %
+COBERTURA = {"en": 0.95, "pt": 0.96, "ru": 0.92, "vi": 0.96, "pl": 0.94, "zh": 0.95, "de": 0.90}
 FALSOS = 0.04                       # textos que cambian y en español no (medido: 2,6 % como mucho; casi todos, traducciones que añaden «pulsa»)
 
 # (texto, contexto, resultado): contexto pie o coche (la partida) o PANTALLA (una pantalla aparte)
@@ -72,6 +72,14 @@ EJEMPLOS = {
            ("每条分支的任务 ID 用空格分隔。", "pie", None),
            ("货真价实的 F1 赛车。", "PANTALLA", None),
            ("A 和二算一。", "PANTALLA", None)],
+    "de": [("Drück Enter, um zu bestätigen.", "pie", "Drück Knopf A, um zu bestätigen."),
+           ("Drück Q zum Erfassen und die Leertaste zum Schießen.", "pie", "Drück Trigger links zum Erfassen und Trigger rechts zum Schießen."),
+           ("Escape bricht ab.", "PANTALLA", "Knopf B bricht ab."),
+           ("Mit den Pfeiltasten gehst du.", "pie", "Mit dem linken Stick gehst du."),
+           ("Mit Pfeil links und rechts änderst du die Menge.", "PANTALLA", "Mit dem Steuerkreuz links und rechts änderst du die Menge."),
+           ("Getrennt durch Komma.", "pie", None),
+           ("Treffpunkt: Hauptstraße 5 am 4. Mai.", "PANTALLA", None),
+           ("A und B zählen zusammen.", "PANTALLA", None)],
 }
 
 # lo que corre en cada proceso: los ejemplos y, para una muestra del catálogo, en qué contextos cambia cada texto

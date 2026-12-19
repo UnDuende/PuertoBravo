@@ -86,4 +86,4 @@ El sistema de trucos (1.8.2) está pensado para crecer con PR pequeñas: un truc
 
 ## Qué falta
 
-En `README.md` y en las incidencias abiertas está lo pendiente. Lo más valioso ahora: sonido, revisar y mejorar las traducciones (inglés, portugués de Brasil, ruso, vietnamita, polaco y chino simplificado) o traer un idioma nuevo, y jugar en línea sin abrir puertos.
+En `README.md` y en las incidencias abiertas está lo pendiente. Lo más valioso ahora: sonido, revisar y mejorar las traducciones (inglés, portugués de Brasil, ruso, vietnamita, polaco, chino simplificado y alemán) o traer un idioma nuevo, y jugar en línea sin abrir puertos.

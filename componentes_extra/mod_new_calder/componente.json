@@ -8,7 +8,8 @@
   "pt": "New Calder, 1929",
   "ru": "New Calder, 1929",
   "pl": "New Calder, 1929",
-  "zh": "新卡尔德，1929"
+  "zh": "新卡尔德，1929",
+  "de": "New Calder, 1929"
  },
  "descripcion": "Una herencia de Estados Unidos: el baúl de tu bisabuelo o bisabuela, que se fue de Puerto Bravo en 1929. Al abrir su diario vives sus memorias en New Calder, una ciudad portuaria en plena Ley Seca: ocho barrios, tres familias que se disputan el contrabando, clubs de jazz clandestinos, coches y armas de época, y una historia con voces, tres bandos, traiciones y seis finales en los que acabas mandando en la ciudad. Lo que pase allí cambia tu herencia en el presente. Se juega sin conexión y en un servidor que tenga encendidos los viajes a otras épocas, como escena privada.",
  "descripciones": {
@@ -17,7 +18,8 @@
   "pt": "Uma herança dos Estados Unidos: o baú do seu bisavô ou bisavó, que saiu de Puerto Bravo em 1929. Ao abrir o diário, você vive as memórias dele em New Calder, uma cidade portuária em plena Lei Seca: oito bairros, três famílias disputando o contrabando, clubes de jazz clandestinos, carros e armas de época, e uma história com vozes, três lados, traições e seis finais em que você acaba mandando na cidade. O que acontece lá muda a sua herança no presente. Joga-se sem conexão e num servidor que tenha ligadas as viagens a outras épocas, como cena privada.",
   "ru": "Наследство из Америки: сундук вашего прадеда или прабабушки, которые уехали из Пуэрто-Браво в 1929 году. Откройте дневник и проживите их воспоминания в Нью-Калдере, портовом городе в разгар сухого закона: восемь районов, три семьи, делящие контрабанду, подпольные джаз-клубы, машины и оружие той эпохи и озвученная история с тремя сторонами, предательствами и шестью концовками, в которых вы становитесь хозяином города. То, что там произойдёт, меняет ваше наследство в настоящем. Играется без подключения к сети и на сервере, где включены путешествия в другие эпохи, как закрытая сцена.",
   "pl": "Spadek z Ameryki: kufer twojego pradziadka lub prababci, którzy wyjechali z Puerto Bravo w 1929 roku. Otwórz pamiętnik i przeżyj ich wspomnienia w New Calder, mieście portowym w czasach prohibicji: osiem dzielnic, trzy rodziny walczące o przemyt, tajne kluby jazzowe, samochody i broń z epoki oraz udźwiękowiona historia z trzema stronami, zdradami i sześcioma zakończeniami, w których rządzisz miastem. To, co się tam wydarzy, zmienia twój spadek w teraźniejszości. Gra się bez połączenia i na serwerze, który ma włączone podróże do innych epok, jako scena prywatna.",
-  "zh": "一份来自美国的遗产：你曾祖父或曾祖母的箱子，这位先人在 1929 年离开了布拉沃港。翻开日记，你便会在新卡尔德重温那段记忆——一座禁酒令时期的港口城市：八个街区，三个争夺私酒生意的家族，地下爵士俱乐部，当年的车和枪，还有一段有配音的故事，三方势力、背叛，以及六个由你最终掌管全城的结局。那边发生的事会改变你今天的遗产。可以离线游玩，也可以在开启了前往其他年代的旅行的服务器上，作为私密场景游玩。"
+  "zh": "一份来自美国的遗产：你曾祖父或曾祖母的箱子，这位先人在 1929 年离开了布拉沃港。翻开日记，你便会在新卡尔德重温那段记忆——一座禁酒令时期的港口城市：八个街区，三个争夺私酒生意的家族，地下爵士俱乐部，当年的车和枪，还有一段有配音的故事，三方势力、背叛，以及六个由你最终掌管全城的结局。那边发生的事会改变你今天的遗产。可以离线游玩，也可以在开启了前往其他年代的旅行的服务器上，作为私密场景游玩。",
+  "de": "Ein Erbe aus Amerika: die Truhe deines Urgroßvaters oder deiner Urgroßmutter, die Puerto Bravo 1929 verlassen haben. Öffne das Tagebuch und erlebe ihre Erinnerungen in New Calder, einer Hafenstadt mitten in der Prohibition: acht Viertel, drei Familien, die sich um den Schmuggel streiten, geheime Jazzclubs, Autos und Waffen der Zeit und eine vertonte Geschichte mit drei Seiten, Verrat und sechs Enden, in denen du am Ende die Stadt beherrschst. Was dort geschieht, verändert dein Erbe in der Gegenwart. Spielbar offline und auf einem Server, auf dem Reisen in andere Epochen eingeschaltet sind, als private Szene."
  },
  "archivos": [
   {
@@ -50,6 +52,10 @@
    "destino": "data/idiomas/zh/mods/new_calder.json"
   },
   {
+   "origen": "../../traduccion/de/mods/new_calder.json",
+   "destino": "data/idiomas/de/mods/new_calder.json"
+  },
+  {
    "carpeta": "../../data/voces/new_calder_es",
    "destino": "data/voces/new_calder_es"
   },
@@ -60,6 +66,10 @@
   {
    "carpeta": "../../data/voces/new_calder_pl",
    "destino": "data/voces/new_calder_pl"
+  },
+  {
+   "carpeta": "../../data/voces/new_calder_de",
+   "destino": "data/voces/new_calder_de"
   }
  ]
 }

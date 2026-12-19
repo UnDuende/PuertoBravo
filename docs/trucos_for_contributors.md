@@ -53,7 +53,7 @@ Example: "Always rain", a toggle.
 5. **Sound.** If it has its own sound, synthesise it in `juego/sintesis.py` with its own seed, register it in `juego/catalogo_sonidos.py` (group `trucos`), raise `VERSION_CACHE` and generate it in every pack (`herramientas/crear_packs.py anadir name`) and in the Genny and Physical modelling packs.
 6. **Translation.** `herramientas/i18n/extraer.py --idioma en` (and pt, ru, vi, pl, zh) lists the new texts; translate them in `traduccion/<language>/correcciones.json` and install them with `herramientas/i18n/fusionar.py --idioma <language> --instalar`. When finished, nothing may be left untranslated.
 7. **The test.** In `pruebas/test_182_trucos.py`: turn it on with `_poner(p, "lluvia_siempre")`, let a few frames pass with `robot.frames(...)` and check the effect. Also check that nothing happens without the cheat. The test `test_los_datos_tienen_cada_truco_con_su_codigo_y_su_categoria` fails if a cheat is in the code and not in the data, or the other way round.
-8. **The manual.** One line in the Cheats section of `data/docs/manual_*.html`, in every language of the game (Spanish, English, Vietnamese, Portuguese, Russian, Polish and Chinese).
+8. **The manual.** One line in the Cheats section of `data/docs/manual_*.html`, in every language of the game (Spanish, English, Vietnamese, Portuguese, Russian, Polish, Chinese and German).
 
 An action works the same way, but in step 3 you write `_a_lluvia(p, t)` and add it to `ACCIONES`; a menu is `_lluvia(p, t)` in `menus_trucos.py`, added to `SUBMENUS`.
 
