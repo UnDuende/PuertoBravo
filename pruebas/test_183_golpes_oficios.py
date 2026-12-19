@@ -142,7 +142,7 @@ def test_hombres_y_mujeres():
 
 def test_los_sonidos_nuevos():
     nuevos = [s for s, _n, _d in CAT.SONIDOS["golpes_oficios"]]
-    assert len(nuevos) == 25                                # con los tres del furgón blindado (furgon_blindado.py)
+    assert len(nuevos) == 26                                # con los tres del furgón blindado (furgon_blindado.py) y el público del ring clandestino (1.8.9)
     for s in nuevos:
         assert os.path.isfile(os.path.join("data", "sonidos", "por_defecto", s + ".flac")), s
         assert CAT.describir(s), s
