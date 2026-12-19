@@ -290,7 +290,7 @@ FOTO = ("dificultad", "velocidad_juego", "tiempo_extra", "reflejos_solos", "punt
         "rescates_graves", "rescates_reconocen", "juicios_orales", "juicios_revision", "informante_prensa", "informante_calle", "periodismo", "furgon_blindado", "estilos_juego", "estilos_intensidad",
         "adicciones_pareja", "pareja_complice", "conocidos_mas", "padrinos", "pareja_altibajos", "pareja_infiel", "pareja_banda", "pareja_oficio",
         "atropello_escena", "policia_ordenes", "policia_conductor_marcha", "policia_companero_ayuda", "policia_arma_servicio", "policia_pruebas", "policia_patrulla_operacion",      # 1.8.8: la escena del atropello (PR 226) y de agente (foro)
-        "naturaleza", "naturaleza_sonidos", "naturaleza_avistamientos", "casas_encargo", "sucesos_entorno", "sucesos_campo", "sucesos_mar",
+        "encargos_caza", "naturaleza", "naturaleza_sonidos", "naturaleza_avistamientos", "casas_encargo", "sucesos_entorno", "sucesos_campo", "sucesos_mar",
         "prestigio_tope", "prestigio_olvido", "cronicas_origen",
         "consecuencias", "impuestos_facturas", "antecedentes", "justicia_carcel", "horarios", "cuerpo_cambia", "aspecto_personal",
         "varios_protagonistas", "pareja_familiar", "noche_casa_pareja", "vida_en_persona", "citas_interactivas", "separacion_divorcio", "contrato_boda", "juicio_divorcio", "mudanza_pareja", "mudanza_normas", "mudanza_gastos", "red_social_movil",

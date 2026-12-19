@@ -1344,6 +1344,10 @@ class Caza(JuegoSonoro):
             ocio.estado(p)["capturas"].append(c)
             self.cazadas.append(c)
             p.j.stats["caza"] = p.j.stats.get("caza", 0) + 1
+            sis = getattr(getattr(p, "sis", None), "encargos_caza", None)
+            aviso = sis.al_abatida(pr, legal=(motivo is None)) if sis is not None else ""
+            if aviso:
+                frase += " " + aviso
         self.son("recoger", vol=0.6)
         self.decir(frase + " " + tr("Te quedan {c}.").format(c=self._cartuchos_txt()), True)
 
