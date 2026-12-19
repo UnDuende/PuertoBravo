@@ -136,6 +136,11 @@ _LISTAS = {
     "tipos_donar": (tr("Tipos de lugar donde se dona ropa"), tr("Uno por línea: ong (el comedor social, el banco de alimentos), ropa (el contenedor de las tiendas de ropa)...")),
     "lugares_notario": (tr("Lugares que son notaría"), tr("Identificadores de lugares, uno por línea.")),
 }
+_SONIDOS = {
+    "sonidos_zurcir": tr("Cómo suena zurcir la ropa en casa"),
+    "sonidos_arreglo": tr("Cómo suenan los arreglos de costura"),
+    "sonidos_donar": tr("Cómo suena donar ropa"),
+}
 _HUECOS = {"frases_surge": "{nombre}", "frases_empieza": "{nombre}, {dias}", "frases_madura": "{nombre}, {ventaja}, {lastre}", "frases_quitar": "{nombre}",
            "frases_habito": "{nombre}, {ventaja}, {lastre}", "frases_pareja": "{pareja}", "frases_hijos": "{hijo}", "frases_tiros": "{n}",
            "frases_dinero": "{euros}", "frases_cita": "{quien}", "frases_duelo": "{difunto}", "frases_relevo": "{difunto}, {n}",
@@ -156,6 +161,9 @@ def _campos(aj, extra=None):
         campos.append(c(k, e, "entero" if k in _ENTEROS else "decimal", ayuda, minimo=minimo, maximo=maximo, grupo=tr("Números"),
                         defecto=int(serie) if float(serie).is_integer() else serie))
     for k in aj._l:
+        if k in _SONIDOS:
+            campos.append(c(k, _SONIDOS[k], "refs", tr("Uno o varios sonidos del juego o de tu mod: suena uno al azar."), ref="sonido", grupo=tr("Sonidos")))
+            continue
         if k in _LISTAS:
             e, ayuda = _LISTAS[k]
             campos.append(c(k, e, "textos", ayuda, grupo=tr("Listas")))

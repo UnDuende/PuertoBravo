@@ -70,6 +70,7 @@ AJR = Ajustes("ropa_olor", {
     "frases_tirar": [tr("Metes {prenda} en una bolsa y a la basura. Ya no es tuya.")],
     "frases_donar": [tr("Lo dejas bien doblado para quien lo necesite. Te dan las gracias, y sales con buen sabor de boca.")],
     "lugares_arreglos": ["sl_ropa", "mf_ropa", "ropa_pb"], "tipos_donar": ["ong", "ropa"],
+    "sonidos_zurcir": ["zurcir_ropa"], "sonidos_arreglo": ["zurcir_ropa"], "sonidos_donar": ["ropa_donar"],      # ropa_usada.py
     "frases_olisquea": [tr("Un vigilante olisquea el aire y se vuelve hacia donde estás. Te ha olido antes de verte.")],
     "frases_perfume": [tr("Unas gotas de perfume. Te sientes otra persona: la gente lo notará un rato.")],
     "frases_policia_sangre": [tr("Un agente se fija en la mancha de sangre de tu ropa y se lleva la mano a la radio.")],

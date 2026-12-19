@@ -404,6 +404,12 @@
    "tipos_espejo": [
     "hotel",
     "gimnasio"
+   ],
+   "sonidos_peinarse": [
+    "peine_pelo"
+   ],
+   "sonidos_secador": [
+    "secador_pelo"
    ]
   }
  ],

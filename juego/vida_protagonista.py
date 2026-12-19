@@ -106,6 +106,7 @@ AJ = Ajustes("vida_protagonista", {
     "frases_calle_despeinado": [tr("{n} te mira el pelo y sonríe: «¿Te acabas de levantar? Pásate un peine, anda»."),
                                 tr("{n}, con confianza: «Llevas el pelo hecho un desastre. Con un peine en casa se arregla en un momento».")],
     "tipos_espejo": ["hotel", "gimnasio"],
+    "sonidos_peinarse": ["peine_pelo"], "sonidos_secador": ["secador_pelo"],     # peinarte y el secador de la peluquería (peinado.py)
     "frases_barba_crece": [tr("Te ha crecido la barba más de la cuenta: ya parece descuidada. Aféitate en casa o pásate por la barbería.")],
     "frases_afeitarte": [tr("Te afeitas con calma frente al espejo. La cara, como nueva."), tr("Espuma, cuchilla y agua fría. Afeitad[o|a] y list[o|a].")],
     "frases_vello_crece": [tr("Te ha vuelto a salir el vello y las cejas piden un repaso: ya se nota. Depílate en casa o pásate por un centro de estética.")],

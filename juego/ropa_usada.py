@@ -111,7 +111,7 @@ class RopaUsada(Subsistema):
         if g < AJR("zurcir_desde") or g <= AJR("zurcir_minimo"):
             return tr("No le hace falta: un zurcido ahora no se notaría.")
         e["g"] = max(AJR("zurcir_minimo"), g - AJR("zurcir_casa"))
-        p.son("tijeras_pelo", cat="interfaz", vol=0.5)
+        p.son(AJR.sonido("sonidos_zurcir"), cat="interfaz", vol=0.5)
         if AJR("zurcir_horas"):
             p.pasar_horas(AJR("zurcir_horas"))
         return quien_es(AJR.frase("frases_zurcir", prenda=nombre))
@@ -130,7 +130,7 @@ class RopaUsada(Subsistema):
         if not p.pagar(self.precio_arreglo(nombre)):
             return False, ""
         e["g"] = max(AJR("arreglo_minimo"), g - AJR("arreglo_sastre"))
-        p.son("tijeras_pelo", cat="interfaz", vol=0.6)
+        p.son(AJR.sonido("sonidos_arreglo"), cat="interfaz", vol=0.6)
         p.pasar_horas(1)
         return True, quien_es(AJR.frase("frases_arreglo", prenda=nombre))
 
@@ -173,7 +173,7 @@ class RopaUsada(Subsistema):
                 hechas += 1
         if not hechas:
             return tr("No hay nada que donar.")
-        p.son("basura_bolsa", cat="interfaz", vol=0.5)
+        p.son(AJR.sonido("sonidos_donar"), cat="interfaz", vol=0.5)
         st = p.mv()
         if AJR("donar_animo") and st.get("donado_dia") != p.dia:
             st["donado_dia"] = p.dia

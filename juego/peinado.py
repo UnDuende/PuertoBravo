@@ -87,7 +87,7 @@ class Peinado(Subsistema):
         d = p.vp()
         estaba = bool(d.get("despeinado"))
         d["despeinado"] = ""
-        _sonido(p, "maquillaje_brocha")
+        _sonido(p, AJ.sonido("sonidos_peinarse"))
         if AJ("peinarse_minutos"):
             p.pasar_horas(AJ("peinarse_minutos") / 60.0)
         return AJ.frase("frases_peinarte") if estaba else AJ.frase("frases_peinarte_ya")
@@ -132,7 +132,7 @@ class Peinado(Subsistema):
         c = Escena(p, tr("En el lavacabezas de {n}").format(n=nombre_sitio), al_acabar=fin)
         c.al_salir = fin
         c.paso(0.3, tr("el lavacabezas"), lambda: (c.son("salpicadura", vol=0.4), c.decir(tr("Te echan la cabeza atrás en el lavacabezas. Agua tibia y champú."))))
-        c.paso(AJ("seg_medio"), tr("el secador"), lambda: (c.son("maquinilla_pelo", vol=0.5), c.decir(tr("El secador zumba mientras te pasan el cepillo, mechón a mechón."))))
+        c.paso(AJ("seg_medio"), tr("el secador"), lambda: (c.son(AJ.sonido("sonidos_secador"), vol=0.5), c.decir(tr("El secador zumba mientras te pasan el cepillo, mechón a mechón."))))
         c.paso(AJ("seg_corto"), tr("el espejo"), lambda: c.decir(AJ.frase("frases_peinado_salon")))
         c.final = lambda: tr("Listo. Pagas {e}. Este peinado aguanta una noche sin revolverse.").format(e=euros(precio))
         p.app.abrir(c)
@@ -158,7 +158,7 @@ class Peinado(Subsistema):
         c.al_salir = fin
         c.paso(0.3, tr("te sientas"), lambda: (c.son("puerta_entrar", vol=0.4), c.decir(tr("Te sientas en el sillón y pides lo de siempre, solo un repaso."))))
         c.paso(AJ("seg_medio"), tr("las tijeras"), lambda: (c.son("tijeras_pelo"), c.decir(tr("Unos tijeretazos en las puntas y por detrás de las orejas, sin cambiar nada."))))
-        c.paso(AJ("seg_corto"), tr("el peine"), lambda: (c.son("maquillaje_brocha", vol=0.5), c.decir(tr("Te peinan como siempre y te enseñan la nuca con el espejo."))))
+        c.paso(AJ("seg_corto"), tr("el peine"), lambda: (c.son(AJ.sonido("sonidos_peinarse"), vol=0.5), c.decir(tr("Te peinan como siempre y te enseñan la nuca con el espejo."))))
         c.final = lambda: tr("Listo: tu corte de siempre, como recién hecho. Pagas {e}.").format(e=euros(precio))
         p.app.abrir(c)
 

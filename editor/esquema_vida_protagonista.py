@@ -165,6 +165,11 @@ _FRASES = {
     "casas_iniciales": (tr("Casas donde empieza a vivir un protagonista nuevo, por orden"), tr("El identificador de cada lugar, uno por línea: la primera que no sea de otro.")),
 }
 
+_SONIDOS = {
+    "sonidos_peinarse": tr("Cómo suena peinarte"),
+    "sonidos_secador": tr("Cómo suena el secador de la peluquería"),
+}
+
 
 def _campos():
     aj = vida_protagonista.AJ
@@ -175,6 +180,9 @@ def _campos():
         campos.append(c(k, e, "decimal" if decimal else "entero", ayuda, minimo=minimo, maximo=maximo, grupo=grupo,
                         defecto=int(serie) if float(serie).is_integer() else serie))
     for k in aj._l:
+        if k in _SONIDOS:
+            campos.append(c(k, _SONIDOS[k], "refs", tr("Uno o varios sonidos del juego o de tu mod: suena uno al azar."), ref="sonido", grupo=tr("Sonidos")))
+            continue
         e, huecos = _FRASES[k]
         ayuda = huecos if k in ("barba_generos", "vello_generos", "descuidos", "estilos_imagen", "estilos_entrevista", "casas_iniciales", "tipos_espejo") else \
             (tr("Una por línea; se dice una al azar. ") + (tr("Huecos: ") + huecos + "." if huecos else "")).strip()
