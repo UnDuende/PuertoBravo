@@ -548,6 +548,7 @@ POR_DEFECTO = {
     "mudanza_gastos": "mitad",     # tu parte de los gastos de su casa cada semana: mitad, poco o nada (mudanza.py)
     "tener_hijos": False,          # los hijos de las parejas (1.8.3, issue 78, familia.py): embarazo o adopción, crianza, custodia
     "familia_ritmo": "normal",     # cuánto duran el embarazo y las etapas de los hijos: normal, rapido o lento (familia.py)
+    "familia_tiempo": "juntos",    # mientras crecen tus hijos, tú y tu pareja cumplís los mismos años (juntos) o los hijos van más deprisa (hijos_deprisa) (vida_sigue._vs_anios_en)
     "familia_cuidados": "normal",  # cuánto te necesitan tus hijos: normal, poco, mucho o nada (familia.py)
     "citas_vuelven": "normal",     # Brava Cita: cuándo vuelven los perfiles que pasaste (normal, pronto, tarde o nunca) (1.8.3, issue 82)
     "mascotas_perdidas": "normal", # las mascotas perdidas de El Muelle: normal, a_menudo, poco o nunca (1.8.3, issue 82, mascotas.py)
@@ -837,6 +838,7 @@ OPCIONES = {
     "busqueda_laboratorio": ["relacionan", "nunca", "siempre"],
     "barrios_otras_vidas": ["respetar", "rivales"],
     "familia_ritmo": ["normal", "rapido", "lento"],
+    "familia_tiempo": ["juntos", "hijos_deprisa"],
     "mudanza_pareja": ["ambos", "tu", "no"],
     "taller_formas": ["todas", "de_dia", "solo_turno"],          # más formas de trabajar de mecánico (1.8.4, issue 89)
     "taller_domicilio": ["normal", "a_menudo", "pocas", "nunca"],

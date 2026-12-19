@@ -67,6 +67,7 @@
       "imprevisto_con_prob": 1,
       "imprevisto_poco": 0.5,
       "imprevisto_mucho": 2.0,
+      "gestar_edad_max": 50,
       "nombres_nino": [
         "Pablo",
         "Mateo",
@@ -226,6 +227,9 @@
       ],
       "frases_adopcion_a_casa_solo_bebe": [
         "Sales con {n} dormid{o} en brazos. A casa."
+      ],
+      "frases_edad_gestar": [
+        "La doctora os lo explica con delicadeza: a esta edad ya no es posible un embarazo. Si queréis un hijo, queda la adopción."
       ]
     }
   ],

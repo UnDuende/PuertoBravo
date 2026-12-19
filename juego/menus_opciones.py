@@ -1343,7 +1343,7 @@ def opciones(app, abrir=True, construir=False):
                     {"normal": tr("normal"), "rapido": tr("rápido, la mitad de días"), "lento": tr("lento, el doble de días")},
                     tr("Cuántos días del juego duran el embarazo, la espera de la adopción y cada etapa de tus hijos. Con normal, que es lo de serie, el embarazo dura unos nueve días, "
                        "un bebé lo es unos cuatro, la niñez unos diez y la adolescencia unos seis; luego es adulto. Con rápido, la mitad; con lento, el doble. Los días exactos están en los datos."),
-                    depende=D("tener_hijos")),
+                    depende=D("tener_hijos")), *menus_familia.opciones_tiempo(lista_p, D),      # tú y tu pareja, al ritmo de los hijos
             lista_p("familia_cuidados", tr("Cuánto te necesitan tus hijos"),
                     {"normal": tr("normal"), "poco": tr("poco, se apañan con menos"), "mucho": tr("mucho, te necesitan a menudo"), "nada": tr("nada, sin descuidos ni servicios sociales")},
                     tr("Cada día que vive contigo, tu hijo necesita que le cuides; si no, está triste, te quiere menos y tu pareja te lo reprocha. Con normal, que es lo de serie, basta con "

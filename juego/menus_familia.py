@@ -63,6 +63,19 @@ def nombre_de(m, h):
     return huecos(m["nombre"], h)
 
 
+# ====================================================================== Opciones
+def opciones_tiempo(lista_p, D):
+    """«El paso del tiempo en la familia», junto al ritmo de la familia (menus_opciones)."""
+    return [lista_p("familia_tiempo", tr("El paso del tiempo en la familia"),
+                    {"juntos": tr("todos al mismo ritmo"), "hijos_deprisa": tr("los hijos más deprisa que los adultos")},
+                    tr("Tus hijos crecen en pocos días del juego: con el ritmo normal, de bebé a mayor de edad en unos veinte. Con todos al mismo ritmo, que es lo de serie, "
+                       "mientras crece un hijo menor de edad, tú y tu pareja cumplís los mismos años que él: si tu hijo pasa diez años, vosotros también, y lo notas en tu edad, "
+                       "en la de tu pareja y en la de tu familia. Cuando ya no hay hijos que crecer, volvéis a cumplir años al ritmo de la opción Envejecer. Con los hijos más deprisa "
+                       "que los adultos, como antes, ellos crecen a su ritmo y vosotros seguís cumpliendo años despacio, al ritmo de Envejecer. Con Envejecer en no, los adultos "
+                       "no cumplen años con ninguna de las dos. Al cambiarla, nadie cumple de golpe los años de antes: solo cambia lo que viene."),
+                    depende=D("tener_hijos"))]
+
+
 # ====================================================================== pedir un nombre
 def entrada_nombre(p, sexo, al_aceptar, inicial=""):
     """La entrada de texto del nombre, sin abrir: se escribe, o Tabulador pasa por los nombres de ejemplo de los datos."""
@@ -628,6 +641,10 @@ def tratamiento(p):
     plan = f.get("plan") or {}
     if f.get("trat_dia") == p.dia:
         app.decir(tr("Hoy ya lo habéis intentado. Mañana, otra vez."), True)
+        return
+    if not p.fam_puede_gestar(plan.get("quien") or "tu", p.persona_social(plan.get("pareja")) or {}):
+        app.son("error")
+        app.decir(AJ.frase("frases_edad_gestar"), True)
         return
     if not _puede_pagar(p, AJ.entero("tratamiento_coste")):
         return

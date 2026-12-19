@@ -37,6 +37,7 @@ _NUM = {
     "imprevisto_mucho": (tr("Por cuánto se multiplica sin buscarlo, con la opción en mucho"), _G_RIT, tr("2 es el doble."), 0, 10),
     "tratamiento_coste": (tr("Lo que cuesta cada intento del tratamiento de fertilidad"), _G_EMB, "", 0, 1000000),
     "tratamiento_prob": (tr("Por ciento de que salga cada intento"), _G_EMB, "", 0, 100),
+    "gestar_edad_max": (tr("Edad hasta la que se puede gestar"), _G_EMB, tr("Con la opción Envejecer: desde esta edad, ni embarazo ni tratamiento, y queda la adopción. Con cero, sin límite."), 0, 120),
     "embarazo_dias": (tr("Días del juego que dura el embarazo"), _G_EMB, tr("Con el ritmo normal."), 1, 365),
     "visitas": (tr("Visitas al hospital durante el embarazo"), _G_EMB, "", 1, 9),
     "visita_coste": (tr("Lo que cuesta cada visita"), _G_EMB, tr("Con cero, la sanidad pública: gratis."), 0, 100000),
@@ -121,6 +122,7 @@ _FRASES = {
     "frases_adopcion_a_casa_bebe": (tr("Os vais a casa con vuestro bebé adoptado"), _H),
     "frases_adopcion_a_casa_solo": (tr("Te vas a casa con tu hijo adoptado, sin la pareja"), _H),
     "frases_adopcion_a_casa_solo_bebe": (tr("Te vas a casa con tu bebé adoptado, sin la pareja"), _H),
+    "frases_edad_gestar": (tr("Ya no se puede gestar por la edad"), ""),
 }
 
 _ETAPAS_ID = [("bebe", tr("bebé")), ("nino", tr("niño")), ("adolescente", tr("adolescente")), ("adulto", tr("adulto"))]

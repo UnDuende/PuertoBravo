@@ -283,11 +283,12 @@ class FamiliaProta(Subsistema):
 
     # ------------------------------------------------------------------ cuando la historia sigue con otra persona
     def edad(self, x):
-        """Los años de un miembro: los de su ficha de hijo si lo fue de quien murió, o los de los datos (None si no los dicen)."""
+        """Los años de un miembro: los de su ficha de hijo si lo fue de quien murió, o los de los datos y los que han pasado
+        para los adultos (None si no los dicen)."""
         if isinstance(x.get("hijo"), dict):
             return self.p.fam_anios(x["hijo"])
         try:
-            return int(x["edad"]) if x.get("edad") not in (None, "") else None
+            return int(x["edad"]) + int(self.p.vs_anios_pasados()) if x.get("edad") not in (None, "") else None
         except (TypeError, ValueError):
             return None
 
