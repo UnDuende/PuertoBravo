@@ -160,7 +160,8 @@
    "sistemas": [
     "vida_mas",
     "mundo_vida",
-    "mente"
+    "mente",
+    "parcela_campo"
    ],
    "estado": "online",
    "version_cambio": "",

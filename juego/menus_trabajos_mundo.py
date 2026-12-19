@@ -8,7 +8,7 @@ se juegan están en faenas.py.
 from .i18n import tr
 import random
 
-from . import faenas, menus_iglesia, trabajos_mundo as TM
+from . import contenido, faenas, menus_iglesia, trabajos_mundo as TM
 from .menus import Menu, Opcion
 from .trabajos_mundo import AJ, euros_txt, hora_txt
 
@@ -214,15 +214,14 @@ def menu_parcela(p, l, campo):
     def ops():
         lista = [Opcion(lambda: p.parcela_estado_txt(), ayuda=tr("Cómo está tu parcela. Intro lo vuelve a leer."))]
         precio = int(TM._num(campo, "parcela_precio", AJ("parcela_precio")))
-        if p.en_servidor:
-            lista.append(Opcion(tr("Alquilar una parcela: no se puede en un servidor"), ayuda=tr("En un servidor en línea el dinero lo arbitra él.")))
-            return lista
+        if not contenido.permite(p, "parcela_campo"):
+            return lista + contenido.opciones_fuera(p, "parcela_campo", Opcion, tr("Tu parcela en {nombre}").format(nombre=l.nombre))
         tiene = p.parcela_tiene()
         lista.append(Opcion((tr("Renovar el alquiler {d} días más: {e}") if tiene else tr("Alquilar una parcela {d} días: {e}")).format(d=AJ.entero("parcela_dias"), e=euros_txt(precio)), alquilar,
                             ayuda=tr("Si se acaba el alquiler sin renovarlo, pierdes la parcela con lo que tenga sembrado.")))
         if tiene:
             if p.parcela_cultivo() is None:
-                if not p.parcela().get("labrada"):
+                if not p.parcela().get("labrada") and not p.en_servidor:
                     lista.append(Opcion(tr("Labrar la parcela con el tractor"), labrar, ayuda=tr("Dos surcos con el tractor, siguiendo el surco de oído. Lo que siembres después crecerá más fuerte. Con lluvia no se puede."), callado=True))
                 lista.append(Opcion(tr("Sembrar"), sembrar, ayuda=tr("Lo que se siembra depende de la estación.")))
             else:

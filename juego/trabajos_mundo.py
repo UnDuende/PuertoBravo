@@ -27,6 +27,7 @@ autobús.
 from .i18n import tr
 import random
 
+from . import contenido
 from .ajustes import Ajustes
 
 AJ = Ajustes("trabajos_mundo", {
@@ -506,8 +507,8 @@ class TrabajosMundo:
     def parcela_alquilar(self, campo):
         pa = self.parcela()
         precio = int(_num(campo, "parcela_precio", AJ("parcela_precio")))
-        if self.en_servidor:
-            return self.decir(tr("En un servidor en línea no se alquilan parcelas: el dinero lo arbitra él."), True)
+        if not contenido.permite(self, "parcela_campo"):
+            return self.decir(contenido.motivo(self, "parcela_campo"), True)
         if not self.pagar(precio):
             return False
         dias = AJ.entero("parcela_dias")
@@ -613,11 +614,12 @@ class TrabajosMundo:
         kg = int(pa.get("kg", 0) or 0)
         if kg <= 0:
             return self.decir(tr("No tienes cosecha que vender."), True)
-        if self.en_servidor:
-            return self.decir(tr("En un servidor en línea la cooperativa no compra cosechas: el dinero lo arbitra él."), True)
+        if not contenido.permite(self, "parcela_campo"):
+            return self.decir(contenido.motivo(self, "parcela_campo"), True)
         euros = int(kg * self.parcela_precio_hoy())
         nombre = pa.get("kg_nombre", "")
         pa["kg"] = 0
+        contenido.ingreso(self, "vida", euros)
         self.dar_dinero(euros)
         self.j.stats["cosecha_vendida"] = self.j.stats.get("cosecha_vendida", 0) + euros
         self.cambiar_ciudadania(0.5)
