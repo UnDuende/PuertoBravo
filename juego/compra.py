@@ -128,6 +128,31 @@ PRODUCTOS = [
     _pr("ensalada_envasada", tr("Ensalada envasada"), "preparados", 4, 2, "nevera", hambre=24, sed=10, salud=8, desc=tr("Para comer sin cocinar, en casa o por la calle.")),
     _pr("patatas_fritas", tr("Bolsa de patatas fritas"), "preparados", 2, hambre=14, animo=1, desc=tr("Para picar. Llena poco.")),
     _pr("chocolatina", tr("Chocolatina"), "preparados", 1, hambre=10, animo=2, desc=tr("Un capricho: llena poco y anima.")),
+    _pr("harina", tr("Harina, una bolsa de un kilo"), "despensa", 1, desc=tr("Harina de trigo para pan, masas y guisos. Un básico que dura meses en la despensa.")),
+    _pr("aceite", tr("Aceite de oliva, una botella"), "despensa", 4, desc=tr("Aceite de oliva virgen de la almazara. Se usa para freír, aliñar y conservar.")),
+    _pr("vinagre", tr("Vinagre, una botella"), "despensa", 2, desc=tr("Ácido y aromático. Da vida a ensaladas y gazpachos.")),
+    _pr("sal", tr("Sal, un paquete"), "despensa", 1, desc=tr("Sal fina de cocina. Realza cualquier plato y conserva la carne.")),
+    _pr("azucar", tr("Azúcar, un paquete"), "despensa", 1, desc=tr("Azúcar blanco para postres, bebidas y conservas.")),
+    _pr("pimenton", tr("Pimentón, un bote"), "despensa", 2, desc=tr("Pimentón molido y ahumado. Tiñe y perfuma los guisos.")),
+    _pr("hierbas", tr("Hierbas aromáticas, un manojo"), "despensa", 2, 14, desc=tr("Romero, tomillo y orégano del campo. Un manojo que perfuma la cocina.")),
+    _pr("vino", tr("Vino de la tierra, una botella"), "bebidas", 5, desc=tr("Vino tinto joven de la cooperativa. Para cocinar y para la mesa.")),
+    _pr("mermelada", tr("Mermelada casera, un tarro"), "despensa", 3, 60, hambre=10, desc=tr("Mermelada de fruta del huerto. Dulce, densa y con sabor a temporada.")),
+    _pr("tomate_conserva", tr("Tomate en conserva, un tarro"), "despensa", 2, 90, desc=tr("Tomate triturado y cocido al fuego lento. La base de muchos guisos.")),
+    _pr("mantequilla", tr("Mantequilla, un paquete"), "lacteos", 2, 15, "nevera", desc=tr("Mantequilla de leche de la granja. Para untar, saltear y hornear.")),
+    dict(_pr("fresas", tr("Fresas, una caja"), "fruteria", 3, 3, "nevera", hambre=8, salud=3, desc=tr("Fresas maduras y fragantes. Se comen solas o en postres.")), solo_granja=True),
+    dict(_pr("cerezas", tr("Cerezas, un kilo"), "fruteria", 4, 4, "nevera", hambre=12, salud=3, desc=tr("Cerezas oscuras y dulces, recién cogidas del cerezo.")), solo_granja=True),
+    dict(_pr("melocotones", tr("Melocotones, un kilo"), "fruteria", 2, 5, "nevera", hambre=12, sed=6, salud=3, desc=tr("Melocotones jugosos con la piel aterciopelada.")), solo_granja=True),
+    dict(_pr("higos", tr("Higos, un kilo"), "fruteria", 3, 3, "nevera", hambre=12, salud=3, desc=tr("Higos tiernos y muy dulces, de la higuera del huerto.")), solo_granja=True),
+    dict(_pr("almendras", tr("Almendras, una bolsa"), "despensa", 4, 120, hambre=8, salud=3, desc=tr("Almendras secas de la granja. Para picar o para postres.")), solo_granja=True),
+    dict(_pr("habas", tr("Habas, un kilo"), "fruteria", 2, 5, "nevera", hambre=10, salud=4, desc=tr("Habas verdes y bastas. Un guiso de cuchara de toda la vida.")), solo_granja=True),
+    dict(_pr("judias", tr("Judías verdes, un kilo"), "fruteria", 2, 5, "nevera", hambre=8, salud=4, desc=tr("Judías verdes tiernas para hervir, saltear o guisar.")), solo_granja=True),
+    dict(_pr("zanahorias", tr("Zanahorias, un kilo"), "fruteria", 1, 8, "nevera", hambre=8, salud=4, desc=tr("Zanahorias dulces y crujientes, recién arrancadas.")), solo_granja=True),
+    dict(_pr("calabacines", tr("Calabacines, un kilo"), "fruteria", 1, 5, "nevera", hambre=8, salud=3, desc=tr("Calabacines tiernos, de piel fina y carne clara.")), solo_granja=True),
+    dict(_pr("espinacas", tr("Espinacas, un kilo"), "fruteria", 2, 3, "nevera", hambre=6, salud=5, desc=tr("Espinacas verdes y frescas, llenas de hierro.")), solo_granja=True),
+    dict(_pr("acelgas", tr("Acelgas, un kilo"), "fruteria", 2, 3, "nevera", hambre=6, salud=5, desc=tr("Acelgas de hoja ancha y penca blanca, para guisar o saltear.")), solo_granja=True),
+    dict(_pr("rabanos", tr("Rábanos, un manojo"), "fruteria", 1, 5, "nevera", hambre=5, salud=3, desc=tr("Rábanos rojos y picantes, para ensalada.")), solo_granja=True),
+    dict(_pr("melon", tr("Melón, uno"), "fruteria", 3, 5, "nevera", hambre=8, sed=12, salud=3, desc=tr("Melón de la parcela, dulce y lleno de agua.")), solo_granja=True),
+    dict(_pr("leche_cabra", tr("Leche de cabra, un litro"), "lacteos", 2, 4, "nevera", hambre=6, sed=30, salud=3, bebida=True, desc=tr("Leche de cabra fresca de la granja. Se bebe o se cuaja en queso.")), solo_granja=True),
 ]
 
 TIPOS_TIENDA = [
@@ -164,6 +189,22 @@ RECETAS = [
         tr("El plato de los domingos. Lleva marisco fresco, que hay que comprar en un mercado o en un supermercado.")),
     _re("potaje", tr("Potaje de garbanzos"), ["garbanzos", "caldo", "patatas", "ajos"], 55, 4, 88, 15, 36, 3, 4, "hervir", tr("Todo sale de la despensa: nada de esto caduca pronto.")),
     _re("lentejas", tr("Lentejas con chorizo"), ["lentejas", "chorizo", "patatas", "cebollas"], 60, 5, 90, 15, 40, 4, 4, "hervir", tr("Una hora de olla, cinco raciones y cuatro días de nevera.")),
+    _re("tostadas_tomate", tr("Tostadas con tomate y aceite"), ["pan", "tomates", "aceite", "ajos"], 10, 2, 55, 8, 8, 3, 2, "no", tr("Pan tostado frotado con ajo, tomate rallado y un hilo de aceite.")),
+    _re("gazpacho", tr("Gazpacho de la huerta"), ["tomates", "pimientos", "cebollas", "aceite", "vinagre", "sal"], 20, 4, 55, 45, 15, 3, 3, "no", tr("Sopa fría de verduras batidas. En verano no hay cosa mejor.")),
+    _re("pisto", tr("Pisto de la huerta"), ["tomates", "pimientos", "calabacines", "cebollas", "aceite", "sal"], 40, 4, 75, 15, 25, 4, 4, "freir", tr("Verduras lentas en sartén ancha, a fuego bajo y sin prisa.")),
+    _re("menestra", tr("Menestra de verduras"), ["judias", "zanahorias", "patatas", "cebollas", "aceite", "sal", "hierbas"], 45, 4, 80, 15, 30, 4, 4, "hervir", tr("Cada verdura en su punto, con hierbas del campo.")),
+    _re("ensalada_granja", tr("Ensalada de la granja"), ["lechuga", "tomates", "pimientos", "aceite", "sal"], 10, 2, 55, 25, 25, 3, 2, "no", tr("Lechuga, tomate y pimiento recién cogidos, con aceite y sal.")),
+    _re("revuelto_calabacin", tr("Revuelto de calabacín"), ["calabacines", "huevos", "cebollas", "aceite", "sal"], 15, 2, 70, 8, 18, 3, 2, "freir", tr("Huevos cremosos con calabacín pochado en la sartén.")),
+    _re("arroz_verduras", tr("Arroz con verduras"), ["arroz", "zanahorias", "judias", "pimientos", "tomates", "aceite", "sal"], 40, 4, 88, 15, 28, 4, 4, "hervir", tr("Arroz de grano suelto con la verdura de temporada.")),
+    _re("pollo_al_ajillo", tr("Pollo al ajillo"), ["pollo", "ajos", "aceite", "vino", "sal", "hierbas"], 35, 3, 90, 10, 30, 6, 3, "freir", tr("Pollo dorado con mucho ajo y un chorro de vino de la tierra.")),
+    _re("migas", tr("Migas del pastor"), ["pan", "ajos", "aceite", "sal", "pimenton", "chorizo"], 25, 3, 82, 8, 20, 4, 3, "freir", tr("Pan duro desmigado con ajo, pimentón y chorizo. Comida de campo.")),
+    _re("arroz_con_leche", tr("Arroz con leche"), ["arroz", "leche", "azucar", "mantequilla"], 35, 4, 70, 20, 10, 8, 3, "hervir", tr("Arroz cremoso cocido en leche con azúcar y mantequilla.")),
+    _re("natillas", tr("Natillas de la abuela"), ["leche", "huevos", "azucar", "mantequilla"], 25, 4, 60, 15, 8, 8, 3, "hervir", tr("Yemas, leche y azúcar al fuego, sin dejar de remover.")),
+    _re("tarta_fruta", tr("Tarta de fruta de la granja"), ["harina", "mantequilla", "azucar", "huevos", "fresas"], 50, 6, 65, 8, 8, 10, 4, "no", tr("Masa quebrada con crema y fresas del huerto.")),
+    _re("crepes", tr("Crepes de leche y harina"), ["harina", "leche", "huevos", "mantequilla", "azucar"], 25, 4, 72, 10, 10, 6, 2, "freir", tr("Masa fina en sartén, para rellenar con lo que tengas a mano.")),
+    _re("pizza_casera", tr("Pizza casera de tomate y queso"), ["harina", "tomate_conserva", "queso", "hierbas", "aceite", "sal"], 40, 4, 95, 12, 30, 6, 3, "no", tr("Masa de harina con tomate en conserva, queso y hierbas.")),
+    _re("mermelada_tostada", tr("Tostadas con mermelada y mantequilla"), ["pan", "mermelada", "mantequilla"], 5, 2, 55, 5, 5, 5, 2, "no", tr("Pan tostado, mantequilla fundida y mermelada casera.")),
+    _re("batido_fresas", tr("Batido de fresas"), ["leche", "fresas", "azucar"], 5, 2, 55, 30, 10, 5, 1, "no", tr("Leche, fresas y azúcar batidas bien frías.")),
 ]
 
 FUEGOS = {"no": (tr("sin fuego"), None), "freir": (tr("a la sartén"), "cocina_freir"), "hervir": (tr("a la olla"), "cocina_hervir")}
@@ -297,7 +338,7 @@ class Compra:
         out = []
         for pid in tipo.get("pasillos") or []:
             pa = por_id.get(pid)
-            genero = [x for x in todos if x.get("pasillo") == pid]
+            genero = [x for x in todos if x.get("pasillo") == pid and not x.get("solo_granja")]
             if pa and genero:
                 out.append((pa, genero))
         return out

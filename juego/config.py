@@ -306,6 +306,7 @@ POR_DEFECTO = {
     "huerto": True,         # el huerto de la granja, con su invernadero (huerto.py)
     "frutales": True,       # los frutales, olivos y viñas de la granja (huerto.py)
     "agroindustria": True,  # el obrador de la granja y vender lo elaborado (agroindustria.py)
+    "despensa_campo": True,  # la cesta de la granja a casa y vender género a los restaurantes (despensa_campo.py)
     "ganaderia": True,      # la ganadería de la granja: pienso, crías, pastoreo, veterinario, seguro y lo que da (ganaderia.py)
     "campo_vida": True,     # la vida rural: concurso, verbena, rescates, catástrofes y prestigio en la cooperativa (campo_vida.py)
     "casa_rural": "normal",      # las casas rurales: normal | tranquila | no (campo_vida.py)
