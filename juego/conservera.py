@@ -31,7 +31,7 @@ AJ = Ajustes("conservera", {"materiales_pct": 40, "tandas": 3}, {
     "frases_dejar": [tr("Dejas {n} piezas para {receta}. Pagas {euros} y estarán listas dentro de {horas}.")],
     "frases_tandas": [tr("Ya tienes {n} tandas curándose. Recoge alguna antes de dejar más.")],
     "frases_no_lista": [tr("Todavía no está: faltan {horas}.")],
-    "frases_recoger": [tr("Recoges {n} piezas de {receta}. Ahora valen {euros}.")],
+    "frases_recoger": [tr("Ya está tu tanda para {receta}: recoges {n} piezas, que ahora valen {euros}.")],
 }, cero=("materiales_pct",))
 
 # La receta de serie, por si faltan en los datos: una, para que el obrador nunca esté vacío.

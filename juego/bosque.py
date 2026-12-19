@@ -373,7 +373,8 @@ class Bosque(Subsistema):
                     s=sp["plazas"], kg=_kg(sp["madera_kg"]), madera=sp["madera"]) if sp["plazas"] > 1 else tr(
                     "Al cortarlo da unos {kg} kilos de troncos de {madera}.").format(kg=_kg(sp["madera_kg"]), madera=sp["madera"])
                 out.append(Opcion(tr("Plantar uno: {uno}, {euros}, para cortar en {dias} días").format(uno=sp["uno"], euros=euros(sp["precio_planton"]), dias=sp["dias"]),
-                                  hacer(lambda s=sp: self.plantar(s["id"], 1)), ayuda=ayuda))
+                                  hacer(lambda s=sp: self.plantar(s["id"], 1)), ayuda=ayuda + " " + tr("Con Mayúsculas Intro eliges cuántos."),
+                                  varios=lambda n, s=sp: hacer(lambda: self.plantar(s["id"], n))()))
                 diez = 10
                 out.append(Opcion(tr("Plantar {n} {especie}: {euros}").format(n=diez, especie=sp["nombre"], euros=euros(sp["precio_planton"] * diez)),
                                   hacer(lambda s=sp: self.plantar(s["id"], diez)), ayuda=ayuda))

@@ -12403,7 +12403,7 @@
         "Todavía no está: faltan {horas}."
       ],
       "frases_recoger": [
-        "Recoges {n} piezas de {receta}. Ahora valen {euros}."
+        "Ya está tu tanda para {receta}: recoges {n} piezas, que ahora valen {euros}."
       ]
     }
   ],
