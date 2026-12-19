@@ -1184,7 +1184,8 @@
    "sistemas": [
     "ganaderia",
     "maquinaria_campo",
-    "campo_vida"
+    "campo_vida",
+    "servicios_rurales"
    ],
    "estado": "online",
    "version_cambio": "",

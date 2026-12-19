@@ -316,7 +316,7 @@ FOTO = ("dificultad", "velocidad_juego", "tiempo_extra", "reflejos_solos", "punt
         "pareja_se_entera", "cafeina", "venta_casas", "inquilinos_trato", "tope_ingresos", "embarazo_imprevisto", "celos_pareja", "planes_amigos",
         "permitir_trucos", "trucos_amigos", "aliados_policia", "busqueda_laboratorio", "atracos_noche", "desarmar", "familia_ritmo", "familia_tiempo", "familia_cuidados",
         "epoca_presente", "ventanillas", "taxi_llaves", "grua_llaves", "aficiones_material", "instituto", "permiso_salir",
-        "ganaderia", "campo_vida", "casa_rural", "campo_conflictos", "campo_crimen", "ganado_retirada")
+        "ganaderia", "campo_vida", "casa_rural", "campo_conflictos", "campo_crimen", "ganado_retirada", "servicios_rurales")
 
 
 def foto(cfg):

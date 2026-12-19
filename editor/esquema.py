@@ -1933,6 +1933,8 @@ from . import esquema_bosque  # noqa: E402  (el bosque y la madera: la parcela f
 esquema_bosque.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_maquinaria_campo  # noqa: E402  (la maquinaria agrícola: tractor, cosechadora y alquileres)
 esquema_maquinaria_campo.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_servicios_rurales  # noqa: E402  (los servicios rurales y el voluntariado del pueblo)
+esquema_servicios_rurales.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_criptas, esquema_ring_calle  # noqa: E402  (las criptas del cementerio y las peleas clandestinas)
 esquema_criptas.aplicar(ESQUEMAS, SECCIONES)
 esquema_ring_calle.aplicar(ESQUEMAS, SECCIONES)

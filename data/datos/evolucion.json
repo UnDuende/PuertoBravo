@@ -13504,5 +13504,152 @@
       ],
       "cosecha": true
     }
+  ],
+  "servicios_rurales": [
+    {
+      "id": "clinica_rural",
+      "nombre": "Llevar material al consultorio del pueblo",
+      "horas": 2,
+      "coste": 40,
+      "ciudadania": 1.5,
+      "prestigio": 2,
+      "cada": 3,
+      "ayuda": "Gasas, vendas y medicinas para el consultorio del pueblo.",
+      "hecho": "Llevas gasas, vendas y material de curas al consultorio del pueblo: la enfermera te lo agradece delante de todos."
+    },
+    {
+      "id": "veterinario",
+      "nombre": "Ayudar en la campaña de vacunación del ganado",
+      "horas": 3,
+      "coste": 25,
+      "ciudadania": 1.5,
+      "prestigio": 2,
+      "cada": 4,
+      "ayuda": "Sujetas y registras el ganado mientras el veterinario vacuna.",
+      "hecho": "Pasas la mañana con el veterinario vacunando al ganado del pueblo."
+    },
+    {
+      "id": "comedor_escolar",
+      "nombre": "Donar comida al comedor escolar",
+      "horas": 2,
+      "coste": 60,
+      "ciudadania": 2,
+      "prestigio": 3,
+      "cada": 4,
+      "ayuda": "Compras y llevas comida fresca al colegio del pueblo.",
+      "hecho": "Llevas la compra al comedor escolar: los niños del pueblo comerán caliente esta semana."
+    },
+    {
+      "id": "banco_alimentos",
+      "nombre": "Repartir en el banco de alimentos",
+      "horas": 3,
+      "coste": 0,
+      "ciudadania": 2,
+      "prestigio": 2,
+      "cada": 3,
+      "ayuda": "Clasificas y repartes cajas entre las familias del pueblo.",
+      "hecho": "Pasas la tarde clasificando y repartiendo cajas en el banco de alimentos."
+    },
+    {
+      "id": "bomberos_voluntarios",
+      "nombre": "Hacer guardia con los bomberos voluntarios",
+      "horas": 4,
+      "coste": 0,
+      "ciudadania": 2.5,
+      "prestigio": 3,
+      "cada": 5,
+      "ayuda": "Revisas el camión, las mangueras y el depósito con la cuadrilla del pueblo.",
+      "hecho": "Haces guardia con los bomberos voluntarios: revisáis el camión y las mangueras por si hay un aviso."
+    },
+    {
+      "id": "patrulla_forestal",
+      "nombre": "Salir de patrulla con los guardas forestales",
+      "horas": 4,
+      "coste": 0,
+      "ciudadania": 2,
+      "prestigio": 2,
+      "cada": 5,
+      "ayuda": "Recorres los caminos del monte con los guardas, mirando por el fuego y los furtivos.",
+      "hecho": "Sales de patrulla con los guardas forestales por los caminos del monte."
+    },
+    {
+      "id": "replantar",
+      "nombre": "Replantar árboles en el monte",
+      "horas": 4,
+      "coste": 30,
+      "ciudadania": 2,
+      "prestigio": 3,
+      "cada": 7,
+      "ayuda": "Compras plantones y ayudas a replantar la ladera quemada o talada.",
+      "hecho": "Plantas una fila de árboles jóvenes en la ladera con la cuadrilla del pueblo."
+    },
+    {
+      "id": "invasoras",
+      "nombre": "Quitar plantas invasoras de la ribera",
+      "horas": 3,
+      "coste": 0,
+      "ciudadania": 1.5,
+      "prestigio": 2,
+      "cada": 5,
+      "ayuda": "Arrancas rebrotes y cañaverales invasores para dejar sitio a la vegetación de aquí.",
+      "hecho": "Arrancas plantas invasoras de la ribera y las dejas amontonadas para que se las lleven."
+    },
+    {
+      "id": "escuela_agraria",
+      "nombre": "Dar una clase práctica en la escuela agraria",
+      "horas": 2,
+      "coste": 0,
+      "ciudadania": 1.5,
+      "prestigio": 2,
+      "cada": 6,
+      "ayuda": "Enseñas poda, injerto o cuidado del ganado a los alumnos del pueblo.",
+      "hecho": "Das una clase práctica de poda y cuidado del campo en la escuela agraria."
+    },
+    {
+      "id": "cooperativa_voto",
+      "nombre": "Asistir a la asamblea de la cooperativa",
+      "horas": 2,
+      "coste": 0,
+      "ciudadania": 1,
+      "prestigio": 2,
+      "cada": 7,
+      "ayuda": "Votas las cuentas y los proyectos de riego y almacén de la cooperativa.",
+      "hecho": "Asistes a la asamblea de la cooperativa y votas las cuentas del año."
+    },
+    {
+      "id": "fiesta_cosecha",
+      "nombre": "Ayudar en la fiesta de la cosecha",
+      "horas": 4,
+      "coste": 0,
+      "ciudadania": 2,
+      "prestigio": 3,
+      "cada": 14,
+      "ayuda": "Montas mesas, tiendas y juegos para la fiesta del pueblo.",
+      "hecho": "Ayudas a montar la fiesta de la cosecha: el pueblo entero sale a celebrarlo."
+    },
+    {
+      "id": "biblioteca_movil",
+      "nombre": "Llevar libros en la biblioteca móvil",
+      "horas": 2,
+      "coste": 0,
+      "ciudadania": 1.5,
+      "prestigio": 1,
+      "cada": 7,
+      "ayuda": "Repartes novelas y manuales por las casas y las escuelas del valle.",
+      "hecho": "Repartes libros con la biblioteca móvil por las casas y las escuelas del valle."
+    }
+  ],
+  "ajuste_servicios_rurales": [
+    {
+      "id": "general",
+      "semana_max": 3,
+      "animo": 3,
+      "frases_hoy_ya": [
+        "Hoy ya has echado una mano. Vuelve mañana."
+      ],
+      "frases_semana": [
+        "Esta semana ya has hecho bastante por el pueblo: los vecinos te dicen que descanses, que ya habrá ocasión."
+      ]
+    }
   ]
 }
