@@ -613,7 +613,8 @@
       "precio_kg": 0.4,
       "semilla": 28,
       "suelo": -7,
-      "helada": 0
+      "helada": 0,
+      "polinizacion": 0
     },
     {
       "id": "maiz",
@@ -631,7 +632,8 @@
       "precio_kg": 0.36,
       "semilla": 35,
       "suelo": -10,
-      "helada": 50
+      "helada": 50,
+      "polinizacion": 0
     },
     {
       "id": "patata",
@@ -649,7 +651,8 @@
       "precio_kg": 0.35,
       "semilla": 60,
       "suelo": -5,
-      "helada": 40
+      "helada": 40,
+      "polinizacion": 0
     },
     {
       "id": "cebolla",
@@ -667,7 +670,8 @@
       "precio_kg": 0.45,
       "semilla": 30,
       "suelo": -4,
-      "helada": 5
+      "helada": 5,
+      "polinizacion": 0
     },
     {
       "id": "avena",
@@ -686,7 +690,8 @@
       "precio_kg": 0.36,
       "semilla": 26,
       "suelo": -6,
-      "helada": 0
+      "helada": 0,
+      "polinizacion": 0
     },
     {
       "id": "centeno",
@@ -705,7 +710,8 @@
       "precio_kg": 0.38,
       "semilla": 25,
       "suelo": -7,
-      "helada": 0
+      "helada": 0,
+      "polinizacion": 0
     },
     {
       "id": "garbanzos",
@@ -724,7 +730,8 @@
       "precio_kg": 1.3,
       "semilla": 30,
       "suelo": 8,
-      "helada": 15
+      "helada": 15,
+      "polinizacion": 0
     },
     {
       "id": "lentejas",
@@ -743,7 +750,8 @@
       "precio_kg": 1.5,
       "semilla": 28,
       "suelo": 8,
-      "helada": 10
+      "helada": 10,
+      "polinizacion": 0
     },
     {
       "id": "alfalfa",
@@ -763,7 +771,8 @@
       "precio_kg": 0.2,
       "semilla": 22,
       "suelo": 12,
-      "helada": 0
+      "helada": 0,
+      "polinizacion": 0
     },
     {
       "id": "colza",
@@ -782,7 +791,8 @@
       "precio_kg": 0.55,
       "semilla": 24,
       "suelo": -6,
-      "helada": 0
+      "helada": 0,
+      "polinizacion": 20
     },
     {
       "id": "remolacha_azucarera",
@@ -800,7 +810,8 @@
       "precio_kg": 0.08,
       "semilla": 40,
       "suelo": -9,
-      "helada": 20
+      "helada": 20,
+      "polinizacion": 0
     },
     {
       "id": "lupulo",
@@ -817,7 +828,8 @@
       "precio_kg": 3.2,
       "semilla": 70,
       "suelo": -5,
-      "helada": 30
+      "helada": 30,
+      "polinizacion": 0
     },
     {
       "id": "arroz",
@@ -835,7 +847,8 @@
       "precio_kg": 0.38,
       "semilla": 40,
       "suelo": -10,
-      "helada": 50
+      "helada": 50,
+      "polinizacion": 0
     },
     {
       "id": "sandia",
@@ -852,7 +865,8 @@
       "precio_kg": 0.55,
       "semilla": 32,
       "suelo": -7,
-      "helada": 60
+      "helada": 60,
+      "polinizacion": 100
     },
     {
       "id": "azafran",
@@ -870,7 +884,8 @@
       "precio_kg": 120.0,
       "semilla": 120,
       "suelo": -5,
-      "helada": 0
+      "helada": 0,
+      "polinizacion": 0
     }
   ],
   "lineas_ferry": [
@@ -1351,7 +1366,8 @@
       "kg": 5,
       "precio_kg": 3.5,
       "semilla": 5,
-      "grupo": "medicinal"
+      "grupo": "medicinal",
+      "polinizacion": 0
     },
     {
       "id": "menta",
@@ -1368,7 +1384,8 @@
       "kg": 6,
       "precio_kg": 2.5,
       "semilla": 4,
-      "grupo": "medicinal"
+      "grupo": "medicinal",
+      "polinizacion": 0
     },
     {
       "id": "tomillo",
@@ -1386,7 +1403,8 @@
       "kg": 5,
       "precio_kg": 3.0,
       "semilla": 5,
-      "grupo": "medicinal"
+      "grupo": "medicinal",
+      "polinizacion": 0
     },
     {
       "id": "salvia",
@@ -1403,7 +1421,8 @@
       "kg": 5,
       "precio_kg": 3.0,
       "semilla": 5,
-      "grupo": "medicinal"
+      "grupo": "medicinal",
+      "polinizacion": 0
     },
     {
       "id": "romero",
@@ -1422,7 +1441,8 @@
       "kg": 6,
       "precio_kg": 2.5,
       "semilla": 6,
-      "grupo": "medicinal"
+      "grupo": "medicinal",
+      "polinizacion": 0
     },
     {
       "id": "lavanda",
@@ -1438,7 +1458,8 @@
       "kg": 5,
       "precio_kg": 4.0,
       "semilla": 7,
-      "grupo": "medicinal"
+      "grupo": "medicinal",
+      "polinizacion": 0
     },
     {
       "id": "calendula",
@@ -1456,7 +1477,8 @@
       "kg": 5,
       "precio_kg": 3.5,
       "semilla": 5,
-      "grupo": "medicinal"
+      "grupo": "medicinal",
+      "polinizacion": 0
     },
     {
       "id": "valeriana",
@@ -1474,7 +1496,8 @@
       "kg": 5,
       "precio_kg": 4.0,
       "semilla": 7,
-      "grupo": "medicinal"
+      "grupo": "medicinal",
+      "polinizacion": 0
     },
     {
       "id": "hinojo",
@@ -1492,7 +1515,8 @@
       "kg": 6,
       "precio_kg": 2.5,
       "semilla": 5,
-      "grupo": "medicinal"
+      "grupo": "medicinal",
+      "polinizacion": 0
     },
     {
       "id": "ortiga",
@@ -1510,7 +1534,8 @@
       "kg": 7,
       "precio_kg": 1.5,
       "semilla": 3,
-      "grupo": "medicinal"
+      "grupo": "medicinal",
+      "polinizacion": 0
     },
     {
       "id": "berenjenas",
@@ -1528,7 +1553,8 @@
       "precio_kg": 1.6,
       "semilla": 7,
       "perecedero": true,
-      "helada": 60
+      "helada": 60,
+      "polinizacion": 20
     },
     {
       "id": "guisantes",
@@ -1547,7 +1573,8 @@
       "precio_kg": 3.2,
       "semilla": 6,
       "perecedero": true,
-      "helada": 10
+      "helada": 10,
+      "polinizacion": 0
     },
     {
       "id": "brocoli",
@@ -1566,7 +1593,8 @@
       "precio_kg": 2.2,
       "semilla": 6,
       "perecedero": true,
-      "helada": 5
+      "helada": 5,
+      "polinizacion": 0
     },
     {
       "id": "coliflor",
@@ -1585,7 +1613,8 @@
       "precio_kg": 2.1,
       "semilla": 6,
       "perecedero": true,
-      "helada": 10
+      "helada": 10,
+      "polinizacion": 0
     },
     {
       "id": "apio",
@@ -1604,7 +1633,8 @@
       "precio_kg": 1.8,
       "semilla": 5,
       "perecedero": true,
-      "helada": 20
+      "helada": 20,
+      "polinizacion": 0
     },
     {
       "id": "puerro",
@@ -1623,7 +1653,8 @@
       "precio_kg": 1.6,
       "semilla": 5,
       "perecedero": true,
-      "helada": 0
+      "helada": 0,
+      "polinizacion": 0
     },
     {
       "id": "calabaza",
@@ -1641,7 +1672,8 @@
       "precio_kg": 0.8,
       "semilla": 8,
       "perecedero": true,
-      "helada": 50
+      "helada": 50,
+      "polinizacion": 100
     },
     {
       "id": "pepino",
@@ -1659,7 +1691,8 @@
       "precio_kg": 1.4,
       "semilla": 7,
       "perecedero": true,
-      "helada": 60
+      "helada": 60,
+      "polinizacion": 60
     },
     {
       "id": "alcachofa",
@@ -1678,7 +1711,8 @@
       "precio_kg": 2.6,
       "semilla": 8,
       "perecedero": true,
-      "helada": 20
+      "helada": 20,
+      "polinizacion": 0
     },
     {
       "id": "esparrago",
@@ -1695,7 +1729,8 @@
       "precio_kg": 4.8,
       "semilla": 12,
       "perecedero": true,
-      "helada": 10
+      "helada": 10,
+      "polinizacion": 0
     },
     {
       "id": "rucula",
@@ -1713,7 +1748,8 @@
       "precio_kg": 3.0,
       "semilla": 4,
       "perecedero": true,
-      "helada": 5
+      "helada": 5,
+      "polinizacion": 0
     },
     {
       "id": "repollo",
@@ -1732,7 +1768,8 @@
       "precio_kg": 1.1,
       "semilla": 4,
       "perecedero": true,
-      "helada": 0
+      "helada": 0,
+      "polinizacion": 0
     },
     {
       "id": "remolacha",
@@ -1750,7 +1787,8 @@
       "precio_kg": 1.3,
       "semilla": 4,
       "perecedero": true,
-      "helada": 5
+      "helada": 5,
+      "polinizacion": 0
     },
     {
       "id": "nabo",
@@ -1768,7 +1806,8 @@
       "precio_kg": 1.0,
       "semilla": 3,
       "perecedero": true,
-      "helada": 0
+      "helada": 0,
+      "polinizacion": 0
     },
     {
       "id": "oregano",
@@ -1785,7 +1824,8 @@
       "precio_kg": 7.5,
       "semilla": 5,
       "perecedero": true,
-      "helada": 10
+      "helada": 10,
+      "polinizacion": 0
     },
     {
       "id": "albahaca",
@@ -1803,7 +1843,8 @@
       "precio_kg": 8.0,
       "semilla": 5,
       "perecedero": true,
-      "helada": 70
+      "helada": 70,
+      "polinizacion": 0
     },
     {
       "id": "perejil",
@@ -1822,7 +1863,8 @@
       "precio_kg": 5.5,
       "semilla": 3,
       "perecedero": true,
-      "helada": 10
+      "helada": 10,
+      "polinizacion": 0
     },
     {
       "id": "comino",
@@ -1839,7 +1881,8 @@
       "precio_kg": 8.0,
       "semilla": 6,
       "perecedero": false,
-      "helada": 40
+      "helada": 40,
+      "polinizacion": 10
     },
     {
       "id": "cilantro",
@@ -1857,7 +1900,8 @@
       "precio_kg": 6.0,
       "semilla": 4,
       "perecedero": true,
-      "helada": 20
+      "helada": 20,
+      "polinizacion": 0
     }
   ],
   "frutales": [
@@ -1996,7 +2040,8 @@
         "otoño"
       ],
       "perecedero": true,
-      "helada": 20
+      "helada": 20,
+      "polinizacion": 60
     },
     {
       "id": "ciruelo",
@@ -2012,7 +2057,8 @@
         "verano"
       ],
       "perecedero": true,
-      "helada": 25
+      "helada": 25,
+      "polinizacion": 60
     },
     {
       "id": "limonero",
@@ -2029,7 +2075,8 @@
         "primavera"
       ],
       "perecedero": true,
-      "helada": 35
+      "helada": 35,
+      "polinizacion": 5
     },
     {
       "id": "naranjo",
@@ -2045,7 +2092,8 @@
         "invierno"
       ],
       "perecedero": true,
-      "helada": 30
+      "helada": 30,
+      "polinizacion": 5
     },
     {
       "id": "albaricoquero",
@@ -2061,7 +2109,8 @@
         "verano"
       ],
       "perecedero": true,
-      "helada": 35
+      "helada": 35,
+      "polinizacion": 60
     },
     {
       "id": "granado",
@@ -2077,7 +2126,8 @@
         "otoño"
       ],
       "perecedero": true,
-      "helada": 10
+      "helada": 10,
+      "polinizacion": 20
     },
     {
       "id": "membrillero",
@@ -2093,7 +2143,8 @@
         "otoño"
       ],
       "perecedero": true,
-      "helada": 10
+      "helada": 10,
+      "polinizacion": 60
     },
     {
       "id": "caqui",
@@ -2109,7 +2160,8 @@
       ],
       "precio_kg": 1.1,
       "perecedero": true,
-      "helada": 10
+      "helada": 10,
+      "polinizacion": 10
     },
     {
       "id": "nispero",
@@ -2125,7 +2177,8 @@
       ],
       "precio_kg": 1.4,
       "perecedero": true,
-      "helada": 30
+      "helada": 30,
+      "polinizacion": 40
     },
     {
       "id": "avellano",
@@ -2141,7 +2194,8 @@
       ],
       "precio_kg": 3.8,
       "perecedero": false,
-      "helada": 10
+      "helada": 10,
+      "polinizacion": 0
     },
     {
       "id": "algarrobo",
@@ -2157,7 +2211,8 @@
       ],
       "precio_kg": 0.9,
       "perecedero": false,
-      "helada": 30
+      "helada": 30,
+      "polinizacion": 20
     },
     {
       "id": "laurel",
@@ -2173,7 +2228,8 @@
       ],
       "precio_kg": 6.0,
       "perecedero": false,
-      "helada": 5
+      "helada": 5,
+      "polinizacion": 0
     }
   ],
   "recetas_obrador": [

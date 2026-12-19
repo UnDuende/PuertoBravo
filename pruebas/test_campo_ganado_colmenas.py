@@ -230,7 +230,7 @@ def test_el_veterinario_deja_su_retirada_en_la_leche_y_en_el_matadero(robot):
     assert g.retirada("vaca", 0) >= 1 and g.retirada("vaca", 1) >= 1
     assert "llevan el medicamento" in g.sacrificar("vaca") and g.adultos("vaca") == 2
     g._al_dia(dia=p.dia, azar=Azar(0.99))
-    assert g.existencias("leche") == 0 and "Tiras la leche" in robot.dicho()
+    assert g.existencias("leche") == 0 and "Tiras lo que dan tus" in robot.dicho()
     p.cfg["retirada_veterinaria"] = False
     assert g.retirada("vaca", 1) == 0 and "Sacrificas" in g.sacrificar("vaca")
 

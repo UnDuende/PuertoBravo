@@ -66,10 +66,11 @@ def test_el_remedio_cura_al_enfermo_y_deja_la_retirada(robot):
     ob.st.producto = {"remedio_ganado": 2, "infusion_manzanilla": 5}
     assert g.remedios() == 2
     t = g.remedio(Azar(0.0))
-    assert "se les baja la fiebre" in t and "periodo de retirada" in t
+    assert "se les baja la fiebre" in t and "lleva medicamento" in t
     assert g.st().rebano["vaca"]["enfermo"] == 0 and ob.st.producto["remedio_ganado"] == 1
-    assert g.en_retirada("vaca") == G.AJ.entero("retirada_remedio_dias")
-    assert "matadero no los acepta" in g.sacrificar("vaca") and g.adultos("vaca") == 3
+    assert g.retirada("vaca", 1) == G.dias_juego(G.AJ("retirada_remedio_carne_dias"))
+    assert g.retirada("vaca", 1) <= G.dias_juego(G.AJ("retirada_carne_dias")), "la retirada de las hierbas es más corta que la del veterinario"
+    assert "el matadero no los admite" in g.sacrificar("vaca") and g.adultos("vaca") == 3
     ob.vender(False)
     assert ob.st.producto == {"remedio_ganado": 1}, "el remedio para el ganado no se vende con lo demás"
 
@@ -83,29 +84,29 @@ def test_un_brote_no_se_cura_con_hierbas_y_el_remedio_puede_fallar(robot):
     assert "veterinario" in g.remedio(Azar(0.0)) and g.remedios() == 3
     g.st().brotes = {}
     assert "no les hace efecto" in g.remedio(Azar(0.99))
-    assert g.st().rebano["vaca"]["enfermo"] == 2 and g.remedios() == 2 and not g.en_retirada("vaca")
+    assert g.st().rebano["vaca"]["enfermo"] == 2 and g.remedios() == 2 and not g.retirada("vaca", 1)
 
 
 def test_el_veterinario_tambien_deja_retirada_y_la_opcion_la_quita(robot):
     p = _granja(robot)
     g = _vacas(p)
     t = g.curar()
-    assert "periodo de retirada" in t and g.en_retirada("vaca") == G.AJ.entero("retirada_vet_dias")
+    assert "lleva medicamento" in t and g.retirada("vaca", 1) == G.dias_juego(G.AJ("retirada_carne_dias"))
     opciones = [texto(o) for o in g.menu().opciones]
-    assert any("en periodo de retirada" in x for x in opciones)
+    assert any("con medicamento" in x for x in opciones)
     robot.app.cerrar(robot.app.pila[-1])
-    p.cfg["ganado_retirada"] = False
-    assert g.en_retirada("vaca") == 0
+    p.cfg["retirada_veterinaria"] = False
+    assert g.retirada("vaca", 1) == 0
     _vacas(p)
     g.st().retirada = {}
-    assert "retirada" not in g.curar() and not g.st().retirada
+    assert "medicamento" not in g.curar() and not g.st().retirada
 
 
 def test_en_retirada_lo_que_dan_se_tira(robot):
     p = _granja(robot)
     g = _vacas(p, enfermo=0)
     g.st().pienso = 1000
-    g.st().retirada = {"vaca": p.dia + 3}
+    g.st().retirada = {"vaca": [p.dia + 3, p.dia + 3]}
     g._dia_especie(G.especie("vaca"), 1.0, p.dia, Azar(0.99))
     assert float(g.st().productos.get("vaca", 0) or 0) == 0
     g.st().retirada = {}

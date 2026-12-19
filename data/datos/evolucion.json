@@ -13558,23 +13558,22 @@
       ],
       "retirada_leche_dias": 5,
       "retirada_carne_dias": 28,
+      "retirada_remedio_leche_dias": 2,
+      "retirada_remedio_carne_dias": 7,
       "sebo_precio": 0.4,
       "plumas_precio": 2,
       "frases_retirada_leche": [
-        "Tiras la leche de tus {animales}: todavía llevan el medicamento del veterinario. En {dias} días se podrá vender otra vez."
+        "Tiras lo que dan tus {animales}: todavía llevan el medicamento. En {dias} días se podrá vender otra vez."
       ],
       "frases_retirada_carne": [
-        "Todavía no puedes sacrificar a tus {animales}: llevan el medicamento del veterinario y el matadero no los admite hasta dentro de {dias} días."
+        "Todavía no puedes sacrificar a tus {animales}: llevan el medicamento y el matadero no los admite hasta dentro de {dias} días."
       ],
       "frases_retirada": [
-        "Lo que ha curado lleva medicamento: la leche de esos animales no se vende en {leche} días y no se pueden sacrificar en {carne}.",
-        "Tus {animales} están en periodo de retirada por el tratamiento: {dias} días sin vender lo que dan ni llevarlos al matadero. Lo que dan estos días se tira."
+        "Lo que se ha tratado lleva medicamento: lo que dan esos animales no se vende en {leche} días y no se pueden sacrificar en {carne}."
       ],
       "frases_subproductos": [
         "Guardas también {lista}."
       ],
-      "retirada_vet_dias": 3,
-      "retirada_remedio_dias": 1,
       "remedio_cura_pct": 70,
       "remedio_salud": 10,
       "frases_remedio_bien": [
