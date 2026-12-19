@@ -10,7 +10,8 @@ Villaseca con la cooperativa del tío Anselmo y el ferry a las islas.
 - El campo (campos, faenas_campo y cultivos): jornales para la cooperativa de Anselmo según la estación y el tiempo: arar
   y cosechar con el tractor siguiendo el surco de oído, varear la aceituna, vendimiar y cargar sacos. Y una parcela
   alquilada: se siembra lo que toque en la estación, se riega, se escarda, se cosecha y se vende en la cooperativa. La
-  lluvia riega; el verano seca; un cultivo fuera de su estación sufre.
+  lluvia riega; el verano seca; un cultivo fuera de su estación sufre. Las reglas de lo que crece están en cultivo.py (las
+  comparte el huerto de la granja); el suelo y las plagas, en sanidad_cultivos.py; el silo y la calidad, en agronomia.py.
 - El ferry (lineas_ferry): la terminal de Puerto Bravo y el muelle de Isla Tortuga tienen su horario, el último a
   medianoche. De pasajero se compra el billete y la travesía se vive con la megafonía, el mar y la cafetería. De
   marinero se larga y se toma amarras a la voz del contramaestre, se atiende al pasaje y se lanza la estacha. Con la
@@ -22,12 +23,13 @@ números, las frases, las minas, las faenas, los cultivos y las líneas del ferr
 con el editor de mods. Las pantallas que se juegan están en faenas.py. La opción «Trabajos de la mina, el campo y el
 ferry» lo apaga todo: entonces la mina, la cooperativa y la terminal son lo que eran. En un servidor en línea no se
 trabaja en ellos (la pantalla para el mundo, como la cabina del tren); el billete del ferry sí se compra, como el del
-autobús.
+autobús. La parcela sí se lleva en un servidor con la capacidad «vida» (sistema parcela_campo de contenido.py): es
+privada, y el dinero de la cosecha se justifica con contenido.ingreso; labrarla con el tractor, no, que es una faena.
 """
 from .i18n import tr
 import random
 
-from . import contenido
+from . import contenido, cultivo
 from .ajustes import Ajustes
 
 AJ = Ajustes("trabajos_mundo", {
@@ -266,6 +268,23 @@ def lugar_jornada(p, ident):
         if l is not None:
             return l
     return None
+
+
+def tope(pa):
+    """Hasta dónde llega la salud de lo sembrado en la parcela: 100, y algo más si se labró antes de sembrar."""
+    return 100.0 + (AJ("parcela_labrada") if pa.get("labrada") else 0.0)
+
+
+CALIDADES = ("normal", "buena", "excelente")
+
+
+def peor_calidad(a, b):
+    """El tope de calidad más bajo de dos (None es sin tope)."""
+    if a not in CALIDADES:
+        return b if b in CALIDADES else None
+    if b not in CALIDADES:
+        return a
+    return a if CALIDADES.index(a) < CALIDADES.index(b) else b
 
 
 def euros_txt(n):
@@ -551,10 +570,13 @@ class TrabajosMundo:
             return self.decir(tr("La parcela ya está sembrada."), True)
         if estacion(self) not in (c.get("siembra") or []):
             return self.decir(tr("No es tiempo de sembrar {cultivo}.").format(cultivo=c["nombre"]), True)
+        mot = self.sis.sanidad_cultivos.motivo_no_sembrar()
+        if mot:
+            return self.decir(mot, True)
         if not self.pagar(int(_num(c, "semilla", 20))):
             return None
-        pa.update(cultivo=c["id"], siembra=self.dia, salud=100.0 + (AJ("parcela_labrada") if pa.get("labrada") else 0.0), agua=max(50.0, float(pa.get("agua", 50))), hierba=0.0, lista_dicha=False)
-        pa["salud"] = min(100.0 + AJ("parcela_labrada"), pa["salud"])
+        pa.update(cultivo=c["id"], siembra=self.dia, salud=tope(pa), agua=max(50.0, float(pa.get("agua", 50))), hierba=0.0, lista_dicha=False)
+        self.sis.sanidad_cultivos.al_sembrar(c)
         self.pasar_horas(1)
         self.son("hojas_rama", cat="interfaz", vol=0.5)
         self.decir(AJ.frase("frases_parcela_siembra", cultivo=c["nombre"], dias=int(_num(c, "dias", 7))), True)
@@ -581,19 +603,30 @@ class TrabajosMundo:
 
     def parcela_lista(self):
         c = self.parcela_cultivo()
-        pa = self.parcela()
-        return c is not None and int(pa.get("siembra", self.dia)) + int(_num(c, "dias", 7)) <= self.dia
+        return c is not None and cultivo.lista(self.parcela(), c, self.dia)
 
     def parcela_cosechar(self):
         pa = self.parcela()
         c = self.parcela_cultivo()
         if c is None or not self.parcela_lista():
             return self.decir(tr("Todavía no hay nada que cosechar."), True)
-        kg = int(_num(c, "kg", 100) * max(0.0, min(115.0, float(pa.get("salud", 100)))) / 100.0)
+        mot = self.sis.sanidad_cultivos.motivo_no_cosechar()
+        if mot:
+            return self.decir(mot, True)
+        factor, tope_calidad = self.sis.sanidad_cultivos.al_cosechar(c)
+        salud = float(pa.get("salud", 100))
+        kg = cultivo.kilos(c, salud, factor, tope(pa))
         if pa.get("kg_nombre") and pa["kg_nombre"] != c["nombre"] and int(pa.get("kg", 0) or 0):
             self.parcela_vender_todo(silencio=True)
-        pa["kg"] = int(pa.get("kg", 0) or 0) + kg
-        pa["kg_nombre"], pa["kg_precio"] = c["nombre"], _num(c, "precio_kg", 1.0)
+        antes = int(pa.get("kg", 0) or 0)
+        if antes and pa.get("kg_id") == c["id"]:              # se junta con lo que había del mismo cultivo: la salud media y el peor tope
+            pa["kg_salud"] = (float(pa.get("kg_salud", salud)) * antes + salud * kg) / max(1, antes + kg)
+            tope_calidad = peor_calidad(pa.get("kg_tope"), tope_calidad)
+        else:
+            pa["kg_salud"] = salud
+        pa["kg_tope"] = tope_calidad
+        pa["kg"] = antes + kg
+        pa["kg_nombre"], pa["kg_precio"], pa["kg_id"] = c["nombre"], _num(c, "precio_kg", 1.0), c["id"]
         pa.update(cultivo=None, labrada=False, hierba=0.0)
         self.j.stats["cosechas"] = self.j.stats.get("cosechas", 0) + 1
         self.j.stats["kilos_cosechados"] = self.j.stats.get("kilos_cosechados", 0) + kg
@@ -628,7 +661,8 @@ class TrabajosMundo:
         return euros
 
     def _parcela_dia(self):
-        """El paso de un día por la parcela: el agua, las hierbas, la estación y la cosecha que se pasa."""
+        """El paso de un día por la parcela: el alquiler, y en lo sembrado el agua, las hierbas, la estación, el suelo, las
+        plagas y la cosecha que se pasa (las reglas, en cultivo.py; el suelo y las plagas, en sanidad_cultivos.py)."""
         pa = self.parcela()
         if not pa or not pa.get("hasta"):
             return
@@ -644,39 +678,22 @@ class TrabajosMundo:
             self.decir(AJ.frase("frases_parcela_vence"))
         c = self.parcela_cultivo()
         if c is None:
+            self.sis.sanidad_cultivos.dia_sin_cultivo()
             return
         est = estacion(self)
-        if self.lluvia:
-            pa["agua"] = min(100.0, float(pa.get("agua", 0)) + 40.0)
-        else:
-            pa["agua"] = max(0.0, float(pa.get("agua", 0)) - (AJ("parcela_agua_verano") if est == "verano" else AJ("parcela_agua_dia")))
-        pa["hierba"] = min(100.0, float(pa.get("hierba", 0)) + AJ("parcela_hierba_dia"))
-        salud = float(pa.get("salud", 100))
-        bien = True
-        if pa["agua"] < 25:
-            salud -= AJ("parcela_dano_seca")
-            bien = False
+        ajuste = self.sis.sanidad_cultivos.dia(pa, c, est)
+        n = {"agua_dia": AJ("parcela_agua_dia"), "agua_verano": AJ("parcela_agua_verano"), "hierba_dia": AJ("parcela_hierba_dia"),
+             "dano_seca": AJ("parcela_dano_seca"), "dano_hierba": AJ("parcela_dano_hierba"), "dano_fuera": AJ("parcela_dano_fuera"),
+             "mejora": AJ("parcela_mejora"), "pasada_dias": AJ.entero("parcela_pasada_dias"), "tope": tope(pa)}
+        pasa = cultivo.crecer(pa, c, est, self.lluvia, self.dia, n, ajuste)
+        if "seca" in pasa:
             self.decir(AJ.frase("frases_parcela_seca", cultivo=c["nombre"]))
-        if pa["hierba"] > 60:
-            salud -= AJ("parcela_dano_hierba")
-            bien = False
-        if est not in (c.get("crece") or c.get("siembra") or []):
-            salud -= AJ("parcela_dano_fuera")
-            bien = False
-        if bien:
-            salud += AJ("parcela_mejora")
-        lista = self.parcela_lista()
-        if lista:
-            pasada = self.dia - int(pa["siembra"]) - int(_num(c, "dias", 7))
-            if pasada >= AJ.entero("parcela_pasada_dias"):
-                salud -= 20.0
-                self.decir(AJ.frase("frases_parcela_pasada", cultivo=c["nombre"]))
-            elif not pa.get("lista_dicha"):
-                pa["lista_dicha"] = True
-                self.son("notificacion", cat="interfaz")
-                self.decir(AJ.frase("frases_parcela_lista", cultivo=c["nombre"]))
-        pa["salud"] = max(0.0, min(100.0 + AJ("parcela_labrada"), salud))
-        if pa["salud"] <= 0:
+        if "pasada" in pasa:
+            self.decir(AJ.frase("frases_parcela_pasada", cultivo=c["nombre"]))
+        elif "lista" in pasa:
+            self.son("notificacion", cat="interfaz")
+            self.decir(AJ.frase("frases_parcela_lista", cultivo=c["nombre"]))
+        if "perdida" in pasa:
             pa.update(cultivo=None, labrada=False)
             self.decir(tr("El cultivo de tu parcela se ha secado del todo: se ha perdido."))
 

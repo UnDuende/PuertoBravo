@@ -8,7 +8,7 @@ se juegan están en faenas.py.
 from .i18n import tr
 import random
 
-from . import contenido, faenas, menus_iglesia, trabajos_mundo as TM
+from . import contenido, faenas, menus_granja, menus_iglesia, trabajos_mundo as TM
 from .menus import Menu, Opcion
 from .trabajos_mundo import AJ, euros_txt, hora_txt
 
@@ -165,6 +165,7 @@ def menu_campo(p, l, campo):
                                 ayuda=ayuda_faena(f, motivo), callado=True))
         lista.append(Opcion(lambda: tr("Tu parcela. ") + p.parcela_estado_txt(), parcela,
                             ayuda=tr("Alquila una parcela pequeña, siembra lo que toque en la estación, riégala, escárdala, cosecha y vende aquí tu cosecha.")))
+        lista += menus_granja.opciones_lugar(p)          # tu granja de Villaseca: el huerto, los frutales, el obrador
         lista += _opciones_contrato(p, campo.get("empleo"), lambda: m.refrescar(False))
         return lista
     if not TM.activo(p):
@@ -222,7 +223,8 @@ def menu_parcela(p, l, campo):
         if tiene:
             if p.parcela_cultivo() is None:
                 if not p.parcela().get("labrada") and not p.en_servidor:
-                    lista.append(Opcion(tr("Labrar la parcela con el tractor"), labrar, ayuda=tr("Dos surcos con el tractor, siguiendo el surco de oído. Lo que siembres después crecerá más fuerte. Con lluvia no se puede."), callado=True))
+                    lista.append(Opcion(tr("Labrar la parcela con el tractor"), labrar, ayuda=tr("Dos surcos con el tractor, siguiendo el surco de oído. Lo que siembres después crecerá más fuerte, "
+                                                                                 "y solo así puede llegar a calidad excelente en el silo. Con lluvia no se puede."), callado=True))
                 lista.append(Opcion(tr("Sembrar"), sembrar, ayuda=tr("Lo que se siembra depende de la estación.")))
             else:
                 if p.parcela_lista():
@@ -235,6 +237,8 @@ def menu_parcela(p, l, campo):
         if kg:
             lista.append(Opcion(lambda: tr("Vender tu cosecha a la cooperativa: {kg} kilos de {c} a {e} el kilo").format(kg=int(p.parcela().get("kg", 0) or 0), c=p.parcela().get("kg_nombre", ""), e=round(p.parcela_precio_hoy(), 2)),
                                 lambda: (p.parcela_vender_todo(campo), m.refrescar(False)), ayuda=tr("El precio cambia un poco cada día.")))
+        lista += p.sis.sanidad_cultivos.opciones_parcela(lambda: m.refrescar(False))      # el suelo, las plagas y el abono
+        lista += p.sis.agronomia.opciones_parcela()                                     # el silo de grano y los pedidos mayoristas
         return lista
     m = Menu(app, tr("Tu parcela en {nombre}").format(nombre=l.nombre), ops)
     app.abrir(m)

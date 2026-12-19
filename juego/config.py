@@ -300,6 +300,12 @@ POR_DEFECTO = {
     "perdida_oido": False,         # la pérdida de oído (sonido_mas.py)
     "viajes": True,         # mundo_vida.py (1.8.6, issue 144)
     "granja": True,         # mundo_vida.py (1.8.6, issue 144)
+    "agronomia": True,      # el silo de grano, la calidad de la cosecha y los pedidos mayoristas (agronomia.py)
+    "sanidad_cultivos": "normal",  # el suelo y las plagas de la parcela: no, suave, normal o exigente (sanidad_cultivos.py)
+    "ayuda_cultivos": True,  # la ayuda semanal de buenas prácticas de la cooperativa (sanidad_cultivos.py)
+    "huerto": True,         # el huerto de la granja, con su invernadero (huerto.py)
+    "frutales": True,       # los frutales, olivos y viñas de la granja (huerto.py)
+    "agroindustria": True,  # el obrador de la granja y vender lo elaborado (agroindustria.py)
     "salidas": True,        # mundo_vida.py (1.8.6, issue 144)
     "sociedad": True,       # mundo_vida.py (1.8.6, issue 144)
     "catastrofes": True,    # mundo_vida.py (1.8.6, issue 144)
@@ -733,6 +739,7 @@ POR_DEFECTO = {
 }
 
 OPCIONES = {
+    "sanidad_cultivos": ["no", "suave", "normal", "exigente"],
     "voz_canal_policia": ["lector", "windows"],
     "voz_canal_gps": ["lector", "windows"],
     "movimiento": ["brujula", "giro"],

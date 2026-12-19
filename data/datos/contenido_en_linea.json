@@ -161,7 +161,11 @@
     "vida_mas",
     "mundo_vida",
     "mente",
-    "parcela_campo"
+    "parcela_campo",
+    "agronomia",
+    "sanidad_cultivos",
+    "huerto",
+    "agroindustria"
    ],
    "estado": "online",
    "version_cambio": "",
