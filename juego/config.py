@@ -313,6 +313,7 @@ POR_DEFECTO = {
     "ganado_retirada": True,      # el periodo de retirada del ganado tratado por el veterinario o con el remedio de hierbas (ganaderia.py)
     "campo_vida": True,     # la vida rural: concurso, verbena, rescates, catástrofes y prestigio en la cooperativa (campo_vida.py)
     "servicios_rurales": True,  # el voluntariado del pueblo, en la cooperativa del campo (servicios_rurales.py)
+    "emergencias_campo": "normal",      # las emergencias del campo: normal | pocas | no (emergencias_campo.py)
     "casa_rural": "normal",      # las casas rurales: normal | tranquila | no (campo_vida.py)
     "campo_conflictos": "normal",      # cuatreros, jabalíes y robar ganado: normal | pocos | no (campo_conflictos.py)
     "campo_crimen": "normal",      # los delitos del campo: normal | suave | realista | no (campo_crimen.py)
@@ -966,6 +967,7 @@ OPCIONES = {
     "conservera": ["normal", "corta", "no"],
     "bosque": ["normal", "sin_incendios", "no"],
     "maquinaria_campo": ["normal", "tranquila", "no"],
+    "emergencias_campo": ["normal", "pocas", "no"],
     "criptas": ["normal", "suave", "no"],
     "ring_calle": ["normal", "suave", "no"],
     "proteccion_consecuencias": ["normales", "suaves", "duras", "ninguna"],

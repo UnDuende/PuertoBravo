@@ -1185,7 +1185,8 @@
     "ganaderia",
     "maquinaria_campo",
     "campo_vida",
-    "servicios_rurales"
+    "servicios_rurales",
+    "emergencias_campo"
    ],
    "estado": "online",
    "version_cambio": "",
