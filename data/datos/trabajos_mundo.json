@@ -794,6 +794,54 @@
       "precio_kg": 3.5,
       "semilla": 45,
       "suelo": -5
+    },
+    {
+      "id": "arroz",
+      "nombre": "arroz",
+      "siembra": [
+        "primavera"
+      ],
+      "crece": [
+        "primavera",
+        "verano"
+      ],
+      "dias": 10,
+      "kg": 180,
+      "precio_kg": 1.1,
+      "semilla": 40,
+      "suelo": -10
+    },
+    {
+      "id": "sandia",
+      "nombre": "sandías",
+      "siembra": [
+        "primavera"
+      ],
+      "crece": [
+        "primavera",
+        "verano"
+      ],
+      "dias": 9,
+      "kg": 160,
+      "precio_kg": 0.9,
+      "semilla": 32,
+      "suelo": -7
+    },
+    {
+      "id": "azafran",
+      "nombre": "azafrán",
+      "siembra": [
+        "verano",
+        "otoño"
+      ],
+      "crece": [
+        "otoño"
+      ],
+      "dias": 12,
+      "kg": 1.5,
+      "precio_kg": 420.0,
+      "semilla": 120,
+      "suelo": -5
     }
   ],
   "lineas_ferry": [
@@ -1411,6 +1459,152 @@
       "kg": 8,
       "precio_kg": 3.0,
       "semilla": 4
+    },
+    {
+      "id": "repollo",
+      "nombre": "repollo",
+      "siembra": [
+        "primavera",
+        "otoño"
+      ],
+      "crece": [
+        "primavera",
+        "otoño",
+        "invierno"
+      ],
+      "dias": 6,
+      "kg": 16,
+      "precio_kg": 1.1,
+      "semilla": 4
+    },
+    {
+      "id": "remolacha",
+      "nombre": "remolacha roja",
+      "siembra": [
+        "primavera",
+        "otoño"
+      ],
+      "crece": [
+        "primavera",
+        "otoño"
+      ],
+      "dias": 6,
+      "kg": 14,
+      "precio_kg": 1.3,
+      "semilla": 4
+    },
+    {
+      "id": "nabo",
+      "nombre": "nabos",
+      "siembra": [
+        "otoño",
+        "invierno"
+      ],
+      "crece": [
+        "otoño",
+        "invierno"
+      ],
+      "dias": 5,
+      "kg": 12,
+      "precio_kg": 1.0,
+      "semilla": 3
+    },
+    {
+      "id": "champinon",
+      "nombre": "champiñones",
+      "siembra": [
+        "primavera",
+        "otoño",
+        "invierno"
+      ],
+      "crece": [
+        "primavera",
+        "otoño",
+        "invierno"
+      ],
+      "dias": 4,
+      "kg": 7,
+      "precio_kg": 4.2,
+      "semilla": 8
+    },
+    {
+      "id": "oregano",
+      "nombre": "orégano",
+      "siembra": [
+        "primavera"
+      ],
+      "crece": [
+        "primavera",
+        "verano"
+      ],
+      "dias": 5,
+      "kg": 3,
+      "precio_kg": 7.5,
+      "semilla": 5
+    },
+    {
+      "id": "albahaca",
+      "nombre": "albahaca",
+      "siembra": [
+        "primavera",
+        "verano"
+      ],
+      "crece": [
+        "primavera",
+        "verano"
+      ],
+      "dias": 4,
+      "kg": 3,
+      "precio_kg": 8.0,
+      "semilla": 5
+    },
+    {
+      "id": "perejil",
+      "nombre": "perejil",
+      "siembra": [
+        "primavera",
+        "otoño"
+      ],
+      "crece": [
+        "primavera",
+        "verano",
+        "otoño"
+      ],
+      "dias": 4,
+      "kg": 4,
+      "precio_kg": 5.5,
+      "semilla": 3
+    },
+    {
+      "id": "comino",
+      "nombre": "comino",
+      "siembra": [
+        "primavera"
+      ],
+      "crece": [
+        "primavera",
+        "verano"
+      ],
+      "dias": 6,
+      "kg": 2.5,
+      "precio_kg": 9.0,
+      "semilla": 6
+    },
+    {
+      "id": "cilantro",
+      "nombre": "cilantro",
+      "siembra": [
+        "primavera",
+        "otoño"
+      ],
+      "crece": [
+        "primavera",
+        "otoño"
+      ],
+      "dias": 4,
+      "kg": 3.5,
+      "precio_kg": 6.5,
+      "semilla": 4
     }
   ],
   "frutales": [
@@ -1612,6 +1806,80 @@
       "cosecha": [
         "otoño"
       ]
+    },
+    {
+      "id": "caqui",
+      "arboles": "caquis",
+      "fruto": "caqui",
+      "nombre": "caqui",
+      "grupo": "",
+      "precio": 22,
+      "dias": 28,
+      "kg": 18,
+      "cosecha": [
+        "otoño"
+      ],
+      "precio_kg": 1.1
+    },
+    {
+      "id": "nispero",
+      "arboles": "nísperos",
+      "fruto": "nispero",
+      "nombre": "níspero",
+      "grupo": "",
+      "precio": 20,
+      "dias": 26,
+      "kg": 14,
+      "cosecha": [
+        "primavera"
+      ],
+      "precio_kg": 1.4
+    },
+    {
+      "id": "avellano",
+      "arboles": "avellanos",
+      "fruto": "avellana",
+      "nombre": "avellana",
+      "grupo": "",
+      "precio": 24,
+      "dias": 30,
+      "kg": 8,
+      "cosecha": [
+        "otoño"
+      ],
+      "precio_kg": 3.8
+    },
+    {
+      "id": "algarrobo",
+      "arboles": "algarrobos",
+      "fruto": "algarroba",
+      "nombre": "algarroba",
+      "grupo": "",
+      "precio": 18,
+      "dias": 30,
+      "kg": 16,
+      "cosecha": [
+        "verano",
+        "otoño"
+      ],
+      "precio_kg": 0.9
+    },
+    {
+      "id": "laurel",
+      "arboles": "laureles",
+      "fruto": "hoja_laurel",
+      "nombre": "hoja de laurel",
+      "grupo": "",
+      "precio": 14,
+      "dias": 20,
+      "kg": 3,
+      "cosecha": [
+        "primavera",
+        "verano",
+        "otoño",
+        "invierno"
+      ],
+      "precio_kg": 6.0
     }
   ],
   "recetas_obrador": [
@@ -2058,6 +2326,150 @@
       "precio": 3,
       "precio_mayor": 2,
       "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "vinagre_vino",
+      "sonido": "obrador_prensa",
+      "nombre": "Vinagre de vino",
+      "crudo": "uva",
+      "crudo_nombre": "uva",
+      "kg": 12,
+      "sale": 6,
+      "una": "una botella de vinagre de vino",
+      "unidades": "botellas de vinagre de vino",
+      "coste": 2,
+      "horas": 2,
+      "dias": 3,
+      "precio": 4,
+      "precio_mayor": 2.5,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "fruta_seca",
+      "sonido": "obrador_prensa",
+      "nombre": "Fruta desecada",
+      "crudo": "higos",
+      "crudo_nombre": "higos",
+      "kg": 8,
+      "sale": 4,
+      "una": "una bolsa de fruta desecada",
+      "unidades": "bolsas de fruta desecada",
+      "coste": 1.5,
+      "horas": 2,
+      "dias": 2,
+      "precio": 6,
+      "precio_mayor": 3.8,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "sirope_fruta",
+      "sonido": "obrador_prensa",
+      "nombre": "Sirope de fruta",
+      "crudo": "fresas",
+      "crudo_nombre": "fresas",
+      "kg": 6,
+      "sale": 4,
+      "una": "un frasco de sirope de fruta",
+      "unidades": "frascos de sirope de fruta",
+      "coste": 2,
+      "horas": 2,
+      "dias": 0,
+      "precio": 5.5,
+      "precio_mayor": 3.4,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "pimientos_asados",
+      "sonido": "obrador_prensa",
+      "nombre": "Pimientos asados",
+      "crudo": "pimientos",
+      "crudo_nombre": "pimientos",
+      "kg": 10,
+      "sale": 5,
+      "una": "un tarro de pimientos asados",
+      "unidades": "tarros de pimientos asados",
+      "coste": 2.5,
+      "horas": 2,
+      "dias": 0,
+      "precio": 5,
+      "precio_mayor": 3.2,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "conserva_verduras",
+      "sonido": "obrador_prensa",
+      "nombre": "Conserva de verduras",
+      "crudo": "judias",
+      "crudo_nombre": "judías verdes",
+      "kg": 10,
+      "sale": 6,
+      "una": "un tarro de conserva de verduras",
+      "unidades": "tarros de conserva de verduras",
+      "coste": 2.5,
+      "horas": 2,
+      "dias": 0,
+      "precio": 4.5,
+      "precio_mayor": 2.8,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "verdura_congelada",
+      "sonido": "obrador_prensa",
+      "nombre": "Verdura congelada",
+      "crudo": "espinacas",
+      "crudo_nombre": "espinacas",
+      "kg": 10,
+      "sale": 6,
+      "una": "una bolsa de verdura congelada",
+      "unidades": "bolsas de verdura congelada",
+      "coste": 2,
+      "horas": 1,
+      "dias": 0,
+      "precio": 3.8,
+      "precio_mayor": 2.3,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "encurtidos",
+      "sonido": "obrador_prensa",
+      "nombre": "Encurtidos en vinagre",
+      "crudo": "rabanos",
+      "crudo_nombre": "rábanos",
+      "kg": 8,
+      "sale": 5,
+      "una": "un tarro de encurtidos",
+      "unidades": "tarros de encurtidos",
+      "coste": 2,
+      "horas": 2,
+      "dias": 2,
+      "precio": 4.5,
+      "precio_mayor": 2.8,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "biogas",
+      "sonido": "obrador_prensa",
+      "nombre": "Biogás de restos agrícolas",
+      "crudo": "habas",
+      "crudo_nombre": "rastrojo de habas",
+      "kg": 20,
+      "sale": 5,
+      "una": "una bombona de biogás agrícola",
+      "unidades": "bombonas de biogás agrícola",
+      "coste": 3,
+      "horas": 2,
+      "dias": 1,
+      "precio": 7,
+      "precio_mayor": 4.5,
+      "nivel": 2,
       "comprar": 0
     }
   ]
