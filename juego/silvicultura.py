@@ -448,7 +448,9 @@ class Silvicultura(Subsistema):
                                   ayuda=tr("Esta temporada tus árboles dan unos {total} kilos y quedan {quedan}. Una jornada recoge {dia} como mucho; "
                                            "lo que no se recoja antes de que acabe la estación se pierde. A la cooperativa se vende a unos {precio} el kilo.").format(
                                       total=_kg(self.total_temporada(x)), quedan=_kg(self.quedan(x)), dia=_kg(x["kg_dia"]), precio=euros(max(1, int(round(x["precio_kg"])))))))
-            return out or [Opcion(tr("Tus árboles todavía no dan nada: tienen que estar hechos."), lambda: None)]
+            return out or [Opcion(tr("Tus árboles todavía no dan nada: tienen que estar hechos."), lambda: None,
+                                  ayuda=tr("Solo dan los árboles que ya se podrían cortar. Para el corcho hacen falta alcornoques; para las nueces, nogales; "
+                                           "para las castañas, castaños; y así cada cosa."))]
 
         def elaborar_ops(hacer):
             out = []
