@@ -14,7 +14,7 @@ class SegurosBanco(TestCase):
                    j=D(creditos=[], dinero=250, banco=1000, banda=0, vida_mas=D(seguros=[], deuda=0, cronica='')))
         self.vida = vida_mas.VidaMas(self.p)
         otros = {k: D(opciones_lugar=lambda _: []) for k in ('bano', 'votar', 'esquiva', 'joyas', 'seguridad', 'negocios', 'desgaste', 'mascotas', 'sedes')}
-        self.p.sis = D(vida_mas=self.vida, golpes_red=D(opciones_local=lambda *_: []), **otros)
+        self.p.sis = D(vida_mas=self.vida, golpes_red=D(opciones_local=lambda *_: []), plazos_fijos=D(opciones_banco=lambda: []), **otros)
         banco_intereses = patch.object(menus_lugares.banco_intereses, "ultimo_txt", return_value="Intereses")
         banco_intereses.start()
         self.addCleanup(banco_intereses.stop)
