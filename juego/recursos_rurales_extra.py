@@ -162,3 +162,16 @@ class RecursosRuralesExtra(Subsistema):
 
     def activo(self, p):
         return bool(contenido.disponible(p, "recursos_rurales_extra")) and bool(getattr(p.cfg, "recursos_rurales_extra", True))
+
+    def opciones_lugar(self, l):
+        p = getattr(self, "p", None)
+        if p is None or not self.activo(p) or l is None or not getattr(l, "id", None):
+            return []
+        try:
+            from . import trabajos_mundo as TM
+            if TM.campo_de(l) is None:
+                return []
+        except (ImportError, AttributeError):
+            return []
+        return [Opcion(tr("Acuicultura y sotobosque extra"), lambda: menu_recursos_extra(p),
+                       ayuda=tr("Ostras, carpa, anguila, trufa, avellanas, piñones, mantillo y patrulla contra lazos ilegales."))]

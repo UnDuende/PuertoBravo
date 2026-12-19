@@ -1128,7 +1128,8 @@
    "capacidad": "vida",
    "contrato": "liquidacion",
    "sistemas": [
-    "bosque"
+    "bosque",
+    "recursos_rurales_extra"
    ],
    "estado": "online",
    "version_cambio": "",
