@@ -104,7 +104,7 @@ def test_el_bosque_tala_desbroza_y_asierra_con_su_sonido(robot, monkeypatch):
 
 
 def test_el_estanque_y_la_conservera_con_su_sonido(robot, monkeypatch):
-    p = partida(robot, dinero=50000, acuicultura="tranquila")
+    p = partida(robot, dinero=50000, acuicultura="tranquila", acuicultura_cuidados=False)
     oidos = _oido(p, monkeypatch)
     ac, st = p.sis.acuicultura, p.j.acuicultura
     ac.comprar("dorada")

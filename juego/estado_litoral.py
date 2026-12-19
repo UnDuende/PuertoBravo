@@ -1,12 +1,14 @@
-"""j.litoral (litoral.py): lo recogido en el litoral (marisco, algas, agua de mar...), lo elaborado y las ventas.
-
-Las claves del guardado llevan el prefijo lt_ para no chocar con las de otras mecánicas."""
+"""j.litoral (litoral.py): tu permiso de marisqueo, lo que has sacado del litoral y tus eras de la salina."""
 from .subsistemas import Estado
 
 
 class EstadoLitoral(Estado):
-    """Lo que se guarda de los aprovechamientos del litoral."""
-    CAMPOS = (("recogidos", "lt_ultimo", {}),         # {producto: día en que se recogió por última vez}
-              ("brutos", "lt_brutos", {}),             # {producto: kilos en el almacén}
-              ("productos", "lt_productos", {}),       # {receta: unidades listas para vender}
-              ("stats", "lt_stats", {}))               # lo recogido, elaborado y vendido
+    """Lo que se guarda del litoral."""
+    CAMPOS = (("permiso", "lt_permiso", -1),          # el día en que sacaste el permiso de marisqueo (-1: nunca)
+              ("sacado", "lt_sacado", {}),            # {marisco: último día que sacaste su cupo}
+              ("brutos", "lt_brutos", {}),            # {marisco o algas: kilos que tienes}
+              ("productos", "lt_productos", {}),      # {receta: unidades elaboradas}
+              ("eras", "lt_eras", []),                # el día en que estará lista la sal de cada era alquilada
+              ("sal", "lt_sal", 0.0),                 # kilos de sal rastrillada
+              ("flor", "lt_flor", 0.0),               # kilos de flor de sal
+              ("stats", "lt_stats", {}))              # kilos, sal, golpes de mar y euros

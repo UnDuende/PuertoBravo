@@ -122,6 +122,10 @@ class Bosque(Subsistema):
     def ocupadas(self):
         return sum((int(self.rodal(sp["id"]).get("adultos", 0)) + len(self.rodal(sp["id"]).get("jovenes") or [])) * sp["plazas"] for sp in self.especies())
 
+    def arboles_total(self):
+        """Los árboles que hay en la parcela, hechos y creciendo."""
+        return sum(int(self.rodal(sp["id"]).get("adultos", 0)) + len(self.rodal(sp["id"]).get("jovenes") or []) for sp in self.especies())
+
     def libres(self):
         return max(0, AJ.entero("plazas") - self.ocupadas())
 
@@ -132,7 +136,7 @@ class Bosque(Subsistema):
     def precio_hoy(self, base, clave):
         var = AJ("precio_var") / 100.0
         r = random.Random("bosque:{d}:{c}".format(d=int(self.p.dia), c=clave))
-        return float(base) * (1.0 + r.uniform(-var, var))
+        return float(base) * (1.0 + r.uniform(-var, var)) * self.p.sis.silvicultura.factor_certificado()
 
     def tablones_de(self, ident):
         """Los kilos de tablones de esa madera que tienes (cero sin el bosque)."""
@@ -195,7 +199,6 @@ class Bosque(Subsistema):
             pct = AJ("incendio_verano_pct") if TM.estacion(p) in AJ.lista("estaciones_incendio") else AJ("incendio_pct")
             if int(st.desbrozado) >= 0 and dia - int(st.desbrozado) < AJ.entero("desbroce_dias"):
                 pct *= AJ("desbroce_factor")
-            pct *= p.sis.silvicultura.factor_incendio()
             if azar.random() * 100 < pct:
                 self._incendio(azar)
         listos = 0
@@ -216,7 +219,7 @@ class Bosque(Subsistema):
     def perder_arboles(self, n, azar=None):
         """Quita n árboles de la parcela (incendios, plagas) y devuelve cuántos se han perdido."""
         st = self.st()
-        if not st.parcela or self.ocupadas() <= 0:
+        if not st.parcela:
             return 0
         arboles = [(ident, "adultos") for ident, r in st.rodales.items() for _ in range(int(r.get("adultos", 0)))]
         arboles += [(ident, -1 - k) for ident, r in st.rodales.items() for k in range(len(r.get("jovenes") or []))]
@@ -241,7 +244,7 @@ class Bosque(Subsistema):
 
     def _incendio(self, azar):
         st = self.st()
-        perder = max(1, int(round(self.ocupadas() * AJ("incendio_pierde") / 100.0)))
+        perder = max(1, int(round(self.arboles_total() * AJ("incendio_pierde") / 100.0)))
         quemar = self.perder_arboles(perder, azar)
         if quemar <= 0:
             return
@@ -368,8 +371,8 @@ class Bosque(Subsistema):
             return []
         return [Opcion(lambda: tr("Tu parcela forestal") if self.st().parcela else tr("Comprar una parcela forestal: {euros}").format(euros=euros(AJ.entero("precio_parcela"))),
                        self.menu,
-                       ayuda=tr("Un bosque tuyo: plantar pinos, robles, eucaliptos o chopos, esperar a que crezcan, talarlos y vender la madera aquí, en troncos o, "
-                                "pasando por la serrería, en tablones."))]
+                       ayuda=tr("Un bosque tuyo: plantar pinos, robles, castaños, nogales, alcornoques y otros árboles, esperar a que crezcan, talarlos y vender la madera "
+                                "aquí, en troncos o, pasando por la serrería, en tablones; o dejarlos en pie y recoger lo que dan."))]
 
     def opciones_campo(self, Opcion_):
         """En el móvil, en El campo: cómo está tu bosque. Se trabaja en la cooperativa."""
@@ -454,6 +457,7 @@ class Bosque(Subsistema):
                 if self.valor_tablones() > 0:
                     lista.append(Opcion(lambda: tr("Vender los tablones: {euros}").format(euros=euros(self.valor_tablones())), decir(self.vender_tablones),
                                         ayuda=tr("La cooperativa los compra al precio de hoy.")))
+            lista += p.sis.silvicultura.opciones_bosque()          # lo que dan los árboles sin talarlos (silvicultura.py)
             lista.append(Opcion(tr("Volver"), lambda: app.cerrar(m)))
             return lista
         m = Menu(app, tr("Tu parcela forestal"), ops)
@@ -464,7 +468,7 @@ class Bosque(Subsistema):
 def opciones(si_no, lista_p, D):
     return [lista_p("bosque", tr("El bosque y la madera"),
                     {"normal": tr("normal"), "sin_incendios": tr("sin incendios"), "no": tr("no")},
-                    tr("En la cooperativa del campo puedes comprar una parcela forestal, plantar pinos, robles, eucaliptos o chopos en otoño y en invierno, esperar "
+                    tr("En la cooperativa del campo puedes comprar una parcela forestal, plantar pinos, robles, castaños, nogales, alcornoques y otros árboles en otoño y en invierno, esperar "
                        "a que crezcan, talarlos y vender la madera en troncos o, pasando por la serrería, en tablones, que valen mucho más. El chopo crece deprisa y "
                        "el roble muy despacio, pero su madera es la más cara. Con normal, que es lo de serie, en verano puede haber un incendio que quema parte de "
                        "los árboles; desbrozar la parcela lo hace mucho menos probable. Con sin incendios, no los hay. Con no, no hay parcela forestal."))]

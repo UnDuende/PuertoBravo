@@ -13,5 +13,7 @@ class EstadoAcuicultura(Estado):
         ("tratado", "ac_tratado", -1),              # el último día que vino el veterinario
         ("avisado", "ac_avisado", False),           # si ya se ha dicho que están para cosechar
         ("cuidador", "ac_cuidador", False),         # si pagas a quien eche el pienso cada día
+        ("suciedad", "ac_suciedad", 0.0),           # de 0 a 100: lo sucia que está el agua (con la opción acuicultura_cuidados)
+        ("lodo", "ac_lodo", 0),                     # kilos de lodo sacados al limpiar, que abonan la parcela de cultivo
         ("stats", "ac_stats", {"lotes": 0, "cosechas": 0, "kg": 0, "euros": 0, "muertos": 0, "tratamientos": 0}),
     )

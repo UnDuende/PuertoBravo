@@ -1,105 +1,135 @@
-"""El litoral (litoral.py): marisco, algas y agua de mar, sus elaborados (alga desecada, sal marina, sal en escamas y
-harina de pescado) y la venta con ingreso auditado en la lonja y la pescadería."""
-from juego import litoral as L, contenido, menus_juego
-from juego import trabajos_mundo as TM
-from ayudas import elegir, partida, texto
+"""El litoral (litoral.py): el marisqueo a pie con permiso, veda y cupo diario; el golpe de mar en los percebes; las algas
+sin permiso; las eras de la salina, que la lluvia retrasa; la venta justificada en la lonja; y el menú, en la lonja."""
+import json
+import os
+import random
+
+from juego import config, contenido, litoral as LI, menus_lugar, opciones_dep, rutas
+from juego.formato import euros
+from juego.menus import Menu
+from ayudas import partida, elegir, texto
+from ayudas.menus import opciones_del_menu, secciones_del_menu
+
+OTONO, INVIERNO, PRIMAVERA, VERANO = 1, 8, 15, 22
 
 
-def _partida(robot, dinero=50000):
-    p = partida(robot, dinero=dinero)
+def test_la_opcion_y_los_datos(robot):
+    assert config.POR_DEFECTO["litoral"] == "normal" and config.OPCIONES["litoral"] == ["normal", "sin_riesgos", "no"]
+    assert "litoral" in opciones_dep.FOTO and contenido.SISTEMAS["litoral"] == "pesca"
+    with open(os.path.join(rutas.DATOS, "evolucion.json"), encoding="utf-8") as f:
+        d = json.load(f)
+    assert set(d["litoral"][0]) == set(LI.AJ._n) | set(LI.AJ._l) | {"id"}
+    prod = {x["id"]: x for x in d["productos_litoral"]}
+    assert {"almejas", "mejillones", "ostras", "percebes", "algas"} == set(prod)
+    assert all(prod[k]["permiso"] for k in ("almejas", "mejillones", "ostras", "percebes")) and not prod["algas"]["permiso"]
+    assert all(x["kg"] <= 15 for x in prod.values())                    # cupos de una persona, no de un barco
+    assert prod["percebes"]["riesgo_pct"] > 0 and "verano" not in prod["percebes"]["temporada"]
+    assert 0.02 <= LI.AJ("sal_kg") / 1000.0 <= 0.04                     # una era de una tonelada de agua de mar
+    from editor import esquema
+    assert {"ajuste_litoral", "producto_litoral", "receta_litoral"} <= set(esquema.ESQUEMAS)
+    robot.nueva_partida()
+    ops = opciones_del_menu(robot)
+    assert len(ops["litoral"].ayuda) > 300 and "permiso de marisqueo" in ops["litoral"].ayuda
+    seccion = next(t for t, claves in secciones_del_menu(robot) if "litoral" in claves)
+    assert seccion.startswith("El campo, la caza y la pesca"), seccion
+
+
+def test_sin_permiso_no_hay_marisco_y_con_el_hay_veda_y_cupo(robot):
+    p = partida(robot, dinero=1000)
+    li = p.sis.litoral
+    p.dia = OTONO
+    assert li.sacar("almejas") == "Para sacar almejas hace falta el permiso de marisqueo. Se saca aquí, en la lonja."
+    assert li.sacar("algas") == "Sacas 15 kilos de algas, el cupo de un día."           # las algas, sin permiso
+    dinero = p.j.dinero
+    assert li.sacar_permiso() == "Sacas el permiso de marisqueo en la lonja: 60 euros. Vale para 28 días."
+    assert p.j.dinero == dinero - 60 and li.permiso() and li.sacar_permiso() == ""
+    assert li.sacar("almejas") == "Sacas 3 kilos de almejas, el cupo de un día."
+    assert li.sacar("almejas") == "Ya has sacado hoy tu cupo de almejas. Mañana puedes volver."
+    p.dia = VERANO
+    assert li.sacar("almejas") == "Ahora almejas está en veda: se saca en otoño, en invierno y en primavera."
+    p.dia = OTONO + 28
+    assert not li.permiso() and "hace falta el permiso" in li.sacar("ostras")
+
+
+def test_el_golpe_de_mar_en_los_percebes(robot):
+    p = partida(robot, dinero=1000)
+    li, st = p.sis.litoral, p.j.litoral
+    p.dia = INVIERNO
+    st.permiso = p.dia
+    p.j.salud = 100.0
+    assert li.sacar("percebes", azar=random.Random(0)).startswith("Sacas 2 kilos de percebes")      # random() da 0,84: sin golpe
+    p.dia += 1
+
+    class Siempre:
+        def random(self):
+            return 0.0
+
+        def choice(self, xs):
+            return xs[0]
+    t = li.sacar("percebes", azar=Siempre())
+    assert t.startswith("Un golpe de mar te tira de la roca") and p.j.salud == 85.0 and st.brutos["percebes"] == 2
+    p.dia += 1
+    p.cfg["litoral"] = "sin_riesgos"
+    assert li.sacar("percebes", azar=Siempre()).startswith("Sacas 2 kilos de percebes") and p.j.salud == 85.0
+
+
+def test_la_salina_da_sal_en_primavera_y_verano_y_la_lluvia_la_retrasa(robot):
+    p = partida(robot, dinero=1000)
+    li, st = p.sis.litoral, p.j.litoral
+    p.dia = OTONO
+    assert li.llenar_era() == "Ahora no es tiempo de salina: el agua solo se evapora bien en primavera y en verano."
+    p.dia = PRIMAVERA
     p.lluvia = False
-    return p
+    for _ in range(4):
+        assert li.llenar_era().startswith("Alquilas una era de la salina por 6 euros")
+    assert li.llenar_era() == "Ya tienes todas las eras que se pueden alquilar: 4."
+    assert p.j.dinero == 1000 - 24 and not li.eras_listas()
+    p.lluvia = True
+    li._al_dia(PRIMAVERA + 1)
+    p.dia = PRIMAVERA + 3
+    assert not li.eras_listas()                                  # un día más por la lluvia
+    p.dia = PRIMAVERA + 4
+    assert li.rastrillar() == "Rastrillas 4 eras: 120 kilos de sal y 4 de flor de sal."
+    assert st.eras == [] and st.sal == 120 and st.flor == 4
 
 
-def _ir(robot, p, ident):
-    l = p.lugares[ident]
+def test_se_vende_en_la_lonja_y_se_justifica(robot, monkeypatch):
+    p = partida(robot, dinero=1000)
+    li, st = p.sis.litoral, p.j.litoral
+    st.brutos["almejas"] = 3
+    st.brutos["algas"] = 25
+    assert li.elaborar("alga_seca") == "Elaboras una bolsa de un kilo de algas secas: gastas 10 kilos de algas."
+    st.sal, st.flor = 30.0, 1.0
+    justificado = []
+    monkeypatch.setattr(contenido, "ingreso", lambda p_, fuente, n, **kw: justificado.append((fuente, n)))
+    valor = li.valor()
+    assert 0.85 * (27 + 6 + 6 + 15 + 9) <= valor <= 1.15 * (27 + 6 + 6 + 15 + 9)
+    dinero = p.j.dinero
+    t = li.vender()
+    assert t == ("En la lonja te compran lo del litoral: 3 kilos de almejas, 15 kilos de algas, una bolsa de un kilo de algas secas, 30 kilos de sal, "
+                 "un kilo de flor de sal. Te pagan {e}.").format(e=euros(valor))
+    assert p.j.dinero == dinero + valor and justificado == [("pesca", valor)]
+    assert not st.brutos and not st.productos and st.sal == 0 and st.flor == 0
+
+
+def test_se_llega_desde_la_lonja_y_sale_en_el_movil(robot):
+    from juego import menus_campo
+    p = partida(robot, dinero=1000)
+    l = p.lugares["lonja"]
     if p.mundo.id != l.mapa:
         p.cambiar_mapa(l.mapa, l.x, l.y)
     p.j.x, p.j.y = l.x, l.y
-    p.personas = []
+    p.reloj, p.dia = 9 * 60.0, OTONO
     robot.frames(1)
-    return l
-
-
-def _dia_de(p, estacion):
-    for d in range(1, 40):
-        p.dia = d
-        if TM.estacion(p) == estacion:
-            return d
-    raise AssertionError(estacion)
-
-
-def test_datos_editor_y_contenido_en_linea_del_litoral():
-    assert len(L.PRODUCTOS) >= 5 and len(L.RECETAS) >= 4
-    assert {x["id"] for x in L.PRODUCTOS} >= {"almejas", "mejillones", "percebes", "algas", "agua_mar"}
-    assert {r["id"] for r in L.RECETAS} >= {"alga_desecada", "harina_pescado", "sal_marina", "sal_escamas"}
-    for x in L.PRODUCTOS:
-        assert x["nombre"] and float(x["kg"]) > 0 and float(x["precio_kg"]) >= 0
-    for r in L.RECETAS:
-        assert r["nombre"] and r["entrada"] and float(r["kg"]) > 0 and int(r["sale"]) >= 1 and float(r["precio"]) > 0
-        assert r["entrada"] in ("pescado", "sal_marina") or L.producto(r["entrada"]) is not None
-    assert contenido.SISTEMAS["litoral"] == "pesca"
-    from editor import esquema
-    for sec in ("litoral", "productos_litoral", "recetas_litoral"):
-        assert any(x[0] == sec for x in esquema.SECCIONES)
-    assert "producto_litoral" in esquema.ESQUEMAS and "receta_litoral" in esquema.ESQUEMAS
-
-
-def test_sacar_marisco_por_temporada_y_una_vez_al_dia(robot):
-    p = _partida(robot)
-    s, st = p.sis.litoral, p.j.litoral
-    assert s.recolectar(L.producto("almejas")) == 12 and st.brutos["almejas"] == 12
-    assert s.recolectar(L.producto("almejas")) == 0 and "Hoy ya" in robot.dicho()
-    p.dia = _dia_de(p, "invierno")
-    assert s.recolectar(L.producto("percebes")) == 4
-    p.dia = _dia_de(p, "primavera")
-    assert s.recolectar(L.producto("percebes")) == 0 and "temporada" in robot.dicho()
-
-
-def test_elaborar_algas_sal_y_harina_de_pescado_y_vender(robot):
-    p = _partida(robot, dinero=1000)
-    s, st = p.sis.litoral, p.j.litoral
-    st.brutos = {"algas": 10.0, "agua_mar": 100.0}
-    p.j.pescado = [{"nombre": "sardina", "valor": 5} for _ in range(6)]
-    p.j.pescado += [{"nombre": "dorada en veda", "valor": 20, "veda": True}, {"nombre": "sardina en lata", "valor": 30, "conservera": "conserva"}]
-    assert s.elaborar(L.receta("alga_desecada")) == 4
-    assert "algas" not in st.brutos and st.productos["alga_desecada"] == 4
-    assert s.elaborar(L.receta("harina_pescado")) == 10
-    assert len(p.j.pescado) == 2 and st.productos["harina_pescado"] == 10
-    assert s.elaborar(L.receta("sal_marina")) == 15
-    assert "agua_mar" not in st.brutos and st.productos["sal_marina"] == 15
-    assert s.elaborar(L.receta("sal_escamas")) == 5
-    assert st.productos["sal_marina"] == 5 and st.productos["sal_escamas"] == 5
-    assert s.elaborar(L.receta("harina_pescado")) == 0 and "pesca fresca" in robot.dicho()
-    valor = s.valor()
-    assert valor > 0
-    antes = p.j.dinero
-    importe = s.vender()
-    assert importe == valor and p.j.dinero == antes + valor
-    assert st.productos == {} and st.brutos == {}
-    assert "litoral" in robot.dicho()
-
-
-def test_el_menu_de_la_lonja_ofrece_el_litoral(robot):
-    p = _partida(robot)
-    l = _ir(robot, p, "lonja")
-    menus_juego.lugar(p, l)
-    elegir(robot, "El litoral")
-    menu = robot.app.pila[-1]
-    assert "litoral" in menu.titulo
-    textos = [texto(o) for o in menu.opciones]
-    assert any("Sacar Almejas" in t for t in textos)
-    elegir(robot, "Sacar Almejas")
-    assert p.j.litoral.brutos["almejas"] == 12
-
-
-def test_sin_pescaderia_o_apagado_no_hay_litoral(robot):
-    p = _partida(robot)
-    assert p.sis.litoral.si()
-    assert p.sis.litoral.opciones_lugar(p.lugares["lonja"])
-    assert p.sis.litoral.opciones_lugar(None) == []
-    assert p.sis.litoral.opciones_lugar(p.lugares["ayuntamiento"]) == []
-    p.cfg["litoral"] = False
-    assert not p.sis.litoral.si()
-    assert p.sis.litoral.opciones_lugar(p.lugares["lonja"]) == []
-    assert L.opciones(lambda k, n, a: {"k": k, "n": n, "a": a}, None, None)[0]["k"] == "litoral"
+    assert not [o for o in menus_campo.opciones(p) if texto(o).startswith("El litoral")]
+    menus_lugar.lugar(p, l)
+    elegir(robot, "El litoral: marisqueo, algas y salina")
+    assert isinstance(robot.app.pila[-1], Menu) and robot.app.pila[-1].titulo == "El litoral"
+    elegir(robot, "Sacar el permiso de marisqueo")
+    assert p.j.litoral.permiso == OTONO
+    elegir(robot, "Sacar ostras")
+    assert "Sacas 3 kilos de ostras" in robot.dicho()
+    ops = [texto(o) for o in menus_campo.opciones(p) if texto(o).startswith("El litoral")]
+    assert len(ops) == 1 and "3 kilos de ostras" in ops[0]
+    p.cfg["litoral"] = "no"
+    assert not p.sis.litoral.opciones_lonja() and not p.sis.litoral.opciones_campo(lambda *a, **k: a)

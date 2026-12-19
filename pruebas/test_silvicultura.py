@@ -1,165 +1,187 @@
-"""La silvicultura (silvicultura.py): aprovechamientos del bosque (leña, corcho, nueces, castañas, setas, resina), sus
-elaborados (carbón, pellets, tapones, conservas, aguarrás y barricas de roble) y la venta con ingreso auditado."""
-from juego import silvicultura as S, menus_juego
-from juego import trabajos_mundo as TM
-from ayudas import elegir, partida, texto
+"""Los aprovechamientos del bosque (silvicultura.py): cada producto sale de sus árboles y en su estación, una vez por
+temporada y con el tope de una jornada; lo que se elabora; cuidar el monte (plagas, poda, certificación); el mantillo,
+que abona la parcela; la venta justificada; y el menú, dentro de tu parcela forestal en la cooperativa."""
+import json
+import os
+import random
+
+from juego import bosque as B, config, contenido, menus_lugar, opciones_dep, rutas, silvicultura as S
+from juego.formato import euros
+from juego.menus import Menu
+from ayudas import partida, elegir, texto
+from ayudas.menus import opciones_del_menu, secciones_del_menu
+
+OTONO, INVIERNO, PRIMAVERA, VERANO = 1, 8, 15, 22          # el primer día de cada estación en una partida nueva
 
 
-def _bosque(robot, dinero=50000):
+def _bosque(robot, arboles, dinero=50000):
+    """Una partida con la parcela forestal y esos árboles ya hechos: {"nogal": 10}."""
     p = partida(robot, dinero=dinero)
     p.lluvia = False
-    p.j.mundo_vida.granja = True
     p.j.bosque.parcela = True
+    for ident, n in arboles.items():
+        p.j.bosque.rodales[ident] = {"adultos": n, "jovenes": []}
     return p
 
 
-def _ir(robot, p, ident):
-    l = p.lugares[ident]
+def test_la_opcion_con_sus_grados_y_los_datos_con_sentido(robot):
+    assert config.POR_DEFECTO["silvicultura"] == "normal" and config.OPCIONES["silvicultura"] == ["normal", "sin_plagas", "no"]
+    assert "silvicultura" in opciones_dep.FOTO and contenido.SISTEMAS["silvicultura"] == "vida"
+    with open(os.path.join(rutas.DATOS, "evolucion.json"), encoding="utf-8") as f:
+        d = json.load(f)
+    assert set(d["silvicultura"][0]) == set(S.AJ._n) | set(S.AJ._l) | {"id"}
+    especies = {e["id"] for e in d["especies_bosque"]}
+    prod = {x["id"]: x for x in d["productos_silvicultura"]}
+    for x in prod.values():                                   # cada producto, de árboles que existen
+        assert set(x["especies"]) <= especies, x
+    assert prod["corcho"]["especies"] == ["alcornoque"] and prod["corcho"]["temporada"] == ["verano"]
+    assert prod["castanas"]["especies"] == ["castano"] and prod["nueces"]["especies"] == ["nogal"]
+    assert prod["trufa"]["coste"] > 0 and prod["trufa"]["temporada"] == ["invierno"]
+    assert prod["mantillo"].get("abono") is True
+    for r in d["recetas_silvicultura"]:
+        assert r["entrada"] in prod or r["entrada"].startswith("tablones:"), r
+        assert r["una"].startswith(("un ", "una ")), r
+    from editor import esquema
+    assert {"ajuste_silvicultura", "producto_silvicultura", "receta_silvicultura"} <= set(esquema.ESQUEMAS)
+    assert {"especies", "kg_arbol", "kg_dia", "abono"} <= {c["k"] for c in esquema.ESQUEMAS["producto_silvicultura"]["campos"]}
+    robot.nueva_partida()
+    ops = opciones_del_menu(robot)
+    assert len(ops["silvicultura"].ayuda) > 300 and "alcornoques" in ops["silvicultura"].ayuda
+    seccion = next(t for t, claves in secciones_del_menu(robot) if "silvicultura" in claves)
+    assert seccion.startswith("El campo, la caza y la pesca"), seccion
+
+
+def test_los_frutos_salen_de_sus_arboles_en_su_estacion_una_vez_por_temporada(robot):
+    p = _bosque(robot, {"nogal": 10, "pino": 5})
+    s = p.sis.silvicultura
+    p.dia = VERANO
+    assert s.recoger("nueces") == "Ahora no es temporada de nueces: se recoge en otoño."
+    assert s.recoger("corcho") == "En tu parcela no hay árboles hechos que den corcho."
+    p.dia = OTONO
+    nueces = S.producto("nueces")
+    assert s.total_temporada(nueces) == 10 * nueces["kg_arbol"]          # 80 kilos de 10 nogales
+    assert s.recoger("nueces") == "Recoges 70 kilos de nueces en tu bosque. Esta temporada quedan unos 10 kilos por recoger."
+    assert s.recoger("nueces") == "Por hoy ya has recogido nueces. Mañana puedes seguir."
+    p.dia = OTONO + 1
+    assert s.recoger("nueces") == "Recoges 10 kilos de nueces en tu bosque. Con eso ya no queda más esta temporada."
+    p.dia = OTONO + 2
+    assert s.recoger("nueces") == "Ya has recogido todo lo que tus árboles dan de nueces esta temporada."
+    assert p.j.silvicultura.brutos["nueces"] == 80
+    p.dia = OTONO + 28                                         # el otoño siguiente, otra vez
+    assert s.recoger("nueces").startswith("Recoges 70 kilos de nueces")
+    p.j.bosque.rodales["nogal"]["adultos"] = 0                  # talados, ya no dan nada
+    assert s.quedan(nueces) == 0
+    p.dia = OTONO                                              # las setas salen al pie de los pinos
+    assert s.recoger("setas").startswith("Recoges 1,5 kilos de setas")
+
+
+def test_la_trufa_cuesta_el_perro_y_el_corcho_suena_al_hacha(robot, monkeypatch):
+    p = _bosque(robot, {"roble": 20, "alcornoque": 10})
+    s = p.sis.silvicultura
+    oidos = []
+    monkeypatch.setattr(p, "son", lambda n, *a, **k: oidos.append(n))
+    p.dia = INVIERNO
+    dinero = p.j.dinero
+    assert s.recoger("trufa") == "Recoges 0,6 kilos de trufa en tu bosque. Esta temporada quedan unos 0,4 kilos por recoger."
+    assert p.j.dinero == dinero - S.producto("trufa")["coste"] and oidos[-1] == "perro_olfatea"
+    p.dia = VERANO
+    assert s.recoger("corcho").startswith("Recoges 60 kilos de corcho") and oidos[-1] == "hacha"
+
+
+def test_se_elabora_con_lo_recogido_y_con_los_tablones_de_la_serreria(robot):
+    p = _bosque(robot, {"pino": 30})
+    s, st = p.sis.silvicultura, p.j.silvicultura
+    st.brutos["pinas"] = 30
+    assert s.elaborar("pinones") == "Elaboras una bolsa de un kilo de piñones: gastas 25 kilos de piñas."
+    assert st.brutos["pinas"] == 5 and st.productos["pinones"] == 1
+    assert s.elaborar("pinones") == "Para eso hacen falta 25 kilos de piñas, y tienes 5."
+    st.brutos["nueces"] = 4
+    assert s.elaborar("nueces_peladas") == "Elaboras 3 bolsas de medio kilo de nueces peladas: gastas 4 kilos de nueces."
+    assert "nueces" not in st.brutos
+    assert s.elaborar("barrica") == "Para eso hacen falta 50 kilos de tablones de roble, y tienes 0."
+    p.j.bosque.tablones["roble"] = 60.0
+    dinero = p.j.dinero
+    assert s.elaborar("barrica") == "Elaboras una barrica de roble: gastas 50 kilos de tablones de roble."
+    assert p.j.bosque.tablones["roble"] == 10.0 and p.j.dinero == dinero - S.receta("barrica")["coste"]
+
+
+def test_se_vende_en_la_cooperativa_y_se_justifica_y_la_certificacion_paga_algo_mas(robot, monkeypatch):
+    p = _bosque(robot, {"castano": 10})
+    s, st = p.sis.silvicultura, p.j.silvicultura
+    st.brutos["castanas"] = 100
+    st.productos["castanas_pilongas"] = 2
+    justificado = []
+    monkeypatch.setattr(contenido, "ingreso", lambda p_, fuente, n, **kw: justificado.append((fuente, n)))
+    valor = s.valor()
+    assert 0.9 * (100 * 1.3 + 2 * 5) <= valor <= 1.1 * (100 * 1.3 + 2 * 5)
+    dinero = p.j.dinero
+    t = s.vender()
+    assert t == "La cooperativa te compra lo del bosque: 100 kilos de castañas, 2 bolsas de un kilo de castañas pilongas. Te paga {e}.".format(e=euros(valor))
+    assert p.j.dinero == dinero + valor and justificado == [("vida", valor)] and not st.brutos and not st.productos
+    assert s.vender() == "No tienes nada del bosque para vender."
+    st.brutos["castanas"] = 100
+    sin = s.valor()
+    madera = p.sis.bosque.precio_hoy(1.0, "x")
+    assert s.certificar().startswith("El técnico certifica")
+    assert s.valor() > sin and abs(p.sis.bosque.precio_hoy(1.0, "x") - madera * 1.08) < 1e-6        # también la madera
+    assert s.certificar() == "No hace falta todavía: aún le quedan 112 días."
+
+
+def test_la_plaga_seca_arboles_y_tratar_o_la_opcion_la_evitan(robot):
+    p = _bosque(robot, {"pino": 50})
+    s = p.sis.silvicultura
+    S.AJ.n["plaga_pct"] = 100
+    p.dia = OTONO
+    s._al_dia(OTONO, azar=random.Random(1))
+    assert p.sis.bosque.arboles_total() == 50                  # en otoño no hay plaga
+    p.dia = PRIMAVERA
+    s._al_dia(PRIMAVERA, azar=random.Random(1))
+    assert p.sis.bosque.arboles_total() == 45 and "se han secado 5 árboles" in robot.dicho()
+    assert s.tratar().startswith("Tratas el arbolado")
+    p.dia = PRIMAVERA + 1
+    s._al_dia(PRIMAVERA + 1, azar=random.Random(1))
+    assert p.sis.bosque.arboles_total() == 45
+    p.j.silvicultura.gestion = {}
+    p.cfg["silvicultura"] = "sin_plagas"
+    p.dia = PRIMAVERA + 2
+    s._al_dia(PRIMAVERA + 2, azar=random.Random(1))
+    assert p.sis.bosque.arboles_total() == 45
+
+
+def test_podar_da_mas_y_el_mantillo_abona_la_parcela(robot, monkeypatch):
+    p = _bosque(robot, {"castano": 10})
+    s, st = p.sis.silvicultura, p.j.silvicultura
+    p.dia = OTONO
+    castanas = S.producto("castanas")
+    antes = s.total_temporada(castanas)
+    assert s.podar().startswith("Podas y abonas los árboles")
+    assert abs(s.total_temporada(castanas) - antes * 1.2) < 1e-6
+    st.brutos["mantillo"] = 500
+    monkeypatch.setattr(p, "parcela_tiene", lambda: True)
+    llamadas = []
+    monkeypatch.setattr(p.sis.sanidad_cultivos, "abonar", lambda kilos, origen="estiercol": llamadas.append((kilos, origen)) or 300)
+    assert s.puede_abonar()
+    assert s.mantillo() == "Te llevas 300 kilos de mantillo del bosque a tu parcela de cultivo."
+    assert llamadas == [(500, "mantillo")] and st.brutos["mantillo"] == 200
+
+
+def test_se_llega_desde_la_parcela_forestal_de_la_cooperativa_y_con_no_desaparece(robot):
+    from juego import menus_campo
+    p = _bosque(robot, {"nogal": 10})
+    l = p.lugares["vs_cooperativa"]
     if p.mundo.id != l.mapa:
         p.cambiar_mapa(l.mapa, l.x, l.y)
     p.j.x, p.j.y = l.x, l.y
-    p.personas = []
+    p.reloj, p.dia = 9 * 60.0, OTONO
     robot.frames(1)
-    return l
-
-
-def _dia_de(p, estacion):
-    for d in range(1, 40):
-        p.dia = d
-        if TM.estacion(p) == estacion:
-            return d
-    raise AssertionError(estacion)
-
-
-def test_datos_y_editor_de_la_silvicultura():
-    assert len(S.PRODUCTOS) >= 6 and len(S.RECETAS) >= 8
-    assert {x["id"] for x in S.PRODUCTOS} >= {"lena", "corcho", "nueces", "castanas", "setas", "resina"}
-    assert {r["id"] for r in S.RECETAS} >= {"carbon_vegetal", "pellets", "tapones_corcho", "nueces_peladas",
-                                            "castanas_asadas", "setas_desecadas", "aguarras", "barrica_roble"}
-    for x in S.PRODUCTOS:
-        assert x["nombre"] and float(x["kg"]) > 0 and float(x["precio_kg"]) >= 0
-    for r in S.RECETAS:
-        assert r["nombre"] and r["entrada"] and float(r["kg"]) > 0 and int(r["sale"]) >= 1 and float(r["precio"]) > 0
-        assert r["entrada"] == "tablones_roble" or S.producto(r["entrada"]) is not None
-    from editor import esquema
-    for sec in ("silvicultura", "productos_silvicultura", "recetas_silvicultura"):
-        assert any(x[0] == sec for x in esquema.SECCIONES)
-    assert "producto_silvicultura" in esquema.ESQUEMAS and "receta_silvicultura" in esquema.ESQUEMAS
-
-
-def test_recoger_por_temporada_y_una_vez_al_dia(robot):
-    p = _bosque(robot)
-    s, st = p.sis.silvicultura, p.j.silvicultura
-    assert s.recolectar(S.producto("lena")) == 60 and st.brutos["lena"] == 60
-    assert s.recolectar(S.producto("lena")) == 0 and "Hoy ya" in robot.dicho()
-    verano = _dia_de(p, "verano")
-    assert s.recolectar(S.producto("corcho")) == 35
-    p.dia = _dia_de(p, "primavera")
-    assert s.recolectar(S.producto("corcho")) == 0 and "temporada" in robot.dicho()
-
-
-def test_elaborar_carbon_barrica_y_vender(robot):
-    p = _bosque(robot, dinero=1000)
-    s, st = p.sis.silvicultura, p.j.silvicultura
-    st.brutos = {"lena": 60.0, "corcho": 4.0}
-    p.j.bosque.tablones = {"roble": 20.0}
-    assert s.elaborar(S.receta("carbon_vegetal")) == 8
-    assert st.brutos["lena"] == 36.0 and st.productos["carbon_vegetal"] == 8
-    assert s.elaborar(S.receta("tapones_corcho")) == 24
-    assert "corcho" not in st.brutos
-    assert s.elaborar(S.receta("barrica_roble")) == 1
-    assert p.j.bosque.tablones["roble"] == 5.0 and st.productos["barrica_roble"] == 1
-    assert s.elaborar(S.receta("barrica_roble")) == 0 and "Te falta" in robot.dicho()
-    valor = s.valor()
-    assert valor > 0
-    antes = p.j.dinero
-    importe = s.vender()
-    assert importe == valor and p.j.dinero == antes + valor
-    assert st.productos == {} and st.brutos == {}
-    assert "cooperativa" in robot.dicho()
-
-
-def test_el_menu_de_la_cooperativa_ofrece_los_aprovechamientos(robot):
-    p = _bosque(robot)
-    l = _ir(robot, p, "vs_cooperativa")
-    menus_juego.lugar(p, l)
+    menus_lugar.lugar(p, l)
+    elegir(robot, "Tu parcela forestal")
     elegir(robot, "Aprovechamientos del bosque")
-    menu = robot.app.pila[-1]
-    assert "Aprovechamientos del bosque" in menu.titulo
-    textos = [texto(o) for o in menu.opciones]
-    assert any("Recoger leña" in t for t in textos)
-    elegir(robot, "Recoger leña")
-    assert p.j.silvicultura.brutos["lena"] == 60
-
-
-def test_sin_parcela_o_apagada_no_hay_aprovechamientos(robot):
-    p = _bosque(robot)
-    assert p.sis.silvicultura.si()
-    p.j.bosque.parcela = False
-    assert p.sis.silvicultura.opciones_lugar(None) == []
-    assert p.sis.silvicultura.recolectar(S.producto("lena")) == 0
-    p.j.bosque.parcela = True
-    p.cfg["silvicultura"] = False
-    assert not p.sis.silvicultura.si()
-    assert S.opciones(lambda k, n, a: {"k": k, "n": n, "a": a})[0]["k"] == "silvicultura"
-
-# ====================================================================== gestión del bosque
-def _con_arboles(robot, dinero=50000):
-    p = _bosque(robot, dinero=dinero)
-    p.j.bosque.rodales = {"pino": {"adultos": 10, "jovenes": [3, 5, 7]}}
-    return p
-
-
-def test_cortafuegos_poda_y_certificado_mejoran_bosque(robot):
-    p = _con_arboles(robot)
-    s = p.sis.silvicultura
-    assert s.cortafuegos() and s.gestion_activa("cortafuegos")
-    assert s.dias_gestion("cortafuegos") == 120
-    assert s.factor_incendio() == 0.3
-    assert not s.cortafuegos() and "todavía está abierto" in robot.dicho()
-    p.dia += 121
-    assert not s.gestion_activa("cortafuegos") and s.factor_incendio() == 1.0
-    # poda y abono: los aprovechamientos dan un 25 % más
-    assert s.recolectar(S.producto("lena")) == 60
-    p.j.bosque.parcela = True
-    p.j.silvicultura.recogidos = {}
-    assert s.podar_abonar() and s.factor_mejora() == 1.25
-    assert s.recolectar(S.producto("lena")) == 75
-    # certificación: lo vendido se paga un 15 % más
-    assert s.certificar() and abs(s.factor_certificado() - 1.15) < 1e-9
-    assert not s.certificar() and "sigue en vigor" in robot.dicho()
-    g = s._gestion()
-    guardado = g.pop("certificado")
-    sin = s._factor("lena")
-    g["certificado"] = guardado
-    con = s._factor("lena")
-    assert abs(con / sin - 1.15) < 1e-9
-
-
-def test_sin_arboles_no_se_hace_gestion(robot):
-    p = _bosque(robot)
-    s = p.sis.silvicultura
-    assert not s.cortafuegos() and "no tiene árboles" in robot.dicho()
-    assert not s.certificar()
-
-
-def test_la_plaga_retira_arboles_y_el_tratamiento_protege(robot):
-    p = _con_arboles(robot, dinero=50000)
-    s = p.sis.silvicultura
-    p.dia = _dia_de(p, "verano")
-    antes = S.AJ.n["plaga_pct"]
-    try:
-        S.AJ.n["plaga_pct"] = 100.0
-        S.AJ.n["plaga_pierde"] = 20.0
-        assert s.tratar_plagas() and s.gestion_activa("tratamiento")
-        s._al_dia()
-        assert p.sis.bosque.ocupadas() == 13
-        p.j.silvicultura.gestion["tratamiento"] = p.dia - 91
-        p.j.silvicultura.ultimo = -1
-        s._al_dia()
-        assert p.sis.bosque.ocupadas() == 10
-        assert p.j.silvicultura.stats["perdidos_plaga"] == 3
-        assert "Plaga" in robot.dicho()
-    finally:
-        S.AJ.n["plaga_pct"] = antes
-        S.AJ.n["plaga_pierde"] = 10.0
+    assert isinstance(robot.app.pila[-1], Menu) and robot.app.pila[-1].titulo == "Aprovechamientos del bosque"
+    elegir(robot, "Recoger lo del bosque")
+    elegir(robot, "Recoger nueces")
+    assert "Recoges 70 kilos de nueces" in robot.dicho() and p.j.silvicultura.brutos["nueces"] == 70
+    ops = [texto(o) for o in menus_campo.opciones(p) if texto(o).startswith("Lo de tu bosque")]
+    assert len(ops) == 1 and "70 kilos de nueces" in ops[0]
+    p.cfg["silvicultura"] = "no"
+    assert not p.sis.silvicultura.opciones_bosque() and not p.sis.silvicultura.opciones_campo(lambda *a, **k: a)

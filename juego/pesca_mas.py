@@ -182,6 +182,7 @@ class PescaMas(Subsistema):
                 out.append(Opcion(tr("Tu vivero: lotes de {n} alevines en tu estanque de engorde").format(n=base * self.lotes_vivero()),
                                   ayuda=tr("Las jaulas de la bahía. Los peces se siembran, se cuidan y se cosechan en Tu estanque de engorde.")))
         out += p.sis.acuicultura.opciones_lonja(refrescar)          # tu estanque de engorde (acuicultura.py)
+        out += p.sis.litoral.opciones_lonja(refrescar)              # el marisqueo, las algas y la salina (litoral.py)
         return out
 
     # ------------------------------------------------------------------ los turistas, desde el embarcadero

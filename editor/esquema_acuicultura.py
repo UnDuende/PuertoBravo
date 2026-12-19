@@ -30,6 +30,13 @@ _NUMEROS = {
     "precio_var": (tr("Lo que sube o baja cada día el precio en la lonja, por ciento"), "", 0, 100, False),
     "temporal_pct": (tr("Probabilidad diaria de temporal en sus estaciones, por ciento"), tr("Con cero, no hay temporales."), 0, 100, False),
     "temporal_dano": (tr("Salud que resta un temporal al lote"), "", 0, 100, False),
+    "suciedad_dia": (tr("Lo que se ensucia el agua cada día con un lote entero, de 100"), tr("Con medio lote, la mitad. Con cero, el agua no se ensucia."), 0, 100, False),
+    "suciedad_max": (tr("Suciedad a partir de la cual el agua daña a los peces, de 100"), "", 1, 100, False),
+    "suciedad_dano": (tr("Salud que pierde el lote cada día con el agua muy sucia"), "", 0, 100, False),
+    "suciedad_enfermedad": (tr("Lo que sube la probabilidad de enfermar con el agua muy sucia"), tr("Puntos que se suman, por ciento."), 0, 100, False),
+    "limpiar_precio": (tr("Lo que cuesta limpiar el estanque y renovar el agua"), tr("En euros."), 0, 1000000, True),
+    "limpiar_horas": (tr("Horas que lleva limpiar el estanque"), "", 0.1, 24, False),
+    "lodo_kg": (tr("Kilos de lodo que salen al limpiar por cada punto de suciedad"), tr("El lodo abona la parcela de cultivo."), 0, 1000, False),
 }
 
 _FRASES = {
@@ -52,6 +59,10 @@ _FRASES = {
     "frases_pierde_todo": (tr("Se muere todo el lote"), ""),
     "frases_temporal": (tr("Un temporal daña el estanque"), "{n} y {especie}"),
     "frases_listo": (tr("El lote ya está para cosechar"), "{especie}"),
+    "frases_sucia": (tr("El agua está muy sucia"), ""),
+    "frases_limpiar": (tr("Limpiar el estanque"), "{euros} y {kg}"),
+    "frases_limpia": (tr("El agua está limpia"), ""),
+    "frases_epoca": (tr("No es época de sembrar esa especie"), "{especie} y {cuando}"),
 }
 
 
@@ -93,7 +104,9 @@ ESQUEMAS = {
                                   minimo=1, maximo=1000, defecto=33, req=True),
                                 c("pienso_dia", tr("Pienso diario de un lote entero"), "decimal", tr("En euros."), minimo=0, maximo=100000, defecto=30, req=True),
                                 c("peso_racion", tr("Kilos que pesa cada pez al cosecharlo"), "decimal", tr("Una dorada de ración pesa unos 0,4 kilos."), minimo=0.01, maximo=100, defecto=0.4, req=True),
-                                c("precio_kg", tr("Precio del kilo en la lonja"), "decimal", tr("En euros, antes de lo que sube o baja cada día."), minimo=0.1, maximo=1000, defecto=5.5, req=True)]},
+                                c("precio_kg", tr("Precio del kilo en la lonja"), "decimal", tr("En euros, antes de lo que sube o baja cada día."), minimo=0.1, maximo=1000, defecto=5.5, req=True),
+                                c("estaciones_siembra", tr("Estaciones en las que hay alevines para sembrar"), "textos",
+                                  tr("Una por línea: primavera, verano, otoño o invierno. Vacío: todo el año. Solo cuenta con la opción El agua y las épocas del estanque."))]},
 }
 SECCIONES = [("acuicultura", tr("La acuicultura: números y frases"), "ajuste_acuicultura"),
              ("especies_acuicultura", tr("La acuicultura: especies del estanque"), "especie_acuicultura")]

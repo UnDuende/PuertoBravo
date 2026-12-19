@@ -64,7 +64,8 @@ AJ = Ajustes("sanidad_cultivos", {
          "quimico_suelo", "plazo_seguridad", "ayuda_euros", "verde_precio", "eco_precio", "quimico_precio", "analisis_precio", "abono_saco_precio"))
 
 GRADO = {"suave": 0.5, "normal": 1.0, "exigente": 1.6}
-ORIGEN = {"estiercol": tr("estiércol de tu ganado"), "compra": tr("abono de la cooperativa"), "compost": tr("compost")}
+ORIGEN = {"estiercol": tr("estiércol de tu ganado"), "compra": tr("abono de la cooperativa"), "compost": tr("compost"),
+          "mantillo": tr("mantillo de tu bosque"), "lodo": tr("lodo del fondo de tu estanque")}
 
 
 @registrar
@@ -194,7 +195,8 @@ class SanidadCultivos(Subsistema):
 
     def abonar(self, kilos, origen="estiercol"):
         """Echa abono en la parcela: sube la fertilidad (y, con el cultivo en pie, algo de salud). origen: «estiercol» (el de tu
-        ganado), «compra» (el de la cooperativa) o «compost». Dice lo que pasa y devuelve los kilos que se han usado (lo demás
+        ganado), «compra» (el de la cooperativa), «compost», «mantillo» (el de tu bosque, silvicultura.py) o «lodo» (el del fondo de tu
+        estanque, acuicultura.py). Dice lo que pasa y devuelve los kilos que se han usado (lo demás
         se queda donde estaba): quien lo llama solo quita esos."""
         if not self.si() or not self.p.parcela_tiene():
             return 0

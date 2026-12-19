@@ -332,10 +332,11 @@ POR_DEFECTO = {
     "compras_internet": True,      # comprar por internet y el paquete robado (ciudad_mas.py)
     "pesca_real": True,            # la pesca de verdad: mareas, vedas, subasta, vivero y turistas (pesca_mas.py, issue 144)
     "acuicultura": "normal",       # el estanque de engorde de la lonja: normal (con enfermedades y temporales) | tranquila | no (acuicultura.py)
+    "acuicultura_cuidados": True,  # el agua del estanque se ensucia y cada especie se siembra en su época (acuicultura.py)
     "conservera": "normal",        # curar la pesca en salazón, al humo o en lata: normal | corta (la mitad de espera) | no (conservera.py)
-    "litoral": True,               # el marisco, las algas, las salinas y la harina de pescado (litoral.py)
+    "litoral": "normal",           # el marisco con permiso, las algas, la salina y la harina de pescado: normal (con golpes de mar) | sin_riesgos | no (litoral.py)
     "bosque": "normal",            # la parcela forestal de la cooperativa: normal (con incendios en verano) | sin_incendios | no (bosque.py)
-    "silvicultura": True,          # los aprovechamientos del bosque: corcho, leña, setas, resina y sus elaborados (silvicultura.py)
+    "silvicultura": "normal",      # lo que dan los árboles sin talarlos y lo que se elabora: normal (con plagas) | sin_plagas | no (silvicultura.py)
     "criptas": "normal",           # bajar a las criptas del cementerio: normal | suave (la mitad de derrumbes y de que te pillen) | no (criptas.py)
     "ring_calle": "normal",        # el ring clandestino de noche y denunciarlo: normal | suave (la mitad de redadas y represalias) | no (ring_calle.py)
     "negocios_vivos": True,        # reseñas, limpieza, inspecciones, críticos, plantilla, rivales, traspaso y premios (negocios_vivos.py, issue 144)
@@ -964,6 +965,8 @@ OPCIONES = {
     "acuicultura": ["normal", "tranquila", "no"],
     "conservera": ["normal", "corta", "no"],
     "bosque": ["normal", "sin_incendios", "no"],
+    "silvicultura": ["normal", "sin_plagas", "no"],
+    "litoral": ["normal", "sin_riesgos", "no"],
     "criptas": ["normal", "suave", "no"],
     "ring_calle": ["normal", "suave", "no"],
     "proteccion_consecuencias": ["normales", "suaves", "duras", "ninguna"],
