@@ -88,8 +88,10 @@ class Agroindustria(Subsistema):
         return [sis.huerto, sis.agronomia, sis.ganaderia]
 
     def tienes(self, crudo):
-        """Kilos de un crudo (un producto o un grupo, como «fruta») que tienes: lo cosechado y lo comprado."""
-        return sum(int(f.existencias(crudo) or 0) for f in self._fuentes()) + int((self.st.crudo or {}).get(crudo, 0) or 0)
+        """Kilos de un crudo (un producto o un grupo, como «fruta») que tienes: lo cosechado, lo comprado y lo elaborado antes
+        en el propio obrador (la harina para el pan, el vino para el vinagre...)."""
+        return sum(int(f.existencias(crudo) or 0) for f in self._fuentes()) + int((self.st.crudo or {}).get(crudo, 0) or 0) \
+            + int((self.st.producto or {}).get(crudo, 0) or 0)
 
     def _gastar(self, crudo, kg):
         falta = int(kg)
@@ -98,7 +100,16 @@ class Agroindustria(Subsistema):
             if falta > 0 and antes > 0:
                 f.quitar(crudo, min(falta, antes))
                 falta -= antes - int(f.existencias(crudo) or 0)
+        propio = int((self.st.producto or {}).get(crudo, 0) or 0)
+        if falta > 0 and propio > 0:
+            toma = min(falta, propio)
+            self.st.producto[crudo] = propio - toma
+            if self.st.producto[crudo] <= 0:
+                self.st.producto.pop(crudo, None)
+            falta -= toma
         if falta > 0:
+            if not isinstance(self.st.crudo, dict):
+                self.st.crudo = {}
             self.st.crudo[crudo] = int(self.st.crudo.get(crudo, 0) or 0) - falta
             if self.st.crudo[crudo] <= 0:
                 self.st.crudo.pop(crudo)
@@ -217,7 +228,7 @@ class Agroindustria(Subsistema):
         if not vendido:
             return p.decir(tr("No tienes nada elaborado que vender."), True)
         st.producto = {k: v for k, v in st.producto.items() if int(v or 0) > 0}
-        total = int(total)
+        total = p.sis.registro_productos.al_vender("obrador", ", ".join(lista), int(total))
         if en_puesto:
             if int(st.puesto_dia) != int(p.dia):
                 st.puesto_dia, st.puesto_hoy = int(p.dia), 0

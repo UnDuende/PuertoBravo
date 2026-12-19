@@ -171,7 +171,8 @@ class Agronomia(Subsistema):
         kg = int((self.silo().get(ident) or {}).get(calidad, 0) or 0)
         if kg <= 0:
             return AJ.frase("frases_sin_lote")
-        total = int(round(kg * self.precio_kg(ident, calidad)))
+        total = self.p.sis.registro_productos.al_vender("silo", tr("{kg} kilos de {cultivo} {calidad}").format(kg=kg, cultivo=nombre_cultivo(ident), calidad=calidad_txt(calidad)),
+                                                        int(round(kg * self.precio_kg(ident, calidad))))
         self._sumar(ident, calidad, -kg)
         contenido.ingreso(p, "vida", total)
         p.dar_dinero(total)
@@ -210,7 +211,8 @@ class Agronomia(Subsistema):
             return AJ.frase("frases_sin_existencia", kg=kg, cultivo=nombre_cultivo(ident), calidad=calidad_txt(calidad))
         self._sumar(ident, calidad, -kg)
         items.remove(item)
-        total = int(item["total"])
+        total = p.sis.registro_productos.al_vender("pedido", tr("{kg} kilos de {cultivo} {calidad}").format(kg=kg, cultivo=nombre_cultivo(ident), calidad=calidad_txt(calidad)),
+                                                   int(item["total"]))
         contenido.ingreso(p, "vida", total)
         p.dar_dinero(total)
         self._stat("pedidos", 1)

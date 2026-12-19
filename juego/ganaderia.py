@@ -743,7 +743,7 @@ class Ganaderia(Subsistema):
                   if float(st.productos.get(sp["id"], 0) or 0) > 0 and sp.get("producto")]
         if not piezas:
             return tr("No hay nada de tu ganado para vender.")
-        total = int(round(self.valor_productos()))
+        total = self.p.sis.registro_productos.al_vender("ganado", ", ".join(piezas), int(round(self.valor_productos())))
         st.productos, st.calidad = {}, {}
         n = self._cobrar(total)
         self._stat("productos_vendidos", n)
@@ -778,7 +778,7 @@ class Ganaderia(Subsistema):
         kg = sum(float(st.carne.get(sp["id"], 0) or 0) for sp in ESPECIES)
         if kg <= 0:
             return tr("No hay carne en el almacén para vender.")
-        total = int(round(self.valor_carne()))
+        total = self.p.sis.registro_productos.al_vender("ganado", kilos(kg, tr("carne")), int(round(self.valor_carne())))
         st.carne = {}
         n = self._cobrar(total)
         self._stat("carne_vendida", n)

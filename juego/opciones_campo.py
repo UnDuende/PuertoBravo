@@ -5,6 +5,7 @@ pone aquí la línea de sus opciones, y no en menus_opciones.py, que ya no cabe 
 opciones(si_no, lista_p, D), como los demás; aquí solo se juntan, en el orden en que se leen."""
 from . import acuicultura, bosque, conservera
 from . import agroindustria, agronomia, huerto, sanidad_cultivos      # la parcela y lo que se hace con la cosecha
+from . import agua_campo, certificacion_campo, registro_productos      # el agua y el tiempo, el cuaderno y los sellos
 from . import caza_furtiva, caza_mayor, encargos_caza, ocio, rastreo_caza
 from . import campo_conflictos, campo_crimen, campo_vida, ganaderia
 
@@ -19,6 +20,9 @@ def opciones(si_no, lista_p, D):
     ops += sanidad_cultivos.opciones(lista_p, si_no, D)      # el suelo y las plagas de la parcela, y la ayuda de buenas prácticas
     ops += huerto.opciones(si_no, D)                         # el huerto y los frutales de la granja
     ops += agroindustria.opciones(si_no, D)                  # el obrador de la granja
+    ops += registro_productos.opciones(si_no, D)             # el cuaderno de campo
+    ops += certificacion_campo.opciones(si_no, lista_p, D)   # los sellos, la inspección y lo fresco que se estropea
+    ops += agua_campo.opciones(si_no, lista_p, D)            # el agua de riego de la parcela, la sequía, las heladas y el granizo
     ops += ganaderia.opciones(si_no)                    # la ganadería de la granja, el pastoreo y el perro pastor
     ops += campo_vida.opciones(si_no, lista_p)          # la vida rural y las casas rurales
     ops += campo_conflictos.opciones(lista_p)           # los cuatreros, los jabalíes y robar ganado

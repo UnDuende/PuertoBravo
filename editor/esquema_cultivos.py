@@ -1,9 +1,10 @@
 """Esquema del editor para lo que se cultiva y lo que se hace con la cosecha (data/datos/trabajos_mundo.json): el silo de
 grano (juego/agronomia.py), el suelo y las plagas de la parcela (juego/sanidad_cultivos.py), el huerto y los frutales de
-la granja (juego/huerto.py) y el obrador (juego/agroindustria.py): sus números y frases, las hortalizas, los frutales y
-las recetas del obrador."""
+la granja (juego/huerto.py), el obrador (juego/agroindustria.py), el cuaderno de campo (juego/registro_productos.py), los
+sellos (juego/certificacion_campo.py) y el agua y el tiempo del campo (juego/agua_campo.py): sus números y frases, las
+hortalizas, los frutales y las recetas del obrador."""
 from juego.i18n import tr
-from juego import agroindustria, agronomia, huerto, sanidad_cultivos
+from juego import agroindustria, agronomia, agua_campo, certificacion_campo, huerto, registro_productos, sanidad_cultivos
 
 
 def c(k, e, t="texto", ayuda="", **kw):
@@ -118,6 +119,50 @@ _NUMEROS = {
         "puesto_horas": (tr("Horas que lleva vender en el puesto"), "", 0, 24, _D),
         "precio_var": (tr("Cuánto cambia el precio de lo elaborado de un día a otro"), _PCT, 0, 100, _E),
     },
+    "registro_productos": {
+        "max_lotes": (tr("Lotes vendidos que guarda el cuaderno de campo"), tr("Los últimos; los más viejos se borran."), 1, 500, _E),
+    },
+    "certificacion_campo": {
+        "camara_precio": (tr("Precio de la cámara frigorífica de la granja"), "", 0, 1000000, _E),
+        "merma_dia": (tr("Lo fresco que se estropea cada día sin cámara"), _PCT, 0, 100, _D),
+        "merma_camara": (tr("Lo fresco que se estropea cada día con cámara"), _PCT, 0, 100, _D),
+        "inspeccion_precio": (tr("Precio de la inspección sanitaria"), "", 0, 100000, _E),
+        "inspeccion_dias": (tr("Días que vale la inspección sanitaria"), "", 1, 1000, _E),
+        "inspeccion_horas": (tr("Horas que lleva la inspección sanitaria"), "", 0, 24, _D),
+        "suspenso_pct": (tr("Probabilidad de suspender la inspección guardando fresco sin cámara"), _PCT, 0, 100, _E),
+        "suspenso_camara": (tr("Probabilidad de suspender la inspección guardando fresco con cámara"), _PCT, 0, 100, _E),
+        "eco_precio": (tr("Precio del sello ecológico"), "", 0, 100000, _E),
+        "eco_dias": (tr("Días que vale el sello ecológico"), "", 1, 1000, _E),
+        "eco_sin_quimico": (tr("Días sin tratar con químico que pide el sello ecológico"), "", 0, 1000, _E),
+        "eco_prima": (tr("Cuánto más se paga con el sello ecológico"), _PCT, 0, 500, _E),
+        "origen_precio": (tr("Precio del sello de origen"), "", 0, 100000, _E),
+        "origen_dias": (tr("Días que vale el sello de origen"), "", 1, 1000, _E),
+        "origen_prima": (tr("Cuánto más se paga lo del obrador con el sello de origen"), _PCT, 0, 500, _E),
+    },
+    "agua_campo": {
+        "dotacion_m3": (tr("Metros cúbicos de agua de la parcela en cada estación"), tr("La concesión de la comunidad de regantes."), 0, 1000000, _E),
+        "riego_m3": (tr("Metros cúbicos que gasta un riego de la parcela"), tr("También es lo que trae un turno de agua suelto."), 1, 100000, _E),
+        "agua_precio_m3": (tr("Euros por metro cúbico de un turno de agua suelto"), "", 0, 100, _D),
+        "goteo_precio": (tr("Precio del riego por goteo de la parcela"), "", 0, 1000000, _E),
+        "goteo_ahorro": (tr("Agua que ahorra el goteo en cada riego"), tr("Por ciento. La tierra se seca otro tanto más despacio."), 0, 100, _E),
+        "sequia_dias": (tr("Días seguidos sin llover para que pueda declararse la sequía"), tr("Fuera del verano."), 1, 365, _E),
+        "sequia_pct": (tr("Probabilidad de que se declare la sequía cada día, pasados esos días"), _PCT, 0, 100, _D),
+        "sequia_corte": (tr("Lo que recorta la sequía la concesión de agua"), _PCT, 0, 100, _E),
+        "sequia_secado": (tr("Cuánto más se seca la tierra con sequía"), _PCT, 0, 500, _E),
+        "calor_secado": (tr("Cuánto más se seca la tierra con calor"), _PCT, 0, 500, _E),
+        "helada_pct": (tr("Probabilidad de helada cada noche de invierno"), _PCT, 0, 100, _D),
+        "helada_primavera_pct": (tr("Probabilidad de helada cada noche al empezar la primavera"), _PCT, 0, 100, _D),
+        "helada_primavera_dias": (tr("Días de primavera en que todavía puede helar"), "", 0, 90, _E),
+        "antiheladas_precio": (tr("Precio de la protección antiheladas de los frutales"), "", 0, 1000000, _E),
+        "antiheladas_pct": (tr("Daño de la helada que quita la protección antiheladas"), _PCT, 0, 100, _E),
+        "granizo_pct": (tr("Probabilidad de granizo cada día de primavera y verano"), _PCT, 0, 100, _D),
+        "granizo_dano": (tr("Salud o fruta que se lleva el granizo"), _PCT, 0, 100, _E),
+        "malla_precio": (tr("Precio de la malla antigranizo de los frutales"), "", 0, 1000000, _E),
+        "malla_pct": (tr("Daño del granizo que quita la malla"), _PCT, 0, 100, _E),
+        "seguro_pct": (tr("Cuota semanal del seguro de las cosechas"), tr("Por ciento de lo que vale lo sembrado y plantado."), 0, 100, _D),
+        "seguro_cubre": (tr("Lo que paga el seguro de lo perdido"), _PCT, 0, 100, _E),
+        "seguro_min": (tr("Lo mínimo que paga el seguro"), tr("Si lo perdido da menos, no paga: es la franquicia."), 0, 100000, _E),
+    },
 }
 
 # clave: (etiqueta, huecos)
@@ -177,8 +222,44 @@ _FRASES = {
         "frases_puesto": (tr("Vender en tu puesto del mercado"), "{lista} y {euros}"),
         "frases_mayor": (tr("Vender a la cooperativa al por mayor"), "{lista} y {euros}"),
     },
+    "registro_productos": {
+        "frases_vacio": (tr("El cuaderno de campo está vacío"), ""),
+        "frases_sin_lotes": (tr("Todavía no se ha vendido nada"), ""),
+    },
+    "certificacion_campo": {
+        "sonidos_camara": (tr("Cómo suena montar la cámara frigorífica"), ""),
+        "sonidos_sello": (tr("Cómo suena recibir un sello"), ""),
+        "sonidos_inspeccion": (tr("Cómo suena la inspección"), ""),
+        "frases_camara": (tr("Montar la cámara frigorífica"), ""),
+        "frases_merma": (tr("Se estropea algo de lo fresco"), "{lista}"),
+        "frases_inspeccion_bien": (tr("Aprobar la inspección"), "{dia}"),
+        "frases_inspeccion_mal": (tr("Suspender la inspección"), ""),
+        "frases_eco": (tr("Recibir el sello ecológico"), "{dia} y {pct}"),
+        "frases_origen": (tr("Recibir el sello de origen"), "{dia} y {pct}"),
+        "frases_eco_retirado": (tr("Te retiran el sello ecológico"), ""),
+        "frases_caducado": (tr("Se acaba la inspección o un sello"), "{que}"),
+    },
+    "agua_campo": {
+        "sonidos_helada": (tr("Cómo suena una helada"), ""),
+        "sonidos_granizo": (tr("Cómo suena una granizada"), ""),
+        "sonidos_agua": (tr("Cómo suena comprar un turno de agua"), ""),
+        "frases_sin_agua": (tr("No queda agua para regar"), "{m3} y {riego}"),
+        "frases_turno": (tr("Comprar un turno de agua"), "{m3} y {euros}"),
+        "frases_goteo": (tr("Poner el goteo en la parcela"), ""),
+        "frases_antiheladas": (tr("Poner la protección antiheladas"), ""),
+        "frases_malla": (tr("Poner la malla antigranizo"), ""),
+        "frases_helada": (tr("Hiela en el campo"), "{lista}"),
+        "frases_granizo": (tr("Graniza en el campo"), "{lista}"),
+        "frases_sequia": (tr("Se declara la sequía"), "{dias}"),
+        "frases_sequia_fin": (tr("Se acaba la sequía"), ""),
+        "frases_seguro_alta": (tr("Asegurar las cosechas"), "{euros} y {pct}"),
+        "frases_seguro_baja": (tr("Dar de baja el seguro de las cosechas"), ""),
+        "frases_seguro_paga": (tr("El seguro paga los daños"), "{euros}"),
+        "frases_seguro_impago": (tr("Baja del seguro por no poder pagar"), ""),
+    },
 }
-_MODULOS = {"agronomia": agronomia, "sanidad_cultivos": sanidad_cultivos, "huerto": huerto, "agroindustria": agroindustria}
+_MODULOS = {"agronomia": agronomia, "sanidad_cultivos": sanidad_cultivos, "huerto": huerto, "agroindustria": agroindustria,
+            "registro_productos": registro_productos, "certificacion_campo": certificacion_campo, "agua_campo": agua_campo}
 
 
 def _campos(seccion):
@@ -202,6 +283,9 @@ ESQUEMAS = {
     "ajuste_sanidad_cultivos": {"titulo": tr("El suelo y las plagas de la parcela: números y frases"), "campos": _campos("sanidad_cultivos")},
     "ajuste_huerto": {"titulo": tr("El huerto y los frutales: números y frases"), "campos": _campos("huerto")},
     "ajuste_agroindustria": {"titulo": tr("El obrador de la granja: números y frases"), "campos": _campos("agroindustria")},
+    "ajuste_registro_productos": {"titulo": tr("El cuaderno de campo: números y frases"), "campos": _campos("registro_productos")},
+    "ajuste_certificacion_campo": {"titulo": tr("La cámara, la inspección y los sellos: números y frases"), "campos": _campos("certificacion_campo")},
+    "ajuste_agua_campo": {"titulo": tr("El agua de riego, el tiempo del campo y el seguro de las cosechas: números y frases"), "campos": _campos("agua_campo")},
     "hortaliza": {"titulo": tr("Hortaliza del huerto"), "resumen": lambda d: tr('{get}: {get2} días').format(get=d.get("nombre", "?"), get2=d.get("dias", 5)), "campos": [
         c("id", tr("Identificador"), req=True),
         c("nombre", tr("Nombre"), req=True, ayuda=tr("En minúscula y en plural, como va en una frase: lechugas, judías verdes.")),
@@ -211,7 +295,9 @@ ESQUEMAS = {
         c("kg", tr("Kilos de un bancal perfecto"), "entero", minimo=1, maximo=100000, defecto=10, req=True),
         c("precio_kg", tr("Euros por kilo en la cooperativa"), "decimal", minimo=0, maximo=10000, defecto=1),
         c("semilla", tr("Precio de la semilla o el plantel de un bancal"), "entero", minimo=0, maximo=100000, defecto=5),
-        c("grupo", tr("Grupo para el obrador"), ayuda=tr("Un identificador: fruta, para que valga para la mermelada. Sin valor, ninguno."))]},
+        c("grupo", tr("Grupo para el obrador"), ayuda=tr("Un identificador: fruta, para que valga para la mermelada. Sin valor, ninguno.")),
+        c("perecedero", tr("Se estropea guardado"), "si_no", tr("Con sí, lo guardado en la granja se echa a perder un poco cada día si no hay cámara frigorífica.")),
+        c("helada", tr("Salud que le quita una helada"), "entero", tr("De 0, si aguanta el frío, a 100, si la helada la mata."), minimo=0, maximo=100, defecto=0)]},
     "frutal": {"titulo": tr("Frutal, olivo o viña de la granja"), "resumen": lambda d: tr('{get}: {get2}').format(get=d.get("arboles", "?"), get2=d.get("nombre", "?")), "campos": [
         c("id", tr("Identificador"), req=True),
         c("arboles", tr("Cómo se llaman, en plural"), req=True, ayuda=tr("Va detrás de cuántos son: olivos, cepas, manzanos.")),
@@ -222,12 +308,14 @@ ESQUEMAS = {
         c("dias", tr("Días hasta su primera cosecha"), "entero", tr("Son plantones ya formados: unos días, no años."), minimo=0, maximo=1000, defecto=28),
         c("kg", tr("Kilos por árbol en cada cosecha"), "decimal", minimo=0, maximo=10000, defecto=10, req=True),
         c("cosecha", tr("Estaciones en que se recoge"), "refs", tr("Una cosecha al año, en cualquiera de ellas."), ref="estacion_campo", req=True),
-        c("precio_kg", tr("Euros por kilo en la cooperativa"), "decimal", minimo=0, maximo=10000, defecto=1)]},
+        c("precio_kg", tr("Euros por kilo en la cooperativa"), "decimal", minimo=0, maximo=10000, defecto=1),
+        c("perecedero", tr("Lo que dan se estropea guardado"), "si_no", tr("Con sí, lo guardado en la granja se echa a perder un poco cada día si no hay cámara frigorífica.")),
+        c("helada", tr("Cosecha que le quita una helada"), "entero", tr("Por ciento de la cosecha del año: la helada de primavera quema la flor. De 0 a 100."), minimo=0, maximo=100, defecto=0)]},
     "receta_obrador": {"titulo": tr("Receta del obrador"), "resumen": lambda d: tr('{get}: de {get2}').format(get=d.get("nombre", "?"), get2=d.get("crudo_nombre", "?")), "campos": [
         c("id", tr("Identificador"), req=True),
         c("nombre", tr("Nombre"), req=True, ayuda=tr("Como se dice en el menú: Aceite de oliva.")),
         c("crudo", tr("Identificador de lo que gasta"), req=True,
-          ayuda=tr("Un cultivo de la parcela (trigo, tomate), lo que da un frutal (aceituna, uva), una hortaliza, un grupo (fruta) o un producto del ganado (leche).")),
+          ayuda=tr("Un cultivo de la parcela (trigo, tomate), lo que da un frutal (aceituna, uva), una hortaliza, un grupo (fruta), un producto del ganado (leche) o lo que sale de otra receta (harina, para el pan).")),
         c("crudo_nombre", tr("Cómo se dice lo que gasta"), req=True, ayuda=tr("En minúscula, como va detrás de «kilos de»: trigo, aceituna.")),
         c("kg", tr("Kilos que gasta cada lote"), "entero", minimo=1, maximo=100000, defecto=10, req=True),
         c("sale", tr("Unidades que salen de cada lote"), "entero", minimo=1, maximo=100000, defecto=5, req=True),
@@ -249,16 +337,21 @@ SECCIONES = [("agronomia", tr("El silo de grano: números y frases"), "ajuste_ag
              ("hortalizas", tr("Hortalizas del huerto"), "hortaliza"),
              ("frutales", tr("Frutales, olivos y viñas de la granja"), "frutal"),
              ("agroindustria", tr("El obrador de la granja: números y frases"), "ajuste_agroindustria"),
-             ("recetas_obrador", tr("Recetas del obrador"), "receta_obrador")]
+             ("recetas_obrador", tr("Recetas del obrador"), "receta_obrador"),
+             ("registro_productos", tr("El cuaderno de campo: números y frases"), "ajuste_registro_productos"),
+             ("certificacion_campo", tr("La cámara, la inspección y los sellos: números y frases"), "ajuste_certificacion_campo"),
+             ("agua_campo", tr("El agua de riego, el tiempo del campo y el seguro de las cosechas: números y frases"), "ajuste_agua_campo")]
 CAMPO_SUELO = c("suelo", tr("Fertilidad que deja o se lleva al cosecharlo"), "entero",
                 tr("En negativo agota el suelo (el trigo, el girasol); en positivo lo devuelve (las legumbres, como las habas). Sin valor, el de los números del suelo."),
                 minimo=-100, maximo=100)
+CAMPO_HELADA = c("helada", tr("Salud que le quita una helada"), "entero", tr("De 0, si aguanta el frío (el trigo, los ajos), a 100, si la helada lo mata."), minimo=0, maximo=100)
 
 
 def aplicar(esquemas, secciones):
     esquemas.update(ESQUEMAS)
     campos = esquemas.get("cultivo", {}).get("campos")
-    if campos is not None and not any(x["k"] == "suelo" for x in campos):
-        campos.append(dict(CAMPO_SUELO))
+    for nuevo in (CAMPO_SUELO, CAMPO_HELADA):
+        if campos is not None and not any(x["k"] == nuevo["k"] for x in campos):
+            campos.append(dict(nuevo))
     pos = next((k for k, x in enumerate(secciones) if x[0] == "cultivos"), len(secciones) - 1) + 1
     secciones[pos:pos] = SECCIONES

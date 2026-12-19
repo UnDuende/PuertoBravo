@@ -86,6 +86,14 @@ def de_los_datos():
                 if isinstance(pr, dict) and isinstance(pr.get("nombre"), str) and pr["nombre"].strip():
                     r.setdefault(pr["nombre"], []).append(rel)
 
+        if os.path.basename(f) == "trabajos_mundo.json" and isinstance(d, dict):     # lo que se siembra, se planta y se elabora:
+            for sec, claves in (("cultivos", ("nombre",)), ("hortalizas", ("nombre",)), ("frutales", ("nombre", "arboles")),   # una palabra
+                                ("recetas_obrador", ("crudo_nombre",))):                                                     # en minúscula
+                for x in d.get(sec, []):                                     # que se lee («Siembras cebada», «kilos de maíz»)
+                    for k in claves:
+                        if isinstance(x, dict) and isinstance(x.get(k), str) and x[k].strip():
+                            r.setdefault(x[k], []).append(rel)
+
         def puestos(o):                                                  # los puestos de las carreras: «gerente», «operari[o|a]»
             if isinstance(o, dict):
                 for k, v in o.items():

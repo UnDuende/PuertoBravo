@@ -168,7 +168,10 @@
     "agronomia",
     "sanidad_cultivos",
     "huerto",
-    "agroindustria"
+    "agroindustria",
+    "registro_productos",
+    "certificacion_campo",
+    "agua_campo"
    ],
    "estado": "online",
    "version_cambio": "",
