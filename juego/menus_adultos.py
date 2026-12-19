@@ -366,7 +366,7 @@ def vida_social(p, directo=None):
             if f is None:
                 mujer = pers.get("genero", "m" if pers["nombre"].lower().endswith(("a", "e")) and pers["id"] not in ("andres", "ibai") else "h") == "m"
                 oficio = pers["desc"].split(".")[0].split(" de ")[0].split(" del ")[0].strip().lower()
-                f = fichas[pid] = {"nombre": pers["nombre"], "genero": "m" if mujer else "h", "edad": pers["edad"], "oficio": oficio or "vecino",
+                f = fichas[pid] = {"nombre": pers["nombre"], "genero": "m" if mujer else "h", "edad": p.vs_edad_de(pers), "oficio": oficio or "vecino",
                                    "caracter": "hablador", "confianza": 0, "frases": 0, "disponible": True, "le_atraen": "hm", "invitado": True,
                                    "limosna": False, "presentado": True, "ofendido": False}
             f["confianza"] = int(min(60, r["afinidad"] * 0.6)) + (15 if j.pareja == pid else 0)
@@ -401,11 +401,11 @@ def vida_social(p, directo=None):
             r = j.relaciones.get(pid)
             l = p.lug(pers["lugar"])
             from . import vestuario
-            lista = [Opcion(tr('{nombre}, {edad} años. {desc} ').format(nombre=(pers['nombre']), edad=(pers['edad']), desc=(pers['desc'])) + encuentros.donde_txt(p, pers)
+            lista = [Opcion(tr('{nombre}, {edad} años. {desc} ').format(nombre=(pers['nombre']), edad=(p.vs_edad_de(pers)), desc=(pers['desc'])) + encuentros.donde_txt(p, pers)
                             + (" " + vestuario.estilo_sabido(p, pers) if vestuario.estilo_sabido(p, pers) else ""),
                             ayuda=tr("Quién es, dónde suele estar y, si ya lo sabes, el estilo de ropa que le gusta. Ir vestido a su gusto se nota en las citas."))]
             if aspecto_gente.activo(p):                          # cómo es: para quien no ve (issue 213)
-                lista.append(Opcion(lambda: tr("Cómo es: ") + aspecto_gente.texto(p, pers), ayuda=aspecto_gente.AYUDA))
+                lista.append(Opcion(lambda: tr("Cómo es: ") + aspecto_gente.texto(p, pers, p.vs_edad_de(pers)), ayuda=aspecto_gente.AYUDA))
             if encuentros.retenida(p, pers):                     # secuestrada: ni en persona ni por el móvil (familia_peligro.py)
                 return lista + [Opcion(tr("Volver"), lambda: app.cerrar())]
             miedo = p.sis.agresion_social.rechazo_txt(pid, pers)       # le atacaste: no quiere saber nada de ti (agresion_social.py)

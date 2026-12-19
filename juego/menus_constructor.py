@@ -609,13 +609,23 @@ def opciones_lugar(p, l, menu):
                                ayuda=tr("Con hasta {n} estrellas de búsqueda. Pasan unas horas y dejan de buscarte.").format(n=C.AJ.entero("escondite_estrellas"))))
     from .menus import SALIDAS
     fuente = menu._fuente
+    base = list(fuente() if callable(fuente) else fuente)
+    textos_base = {o.texto for o in base}
+    # Opciones que otros menús del lugar acaban de añadir (lavadora, terapia, agua de la fuente...): al envolver la
+    # fuente para refrescar no se pueden perder.
+    previas = [o for o in menu.opciones if o.texto not in textos_base and not o.texto.startswith(SALIDAS)]
 
     def ops():
         lista = list(fuente() if callable(fuente) else fuente)
         textos = {o.texto for o in lista}
-        nuevas = [o for o in extra if o.texto not in textos]
         pos = len(lista) - 1 if lista and lista[-1].texto.startswith(SALIDAS) else len(lista)
-        return lista[:pos] + nuevas + lista[pos:]
+        din = []
+        for o in previas:
+            if o.texto not in textos:
+                din.append(o)
+                textos.add(o.texto)
+        nuevas = [o for o in extra if o.texto not in textos]
+        return lista[:pos] + din + nuevas + lista[pos:]
     menu._fuente = ops
     menu.refrescar(False)
 

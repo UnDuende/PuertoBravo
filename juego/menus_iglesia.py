@@ -109,24 +109,38 @@ class Ceremonia:
         menu = Menu(self.app, texto, [Opcion(I.hueco(t), tomar(fn), ayuda=I.hueco(a) if a else None) for t, a, fn in ops], al_cerrar=al_cerrar)
         self.app.abrir(menu)
 
-    def pedir_euros(self, titulo, al_dar, al_nada):
-        """Otra cantidad, escrita: con Intro se da; con Escape, nada."""
+    def pedir_texto(self, ent, al_nada):
+        """Abre una entrada de texto encima de la escena, que espera a que se cierre. Lo escrito llega por el al_aceptar
+        de la entrada; con Escape, al_nada(). El cuadro de texto de Windows es bloqueante: acepta y cierra la entrada
+        antes de que vuelva app.abrir, así que aquí solo se mira la entrada que ya existe (issue 257)."""
         self.esperando = True
+        al_aceptar = ent.al_aceptar
 
         def aceptar(texto):
             self._pendiente = None
             self.esperando = False
+            al_aceptar(texto)
+
+        def nada():
+            if ent.aceptado:                 # aceptada: lo escrito llega justo después, por aceptar
+                return
+            self.esperando = False
+            al_nada()
+        ent.al_aceptar = aceptar
+        self._pendiente = nada
+        self.app.abrir(ent)
+        return ent
+
+    def pedir_euros(self, titulo, al_dar, al_nada):
+        """Otra cantidad, escrita: con Intro se da; con Escape, nada."""
+        def aceptar(texto):
             try:
                 n = int("".join(ch for ch in texto if ch.isdigit()) or 0)
             except ValueError:
                 n = 0
             (al_dar(n) if n > 0 else al_nada())
-
-        def nada():
-            self.esperando = False
-            al_nada()
-        self._pendiente = nada
-        self.app.abrir(EntradaTexto(self.app, titulo, aceptar, maximo=7, ayuda=tr("Escribe cuántos euros quieres dar y pulsa Intro. Escape para no dar nada.")))
+        return self.pedir_texto(EntradaTexto(self.app, titulo, aceptar, maximo=7, ayuda=tr("Escribe cuántos euros quieres dar y pulsa Intro. Escape para no dar nada.")),
+                                al_nada)
 
     # ------------------------------------------------------------------ pantalla
     def al_entrar(self):

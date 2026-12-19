@@ -129,18 +129,31 @@ def opcion_casa(p, casa):
 
 # ============================================================================ la cocina de casa
 def usar_cocina(p, casa, de_siempre):
-    """Intro en la cocina de casa. Si no hay nada guardado ni traes comida, hace lo de siempre (comer algo de lo que haya,
-    una vez al día) y recuerda que existe la despensa; si lo hay, abre el menú de la cocina."""
+    """Intro en la cocina de casa. Con algo guardado o con comida encima, abre el menú de la cocina. Sin nada, según la
+    opción «La cocina con la nevera vacía»: come algo de lo que haya, una vez al día, como siempre (de serie), o abre el
+    menú, con «Comer algo rápido» dentro; las dos recuerdan que se puede llenar la despensa."""
+    vacia = tr(" La despensa está vacía: lo que compres para casa en una tienda de comida podrás guardarlo y cocinarlo aquí.")
     if p.hay_cocina(casa):
         menu_cocina(p, casa, de_siempre)
+    elif p.cfg["cocina_vacia"] == "menu":
+        menu_cocina(p, casa, de_siempre, aviso_extra=vacia)
     else:
-        de_siempre(tr(" La despensa está vacía: lo que compres para casa en una tienda de comida podrás guardarlo y cocinarlo aquí."))
+        de_siempre(vacia)
 
 
-def menu_cocina(p, casa, de_siempre=None):
+def opciones(lista_p):
+    """La entrada de Opciones, junto a la vida realista (menus_opciones)."""
+    return [lista_p("cocina_vacia", tr("La cocina con la nevera vacía"),
+                    {"come": tr("come lo que haya"), "menu": tr("abre el menú")},
+                    tr("Qué pasa al pulsar Intro en la cocina de tu casa cuando no tienes nada guardado ni traes comida. Con come lo que haya, que es lo de serie, "
+                       "comes algo de lo que hay en la nevera, una vez al día, y te recuerda que puedes llenar la despensa. Con abre el menú, se abre el menú de la cocina, "
+                       "como cuando tienes comida, y dentro está Comer algo rápido. Con comida guardada o encima, la cocina abre siempre su menú."))]
+
+
+def menu_cocina(p, casa, de_siempre=None, aviso_extra=""):
     app, j = p.app, p.j
     tirado = p.tirar_caducado(p.despensa(casa)) + p.tirar_caducado(j.encima)       # al entrar en la cocina se tira lo que se ha echado a perder
-    aviso = AJ.frase("frases_caducado", cosas=_junta(tirado)) if tirado else ""
+    aviso = " ".join(x.strip() for x in (AJ.frase("frases_caducado", cosas=_junta(tirado)) if tirado else "", aviso_extra) if x.strip())
 
     def guardar():
         guardado, queda = p.guardar_compra(casa)

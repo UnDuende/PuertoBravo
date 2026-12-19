@@ -531,21 +531,61 @@ class VidaSigue:
     def _vs_dias_anio(self):
         return max(1, AJV.entero("normal_dias") if self.cfg["envejecer"] == "normal" else AJV.entero("despacio_dias"))
 
+    def vs_anios_pasados(self):
+        """Los años que han pasado para los adultos desde que el juego lleva la cuenta: los que cumplen tu pareja y la
+        gente de tu vida. Una partida de antes empieza en cero: nadie cumple de golpe los años que no se contaron."""
+        return _num(self.mv().get("anios"), 0.0)
+
+    def vs_edad_de(self, pers):
+        """Los años de una persona de tu vida (tu pareja, alguien que conoces): los de sus datos y los que han pasado."""
+        return int(_num(pers.get("edad"), AJV("edad_inicial"))) + int(self.vs_anios_pasados())
+
+    def _vs_anios_en(self, dias):
+        """Los años que pasan para los adultos en esos días. Con la opción «El paso del tiempo en la familia» en todos al
+        mismo ritmo (de serie), mientras crece un hijo menor de edad, al ritmo de los hijos: si él cumple diez años, tú y
+        tu pareja también. Si no, o con los hijos más deprisa, al ritmo de Envejecer."""
+        normal = dias / self._vs_dias_anio()
+        if self.cfg["familia_tiempo"] == "juntos" and self.fam_crecen():
+            return max(normal, dias * self.fam_anios_por_dia())
+        return normal
+
     def _vs_dia_edad(self):
-        if not envejecer_activo(self):
-            return
         d = self.mv()
+        if not envejecer_activo(self):
+            d["edad_visto"] = self.dia                           # sin envejecer no se acumula nada para luego
+            return
         edad = self.vs_edad()
-        if self.dia - int(d.get("edad_dia", self.dia)) >= self._vs_dias_anio():
-            d["edad"] = edad = edad + 1
-            d["edad_dia"] = self.dia
-            self.son("cumple_aviso", cat="interfaz", vol=0.5)
-            t = AJV.frase("frases_cumple", edad=edad)
-            for umbral, clave in ((AJV("anciano"), "frases_anciano"), (AJV("mayor"), "frases_mayor"), (AJV("madura"), "frases_madura")):
-                if edad == int(umbral):
-                    t += " " + AJV.frase(clave)
-                    break
-            self.decir(quien_es(t))
+        if "edad_visto" not in d:                                # una partida de antes: lo que llevaba desde su último cumpleaños, al ritmo de Envejecer
+            d["edad_frac"] = max(0.0, self.dia - int(_num(d.get("edad_dia"), self.dia))) / self._vs_dias_anio()
+            d["edad_visto"] = self.dia
+        dias = max(0, self.dia - int(_num(d.get("edad_visto"), self.dia)))
+        d["edad_visto"] = self.dia
+        self._vs_hijos_mayores()                                 # los ya mayores de edad, con los años de antes de hoy
+        anios = self._vs_anios_en(dias) if dias else 0.0
+        d["anios"] = self.vs_anios_pasados() + anios
+        frac = _num(d.get("edad_frac"), 0.0) + anios
+        n = int(frac)
+        d["edad_frac"] = frac - n
+        if n <= 0:
+            return
+        d["edad"] = edad + n
+        d["edad_dia"] = self.dia
+        self.son("cumple_aviso", cat="interfaz", vol=0.5)
+        t = AJV.frase("frases_cumple", edad=edad + n)
+        for umbral, clave in ((AJV("anciano"), "frases_anciano"), (AJV("mayor"), "frases_mayor"), (AJV("madura"), "frases_madura")):
+            if edad < int(umbral) <= edad + n:
+                t += " " + AJV.frase(clave)
+                break
+        self.decir(quien_es(t))
+
+    def _vs_hijos_mayores(self):
+        """Apunta, a cada hijo que ya es mayor de edad, en qué punto de los años de los adultos cumplió la mayoría: desde
+        ahí cumple años con los adultos (vs_anios_hijo). Al de una partida de antes, con los años que ya llevaba."""
+        for h in self.fam_hijos():
+            if "anios_18" not in h and self.fam_es_adulto(h):
+                a = self.fam_anios(h)
+                extra = int(max(0.0, self.fam_edad_dias(h) - self.fam_dias_para(a)) / self._vs_dias_anio())
+                h["anios_18"] = self.vs_anios_pasados() - extra
 
     def vs_factor_velocidad(self):
         """Con los años, algo más despacio a pie. Nunca impide jugar."""
@@ -580,9 +620,11 @@ class VidaSigue:
         return [(c["clave"], c["nombre"]) for c in self.vs_candidatos()]
 
     def vs_anios_hijo(self, h):
-        """Los años de un hijo: los de su etapa y, ya mayor de edad, los que cumple después si se envejece."""
+        """Los años de un hijo: los de su etapa y, ya mayor de edad, los que cumple después con los adultos si se envejece."""
         a = self.fam_anios(h)
         if self.fam_es_adulto(h) and envejecer_activo(self):
+            if "anios_18" in h:
+                return a + int(max(0.0, self.vs_anios_pasados() - _num(h.get("anios_18"), 0.0)))
             a += int(max(0.0, self.fam_edad_dias(h) - self.fam_dias_para(a)) / self._vs_dias_anio())
         return a
 
@@ -598,7 +640,7 @@ class VidaSigue:
         pers = self.persona_social(self.j.pareja) if self.j.pareja else None
         if pers:
             out.append({"clave": "p:" + self.j.pareja, "nombre": pers["nombre"], "genero": pers.get("genero", "h"),
-                        "edad": int(_num(pers.get("edad"), AJV("edad_inicial"))), "que": tr("tu pareja")})
+                        "edad": self.vs_edad_de(pers), "que": tr("tu pareja")})
         if not hijos and hasattr(self, "sis") and hasattr(self.sis, "familia_prota"):
             fp = self.sis.familia_prota
             for x in fp.hermanos_adultos():
@@ -804,7 +846,7 @@ class VidaSigue:
             if apellido and nombre_pila.endswith(" " + apellido):          # «Lucía Ferrer» lleva ya el apellido: el nombre es «Lucía»
                 nombre_pila = nombre_pila[:-len(apellido) - 1]
             nuevo = {"nombre": nombre_pila, "genero": pers.get("genero", "h")}
-            edad = int(_num(pers.get("edad"), edad))
+            edad = self.vs_edad_de(pers) if pers.get("edad") not in (None, "") else edad
             aspecto = pers.get("aspecto") if isinstance(pers.get("aspecto"), dict) else {}
             j.relaciones.pop(pid, None)
             j.pareja = ""
@@ -859,7 +901,7 @@ class VidaSigue:
         j.nivel_aviso = 0
         j.stats["generacion"] = int(j.stats.get("generacion", 0)) + 1
         antepasados = d.get("antepasados") if isinstance(d.get("antepasados"), list) else []
-        d.update(edad=edad, edad_dia=self.dia, pens={}, habitos={}, afronta={}, secuelas={}, ofrecidos=[], snap={},
+        d.update(edad=edad, edad_dia=self.dia, edad_frac=0.0, edad_visto=self.dia, pens={}, habitos={}, afronta={}, secuelas={}, ofrecidos=[], snap={},
                  estres=AJV("relevo_estres"), testamento=None, ropa={}, cotilleos=[], hoy_citas=[], crisis_n=0, crisis_dia=-99,
                  antepasados=antepasados + [{"nombre": difunto, "genero": antes["genero"], "edad": antes["edad"], "dia": self.dia, "parentesco": parentesco}],
                  duelo={"difunto": difunto, "hasta": self.dia + AJV.entero("duelo_dias")})

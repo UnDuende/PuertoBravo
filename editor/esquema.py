@@ -314,7 +314,8 @@ ESQUEMAS = {
         c("nombre", tr("Nombre con artículo, por ejemplo: una merluza"), req=True), c("valor", tr("Valor"), "entero", req=True, defecto=20),
         c("peso", tr("Frecuencia"), "entero", tr("Cuanto más alto, más veces pica."), req=True, defecto=10),
         c("aguas", tr("En qué aguas vive"), "refs", tr("Mar, río o lago. Solo pica en los puntos de pesca de esas aguas. Sin marcar ninguna, pica en cualquier sitio."), ref="agua"),
-        c("mapas", tr("Solo en estas localidades"), "refs", tr("Para un pez propio de un sitio, como el de un río de tu pueblo. Sin marcar ninguna, en todas."), ref="mapa")]},
+        c("mapas", tr("Solo en estas localidades"), "refs", tr("Para un pez propio de un sitio, como el de un río de tu pueblo. Sin marcar ninguna, en todas."), ref="mapa"),
+        c("mapas_excluidas", tr("Fuera de estas localidades"), "refs", tr("Localidades donde este pez no pica nunca, aunque no tenga «Solo en estas localidades»."), ref="mapa")]},
     "persona": {"titulo": tr("Persona, contenido para adultos"), "resumen": lambda d: tr('{get}, {get2} años').format(get=(d.get('nombre', '?')), get2=(d.get('edad', '?'))), "campos": [
         c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre"), req=True),
         c("apellido", tr("Apellido"), "texto", tr("Su apellido: se dice junto al nombre, para distinguir a dos que se llaman igual. Si lo dejas vacío, el juego le pone uno de la lista de apellidos de la gente, siempre el mismo. Si escribes el apellido en el nombre, se deja tal cual.")),
@@ -411,6 +412,8 @@ ESQUEMAS = {
         c("sucesos", tr("Sucesos callejeros que admite"), "refs", tr("Para un pueblo tranquilo: marca solo los que pegan, como el maletín perdido. Sin marcar ninguno, salen todos. "
           "Cada jugador puede quitar además los que no quiera, en Opciones, La calle."), ref="suceso", si=lambda d: d.get("tipo") != "mar", grupo=tr("Vida")),
         c("sin_sucesos", tr("Aquí no hay sucesos callejeros"), "si_no", tr("Con sí, no sale ninguno en esta localidad, aunque los de arriba estén marcados."), si=lambda d: d.get("tipo") != "mar", grupo=tr("Vida")),
+        c("peces_solo_locales", tr("En la pesca, solo peces de esta localidad"), "si_no", tr("Con sí, no pican los peces que no tengan marcada esta localidad en «Solo en estas localidades»: "
+          "útil si tu mapa tiene sus propios peces y no quieres que se cuelen los de serie. Si no hay ninguno de esas aguas, pica el pescado local que haya."), grupo=tr("Vida")),
         c("nombre_objeto", tr("Nombre de los objetos de colección"), defecto=tr("Cinta de casete"), grupo=tr("Vida")),
         c("casetes", tr("Posiciones de los objetos de colección"), "lista", sub="punto_xy", como_pares=("a", "b"), grupo=tr("Vida")),
         c("vias", tr("Recorrido de las vías del tranvía"), "lista", tr("Los cruces por los que pasan las vías, en orden. Basta con poner los cruces donde giran: entre uno y el siguiente, "
@@ -472,7 +475,7 @@ ESQUEMAS = {
         c("lugar", tr("Lugar de inicio"), "ref", ref="lugar", req=True, ayuda=tr("El sitio exacto donde aparece al empezar una partida nueva. Tiene que estar en una localidad del mod o del juego.")),
         c("mapa", tr("Localidad"), "ref", ref="mapa", ayuda=tr("Vacío, la localidad del lugar de inicio. Solo hace falta si el lugar está en otra localidad.")),
         c("mision", tr("Primera misión"), "ref", ref="mision", ayuda=tr("La que se marca en el móvil al empezar. Tiene que ser de la misma línea argumental que el personaje, o no tener línea.")),
-        c("intro", tr("Frase de bienvenida"), "largo", ayuda=tr("Lo primero que se dice al empezar. Vacío, la frase de siempre: estás en el lugar, camina con las flechas y pulsa Intro en la puerta.")),
+        c("intro", tr("Narración de apertura"), "largo", ayuda=tr("Lo que cuenta el narrador al empezar una partida nueva, en lugar de la introducción de serie de Puerto Bravo. Un párrafo por línea. Vacío, la introducción de serie.")),
     ]},
     "personaje": {"titulo": tr("Personaje para elegir al empezar"), "resumen": lambda d: f"{d.get('nombre', '?')} {d.get('apellido', '')}", "campos": [
         c("id", tr("Identificador"), req=True), c("nombre", tr("Nombre"), req=True, ayuda=tr("En los textos de la historia sustituye a Dani.")),
@@ -1920,13 +1923,7 @@ from . import esquema_naturaleza  # noqa: E402  (issue 203: la naturaleza, sus e
 esquema_naturaleza.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_sucesos_entorno  # noqa: E402  (dónde sale cada suceso callejero y las situaciones de la calle, y los sucesos del campo y del mar)
 esquema_sucesos_entorno.aplicar(ESQUEMAS, SECCIONES)
-from . import esquema_ambito  # noqa: E402  (issues 173, 174 y 176: dónde vale cada entrada, los tipos de lugar de los mods, el karma y el objeto de un suceso; al final, con todas las secciones)
-esquema_ambito.aplicar(ESQUEMAS, SECCIONES, TIPOS_LUGAR)
-from . import esquema_categorias_lugar  # noqa: E402  (issues 188 y 189: los grupos de la lista de lugares, y el grupo de un lugar y de un tipo de un mod)
-esquema_categorias_lugar.aplicar(ESQUEMAS, SECCIONES)
-from . import esquema_ficha_mod  # noqa: E402  (issues 180 a 184: el identificador del mod, lo que necesita y con qué choca, dónde se ofrece una misión y el prefijo de lo nuevo)
-esquema_ficha_mod.aplicar(ESQUEMAS, SECCIONES)
-from . import esquema_policia_equipo  # noqa: E402  (la policía: rendirse, el compañero de patrulla, la unidad que recoge, el rango y la cámara corporal)
+from . import esquema_policia_equipo  # noqa: E402  (la policía: rendirse, el compañero de patrulla, la unidad que recoge, el rango y la cámara corporal; antes que el ámbito para que sus secciones también lo reciban)
 esquema_policia_equipo.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_acuicultura  # noqa: E402  (la acuicultura: el estanque de engorde y sus especies)
 esquema_acuicultura.aplicar(ESQUEMAS, SECCIONES)
@@ -1939,6 +1936,12 @@ esquema_criptas.aplicar(ESQUEMAS, SECCIONES)
 esquema_ring_calle.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_cultivos  # noqa: E402  (el silo de grano, el suelo y las plagas, el huerto, los frutales y el obrador)
 esquema_cultivos.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_ambito  # noqa: E402  (issues 173, 174 y 176: dónde vale cada entrada, los tipos de lugar de los mods, el karma y el objeto de un suceso; al final, con todas las secciones)
+esquema_ambito.aplicar(ESQUEMAS, SECCIONES, TIPOS_LUGAR)
+from . import esquema_categorias_lugar  # noqa: E402  (issues 188 y 189: los grupos de la lista de lugares, y el grupo de un lugar y de un tipo de un mod)
+esquema_categorias_lugar.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_ficha_mod  # noqa: E402  (issues 180 a 184: el identificador del mod, lo que necesita y con qué choca, dónde se ofrece una misión y el prefijo de lo nuevo)
+esquema_ficha_mod.aplicar(ESQUEMAS, SECCIONES)
 
 # Pestañas del formulario de lugar: así cada página tiene pocas letras de acceso y ninguna se repite.
 for _cp in ESQUEMAS["lugar"]["campos"]:

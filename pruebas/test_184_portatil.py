@@ -49,7 +49,7 @@ def test_las_opciones_existen_y_viajan_con_la_partida():
         vistas.append((clave, valores, ayuda))
         return clave
     P.opciones(lista_p, None, opciones_dep.Depende)
-    assert {c for c, _, _ in vistas} == {"aparatos_reparto", "portatil_bateria", "portatil_perdida"}
+    assert {c for c, _, _ in vistas} == {"aparatos_reparto", "portatil_bateria", "portatil_perdida", "movil_categorias"}      # y el móvil por categorías (issue 254)
     for c, v, a in vistas:
         assert set(v) == set(config.OPCIONES[c]) and len(a) > 120
 

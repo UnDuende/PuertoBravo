@@ -63,17 +63,35 @@ def nombre_de(m, h):
     return huecos(m["nombre"], h)
 
 
+# ====================================================================== Opciones
+def opciones_tiempo(lista_p, D):
+    """«El paso del tiempo en la familia», junto al ritmo de la familia (menus_opciones)."""
+    return [lista_p("familia_tiempo", tr("El paso del tiempo en la familia"),
+                    {"juntos": tr("todos al mismo ritmo"), "hijos_deprisa": tr("los hijos más deprisa que los adultos")},
+                    tr("Tus hijos crecen en pocos días del juego: con el ritmo normal, de bebé a mayor de edad en unos veinte. Con todos al mismo ritmo, que es lo de serie, "
+                       "mientras crece un hijo menor de edad, tú y tu pareja cumplís los mismos años que él: si tu hijo pasa diez años, vosotros también, y lo notas en tu edad, "
+                       "en la de tu pareja y en la de tu familia. Cuando ya no hay hijos que crecer, volvéis a cumplir años al ritmo de la opción Envejecer. Con los hijos más deprisa "
+                       "que los adultos, como antes, ellos crecen a su ritmo y vosotros seguís cumpliendo años despacio, al ritmo de Envejecer. Con Envejecer en no, los adultos "
+                       "no cumplen años con ninguna de las dos. Al cambiarla, nadie cumple de golpe los años de antes: solo cambia lo que viene."),
+                    depende=D("tener_hijos"))]
+
+
 # ====================================================================== pedir un nombre
-def pedir_nombre(p, sexo, al_aceptar, inicial=""):
-    """El nombre lo eliges tú: se escribe, o Tabulador pasa por los nombres de ejemplo de los datos."""
+def entrada_nombre(p, sexo, al_aceptar, inicial=""):
+    """La entrada de texto del nombre, sin abrir: se escribe, o Tabulador pasa por los nombres de ejemplo de los datos."""
     nombres = list(AJ.lista("nombres_nina" if sexo == "m" else "nombres_nino"))
     random.shuffle(nombres)
 
     def aceptar(texto):
         texto = " ".join(str(texto or "").split())[:30]
         al_aceptar(texto or (nombres[0] if nombres else tr("Sol")))
-    ent = EntradaTexto(p.app, tr("Cómo se va a llamar tu hija") if sexo == "m" else tr("Cómo se va a llamar tu hijo"), aceptar, inicial=inicial, maximo=30,
-                       propuestas=nombres, ayuda=tr("Escribe el nombre y pulsa Intro. Tabulador te propone nombres. Con Escape, se queda para luego."))
+    return EntradaTexto(p.app, tr("Cómo se va a llamar tu hija") if sexo == "m" else tr("Cómo se va a llamar tu hijo"), aceptar, inicial=inicial, maximo=30,
+                        propuestas=nombres, ayuda=tr("Escribe el nombre y pulsa Intro. Tabulador te propone nombres. Con Escape, se queda para luego."))
+
+
+def pedir_nombre(p, sexo, al_aceptar, inicial=""):
+    """El nombre lo eliges tú, fuera de una escena (en la ficha del hijo)."""
+    ent = entrada_nombre(p, sexo, al_aceptar, inicial)
     p.app.abrir(ent)
     return ent
 
@@ -85,22 +103,7 @@ def _ceremonia(p, titulo, **kw):
 
 def _nombrar_en(e, p, sexo, al_nombre):
     """Dentro de una escena: pide el nombre y sigue. Con Escape, sigue sin él (se pone luego)."""
-    def f():
-        e.esperando = True
-
-        def ok(nombre):
-            e._pendiente = None
-            e.esperando = False
-            al_nombre(nombre)
-
-        def nada():
-            if ent.aceptado:                                     # se ha aceptado: el nombre llega justo después
-                return
-            e.esperando = False
-            al_nombre("")
-        e._pendiente = nada
-        ent = pedir_nombre(p, sexo, ok)
-    return f
+    return lambda: e.pedir_texto(entrada_nombre(p, sexo, al_nombre), lambda: al_nombre(""))
 
 
 # ====================================================================== en la ficha de tu pareja
@@ -638,6 +641,10 @@ def tratamiento(p):
     plan = f.get("plan") or {}
     if f.get("trat_dia") == p.dia:
         app.decir(tr("Hoy ya lo habéis intentado. Mañana, otra vez."), True)
+        return
+    if not p.fam_puede_gestar(plan.get("quien") or "tu", p.persona_social(plan.get("pareja")) or {}):
+        app.son("error")
+        app.decir(AJ.frase("frases_edad_gestar"), True)
         return
     if not _puede_pagar(p, AJ.entero("tratamiento_coste")):
         return

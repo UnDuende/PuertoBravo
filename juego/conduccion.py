@@ -336,7 +336,14 @@ class Conduccion:
         if not cerca:
             self.decir(tr("No hay ningún vehículo a tu lado. Usa el radar con Tabulador para encontrar uno."), True)
             return
-        v = min(cerca, key=lambda v: (v.tag != "mision", not self._tuyo_para_subir(v), v.dist(j.x, j.y)))
+        # Si con el radar (Tabulador) has dejado elegido un vehículo que está al alcance, la F sube a ese y no a otro;
+        # pero si al lado está el vehículo de la misión, una elección del radar que no es él no le gana.
+        elegido = self.radar_lista[self.radar_idx][3] if 0 <= self.radar_idx < len(self.radar_lista) else None
+        de_mision = [v for v in cerca if v.tag == "mision"]
+        if isinstance(elegido, Vehiculo) and any(v is elegido for v in cerca) and (not de_mision or any(v is elegido for v in de_mision)):
+            v = elegido
+        else:
+            v = min(cerca, key=lambda v: (v.tag != "mision", not self._tuyo_para_subir(v), v.dist(j.x, j.y)))
         if v.ardiendo >= 0:
             self.decir(tr("¡Ese vehículo está ardiendo!"), True)
             return

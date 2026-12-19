@@ -107,14 +107,12 @@ def acerca(app):
 # ========================================================================== intro
 def intro(p):
     app = p.app
+    ini = inicio_personaje.resolver(p)
+    parrafos = inicio_personaje.apertura(p)             # la narración propia del personaje, si la trae (inicio.intro)
 
     def empezar():
-        ini = inicio_personaje.resolver(p)
         lugar = ini["lugar"] if ini else p.mundo.lugares["bar_gaviota"]
-        if ini and ini["intro"]:
-            p.decir(p.txt(ini["intro"]))
-        else:
-            p.decir(tr('Estás en la {describir}. {situar}. Camina con las flechas y pulsa Intro ante la puerta. Pulsa F1 para ver las teclas.').format(describir=(p.mundo.describir(p.j.x, p.j.y)), situar=(p.situar(lugar.x, lugar.y, lugar.nombre))))
+        p.decir(tr('Estás en la {describir}. {situar}. Camina con las flechas y pulsa Intro ante la puerta. Pulsa F1 para ver las teclas.').format(describir=(p.mundo.describir(p.j.x, p.j.y)), situar=(p.situar(lugar.x, lugar.y, lugar.nombre))))
         p.gps_a_lugar(lugar, callar=True)
 
     def tras_intro():
@@ -128,7 +126,11 @@ def intro(p):
         m = Menu(app, tr("¿Quieres escuchar el tutorial?"), [Opcion(tr("Sí, explícame cómo se juega"), con, ayuda=tr("Un narrador te explica cómo se juega: el sonido, el movimiento y las teclas básicas. Se puede saltar con Escape.")),
                                                           Opcion(tr("No, ya sé jugar"), sin, ayuda=tr("Empiezas a jugar al momento, con el GPS marcando el sitio donde empieza tu historia. Las teclas están siempre en F1."))], escapable=False)
         app.abrir(m)
-    app.abrir(Dialogo(app, [(q, p.txt(t)) for q, t in ayuda.INTRO], tras_intro))
+    if parrafos:                                        # cada párrafo del personaje, en boca del narrador, en lugar de la introducción de serie
+        lineas = [(tr("Narrador"), p.txt(t)) for t in parrafos]
+    else:
+        lineas = [(q, p.txt(t)) for q, t in ayuda.INTRO]
+    app.abrir(Dialogo(app, lineas, tras_intro))
 
 
 # ========================================================================== pausa
