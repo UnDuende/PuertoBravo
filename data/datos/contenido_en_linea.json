@@ -1192,7 +1192,10 @@
     "ganado_aprovecha",
     "apicultura",
     "riesgos_campo",
-    "campo_vida"
+    "maquinaria_campo",
+    "campo_vida",
+    "servicios_rurales",
+    "emergencias_campo"
    ],
    "estado": "online",
    "version_cambio": "",

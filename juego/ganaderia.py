@@ -47,6 +47,7 @@ AJ = Ajustes("ganaderia", {
     "hambre_dia": 25, "salud_hambre": 6, "salud_recupera": 4, "salud_min_prod": 35, "cria_salud": 60,
     "enfermo_pct": 2, "enfermo_dias": 3, "enfermo_salud": 12, "enfermo_prod": 0.5,
     "vet_precio": 90, "vet_salud": 25, "vacuna_precio": 6, "vacuna_meses": 6, "cuarentena_prod": 0.9,
+    "remedio_cura_pct": 70, "remedio_salud": 10,
     "brote_min": 4, "brotes_pct": 1.5, "brote_contagio": 25, "brote_muerte": 6,
     # la venta
     "estiercol_lote": 1000, "estiercol_precio": 25, "venta_vivo_pct": 70, "precio_var": 10,
@@ -58,7 +59,8 @@ AJ = Ajustes("ganaderia", {
     # el seguro agrario y la ayuda por cabeza
     "seguro_pct": 0.5, "seguro_cubre": 70, "ayuda_ugm": 25,
     # la retirada del medicamento (días de la vida real) y lo que se paga por el sebo y las plumas sin elaborar
-    "retirada_leche_dias": 5, "retirada_carne_dias": 28, "sebo_precio": 0.4, "plumas_precio": 2,
+    "retirada_leche_dias": 5, "retirada_carne_dias": 28,
+    "retirada_remedio_leche_dias": 2, "retirada_remedio_carne_dias": 7, "sebo_precio": 0.4, "plumas_precio": 2,
 }, {
     "frases_sin_pienso": [tr("A tu ganado se le ha acabado el pienso: esta noche pasa hambre.")],
     "frases_compra_animal": [tr("Compras {animales} por {euros}. Ya están en tu granja de Villaseca.")],
@@ -66,6 +68,8 @@ AJ = Ajustes("ganaderia", {
     "frases_compra_pienso": [tr("Compras pienso: {kilos} kilos por {euros}. Ya está en el almacén de la granja.")],
     "frases_enfermo": [tr("Hay un animal con fiebre entre tus {animales}. Llama al veterinario desde la granja.")],
     "frases_curado": [tr("El veterinario revisa el ganado, cura lo que hay que curar y cobra {euros}.")],
+    "frases_remedio_bien": [tr("Les das el remedio de hierbas de tu obrador a tus {animales} enfermos: se les baja la fiebre y vuelven a comer.")],
+    "frases_remedio_mal": [tr("Les das el remedio de hierbas de tu obrador a tus {animales} enfermos, pero no les hace efecto. Habrá que llamar al veterinario.")],
     "frases_sacrificio": [tr("Sacrificas {animal} y guardas {carne} en el almacén.")],
     "frases_venta_productos": [tr("La cooperativa te compra {lista} por {euros}.")],
     "frases_venta_carne": [tr("Vendes {kilos} de carne por {euros}.")],
@@ -98,7 +102,8 @@ AJ = Ajustes("ganaderia", {
     "nombres_perro": [tr("Lucero"), tr("Canela"), tr("Trueno"), tr("Nube"), tr("Moro"), tr("Chispa"), tr("Linda"), tr("Tizón")],
 }, cero=("enfermo_pct", "precio_var", "brotes_pct", "brote_contagio", "brote_muerte", "lobos_pct", "lobos_noche_pct", "pasto_invierno",
          "pasto_verano", "pasto_otono", "pasto_primavera", "calidad_buena", "calidad_excelente", "despojos_pct", "ayuda_ugm", "seguro_pct",
-         "retirada_leche_dias", "retirada_carne_dias", "sebo_precio", "plumas_precio"))
+         "retirada_leche_dias", "retirada_carne_dias", "retirada_remedio_leche_dias", "retirada_remedio_carne_dias", "sebo_precio",
+         "plumas_precio", "remedio_salud"))
 
 AZAR = random.Random()                 # sus tiradas no tocan el azar del resto del juego
 ESPECIES = []                          # las especies de los datos (y de los mods): se llenan en configurar()
@@ -516,16 +521,21 @@ class Ganaderia(Subsistema):
             return 0
         return max(0, int(r[cual] or 0) - int(self.p.dia) + 1)
 
-    def _medicar(self, idents):
-        """El veterinario ha medicado a esas especies: empieza su retirada. Devuelve la frase que lo dice, o nada."""
+    def _medicar(self, idents, remedio=False):
+        """El veterinario (o el remedio de hierbas, con remedio=True) ha medicado a esas especies: empieza su retirada, la de
+        cada uno con sus días de la vida real en los datos. Devuelve la frase que lo dice, o nada."""
         if not self.con_retirada() or not idents:
             return ""
-        leche, carne = dias_juego(AJ("retirada_leche_dias")) if AJ("retirada_leche_dias") > 0 else 0, \
-            dias_juego(AJ("retirada_carne_dias")) if AJ("retirada_carne_dias") > 0 else 0
+        pre = "retirada_remedio_" if remedio else "retirada_"
+        leche, carne = (dias_juego(AJ(pre + k + "_dias")) if AJ(pre + k + "_dias") > 0 else 0 for k in ("leche", "carne"))
         if not leche and not carne:
             return ""
         hoy = int(self.p.dia)
-        self.st().retirada = dict(self.st().retirada or {}, **{i: [hoy + leche - 1 if leche else -1, hoy + carne - 1 if carne else -1] for i in idents})
+        viejo = self.st().retirada or {}
+        def fin(i, k, d):          # una retirada nueva no acorta la que ya había
+            antes = viejo.get(i) if isinstance(viejo.get(i), list) and len(viejo.get(i)) >= 2 else [-1, -1]
+            return max(int(antes[k] or -1), hoy + d - 1 if d else -1)
+        self.st().retirada = dict(viejo, **{i: [fin(i, 0, leche), fin(i, 1, carne)] for i in idents})
         return AJ.frase("frases_retirada", leche=leche, carne=carne)
 
     # ------------------------------------------------------------------ el seguro agrario y la ayuda por cabeza
@@ -753,6 +763,7 @@ class Ganaderia(Subsistema):
         st = self.st()
         st.brotes = {k: v for k, v in (st.brotes or {}).items() if k != ident}
         st.vacuna = {k: v for k, v in (st.vacuna or {}).items() if k != ident}
+        st.retirada = {k: v for k, v in (st.retirada or {}).items() if k != ident}
 
     def _vacunas_al_dia(self):
         st = self.st()
@@ -960,7 +971,7 @@ class Ganaderia(Subsistema):
         coste = AJ.entero("vet_precio")
         if not self.p.pagar(coste):
             return ""
-        medicados = [i for i, r in st.rebano.items() if isinstance(r, dict) and (int(r.get("enfermo", 0) or 0) > 0 or i in (st.brotes or {}))]
+        medicados = self.enfermos()
         for r in st.rebano.values():
             if isinstance(r, dict):
                 r["enfermo"] = 0
@@ -969,6 +980,37 @@ class Ganaderia(Subsistema):
         self.p.son("curar", vol=0.5)
         riesgo = self.p.sis.riesgos_campo.al_trabajar("manejo")         # sujetar al animal: una coz o una cornada
         return " ".join(x for x in (AJ.frase("frases_curado", rng=AZAR, euros=euros(coste)), self._medicar(medicados), riesgo) if x)
+
+    # ------------------------------------------------------------------ el remedio de hierbas de tu obrador
+    def enfermos(self):
+        """Las especies con algún animal enfermo, flojo o en un brote."""
+        st = self.st()
+        return [i for i, r in st.rebano.items() if isinstance(r, dict) and (int(r.get("enfermo", 0) or 0) > 0 or float(r.get("salud", 100)) < 55 or i in (st.brotes or {}))]
+
+    def remedios(self):
+        """Dosis del remedio de hierbas para el ganado que tienes en tu obrador (agroindustria.py)."""
+        return self.p.sis.agroindustria.remedios_ganado()
+
+    def remedio(self, azar=AZAR):
+        """Trata con el remedio de hierbas de tu obrador a los animales enfermos, sin pagar al veterinario: una dosis por
+        especie, no siempre funciona y no corta un brote (eso es cosa del veterinario). Los tratados también llevan su retirada, más corta."""
+        st = self.st()
+        enfermos = [i for i in self.enfermos() if i not in (st.brotes or {})]
+        if not enfermos:
+            return tr("Un brote no se cura con hierbas: llama al veterinario.") if st.brotes else tr("Todos los animales están sanos.")
+        if self.remedios() < len(enfermos):
+            return tr("Te hacen falta {n} dosis del remedio de hierbas y tienes {hay}. Se preparan en el obrador.").format(n=len(enfermos), hay=self.remedios())
+        self.p.sis.agroindustria.gastar_remedio_ganado(len(enfermos))
+        self._stat("remedios", len(enfermos))
+        nombres = ", ".join(especie(i)["nombre"] for i in enfermos if especie(i))
+        self.p.son("curar", vol=0.4)
+        if azar.random() * 100 >= AJ("remedio_cura_pct"):
+            return AJ.frase("frases_remedio_mal", rng=azar, animales=nombres)
+        for i in enfermos:
+            r = st.rebano[i]
+            r["enfermo"] = 0
+            r["salud"] = round(min(100.0, float(r.get("salud", 100)) + AJ("remedio_salud")), 2)
+        return " ".join(x for x in (AJ.frase("frases_remedio_bien", rng=azar, animales=nombres), self._medicar(enfermos, remedio=True)) if x)
 
     # ------------------------------------------------------------------ el estiércol en la parcela
     def kilos_para_parcela(self):
@@ -1159,7 +1201,19 @@ class Ganaderia(Subsistema):
                                              "es el que llevas al lado.")))
             if self.total_animales():
                 lista.append(Opcion(tr("Llamar al veterinario: {euros}").format(euros=euros(AJ.entero("vet_precio"))), decir(self.curar),
-                                    ayuda=tr("Cura a los animales enfermos, corta los brotes y les sube la salud.")))
+                                    ayuda=tr("Cura a los animales enfermos, corta los brotes y les sube la salud. Con la retirada de los medicamentos encendida, "
+                                             "lo que dan los tratados se tira {leche} días y no se pueden llevar al matadero en {carne}.").format(
+                                        leche=dias_juego(AJ("retirada_leche_dias")), carne=dias_juego(AJ("retirada_carne_dias")))))
+                if self.remedios() and self.enfermos():
+                    lista.append(Opcion(lambda: tr("Tratar a los enfermos con el remedio de hierbas de tu obrador: tienes {n} dosis").format(n=self.remedios()), decir(self.remedio),
+                                        ayuda=tr("Una dosis por cada clase de animal enfermo, sin pagar al veterinario. No siempre funciona y no corta un brote. Con la "
+                                                 "retirada encendida, lo que dan los tratados se tira {leche} días y no van al matadero en {carne}.").format(
+                                            leche=dias_juego(AJ("retirada_remedio_leche_dias")), carne=dias_juego(AJ("retirada_remedio_carne_dias")))))
+                for sp in ESPECIES:
+                    if max(self.retirada(sp["id"], 0), self.retirada(sp["id"], 1)) and self.adultos(sp["id"]):
+                        lista.append(Opcion(lambda sp=sp: tr("Tus {animales}, con medicamento: {leche} días sin vender lo que dan y {carne} sin sacrificarlos").format(
+                            animales=sp["nombre"], leche=self.retirada(sp["id"], 0), carne=self.retirada(sp["id"], 1)),
+                                            ayuda=tr("Tras un tratamiento, lo que dan se tira y no se pueden llevar al matadero hasta que pase la retirada.")))
                 lista.append(Opcion(lambda: tr("Vacunar al ganado: {euros}").format(euros=euros(AJ.entero("vacuna_precio") * self.total_animales())),
                                     decir(self.vacunar), ayuda=tr("Todo tu ganado queda protegido de brotes nuevos {dias} días.").format(dias=dias_juego(AJ("vacuna_meses") * 30.4))))
                 lista.append(Opcion(lambda: tr("Levantar la cuarentena") if st.cuarentena else tr("Poner la granja en cuarentena"), decir(self.cuarentena),
@@ -1187,6 +1241,7 @@ def opciones(si_no):
                      "y sus faenas. En un servidor en línea, con la vida diaria encendida."),
                   depende="granja"),
             si_no("retirada_veterinaria", tr("La retirada de los medicamentos del ganado"),
-                  tr("Con sí, que es lo de serie, lo que cura el veterinario lleva medicamento, como en la vida real: unos días no se vende la leche de esos animales, que se tira, "
-                     "y no se pueden sacrificar hasta que pasa la retirada. El menú del ganado dice cuántos días quedan. Con no, se vende y se sacrifica en cuanto se curan."),
+                  tr("Con sí, que es lo de serie, lo que cura el veterinario o el remedio de hierbas de tu obrador lleva medicamento, como en la vida real: unos días "
+                     "no se vende la leche ni los huevos de esos animales, que se tiran, y no se pueden sacrificar hasta que pasa la retirada; la del remedio de "
+                     "hierbas es más corta. El menú del ganado dice cuántos días quedan. Con no, se vende y se sacrifica en cuanto se curan."),
                   depende="ganaderia")]

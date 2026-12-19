@@ -27,6 +27,7 @@ from .subsistemas import Subsistema, registrar
 from .menus import Opcion
 from .formato import euros
 from . import ocio, cruces, enfermedades_cronicas
+from .opciones_dep import Depende
 
 AJ = Ajustes("salud_vida", {
     "consulta": 40, "seguro_semana": 60, "seguro_hospital_pct": 50, "seguro_dentista_pct": 50, "dentista": 180,
@@ -246,7 +247,7 @@ class Salud(Subsistema):
             return 1.0
         f = 0.7 if int(self.st().muletas or 0) > self.p.dia else 1.0
         e = self.actual()
-        return f * (float(e.get("velocidad", 1.0)) if e else 1.0)
+        return f * (float(e.get("velocidad", 1.0)) if e else 1.0) * self.p.sis.farmacia_clinica.factor_velocidad()      # el sueño de un remedio
 
     def mod_punteria(self):
         e = self.actual()
@@ -372,10 +373,12 @@ class Salud(Subsistema):
             if e["id"] == "quemadura" and self.actual() is None:
                 st.crema = p.dia                                 # la crema protege hoy del sol
                 return p.app.decir(tr("Te das crema. Hoy el sol no te quemará."), True)
+            extra = ""
             if self.actual() is not None and self.actual()["id"] == e["id"]:
                 st.enferma["hasta"] = min(int(st.enferma["hasta"]), p.dia + 1)      # se te pasa mañana
                 st.receta = ""
-            p.app.decir(AJ.frase("frases_remedio", remedio=e.get("remedio", "")), True)
+                extra = p.sis.farmacia_clinica.al_tomar(e)            # el sueño y las mezclas (farmacia_clinica.py)
+            p.app.decir(" ".join(x for x in (AJ.frase("frases_remedio", remedio=e.get("remedio", "")), extra) if x), True)
         return f
 
     def opciones_farmacia(self):
@@ -477,8 +480,15 @@ class Salud(Subsistema):
             self.enfermar("resaca")
 
 
-def opciones(lista_p):
+def opciones(lista_p, si_no):
+    """Las enfermedades comunes y, encima de ellas, el botiquín y las medicinas (farmacia_clinica.py)."""
     return [lista_p("enfermedades", tr("Enfermedades comunes"), {"normales": tr("normales"), "suaves": tr("suaves"), "no": tr("no")},
                     tr("Con normales, que es lo de serie, a veces te pones malo: un resfriado o la gripe en invierno, una intoxicación por algo que te sentó mal, "
                        "resaca, una quemadura del sol, alergia en primavera o dolor de muelas, y lo que traen las faenas del campo, como un golpe de calor o la brucelosis. Se nota mientras dura y se cura sola, o antes con la farmacia, el "
-                       "médico de cabecera o el dentista; con seguro médico, más barato. Tu familia también enferma. Con suaves, menos a menudo y más cortas. Con no, nada de esto."))]
+                       "médico de cabecera o el dentista; con seguro médico, más barato. Tu familia también enferma. Con suaves, menos a menudo y más cortas. Con no, nada de esto.")),
+            si_no("farmacia_clinica", tr("El botiquín y las medicinas"),
+                  tr("Con sí, que es lo de serie, en la farmacia también compras para el botiquín de casa (lo que pide receta, solo con la del médico) y lo "
+                     "tomas desde el inventario del móvil cuando estás malo. Cada caja caduca; se toma una dosis al día y solo si tienes lo que cura; algunos "
+                     "remedios dan sueño ese día, y dos medicinas con lo mismo no se juntan. Son reglas del juego, no consejos médicos. Con no, el remedio se "
+                     "compra y se toma en la farmacia, como siempre. Solo sin conexión, como las enfermedades."),
+                  depende=Depende("enfermedades", cuando=lambda c: c["enfermedades"] != "no"))]

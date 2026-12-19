@@ -13567,10 +13567,21 @@
         "Todavía no puedes sacrificar a tus {animales}: llevan el medicamento del veterinario y el matadero no los admite hasta dentro de {dias} días."
       ],
       "frases_retirada": [
-        "Lo que ha curado lleva medicamento: la leche de esos animales no se vende en {leche} días y no se pueden sacrificar en {carne}."
+        "Lo que ha curado lleva medicamento: la leche de esos animales no se vende en {leche} días y no se pueden sacrificar en {carne}.",
+        "Tus {animales} están en periodo de retirada por el tratamiento: {dias} días sin vender lo que dan ni llevarlos al matadero. Lo que dan estos días se tira."
       ],
       "frases_subproductos": [
         "Guardas también {lista}."
+      ],
+      "retirada_vet_dias": 3,
+      "retirada_remedio_dias": 1,
+      "remedio_cura_pct": 70,
+      "remedio_salud": 10,
+      "frases_remedio_bien": [
+        "Les das el remedio de hierbas de tu obrador a tus {animales} enfermos: se les baja la fiebre y vuelven a comer."
+      ],
+      "frases_remedio_mal": [
+        "Les das el remedio de hierbas de tu obrador a tus {animales} enfermos, pero no les hace efecto. Habrá que llamar al veterinario."
       ]
     }
   ],
@@ -13852,6 +13863,14 @@
       ],
       "frases_inspeccion_vence": [
         "No has pagado la multa de la inspección: el inspector te denuncia y te la cobran del banco, {euros}."
+      ],
+      "golpe_cada": 2,
+      "golpe_ciudadania": 2,
+      "frases_golpe_calma": [
+        "Después del último golpe la guardia rural anda por los caminos. Deja pasar unos días."
+      ],
+      "frases_golpe_multa": [
+        "Te denuncian por {delito} y te ponen una multa de {euros}, que sale del banco."
       ]
     }
   ],
@@ -14607,6 +14626,579 @@
       ],
       "sonidos_vacuna": [
         "curar"
+      ]
+    }
+  ],
+  "delitos_campo": [
+    {
+      "id": "robo_gasoil",
+      "nombre": "Sifonar gasóleo de los tractores del pueblo",
+      "horas": 2,
+      "cada": 5,
+      "riesgo": 25,
+      "botin_min": 80,
+      "botin_max": 160,
+      "multa": 300,
+      "busqueda": 1,
+      "delito": "robo de gasóleo",
+      "ayuda": "De noche, con una goma y unos bidones, vacías los depósitos de la maquinaria de otros y vendes el gasóleo a mitad de precio.",
+      "hecho": "Con una goma y un bidón vacías los depósitos de dos tractores. El gasóleo se lo queda un transportista sin preguntar: {euros}.",
+      "pillado": "El dueño de un tractor te sorprende con la goma en la mano y llama a la guardia rural.",
+      "sonido": "repostar"
+    },
+    {
+      "id": "robo_cobre",
+      "nombre": "Cortar el cable de cobre del riego",
+      "horas": 3,
+      "cada": 7,
+      "riesgo": 28,
+      "botin_min": 120,
+      "botin_max": 260,
+      "multa": 480,
+      "busqueda": 2,
+      "delito": "robo de cobre",
+      "ayuda": "Cortas el cable de las bombas de riego y lo vendes por peso a un chatarrero que no pide papeles.",
+      "hecho": "Cortas varios tramos de cable de las bombas del regadío y el chatarrero te lo paga por peso: {euros}.",
+      "pillado": "Te encuentran junto a la caseta de la bomba con las tenazas y el cable cortado."
+    },
+    {
+      "id": "robo_tractor",
+      "nombre": "Robar un tractor y venderlo por piezas",
+      "horas": 5,
+      "cada": 14,
+      "riesgo": 35,
+      "botin_min": 700,
+      "botin_max": 1300,
+      "multa": 2500,
+      "busqueda": 3,
+      "delito": "robo de un tractor",
+      "ayuda": "Te llevas un tractor de una nave y lo despiezas en un cobertizo. Lo más pagado y lo más perseguido: los números del motor cantan.",
+      "hecho": "Sacas el tractor de la nave de madrugada y lo despiezas en un cobertizo apartado. Las piezas te dejan {euros}.",
+      "pillado": "El número del motor canta en un desguace y la guardia rural tira del hilo hasta ti.",
+      "sonido": "motor_tractor"
+    },
+    {
+      "id": "semillas_falsas",
+      "nombre": "Vender semilla y fitosanitarios falsos",
+      "horas": 3,
+      "cada": 7,
+      "riesgo": 22,
+      "botin_min": 150,
+      "botin_max": 300,
+      "multa": 560,
+      "busqueda": 1,
+      "delito": "fraude con semillas y fitosanitarios",
+      "ayuda": "Envasas semilla mala y productos rebajados con etiquetas de los buenos y los colocas a los labradores sin factura.",
+      "hecho": "Colocas tus sacos y tus botes falsos entre los labradores de la vega, sin factura: {euros}.",
+      "pillado": "Un labrador al que se le ha perdido la cosecha lleva tu bote a analizar y te denuncia."
+    },
+    {
+      "id": "etiqueta_falsa",
+      "nombre": "Reetiquetar partidas como ecológicas o con denominación",
+      "horas": 2,
+      "cada": 7,
+      "riesgo": 22,
+      "botin_min": 120,
+      "botin_max": 240,
+      "multa": 450,
+      "busqueda": 1,
+      "delito": "fraude en el etiquetado",
+      "ayuda": "Un almacenista te paga por cambiar las etiquetas de sus partidas corrientes por las de producto ecológico o con denominación.",
+      "hecho": "Cambias las etiquetas de toda la partida en una nave del almacenista: ahora pasa por ecológica. Te paga {euros}.",
+      "pillado": "La inspección de etiquetado cruza los lotes, encuentra el cambio y te señala a ti."
+    },
+    {
+      "id": "aceite_cortado",
+      "nombre": "Cortar aceite de oliva con aceite barato",
+      "horas": 3,
+      "cada": 7,
+      "riesgo": 25,
+      "botin_min": 180,
+      "botin_max": 340,
+      "multa": 650,
+      "busqueda": 1,
+      "delito": "fraude con aceite adulterado",
+      "ayuda": "Mezclas aceite barato con aceite de oliva y lo vendes en garrafas como si fuera de la tierra.",
+      "hecho": "Mezclas los bidones y llenas garrafas con etiqueta de aceite de la tierra. Se venden solas: {euros}.",
+      "pillado": "El análisis de un comprador descubre la mezcla y el inspector se presenta con la garrafa."
+    },
+    {
+      "id": "matadero_clandestino",
+      "nombre": "Despiezar de noche reses sin inspección",
+      "horas": 4,
+      "cada": 10,
+      "riesgo": 30,
+      "botin_min": 200,
+      "botin_max": 420,
+      "multa": 780,
+      "busqueda": 2,
+      "delito": "matadero clandestino",
+      "ayuda": "Matas y despiezas en un cobertizo reses que no pasan por el veterinario, y colocas la carne sin precinto.",
+      "hecho": "Pasas la noche despiezando en el cobertizo y colocas la carne sin precinto en dos bares de la comarca: {euros}.",
+      "pillado": "El veterinario de la comarca y la guardia rural entran en el cobertizo: carne sin precinto y ni un papel."
+    },
+    {
+      "id": "tala_ilegal",
+      "nombre": "Talar sin permiso en el monte comunal",
+      "horas": 4,
+      "cada": 7,
+      "riesgo": 26,
+      "botin_min": 160,
+      "botin_max": 360,
+      "multa": 650,
+      "busqueda": 2,
+      "delito": "tala ilegal",
+      "ayuda": "Cortas árboles del monte comunal sin licencia y vendes la madera a un aserradero poco preguntón.",
+      "hecho": "Cortas media docena de árboles del monte comunal y cargas la madera antes del amanecer: {euros}.",
+      "pillado": "Los guardas forestales siguen las rodadas hasta el claro talado y hasta tu puerta.",
+      "sonido": "arbol_cae"
+    },
+    {
+      "id": "verter_rio",
+      "nombre": "Cobrar por tirar residuos ajenos al río",
+      "horas": 2,
+      "cada": 7,
+      "riesgo": 28,
+      "botin_min": 120,
+      "botin_max": 260,
+      "multa": 480,
+      "busqueda": 2,
+      "delito": "vertido al río",
+      "ayuda": "Una granja grande te paga por llevarse sus purines y sus bidones; tú los vacías de noche en el cauce en vez de en la planta.",
+      "hecho": "Vacías la cuba y los bidones en el río a oscuras y te ahorras la planta de tratamiento. La granja te paga {euros}.",
+      "pillado": "Las muestras del río y las rodadas de la cuba llevan a la guardia rural hasta ti."
+    },
+    {
+      "id": "pozo_ilegal",
+      "nombre": "Abrir pozos sin permiso para otros agricultores",
+      "horas": 4,
+      "cada": 10,
+      "riesgo": 20,
+      "botin_min": 200,
+      "botin_max": 380,
+      "multa": 720,
+      "busqueda": 1,
+      "delito": "pozo ilegal",
+      "ayuda": "Con una perforadora alquilada abres pozos sin permiso para quien no quiere pagar el agua del regadío.",
+      "hecho": "Abres un pozo sin permiso en una finca de la vega. El dueño paga en mano: {euros}.",
+      "pillado": "La guardia rural encuentra el pozo sin licencia y el dueño de la finca dice quién lo abrió."
+    },
+    {
+      "id": "peleas_animales",
+      "nombre": "Montar peleas de perros y gallos con apuestas",
+      "horas": 4,
+      "cada": 10,
+      "riesgo": 28,
+      "botin_min": 180,
+      "botin_max": 450,
+      "multa": 790,
+      "busqueda": 2,
+      "delito": "peleas de animales",
+      "ayuda": "Preparas un corral apartado para peleas clandestinas de animales y te quedas con una parte de las apuestas.",
+      "hecho": "El corral se llena de gritos y apuestas. Tu parte de la noche: {euros}.",
+      "pillado": "La guardia rural entra en mitad de la pelea: apuestas, animales heridos y testigos."
+    },
+    {
+      "id": "usura",
+      "nombre": "Prestar con usura a agricultores apurados",
+      "horas": 3,
+      "cada": 14,
+      "riesgo": 18,
+      "botin_min": 250,
+      "botin_max": 450,
+      "multa": 880,
+      "busqueda": 1,
+      "delito": "usura",
+      "ayuda": "Prestas a labradores con el agua al cuello a intereses abusivos, con la tierra como garantía.",
+      "hecho": "Cobras los intereses de un préstamo abusivo a un labrador que no tiene a quién más pedir: {euros}.",
+      "pillado": "El labrador al que ahogabas lo cuenta todo en el juzgado y te denuncian por usura."
+    }
+  ],
+  "maquinaria_campo": [
+    {
+      "id": "general",
+      "gasoil_centimos": 105,
+      "desgaste_dia": 2,
+      "estado_min": 30,
+      "dias_max": 7,
+      "reparacion_base": 120,
+      "reparacion_punto": 15,
+      "averia_pct": 3,
+      "robo_gasoil_pct": 2,
+      "robo_gasoil_l": 40,
+      "reventa_pct": 50,
+      "cosecha_horas_pct": 35,
+      "horas_alquilar": 0.5,
+      "horas_repostar": 0.25,
+      "horas_reparar": 2,
+      "frases_comprada": [
+        "Te traen {maquina} a la granja: {euros}. Ya está en la nave, con el depósito vacío."
+      ],
+      "frases_alquiler": [
+        "Unos vecinos se llevan {maquina} {dias} días para sus labores. Pagarán al devolverla."
+      ],
+      "frases_pago": [
+        "Los vecinos te devuelven {maquina} y pagan los {dias} días de alquiler: {euros}, al banco."
+      ],
+      "frases_averia": [
+        "Se rompe {maquina} en pleno alquiler: los vecinos te la devuelven y no cobras lo que faltaba. Habrá que repararla."
+      ],
+      "frases_repostada": [
+        "Llenas el depósito {del_maquina}: {litros} litros de gasóleo agrícola por {euros}."
+      ],
+      "frases_reparada": [
+        "El mecánico repasa {maquina}: cambia lo gastado y lo deja a punto por {euros}."
+      ],
+      "frases_robo_gasoil": [
+        "Por la noche alguien ha sifonado el depósito {del_maquina}: faltan {litros} litros de gasóleo."
+      ],
+      "frases_vendida": [
+        "Vendes {maquina} a un tratante de maquinaria por {euros}."
+      ],
+      "frases_gastos": [
+        "No te llegaba para el seguro y las revisiones de tu maquinaria: la deuda sale del banco."
+      ],
+      "frases_cosecha": [
+        "Cosechas tu parcela con {maquina}: en un rato está todo segado y en el remolque."
+      ]
+    }
+  ],
+  "maquinas_campo": [
+    {
+      "id": "tractor",
+      "nombre": "el tractor",
+      "del": "del tractor",
+      "precio": 14000,
+      "alquiler_dia": 120,
+      "consumo_dia": 20,
+      "deposito": 150,
+      "gasto_dia": 3,
+      "temporada": [
+        "primavera",
+        "otoño"
+      ],
+      "cosecha": false
+    },
+    {
+      "id": "cosechadora",
+      "nombre": "la cosechadora",
+      "del": "de la cosechadora",
+      "precio": 42000,
+      "alquiler_dia": 380,
+      "consumo_dia": 45,
+      "deposito": 400,
+      "gasto_dia": 9,
+      "temporada": [
+        "verano"
+      ],
+      "cosecha": true
+    }
+  ],
+  "servicios_rurales": [
+    {
+      "id": "clinica_rural",
+      "nombre": "Llevar material al consultorio del pueblo",
+      "horas": 2,
+      "coste": 40,
+      "ciudadania": 1.5,
+      "prestigio": 2,
+      "cada": 3,
+      "ayuda": "Gasas, vendas y medicinas para el consultorio del pueblo.",
+      "hecho": "Llevas gasas, vendas y material de curas al consultorio del pueblo: la enfermera te lo agradece delante de todos."
+    },
+    {
+      "id": "veterinario",
+      "nombre": "Ayudar en la campaña de vacunación del ganado",
+      "horas": 3,
+      "coste": 25,
+      "ciudadania": 1.5,
+      "prestigio": 2,
+      "cada": 4,
+      "ayuda": "Sujetas y registras el ganado mientras el veterinario vacuna.",
+      "hecho": "Pasas la mañana con el veterinario vacunando al ganado del pueblo."
+    },
+    {
+      "id": "comedor_escolar",
+      "nombre": "Donar comida al comedor escolar",
+      "horas": 2,
+      "coste": 60,
+      "ciudadania": 2,
+      "prestigio": 3,
+      "cada": 4,
+      "ayuda": "Compras y llevas comida fresca al colegio del pueblo.",
+      "hecho": "Llevas la compra al comedor escolar: los niños del pueblo comerán caliente esta semana."
+    },
+    {
+      "id": "banco_alimentos",
+      "nombre": "Repartir en el banco de alimentos",
+      "horas": 3,
+      "coste": 0,
+      "ciudadania": 2,
+      "prestigio": 2,
+      "cada": 3,
+      "ayuda": "Clasificas y repartes cajas entre las familias del pueblo.",
+      "hecho": "Pasas la tarde clasificando y repartiendo cajas en el banco de alimentos."
+    },
+    {
+      "id": "bomberos_voluntarios",
+      "nombre": "Hacer guardia con los bomberos voluntarios",
+      "horas": 4,
+      "coste": 0,
+      "ciudadania": 2.5,
+      "prestigio": 3,
+      "cada": 5,
+      "ayuda": "Revisas el camión, las mangueras y el depósito con la cuadrilla del pueblo.",
+      "hecho": "Haces guardia con los bomberos voluntarios: revisáis el camión y las mangueras por si hay un aviso."
+    },
+    {
+      "id": "patrulla_forestal",
+      "nombre": "Salir de patrulla con los guardas forestales",
+      "horas": 4,
+      "coste": 0,
+      "ciudadania": 2,
+      "prestigio": 2,
+      "cada": 5,
+      "ayuda": "Recorres los caminos del monte con los guardas, mirando por el fuego y los furtivos.",
+      "hecho": "Sales de patrulla con los guardas forestales por los caminos del monte."
+    },
+    {
+      "id": "replantar",
+      "nombre": "Replantar árboles en el monte",
+      "horas": 4,
+      "coste": 30,
+      "ciudadania": 2,
+      "prestigio": 3,
+      "cada": 7,
+      "ayuda": "Compras plantones y ayudas a replantar la ladera quemada o talada.",
+      "hecho": "Plantas una fila de árboles jóvenes en la ladera con la cuadrilla del pueblo."
+    },
+    {
+      "id": "invasoras",
+      "nombre": "Quitar plantas invasoras de la ribera",
+      "horas": 3,
+      "coste": 0,
+      "ciudadania": 1.5,
+      "prestigio": 2,
+      "cada": 5,
+      "ayuda": "Arrancas rebrotes y cañaverales invasores para dejar sitio a la vegetación de aquí.",
+      "hecho": "Arrancas plantas invasoras de la ribera y las dejas amontonadas para que se las lleven."
+    },
+    {
+      "id": "escuela_agraria",
+      "nombre": "Dar una clase práctica en la escuela agraria",
+      "horas": 2,
+      "coste": 0,
+      "ciudadania": 1.5,
+      "prestigio": 2,
+      "cada": 6,
+      "ayuda": "Enseñas poda, injerto o cuidado del ganado a los alumnos del pueblo.",
+      "hecho": "Das una clase práctica de poda y cuidado del campo en la escuela agraria."
+    },
+    {
+      "id": "cooperativa_voto",
+      "nombre": "Asistir a la asamblea de la cooperativa",
+      "horas": 2,
+      "coste": 0,
+      "ciudadania": 1,
+      "prestigio": 2,
+      "cada": 7,
+      "ayuda": "Votas las cuentas y los proyectos de riego y almacén de la cooperativa.",
+      "hecho": "Asistes a la asamblea de la cooperativa y votas las cuentas del año."
+    },
+    {
+      "id": "fiesta_cosecha",
+      "nombre": "Ayudar en la fiesta de la cosecha",
+      "horas": 4,
+      "coste": 0,
+      "ciudadania": 2,
+      "prestigio": 3,
+      "cada": 14,
+      "ayuda": "Montas mesas, tiendas y juegos para la fiesta del pueblo.",
+      "hecho": "Ayudas a montar la fiesta de la cosecha: el pueblo entero sale a celebrarlo."
+    },
+    {
+      "id": "biblioteca_movil",
+      "nombre": "Llevar libros en la biblioteca móvil",
+      "horas": 2,
+      "coste": 0,
+      "ciudadania": 1.5,
+      "prestigio": 1,
+      "cada": 7,
+      "ayuda": "Repartes novelas y manuales por las casas y las escuelas del valle.",
+      "hecho": "Repartes libros con la biblioteca móvil por las casas y las escuelas del valle."
+    }
+  ],
+  "ajuste_servicios_rurales": [
+    {
+      "id": "general",
+      "semana_max": 3,
+      "animo": 3,
+      "frases_hoy_ya": [
+        "Hoy ya has echado una mano. Vuelve mañana."
+      ],
+      "frases_semana": [
+        "Esta semana ya has hecho bastante por el pueblo: los vecinos te dicen que descanses, que ya habrá ocasión."
+      ]
+    }
+  ],
+  "emergencias_campo": [
+    {
+      "id": "fuego_monte",
+      "nombre": "un fuego en el monte",
+      "ayuda": "Con la cuadrilla del pueblo y los bomberos, abres cortafuegos con la azada y ayudas a sacar a la gente de las casas de la ladera.",
+      "exito": "Aguantáis la línea del cortafuegos hasta que llegan los bomberos con el camión. Las casas de la ladera se salvan y el pueblo entero lo comenta.",
+      "fallo": "El viento cambia de golpe y el humo os rodea. Sales a la carrera con la garganta abrasada y una quemadura en el brazo.",
+      "estaciones": [
+        "verano"
+      ],
+      "seco": true,
+      "practica": [
+        "bomberos_voluntarios",
+        "patrulla_forestal"
+      ],
+      "sonido": "fuego",
+      "horas": 4,
+      "exito_pct": 55,
+      "ciudadania": 3,
+      "prestigio": 3,
+      "herida": 15
+    },
+    {
+      "id": "crecida",
+      "nombre": "el río que se sale con la lluvia",
+      "ayuda": "El arroyo se ha desbordado: hay que sacar a los vecinos y al ganado de las casas y los corrales de la vega antes de que suba más.",
+      "exito": "Con el agua por las rodillas, ayudas a sacar a una familia y a sus animales de un corral de la vega. Nadie se queda atrás.",
+      "fallo": "La corriente te tira contra una tapia. Te sacan entre dos, magullad[o|a] y empapad[o|a] hasta los huesos.",
+      "lluvia": true,
+      "practica": [
+        "bomberos_voluntarios"
+      ],
+      "sonido": "lluvia",
+      "horas": 3,
+      "exito_pct": 60,
+      "ciudadania": 3,
+      "prestigio": 2,
+      "herida": 12
+    },
+    {
+      "id": "excursionista",
+      "nombre": "un excursionista perdido en la sierra",
+      "ayuda": "Peinas los senderos con los guardas forestales hasta que se haga de noche.",
+      "exito": "Lo encontráis sentado junto a un pino, con un tobillo torcido y mucho frío, y lo bajáis entre todos hasta el pueblo.",
+      "fallo": "Se os echa encima la niebla y hay que volver sin él; lo encuentran al día siguiente. Tú vuelves con un esguince y muy mal cuerpo.",
+      "practica": [
+        "patrulla_forestal"
+      ],
+      "horas": 4,
+      "exito_pct": 55,
+      "ciudadania": 2,
+      "prestigio": 2,
+      "herida": 8
+    },
+    {
+      "id": "fuego_vertedero",
+      "nombre": "un fuego en el vertedero comarcal",
+      "ayuda": "Ayudas a los bomberos con la manguera y a refrescar los alrededores para que no salte al monte.",
+      "exito": "Entre todos ahogáis el fuego del vertedero antes de que llegue a la maleza. Hueles a humo tres días.",
+      "fallo": "Respiras demasiado humo y acabas tosiendo en la ambulancia, con una buena contusión de una caída.",
+      "estaciones": [
+        "verano",
+        "otoño"
+      ],
+      "seco": true,
+      "practica": [
+        "bomberos_voluntarios"
+      ],
+      "sonido": "fuego",
+      "horas": 3,
+      "exito_pct": 65,
+      "ciudadania": 2,
+      "prestigio": 1,
+      "herida": 10
+    },
+    {
+      "id": "arbol_caido",
+      "nombre": "un árbol caído que corta el camino del pueblo",
+      "ayuda": "Tras el viento, un pino grande ha caído sobre el camino. Hay que trocearlo con la motosierra y apartarlo.",
+      "exito": "Troceáis el pino y lo apartáis a la cuneta: el camino del pueblo vuelve a estar abierto antes de la noche.",
+      "fallo": "Un trozo de tronco rueda al cortarlo y te pilla la pierna. Acabas cojeando y con un buen golpe.",
+      "estaciones": [
+        "otoño",
+        "invierno"
+      ],
+      "premio": 60,
+      "sonido": "arbol_cae",
+      "horas": 2,
+      "exito_pct": 75,
+      "ciudadania": 1.5,
+      "prestigio": 1,
+      "herida": 10
+    },
+    {
+      "id": "foco_granja",
+      "nombre": "un foco de enfermedad en una granja vecina",
+      "ayuda": "El veterinario pide manos para cercar la granja, desinfectar y vigilar que no salga ningún animal mientras dura la cuarentena.",
+      "exito": "El foco queda cercado y desinfectado sin llegar a las granjas de alrededor. El veterinario te da las gracias en la cooperativa.",
+      "fallo": "Una vaca asustada rompe la valla y te tira al barro. El cerco queda a medias y tú, con un golpe en las costillas.",
+      "practica": [
+        "veterinario"
+      ],
+      "horas": 3,
+      "exito_pct": 75,
+      "ciudadania": 1.5,
+      "prestigio": 2,
+      "herida": 6
+    }
+  ],
+  "ajuste_emergencias_campo": [
+    {
+      "id": "general",
+      "aviso_pct": 8,
+      "pocas_pct": 40,
+      "practica_pct": 3,
+      "practica_max": 15,
+      "animo_mal": 4,
+      "animo_bien": 4,
+      "frases_aviso": [
+        "La cooperativa del campo pide gente: {emergencia}. Si puedes echar una mano, pásate hoy o mañana."
+      ],
+      "frases_pasado": [
+        "Ya no hace falta: la emergencia del campo se ha resuelto sin ti."
+      ]
+    }
+  ],
+  "farmacia_clinica": [
+    {
+      "id": "general",
+      "caduca_dias": 56,
+      "max_cajas": 3,
+      "sueno_velocidad": 0.92,
+      "mezcla_salud": 5,
+      "mezcla_animo": 3,
+      "con_sueno": [
+        "resfriado",
+        "alergia"
+      ],
+      "no_mezclar": [
+        "resfriado+resaca"
+      ],
+      "frases_compra": [
+        "Compras {remedio} para el botiquín por {euros}. Caduca dentro de {dias} días."
+      ],
+      "frases_caducado": [
+        "Se te ha caducado {remedio} del botiquín: lo llevas al punto de recogida de la farmacia."
+      ],
+      "frases_no_hace_falta": [
+        "Ahora no tienes nada que se cure con {remedio}. Las medicinas se toman cuando hacen falta, no por si acaso."
+      ],
+      "frases_ya_hoy": [
+        "Hoy ya has tomado {remedio}. Tomar más no te va a curar antes."
+      ],
+      "frases_sueno": [
+        "Te da un poco de sueño: hoy vas algo más despacio. Mejor no ponerse al volante."
+      ],
+      "frases_mezcla": [
+        "Te sienta mal: {remedio} lleva lo mismo que lo que ya te has tomado hoy. No se deben juntar; mira siempre el prospecto."
       ]
     }
   ]

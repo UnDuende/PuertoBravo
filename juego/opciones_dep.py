@@ -290,7 +290,7 @@ FOTO = ("dificultad", "velocidad_juego", "tiempo_extra", "reflejos_solos", "punt
         "plantilla_oficina", "licitaciones", "charla_pasajeros", "puesto_mercado",
         "rescates_graves", "rescates_reconocen", "juicios_orales", "juicios_revision", "informante_prensa", "informante_calle", "periodismo", "furgon_blindado", "estilos_juego", "estilos_intensidad",
         "adicciones_pareja", "pareja_complice", "conocidos_mas", "padrinos", "pareja_altibajos", "pareja_infiel", "pareja_banda", "pareja_oficio",
-        "conservera", "bosque", "criptas", "ring_calle", "silvicultura", "litoral", "acuicultura_cuidados",
+        "conservera", "bosque", "maquinaria_campo", "criptas", "ring_calle", "silvicultura", "litoral", "acuicultura_cuidados",
         "atropello_escena", "policia_ordenes", "policia_conductor_marcha", "policia_companero_ayuda", "policia_arma_servicio", "policia_pruebas", "policia_patrulla_operacion",      # 1.8.8: la escena del atropello (PR 226) y de agente (foro)
         "caza_calidad", "encargos_caza", "rastreo_caza", "caza_mayor", "caza_embestidas", "caza_trofeos", "caza_guisos", "caza_furtiva",
         "naturaleza", "naturaleza_sonidos", "naturaleza_avistamientos", "casas_encargo", "sucesos_entorno", "sucesos_campo", "sucesos_mar",
@@ -316,7 +316,7 @@ FOTO = ("dificultad", "velocidad_juego", "tiempo_extra", "reflejos_solos", "punt
         "pareja_se_entera", "cafeina", "venta_casas", "inquilinos_trato", "tope_ingresos", "embarazo_imprevisto", "celos_pareja", "planes_amigos",
         "permitir_trucos", "trucos_amigos", "aliados_policia", "busqueda_laboratorio", "atracos_noche", "desarmar", "familia_ritmo", "familia_tiempo", "familia_cuidados",
         "epoca_presente", "ventanillas", "taxi_llaves", "grua_llaves", "aficiones_material", "instituto", "permiso_salir",
-        "ganaderia", "retirada_veterinaria", "ganado_aprovechar", "apicultura", "riesgos_campo", "campo_vida", "casa_rural", "campo_conflictos", "campo_crimen")
+        "ganaderia", "retirada_veterinaria", "ganado_aprovechar", "apicultura", "riesgos_campo", "campo_vida", "casa_rural", "campo_conflictos", "campo_crimen", "servicios_rurales", "emergencias_campo", "farmacia_clinica")
 
 
 def foto(cfg):

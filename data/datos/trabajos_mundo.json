@@ -1336,6 +1336,183 @@
       "polinizacion": 60
     },
     {
+      "id": "manzanilla",
+      "nombre": "manzanilla",
+      "siembra": [
+        "primavera",
+        "otoño"
+      ],
+      "crece": [
+        "primavera",
+        "verano",
+        "otoño"
+      ],
+      "dias": 6,
+      "kg": 5,
+      "precio_kg": 3.5,
+      "semilla": 5,
+      "grupo": "medicinal"
+    },
+    {
+      "id": "menta",
+      "nombre": "menta",
+      "siembra": [
+        "primavera"
+      ],
+      "crece": [
+        "primavera",
+        "verano",
+        "otoño"
+      ],
+      "dias": 5,
+      "kg": 6,
+      "precio_kg": 2.5,
+      "semilla": 4,
+      "grupo": "medicinal"
+    },
+    {
+      "id": "tomillo",
+      "nombre": "tomillo",
+      "siembra": [
+        "primavera",
+        "otoño"
+      ],
+      "crece": [
+        "primavera",
+        "verano",
+        "otoño"
+      ],
+      "dias": 7,
+      "kg": 5,
+      "precio_kg": 3.0,
+      "semilla": 5,
+      "grupo": "medicinal"
+    },
+    {
+      "id": "salvia",
+      "nombre": "salvia",
+      "siembra": [
+        "primavera"
+      ],
+      "crece": [
+        "primavera",
+        "verano",
+        "otoño"
+      ],
+      "dias": 7,
+      "kg": 5,
+      "precio_kg": 3.0,
+      "semilla": 5,
+      "grupo": "medicinal"
+    },
+    {
+      "id": "romero",
+      "nombre": "romero",
+      "siembra": [
+        "primavera",
+        "otoño"
+      ],
+      "crece": [
+        "primavera",
+        "verano",
+        "otoño",
+        "invierno"
+      ],
+      "dias": 9,
+      "kg": 6,
+      "precio_kg": 2.5,
+      "semilla": 6,
+      "grupo": "medicinal"
+    },
+    {
+      "id": "lavanda",
+      "nombre": "lavanda",
+      "siembra": [
+        "primavera"
+      ],
+      "crece": [
+        "primavera",
+        "verano"
+      ],
+      "dias": 8,
+      "kg": 5,
+      "precio_kg": 4.0,
+      "semilla": 7,
+      "grupo": "medicinal"
+    },
+    {
+      "id": "calendula",
+      "nombre": "caléndula",
+      "siembra": [
+        "primavera",
+        "otoño"
+      ],
+      "crece": [
+        "primavera",
+        "verano",
+        "otoño"
+      ],
+      "dias": 6,
+      "kg": 5,
+      "precio_kg": 3.5,
+      "semilla": 5,
+      "grupo": "medicinal"
+    },
+    {
+      "id": "valeriana",
+      "nombre": "valeriana",
+      "siembra": [
+        "primavera",
+        "otoño"
+      ],
+      "crece": [
+        "primavera",
+        "verano",
+        "otoño"
+      ],
+      "dias": 9,
+      "kg": 5,
+      "precio_kg": 4.0,
+      "semilla": 7,
+      "grupo": "medicinal"
+    },
+    {
+      "id": "hinojo",
+      "nombre": "hinojo",
+      "siembra": [
+        "primavera",
+        "otoño"
+      ],
+      "crece": [
+        "primavera",
+        "verano",
+        "otoño"
+      ],
+      "dias": 7,
+      "kg": 6,
+      "precio_kg": 2.5,
+      "semilla": 5,
+      "grupo": "medicinal"
+    },
+    {
+      "id": "ortiga",
+      "nombre": "ortiga",
+      "siembra": [
+        "primavera",
+        "otoño"
+      ],
+      "crece": [
+        "primavera",
+        "verano",
+        "otoño"
+      ],
+      "dias": 5,
+      "kg": 7,
+      "precio_kg": 1.5,
+      "semilla": 3,
+      "grupo": "medicinal"
+    },
+    {
       "id": "berenjenas",
       "nombre": "berenjenas",
       "siembra": [
@@ -2121,6 +2298,180 @@
       "precio_mayor": 2,
       "nivel": 1,
       "comprar": 0.5
+    },
+    {
+      "id": "infusion_manzanilla",
+      "nombre": "Infusión de manzanilla",
+      "crudo": "manzanilla",
+      "crudo_nombre": "manzanilla",
+      "kg": 4,
+      "sale": 16,
+      "una": "una caja de manzanilla para infusión",
+      "unidades": "cajas de manzanilla para infusión",
+      "coste": 6,
+      "horas": 2,
+      "dias": 3,
+      "precio": 3,
+      "precio_mayor": 1.5,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "infusion_menta",
+      "nombre": "Infusión de menta",
+      "crudo": "menta",
+      "crudo_nombre": "menta",
+      "kg": 4,
+      "sale": 16,
+      "una": "una caja de menta para infusión",
+      "unidades": "cajas de menta para infusión",
+      "coste": 6,
+      "horas": 2,
+      "dias": 3,
+      "precio": 3,
+      "precio_mayor": 1.5,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "infusion_valeriana",
+      "nombre": "Infusión de valeriana",
+      "crudo": "valeriana",
+      "crudo_nombre": "valeriana",
+      "kg": 4,
+      "sale": 12,
+      "una": "una caja de valeriana para infusión",
+      "unidades": "cajas de valeriana para infusión",
+      "coste": 6,
+      "horas": 2,
+      "dias": 4,
+      "precio": 4,
+      "precio_mayor": 2,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "salvia_seca",
+      "nombre": "Salvia seca para infusión",
+      "crudo": "salvia",
+      "crudo_nombre": "salvia",
+      "kg": 4,
+      "sale": 14,
+      "una": "un tarro de salvia seca",
+      "unidades": "tarros de salvia seca",
+      "coste": 6,
+      "horas": 2,
+      "dias": 3,
+      "precio": 3,
+      "precio_mayor": 1.5,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "jarabe_tomillo",
+      "sonido": "cocina_hervir",
+      "nombre": "Jarabe de tomillo y miel",
+      "crudo": "tomillo",
+      "crudo_nombre": "tomillo",
+      "kg": 3,
+      "sale": 6,
+      "una": "un frasco de jarabe de tomillo y miel",
+      "unidades": "frascos de jarabe de tomillo y miel",
+      "coste": 9,
+      "horas": 2,
+      "dias": 0,
+      "precio": 7,
+      "precio_mayor": 4,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "saquitos_lavanda",
+      "nombre": "Saquitos de lavanda",
+      "crudo": "lavanda",
+      "crudo_nombre": "lavanda",
+      "kg": 3,
+      "sale": 20,
+      "una": "un saquito de lavanda para el armario",
+      "unidades": "saquitos de lavanda para el armario",
+      "coste": 6,
+      "horas": 2,
+      "dias": 3,
+      "precio": 2.5,
+      "precio_mayor": 1.2,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "pomada_calendula",
+      "sonido": "cocina_hervir",
+      "nombre": "Pomada de caléndula",
+      "crudo": "calendula",
+      "crudo_nombre": "caléndula",
+      "kg": 3,
+      "sale": 8,
+      "una": "un bote de pomada de caléndula",
+      "unidades": "botes de pomada de caléndula",
+      "coste": 12,
+      "horas": 3,
+      "dias": 4,
+      "precio": 7,
+      "precio_mayor": 4,
+      "nivel": 2,
+      "comprar": 0
+    },
+    {
+      "id": "alcohol_romero",
+      "nombre": "Alcohol de romero para friegas",
+      "crudo": "romero",
+      "crudo_nombre": "romero",
+      "kg": 3,
+      "sale": 6,
+      "una": "un frasco de alcohol de romero",
+      "unidades": "frascos de alcohol de romero",
+      "coste": 10,
+      "horas": 2,
+      "dias": 7,
+      "precio": 8,
+      "precio_mayor": 4.5,
+      "nivel": 2,
+      "comprar": 0
+    },
+    {
+      "id": "purin_ortiga",
+      "nombre": "Purín de ortiga para el huerto",
+      "crudo": "ortiga",
+      "crudo_nombre": "ortiga",
+      "kg": 5,
+      "sale": 5,
+      "una": "una garrafa de purín de ortiga",
+      "unidades": "garrafas de purín de ortiga",
+      "coste": 3,
+      "horas": 1,
+      "dias": 7,
+      "precio": 6,
+      "precio_mayor": 3,
+      "nivel": 1,
+      "comprar": 0
+    },
+    {
+      "id": "remedio_ganado",
+      "sonido": "cocina_hervir",
+      "nombre": "Remedio de hierbas para el ganado",
+      "crudo": "medicinal",
+      "crudo_nombre": "plantas medicinales",
+      "kg": 4,
+      "sale": 3,
+      "una": "una dosis de remedio de hierbas para el ganado",
+      "unidades": "dosis de remedio de hierbas para el ganado",
+      "coste": 3,
+      "horas": 2,
+      "dias": 0,
+      "precio": 6,
+      "precio_mayor": 3,
+      "nivel": 1,
+      "comprar": 0,
+      "remedio_ganado": true
     },
     {
       "id": "pan",

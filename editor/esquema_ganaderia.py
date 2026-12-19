@@ -34,6 +34,8 @@ _NUM_GANADERIA = {
     "enfermo_prod": (tr("Lo que da mientras está enfermo"), tr("De 0 a 1: con 0,5 da la mitad."), 0, 1),
     "vet_precio": (tr("Lo que cobra el veterinario"), _EUROS, 0, 100000),
     "vet_salud": (tr("Salud que recupera el ganado con el veterinario"), "", 0, 100),
+    "remedio_cura_pct": (tr("Probabilidad de que el remedio de hierbas cure"), _PCT, 0, 100),
+    "remedio_salud": (tr("Salud que recupera el ganado con el remedio de hierbas"), "", 0, 100),
     "vacuna_precio": (tr("Lo que cuesta vacunar a un animal"), _EUROS, 0, 100000),
     "vacuna_meses": (tr("Meses que protege la vacuna"), tr("Meses de la vida real: se pasan al año del juego."), 0, 60),
     "cuarentena_prod": (tr("Lo que da el ganado en cuarentena"), tr("De 0 a 1: con 0,9 da un 10 por ciento menos."), 0, 1),
@@ -64,8 +66,10 @@ _NUM_GANADERIA = {
     "seguro_pct": (tr("Cuota semanal del seguro agrario"), tr("Por ciento de lo que vale el ganado."), 0, 100),
     "seguro_cubre": (tr("Lo que paga el seguro agrario de una pérdida"), tr("Por ciento de lo que valían los animales."), 0, 100),
     "ayuda_ugm": (tr("Ayuda de la temporada por unidad de ganado"), _EUROS, 0, 100000),
-    "retirada_leche_dias": (tr("Días sin vender la leche tras medicar"), tr("Días de la vida real: se pasan al año del juego. Cero, sin retirada."), 0, 365),
-    "retirada_carne_dias": (tr("Días sin sacrificar tras medicar"), tr("Días de la vida real: se pasan al año del juego. Cero, sin retirada."), 0, 365),
+    "retirada_leche_dias": (tr("Días sin vender la leche tras el veterinario"), tr("Días de la vida real: se pasan al año del juego. Cero, sin retirada."), 0, 365),
+    "retirada_carne_dias": (tr("Días sin sacrificar tras el veterinario"), tr("Días de la vida real: se pasan al año del juego. Cero, sin retirada."), 0, 365),
+    "retirada_remedio_leche_dias": (tr("Días sin vender la leche tras el remedio de hierbas"), tr("Días de la vida real: se pasan al año del juego. Cero, sin retirada."), 0, 365),
+    "retirada_remedio_carne_dias": (tr("Días sin sacrificar tras el remedio de hierbas"), tr("Días de la vida real: se pasan al año del juego. Cero, sin retirada."), 0, 365),
     "sebo_precio": (tr("Lo que paga el tratante por un kilo de sebo"), _EUROS, 0, 1000),
     "plumas_precio": (tr("Lo que paga el tratante por un kilo de plumas"), _EUROS, 0, 1000),
 }
@@ -229,6 +233,8 @@ _NUM_CRIMEN = {
     "herida_max": (tr("Salud que pierdes si sale mal, como mucho"), "", 0, 100),
     "sabotaje_cada": (tr("Días entre encargos de sabotaje"), _DIAS, 1, 60),
     "sabotaje_denuncia_pct": (tr("Probabilidad de que alguien te vea en un sabotaje"), _PCT, 0, 100),
+    "golpe_cada": (tr("Días de calma entre un golpe del campo y otro"), _DIAS, 0, 60),
+    "golpe_ciudadania": (tr("Prestigio entre los vecinos que pierdes si te pillan en un golpe"), "", 0, 100),
     "fraude_cada": (tr("Días entre partes al seguro agrario"), _DIAS, 1, 365),
     "fraude_cabezas": (tr("Animales que dices muertos en un parte falso"), "", 1, 100),
     "fraude_pillado_pct": (tr("Probabilidad de que el perito te pille"), tr("Por ciento, que cambia con el grado de la opción Fraude al seguro."), 0, 100),
@@ -258,7 +264,7 @@ _NUM_CRIMEN = {
 }
 _FRASES_HUECOS = {
     "frases_compra_animal": "{animales}, {euros}", "frases_venta_animal": "{animal}, {euros}", "frases_compra_pienso": "{kilos}, {euros}",
-    "frases_enfermo": "{animales}", "frases_curado": "{euros}", "frases_sacrificio": "{animal}, {carne}", "frases_venta_productos": "{lista}, {euros}",
+    "frases_enfermo": "{animales}", "frases_curado": "{euros}", "frases_remedio_bien": "{animales}", "frases_remedio_mal": "{animales}", "frases_sacrificio": "{animal}, {carne}", "frases_venta_productos": "{lista}, {euros}",
     "frases_venta_carne": "{kilos}, {euros}", "frases_venta_estiercol": "{kilos}, {euros}", "frases_venta_despojos": "{kilos}, {euros}",
     "frases_muerte": "{animales}", "frases_sin_sitio": "{animales}, {euros}", "frases_brote": "{enfermedad}, {animales}",
     "frases_muerte_brote": "{animales}, {enfermedad}", "frases_vacuna": "{euros}, {dias}", "frases_pasto": "{horas}, {pct}",
@@ -273,7 +279,7 @@ _FRASES_HUECOS = {
     "frases_robar_bien": "{con}, {animales}, {euros}", "frases_proteccion": "{con}, {n}, {euros}", "frases_fraude_bien": "{animales}, {euros}",
     "frases_ayuda_inflada": "{ugm}, {real}, {euros}", "frases_inspeccion_ayuda": "{euros}", "frases_engorde": "{animales}, {dias}",
     "frases_decomiso": "{animal}, {euros}", "frases_lavado": "{euros}, {comision}", "frases_lavado_mal": "{euros}", "frases_multa_pagada": "{euros}",
-    "frases_soborno_bien": "{euros}", "frases_inspeccion_vence": "{euros}",
+    "frases_soborno_bien": "{euros}", "frases_inspeccion_vence": "{euros}", "frases_golpe_multa": "{delito}, {euros}",
     "frases_retirada_leche": "{animales}, {dias}", "frases_retirada_carne": "{animales}, {dias}", "frases_retirada": "{leche}, {carne}",
     "frases_subproductos": "{lista}",
     "frases_despiece": "{horas}, {kilos}, {sebo}", "frases_despiece_sin_sebo": "{horas}, {kilos}", "frases_compost": "{kilos}, {dias}, {compost}",
@@ -385,6 +391,22 @@ ESQUEMAS = {
         c("delito", tr("Delito"), ayuda=tr("Cómo se llama en tus antecedentes y en la denuncia: daños en una finca, incendio provocado...")),
         c("sonido", tr("Cómo suena"), "ref", ref="sonido"),
     ]},
+    "golpe_campo": {"titulo": tr("Golpe del campo por tu cuenta"), "resumen": lambda d: tr("{n} ({i})").format(n=d.get("nombre", "?"), i=d.get("id", "?")), "campos": [
+        c("id", tr("Identificador"), req=True, ayuda=tr("Una palabra en minúscula: robo_gasoil, tala_ilegal...")),
+        c("nombre", tr("Nombre"), req=True, ayuda=tr("Lo que se elige en Los golpes del campo, en la cooperativa.")),
+        c("ayuda", tr("Ayuda"), ayuda=tr("Lo que se dice con F1 en el menú.")),
+        c("hecho", tr("Frase si sale bien"), req=True, ayuda=tr("Frase entera. Hueco: {euros}. [o|a] cambia con tu protagonista.")),
+        c("pillado", tr("Frase si te pillan"), req=True, ayuda=tr("Frase entera; detrás se dice la multa.")),
+        c("botin_min", tr("Lo que sacas como poco"), "entero", tr("En euros, en negro."), minimo=0, maximo=1000000, defecto=100),
+        c("botin_max", tr("Lo que sacas como mucho"), "entero", tr("En euros, en negro."), minimo=0, maximo=1000000, defecto=200),
+        c("riesgo", tr("Probabilidad de que te pillen"), "decimal", tr("Por ciento; la mitad en suave y más en realista."), minimo=0, maximo=100, defecto=20),
+        c("multa", tr("Multa si te pillan"), "entero", tr("En euros, del banco. Mejor que sea varias veces lo que se saca: si no, sale a cuenta."), minimo=0, maximo=1000000, defecto=500),
+        c("busqueda", tr("Búsqueda si te pillan"), "entero", tr("Puntos de búsqueda de la denuncia."), minimo=0, maximo=10, defecto=2),
+        c("delito", tr("Delito"), ayuda=tr("Cómo se llama en tus antecedentes y en la denuncia: robo de gasóleo, tala ilegal...")),
+        c("horas", tr("Horas que lleva"), "decimal", _HORAS, minimo=0, maximo=24, defecto=3),
+        c("cada", tr("Días hasta poder repetirlo"), "entero", _DIAS, minimo=1, maximo=365, defecto=7),
+        c("sonido", tr("Cómo suena"), "ref", ref="sonido"),
+    ]},
 }
 SECCIONES = [("ganaderia", tr("Ganadería: números y frases"), "ajuste_ganaderia"),
              ("especies_ganaderia", tr("Ganadería: especies"), "especie_ganaderia"),
@@ -395,7 +417,8 @@ SECCIONES = [("ganaderia", tr("Ganadería: números y frases"), "ajuste_ganaderi
              ("campo_vida", tr("Vida rural y casas rurales: números y frases"), "ajuste_campo_vida"),
              ("campo_conflictos", tr("Cuatreros, jabalíes y robo de ganado: números y frases"), "ajuste_campo_conflictos"),
              ("campo_crimen", tr("Delitos del campo: números y frases"), "ajuste_campo_crimen"),
-             ("sabotajes_campo", tr("Delitos del campo: encargos de sabotaje"), "sabotaje_campo")]
+             ("sabotajes_campo", tr("Delitos del campo: encargos de sabotaje"), "sabotaje_campo"),
+             ("delitos_campo", tr("Delitos del campo: los golpes por tu cuenta"), "golpe_campo")]
 
 
 CAMPO_POLINIZACION = c("polinizacion", tr("Cuánto le importan las abejas"), "entero",

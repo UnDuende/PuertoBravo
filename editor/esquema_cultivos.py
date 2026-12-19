@@ -344,7 +344,7 @@ ESQUEMAS = {
         c("kg", tr("Kilos de un bancal perfecto"), "entero", minimo=1, maximo=100000, defecto=10, req=True),
         c("precio_kg", tr("Euros por kilo en la cooperativa"), "decimal", minimo=0, maximo=10000, defecto=1),
         c("semilla", tr("Precio de la semilla o el plantel de un bancal"), "entero", minimo=0, maximo=100000, defecto=5),
-        c("grupo", tr("Grupo para el obrador"), ayuda=tr("Un identificador: fruta, para que valga para la mermelada. Sin valor, ninguno.")),
+        c("grupo", tr("Grupo para el obrador"), ayuda=tr("Un identificador: fruta, para que valga para la mermelada; medicinal, para las plantas medicinales. Sin valor, ninguno.")),
         c("perecedero", tr("Se estropea guardado"), "si_no", tr("Con sí, lo guardado en la granja se echa a perder un poco cada día si no hay cámara frigorífica.")),
         c("helada", tr("Salud que le quita una helada"), "entero", tr("De 0, si aguanta el frío, a 100, si la helada la mata."), minimo=0, maximo=100, defecto=0)]},
     "frutal": {"titulo": tr("Frutal, olivo o viña de la granja"), "resumen": lambda d: tr('{get}: {get2}').format(get=d.get("arboles", "?"), get2=d.get("nombre", "?")), "campos": [
@@ -378,7 +378,9 @@ ESQUEMAS = {
         c("nivel", tr("Nivel del obrador que pide"), "entero", minimo=1, maximo=10, defecto=1),
         c("sonido", tr("Cómo suena al elaborarlo"), "ref", tr("Sin valor, una olla que hierve. La prensa y el molino: obrador_prensa."), ref="sonido"),
         c("comprar", tr("Euros por kilo si se compra lo que gasta"), "decimal", tr("En la cooperativa, si no lo tienes de lo tuyo. Cero: no se compra, sale de tu cosecha."),
-          minimo=0, maximo=10000, defecto=0)]},
+          minimo=0, maximo=10000, defecto=0),
+        c("remedio_ganado", tr("Es un remedio para el ganado"), "si_no",
+          tr("Con sí, cada unidad es una dosis para tratar a tu ganado enfermo sin el veterinario (Tu ganado), y no se vende con lo demás."))]},
 }
 SECCIONES = [("agronomia", tr("El silo de grano: números y frases"), "ajuste_agronomia"),
              ("sanidad_cultivos", tr("El suelo y las plagas de la parcela: números y frases"), "ajuste_sanidad_cultivos"),

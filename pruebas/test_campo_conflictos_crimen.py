@@ -221,3 +221,29 @@ def test_las_opciones_apagan_lo_malo_del_campo(robot):
     p.cfg["campo_crimen"] = "no"
     p.sis.ganaderia.comprar_animal("vaca", 2)
     assert p.sis.campo_conflictos.opciones_granja(None) == [] and p.sis.campo_crimen.opciones_granja(None) == []
+
+
+def test_los_golpes_del_campo_por_tu_cuenta_en_la_cooperativa_sin_granja(robot):
+    p = partida(robot, dinero=1000)
+    p.j.banco = 5000
+    ck = p.sis.campo_crimen
+    l = _ir(robot, p, "vs_cooperativa")
+    menus_juego.lugar(p, l)
+    elegir(robot, "Los golpes del campo")
+    assert robot.app.pila[-1].titulo == "Los golpes del campo"
+    g = next(x for x in CK.GOLPES if x["id"] == "robo_gasoil")
+    negro = p.negro()
+    t = ck.golpe(g, Azar(0.99))
+    assert p.negro() - negro >= g["botin_min"] and "gasóleo" in t
+    assert "unos días" in ck.golpe(next(x for x in CK.GOLPES if x["id"] == "robo_cobre"), Azar(0.99))      # la calma entre golpes
+    p.dia += int(CK.AJ("golpe_cada"))
+    assert "hace poco" in ck.golpe_motivo(g)
+    cobre = next(x for x in CK.GOLPES if x["id"] == "robo_cobre")
+    antecedentes, ciud = len(p.j.antecedentes), p.j.ciudadania
+    t = ck.golpe(cobre, Azar(0.0))                    # te pillan: multa del banco, denuncia y antecedente
+    assert p.j.banco == 5000 - cobre["multa"] and len(p.j.antecedentes) == antecedentes + 1 and p.j.ciudadania < ciud
+    assert CK.euros(cobre["multa"]) in t
+    for x in CK.GOLPES:
+        assert x["multa"] >= 2 * (x["botin_min"] + x["botin_max"]) / 2, "si te pillan, tiene que salir caro"
+    p.cfg["campo_crimen"] = "no"
+    assert ck.opciones_lugar(l) == []

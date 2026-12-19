@@ -266,7 +266,10 @@ def extras(p, l):
             + p.sis.peinado.opciones_lugar(l) + p.sis.ropa_usada.opciones_lugar(l)      # peinarte en el hotel y el gimnasio; donar o arreglar ropa (peinado.py, ropa_usada.py)
             + p.sis.clientela.opciones_lugar(l)                  # la avería del local que dejaste para otro día (clientela.py)
             + p.sis.campo_conflictos.opciones_lugar(l)           # denunciar el robo de tu ganado en el cuartel (campo_conflictos.py)
-            + p.sis.despensa_campo.opciones_lugar(l))            # vender lo de tu granja a bares, mesones y restaurantes (despensa_campo.py)
+            + p.sis.despensa_campo.opciones_lugar(l)            # vender lo de tu granja a bares, mesones y restaurantes (despensa_campo.py)
+            + p.sis.servicios_rurales.opciones_lugar(l)      # el voluntariado del pueblo, en la cooperativa (servicios_rurales.py)
+            + p.sis.campo_crimen.opciones_lugar(l)      # los golpes del campo por tu cuenta, en la cooperativa (campo_crimen.py)
+            + p.sis.emergencias_campo.opciones_lugar(l))      # acudir a la emergencia del campo, en la cooperativa (emergencias_campo.py)
 
 
 def con_lugar(p, l, ops):

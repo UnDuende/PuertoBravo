@@ -189,6 +189,22 @@ class Agroindustria(Subsistema):
         self._stat("lotes")
         p.decir(texto, True)
 
+    def remedios_ganado(self):
+        """Dosis que tienes de lo que cura al ganado (las recetas con «remedio_ganado»): el remedio de hierbas (ganaderia.remedio)."""
+        if not self.si():
+            return 0
+        return sum(int((self.st.producto or {}).get(r["id"], 0) or 0) for r in RECETAS if r.get("remedio_ganado"))
+
+    def gastar_remedio_ganado(self, n):
+        n = int(n)
+        for r in RECETAS:
+            hay = int((self.st.producto or {}).get(r["id"], 0) or 0)
+            if r.get("remedio_ganado") and n > 0 and hay > 0:
+                quita = min(n, hay)
+                self.st.producto[r["id"]] = hay - quita
+                n -= quita
+        self.st.producto = {k: v for k, v in (self.st.producto or {}).items() if int(v or 0) > 0}
+
     def _sumar(self, rid, n):
         if not isinstance(self.st.producto, dict):
             self.st.producto = {}
@@ -245,7 +261,7 @@ class Agroindustria(Subsistema):
         total, vendido, lista = 0, 0, []
         for r in RECETAS:
             n = min(int((st.producto or {}).get(r["id"], 0) or 0), cupo - vendido)
-            if n <= 0:
+            if n <= 0 or r.get("remedio_ganado"):          # el remedio para el ganado se guarda para el tuyo
                 continue
             precio = cultivo.num(r, "precio" if en_puesto else "precio_mayor", 1.0) * self._factor_dia(r["id"])
             total += n * precio
@@ -289,8 +305,9 @@ class Agroindustria(Subsistema):
         if not self.si():
             return []
         out = [Opcion_(lambda: tr("El obrador. ") + self.estado_txt(), self.menu,
-                       ayuda=tr("Harina, aceite, vino, mermelada, conservas, lácteos, embutidos, cuero, lana, jabón, velas y miel, con lo que cosechas en la parcela, el huerto y los "
-                                "frutales, lo que sale de tu ganado y lo de tus colmenas."))]
+                       ayuda=tr("Harina, aceite, vino, mermelada, conservas, lácteos, embutidos, cuero, lana, jabón, velas y miel, y lo de las plantas medicinales "
+                                "del huerto (infusiones, jarabes, pomadas y el remedio de hierbas para el ganado), con lo que cosechas en la parcela, el huerto y "
+                                "los frutales, lo que sale de tu ganado y lo de tus colmenas."))]
         if self.producto_txt():
             out.append(Opcion_(tr("Vender lo elaborado a la cooperativa, al por mayor"), lambda: self.vender(False),
                                ayuda=lambda: tr("Tienes {lista}. Al por mayor se paga menos que en tu puesto del mercado, pero se lo quedan todo.").format(lista=self.producto_txt())))

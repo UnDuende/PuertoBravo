@@ -322,6 +322,9 @@ POR_DEFECTO = {
     "apicultura": "normal",        # las colmenas de la granja: normal | tranquila | no (apicultura.py)
     "riesgos_campo": "normal",     # los riesgos de trabajar en el campo: normal | pocos | no (riesgos_campo.py)
     "campo_vida": True,     # la vida rural: concurso, verbena, rescates, catástrofes y prestigio en la cooperativa (campo_vida.py)
+    "servicios_rurales": True,  # el voluntariado del pueblo, en la cooperativa del campo (servicios_rurales.py)
+    "emergencias_campo": "normal",      # las emergencias del campo: normal | pocas | no (emergencias_campo.py)
+    "farmacia_clinica": True,      # el botiquín de casa: caducidad, una dosis al día, el sueño y las mezclas (farmacia_clinica.py)
     "casa_rural": "normal",      # las casas rurales: normal | tranquila | no (campo_vida.py)
     "campo_conflictos": "normal",      # cuatreros, jabalíes y robar ganado: normal | pocos | no (campo_conflictos.py)
     "campo_crimen": "normal",      # los delitos del campo: normal | suave | realista | no (campo_crimen.py)
@@ -348,6 +351,7 @@ POR_DEFECTO = {
     "litoral": "normal",           # el marisco con permiso, las algas, la salina: normal (con golpes de mar) | sin_riesgos | no (litoral.py)
     "bosque": "normal",            # la parcela forestal de la cooperativa: normal (con incendios en verano) | sin_incendios | no (bosque.py)
     "silvicultura": "normal",      # lo que dan los árboles sin talarlos y lo que se elabora: normal (con plagas) | sin_plagas | no (silvicultura.py)
+    "maquinaria_campo": "normal",  # la maquinaria agrícola de la granja: normal | tranquila | no (maquinaria_campo.py)
     "criptas": "normal",           # bajar a las criptas del cementerio: normal | suave (la mitad de derrumbes y de que te pillen) | no (criptas.py)
     "ring_calle": "normal",        # el ring clandestino de noche y denunciarlo: normal | suave (la mitad de redadas y represalias) | no (ring_calle.py)
     "negocios_vivos": True,        # reseñas, limpieza, inspecciones, críticos, plantilla, rivales, traspaso y premios (negocios_vivos.py, issue 144)
@@ -983,6 +987,8 @@ OPCIONES = {
     "bosque": ["normal", "sin_incendios", "no"],
     "silvicultura": ["normal", "sin_plagas", "no"],
     "litoral": ["normal", "sin_riesgos", "no"],
+    "maquinaria_campo": ["normal", "tranquila", "no"],
+    "emergencias_campo": ["normal", "pocas", "no"],
     "criptas": ["normal", "suave", "no"],
     "ring_calle": ["normal", "suave", "no"],
     "proteccion_consecuencias": ["normales", "suaves", "duras", "ninguna"],

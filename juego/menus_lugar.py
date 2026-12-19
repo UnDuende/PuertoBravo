@@ -908,7 +908,7 @@ def _salud_intima(p):
 
 
 def _farmacia(p, l):
-    _menu_lugar(p, l, [_comprar_objeto(p, "botiquin")] + p.sis.salud.opciones_farmacia() + armas_en_venta(p, l) + _salud_intima(p))      # y el espray y lo de cada enfermedad (salud.py)
+    _menu_lugar(p, l, [_comprar_objeto(p, "botiquin")] + p.sis.salud.opciones_farmacia() + p.sis.farmacia_clinica.opciones_farmacia() + armas_en_venta(p, l) + _salud_intima(p))      # y el espray, lo de cada enfermedad y el botiquín (salud.py, farmacia_clinica.py)
 
 
 def _agua(p):

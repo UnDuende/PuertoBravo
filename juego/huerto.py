@@ -3,7 +3,9 @@
 No es la parcela de la cooperativa (trabajos_mundo.py), que es una tierra alquilada de cultivo extensivo (trigo, girasol,
 melones...): el huerto es tuyo, va con la granja (mundo_vida.py) y es de lo pequeño.
 
-- Los bancales: hortalizas de ciclo corto (lechugas, rábanos, espinacas, judías verdes...), cada bancal con la suya.
+- Los bancales: hortalizas de ciclo corto (lechugas, rábanos, espinacas, judías verdes...) y plantas medicinales
+  (manzanilla, tomillo, caléndula...), cada bancal con la suya. Las medicinales van al obrador (agroindustria.py), que hace
+  infusiones, jarabes, pomadas y el remedio de hierbas para el ganado (ganaderia.remedio).
   Crecen con las mismas reglas que la parcela (cultivo.py): se riegan y se escardan (aquí, todo el huerto a la vez), la
   lluvia riega, el verano seca, fuera de su estación sufren y, listas, hay unos días para cogerlas. La granja trae unos
   bancales y se pueden hacer más.
@@ -61,7 +63,9 @@ AJ = Ajustes("huerto", {
 # entran solas), y los datos salen traducidos al cargarlos, como los cultivos de la parcela (trabajos_mundo.CULTIVOS_SERIE).
 NOMBRES_SERIE = (tr("lechugas"), tr("rábanos"), tr("espinacas"), tr("acelgas"), tr("zanahorias"), tr("calabacines"), tr("pimientos"), tr("fresas"),
                  tr("olivos"), tr("cepas"), tr("manzanos"), tr("cerezos"), tr("melocotoneros"), tr("higueras"), tr("almendros"),
-                 tr("aceituna"), tr("uva"), tr("manzanas"), tr("cerezas"), tr("melocotones"), tr("higos"), tr("almendras"))
+                 tr("aceituna"), tr("uva"), tr("manzanas"), tr("cerezas"), tr("melocotones"), tr("higos"), tr("almendras"),
+                 tr("manzanilla"), tr("menta"), tr("tomillo"), tr("salvia"), tr("romero"), tr("lavanda"), tr("caléndula"), tr("valeriana"), tr("hinojo"),
+                 tr("ortiga"))
 HORTALIZAS = []     # las de los datos: lo que se siembra en los bancales
 FRUTALES = []       # los de los datos: frutales, olivos y viñas
 
@@ -460,7 +464,8 @@ class Huerto(Subsistema):
         out = []
         if self.si():
             out.append(Opcion_(lambda: tr("El huerto: {n} bancales").format(n=len(self.bancales())), self.menu_huerto,
-                               ayuda=tr("Hortalizas de ciclo corto en bancales, con invernadero para sembrar fuera de temporada, riego por goteo y un jornalero si quieres.")))
+                               ayuda=tr("Hortalizas de ciclo corto y plantas medicinales en bancales, con invernadero para sembrar fuera de temporada, riego por goteo y un "
+                                        "jornalero si quieres. Las plantas medicinales se llevan al obrador.")))
         if self.si_frutales():
             out.append(Opcion_(lambda: tr("Los frutales: {n} árboles").format(n=self.total_arboles()), self.menu_frutales,
                                ayuda=tr("Olivos, viñas y frutales: se plantan por filas y dan una cosecha al año en su estación. Se podan en invierno.")))

@@ -244,9 +244,9 @@ SECCIONES_EVOLUCION = ("joyas_puestas", "arsenal_banda", "taller_modelos", "mode
                        "mundo_abierto", "aperturas", "novatos", "banda_heridos",
                        "ninera", "instituto", "aficiones_material", "ropa_hijos", "prendas_hijos", "clientela", "afluencia", "tratos_hampa", "afluencia_negocios", "eventos_negocio", "llamar_encargado", "mercado_precios", "eventos_mercado", "distritos_mercado",
                        "negocios_mas", "tipos_negocio_mas", "tragaperras", "maquinas_tragaperras",
-                       "banda_negocios", "banda_viva", "banda_tareas", "banda_romance", "banda_chofer", "salud_vida", "enfermedades", "movil_vivo", "fiestas_mas", "carnes", "oficios_jugados", "oficios_jugados_aj", "deportes", "metas_vida", "metas_aj", "alquileres", "familia_protagonista", "familia_prota_aj", "reglas", "robo_casas", "bajos_fondos", "ring_calle", "luchas_ring", "heridas", "combate_mas", "vehiculos_mas", "negocios_vivos", "pesca_mas", "acuicultura", "especies_acuicultura", "conservera", "recetas_conservera", "bosque", "especies_bosque", "silvicultura", "productos_silvicultura", "recetas_silvicultura", "litoral", "productos_litoral", "recetas_litoral", "ciudad_mas", "vida_mas", "mundo_vida", "sonido_mas", "historia_mas", "adultos_ciudad", "cruces", "perfiles_casa",
+                       "banda_negocios", "banda_viva", "banda_tareas", "banda_romance", "banda_chofer", "salud_vida", "enfermedades", "farmacia_clinica", "movil_vivo", "fiestas_mas", "carnes", "oficios_jugados", "oficios_jugados_aj", "deportes", "metas_vida", "metas_aj", "alquileres", "familia_protagonista", "familia_prota_aj", "reglas", "robo_casas", "bajos_fondos", "ring_calle", "luchas_ring", "heridas", "combate_mas", "vehiculos_mas", "negocios_vivos", "pesca_mas", "acuicultura", "especies_acuicultura", "conservera", "recetas_conservera", "bosque", "especies_bosque", "silvicultura", "productos_silvicultura", "recetas_silvicultura", "litoral", "productos_litoral", "recetas_litoral", "ciudad_mas", "vida_mas", "mundo_vida", "sonido_mas", "historia_mas", "adultos_ciudad", "cruces", "perfiles_casa",
                        "calle_ausencia",
-                       "ganaderia", "especies_ganaderia", "enfermedades_ganado", "ganado_aprovecha", "apicultura", "riesgos_campo", "campo_vida", "campo_conflictos", "campo_crimen", "sabotajes_campo",      # la ganadería, la vida rural y lo malo del campo
+                       "ganaderia", "especies_ganaderia", "enfermedades_ganado", "ganado_aprovecha", "apicultura", "riesgos_campo", "campo_vida", "campo_conflictos", "campo_crimen", "sabotajes_campo", "delitos_campo", "servicios_rurales", "ajuste_servicios_rurales", "emergencias_campo", "ajuste_emergencias_campo",      # la ganadería, la vida rural y lo malo del campo
                        "prestigio_vivo", "cronicas_causas", "enfermedades_cronicas",      # el prestigio que pasa de 100 y se olvida; las crónicas y sus causas
                        "coaliciones_bandas", "asociacion_bandas",      # las coaliciones de bandas contra ti y la asociación de bandas
                        "coche_funebre", "sepulturero", "tareas_cementerio", "carpinteria", "maderas_ataud", "pasos_carpinteria", "piezas_carpinteria",
@@ -1186,6 +1186,9 @@ def configurar_modulos(d):
     ganaderia.configurar(d)                                    # las especies de ganado de la granja y sus enfermedades
     silvicultura.configurar(d)                                 # los aprovechamientos del bosque y sus recetas
     campo_crimen.configurar(d)                                 # los encargos de sabotaje del campo
+    maquinaria_campo.configurar(d)                             # el tractor y la cosechadora de la granja
+    servicios_rurales.configurar(d)                            # las labores del voluntariado del pueblo
+    emergencias_campo.configurar(d)                            # las emergencias del campo
     museos.configurar(d)                                       # los museos, sus salas y piezas, los grupos, las exposiciones y los recuerdos del padre
     justicia.configurar(d)                                     # los cargos, los abogados, los jueces, los juzgados, los presos y la fuga
     talleres.configurar(d)                                     # los talleres, las averías, las herramientas, las piezas y los clientes (issue 72)
