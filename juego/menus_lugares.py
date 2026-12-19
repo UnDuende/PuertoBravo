@@ -5,6 +5,7 @@ import random
 
 from . import banco_intereses, contenido, contratos, epocas, ficha_vehiculo, mundo as M, cruces, carretera, carretera_viaje, menus_contrabando, oficios_jugados
 from .extras import agua_de
+from .formato import euros
 from .menus import Menu, Opcion, pedir_numero
 
 PELICULAS = [
@@ -747,22 +748,35 @@ def empenos(p, l):
     m = _menu(p, l, ops)
 
 
+def vender_pesca_directa(p):
+    """Vende de una vez la pesca en la pescadería: antes, el inspector de la veda; el ingreso, justificado en un servidor.
+    Devuelve (aviso, n, total), o None si no traes pesca."""
+    j = p.j
+    if not j.pescado:
+        return None
+    aviso = p.sis.pesca_mas.revisar_veda()                   # lo que está en veda, si hay inspector (pesca_mas.py)
+    total = sum(x["valor"] for x in j.pescado)
+    n = len(j.pescado)
+    j.pescado = []
+    contenido.ingreso(p, "pesca", total)                     # el servidor puede auditar también la venta directa
+    p.dar_dinero(total)
+    p.son("dinero", cat="interfaz")
+    return aviso, n, total
+
+
 def pescaderia(p, l):
     app = p.app
     j = p.j
 
     def vender():
-        if not j.pescado:
+        r = vender_pesca_directa(p)
+        if r is None:
             app.decir(tr("No traes pescado. Sal al mar en barco y pulsa P para pescar."), True)
             return
-        aviso = p.sis.pesca_mas.revisar_veda()                   # lo que está en veda, si hay inspector (pesca_mas.py)
+        aviso, n, total = r
         if aviso:
             app.decir(aviso, True)
-        total = sum(x["valor"] for x in j.pescado)
-        n = len(j.pescado)
-        j.pescado = []
-        p.dar_dinero(total)
-        app.decir(tr('Vendes {n} capturas por {total} euros.').format(n=(n), total=(total)), True)
+        app.decir(tr("Vendes {n} capturas por {euros}.").format(n=n, euros=euros(total)), True)
     from . import limpieza
     m = _menu(p, l, lambda: [Opcion(lambda: tr('Vender tu pesca: {len} capturas por {sum} euros').format(len=(len(j.pescado)), sum=(sum(x['valor'] for x in j.pescado))), vender,
                                     ayuda=tr("Vendes todo lo que has pescado de una vez y cobras al momento. Se pesca en barco, pulsando P, o desde un muelle.")),

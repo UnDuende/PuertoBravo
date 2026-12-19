@@ -12373,5 +12373,67 @@
       "peso_racion": 0.3,
       "precio_kg": 3.8
     }
+  ],
+  "conservera": [
+    {
+      "id": "general",
+      "materiales_pct": 40,
+      "tandas": 3,
+      "tipos_local": [
+        "bar",
+        "taberna",
+        "comida",
+        "pizzeria",
+        "hotel",
+        "pescaderia"
+      ],
+      "frases_sin_pesca": [
+        "No traes pesca fresca para curar."
+      ],
+      "frases_veda": [
+        "Lo que traes está en veda: aquí no se cura, sería blanquear una captura ilegal."
+      ],
+      "frases_dejar": [
+        "Dejas {n} piezas para {receta}. Pagas {euros} y estarán listas dentro de {horas}."
+      ],
+      "frases_tandas": [
+        "Ya tienes {n} tandas curándose. Recoge alguna antes de dejar más."
+      ],
+      "frases_no_lista": [
+        "Todavía no está: faltan {horas}."
+      ],
+      "frases_recoger": [
+        "Recoges {n} piezas de {receta}. Ahora valen {euros}."
+      ]
+    }
+  ],
+  "recetas_conservera": [
+    {
+      "id": "salazon",
+      "nombre": "la salazón",
+      "plantilla": "{pez} en salazón",
+      "coste_pct": 15,
+      "horas": 48,
+      "factor": 1.6,
+      "sonido": "saco_cargar"
+    },
+    {
+      "id": "ahumado",
+      "nombre": "el ahumado",
+      "plantilla": "{pez} al humo",
+      "coste_pct": 25,
+      "horas": 24,
+      "factor": 2.0,
+      "sonido": "fuego"
+    },
+    {
+      "id": "conserva",
+      "nombre": "la conserva en lata",
+      "plantilla": "{pez} en lata",
+      "coste_pct": 35,
+      "horas": 6,
+      "factor": 1.8,
+      "sonido": "cocina_hervir"
+    }
   ]
 }
