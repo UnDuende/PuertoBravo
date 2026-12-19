@@ -6,7 +6,6 @@ from . import esquiva, muelle_gente, packs, contratos
 from . import banda_chofer, banda_negocios, banda_romance, banda_viva, alquileres, carnes, clientela, deportes, familia_prota, reglas, robo_casas, bajos_fondos, heridas, combate_mas, vehiculos_mas, negocios_vivos, pesca_mas, ciudad_mas, vida_mas, mundo_vida, sonido_mas, historia_mas, adultos_ciudad, cruces, fiestas_mas, metas, oficios_jugados, salud, movil_vivo, negocios_mas, noqueo, tragaperras, calle_ausencia      # las opciones de la 1.8.6
 from . import carretera, contrabando_pesado, parque_rampas, piloto_vehiculos, palmares, torre      # carreteras, tráileres y su contrabando, piloto en todo, parque de rampas, palmarés y la radio con la torre
 from . import llamar_encargado, banda_encargos, proteccion_vecinos      # llamar a tus encargados; los encargos de tu banda; lo que hacen los vecinos según lo que cobras
-from . import encargos_caza                                             # los encargos del coto y las rondas contra furtivos
 from . import afluencia, dependiente, sucesos_volante      # cuánta gente entra en tus negocios y los eventos; la paciencia de tus clientes; pararse al volante ante un suceso
 from . import taller_restaurar      # el encargado vende los coches restaurados
 from . import tratos_hampa      # el infiltrado en la comisaría, el abogado de la banda, el casino y los golpes a la policía
@@ -1289,7 +1288,6 @@ def opciones(app, abrir=True, construir=False):
             *estilos.opciones(lista_p, si_no, D),        # los estilos de juego: tu banda, la vida honrada y la policía
             *deportes.opciones(si_no),                   # fútbol, surf y caballo (issue 141)
             *naturaleza.opciones(lista_p, si_no, D),     # pasear, observar animales y escuchar (issue 203)
-            *encargos_caza.opciones(si_no),               # los encargos del coto y las rondas contra furtivos
             *metas.opciones(lista_p),                    # metas de vida y resumen (issue 141)
             *alquileres.opciones(si_no),                 # coche, bici, scooter y moto de agua de alquiler (issue 141)
             taxi_alquilado.opcion(si_no),                # el taxi alquilado, con sus llaves, para trabajar y devolverlo (foro)

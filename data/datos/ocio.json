@@ -162,11 +162,11 @@
     {"id": "gitana", "nombre": "Gitana", "velocidad": 77, "regularidad": 72}
   ],
   "presas_caza": [
-    {"id": "conejo", "nombre": "conejo", "estaciones": ["otoño", "invierno"], "prob": 40, "distancia": 35, "oido": 40, "tamano": 25, "carne": 18, "piel": 6, "sonido": "caza_crujido", "mapas": []},
-    {"id": "perdiz", "nombre": "perdiz", "estaciones": ["otoño", "invierno"], "prob": 30, "distancia": 40, "oido": 55, "tamano": 20, "carne": 22, "piel": 0, "sonido": "caza_crujido", "responde_reclamo": true, "mapas": []},
-    {"id": "jabali", "nombre": "jabalí", "estaciones": ["otoño", "invierno", "primavera"], "prob": 18, "distancia": 60, "oido": 50, "tamano": 70, "carne": 160, "piel": 40, "sonido": "caza_pasos", "mapas": []},
-    {"id": "ciervo", "nombre": "ciervo", "estaciones": ["otoño"], "prob": 10, "distancia": 80, "oido": 70, "tamano": 80, "carne": 260, "piel": 90, "sonido": "caza_pasos", "responde_reclamo": true, "mapas": ["fuentefria"]},
-    {"id": "lince", "nombre": "lince", "estaciones": [], "protegida": true, "prob": 4, "distancia": 55, "oido": 85, "tamano": 40, "carne": 0, "piel": 0, "sonido": "caza_pasos", "mapas": []}
+    {"id": "conejo", "nombre": "conejo", "estaciones": ["otoño", "invierno"], "prob": 40, "distancia": 35, "oido": 40, "tamano": 25, "carne": 18, "piel": 6, "trofeo": 0, "sonido": "caza_crujido", "mapas": []},
+    {"id": "perdiz", "nombre": "perdiz", "estaciones": ["otoño", "invierno"], "prob": 30, "distancia": 40, "oido": 55, "tamano": 20, "carne": 22, "piel": 0, "trofeo": 0, "sonido": "caza_crujido", "responde_reclamo": true, "mapas": []},
+    {"id": "jabali", "nombre": "jabalí", "estaciones": ["otoño", "invierno", "primavera"], "prob": 18, "distancia": 60, "oido": 50, "tamano": 70, "carne": 160, "piel": 40, "embiste": true, "dano": 18, "trofeo": 45, "sonido": "caza_pasos", "mapas": []},
+    {"id": "ciervo", "nombre": "ciervo", "estaciones": ["otoño"], "prob": 10, "distancia": 80, "oido": 70, "tamano": 80, "carne": 260, "piel": 90, "embiste": true, "dano": 12, "trofeo": 80, "sonido": "caza_pasos", "responde_reclamo": true, "mapas": ["fuentefria"]},
+    {"id": "lince", "nombre": "lince", "estaciones": [], "protegida": true, "prob": 4, "distancia": 55, "oido": 85, "tamano": 40, "carne": 0, "piel": 0, "trofeo": 0, "sonido": "caza_pasos", "mapas": []}
   ],
   "licencias_ocio": [
     {"id": "caza", "nombre": "Licencia de caza", "precio": 180, "dias": 28, "tipos": ["comisaria", "armeria"], "desc": "Te deja cazar en los cotos, en temporada, durante cuatro semanas."},
