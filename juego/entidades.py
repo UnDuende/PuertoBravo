@@ -12,6 +12,7 @@ from .estado_muelle import EstadoMuelle
 from .estado_esquiva import EstadoEsquiva
 from .estado_carretera import EstadoCarretera, EstadoContrabando
 from .estado_contenido import EstadoContenido
+from .ficha_partida import EstadoFichaPartida
 from .estado_suenos_noche import EstadoSuenosNoche
 from .estado_funeraria import EstadoFuneraria
 from .estado_marli import EstadoMarli
@@ -128,6 +129,7 @@ class Jugador:
         self.tratos_hampa = EstadoTratosHampa()  # tu infiltrado en la comisaría, el abogado de la banda y el casino (tratos_hampa.py)
         self.marli = EstadoMarli()  # Marli, la curandera de Fuentefría, sus protecciones y su historia (marli.py)
         self.plantilla_oficina = EstadoPlantillaOficina()  # tus negocios en la bolsa de la Oficina de Empleo (plantilla_oficina.py)
+        self.ficha_partida = EstadoFichaPartida()  # la nota de la partida guardada (ficha_partida.py)
         self.licitaciones = EstadoLicitaciones()  # los concursos grandes de tu empresa (licitaciones.py)
         self.charla_pasajeros = EstadoCharlaPasajeros()  # lo que oyes trabajando de taxista o de repartidor (charla_pasajeros.py)
         self.puesto_mercado = EstadoPuestoMercado()  # tu puesto en el mercado y tu equipo (puesto_mercado.py)

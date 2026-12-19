@@ -107,6 +107,9 @@ POR_DEFECTO = {
     "opciones_propias": False,     # cada partida con sus propias opciones de juego, sin tocar las generales (opciones_propias.py)
     "guardado_por_ranura": True,
     "guardado_emergencia_aparte": True,      # el guardado de un cierre inesperado o de antes de actualizar va aparte, sin pisar la ranura (1.8.3, recuperado.py)
+    "ranuras_partidas": "10",      # cuántas ranuras para partidas hay en Guardar y Cargar partida (menus_partidas.poner_ranuras)
+    "guardar_confirmar": "otra",   # al guardar encima de una ranura ocupada, preguntar: otra (si es de otra partida) | siempre | nunca
+    "exportar_donde": "documentos",  # dónde van las partidas exportadas: documentos (Documentos, Puerto Bravo) | juego (data, partidas_exportadas)
     "orden_lugares": "alfabetico", # la lista de lugares del móvil: alfabetico | cercania (de lo más cerca a lo más lejos)
     "cuenta_lugares": False,       # la lista de lugares dice cuántos hay en cada grupo (categorias_lugar.py)
     "dia_semana": "ambos",         # cómo se dicen los días: numero (día 22) | nombre (lunes) | ambos (lunes, día 22)
@@ -926,6 +929,9 @@ OPCIONES = {
     "ropa_sangre": ["explica", "siempre", "nunca"],
     "envejecer": ["despacio", "normal", "no"],
     "muerte_permanente_relevo": ["preguntar", "heredero"],
+    "ranuras_partidas": ["10", "20", "30", "50"],
+    "guardar_confirmar": ["otra", "siempre", "nunca"],
+    "exportar_donde": ["documentos", "juego"],
     "testigos": ["momento", "corren", "no"],
     "rivales": ["normal", "muchos", "pocos", "nunca"],
     "pruebas_crimen": ["grandes", "todo", "no"],

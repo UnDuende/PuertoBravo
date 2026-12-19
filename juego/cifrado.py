@@ -55,7 +55,9 @@ def cifrar(objeto):
     return MARCA + sal + firma + cuerpo
 
 
-def descifrar(datos):
+def descifrar(datos, maximo=None):
+    """Los datos de un archivo protegido. Con `maximo` (bytes), un contenido que descomprimido pase de ahí se rechaza: para
+    lo que llega de fuera, como una partida importada, que no se pueda inflar hasta llenar la memoria."""
     if not datos.startswith(MARCA) or len(datos) < len(MARCA) + 48:
         raise ValueError(tr("El archivo no tiene el formato protegido del juego."))
     sal = datos[len(MARCA):len(MARCA) + 16]
@@ -63,7 +65,14 @@ def descifrar(datos):
     cuerpo = datos[len(MARCA) + 48:]
     if not hmac.compare_digest(firma, hmac.new(_clave(sal, b"firma"), cuerpo, hashlib.sha256).digest()):
         raise ValueError(tr("El archivo está dañado o ha sido modificado."))
-    return json.loads(zlib.decompress(_xor(cuerpo, _flujo(_clave(sal, b"cifra"), len(cuerpo)))).decode("utf-8"))
+    claro = _xor(cuerpo, _flujo(_clave(sal, b"cifra"), len(cuerpo)))
+    if maximo is None:
+        return json.loads(zlib.decompress(claro).decode("utf-8"))
+    d = zlib.decompressobj()
+    texto = d.decompress(claro, maximo)
+    if d.unconsumed_tail or not d.eof:
+        raise ValueError(tr("El archivo es demasiado grande o está dañado."))
+    return json.loads(texto.decode("utf-8"))
 
 
 def esta_cifrado(ruta):
