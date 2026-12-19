@@ -56,13 +56,13 @@ def _solo():
 
 
 _FIJAS = {"f1": _K.K_F1, "f12": _K.K_F12, "escape": _K.K_ESCAPE, "esc": _K.K_ESCAPE, "intro": _K.K_RETURN, "enter": _K.K_RETURN,
-          "control": _K.K_LCTRL, "ctrl": _K.K_LCTRL, "home": _K.K_HOME, "end": _K.K_END, "space": _K.K_SPACE, "tab": _K.K_TAB,
+          "control": _K.K_LCTRL, "ctrl": _K.K_LCTRL, "strg": _K.K_LCTRL, "home": _K.K_HOME, "end": _K.K_END, "space": _K.K_SPACE, "tab": _K.K_TAB,
           "backspace": _K.K_BACKSPACE}
 
 
 def _codigo(etiqueta):
     """La tecla que nombra una etiqueta, también las que no se pueden cambiar (F1, F12, Escape, Intro, Control) y los
-    nombres en inglés que usan algunas traducciones («Home 键»)."""
+    nombres en inglés que usan algunas traducciones («Home 键») y el «Strg» de los teclados alemanes."""
     e = etiqueta.strip().lower()
     for fin in ("键", "鍵", " key"):
         e = e[:-len(fin)].strip() if e.endswith(fin) else e
@@ -76,7 +76,7 @@ def _clave(etiqueta):
     if k is not None:
         return k
     trozos = [t for t in re.split(r"[\s,+/]+", etiqueta.strip()) if t]
-    if any(t.lower().startswith(("flecha", "arrow", "strzał", "seta", "mũi", "стрел")) for t in trozos) or "方向" in etiqueta:
+    if any(t.lower().startswith(("flecha", "arrow", "strzał", "seta", "mũi", "стрел", "pfeil")) for t in trozos) or "方向" in etiqueta:
         return pygame.K_UP
     for t in reversed(trozos):
         k = _codigo(t)
