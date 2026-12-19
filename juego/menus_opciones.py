@@ -17,6 +17,7 @@ from . import vehiculos_electricos
 from . import arsenal_red, golpes_red      # el armero, el taller de armas y los golpes grandes de las bandas en línea (issue 171)
 from . import accesibilidad, alcaldia, apagones, grada, prestigio_vivo, arsenal_banda, ascensos, asistente, avisos_juego, banco_intereses, banda_heridos, bano, cafeina, caos, constructor, defensa, desarme, desgaste, epocas, gestor_mods, golpes_oficios, habilidades_mas, inquilinos_trato, joyas_puestas, mascotas_mas, menus_actualizar, menus_charla, menus_registro, menus_trucos, mercado_vivo, mision_al_entrar, mundo_abierto, musica, negocios_vida, ninera, nochevieja, novatos, pareja_se_entera, policia_golpes, portatil, ropa_hijos, sedes_banda, seguridad_privada, suplantacion, taller_modelos, venta_casa, ventanillas, votar, vozgen      # las opciones de la 1.8.5
 from . import academia_policia, agente_servicio, clasificaciones, menus_contenido, patrulla_ordenes, patrulla_operacion, policia_dureza, policia_equipo, policia_pruebas, reserva_policia
+from . import opciones_campo      # El campo, la caza y la pesca: su sección, con las opciones de cada mecánica del campo
 from . import opciones_propias      # las opciones de juego propias de cada partida
 from . import opciones_serie as serie      # si cada opción es nueva, está cambiada o de serie
 from . import suenos_noche, tiempo_real, voluntad      # los sueños al dormir, el tiempo real y las sustancias que quitan la voluntad
@@ -1720,6 +1721,8 @@ def opciones(app, abrir=True, construir=False):
             *banda_chofer.opciones(si_no),
             *banda_romance.opciones(si_no),
         ], tr("El armero de tu banda y el arma de cada uno, el taller de armas por modelos, los que esperan un ascenso que no cabe y las sedes de la banda en el mapa.")),
+        seccion(tr("El campo, la caza y la pesca"), opciones_campo.opciones(si_no, lista_p, D),
+                tr("La granja y la parcela, el huerto, el ganado, el bosque, el coto de caza, la pesca y lo que se saca de todo ello.")),
         seccion(tr("Golpes, oficios y encargos"), golpes_oficios.opciones(lista_p, si_no, D),
                 tr("Preparar el golpe escuchando, disfraces y uniformes, duelos a navaja, el detective privado, los sitios abandonados, el fraude al seguro, "
                    "los recados de los vecinos, los rituales del oficio, las asignaturas sueltas y las carreras ilegales.")),

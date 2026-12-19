@@ -5,7 +5,7 @@ from .i18n import tr
 import math
 from .combate import ayuda_arma, ficha_corta
 from .menus import Menu, Opcion
-from . import decisiones_pendientes, menus_clasificaciones, menus_gestion_locales, vida_honrada
+from . import decisiones_pendientes, menus_campo, menus_clasificaciones, menus_gestion_locales, vida_honrada
 
 
 GRUPOS_MOVIL = ("ahora", "moverse", "tu", "gente", "calle", "ciudad", "final")
@@ -20,7 +20,7 @@ def _prefijos_movil():
                   tr("Decisiones pendientes"), tr("Diario: lo que ha pasado y repetir misiones"), tr("Agenda: {r}"), tr("Abandonar la misión en curso")),
         "moverse": (tr("Lugares y GPS"), tr("Explorar el mapa con el cursor"), tr("Marcadores personales"), tr("Exploración: "), tr("Dónde está mi vehículo"),
                     tr("Mis vehículos"), tr("Servicios: vehículo, chófer, guardaespaldas, ambulancia y taxi"), tr("Pedir comida a domicilio")),
-        "tu": (tr("Inventario"), tr("Propiedades"), tr("Tu perro. "), tr("Habilidades y logros"), tr("Sustancias y mercancía")),
+        "tu": (tr("Inventario"), tr("El campo: granja, cultivos, ganado, caza y pesca"), tr("Propiedades"), tr("Tu perro. "), tr("Habilidades y logros"), tr("Sustancias y mercancía")),
         "gente": (tr("Vida social: relaciones"), tr("Vida sentimental: conocer a alguien, citas, compromiso y boda"), tr("Brava Cita, la aplicación de citas"),
                   tr("Tus conocidos: {len}"), tr("El Muelle, la red social: {n} seguidores")),
         "calle": (tr("Tu carrera: vida honrada y vida delictiva"), tr("Encargos y oficios"), tr("Vida, reputación y consecuencias"), tr("Territorios: guerras de barrio")),
@@ -364,6 +364,7 @@ def movil(p, aparato="movil", enchufe=None):
                                ayuda=tr("Personas a las que puedes conocer, con las que quedar y, si la cosa va bien, ser pareja, prometeros, vivir juntos y casaros. Sin contenido para adultos."))]
                        if p.vida_sentimental() and not p.en_servidor else []) + [
                   Opcion(tr("Inventario"), inventario, ayuda=tr("Tus armas con su munición, los botiquines, las ganzúas, el blindaje y la mochila.")),
+                  *menus_campo.opcion_movil(p),      # el campo: granja, cultivos, ganado, caza y pesca, en una sola entrada
                   Opcion(tr("Propiedades"), propiedades, ayuda=tr("Tus casas, tus negocios con lo que dan al día, tus barcos y lo que tienes en el banco.")),
                   Opcion(tr("Barrios"), barrios, ayuda=tr("Todos los barrios y localidades del juego, con cómo es cada uno y cuáles te faltan por visitar.")),
                   Opcion(tr("Acrobacias, medallas y buceo"), lambda: menu_acrobacias(p),
