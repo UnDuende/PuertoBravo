@@ -161,7 +161,7 @@ class Agroindustria(Subsistema):
         n = self.salen(r)
         horas = max(1, int(cultivo.num(r, "horas", 2)))
         p.pasar_horas(horas)
-        p.son("cocina_hervir", cat="interfaz", vol=0.6)
+        p.son(str(r.get("sonido") or "cocina_hervir"), cat="interfaz", vol=0.6)
         texto = AJ.frase("frases_elaborar", horas=horas, lote=unidades_txt(r, n), kg=kg, crudo=r.get("crudo_nombre", r["crudo"]))
         dias = int(cultivo.num(r, "dias", 0))
         if dias > 0:

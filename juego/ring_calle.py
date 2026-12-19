@@ -33,6 +33,7 @@ AJ = Ajustes("ring_calle", {
     "prestigio_denuncia": 3, "represalia_pct": 30, "represalia_dano": 25, "fama_victoria": 1.5,
 }, {
     "tipos_lugar": ["taberna", "desguace"],
+    "sonidos_fondo": ["ring_clandestino"],
     "frases_cerrado_hora": [tr("A estas horas no hay nadie abajo. El ring abre de noche, de las {abre} a las {cierra}.")],
     "frases_hoy": [tr("Esta noche ya has peleado. Vuelve otra noche.")],
     "frases_clausurado": [tr("El ring está precintado por la policía desde tu denuncia. Abrirá otra vez dentro de {dias} días, si es que vuelve.")],
@@ -73,8 +74,11 @@ def modo(p):
 class RingCalle(Subsistema):
     nombre = "ring_calle"
 
+    fondo = None                         # el público del sótano mientras dura la pelea: (canal, misión)
+
     def conectar(self, eventos):
         eventos.escuchar("dia_nuevo", self._al_dia)
+        eventos.escuchar("tiempo", self._vigilar_fondo)
 
     def si(self):
         return modo(self.p) != "no" and contenido.permite(self.p, "ring_calle")
@@ -132,7 +136,25 @@ class RingCalle(Subsistema):
         combate = dict(c, id="ring_" + c["id"], deportivo=False, premio=0, premio_victoria=0, inscripcion=0)
         p.empezar_combate(l, combate)
         p.mision["def"]["al_completar"] = lambda: self._ganada(l, bolsa)
+        self._poner_fondo()
         return None
+
+    # ------------------------------------------------------------------ el público, de fondo
+    def _poner_fondo(self):
+        """El público del sótano jalea en bucle mientras dura la pelea; se calla al acabar, de cualquier manera."""
+        self._quitar_fondo()
+        nombre = AJ.sonido("sonidos_fondo", AZAR)
+        if nombre and self.p.mision:
+            self.fondo = (self.p.son(nombre, cat="ambiente", bucle=True, vol=0.5), self.p.mision)
+
+    def _quitar_fondo(self):
+        if self.fondo is not None:
+            self.fondo[0].parar()
+            self.fondo = None
+
+    def _vigilar_fondo(self, minutos=0, dt=0):
+        if self.fondo is not None and self.p.mision is not self.fondo[1]:
+            self._quitar_fondo()
 
     def _ganada(self, l, bolsa, azar=AZAR):
         p, st = self.p, self.st()

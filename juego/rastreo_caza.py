@@ -127,8 +127,7 @@ class RastreoCaza(Subsistema):
             return quien + AJ.frase("frases_pierde", rng=azar, h=ocio.horas_txt(h))
         st.ventaja = {"presa": ident, "dia": p.dia, "perro": perro or ""}
         st.stats["aciertos"] = int(st.stats.get("aciertos", 0)) + 1
-        if perro:
-            p.son("ladrido", vol=0.6)
+        p.son("ladrido" if perro else str(presa.get("sonido") or "caza_pasos"), vol=0.6)      # el perro la levanta, o la oyes tú
         t = quien + AJ.frase("frases_sigue", rng=azar, h=ocio.horas_txt(h))
         return t + (" " + AJ.frase("frases_sangre", rng=azar) if self.sangre_hoy(ident) else "")
 

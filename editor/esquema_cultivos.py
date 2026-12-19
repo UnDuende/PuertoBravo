@@ -133,6 +133,8 @@ _FRASES = {
         "frases_sin_existencia": (tr("No hay bastante para un pedido"), "{kg}, {cultivo} y {calidad}"),
     },
     "sanidad_cultivos": {
+        "sonidos_abonar": (tr("Cómo suena echar abono"), ""),
+        "sonidos_tratar": (tr("Cómo suena tratar la plaga"), ""),
         "frases_plaga_vista": (tr("Encuentras la plaga al inspeccionar"), "{cultivo}"),
         "frases_plaga_sola": (tr("La plaga se nota sola"), "{cultivo}"),
         "frases_sano": (tr("El cultivo está sano"), "{cultivo}"),
@@ -147,6 +149,7 @@ _FRASES = {
         "frases_ayuda": (tr("Cobrar la ayuda de buenas prácticas"), "{euros}"),
     },
     "huerto": {
+        "sonidos_podar": (tr("Cómo suena podar los frutales"), ""),
         "frases_sembrar": (tr("Sembrar un bancal"), "{cultivo}, {n} y {dias}"),
         "frases_cuidar": (tr("Regar y escardar el huerto"), ""),
         "frases_coger": (tr("Coger un bancal"), "{kg}, {cultivo} y {n}"),
@@ -186,6 +189,9 @@ def _campos(seccion):
         campos.append(c(k, e, t, ayuda, minimo=minimo, maximo=maximo, grupo=tr("Números"), defecto=int(serie) if t == _E else serie))
     for k in aj._l:
         e, huecos = _FRASES[seccion][k]
+        if k.startswith("sonidos_"):
+            campos.append(c(k, e, "refs", tr("Uno o varios sonidos del juego o de tu mod: suena uno al azar."), ref="sonido", grupo=tr("Sonidos")))
+            continue
         campos.append(c(k, e, "textos", (tr("Una por línea; se dice una al azar. ") + (tr("Huecos: ") + huecos + ". " if huecos else "")
                                          + tr("[o|a] cambia con tu protagonista.")).strip(), grupo=tr("Frases")))
     return campos
@@ -233,6 +239,7 @@ ESQUEMAS = {
         c("precio", tr("Precio de cada unidad en tu puesto del mercado"), "decimal", minimo=0, maximo=100000, defecto=2),
         c("precio_mayor", tr("Precio de cada unidad a la cooperativa"), "decimal", minimo=0, maximo=100000, defecto=1),
         c("nivel", tr("Nivel del obrador que pide"), "entero", minimo=1, maximo=10, defecto=1),
+        c("sonido", tr("Cómo suena al elaborarlo"), "ref", tr("Sin valor, una olla que hierve. La prensa y el molino: obrador_prensa."), ref="sonido"),
         c("comprar", tr("Euros por kilo si se compra lo que gasta"), "decimal", tr("En la cooperativa, si no lo tienes de lo tuyo. Cero: no se compra, sale de tu cosecha."),
           minimo=0, maximo=10000, defecto=0)]},
 }

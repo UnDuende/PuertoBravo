@@ -659,6 +659,12 @@
   "sanidad_cultivos": [
     {
       "id": "general",
+      "sonidos_abonar": [
+        "cultivo_abonar"
+      ],
+      "sonidos_tratar": [
+        "cultivo_fumigar"
+      ],
       "fert_salud": 4,
       "fert_kilos": 25,
       "suelo_serie": -6,
@@ -741,6 +747,9 @@
   "huerto": [
     {
       "id": "general",
+      "sonidos_podar": [
+        "frutal_poda"
+      ],
       "bancales_serie": 4,
       "bancales_max": 10,
       "bancal_precio": 150,
@@ -1113,6 +1122,7 @@
   "recetas_obrador": [
     {
       "id": "harina",
+      "sonido": "obrador_prensa",
       "nombre": "Harina de piedra",
       "crudo": "trigo",
       "crudo_nombre": "trigo",
@@ -1130,6 +1140,7 @@
     },
     {
       "id": "aceite",
+      "sonido": "obrador_prensa",
       "nombre": "Aceite de oliva",
       "crudo": "aceituna",
       "crudo_nombre": "aceituna",
@@ -1147,6 +1158,7 @@
     },
     {
       "id": "vino",
+      "sonido": "obrador_prensa",
       "nombre": "Vino",
       "crudo": "uva",
       "crudo_nombre": "uva",

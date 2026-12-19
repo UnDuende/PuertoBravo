@@ -36,6 +36,7 @@ AJ = Ajustes("acuicultura", {
 }, {
     "enfermedades": [tr("piojos de mar"), tr("una infección en las branquias"), tr("el agua podrida")],
     "estaciones_temporal": ["otoño", "invierno"],
+    "sonidos_alimentar": ["estanque_peces"], "sonidos_cosechar": ["red_cosecha"],
     "frases_compra": [tr("Echas al estanque {n} alevines de {especie}. Te cuestan {euros}.")],
     "frases_estanque_lleno": [tr("Tu estanque ya tiene un lote de {especie}, con {n} peces. Cosecha antes de sembrar otro.")],
     "frases_sin_lote": [tr("No tienes ningún lote en el estanque.")],
@@ -202,7 +203,7 @@ class Acuicultura(Subsistema):
         st.alimentado = int(p.dia)
         st.salud = min(100.0, float(st.salud) + AJ("mejora_salud") / (2.0 if st.enfermo else 1.0))
         p.pasar_horas(AJ("horas_alimentar"))
-        p.son("salpicadura", vol=0.5)
+        p.son(AJ.sonido("sonidos_alimentar", _AZAR), vol=0.5)
         return AJ.frase("frases_alimentar", euros=euros(coste))
 
     def cuidador(self, si=True):
@@ -254,7 +255,7 @@ class Acuicultura(Subsistema):
         st.stats["kg"] = int(st.stats.get("kg", 0)) + kg
         self._vaciar(st)
         p.pasar_horas(AJ("horas_cosechar"))
-        p.son("cesta", vol=0.6)
+        p.son(AJ.sonido("sonidos_cosechar", _AZAR), vol=0.6)
         if llevar:
             p.j.pescado.append({"nombre": tr("{kg} kilos de {especie} de tu estanque").format(kg=kg, especie=sp["nombre"]), "valor": total,
                                 "kg": kg, "estanque": sp["id"]})

@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. 各类文件的存放位置</h2>
 <ul>
 <li><code>data\sonidos</code>：全部音效文件，按子文件夹分类存放。</li>
-<li><code>data\sonidos\por_defecto</code>：默认原版音效，每个音效对应一个文件，共 891 个文件。若缺少或删除某个文件，游戏会自动重新生成。</li>
+<li><code>data\sonidos\por_defecto</code>：默认原版音效，每个音效对应一个文件，共 910 个文件。若缺少或删除某个文件，游戏会自动重新生成。</li>
 <li><code>data\radio</code>：各电台的音乐，每个电台对应一个文件。</li>
 <li><code>data\radio\mi_musica</code>：你的专属电台。将你想听的歌曲复制到这里即可。</li>
 <li><code>data\musica</code>：环境背景音乐，每种情境对应一个文件夹，内含多首曲目。</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>不同录音的原始音量各异。为避免破坏游戏平衡，加载你替换的音效时，游戏会自动将其调整到与原版一致的响度：测量你音频中最响的一段，与原版音效对比后自动升降音量，同时避免削波失真。这样脚步声就不会盖过枪声，信标音也不会小到听不见。你也可以在“选项→声音与音乐→均衡已更换音效的音量”中关闭此功能。</p>
 <p>如果某个具体音效听起来还是太响或太轻，请前往“选项→声音与音乐→调整每个音效的音量”。所有音效按文末相同的分组排列：按回车键试听，按左右方向键在30%至200%之间调节。“搜索音效”可通过名称中的关键字直接查找，无需知道它属于哪个分组。菜单会显示你已修改的音效总数及各分组数量，并支持将单个、整组或全部音效恢复为默认音量。该设置随选项保存并按文件名生效，更新游戏也不会丢失。</p>
 <h3>在游戏内试听任意音效</h3>
-<p>在主菜单和暂停菜单中，“学习音效”收录了游戏全部 891 个音效：最上方是“最重要音效”分组，接着是“搜索音效”，随后按与文末完全相同的分组和顺序排列。进入任意分组并按回车键选中音效，游戏就会报出其名称和含义，并使用你当前选择的音效包单独播放它。使用“搜索音效”输入关键字（例如 sirena），即可列出名称或说明中包含该词的所有音效。这非常适合在不触发游戏内事件的情况下直接检验你的录音效果。</p>
+<p>在主菜单和暂停菜单中，“学习音效”收录了游戏全部 910 个音效：最上方是“最重要音效”分组，接着是“搜索音效”，随后按与文末完全相同的分组和顺序排列。进入任意分组并按回车键选中音效，游戏就会报出其名称和含义，并使用你当前选择的音效包单独播放它。使用“搜索音效”输入关键字（例如 sirena），即可列出名称或说明中包含该词的所有音效。这非常适合在不触发游戏内事件的情况下直接检验你的录音效果。</p>
 
 <h2>3. 音效包</h2>
 <p>音效包是一个装有与游戏音效同名文件的文件夹。音效包放在 <code>data\sonidos</code> 下各自的子文件夹中，与 <code>por_defecto</code> 并列，可在游戏内“选项→声音与音乐→音效包”中用左右方向键切换。切换即时生效，且不会改动你在 <code>data\sonidos\por_defecto</code> 里的文件；想切回原版只需选择“默认（por defecto）”。</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>音效包内每个音效的音量同样会自动与原版均衡，规则同上。</li>
 <li>游戏自带的音效包包含与 <code>por_defecto</code> 完全一致的文件名列表，不多不少。其录音均采用公共领域许可（CC0），素材来源于 kenney.nl、opengameart.org、freesound.org 和 bigsoundbank.com。</li>
 <li>所有自带音效包中的角色扮演频道提示音（<code>chat_personaje</code>、<code>chat_fuera</code> 和 <code>chat_accion</code>）以及等待服务器提示音（<code>espera_servidor</code>）均刻意保留原版：它们属于固定音调编码，保持一致更便于辨识。</li>
-<li>游戏默认预装了 “另类”，包含891个音效, “环绕声”，包含891个音效, “写实”，包含891个音效, “复古”，包含891个音效 音效包。每个包都涵盖全部游戏音效：非导向类音效均替换为公共领域录音，而导向类音效（信标、提示音、红绿灯、雷达、定位器及地点音效）则保留原版。每个音效包中的 <code>CREDITOS.txt</code> 文件记录了每个音效的来源及哪些为原版保留。</li>
+<li>游戏默认预装了 “另类”，包含910个音效, “环绕声”，包含910个音效, “写实”，包含910个音效, “复古”，包含910个音效 音效包。每个包都涵盖全部游戏音效：非导向类音效均替换为公共领域录音，而导向类音效（信标、提示音、红绿灯、雷达、定位器及地点音效）则保留原版。每个音效包中的 <code>CREDITOS.txt</code> 文件记录了每个音效的来源及哪些为原版保留。</li>
 </ul>
 <h3>普通音效包与扩展音效包</h3>
 <p>在“选项”里选中音效包时，游戏会说明它属于哪一类。普通音效包带的是与游戏同名的音效。扩展音效包还额外带一批音效，只有包里有时游戏才会用到：</p>
@@ -149,7 +149,7 @@ li { margin-bottom: .3em; }
 <li>武器：各种枪械的枪声：16个音效。</li>
 <li>战斗、瞄准与伤势：35个音效。</li>
 <li>警方与应急部门：44个音效。</li>
-<li>街头行人与动物：28个音效。</li>
+<li>街头行人与动物：31个音效。</li>
 <li>住宅、烹饪与饮食：32个音效。</li>
 <li>商店、金钱与物品：14个音效。</li>
 <li>菜单、手机与游戏提示：38个音效。</li>
@@ -157,11 +157,11 @@ li { margin-bottom: .3em; }
 <li>地盘与帮派：26个音效。</li>
 <li>在线游玩与角色扮演：13个音效。</li>
 <li>桌游、卡拉OK和比赛：25个音效。</li>
-<li>钓鱼、赌场与小游戏：42个音效。</li>
+<li>钓鱼、赌场与小游戏：45个音效。</li>
 <li>老虎机与新生意：13个音效。</li>
 <li>教堂、弥撒、节庆与婚礼：22个音效。</li>
 <li>体育场、剧院、音乐会、大学和图书馆：41个音效。</li>
-<li>矿场、农田与渡轮：26个音效。</li>
+<li>矿场、农田与渡轮：38个音效。</li>
 <li>博物馆与公墓：15个音效。</li>
 <li>审判与监狱：11个音效。</li>
 <li>修理工的修理厂：32个音效。</li>
@@ -169,7 +169,7 @@ li { margin-bottom: .3em; }
 <li>作弊码：9个音效。</li>
 <li>家庭与孩子：26个音效。</li>
 <li>内心的声音、压力、喜好与遗嘱：16个音效。</li>
-<li>抢劫、行当与委托：25个音效。</li>
+<li>抢劫、行当与委托：26个音效。</li>
 <li>环境音与天气：45个音效。</li>
 <li>恋爱关系（仅开启成人向内容时可用）：12个音效。</li>
 <li>违禁品与地下交易，仅在开启成人内容时可用：20个音效。</li>
@@ -530,8 +530,11 @@ li { margin-bottom: .3em; }
 <li><code>reserva_placa</code>: 预备队新徽章. 盒扣一响，三个上行音：完成委托让你拿到一枚新警徽，报酬更高。 持续1.60秒。</li>
 </ul>
 <h3>街头行人与动物</h3>
-<p>共28个音效。 无词人声、其他人的脚步声以及狗的音效。</p>
+<p>共31个音效。 无词人声、其他人的脚步声以及狗的音效。</p>
 <ul>
+<li><code>jabali_grunido</code>: Jabalí. Gruñidos graves y roncos por la nariz, un resoplido y el hocico que hoza la tierra: un jabalí cerca, en el coto o en el campo. Suena desde donde está. 持续1.60秒。</li>
+<li><code>lobo_aullido</code>: Lobo que aúlla. Una voz larga que sube, tiembla y cae, lejos en la sierra: un lobo. En el coto, desde donde está; en el campo, ronda el ganado. 持续2.80秒。</li>
+<li><code>caza_oso</code>: Oso pardo. Un gruñido muy grave y temblón, de una garganta enorme: un oso pardo cerca, en un rececho con el guía. Suena desde donde está. 持续1.60秒。</li>
 <li><code>carterista_tiron</code>: 一个扒手. 一下闷撞，衣料快速一擦，几声硬币：人群里，扒手偷了你的钱。 持续0.90秒。</li>
 <li><code>paso_npc</code>: 他人的脚步声. 有人正从你附近走过。 持续0.08秒。</li>
 <li><code>murmullo</code>: 低语声. 路人与你搭话时低声嘟囔，或者两个擦肩而过的行人互相闲聊。 持续0.35秒。</li>
@@ -720,6 +723,7 @@ li { margin-bottom: .3em; }
 <li><code>social_trato</code>: 交易所交易. 在服务器上，委托交易行的一笔交易：你发布委托、完成别人的委托、收下你要的东西或收到钱。两下手掌相击和几声硬币。 持续0.90秒。</li>
 <li><code>social_eco</code>: 倒下者的回声. 在服务器上，你经过另一名玩家最近倒下的地方：一声沉闷而遥远的撞击，一次比一次轻地重复，带着一股冷风。之后会说出他遭遇了什么。 持续2.20秒。</li>
 <li><code>social_nota</code>: 其他玩家的留言. 在服务器上，你经过别人留的留言，或者留下自己的：一张纸两声响被展开。从留言所在处响起，然后播出内容。 持续0.90秒。</li>
+<li><code>chat_fuera</code>: 出戏发言. 在服务器上有人在“出戏”频道发言：两声干脆的木头敲击声，全服玩家均可听见。 持续0.30秒。</li>
 <li><code>amigo_entra</code>: 好友上线. 朋友一起游玩中有人加入战局或你成功连入战局时的提示音：三声上扬音符。 持续0.77秒。</li>
 <li><code>amigo_sale</code>: 好友离线. 与朋友一起游玩时，有人离开或你断开连接。三个下行的音符。 持续0.77秒。</li>
 <li><code>espera_servidor</code>: 正在等待服务器. 在服务器上断线或服务器更新重启期间等待自动重连的提示音：两声轻缓音符（第二声更低），每隔几秒重复一次。 持续1.64秒。</li>
@@ -728,7 +732,6 @@ li { margin-bottom: .3em; }
 <li><code>boletin_radio</code>: 经济简报. 在服务器上，每个游戏内星期一：海盗电台简报的主题曲、一阵哒哒作响的电传机，然后三声铃音。之后播报黑市价格。 持续1.80秒。</li>
 <li><code>chat_personaje</code>: 角色内发言. 在服务器上你或附近有人在“角色内（IC）”频道发言：两声低沉温暖的音符，节奏比普通消息更舒缓。 持续0.64秒。</li>
 <li><code>chat_accion</code>: 角色动作. 在服务器上附近有人描述角色动作（例如“推开了门”）：一声短促摩擦声后接一个音符。 持续0.45秒。</li>
-<li><code>chat_fuera</code>: 角色外发言. 在服务器上有人在“角色外”频道发言：两声干脆的木头敲击声，全服玩家均可听见。 持续0.30秒。</li>
 </ul>
 <h3>桌游、卡拉OK和比赛</h3>
 <p>共25个音效。 纸牌、骰子、帕奇斯棋子和国际象棋棋子，卡拉OK的音符和伴奏，掌声和赛事的主题曲。卡拉OK的音必须靠音高区分：低、中、高。伴奏无缝重复，正好八拍：改的时候要保住节奏。</p>
@@ -760,8 +763,11 @@ li { margin-bottom: .3em; }
 <li><code>torneo_anuncio</code>: 锦标赛. 一阵短鼓点和三声上行的号声：电台宣布一场锦标赛，或赛事开场。 持续1.50秒。</li>
 </ul>
 <h3>钓鱼、赌场与小游戏</h3>
-<p>共42个音效。 钓鱼以及赌场、游乐场和拳馆的小游戏。</p>
+<p>共45个音效。 钓鱼以及赌场、游乐场和拳馆的小游戏。</p>
 <ul>
+<li><code>caza_batida</code>: La batida. La rehala que late por el monte y los batidores que se llaman a voces, a lo lejos: estás en tu puesto de la batida. 持续4.20秒。</li>
+<li><code>caza_caracola</code>: La caracola de la montería. Una nota grave y hueca, soplada con fuerza, que devuelve el monte: suena la caracola y empieza la batida. 持续2.20秒。</li>
+<li><code>caza_embestida</code>: La embestida. Un animal pesado que llega a la carrera rompiendo ramas y un bufido: una pieza herida o acorralada se te echa encima. 持续1.60秒。</li>
 <li><code>basura_sacar</code>: 从水中打捞垃圾. 你从水里捞起一件垃圾：响起水花声和滴水声。 持续1.00秒。</li>
 <li><code>bolos_rodar</code>: 保龄球：球体滚动. 保龄球沿着你投出的那一侧滚向球瓶。 持续1.30秒。</li>
 <li><code>bolos_pleno</code>: 保龄球：球瓶倒地. 球瓶倒下了：倒得越多，声响越大。 持续0.90秒。</li>
@@ -894,8 +900,20 @@ li { margin-bottom: .3em; }
 <li><code>estadio_ocasion</code>: 错失良机. 全场看台响起一阵此起彼伏又戛然而止的“哎呀！”：皮球擦着门柱飞出了底线。 持续1.80秒。</li>
 </ul>
 <h3>矿场、农田与渡轮</h3>
-<p>共26个音效。 希望矿井、比利亚塞卡合作社以及离岛渡轮工作的相关音效：引导音、危险警报以及作业声。矿道、风钻、瓦斯检测仪、犁沟、渡轮发动机和海浪音效必须无缝循环：结尾要与开头平滑衔接。</p>
+<p>共38个音效。 希望矿井、比利亚塞卡合作社以及离岛渡轮工作的相关音效：引导音、危险警报以及作业声。矿道、风钻、瓦斯检测仪、犁沟、渡轮发动机和海浪音效必须无缝循环：结尾要与开头平滑衔接。</p>
 <ul>
+<li><code>cultivo_abonar</code>: Echar abono. Un saco que se vuelca a chorro sobre la tierra y dos paladas que lo reparten: abonas tu parcela. 持续2.20秒。</li>
+<li><code>ahumadero</code>: El ahumadero. Leña que arde despacio, brasas que chascan y el humo que sale bajito por la rejilla: dejas pescado para ahumar en la conservera. 持续3.00秒。</li>
+<li><code>pastor_electrico</code>: El pastor eléctrico. Un chasquido seco en el alambre y un zumbido corto: la cerca eléctrica que guarda el ganado, o un animal que la ha tocado. 持续1.00秒。</li>
+<li><code>lata_cierre</code>: La cerradora de latas. La tapa que se asienta, el plato que gira enrollando el borde y la lata cerrada que sale por la cinta: dejas pescado para la conserva en lata. 持续2.00秒。</li>
+<li><code>desbrozadora</code>: La desbrozadora. Un motor pequeño muy revolucionado y el hilo que zumba y salta los tallos secos: desbrozas tu parcela forestal para que no prenda. 持续3.00秒。</li>
+<li><code>cultivo_fumigar</code>: La mochila pulverizadora. Dos golpes de palanca que dan presión y el siseo de la boquilla sobre las hojas: tratas la plaga de tu parcela. 持续2.20秒。</li>
+<li><code>frutal_poda</code>: La poda. La tijera de podar, tres cortes con la rama que cede, y una rama que cae entre las hojas: podas tus frutales en invierno. 持续2.20秒。</li>
+<li><code>obrador_prensa</code>: La prensa y el molino. La muela de piedra que rueda triturando y el husillo de madera que cruje al apretar: en el obrador mueles el trigo o prensas la aceituna o la uva. 持续3.00秒。</li>
+<li><code>red_cosecha</code>: La red del estanque. El agua que se levanta, los chorros que caen por las mallas y los peces que coletean: sacas con la red el lote de tu estanque. 持续2.20秒。</li>
+<li><code>sierra_cinta</code>: La sierra de cinta. Un motor que zumba, la cinta que silba y el tronco que entra escupiendo serrín: la serrería de la cooperativa convierte tus troncos en tablones. 持续3.00秒。</li>
+<li><code>estanque_peces</code>: Pienso en el estanque. Una lluvia fina de granos sobre el agua y los peces que suben a por ellos: echas el pienso a los peces de tu estanque. 持续2.00秒。</li>
+<li><code>arbol_cae</code>: Un árbol que cae. La motosierra que termina el corte, el tronco que cruje, la copa que barre el aire y el golpe contra el suelo: talas un árbol de tu parcela forestal. 持续3.40秒。</li>
 <li><code>saco_cargar</code>: 一个麻袋. 麻袋粗糙的摩擦声伴随一声沉闷的落地声：你在装扛麻袋，或储存收成。 持续1.00秒。</li>
 <li><code>palada_mineral</code>: 一铲矿石. 铁锹刮过地面，把矿石铲进铁皮矿车里。 持续1.10秒。</li>
 <li><code>linde_aviso</code>: 你偏离了犁沟. 一侧车轮碾过碎石和残茬的声响：拖拉机正往那一侧偏出犁沟。 持续0.60秒。</li>
@@ -1084,8 +1102,9 @@ li { margin-bottom: .3em; }
 <li><code>nc_baul</code>: 遗产箱子. 黄铜锁、吱呀的铰链和日记的纸页：你打开曾祖辈的箱子，走进他们1929年的回忆。 持续4.30秒。</li>
 </ul>
 <h3>抢劫、行当与委托</h3>
-<p>共25个音效。 动手前的勘察、制服与怀疑、弹簧刀决斗、侦探的分层录音、废弃场子、骗保、差事、行当的仪式和非法赛车。地图上某处的声音（摄像头、后门、配电箱、狗、瓦砾、工地、废弃场子和老太太）是循环的：结尾要留一段静音。决斗中的钢刃、格挡和空当从一侧传来：要做得很短很清晰。</p>
+<p>共26个音效。 动手前的勘察、制服与怀疑、弹簧刀决斗、侦探的分层录音、废弃场子、骗保、差事、行当的仪式和非法赛车。地图上某处的声音（摄像头、后门、配电箱、狗、瓦砾、工地、废弃场子和老太太）是循环的：结尾要留一段静音。决斗中的钢刃、格挡和空当从一侧传来：要做得很短很清晰。</p>
 <ul>
+<li><code>ring_clandestino</code>: El ring clandestino. Veinte o treinta personas que gritan y jalean bajo un techo bajo: el público de un ring clandestino en un sótano, de fondo mientras peleas. Se repite sin corte. 循环播放。 持续7.00秒。</li>
 <li><code>go_tajo</code>: 一道刀伤. 一声利落的切割和什么东西撕裂：刀战里，对手打中你，或你打中他。 持续0.35秒。</li>
 <li><code>go_moneda</code>: 仪式的硬币. 一枚硬币在桌上转着倒下：咖啡打赌的信号、钓鱼比赛里提竿的一下、科目里打拍子的节拍。 持续1.00秒。</li>
 <li><code>go_grabar</code>: 你开始录音. 两声上行提示音加一声咔哒：手机开始在动手前录制勘察，或你开始为骗保找车。 持续0.50秒。</li>

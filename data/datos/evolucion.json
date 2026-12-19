@@ -12260,6 +12260,12 @@
   "acuicultura": [
     {
       "id": "general",
+      "sonidos_alimentar": [
+        "estanque_peces"
+      ],
+      "sonidos_cosechar": [
+        "red_cosecha"
+      ],
       "lote": 1000,
       "supervivencia": 92,
       "salud_inicial": 100,
@@ -12424,7 +12430,7 @@
       "coste_pct": 25,
       "horas": 24,
       "factor": 2.0,
-      "sonido": "fuego"
+      "sonido": "ahumadero"
     },
     {
       "id": "conserva",
@@ -12433,12 +12439,21 @@
       "coste_pct": 35,
       "horas": 6,
       "factor": 1.8,
-      "sonido": "cocina_hervir"
+      "sonido": "lata_cierre"
     }
   ],
   "bosque": [
     {
       "id": "general",
+      "sonidos_talar": [
+        "arbol_cae"
+      ],
+      "sonidos_desbrozar": [
+        "desbrozadora"
+      ],
+      "sonidos_aserrar": [
+        "sierra_cinta"
+      ],
       "precio_parcela": 5000,
       "plazas": 150,
       "capacidad_madera": 40000,
@@ -12575,6 +12590,9 @@
   "ring_calle": [
     {
       "id": "general",
+      "sonidos_fondo": [
+        "ring_clandestino"
+      ],
       "abre": 22,
       "cierra": 4,
       "redada_pct": 8,

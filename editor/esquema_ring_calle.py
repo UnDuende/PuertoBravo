@@ -42,6 +42,10 @@ def _campos():
         entero = float(serie).is_integer() and float(minimo).is_integer() and float(maximo).is_integer()
         campos.append(c(k, e, "entero" if entero else "decimal", ayuda, minimo=minimo, maximo=maximo, grupo=tr("Números"), defecto=int(serie) if entero else serie))
     for k in ring_calle.AJ._l:
+        if k == "sonidos_fondo":
+            campos.append(c(k, tr("El público de fondo mientras peleas"), "refs",
+                            tr("Uno o varios sonidos del juego o de tu mod: suena uno al azar, en bucle, hasta que acaba la pelea."), ref="sonido", grupo=tr("Sonidos")))
+            continue
         if k == "tipos_lugar":
             campos.append(c(k, tr("Tipos de lugar con ring"), "textos", tr("Uno por línea: el tipo de lugar, como taberna o desguace."), grupo=tr("Números")))
             continue

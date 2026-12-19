@@ -56,6 +56,12 @@ class Ajustes:
             t = t.replace("{" + clave + "}", str(valor))
         return t
 
+    def sonido(self, k, rng=random):
+        """Un sonido al azar de una lista de nombres de sonido (las claves «sonidos_...»), o cadena vacía si no hay ninguno:
+        el juego no suena nada antes que fallar."""
+        lista = self.l.get(k) or []
+        return rng.choice(lista) if lista else ""
+
     def entre(self, minimo, maximo, rng=random):
         a, b = sorted((self.n[minimo], self.n[maximo]))
         return rng.uniform(a, b)
