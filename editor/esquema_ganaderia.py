@@ -32,6 +32,10 @@ _NUM_GANADERIA = {
     "enfermo_prod": (tr("Lo que da mientras está enfermo"), tr("De 0 a 1: con 0,5 da la mitad."), 0, 1),
     "vet_precio": (tr("Lo que cobra el veterinario"), _EUROS, 0, 100000),
     "vet_salud": (tr("Salud que recupera el ganado con el veterinario"), "", 0, 100),
+    "retirada_vet_dias": (tr("Días de periodo de retirada tras el veterinario"), tr("Lo que da el animal tratado se tira y no va al matadero. Cero: sin retirada."), 0, 90),
+    "retirada_remedio_dias": (tr("Días de periodo de retirada tras el remedio de hierbas"), tr("Cero: sin retirada."), 0, 90),
+    "remedio_cura_pct": (tr("Probabilidad de que el remedio de hierbas cure"), _PCT, 0, 100),
+    "remedio_salud": (tr("Salud que recupera el ganado con el remedio de hierbas"), "", 0, 100),
     "vacuna_precio": (tr("Lo que cuesta vacunar a un animal"), _EUROS, 0, 100000),
     "vacuna_meses": (tr("Meses que protege la vacuna"), tr("Meses de la vida real: se pasan al año del juego."), 0, 60),
     "cuarentena_prod": (tr("Lo que da el ganado en cuarentena"), tr("De 0 a 1: con 0,9 da un 10 por ciento menos."), 0, 1),
@@ -183,7 +187,7 @@ _NUM_CRIMEN = {
 }
 _FRASES_HUECOS = {
     "frases_compra_animal": "{animales}, {euros}", "frases_venta_animal": "{animal}, {euros}", "frases_compra_pienso": "{kilos}, {euros}",
-    "frases_enfermo": "{animales}", "frases_curado": "{euros}", "frases_sacrificio": "{animal}, {carne}", "frases_venta_productos": "{lista}, {euros}",
+    "frases_enfermo": "{animales}", "frases_curado": "{euros}", "frases_remedio_bien": "{animales}", "frases_remedio_mal": "{animales}", "frases_retirada": "{animales}, {dias}", "frases_sacrificio": "{animal}, {carne}", "frases_venta_productos": "{lista}, {euros}",
     "frases_venta_carne": "{kilos}, {euros}", "frases_venta_estiercol": "{kilos}, {euros}", "frases_venta_despojos": "{kilos}, {euros}",
     "frases_muerte": "{animales}", "frases_sin_sitio": "{animales}, {euros}", "frases_brote": "{enfermedad}, {animales}",
     "frases_muerte_brote": "{animales}, {enfermedad}", "frases_vacuna": "{euros}, {dias}", "frases_pasto": "{horas}, {pct}",

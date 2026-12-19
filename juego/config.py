@@ -310,6 +310,7 @@ POR_DEFECTO = {
     "frutales": True,       # los frutales, olivos y viñas de la granja (huerto.py)
     "agroindustria": True,  # el obrador de la granja y vender lo elaborado (agroindustria.py)
     "ganaderia": True,      # la ganadería de la granja: pienso, crías, pastoreo, veterinario, seguro y lo que da (ganaderia.py)
+    "ganado_retirada": True,      # el periodo de retirada del ganado tratado por el veterinario o con el remedio de hierbas (ganaderia.py)
     "campo_vida": True,     # la vida rural: concurso, verbena, rescates, catástrofes y prestigio en la cooperativa (campo_vida.py)
     "casa_rural": "normal",      # las casas rurales: normal | tranquila | no (campo_vida.py)
     "campo_conflictos": "normal",      # cuatreros, jabalíes y robar ganado: normal | pocos | no (campo_conflictos.py)

@@ -13090,6 +13090,19 @@
         "Chispa",
         "Linda",
         "Tizón"
+      ],
+      "retirada_vet_dias": 3,
+      "retirada_remedio_dias": 1,
+      "remedio_cura_pct": 70,
+      "remedio_salud": 10,
+      "frases_remedio_bien": [
+        "Les das el remedio de hierbas de tu obrador a tus {animales} enfermos: se les baja la fiebre y vuelven a comer."
+      ],
+      "frases_remedio_mal": [
+        "Les das el remedio de hierbas de tu obrador a tus {animales} enfermos, pero no les hace efecto. Habrá que llamar al veterinario."
+      ],
+      "frases_retirada": [
+        "Tus {animales} están en periodo de retirada por el tratamiento: {dias} días sin vender lo que dan ni llevarlos al matadero. Lo que dan estos días se tira."
       ]
     }
   ],
