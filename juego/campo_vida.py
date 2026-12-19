@@ -183,6 +183,7 @@ class CampoVida(Subsistema):
         pct = self.ocupacion(l)
         llenas = sum(1 for _ in range(self.habitaciones(l)) if azar.random() * 100 < pct)
         neto = llenas * (AJ.entero("precio_noche") - AJ.entero("gasto_huesped")) - AJ.entero("gasto_dia")
+        neto += p.sis.despensa_campo.desayunos(llenas)          # los desayunos que salen de tu granja (despensa_campo.py)
         nombre = p.nombre_lugar(l)
         st.stats = dict(st.stats or {})
         st.stats["noches"] = int(st.stats.get("noches", 0) or 0) + llenas
@@ -219,11 +220,12 @@ class CampoVida(Subsistema):
                 refrescar()
             return f
         if self.es_casa_rural(l.id):
+            cata = self.p.sis.despensa_campo.opciones_cata(l, hacer)      # una cata de lo que elaboras en el obrador (despensa_campo.py)
             return [Opcion(lambda: tr("Tu casa rural: {n} habitaciones a {euros} la noche. Esta temporada se llena alrededor de un {pct} por ciento").format(
                                n=self.habitaciones(l), euros=euros(AJ.entero("precio_noche")), pct=int(self.ocupacion(l))),
                            hacer(self.cerrar_casa),
                            ayuda=tr("Cada medianoche cobras las habitaciones ocupadas, menos su limpieza y su desayuno y el gasto fijo de la casa. Intro la cierra "
-                                    "como casa rural: vuelve a ser solo tu casa."))]
+                                    "como casa rural: vuelve a ser solo tu casa."))] + cata
         if self.st().casa or self.p.alquilada(l.id):
             return []
         return [Opcion(tr("Abrir esta casa como casa rural: {euros} de obras y licencia").format(euros=euros(self.coste_obras(l))), hacer(lambda: self.abrir_casa(l)),

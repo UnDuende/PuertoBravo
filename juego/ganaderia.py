@@ -315,6 +315,18 @@ class Ganaderia(Subsistema):
         st.productos, st.calidad = productos, calidades
         return round(sale, 2)
 
+    def carne_kg(self, ident):
+        """Kilos de carne de una especie que hay en el almacén, de lo sacrificado (para la cesta de la granja)."""
+        return float((self.st().carne or {}).get(ident, 0) or 0) if self.activa() else 0.0
+
+    def quitar_carne(self, ident, kg):
+        """Saca del almacén hasta esos kilos de carne de una especie y devuelve los que ha sacado."""
+        st = self.st()
+        sale = min(max(0.0, float(kg)), float((st.carne or {}).get(ident, 0) or 0))
+        if sale > 0:
+            st.carne = dict(st.carne or {}, **{ident: round(float(st.carne.get(ident, 0) or 0) - sale, 1)})
+        return round(sale, 1)
+
     def calidad_media(self, ident):
         """De 0 a 100: lo sano y bien comido que está el ganado de esa especie (para el concurso agropecuario)."""
         r = self.st().rebano.get(ident) or {}

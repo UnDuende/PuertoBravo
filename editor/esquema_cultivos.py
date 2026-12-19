@@ -1,7 +1,7 @@
 """Esquema del editor para lo que se cultiva y lo que se hace con la cosecha (data/datos/trabajos_mundo.json): el silo de
 grano (juego/agronomia.py), el suelo y las plagas de la parcela (juego/sanidad_cultivos.py), el huerto y los frutales de
-la granja (juego/huerto.py) y el obrador (juego/agroindustria.py): sus números y frases, las hortalizas, los frutales y
-las recetas del obrador."""
+la granja (juego/huerto.py), el obrador (juego/agroindustria.py) y la despensa del campo (juego/despensa_campo.py): sus
+números y frases, las hortalizas, los frutales, las recetas del obrador y qué producto de la despensa sale de cada cosa."""
 from juego.i18n import tr
 from juego import agroindustria, agronomia, despensa_campo, huerto, sanidad_cultivos
 
@@ -120,16 +120,21 @@ _NUMEROS = {
     },
     "despensa_campo": {
         "coger_horas": (tr("Horas que lleva llenar la cesta en la granja"), "", 0, 24, _D),
-        "restaurante_pct": (tr("Lo que paga de más un restaurante que la tienda"), _PCT, 0, 200, _E),
-        "restaurante_tope": (tr("Unidades de granja que compran los restaurantes cada día"), tr("Entre todos los locales. Cero: no compran nada."), 0, 1000, _E),
+        "restaurante_pct": (tr("Lo que paga un restaurante de más que la cooperativa"), _PCT, 0, 200, _E),
+        "restaurante_tope": (tr("Unidades de tu granja que compran los restaurantes cada día"), tr("Entre todos los locales. Cero: no compran nada."), 0, 1000, _E),
         "restaurante_horas": (tr("Horas que lleva hacer el reparto a un restaurante"), "", 0, 24, _D),
-        "envase_precio": (tr("Euros que cuesta cada envase de vidrio o lata"), "", 0, 1000, _D),
-        "nevera_precio": (tr("Euros que cuesta montar la cámara frigorífica"), "", 0, 100000, _E),
-        "nevera_cap": (tr("Unidades envasadas que caben en la cámara"), "", 1, 10000, _E),
-        "conserva_dias": (tr("Días que aguanta una unidad envasada"), "", 1, 3650, _E),
-        "conserva_extra_pct": (tr("Lo que pagan de más por lo envasado en la cooperativa"), _PCT, 0, 200, _E),
-        "envasar_horas": (tr("Horas que lleva envasar una tanda"), "", 0, 24, _D),
-        "conserva_vender_horas": (tr("Horas que lleva vender las conservas"), "", 0, 24, _D),
+        "menu_platos": (tr("Cosas de la cesta que pide cada día el menú del día"), "", 0, 20, _E),
+        "menu_pct": (tr("Lo que pagan de más por lo que pide el menú del día"), _PCT, 0, 200, _E),
+        "desayuno_ahorro": (tr("Euros que ahorra cada desayuno de la casa rural hecho con lo de tu granja"), tr("Cero: los desayunos no salen de la granja."), 0, 100, _E),
+        "cata_cada": (tr("Días entre una cata y la siguiente en tu casa rural"), "", 1, 365, _E),
+        "cata_precio": (tr("Euros que paga cada asistente a una cata"), "", 1, 1000, _E),
+        "cata_personas_hab": (tr("Personas que vienen a la cata por cada habitación llena"), "", 0, 10, _D),
+        "cata_por_unidad": (tr("Asistentes que se reparten cada unidad de lo elaborado"), "", 1, 50, _E),
+        "cata_minimo": (tr("Unidades de lo elaborado que hacen falta para una cata"), "", 1, 100, _E),
+        "cata_horas": (tr("Horas que lleva una cata"), "", 0, 24, _D),
+        "cata_prestigio": (tr("Prestigio en la cooperativa que da cada cata"), "", 0, 20, _E),
+        "compost_kg_unidad": (tr("Kilos de compost de cada unidad de comida que se echa a perder"), "", 0, 10, _D),
+        "compost_bancal_kg": (tr("Kilos de compost de un bancal del huerto que se seca"), "", 0, 1000, _D),
     },
 }
 
@@ -191,22 +196,15 @@ _FRASES = {
         "frases_mayor": (tr("Vender a la cooperativa al por mayor"), "{lista} y {euros}"),
     },
     "despensa_campo": {
-        "frases_cesta": (tr("Llevar cosecha de la granja a casa"), "{detalle}"),
+        "tipos_restaurante": (tr("Tipos de lugar que compran lo de tu granja"), ""),
+        "frases_cesta": (tr("Llevar a casa lo de la granja"), "{detalle}"),
         "frases_falta_sitio": (tr("No cabe más en la bolsa de la compra"), ""),
         "frases_no_queda": (tr("Ya no queda de eso en la granja"), ""),
-        "frases_rest": (tr("Vender género de la granja a un restaurante"), "{lugar}, {detalle} y {euros}"),
-        "frases_rest_hecho": (tr("Ya le has llevado género hoy"), "{lugar}"),
-        "frases_rest_nada": (tr("No hay nada que interese al restaurante"), ""),
-        "frases_nevera_comprada": (tr("Montar la cámara frigorífica"), "{euros} y {cap}"),
-        "frases_nevera_ya": (tr("La cámara ya estaba montada"), ""),
-        "frases_envases_comprados": (tr("Comprar envases"), "{n} y {euros}"),
-        "frases_sin_envases": (tr("No quedan envases"), ""),
-        "frases_sin_nevera": (tr("Falta la cámara frigorífica"), ""),
-        "frases_nevera_llena": (tr("La cámara está llena"), ""),
-        "frases_envasado": (tr("Envasar una tanda"), "{n}, {producto} y {dias}"),
-        "frases_sin_conservas": (tr("No hay conservas en la cámara"), ""),
-        "frases_conserva_vendida": (tr("Vender las conservas en la cooperativa"), "{detalle} y {euros}"),
-        "frases_conserva_caducada": (tr("Se han caducado conservas"), "{n}"),
+        "frases_rest": (tr("Vender lo de tu granja a un restaurante"), "{lugar}, {detalle} y {euros}"),
+        "frases_rest_hecho": (tr("Hoy los restaurantes ya no compran más"), ""),
+        "frases_rest_nada": (tr("No hay nada que interese a la cocina"), ""),
+        "frases_desayunos": (tr("Los desayunos de la casa rural salen de tu granja"), "{n} y {euros}"),
+        "frases_cata": (tr("Una cata en tu casa rural"), "{personas}, {detalle} y {euros}"),
     },
 }
 _MODULOS = {"agronomia": agronomia, "sanidad_cultivos": sanidad_cultivos, "huerto": huerto, "agroindustria": agroindustria,
@@ -221,6 +219,9 @@ def _campos(seccion):
         campos.append(c(k, e, t, ayuda, minimo=minimo, maximo=maximo, grupo=tr("Números"), defecto=int(serie) if t == _E else serie))
     for k in aj._l:
         e, huecos = _FRASES[seccion][k]
+        if k == "tipos_restaurante":
+            campos.append(c(k, e, "textos", tr("Uno por línea, como en el campo Tipo de un lugar: comida, taberna, bar, pizzeria, hotel."), grupo=tr("Números")))
+            continue
         if k.startswith("sonidos_"):
             campos.append(c(k, e, "refs", tr("Uno o varios sonidos del juego o de tu mod: suena uno al azar."), ref="sonido", grupo=tr("Sonidos")))
             continue
@@ -235,11 +236,21 @@ ESQUEMAS = {
     "ajuste_huerto": {"titulo": tr("El huerto y los frutales: números y frases"), "campos": _campos("huerto")},
     "ajuste_agroindustria": {"titulo": tr("El obrador de la granja: números y frases"), "campos": _campos("agroindustria")},
     "ajuste_despensa_campo": {"titulo": tr("La despensa del campo: números y frases"), "campos": _campos("despensa_campo")},
-    "cesta_granja": {"titulo": tr("De la granja a la despensa de casa"), "resumen": lambda d: tr('{get}: {get2}').format(get=d.get("id", "?"), get2=d.get("clave", "?")), "campos": [
-        c("id", tr("Producto de la despensa"), req=True, ayuda=tr("El identificador del producto de vida.json, por ejemplo tomates o leche.")),
-        c("origen", tr("De dónde sale"), req=True, ayuda=tr("huerto, agronomia, ganaderia o agroindustria.")),
-        c("clave", tr("Identificador en su origen"), req=True, ayuda=tr("El cultivo, la hortaliza, el fruto, el animal o la receta del obrador: lechugas, manzanas, leche, leche_cabra, harina.")),
-        c("kg_por_unidad", tr("Kilos o unidades de origen de cada unidad de despensa"), "decimal", minimo=0.01, maximo=1000, defecto=1, req=True)]},
+    "cesta_granja": {"titulo": tr("De la granja a la despensa de casa"), "resumen": lambda d: tr('{get}: {get2}').format(get=d.get("producto") or d.get("id", "?"), get2=d.get("clave", "?")), "campos": [
+        c("id", tr("Identificador"), req=True, ayuda=tr("Si coincide con un producto de las tiendas de comida, es ese producto: tomates, leche.")),
+        c("producto", tr("Producto de las tiendas de comida"), ayuda=tr("Para dar el mismo producto desde dos sitios, como la carne picada de la vaca y la del cerdo. "
+                                                                        "Sin valor, el del identificador.")),
+        c("origen", tr("De dónde sale"), "opcion", req=True, defecto="huerto",
+          ops=[("huerto", tr("El huerto y los frutales")), ("agronomia", tr("El silo de la parcela")), ("ganaderia", tr("Lo que da tu ganado: leche y huevos")),
+               ("carne", tr("La carne de tu ganado")), ("agroindustria", tr("El obrador"))]),
+        c("clave", tr("Identificador en su origen"), req=True,
+          ayuda=tr("La hortaliza o el fruto (lechugas, manzanas), el cultivo de la parcela (tomate), lo que da el ganado (leche, leche_cabra, huevos), "
+                   "la especie para la carne (gallina, vaca) o la receta del obrador (harina, queso).")),
+        c("kg_por_unidad", tr("Kilos, litros o unidades de origen de cada lote"), "decimal", tr("Seis huevos hacen media docena; dos kilos, un melón."),
+          minimo=0.01, maximo=1000, defecto=1, req=True),
+        c("da", tr("Unidades de la despensa que salen de cada lote"), "entero", tr("Un queso curado de un kilo son cuatro cuñas. Sin valor, una."), minimo=1, maximo=100),
+        c("desayuno", tr("Sirve para los desayunos de la casa rural"), "si_no", tr("Solo vale en lotes de una unidad.")),
+        c("cata", tr("Se da a probar en las catas de la casa rural"), "si_no", tr("Lo elaborado en el obrador: el vino, el queso, el aceite."))]},
     "hortaliza": {"titulo": tr("Hortaliza del huerto"), "resumen": lambda d: tr('{get}: {get2} días').format(get=d.get("nombre", "?"), get2=d.get("dias", 5)), "campos": [
         c("id", tr("Identificador"), req=True),
         c("nombre", tr("Nombre"), req=True, ayuda=tr("En minúscula y en plural, como va en una frase: lechugas, judías verdes.")),

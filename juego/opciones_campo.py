@@ -19,7 +19,7 @@ def opciones(si_no, lista_p, D):
     ops += sanidad_cultivos.opciones(lista_p, si_no, D)      # el suelo y las plagas de la parcela, y la ayuda de buenas prácticas
     ops += huerto.opciones(si_no, D)                         # el huerto y los frutales de la granja
     ops += agroindustria.opciones(si_no, D)                  # el obrador de la granja
-    ops += despensa_campo.opciones(si_no)                    # la cesta de la granja a casa y el reparto a restaurantes
+    ops += despensa_campo.opciones(lista_p, D)               # lo de tu granja en casa, en los restaurantes, en la casa rural y en el compost
     ops += ganaderia.opciones(si_no)                    # la ganadería de la granja, el pastoreo y el perro pastor
     ops += campo_vida.opciones(si_no, lista_p)          # la vida rural y las casas rurales
     ops += campo_conflictos.opciones(lista_p)           # los cuatreros, los jabalíes y robar ganado
