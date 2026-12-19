@@ -12571,5 +12571,111 @@
       "tablon_precio": 0.4,
       "sonido": "tierra_pala"
     }
+  ],
+  "ring_calle": [
+    {
+      "id": "general",
+      "abre": 22,
+      "cierra": 4,
+      "redada_pct": 8,
+      "redada_puntos": 2,
+      "cierre_dias": 56,
+      "recompensa_denuncia": 150,
+      "prestigio_denuncia": 3,
+      "represalia_pct": 30,
+      "represalia_dano": 25,
+      "fama_victoria": 1.5,
+      "tipos_lugar": [
+        "taberna",
+        "desguace"
+      ],
+      "frases_cerrado_hora": [
+        "A estas horas no hay nadie abajo. El ring abre de noche, de las {abre} a las {cierra}."
+      ],
+      "frases_hoy": [
+        "Esta noche ya has peleado. Vuelve otra noche."
+      ],
+      "frases_clausurado": [
+        "El ring está precintado por la policía desde tu denuncia. Abrirá otra vez dentro de {dias} días, si es que vuelve."
+      ],
+      "frases_entrada": [
+        "Bajas a la trastienda. Humo, gritos y un círculo de serrín. Pagas tu parte de la bolsa, {euros}, y te quitas la chaqueta."
+      ],
+      "frases_gana": [
+        "Te llevas la bolsa: {euros}. En la calle ya se habla de ti."
+      ],
+      "frases_redada": [
+        "¡La policía! Entran por la puerta de atrás y todo el mundo sale corriendo. La bolsa se queda en la mesa y tú te vas con la policía detrás."
+      ],
+      "frases_denuncia": [
+        "Cuentas en la comisaría lo del ring de {lugar}. Esa misma noche lo precintan. Te dan las gracias y una recompensa de {euros}."
+      ],
+      "frases_ya_denunciado": [
+        "Ese ring ya está precintado."
+      ],
+      "frases_represalia": [
+        "Los del ring de {lugar} se han enterado de quién los denunció. Te esperaban en un portal: te dan una paliza y pierdes {dano} de salud."
+      ]
+    }
+  ],
+  "luchas_ring": [
+    {
+      "id": "callejera",
+      "nombre": "una pelea a puño limpio",
+      "entrada": 50,
+      "premio": 250,
+      "premio_victoria": 40,
+      "victorias_tope": 10,
+      "asaltos": 1,
+      "salud": 55,
+      "salud_asalto": 0,
+      "salud_victoria": 15,
+      "rivales": [
+        "el Toro del muelle",
+        "la Pantera",
+        "el Sastre",
+        "Manos de Piedra",
+        "la Sombra"
+      ]
+    },
+    {
+      "id": "jaula",
+      "nombre": "la jaula del almacén",
+      "entrada": 150,
+      "premio": 700,
+      "premio_victoria": 100,
+      "victorias_tope": 10,
+      "asaltos": 2,
+      "salud": 60,
+      "salud_asalto": 15,
+      "salud_victoria": 15,
+      "rivales": [
+        "el Carbonero",
+        "la Grúa",
+        "el Callado de la lonja",
+        "Cabeza de Yunque",
+        "la Marinera"
+      ]
+    },
+    {
+      "id": "noche_grande",
+      "nombre": "la noche grande del ring",
+      "entrada": 400,
+      "premio": 2000,
+      "premio_victoria": 250,
+      "victorias_tope": 10,
+      "asaltos": 3,
+      "salud": 65,
+      "salud_asalto": 20,
+      "salud_victoria": 18,
+      "rivales": [
+        "el Campeón del barrio",
+        "la Apisonadora Negra",
+        "el Matarife",
+        "la Tormenta",
+        "el Último Turno",
+        "Puño de Ancla"
+      ]
+    }
   ]
 }

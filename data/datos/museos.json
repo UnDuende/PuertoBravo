@@ -868,5 +868,122 @@
       "id": "alameda",
       "lugar": "cementerio"
     }
+  ],
+  "criptas": [
+    {
+      "id": "general",
+      "dano_min": 12,
+      "dano_max": 30,
+      "despacio_horas": 1.5,
+      "despacio_derrumbe": 0.5,
+      "noche_vigilante": 0.4,
+      "delito_puntos": 3,
+      "prestigio_pillado": 4,
+      "venta_pillado_pct": 15,
+      "donar_prestigio": 2,
+      "donar_fama": 1,
+      "seg_paso": 4,
+      "frases_hoy": [
+        "Hoy ya has bajado a las criptas. Vuelve mañana."
+      ],
+      "frases_bajada": [
+        "Empujas la reja oxidada y bajas los escalones de piedra con la linterna. Huele a humedad y a cera vieja."
+      ],
+      "frases_oscuridad": [
+        "Abajo no se oye nada más que el agua que gotea. Los nichos se abren a los dos lados del pasillo."
+      ],
+      "frases_como": [
+        "El techo cruje. ¿Cómo avanzas?"
+      ],
+      "frases_despacio": [
+        "Avanzas despacio, tanteando cada viga antes de pasar."
+      ],
+      "frases_deprisa": [
+        "Vas deprisa, sin mirar mucho dónde pisas."
+      ],
+      "frases_hallazgo": [
+        "Entre el polvo de un nicho encuentras {pieza}. Lo guardas en la mochila."
+      ],
+      "frases_mochila_llena": [
+        "Encuentras {pieza}, pero en la mochila no te cabe y lo dejas donde estaba."
+      ],
+      "frases_vacio": [
+        "Recorres pasillos y nichos vacíos. Esta vez no encuentras nada de valor."
+      ],
+      "frases_derrumbe": [
+        "Un tramo del techo cede con un crujido. Las piedras te alcanzan: pierdes {dano} de salud y sales a rastras, sin nada."
+      ],
+      "frases_salida": [
+        "Subes los escalones y vuelves a cerrar la reja."
+      ],
+      "frases_vigilante": [
+        "En la verja te para el vigilante del cementerio. Te registra, se queda con {piezas} y llama a la policía: expolio de tumbas."
+      ],
+      "frases_perista": [
+        "El prestamista se va de la lengua: la policía ya sabe que vendes piezas sacadas de las tumbas."
+      ],
+      "frases_donar": [
+        "Entregas al museo lo que sacaste de las criptas: {piezas}. Te dan las gracias en público y lo estudiarán."
+      ],
+      "frases_fin": [
+        "Vuelves a la luz con {pieza}."
+      ],
+      "frases_fin_nada": [
+        "Vuelves a la luz con las manos vacías."
+      ],
+      "bucles": [
+        "galeria_mina"
+      ],
+      "sonidos": [
+        "crujido_entibado",
+        "pecio_cruje"
+      ]
+    }
+  ],
+  "sitios_cripta": [
+    {
+      "id": "capilla_vieja",
+      "nombre": "la cripta de la capilla vieja",
+      "coste": 15,
+      "horas": 2,
+      "derrumbe_pct": 10,
+      "hallazgo_pct": 50,
+      "vigilante_pct": 25,
+      "piezas": [
+        "moneda_plata_antigua",
+        "lucerna_bronce",
+        "rosario_hueso",
+        "cruz_hierro"
+      ]
+    },
+    {
+      "id": "panteon_noble",
+      "nombre": "el panteón de las familias ricas",
+      "coste": 25,
+      "horas": 3,
+      "derrumbe_pct": 15,
+      "hallazgo_pct": 45,
+      "vigilante_pct": 35,
+      "piezas": [
+        "broche_azabache",
+        "anillo_sello",
+        "relicario_plata"
+      ]
+    },
+    {
+      "id": "catacumbas",
+      "nombre": "las catacumbas bajo el cementerio",
+      "coste": 40,
+      "horas": 4,
+      "derrumbe_pct": 25,
+      "hallazgo_pct": 55,
+      "vigilante_pct": 15,
+      "piezas": [
+        "estatuilla_terracota",
+        "caliz_estano",
+        "mascara_funeraria",
+        "moneda_plata_antigua"
+      ]
+    }
   ]
 }

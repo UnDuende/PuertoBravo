@@ -428,6 +428,7 @@ def opciones_empenos(p, l, refrescar):
         def f():
             x = j.mochila.pop(k)
             n = p.moc_precio(x, l)
+            p.sis.criptas.vendida(x)                              # lo sacado de las tumbas: el perista puede hablar (criptas.py)
             if x.get("robado"):
                 p.hon_negro(n)                                    # lo robado es dinero que no puedes justificar
                 from .social_red import venta_mercado
@@ -445,7 +446,9 @@ def opciones_empenos(p, l, refrescar):
             total += n
             negro += n if x.get("robado") else 0
         robados = len([x for x in j.mochila if x.get("robado")])
-        j.mochila = []
+        vendidas, j.mochila = j.mochila, []
+        for x in vendidas:
+            p.sis.criptas.vendida(x)
         if negro:
             p.hon_negro(negro)
             from .social_red import venta_mercado

@@ -320,6 +320,8 @@ POR_DEFECTO = {
     "acuicultura": "normal",       # el estanque de engorde de la lonja: normal (con enfermedades y temporales) | tranquila | no (acuicultura.py)
     "conservera": "normal",        # curar la pesca en salazón, al humo o en lata: normal | corta (la mitad de espera) | no (conservera.py)
     "bosque": "normal",            # la parcela forestal de la cooperativa: normal (con incendios en verano) | sin_incendios | no (bosque.py)
+    "criptas": "normal",           # bajar a las criptas del cementerio: normal | suave (la mitad de derrumbes y de que te pillen) | no (criptas.py)
+    "ring_calle": "normal",        # el ring clandestino de noche y denunciarlo: normal | suave (la mitad de redadas y represalias) | no (ring_calle.py)
     "negocios_vivos": True,        # reseñas, limpieza, inspecciones, críticos, plantilla, rivales, traspaso y premios (negocios_vivos.py, issue 144)
     "cambio_manual": False,        # conducir con marchas: Mayúsculas flechas (vehiculos_mas.py, issue 143)
     "carretera_conducir": "preguntar",   # las carreteras entre localidades se conducen: preguntar | siempre | viaje | nunca (carretera.py)
@@ -922,6 +924,8 @@ OPCIONES = {
     "acuicultura": ["normal", "tranquila", "no"],
     "conservera": ["normal", "corta", "no"],
     "bosque": ["normal", "sin_incendios", "no"],
+    "criptas": ["normal", "suave", "no"],
+    "ring_calle": ["normal", "suave", "no"],
     "proteccion_consecuencias": ["normales", "suaves", "duras", "ninguna"],
     "encargos_riesgo": ["normal", "bajo", "alto"],
     "prestamo_riesgo": ["normal", "bajo", "alto"],
