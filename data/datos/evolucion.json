@@ -13970,5 +13970,40 @@
         "Ya no hace falta: la emergencia del campo se ha resuelto sin ti."
       ]
     }
+  ],
+  "farmacia_clinica": [
+    {
+      "id": "general",
+      "caduca_dias": 56,
+      "max_cajas": 3,
+      "sueno_velocidad": 0.92,
+      "mezcla_salud": 5,
+      "mezcla_animo": 3,
+      "con_sueno": [
+        "resfriado",
+        "alergia"
+      ],
+      "no_mezclar": [
+        "resfriado+resaca"
+      ],
+      "frases_compra": [
+        "Compras {remedio} para el botiquín por {euros}. Caduca dentro de {dias} días."
+      ],
+      "frases_caducado": [
+        "Se te ha caducado {remedio} del botiquín: lo llevas al punto de recogida de la farmacia."
+      ],
+      "frases_no_hace_falta": [
+        "Ahora no tienes nada que se cure con {remedio}. Las medicinas se toman cuando hacen falta, no por si acaso."
+      ],
+      "frases_ya_hoy": [
+        "Hoy ya has tomado {remedio}. Tomar más no te va a curar antes."
+      ],
+      "frases_sueno": [
+        "Te da un poco de sueño: hoy vas algo más despacio. Mejor no ponerse al volante."
+      ],
+      "frases_mezcla": [
+        "Te sienta mal: {remedio} lleva lo mismo que lo que ya te has tomado hoy. No se deben juntar; mira siempre el prospecto."
+      ]
+    }
   ]
 }

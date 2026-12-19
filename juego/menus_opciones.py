@@ -1280,7 +1280,7 @@ def opciones(app, abrir=True, construir=False):
                      "Te defiendes por partes: tu declaración, las pruebas y la oferta de última hora de la otra parte, y según lo que elijas y la suerte, tu pareja se lleva más o menos. "
                      "Si no vas, se dicta sin ti. Con no, se firma sin juicio, como antes. Hace falta la separación y el divorcio realistas."),
                   depende=D("adultos", "pareja_familiar", "separacion_divorcio", cuando=lambda c: (c["adultos"] or c["pareja_familiar"]) and c["separacion_divorcio"], cadena=False)),
-            *salud.opciones(lista_p),                    # enfermedades comunes, médico, farmacia y seguro (issue 141)
+            *salud.opciones(lista_p, si_no),             # enfermedades comunes, médico, farmacia, seguro y el botiquín (issue 141)
             *movil_vivo.opciones(lista_p),               # las llamadas de desconocidos y la batería del móvil (issue 141)
             *carnes.opciones(lista_p),                   # el carné de moto, el de coche y la licencia de armas (issue 141)
             *oficios_jugados.opciones(si_no),            # enfermero, médico, abogado, periodista... jugados (issue 141)

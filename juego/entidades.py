@@ -41,6 +41,7 @@ from .estado_bosque import EstadoBosque
 from .estado_maquinaria_campo import EstadoMaquinariaCampo
 from .estado_servicios_rurales import EstadoServiciosRurales
 from .estado_emergencias_campo import EstadoEmergenciasCampo
+from .estado_farmacia_clinica import EstadoFarmaciaClinica
 from .estado_criptas import EstadoCriptas
 from .estado_ring_calle import EstadoRingCalle
 from .subsistemas import Estado
@@ -101,6 +102,7 @@ class Jugador:
         self.maquinaria_campo = EstadoMaquinariaCampo()  # tractor, cosechadora y alquileres de la granja (maquinaria_campo.py)
         self.servicios_rurales = EstadoServiciosRurales()  # el voluntariado del pueblo (servicios_rurales.py)
         self.emergencias_campo = EstadoEmergenciasCampo()  # el aviso de emergencia del campo y las veces que has acudido (emergencias_campo.py)
+        self.farmacia_clinica = EstadoFarmaciaClinica()  # el botiquín de casa y lo que has tomado hoy (farmacia_clinica.py)
         self.criptas = EstadoCriptas()                # las bajadas a las criptas del cementerio (criptas.py)
         self.ring_calle = EstadoRingCalle()           # los rings clandestinos que conoces y los que has denunciado (ring_calle.py)
         self.negocios_vivos = EstadoNegociosVivos()   # reseñas, limpieza, críticos y premios de tus negocios (negocios_vivos.py, issue 144)

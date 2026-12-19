@@ -314,6 +314,7 @@ POR_DEFECTO = {
     "campo_vida": True,     # la vida rural: concurso, verbena, rescates, catástrofes y prestigio en la cooperativa (campo_vida.py)
     "servicios_rurales": True,  # el voluntariado del pueblo, en la cooperativa del campo (servicios_rurales.py)
     "emergencias_campo": "normal",      # las emergencias del campo: normal | pocas | no (emergencias_campo.py)
+    "farmacia_clinica": True,      # el botiquín de casa: caducidad, una dosis al día, el sueño y las mezclas (farmacia_clinica.py)
     "casa_rural": "normal",      # las casas rurales: normal | tranquila | no (campo_vida.py)
     "campo_conflictos": "normal",      # cuatreros, jabalíes y robar ganado: normal | pocos | no (campo_conflictos.py)
     "campo_crimen": "normal",      # los delitos del campo: normal | suave | realista | no (campo_crimen.py)
