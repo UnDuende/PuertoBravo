@@ -1,8 +1,10 @@
-"""Esquema del editor para la ganadería, la vida rural y lo malo del campo (ganaderia.py, campo_vida.py, campo_conflictos.py y
-campo_crimen.py, con sus datos en data/datos/evolucion.json): los números y las frases de cada ajuste, las especies de
-ganado, sus enfermedades y los encargos de sabotaje."""
+"""Esquema del editor para la ganadería, la vida rural y lo malo del campo (ganaderia.py, ganado_aprovecha.py, apicultura.py,
+riesgos_campo.py, campo_vida.py, campo_conflictos.py y campo_crimen.py, con sus datos en data/datos/evolucion.json): los
+números y las frases de cada ajuste, las especies de ganado, sus enfermedades y los encargos de sabotaje. Además, a los
+cultivos, las hortalizas y los frutales les pone cuánto les importan las abejas, y a las recetas del obrador cómo se dice
+lo que no se pesa en kilos (las pieles)."""
 from juego.i18n import tr
-from juego import campo_conflictos, campo_crimen, campo_vida, ganaderia
+from juego import apicultura, campo_conflictos, campo_crimen, campo_vida, ganaderia, ganado_aprovecha, riesgos_campo
 
 
 def c(k, e, t="texto", ayuda="", **kw):
@@ -62,6 +64,79 @@ _NUM_GANADERIA = {
     "seguro_pct": (tr("Cuota semanal del seguro agrario"), tr("Por ciento de lo que vale el ganado."), 0, 100),
     "seguro_cubre": (tr("Lo que paga el seguro agrario de una pérdida"), tr("Por ciento de lo que valían los animales."), 0, 100),
     "ayuda_ugm": (tr("Ayuda de la temporada por unidad de ganado"), _EUROS, 0, 100000),
+    "retirada_leche_dias": (tr("Días sin vender la leche tras medicar"), tr("Días de la vida real: se pasan al año del juego. Cero, sin retirada."), 0, 365),
+    "retirada_carne_dias": (tr("Días sin sacrificar tras medicar"), tr("Días de la vida real: se pasan al año del juego. Cero, sin retirada."), 0, 365),
+    "sebo_precio": (tr("Lo que paga el tratante por un kilo de sebo"), _EUROS, 0, 1000),
+    "plumas_precio": (tr("Lo que paga el tratante por un kilo de plumas"), _EUROS, 0, 1000),
+}
+_NUM_APROVECHA = {
+    "despiece_pct": (tr("Lo que se paga de más por la carne despiezada"), _PCT, 0, 200),
+    "despiece_kg_hora": (tr("Kilos de carne que se despiezan en una hora"), "", 1, 1000),
+    "compost_lote": (tr("Kilos de estiércol de una pila de compost"), "", 1, 100000),
+    "compost_merma": (tr("Peso que pierde el estiércol al hacerse compost"), _PCT, 0, 99),
+    "compost_dias": (tr("Días que tarda en hacerse el compost"), tr("Días de la vida real: se pasan al año del juego."), 1, 1000),
+    "compost_horas": (tr("Horas de apilar el estiércol"), _HORAS, 0, 24),
+    "compost_abono": (tr("Lo que abona un kilo de compost"), tr("En kilos de estiércol: con 2, el doble."), 0.1, 10),
+    "compost_precio": (tr("Lo que paga un vivero por un kilo de compost"), _EUROS, 0, 100),
+    "heno_primavera": (tr("Kilos de heno de una siega en primavera"), tr("Cero: en esa estación no se siega."), 0, 100000),
+    "heno_verano": (tr("Kilos de heno de una siega en verano"), tr("Cero: en esa estación no se siega."), 0, 100000),
+    "heno_otono": (tr("Kilos de heno de una siega en otoño"), tr("Cero: en esa estación no se siega."), 0, 100000),
+    "heno_invierno": (tr("Kilos de heno de una siega en invierno"), tr("Cero: en esa estación no se siega."), 0, 100000),
+    "heno_equivale": (tr("Lo que vale un kilo de heno como pienso"), _PCT, 1, 200),
+    "heno_horas": (tr("Horas de segar y empacar el prado"), _HORAS, 0, 24),
+    "heno_coste": (tr("Alquiler de la empacadora y el gasóleo de una siega"), _EUROS, 0, 100000),
+    "pienso_trigo": (tr("Kilos de trigo de una molienda para pienso"), "", 1, 100000),
+    "pienso_corrector": (tr("Kilos de corrector que se le mezclan"), "", 0, 100000),
+    "corrector_precio": (tr("Precio del kilo de corrector"), _EUROS, 0, 100),
+    "pienso_horas": (tr("Horas de una molienda"), _HORAS, 0, 24),
+    "digestor_precio": (tr("Precio del digestor de biogás"), _EUROS, 0, 1000000),
+    "digestor_kwh_kg": (tr("Kilovatios hora que da un kilo de estiércol"), "", 0, 10),
+    "kwh_precio": (tr("Lo que paga la red por un kilovatio hora"), _EUROS, 0, 10),
+}
+_NUM_APICULTURA = {
+    "precio_colmena": (tr("Precio de una colmena con su enjambre"), _EUROS, 0, 100000),
+    "colmenas_max": (tr("Colmenas que caben en la granja"), "", 1, 1000),
+    "miel_dia": (tr("Kilos de miel que hace una colmena sana un día de flor"), "", 0.01, 10),
+    "cera_dia": (tr("Kilos de cera que deja una colmena con esa miel"), "", 0, 10),
+    "flor_primavera": (tr("Flor en primavera"), tr("Por ciento: lo que hacen las abejas y si polinizan."), 0, 100),
+    "flor_verano": (tr("Flor en verano"), tr("Por ciento: lo que hacen las abejas y si polinizan."), 0, 100),
+    "flor_otono": (tr("Flor en otoño"), tr("Por ciento: lo que hacen las abejas y si polinizan."), 0, 100),
+    "flor_invierno": (tr("Flor en invierno"), tr("Por ciento: lo que hacen las abejas y si polinizan."), 0, 100),
+    "colmena_llena": (tr("Kilos de miel que caben en una colmena sin catar"), "", 1, 1000),
+    "catar_min": (tr("Kilos por colmena para poder catar"), "", 0, 100),
+    "catar_horas": (tr("Horas de catar cada colmena"), _HORAS, 0.01, 24),
+    "miel_precio": (tr("Lo que paga la cooperativa por un kilo de miel a granel"), _EUROS, 0, 1000),
+    "cera_precio": (tr("Lo que paga la cooperativa por un kilo de cera"), _EUROS, 0, 1000),
+    "precio_var": (tr("Lo que sube o baja cada día el precio de la miel y la cera"), _PCT, 0, 100),
+    "varroa_pct": (tr("Probabilidad diaria de que entre la varroa"), _PCT, 0, 100),
+    "varroa_prod": (tr("Lo que dejan de hacer las colmenas con varroa"), _PCT, 0, 100),
+    "varroa_muerte_pct": (tr("Probabilidad diaria de perder una colmena con varroa"), _PCT, 0, 100),
+    "tratar_precio": (tr("Lo que cuesta tratar una colmena de varroa"), _EUROS, 0, 10000),
+    "tratar_horas": (tr("Horas de tratar cada colmena"), _HORAS, 0.01, 24),
+    "robo_pct": (tr("Probabilidad diaria de que roben una colmena"), _PCT, 0, 100),
+    "bono_colmena": (tr("Lo que sube la cosecha cada colmena sana"), tr("Por ciento, en un cultivo que depende del todo de las abejas."), 0, 100),
+    "bono_max": (tr("Lo que sube la cosecha como mucho"), _PCT, 0, 200),
+}
+_NUM_RIESGOS = {
+    "calor_pct": (tr("Probabilidad de un golpe de calor"), tr("Por ciento cada tres horas al sol en verano."), 0, 100),
+    "garrapata_pct": (tr("Probabilidad de una garrapata al pastar"), _PCT, 0, 100),
+    "corte_pct": (tr("Probabilidad de cortarte al despiezar, sacrificar o segar"), _PCT, 0, 100),
+    "coz_pct": (tr("Probabilidad de una coz al sujetar a un animal"), _PCT, 0, 100),
+    "zoonosis_brote_pct": (tr("Probabilidad de brucelosis al sacrificar un animal con brote"), _PCT, 0, 100),
+    "zoonosis_pct": (tr("Probabilidad de brucelosis al sacrificar un animal sin vacunar"), _PCT, 0, 100),
+    "fitosanitario_pct": (tr("Probabilidad de intoxicarte al tratar una plaga con química"), _PCT, 0, 100),
+    "picadura_pct": (tr("Probabilidad de picaduras al catar"), _PCT, 0, 100),
+    "alergia_pct": (tr("Probabilidad de reacción a las picaduras si eres alérgico"), _PCT, 0, 100),
+    "tetanos_pct": (tr("Probabilidad de tétanos en una herida sin vacunar"), _PCT, 0, 100),
+    "corte_dano": (tr("Salud que quita un corte"), "", 1, 100),
+    "coz_dano": (tr("Salud que quita una coz"), "", 1, 100),
+    "picadura_dano": (tr("Salud que quitan las picaduras"), "", 0, 100),
+    "epi_precio": (tr("Precio del equipo de protección del campo"), _EUROS, 0, 100000),
+    "epi_usos": (tr("Faenas con riesgo que dura el equipo"), "", 1, 1000),
+    "epi_quita": (tr("Riesgo que quita el equipo"), _PCT, 0, 100),
+    "vacuna_precio": (tr("Precio de la vacuna del tétanos"), _EUROS, 0, 10000),
+    "vacuna_anios": (tr("Años que protege la vacuna del tétanos"), tr("Años de la vida real: se pasan al año del juego."), 1, 100),
+    "pocos_pct": (tr("Riesgo que queda con la opción en pocos"), tr("Por ciento del de siempre."), 1, 100),
 }
 _NUM_VIDA = {
     "obras_pct": (tr("Obras para abrir una casa rural"), tr("Por ciento del precio de la casa."), 0, 100),
@@ -199,6 +274,13 @@ _FRASES_HUECOS = {
     "frases_ayuda_inflada": "{ugm}, {real}, {euros}", "frases_inspeccion_ayuda": "{euros}", "frases_engorde": "{animales}, {dias}",
     "frases_decomiso": "{animal}, {euros}", "frases_lavado": "{euros}, {comision}", "frases_lavado_mal": "{euros}", "frases_multa_pagada": "{euros}",
     "frases_soborno_bien": "{euros}", "frases_inspeccion_vence": "{euros}",
+    "frases_retirada_leche": "{animales}, {dias}", "frases_retirada_carne": "{animales}, {dias}", "frases_retirada": "{leche}, {carne}",
+    "frases_subproductos": "{lista}",
+    "frases_despiece": "{horas}, {kilos}, {sebo}", "frases_despiece_sin_sebo": "{horas}, {kilos}", "frases_compost": "{kilos}, {dias}, {compost}",
+    "frases_compost_listo": "{kilos}", "frases_venta_compost": "{kilos}, {euros}", "frases_heno": "{horas}, {euros}, {kilos}, {pienso}",
+    "frases_pienso_propio": "{trigo}, {corrector}, {euros}, {pienso}", "frases_digestor": "{euros}", "frases_venta_subproductos": "{lista}, {euros}",
+    "frases_montar": "{n}, {euros}", "frases_catar": "{miel}, {cera}, {colmenas}", "frases_muere": "{n}", "frases_tratada": "{euros}, {horas}",
+    "frases_venta": "{lista}, {euros}", "frases_epi": "{euros}, {usos}", "frases_robada": "{n}",
 }
 _LISTAS = {"nombres_perro": tr("Nombres de los cachorros de pastor"), "tipos_localidad": tr("Tipos de localidad donde puede haber casas rurales")}
 
@@ -216,6 +298,10 @@ def _campos(aj, nums):
         campos.append(c(k, e, "entero" if entero else "decimal", ayuda, minimo=minimo, maximo=maximo, grupo=tr("Números"),
                         defecto=int(serie) if entero else serie))
     for k in aj._l:
+        if k.startswith("sonidos_"):
+            campos.append(c(k, tr("Sonidos: {que}").format(que=k.replace("sonidos_", "").replace("_", " ")), "refs",
+                            tr("Uno o varios sonidos del juego o de tu mod: suena uno al azar."), ref="sonido", grupo=tr("Sonidos")))
+            continue
         huecos = _FRASES_HUECOS.get(k, "")
         ayuda = tr("Uno por línea.") if k in _LISTAS else (tr("Una por línea; se dice una al azar. ") + ((tr("Huecos: ") + huecos + ". ") if huecos else "")
                                                           + tr("[o|a] cambia con tu protagonista."))
@@ -256,10 +342,24 @@ _ESPECIE = [
       minimo=1, maximo=1000, defecto=150),
     c("madurez_meses", tr("Meses que tarda una cría en hacerse adulta en la vida real"), "decimal", tr("Se pasan al año del juego."), minimo=0.1, maximo=120, defecto=12),
     c("sonido", tr("Cómo suena"), "ref", ref="sonido"),
+    c("piel", tr("Clave de su piel"), ayuda=tr("piel_vaca, piel_oveja... Vacío si no se aprovecha. Es lo que piden las recetas del obrador para curtirla."), grupo=tr("Lo que se aprovecha")),
+    c("piel_uno", tr("Una piel"), ayuda=tr("una piel de vaca."), grupo=tr("Lo que se aprovecha")),
+    c("piel_varios", tr("Varias pieles"), ayuda=tr("Con el hueco {n}: {n} pieles de vaca."), grupo=tr("Lo que se aprovecha")),
+    c("piel_precio", tr("Lo que paga el tratante por una piel"), "decimal", _EUROS, minimo=0, maximo=100000, grupo=tr("Lo que se aprovecha")),
+    c("sebo_pct", tr("Sebo que sale al despiezar"), "decimal", tr("Por ciento de los kilos de carne. Cero si no da sebo."), minimo=0, maximo=50, grupo=tr("Lo que se aprovecha")),
+    c("plumas_kg", tr("Kilos de plumas al sacrificar"), "decimal", tr("Las aves. Cero si no tiene."), minimo=0, maximo=100, grupo=tr("Lo que se aprovecha")),
+    c("pieza", tr("Clave de la pieza que se aparta al sacrificar"), ayuda=tr("pernil_cerdo: los perniles para curar jamones. Vacío si no tiene."), grupo=tr("Lo que se aprovecha")),
+    c("pieza_n", tr("Piezas de cada animal"), "entero", tr("El cerdo, dos perniles."), minimo=0, maximo=100, grupo=tr("Lo que se aprovecha")),
+    c("pieza_kg", tr("Kilos de carne de cada pieza"), "decimal", tr("Se quitan de la carne del animal."), minimo=0, maximo=1000, grupo=tr("Lo que se aprovecha")),
+    c("pieza_uno", tr("Una pieza"), ayuda=tr("un pernil de cerdo."), grupo=tr("Lo que se aprovecha")),
+    c("pieza_varios", tr("Varias piezas"), ayuda=tr("Con el hueco {n}: {n} perniles de cerdo."), grupo=tr("Lo que se aprovecha")),
 ]
 
 ESQUEMAS = {
     "ajuste_ganaderia": {"titulo": tr("Ganadería: números y frases"), "campos": _campos(ganaderia.AJ, _NUM_GANADERIA)},
+    "ajuste_ganado_aprovecha": {"titulo": tr("Aprovechar el ganado: números y frases"), "campos": _campos(ganado_aprovecha.AJ, _NUM_APROVECHA)},
+    "ajuste_apicultura": {"titulo": tr("Las colmenas: números y frases"), "campos": _campos(apicultura.AJ, _NUM_APICULTURA)},
+    "ajuste_riesgos_campo": {"titulo": tr("Los riesgos del campo: números y frases"), "campos": _campos(riesgos_campo.AJ, _NUM_RIESGOS)},
     "ajuste_campo_vida": {"titulo": tr("Vida rural y casas rurales: números y frases"), "campos": _campos(campo_vida.AJ, _NUM_VIDA)},
     "ajuste_campo_conflictos": {"titulo": tr("Cuatreros, jabalíes y robo de ganado: números y frases"), "campos": _campos(campo_conflictos.AJ, _NUM_CONFLICTOS)},
     "ajuste_campo_crimen": {"titulo": tr("Delitos del campo: números y frases"), "campos": _campos(campo_crimen.AJ, _NUM_CRIMEN)},
@@ -289,13 +389,30 @@ ESQUEMAS = {
 SECCIONES = [("ganaderia", tr("Ganadería: números y frases"), "ajuste_ganaderia"),
              ("especies_ganaderia", tr("Ganadería: especies"), "especie_ganaderia"),
              ("enfermedades_ganado", tr("Ganadería: enfermedades"), "enfermedad_ganado"),
+             ("ganado_aprovecha", tr("Aprovechar el ganado: números y frases"), "ajuste_ganado_aprovecha"),
+             ("apicultura", tr("Las colmenas: números y frases"), "ajuste_apicultura"),
+             ("riesgos_campo", tr("Los riesgos del campo: números y frases"), "ajuste_riesgos_campo"),
              ("campo_vida", tr("Vida rural y casas rurales: números y frases"), "ajuste_campo_vida"),
              ("campo_conflictos", tr("Cuatreros, jabalíes y robo de ganado: números y frases"), "ajuste_campo_conflictos"),
              ("campo_crimen", tr("Delitos del campo: números y frases"), "ajuste_campo_crimen"),
              ("sabotajes_campo", tr("Delitos del campo: encargos de sabotaje"), "sabotaje_campo")]
 
 
+CAMPO_POLINIZACION = c("polinizacion", tr("Cuánto le importan las abejas"), "entero",
+                       tr("De 0 a 100: lo que suben su cosecha tus colmenas sanas. El almendro, el cerezo o el melón, 100; el melocotonero, 70; el girasol, 50; "
+                          "las habas, 40; el tomate, 10; el trigo, el olivo, la vid y lo que se coge antes de florecer, 0."), minimo=0, maximo=100, defecto=0)
+CAMPOS_RECETA = [c("crudo_uno", tr("Lo que gasta, si no se pesa: uno"), ayuda=tr("Para las pieles y los perniles: una piel de vaca. Vacío si se pesa en kilos.")),
+                 c("crudo_varios", tr("Lo que gasta, si no se pesa: varios"), ayuda=tr("Con el hueco {n}: {n} pieles de vaca. Vacío si se pesa en kilos."))]
+
+
 def aplicar(esquemas, secciones):
     esquemas.update(ESQUEMAS)
+    for clave in ("cultivo", "hortaliza", "frutal"):
+        campos = esquemas.get(clave, {}).get("campos")
+        if campos is not None and not any(x["k"] == "polinizacion" for x in campos):
+            campos.append(dict(CAMPO_POLINIZACION))
+    campos = esquemas.get("receta_obrador", {}).get("campos")
+    if campos is not None:
+        campos += [dict(x) for x in CAMPOS_RECETA if not any(y["k"] == x["k"] for y in campos)]
     pos = next((k for k, x in enumerate(secciones) if x[0] == "mundo_vida"), len(secciones) - 1) + 1
     secciones[pos:pos] = SECCIONES

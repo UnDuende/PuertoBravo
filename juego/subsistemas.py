@@ -43,7 +43,7 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "radio_propia", "naturaleza", "casa_encargo", "coaliciones", "asociacion_bandas", "prestigio_vivo", "grada", "sucesos_entorno",
            "periodismo", "furgon_blindado", "sucesos_volante", "agresion_social", "policia_pruebas", "patrulla_operacion",
            "embarazo_imprevisto", "amistades", "agronomia", "sanidad_cultivos", "huerto", "agroindustria", "encargos_caza", "rastreo_caza", "caza_mayor", "caza_furtiva",
-           "ganaderia", "campo_vida", "campo_conflictos", "campo_crimen",
+           "ganaderia", "ganado_aprovecha", "apicultura", "riesgos_campo", "campo_vida", "campo_conflictos", "campo_crimen",
            "peinado", "ropa_usada")      # peinarse, y la ropa gastada: renovarla, arreglarla, tirarla o donarla      # la ganadería, la vida rural y lo malo del campo
 
 _CLASES = []

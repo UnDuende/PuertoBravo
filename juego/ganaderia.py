@@ -1,4 +1,5 @@
-"""La ganadería de tu granja de Villaseca: vacas, ovejas, cabras, cerdos y gallinas, con su pienso, sus crías y su salud.
+"""La ganadería de tu granja de Villaseca: vacas, ovejas, cabras, cerdos, aves de corral y conejos, con su pienso, sus crías
+y su salud.
 
 Se apoya en la granja que se compra en Tiempo libre y ciudad (mundo_vida.py). Lo de cada especie (lo que cuesta, lo que
 come, lo que da, cuánto dura la preñez y cuánto tarda una cría en hacerse adulta) está en los datos, en evolucion.json
@@ -11,10 +12,17 @@ come, lo que da, cuánto dura la preñez y cuánto tarda una cría en hacerse ad
   pienso según la estación, pero en el monte hay lobos: el perro pastor (uno de tus perros, perros_guardia.py) los para.
 - Lo que da (leche, huevos, lana) se guarda con su calidad hasta venderlo en la cooperativa, que paga más cuanto más
   prestigio tienes en ella (campo_vida.py). La carne, al sacrificar; el estiércol, para abonar la parcela o venderlo.
-- El veterinario, las vacunas, la cuarentena, los brotes, el seguro agrario y la ayuda por cabeza de cada temporada.
+- El veterinario, las vacunas, la cuarentena, los brotes, el seguro agrario y la ayuda por cabeza de cada temporada. Lo que
+  cura el veterinario lleva medicamento: unos días no se vende la leche de esos animales ni se pueden sacrificar (la
+  retirada, con su opción).
+- Al sacrificar quedan, además de la carne y los despojos, la piel de cada animal y las plumas de las aves; al despiezar,
+  el sebo (ganado_aprovecha.py). Todo va a este mismo almacén, j.ganaderia: es el único de lo que sale del ganado.
 
-Para otras partes del juego: existencias(producto) y quitar(producto, cantidad) dan y sacan leche, huevos, lana o
-estiércol del almacén (el obrador hace queso con tu leche); bajas(especie, n, motivo) quita animales (los lobos, un robo).
+Para otras partes del juego: existencias(producto) y quitar(producto, cantidad) dan y sacan del almacén la leche, los
+huevos y la lana (por su clave o por su grupo: «leche» es toda la leche), el estiércol y el compost, la carne y los
+despojos («carne» toda, «carne_cerdo» la de una especie), y las pieles, el sebo y las plumas («piel» todas las pieles,
+«piel_vaca» las de vaca): así el obrador hace queso, chorizo, cuero o jabón con lo tuyo. bajas(especie, n, motivo) quita
+animales (los lobos, un robo).
 En un servidor, con la capacidad «vida»: el dinero se justifica con contenido.ingreso. Subsistema p.sis.ganaderia; el
 estado en j.ganaderia (estado_ganaderia.py); su entrada, en el menú de tu granja (menus_granja.py).
 """
@@ -49,6 +57,8 @@ AJ = Ajustes("ganaderia", {
     "perro_precio": 250,
     # el seguro agrario y la ayuda por cabeza
     "seguro_pct": 0.5, "seguro_cubre": 70, "ayuda_ugm": 25,
+    # la retirada del medicamento (días de la vida real) y lo que se paga por el sebo y las plumas sin elaborar
+    "retirada_leche_dias": 5, "retirada_carne_dias": 28, "sebo_precio": 0.4, "plumas_precio": 2,
 }, {
     "frases_sin_pienso": [tr("A tu ganado se le ha acabado el pienso: esta noche pasa hambre.")],
     "frases_compra_animal": [tr("Compras {animales} por {euros}. Ya están en tu granja de Villaseca.")],
@@ -81,9 +91,14 @@ AJ = Ajustes("ganaderia", {
     "frases_seguro_paga": [tr("El seguro agrario te ingresa {euros} por {motivo}.")],
     "frases_seguro_impago": [tr("No te llega el dinero del banco para la cuota del seguro agrario: te dan de baja.")],
     "frases_ayuda": [tr("La cooperativa tramita tu ayuda de la temporada por el ganado: {euros} por {ugm} unidades de ganado.")],
+    "frases_retirada_leche": [tr("Tiras la leche de tus {animales}: todavía llevan el medicamento del veterinario. En {dias} días se podrá vender otra vez.")],
+    "frases_retirada_carne": [tr("Todavía no puedes sacrificar a tus {animales}: llevan el medicamento del veterinario y el matadero no los admite hasta dentro de {dias} días.")],
+    "frases_retirada": [tr("Lo que ha curado lleva medicamento: la leche de esos animales no se vende en {leche} días y no se pueden sacrificar en {carne}.")],
+    "frases_subproductos": [tr("Guardas también {lista}.")],
     "nombres_perro": [tr("Lucero"), tr("Canela"), tr("Trueno"), tr("Nube"), tr("Moro"), tr("Chispa"), tr("Linda"), tr("Tizón")],
 }, cero=("enfermo_pct", "precio_var", "brotes_pct", "brote_contagio", "brote_muerte", "lobos_pct", "lobos_noche_pct", "pasto_invierno",
-         "pasto_verano", "pasto_otono", "pasto_primavera", "calidad_buena", "calidad_excelente", "despojos_pct", "ayuda_ugm", "seguro_pct"))
+         "pasto_verano", "pasto_otono", "pasto_primavera", "calidad_buena", "calidad_excelente", "despojos_pct", "ayuda_ugm", "seguro_pct",
+         "retirada_leche_dias", "retirada_carne_dias", "sebo_precio", "plumas_precio"))
 
 AZAR = random.Random()                 # sus tiradas no tocan el azar del resto del juego
 ESPECIES = []                          # las especies de los datos (y de los mods): se llenan en configurar()
@@ -263,7 +278,14 @@ class Ganaderia(Subsistema):
         return total
 
     def valor_carne(self):
-        return sum(float(self.st().carne.get(sp["id"], 0) or 0) * self.precio_hoy(num(sp, "carne_precio"), "carne_" + sp["id"]) for sp in ESPECIES)
+        """Lo que pagan hoy por la carne de la cámara; la que ya está despiezada en cortes, más (ganado_aprovecha.py)."""
+        st, extra = self.st(), self.p.sis.ganado_aprovecha.extra_despiece() / 100.0
+        total = 0.0
+        for sp in ESPECIES:
+            kg = float(st.carne.get(sp["id"], 0) or 0)
+            cortes = min(kg, float((st.despiezada or {}).get(sp["id"], 0) or 0))
+            total += (kg + cortes * extra) * self.precio_hoy(num(sp, "carne_precio"), "carne_" + sp["id"])
+        return total
 
     def valor_despojos(self):
         return sum(float((self.st().despojos or {}).get(sp["id"], 0) or 0) * self.precio_hoy(num(sp, "carne_precio"), "carne_" + sp["id"])
@@ -275,21 +297,72 @@ class Ganaderia(Subsistema):
                    for i, r in self.st().rebano.items() if especie(i) and isinstance(r, dict))
 
     def existencias(self, producto):
-        """Cuánto tienes en el almacén de un producto («leche», «leche_cabra», «huevos», «lana»...) o de «estiercol» (kilos).
-        «leche» es toda la leche (la de vaca y la de cabra, «leche_cabra»): el obrador hace queso y mantequilla con las dos."""
-        if producto == "estiercol":
-            return float(self.st().estiercol or 0) if self.activa() else 0.0
+        """Cuánto tienes en el almacén de un producto: lo que da el ganado («leche», «leche_cabra», «huevos», «lana»...),
+        «estiercol» y «compost» (kilos), la carne y los despojos de la cámara («carne», «carne_cerdo», «despojos»...) y lo
+        que queda al sacrificar y despiezar («piel», «piel_vaca», «sebo», «plumas»). Un grupo suma los suyos: «leche» es toda
+        la leche (la de vaca y la de cabra, «leche_cabra»), y el obrador hace queso y mantequilla con las dos."""
         if not self.activa():
             return 0.0
-        return sum(float(self.st().productos.get(sp["id"], 0) or 0) for sp in ESPECIES if es_de(sp, producto))
+        st = self.st()
+        if producto in ("estiercol", "compost"):
+            return float(getattr(st, producto) or 0)
+        if any(es_de(sp, producto) for sp in ESPECIES):
+            return sum(float(st.productos.get(sp["id"], 0) or 0) for sp in ESPECIES if es_de(sp, producto))
+        mapa = self._mapa(producto)
+        if mapa is not None:
+            return sum(float(v or 0) for k, v in mapa.items() if self._de_mapa(producto, k))
+        return sum(float(v or 0) for k, v in (st.subproductos or {}).items() if k == producto or str(k).startswith(producto + "_"))
+
+    def _mapa(self, producto):
+        """La carne o los despojos de la cámara, si el producto es de ellos («carne», «carne_cerdo»...); si no, None."""
+        grupo = str(producto).split("_", 1)[0]
+        return {"carne": self.st().carne, "despojos": self.st().despojos}.get(grupo) if grupo in ("carne", "despojos") else None
+
+    @staticmethod
+    def _de_mapa(producto, especie_id):
+        """¿Entra la carne (o los despojos) de esa especie en lo que se pide? «carne» toda; «carne_cerdo», la del cerdo."""
+        _, _, ident = str(producto).partition("_")
+        return not ident or ident == especie_id
+
+    def _quitar_de(self, mapa, producto, cantidad):
+        """Saca de un {clave: cantidad} lo que entra en el producto, hasta la cantidad. Devuelve (mapa nuevo, lo sacado)."""
+        mapa, sale = dict(mapa or {}), 0.0
+        for k in list(mapa):
+            if sale >= cantidad - 1e-9:
+                break
+            toma = min(float(mapa[k] or 0), cantidad - sale)
+            if toma <= 0:
+                continue
+            mapa[k] = round(float(mapa[k]) - toma, 2)
+            if mapa[k] <= 0:
+                mapa.pop(k)
+            sale += toma
+        return mapa, round(sale, 2)
 
     def quitar(self, producto, cantidad):
         """Saca del almacén hasta esa cantidad de un producto, lo mejor primero, y devuelve cuánto ha sacado de verdad."""
         st = self.st()
         cantidad = max(0.0, float(cantidad))
-        if producto == "estiercol":
-            sale = min(cantidad, float(st.estiercol or 0))
-            st.estiercol = round(float(st.estiercol or 0) - sale, 2)
+        if producto in ("estiercol", "compost"):
+            sale = min(cantidad, float(getattr(st, producto) or 0))
+            setattr(st, producto, round(float(getattr(st, producto) or 0) - sale, 2))
+            return sale
+        if not any(es_de(sp, producto) for sp in ESPECIES):
+            mapa = self._mapa(producto)
+            if mapa is not None:
+                suyo = {k: v for k, v in mapa.items() if self._de_mapa(producto, k)}
+                resto, sale = self._quitar_de(suyo, producto, cantidad)
+                nuevo = dict({k: v for k, v in mapa.items() if k not in suyo}, **resto)
+                if mapa is st.carne:
+                    st.carne = nuevo
+                    st.despiezada = {k: min(float(v or 0), float(nuevo.get(k, 0) or 0)) for k, v in (st.despiezada or {}).items() if nuevo.get(k)}
+                else:
+                    st.despojos = nuevo
+                return sale
+            subs = dict(st.subproductos or {})
+            suyo = {k: v for k, v in subs.items() if k == producto or str(k).startswith(producto + "_")}
+            resto, sale = self._quitar_de(suyo, producto, cantidad)
+            st.subproductos = dict({k: v for k, v in subs.items() if k not in suyo}, **resto)
             return sale
         sale = 0.0
         productos, calidades = dict(st.productos or {}), dict(st.calidad or {})
@@ -381,7 +454,8 @@ class Ganaderia(Subsistema):
         self._stat("pastoreos")
         t = AJ.frase("frases_pasto", rng=azar, horas=cifra(AJ("pasto_horas")), pct=int(self.pasto_pct()))
         lobos = self._lobos(azar, AJ("lobos_pct") * (AJ("lobos_invierno_pct") / 100.0 if estacion_clave(self.p) == "invierno" else 1.0))
-        return (t + " " + lobos).strip()
+        riesgo = self.p.sis.riesgos_campo.al_trabajar("pastar", horas=AJ("pasto_horas"))      # el sol y las garrapatas del monte (riesgos_campo.py)
+        return " ".join(x for x in (t, lobos, riesgo) if x)
 
     def _lobos(self, azar, pct, noche=False):
         """¿Bajan los lobos? Si bajan y hay perro pastor, lo intenta; si no puede, se llevan algún animal de los que pastan."""
@@ -419,6 +493,29 @@ class Ganaderia(Subsistema):
         self._stat("bajas_" + motivo, n)
         self.indemnizar(num(sp, "precio") * n, motivo)
         return n
+
+    # ------------------------------------------------------------------ la retirada del medicamento
+    def con_retirada(self):
+        return bool(self.p.cfg["retirada_veterinaria"])
+
+    def retirada(self, ident, cual):
+        """Días que les quedan a los animales de esa especie sin poder vender la leche (cual 0) o sin poder sacrificarlos (1)."""
+        r = (self.st().retirada or {}).get(ident)
+        if not self.con_retirada() or not isinstance(r, list) or len(r) < 2:
+            return 0
+        return max(0, int(r[cual] or 0) - int(self.p.dia) + 1)
+
+    def _medicar(self, idents):
+        """El veterinario ha medicado a esas especies: empieza su retirada. Devuelve la frase que lo dice, o nada."""
+        if not self.con_retirada() or not idents:
+            return ""
+        leche, carne = dias_juego(AJ("retirada_leche_dias")) if AJ("retirada_leche_dias") > 0 else 0, \
+            dias_juego(AJ("retirada_carne_dias")) if AJ("retirada_carne_dias") > 0 else 0
+        if not leche and not carne:
+            return ""
+        hoy = int(self.p.dia)
+        self.st().retirada = dict(self.st().retirada or {}, **{i: [hoy + leche - 1 if leche else -1, hoy + carne - 1 if carne else -1] for i in idents})
+        return AJ.frase("frases_retirada", leche=leche, carne=carne)
 
     # ------------------------------------------------------------------ el seguro agrario y la ayuda por cabeza
     def asegurado(self):
@@ -589,6 +686,12 @@ class Ganaderia(Subsistema):
             if st.cuarentena:
                 factor *= AJ("cuarentena_prod")
             cant = adultos * num(sp, "producto_cantidad") * factor
+            if cant > 0 and self.retirada(sp["id"], 0):
+                self._stat("tirado_retirada", round(cant, 2))
+                if dia - int((st.aviso or {}).get("retirada_" + sp["id"], -999)) >= 2:
+                    st.aviso = dict(st.aviso or {}, **{"retirada_" + sp["id"]: dia})
+                    self._aviso(AJ.frase("frases_retirada_leche", rng=azar, animales=sp["nombre"], dias=self.retirada(sp["id"], 0)))
+                cant = 0
             if cant > 0:
                 st.productos = dict(st.productos or {}, **{sp["id"]: round(float((st.productos or {}).get(sp["id"], 0) or 0) + cant, 2)})
                 grado = self._grado(salud, hambre)
@@ -753,6 +856,8 @@ class Ganaderia(Subsistema):
         sp = especie(ident)
         if sp is None or self.adultos(ident) < 1:
             return tr("No tienes animales de esos para sacrificar.")
+        if self.retirada(ident, 1):
+            return AJ.frase("frases_retirada_carne", animales=sp["nombre"], dias=self.retirada(ident, 1))
         r = self._entrada(ident)
         r["adultos"] -= 1
         salud = max(0.0, min(100.0, float(r.get("salud", 100))))
@@ -771,7 +876,12 @@ class Ganaderia(Subsistema):
         if desp > 0:
             st.despojos = dict(st.despojos or {}, **{ident: round(float((st.despojos or {}).get(ident, 0) or 0) + desp, 1)})
         self.p.son(str(sp.get("sonido") or "vaca"), vol=0.4)
-        return AJ.frase("frases_sacrificio", rng=AZAR, animal=cuantos(sp, 1), carne=kilos(kg, sp.get("carne") or tr("carne")))
+        t = AJ.frase("frases_sacrificio", rng=AZAR, animal=cuantos(sp, 1), carne=kilos(kg, sp.get("carne") or tr("carne")))
+        resto = self.p.sis.ganado_aprovecha.al_sacrificar(sp)          # la piel y las plumas (ganado_aprovecha.py)
+        if resto:
+            t += " " + AJ.frase("frases_subproductos", lista=resto)
+        riesgo = self.p.sis.riesgos_campo.al_trabajar("sacrificar", especie=ident)      # un corte, o lo que se pega del ganado (riesgos_campo.py)
+        return (t + " " + riesgo).strip()
 
     def vender_carne(self):
         st = self.st()
@@ -779,7 +889,7 @@ class Ganaderia(Subsistema):
         if kg <= 0:
             return tr("No hay carne en el almacén para vender.")
         total = int(round(self.valor_carne()))
-        st.carne = {}
+        st.carne, st.despiezada = {}, {}
         n = self._cobrar(total)
         self._stat("carne_vendida", n)
         return AJ.frase("frases_venta_carne", rng=AZAR, kilos=kilos(kg), euros=euros(n))
@@ -839,13 +949,15 @@ class Ganaderia(Subsistema):
         coste = AJ.entero("vet_precio")
         if not self.p.pagar(coste):
             return ""
+        medicados = [i for i, r in st.rebano.items() if isinstance(r, dict) and (int(r.get("enfermo", 0) or 0) > 0 or i in (st.brotes or {}))]
         for r in st.rebano.values():
             if isinstance(r, dict):
                 r["enfermo"] = 0
                 r["salud"] = round(min(100.0, float(r.get("salud", 100)) + AJ("vet_salud")), 2)
         st.brotes = {}
         self.p.son("curar", vol=0.5)
-        return AJ.frase("frases_curado", rng=AZAR, euros=euros(coste))
+        riesgo = self.p.sis.riesgos_campo.al_trabajar("manejo")         # sujetar al animal: una coz o una cornada
+        return " ".join(x for x in (AJ.frase("frases_curado", rng=AZAR, euros=euros(coste)), self._medicar(medicados), riesgo) if x)
 
     # ------------------------------------------------------------------ el estiércol en la parcela
     def kilos_para_parcela(self):
@@ -885,6 +997,8 @@ class Ganaderia(Subsistema):
                 t += ", " + tr("crías en camino: {n}").format(n=gest)
             if r.get("enfermo"):
                 t += ", " + tr("con algún animal enfermo")
+            if self.retirada(sp["id"], 1):
+                t += ", " + tr("con medicamento: {dias} días sin sacrificarlos").format(dias=self.retirada(sp["id"], 1))
             hay.append(t)
         partes.append(tr("Tu ganado: {lista}").format(lista="; ".join(hay)) if hay else tr("No tienes ganado todavía"))
         dias = float(st.pienso or 0) / max(0.01, self.kilos_para(1)) if self.total_animales() else 0
@@ -1008,7 +1122,7 @@ class Ganaderia(Subsistema):
                                     decir(self.vender_productos), ayuda=tr("La leche, los huevos y la lana de estos días. Lo de mejor calidad se paga más, y más aún con prestigio en la cooperativa.")))
             if self.valor_carne() > 0:
                 lista.append(Opcion(lambda: tr("Vender la carne: {euros}").format(euros=euros(int(round(self.valor_carne())))),
-                                    decir(self.vender_carne), ayuda=tr("La de los animales que has sacrificado.")))
+                                    decir(self.vender_carne), ayuda=tr("La de los animales que has sacrificado. La que has despiezado en cortes se paga más.")))
             if self.valor_despojos() > 0:
                 lista.append(Opcion(lambda: tr("Vender los despojos: {euros}").format(euros=euros(int(round(self.valor_despojos())))),
                                     decir(self.vender_despojos), ayuda=tr("El hígado, los riñones y lo demás que queda al sacrificar: se paga por kilo, menos que la carne.")))
@@ -1054,10 +1168,14 @@ class Ganaderia(Subsistema):
 
 def opciones(si_no):
     return [si_no("ganaderia", tr("Ganadería en la granja"),
-                  tr("Con sí, que es lo de serie, cuando tienes la granja de Villaseca, en la cooperativa del campo, Tu granja, El ganado, puedes comprar vacas, ovejas, cabras, cerdos y "
-                     "gallinas, darles pienso, sacarlos a pastar con tu perro pastor, venderle a la cooperativa la leche, los huevos y la lana según su calidad, "
+                  tr("Con sí, que es lo de serie, cuando tienes la granja de Villaseca, en la cooperativa del campo, Tu granja, El ganado, puedes comprar vacas, ovejas, cabras, cerdos, "
+                     "gallinas, patos, gansos, pavos, codornices y conejos, darles pienso, sacarlos a pastar con tu perro pastor, venderle a la cooperativa la leche, los huevos y la lana según su calidad, "
                      "criar, llamar al veterinario, vacunar, poner la granja en cuarentena, sacrificar y vender la carne, abonar la parcela con el estiércol (en el menú de la parcela), "
                      "asegurar el ganado y pedir la ayuda de cada temporada. La preñez y lo que tarda una cría en hacerse adulta siguen el calendario del juego. "
                      "El ganado come cada día, puede enfermar y en el monte hay lobos. En el móvil, El campo dice cómo está. Con no, la granja solo da su renta "
                      "y sus faenas. En un servidor en línea, con la vida diaria encendida."),
-                  depende="granja")]
+                  depende="granja"),
+            si_no("retirada_veterinaria", tr("La retirada de los medicamentos del ganado"),
+                  tr("Con sí, que es lo de serie, lo que cura el veterinario lleva medicamento, como en la vida real: unos días no se vende la leche de esos animales, que se tira, "
+                     "y no se pueden sacrificar hasta que pasa la retirada. El menú del ganado dice cuántos días quedan. Con no, se vende y se sacrifica en cuanto se curan."),
+                  depende="ganaderia")]

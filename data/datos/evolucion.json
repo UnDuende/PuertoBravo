@@ -12731,7 +12731,18 @@
       "cria_min": 2,
       "cria_temporada": [],
       "gestacion_dias": 283,
-      "madurez_meses": 24
+      "madurez_meses": 24,
+      "piel": "piel_vaca",
+      "piel_uno": "una piel de vaca",
+      "piel_varios": "{n} pieles de vaca",
+      "piel_precio": 25,
+      "sebo_pct": 4,
+      "plumas_kg": 0,
+      "pieza": "",
+      "pieza_n": 0,
+      "pieza_kg": 0,
+      "pieza_uno": "",
+      "pieza_varios": ""
     },
     {
       "id": "oveja",
@@ -12769,7 +12780,18 @@
         "otoño"
       ],
       "gestacion_dias": 150,
-      "madurez_meses": 12
+      "madurez_meses": 12,
+      "piel": "piel_oveja",
+      "piel_uno": "una piel de oveja",
+      "piel_varios": "{n} pieles de oveja",
+      "piel_precio": 6,
+      "sebo_pct": 5,
+      "plumas_kg": 0,
+      "pieza": "",
+      "pieza_n": 0,
+      "pieza_kg": 0,
+      "pieza_uno": "",
+      "pieza_varios": ""
     },
     {
       "id": "cabra",
@@ -12805,7 +12827,18 @@
         "invierno"
       ],
       "gestacion_dias": 150,
-      "madurez_meses": 10
+      "madurez_meses": 10,
+      "piel": "piel_cabra",
+      "piel_uno": "una piel de cabra",
+      "piel_varios": "{n} pieles de cabra",
+      "piel_precio": 5,
+      "sebo_pct": 4,
+      "plumas_kg": 0,
+      "pieza": "",
+      "pieza_n": 0,
+      "pieza_kg": 0,
+      "pieza_uno": "",
+      "pieza_varios": ""
     },
     {
       "id": "cerdo",
@@ -12838,7 +12871,18 @@
       "cria_min": 2,
       "cria_temporada": [],
       "gestacion_dias": 114,
-      "madurez_meses": 6
+      "madurez_meses": 6,
+      "piel": "",
+      "piel_uno": "",
+      "piel_varios": "",
+      "piel_precio": 0,
+      "sebo_pct": 0,
+      "plumas_kg": 0,
+      "pieza": "pernil_cerdo",
+      "pieza_n": 2,
+      "pieza_kg": 11,
+      "pieza_uno": "un pernil de cerdo",
+      "pieza_varios": "{n} perniles de cerdo"
     },
     {
       "id": "gallina",
@@ -12874,7 +12918,251 @@
         "verano"
       ],
       "gestacion_dias": 21,
+      "madurez_meses": 5,
+      "piel": "",
+      "piel_uno": "",
+      "piel_varios": "",
+      "piel_precio": 0,
+      "sebo_pct": 0,
+      "plumas_kg": 0.12,
+      "pieza": "",
+      "pieza_n": 0,
+      "pieza_kg": 0,
+      "pieza_uno": "",
+      "pieza_varios": ""
+    },
+    {
+      "piel": "",
+      "piel_uno": "",
+      "piel_varios": "",
+      "piel_precio": 0,
+      "sebo_pct": 0,
+      "plumas_kg": 0.15,
+      "pieza": "",
+      "pieza_n": 0,
+      "pieza_kg": 0,
+      "pieza_uno": "",
+      "pieza_varios": "",
+      "id": "pato",
+      "nombre": "patos",
+      "uno": "un pato",
+      "varios": "{n} patos",
+      "cria_uno": "un patito",
+      "crias_varias": "{n} patitos",
+      "prenada": "Una de tus patas se ha echado sobre los huevos: los patitos saldrán dentro de {dias} días.",
+      "parto_uno": "Ha salido un patito del cascarón en tu granja.",
+      "parto_varios": "Han salido {n} patitos del cascarón en tu granja.",
+      "precio": 12,
+      "ugm": 0.012,
+      "pienso": 0.17,
+      "pasta": false,
+      "producto": "huevos_pato",
+      "producto_uno": "1 huevo de pato",
+      "producto_varios": "{n} huevos de pato",
+      "producto_cada": 1,
+      "producto_cantidad": 0.5,
+      "producto_precio": 0.3,
+      "producto_temporada": [
+        "primavera",
+        "verano",
+        "otoño"
+      ],
+      "carne": "carne de pato",
+      "carne_kg": 2.0,
+      "carne_precio": 6.5,
+      "estiercol": 0.15,
+      "sonido": "gallina",
+      "cria_pct": 8,
+      "crias_parto": 9,
+      "cria_min": 2,
+      "cria_temporada": [
+        "primavera",
+        "verano"
+      ],
+      "gestacion_dias": 28,
       "madurez_meses": 5
+    },
+    {
+      "piel": "",
+      "piel_uno": "",
+      "piel_varios": "",
+      "piel_precio": 0,
+      "sebo_pct": 0,
+      "plumas_kg": 0.35,
+      "pieza": "",
+      "pieza_n": 0,
+      "pieza_kg": 0,
+      "pieza_uno": "",
+      "pieza_varios": "",
+      "id": "ganso",
+      "nombre": "gansos",
+      "uno": "un ganso",
+      "varios": "{n} gansos",
+      "cria_uno": "un ansarón",
+      "crias_varias": "{n} ansarones",
+      "prenada": "Una de tus ocas está incubando: los ansarones saldrán dentro de {dias} días.",
+      "parto_uno": "Ha salido un ansarón del cascarón en tu granja.",
+      "parto_varios": "Han salido {n} ansarones del cascarón en tu granja.",
+      "precio": 30,
+      "ugm": 0.02,
+      "pienso": 0.25,
+      "pasta": true,
+      "producto": "huevos_oca",
+      "producto_uno": "1 huevo de oca",
+      "producto_varios": "{n} huevos de oca",
+      "producto_cada": 1,
+      "producto_cantidad": 0.4,
+      "producto_precio": 1.2,
+      "producto_temporada": [
+        "primavera"
+      ],
+      "carne": "carne de ganso",
+      "carne_kg": 4.5,
+      "carne_precio": 9.0,
+      "estiercol": 0.3,
+      "sonido": "gallina",
+      "cria_pct": 5,
+      "crias_parto": 6,
+      "cria_min": 2,
+      "cria_temporada": [
+        "primavera"
+      ],
+      "gestacion_dias": 30,
+      "madurez_meses": 7
+    },
+    {
+      "piel": "",
+      "piel_uno": "",
+      "piel_varios": "",
+      "piel_precio": 0,
+      "sebo_pct": 0,
+      "plumas_kg": 0.6,
+      "pieza": "",
+      "pieza_n": 0,
+      "pieza_kg": 0,
+      "pieza_uno": "",
+      "pieza_varios": "",
+      "id": "pavo",
+      "nombre": "pavos",
+      "uno": "un pavo",
+      "varios": "{n} pavos",
+      "cria_uno": "un pavipollo",
+      "crias_varias": "{n} pavipollos",
+      "prenada": "Una de tus pavas está incubando: los pavipollos saldrán dentro de {dias} días.",
+      "parto_uno": "Ha salido un pavipollo del cascarón en tu granja.",
+      "parto_varios": "Han salido {n} pavipollos del cascarón en tu granja.",
+      "precio": 40,
+      "ugm": 0.03,
+      "pienso": 0.35,
+      "pasta": false,
+      "producto": "",
+      "producto_uno": "",
+      "producto_varios": "",
+      "producto_cada": 1,
+      "producto_cantidad": 0,
+      "producto_precio": 0,
+      "producto_temporada": [],
+      "carne": "carne de pavo",
+      "carne_kg": 8.0,
+      "carne_precio": 5.5,
+      "estiercol": 0.35,
+      "sonido": "gallina",
+      "cria_pct": 5,
+      "crias_parto": 10,
+      "cria_min": 2,
+      "cria_temporada": [
+        "primavera"
+      ],
+      "gestacion_dias": 28,
+      "madurez_meses": 5
+    },
+    {
+      "piel": "",
+      "piel_uno": "",
+      "piel_varios": "",
+      "piel_precio": 0,
+      "sebo_pct": 0,
+      "plumas_kg": 0,
+      "pieza": "",
+      "pieza_n": 0,
+      "pieza_kg": 0,
+      "pieza_uno": "",
+      "pieza_varios": "",
+      "id": "codorniz",
+      "nombre": "codornices",
+      "uno": "una codorniz",
+      "varios": "{n} codornices",
+      "cria_uno": "un pollito de codorniz",
+      "crias_varias": "{n} pollitos de codorniz",
+      "prenada": "Has puesto huevos de codorniz en la incubadora: los pollitos saldrán dentro de {dias} días.",
+      "parto_uno": "Ha salido un pollito de codorniz en tu granja.",
+      "parto_varios": "Han salido {n} pollitos de codorniz en tu granja.",
+      "precio": 3,
+      "ugm": 0.002,
+      "pienso": 0.03,
+      "pasta": false,
+      "producto": "huevos_codorniz",
+      "producto_uno": "1 huevo de codorniz",
+      "producto_varios": "{n} huevos de codorniz",
+      "producto_cada": 1,
+      "producto_cantidad": 0.8,
+      "producto_precio": 0.08,
+      "producto_temporada": [],
+      "carne": "carne de codorniz",
+      "carne_kg": 0.18,
+      "carne_precio": 12.0,
+      "estiercol": 0.02,
+      "sonido": "gallina",
+      "cria_pct": 8,
+      "crias_parto": 10,
+      "cria_min": 3,
+      "cria_temporada": [],
+      "gestacion_dias": 17,
+      "madurez_meses": 1.5
+    },
+    {
+      "piel": "piel_conejo",
+      "piel_uno": "una piel de conejo",
+      "piel_varios": "{n} pieles de conejo",
+      "piel_precio": 1.5,
+      "sebo_pct": 0,
+      "plumas_kg": 0,
+      "pieza": "",
+      "pieza_n": 0,
+      "pieza_kg": 0,
+      "pieza_uno": "",
+      "pieza_varios": "",
+      "id": "conejo",
+      "nombre": "conejos",
+      "uno": "un conejo",
+      "varios": "{n} conejos",
+      "cria_uno": "un gazapo",
+      "crias_varias": "{n} gazapos",
+      "prenada": "Una de tus conejas está preñada: parirá dentro de {dias} días.",
+      "parto_uno": "Ha nacido un gazapo en tu granja.",
+      "parto_varios": "Han nacido {n} gazapos en tu granja.",
+      "precio": 18,
+      "ugm": 0.02,
+      "pienso": 0.15,
+      "pasta": false,
+      "producto": "",
+      "producto_uno": "",
+      "producto_varios": "",
+      "producto_cada": 1,
+      "producto_cantidad": 0,
+      "producto_precio": 0,
+      "producto_temporada": [],
+      "carne": "carne de conejo",
+      "carne_kg": 1.2,
+      "carne_precio": 4.5,
+      "estiercol": 0.1,
+      "sonido": "cesta",
+      "cria_pct": 12,
+      "crias_parto": 7,
+      "cria_min": 2,
+      "cria_temporada": [],
+      "gestacion_dias": 31,
+      "madurez_meses": 3
     }
   ],
   "enfermedades_ganado": [
@@ -12920,7 +13208,8 @@
       "id": "coriza",
       "nombre": "coriza infecciosa",
       "especies": [
-        "gallina"
+        "gallina",
+        "codorniz"
       ],
       "prod": 0.4,
       "muerte": 3,
@@ -12939,6 +13228,32 @@
       "muerte": 4,
       "dias": 6,
       "contagio": 20
+    },
+    {
+      "id": "gripe_aviar",
+      "nombre": "gripe aviar",
+      "especies": [
+        "gallina",
+        "pato",
+        "ganso",
+        "pavo",
+        "codorniz"
+      ],
+      "prod": 0.3,
+      "muerte": 12,
+      "dias": 6,
+      "contagio": 45
+    },
+    {
+      "id": "mixomatosis",
+      "nombre": "mixomatosis",
+      "especies": [
+        "conejo"
+      ],
+      "prod": 0.5,
+      "muerte": 20,
+      "dias": 7,
+      "contagio": 40
     }
   ],
   "ganaderia": [
@@ -13090,6 +13405,22 @@
         "Chispa",
         "Linda",
         "Tizón"
+      ],
+      "retirada_leche_dias": 5,
+      "retirada_carne_dias": 28,
+      "sebo_precio": 0.4,
+      "plumas_precio": 2,
+      "frases_retirada_leche": [
+        "Tiras la leche de tus {animales}: todavía llevan el medicamento del veterinario. En {dias} días se podrá vender otra vez."
+      ],
+      "frases_retirada_carne": [
+        "Todavía no puedes sacrificar a tus {animales}: llevan el medicamento del veterinario y el matadero no los admite hasta dentro de {dias} días."
+      ],
+      "frases_retirada": [
+        "Lo que ha curado lleva medicamento: la leche de esos animales no se vende en {leche} días y no se pueden sacrificar en {carne}."
+      ],
+      "frases_subproductos": [
+        "Guardas también {lista}."
       ]
     }
   ],
@@ -13410,6 +13741,192 @@
       "sonido": "fuego",
       "ayuda": "Lo más pagado y lo más vigilado. Un incendio se ve desde lejos y la Guardia lo investiga.",
       "hecho": "El pajar arde como una antorcha{con}. Cuando llegan los vecinos con los cubos ya estás lejos. El cacique te paga {euros}, en negro."
+    }
+  ],
+  "ganado_aprovecha": [
+    {
+      "id": "general",
+      "despiece_pct": 30,
+      "despiece_kg_hora": 40,
+      "compost_lote": 1000,
+      "compost_merma": 50,
+      "compost_dias": 75,
+      "compost_horas": 2,
+      "compost_abono": 2,
+      "compost_precio": 0.06,
+      "heno_primavera": 1500,
+      "heno_verano": 800,
+      "heno_otono": 0,
+      "heno_invierno": 0,
+      "heno_equivale": 60,
+      "heno_horas": 6,
+      "heno_coste": 90,
+      "pienso_trigo": 300,
+      "pienso_corrector": 100,
+      "corrector_precio": 0.35,
+      "pienso_horas": 2,
+      "digestor_precio": 6000,
+      "digestor_kwh_kg": 0.06,
+      "kwh_precio": 0.12,
+      "frases_despiece": [
+        "Pasas {horas} horas despiezando {kilos} de carne en cortes: solomillo, lomo, costillas y lo demás, listos para vender. Apartas {sebo}."
+      ],
+      "frases_despiece_sin_sebo": [
+        "Pasas {horas} horas despiezando {kilos} de carne en cortes, listos para vender."
+      ],
+      "frases_compost": [
+        "Apilas {kilos} de estiércol con paja para hacer compost. En {dias} días tendrás unos {compost}."
+      ],
+      "frases_compost_listo": [
+        "El compost de tu granja ya está hecho: {kilos} listos para abonar."
+      ],
+      "frases_venta_compost": [
+        "Vendes {kilos} de compost a un vivero de la comarca por {euros}."
+      ],
+      "frases_heno": [
+        "Pasas {horas} horas segando y empacando el prado con la empacadora alquilada, que te cuesta {euros}: {kilos} de heno, que en el almacén valen por {pienso} de pienso."
+      ],
+      "frases_pienso_propio": [
+        "Mueles {trigo} de tu trigo con {corrector} de corrector, que te cuesta {euros}: {pienso} de pienso para el almacén."
+      ],
+      "frases_digestor": [
+        "Montas un digestor de biogás junto al estercolero por {euros}. Desde mañana, el estiércol de cada día da electricidad que se vende a la red."
+      ],
+      "frases_venta_subproductos": [
+        "Vendes al tratante {lista} por {euros}."
+      ],
+      "sonidos_despiece": [
+        "sierra_cinta"
+      ],
+      "sonidos_compost": [
+        "surco_tierra"
+      ],
+      "sonidos_heno": [
+        "motor_tractor"
+      ],
+      "sonidos_pienso": [
+        "obrador_prensa"
+      ],
+      "sonidos_digestor": [
+        "cocina_hervir"
+      ]
+    }
+  ],
+  "apicultura": [
+    {
+      "id": "general",
+      "precio_colmena": 150,
+      "colmenas_max": 20,
+      "miel_dia": 0.4,
+      "cera_dia": 0.02,
+      "flor_primavera": 100,
+      "flor_verano": 70,
+      "flor_otono": 20,
+      "flor_invierno": 0,
+      "colmena_llena": 15,
+      "catar_min": 1,
+      "catar_horas": 0.25,
+      "miel_precio": 6,
+      "cera_precio": 8,
+      "precio_var": 8,
+      "varroa_pct": 1.5,
+      "varroa_prod": 50,
+      "varroa_muerte_pct": 3,
+      "tratar_precio": 8,
+      "tratar_horas": 0.2,
+      "robo_pct": 0.5,
+      "bono_colmena": 5,
+      "bono_max": 25,
+      "frases_montar": [
+        "Montas una colmena con su enjambre junto a los frutales de la granja: ya tienes {n}. Te ha costado {euros}."
+      ],
+      "frases_catar": [
+        "Te pones la careta, ahúmas las piqueras y sacas los cuadros: {miel} de miel y {cera} de cera de {colmenas}."
+      ],
+      "frases_llenas": [
+        "Tus colmenas están llenas de miel: cátalas o las abejas dejarán de hacer más."
+      ],
+      "frases_varroa": [
+        "Ves abejas con las alas torcidas en las piqueras: tus colmenas tienen varroa. Darán menos miel hasta que las trates, y alguna puede perderse."
+      ],
+      "frases_muere": [
+        "La varroa ha acabado con una de tus colmenas. Te quedan {n}."
+      ],
+      "frases_robada": [
+        "Esta noche alguien ha cargado una de tus colmenas en una furgoneta. Te quedan {n}."
+      ],
+      "frases_tratada": [
+        "Tratas tus colmenas contra la varroa: {euros} y {horas} horas de trabajo. Vuelven a estar sanas."
+      ],
+      "frases_venta": [
+        "La cooperativa te compra a granel {lista} por {euros}."
+      ],
+      "sonidos_colmena": [
+        "tiempo_calor"
+      ],
+      "sonidos_catar": [
+        "cesta"
+      ],
+      "sonidos_tratar": [
+        "cultivo_fumigar"
+      ]
+    }
+  ],
+  "riesgos_campo": [
+    {
+      "id": "general",
+      "calor_pct": 8,
+      "garrapata_pct": 4,
+      "corte_pct": 3,
+      "coz_pct": 4,
+      "zoonosis_brote_pct": 10,
+      "zoonosis_pct": 0.5,
+      "fitosanitario_pct": 15,
+      "picadura_pct": 40,
+      "alergia_pct": 30,
+      "tetanos_pct": 10,
+      "corte_dano": 10,
+      "coz_dano": 14,
+      "picadura_dano": 2,
+      "epi_precio": 80,
+      "epi_usos": 40,
+      "epi_quita": 80,
+      "vacuna_precio": 25,
+      "vacuna_anios": 10,
+      "pocos_pct": 35,
+      "frases_corte": [
+        "Se te va el cuchillo y te haces un buen corte en la mano."
+      ],
+      "frases_corte_siega": [
+        "La cuchilla de la segadora te alcanza la pierna: un corte feo."
+      ],
+      "frases_coz": [
+        "Mientras lo sujetas, el animal se revuelve y te suelta una coz que te deja sin aire."
+      ],
+      "frases_picaduras": [
+        "Unas cuantas abejas se te cuelan por la ropa y te pican."
+      ],
+      "frases_tetanos_aviso": [
+        "Sin la vacuna del tétanos, una herida así con tierra y estiércol es peligrosa: póntela en el hospital."
+      ],
+      "frases_epi": [
+        "Compras el equipo de protección del campo: guantes, botas, sombrero, mascarilla y careta de apicultor. Te cuesta {euros} y te dura {usos} faenas."
+      ],
+      "frases_epi_gastado": [
+        "Tu equipo de protección del campo está gastado: cómpralo otra vez en tu granja."
+      ],
+      "frases_vacuna": [
+        "Te ponen la vacuna del tétanos por {euros}. Te protege durante {dias} días."
+      ],
+      "sonidos_herida": [
+        "dolor"
+      ],
+      "sonidos_epi": [
+        "cesta"
+      ],
+      "sonidos_vacuna": [
+        "curar"
+      ]
     }
   ]
 }

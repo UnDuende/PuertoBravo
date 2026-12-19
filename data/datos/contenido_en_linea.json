@@ -1175,7 +1175,7 @@
   {
    "id": "ganaderia",
    "n": 63,
-   "nombre": "La ganadería de la granja y la vida rural",
+   "nombre": "La ganadería de la granja, las colmenas y la vida rural",
    "version": "1.8.9",
    "clase": "B",
    "oleada": 1,
@@ -1183,6 +1183,9 @@
    "contrato": "liquidacion",
    "sistemas": [
     "ganaderia",
+    "ganado_aprovecha",
+    "apicultura",
+    "riesgos_campo",
     "campo_vida"
    ],
    "estado": "online",

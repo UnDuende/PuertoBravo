@@ -7,6 +7,7 @@ from . import acuicultura, bosque, conservera
 from . import agroindustria, agronomia, huerto, sanidad_cultivos      # la parcela y lo que se hace con la cosecha
 from . import caza_furtiva, caza_mayor, encargos_caza, ocio, rastreo_caza
 from . import campo_conflictos, campo_crimen, campo_vida, ganaderia
+from . import apicultura, ganado_aprovecha, riesgos_campo     # las colmenas, aprovechar el ganado y los riesgos de las faenas
 
 
 def opciones(si_no, lista_p, D):
@@ -19,7 +20,10 @@ def opciones(si_no, lista_p, D):
     ops += sanidad_cultivos.opciones(lista_p, si_no, D)      # el suelo y las plagas de la parcela, y la ayuda de buenas prácticas
     ops += huerto.opciones(si_no, D)                         # el huerto y los frutales de la granja
     ops += agroindustria.opciones(si_no, D)                  # el obrador de la granja
-    ops += ganaderia.opciones(si_no)                    # la ganadería de la granja, el pastoreo y el perro pastor
+    ops += ganaderia.opciones(si_no)                    # la ganadería de la granja, el pastoreo, el perro pastor y la retirada de los medicamentos
+    ops += ganado_aprovecha.opciones(si_no)             # las pieles, el despiece, el compost, el heno, el pienso de tu trigo y el biogás
+    ops += apicultura.opciones(lista_p)                 # las colmenas, la miel y la polinización
+    ops += riesgos_campo.opciones(lista_p)              # los golpes de calor, las garrapatas, los cortes, las coces, la brucelosis y las picaduras
     ops += campo_vida.opciones(si_no, lista_p)          # la vida rural y las casas rurales
     ops += campo_conflictos.opciones(lista_p)           # los cuatreros, los jabalíes y robar ganado
     ops += campo_crimen.opciones(lista_p)               # los delitos del campo

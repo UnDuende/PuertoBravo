@@ -539,6 +539,9 @@ def test_los_datos_y_el_editor_lo_tienen_todo():
     crudos = {r["crudo"] for r in d["recetas_obrador"]}
     hay = {c["id"] for c in d["cultivos"]} | {f["fruto"] for f in d["frutales"]} | {h["id"] for h in d["hortalizas"]} | \
         {x.get("grupo") for x in d["frutales"] + d["hortalizas"]} | {"leche"}
+    especies = d["especies_ganaderia"]                     # lo que sale del ganado (ganaderia.py y ganado_aprovecha.py) y de las colmenas
+    hay |= {sp["producto"] for sp in especies if sp.get("producto")} | {"carne_" + sp["id"] for sp in especies} | \
+        {sp[k] for sp in especies for k in ("piel", "pieza") if sp.get(k)} | {"sebo", "plumas", "miel", "cera"}
     assert crudos <= hay, crudos - hay
 
 
