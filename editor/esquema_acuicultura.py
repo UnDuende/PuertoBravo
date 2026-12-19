@@ -66,6 +66,10 @@ def _campos_ajuste():
             campos.append(c(k, tr("Enfermedades que pueden coger"), "textos",
                             tr("Una por línea, como va en mitad de una frase: tienen piojos de mar. Se elige una al azar."), grupo=tr("Frases")))
             continue
+        if k.startswith("sonidos_"):
+            campos.append(c(k, tr("Cómo suena echar el pienso") if k == "sonidos_alimentar" else tr("Cómo suena sacar el lote con la red"), "refs",
+                            tr("Uno o varios sonidos del juego o de tu mod: suena uno al azar."), ref="sonido", grupo=tr("Sonidos")))
+            continue
         if k == "estaciones_temporal":
             campos.append(c(k, tr("Estaciones en las que hay temporales"), "textos",
                             tr("Una por línea: primavera, verano, otoño o invierno."), grupo=_G))

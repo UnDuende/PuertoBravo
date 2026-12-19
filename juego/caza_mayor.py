@@ -44,6 +44,7 @@ AJ = Ajustes("caza_mayor", {
                          tr("¡Carga contra ti entre los matorrales! No te da tiempo a apartarte del todo.")],
     "frases_trofeo": [tr("Tiene buena cabeza: te la guardas como trofeo para el taxidermista.")],
     "frases_batida_inicio": [tr("Suena la caracola: los batidores entran en el monte con la rehala y tú esperas en tu puesto.")],
+    "sonidos_batida_inicio": ["caza_caracola"], "sonidos_batida": ["caza_batida"], "sonidos_embestida": ["caza_embestida"],
     "frases_batida_nada": [tr("Oyes ladrar a la rehala y algún disparo lejano, pero a tu puesto no entra ninguna pieza.")],
     "tipos_guiso": ["taberna"],
     "frases_guiso": [tr("En la cocina de la taberna guisas {kg} kilos de carne de caza con vino, laurel y verduras durante {h}. La taberna te paga {euros} por la olla.")],
@@ -147,7 +148,8 @@ class CazaMayor(Subsistema):
         perro = p.sis.rastreo_caza.perro_propio()
         horas = max(1.0, AJ("batida_horas") - (AJ("batida_caballo_horas") if caballo else 0))
         prob = AJ("batida_prob") + AJ("batida_punteria") * p.nivel("punteria") + (AJ("batida_caballo") if caballo else 0) + (AJ("batida_perro") if perro else 0)
-        p.son("silbato", vol=0.7)
+        p.son(AJ.sonido("sonidos_batida_inicio", azar), vol=0.7)          # la caracola abre la montería
+        p.son(AJ.sonido("sonidos_batida", azar), vol=0.5)                  # y la rehala entra en el monte
         partes = [AJ.frase("frases_batida_inicio", rng=azar)]
         if caballo:
             caballo["forma"] = max(0, int(caballo["forma"]) - 10)
@@ -206,7 +208,7 @@ class CazaMayor(Subsistema):
         dano = float(presa.get("dano", 10) or 10) * (AJ("embestida_suaves") / 100.0 if modo == "suaves" else 1.0)
         p.j.salud = max(10.0, p.j.salud - dano)                  # te deja maltrecho, pero no te mata en mitad del monte
         self.st().embestidas += 1
-        p.son("golpe", vol=0.9)
+        p.son(AJ.sonido("sonidos_embestida", rng), vol=0.9)
         p.app.vibrar(0.9, 0.5, 300)
         t = AJ.frase("frases_embestida", rng=rng)
         if modo == "normales" and presa.get("lesion"):

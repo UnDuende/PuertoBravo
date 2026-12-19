@@ -84,6 +84,9 @@ _NUM_MAYOR = {
     "guiso_ollas_dia": (tr("Ollas que compra la taberna al día"), "", 1, 20),
 }
 _FR_MAYOR = {
+    "sonidos_batida_inicio": (tr("Cómo empieza la batida"), ""),
+    "sonidos_batida": (tr("La rehala y los batidores"), ""),
+    "sonidos_embestida": (tr("Cómo suena una embestida"), ""),
     "tipos_guiso": (tr("Tipos de lugar donde se guisa la caza"), tr("Uno por línea, con el nombre interno del tipo: taberna, por ejemplo.")),
     "frases_embestida": (tr("Una pieza se te echa encima"), ""),
     "frases_trofeo": (tr("La pieza deja trofeo"), ""),
@@ -132,6 +135,9 @@ def _campos(aj, numeros, frases):
         campos.append(c(k, e, "entero" if entero else "decimal", ayuda, minimo=minimo, maximo=maximo, grupo=tr("Números"), defecto=int(serie) if entero else serie))
     for k in aj._l:
         e, huecos = frases[k]
+        if k.startswith("sonidos_"):
+            campos.append(c(k, e, "refs", tr("Uno o varios sonidos del juego o de tu mod: suena uno al azar."), ref="sonido", grupo=tr("Sonidos")))
+            continue
         if k.startswith("tipos_"):
             campos.append(c(k, e, "textos", huecos, grupo=tr("Dónde")))
             continue

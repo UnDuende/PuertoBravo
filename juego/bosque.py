@@ -36,6 +36,7 @@ AJ = Ajustes("bosque", {
 }, {
     "estaciones_plantar": ["otoño", "invierno"],
     "estaciones_incendio": ["verano"],
+    "sonidos_talar": ["arbol_cae"], "sonidos_desbrozar": ["desbrozadora"], "sonidos_aserrar": ["sierra_cinta"],
     "frases_sin_parcela": [tr("Primero tienes que comprar una parcela forestal aquí, en la cooperativa: cuesta {euros}.")],
     "frases_compra_parcela": [tr("Firmas en la cooperativa: la parcela forestal es tuya. Caben {plazas} árboles, y la tierra está esperando.")],
     "frases_no_es_tiempo": [tr("Ahora no es tiempo de plantar: los árboles se plantan en otoño y en invierno, con la tierra húmeda.")],
@@ -266,7 +267,7 @@ class Bosque(Subsistema):
         st.troncos[ident] = round(float(st.troncos.get(ident, 0) or 0) + kg, 1)
         st.talados = {"dia": int(p.dia), "n": self.talados_hoy() + n}
         st.stats["talados"] = int(st.stats.get("talados", 0)) + n
-        p.son("hacha", vol=0.7)
+        p.son(AJ.sonido("sonidos_talar", AZAR), vol=0.7)
         p.pasar_horas(AJ("talar_horas") * n)
         if n == 1:
             return AJ.frase("frases_talar_uno", rng=AZAR, uno=sp["uno"], kg=_kg(kg))
@@ -277,7 +278,7 @@ class Bosque(Subsistema):
         if not self.si() or not st.parcela:
             return ""
         st.desbrozado = int(self.p.dia)
-        self.p.son("hojas_rama", vol=0.6)
+        self.p.son(AJ.sonido("sonidos_desbrozar", AZAR), vol=0.6)
         self.p.pasar_horas(AJ("desbroce_horas"))
         return AJ.frase("frases_desbrozar", rng=AZAR)
 
@@ -294,7 +295,7 @@ class Bosque(Subsistema):
             st.tablones[ident] = round(float(st.tablones.get(ident, 0) or 0) + float(v or 0) * sale, 1)
             total += float(v or 0) * sale
         st.troncos = {}
-        p.son("herramienta_banco", vol=0.6)
+        p.son(AJ.sonido("sonidos_aserrar", AZAR), vol=0.6)
         p.pasar_horas(AJ("aserrado_horas"))
         return AJ.frase("frases_aserrar", rng=AZAR, kg=_kg(total), euros=euros(coste))
 

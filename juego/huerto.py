@@ -37,6 +37,7 @@ AJ = Ajustes("huerto", {
     "dano_fuera": 20, "mejora": 5, "pasada_dias": 3, "dano_pasada": 20, "precio_var": 15,
     "fila": 10, "frutales_max": 60, "plantar_horas_fila": 2, "coger_horas_arbol": 0.15, "podar_horas_arbol": 0.1, "poda_pct": 25,
 }, {
+    "sonidos_podar": ["frutal_poda"],
     "frases_sembrar": [tr("Siembras {cultivo} en el bancal {n}. Estarán para coger en unos {dias} días, si los riegas y los escardas.")],
     "frases_cuidar": [tr("Riegas el huerto con la manguera y quitas las malas hierbas de los bancales. Huele a tierra mojada.")],
     "frases_coger": [tr("Coges {kg} kilos de {cultivo} del bancal {n}.")],
@@ -319,7 +320,7 @@ class Huerto(Subsistema):
         x["podado"] = self.anio() + 1                    # cuenta para la cosecha del año que viene
         n = int(x.get("n", 0) or 0)
         p.pasar_horas(n * AJ("podar_horas_arbol"))
-        p.son("tijera_vendimia", cat="interfaz", vol=0.6, tono=0.8)
+        p.son(AJ.sonido("sonidos_podar"), cat="interfaz", vol=0.7)
         p.decir(AJ.frase("frases_podar", n=n, arboles=f["arboles"]), True)
 
     # ------------------------------------------------------------------ lo guardado (también para el obrador)

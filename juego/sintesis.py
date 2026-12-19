@@ -29,8 +29,9 @@ from .sintesis_campo import _sonidos_campo  # noqa: F401
 from .sintesis_electricos import _sonidos_electricos  # noqa: F401
 from .sintesis_grada import _sonidos_grada  # noqa: F401
 from .sintesis_prensa import _sonidos_prensa  # noqa: F401
+from .sintesis_monte import _sonidos_monte  # noqa: F401
 
-VERSION_CACHE = 74
+VERSION_CACHE = 75
 
 
 def _noqueado():
@@ -1074,6 +1075,7 @@ def generar(semilla=7):
     S.update(_sonidos_electricos())                             # los vehículos eléctricos: la puerta del autobús, los motores y la carga
     S.update(_sonidos_grada())                                  # la grada del estadio: cada lado, la vuvuzela, lo que se lanza y los altercados
     S.update(_sonidos_prensa())                                 # el trabajo de periodista y el furgón blindado robado
+    S.update(_sonidos_monte())                                  # el campo, la caza, la pesca y el ring clandestino (1.8.9)
     return S
 
 
@@ -1081,6 +1083,7 @@ def generar(semilla=7):
 PREFIJOS_BUCLE = ("amb_", "motor_", "lugar_", "loc_")
 BUCLES = {"amb_pabellon", "control_policia", "avion", "tren", "tranvia", "bajo_agua", "rodadura", "alarma", "sirena", "sirena_ambulancia", "fuego", "ganzua", "intermitente", "lluvia", "latido", "multitud", "helicoptero_policia", "guardacostas", "freno_tren", "paso_nivel", "caballos_galope", "viento_caida", "paracaidas_planeo", "propulsor", "lluvia_suelo", "lluvia_charco", "lluvia_cabina", "lluvia_chapa", "musica_local", "charla", "nave_iglesia", "procesion_banda", "estadio_publico", "aula_clase", "biblioteca_sala", "galeria_mina", "perforadora", "alarma_grisu", "surco_tierra", "ferry_motor", "olas_casco", "museo_sala", "planetario", "grupo_visita", "cementerio", "carcel_ambiente", "sala_juicio", "radio_taller", "taller_ambiente", "sirena_bomberos", "manguera", "restos_ardiendo"}
 BUCLES |= {"karaoke_base_1", "karaoke_base_2", "karaoke_base_3"}      # las bases del karaoke (1.8.3): ocho pulsos exactos
+BUCLES |= {"ring_clandestino"}                                       # el público del ring clandestino, de fondo mientras peleas (1.8.9)
 BUCLES |= {"grava_ruedas"}                                           # las ruedas en un camino de terracería (issue 156)
 BUCLES |= {"tiempo_niebla", "tiempo_levante", "tiempo_calor", "tiempo_temporal", "tiempo_gota_fria",      # el tiempo y las fiestas (1.8.3, clima.py y fiestas.py)
            "fiesta_hogueras", "fiesta_barcos", "fiesta_carnaval", "fiesta_feria", "fiesta_verbena"}

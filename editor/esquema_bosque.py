@@ -48,6 +48,11 @@ _FRASES = {
     "frases_venta_tablones": (tr("Vender los tablones"), "{kg} y {euros}"),
     "frases_sin_tablones": (tr("No hay tablones"), ""),
 }
+_SONIDOS = {
+    "sonidos_talar": tr("Cómo suena talar"),
+    "sonidos_desbrozar": tr("Cómo suena desbrozar"),
+    "sonidos_aserrar": tr("Cómo suena la serrería"),
+}
 _ESTACIONES = {
     "estaciones_plantar": tr("Estaciones en las que se planta"),
     "estaciones_incendio": tr("Estaciones con más incendios"),
@@ -62,6 +67,9 @@ def _campos():
         campos.append(c(k, e, "entero" if entero else "decimal", ayuda, minimo=minimo, maximo=maximo,
                         grupo=tr("Números"), defecto=int(serie) if entero else serie))
     for k in bosque.AJ._l:
+        if k in _SONIDOS:
+            campos.append(c(k, _SONIDOS[k], "refs", tr("Uno o varios sonidos del juego o de tu mod: suena uno al azar."), ref="sonido", grupo=tr("Sonidos")))
+            continue
         if k in _ESTACIONES:
             campos.append(c(k, _ESTACIONES[k], "textos", tr("Una por línea: primavera, verano, otoño o invierno."), grupo=tr("Números")))
             continue

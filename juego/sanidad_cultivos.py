@@ -47,6 +47,7 @@ AJ = Ajustes("sanidad_cultivos", {
     # el análisis y la ayuda
     "analisis_precio": 40, "analisis_dias": 7, "ayuda_euros": 30, "ayuda_dias": 7, "ayuda_fert": 65, "ayuda_sin_quimico": 14, "ayuda_analisis": 14,
 }, {
+    "sonidos_abonar": ["cultivo_abonar"], "sonidos_tratar": ["cultivo_fumigar"],
     "frases_plaga_vista": [tr("Al recorrer tu parcela ves hojas comidas y bichos en los brotes: el {cultivo} tiene plaga. Hay que tratarla.")],
     "frases_plaga_sola": [tr("La plaga del {cultivo} de tu parcela ya se ve desde el camino: está extendida y se come la cosecha.")],
     "frases_sano": [tr("Recorres el {cultivo} surco a surco, mirando el envés de las hojas: está sano, ni plagas ni manchas.")],
@@ -206,10 +207,10 @@ class SanidadCultivos(Subsistema):
         self.st.abono_ciclo = float(self.st.abono_ciclo or 0) + puntos
         pa = self.p.parcela()
         if pa.get("cultivo"):
-            pa["salud"] = min(self.p.parcela_tope(), float(pa.get("salud", 100)) + puntos * AJ("abono_salud"))
+            pa["salud"] = min(TM.tope(pa), float(pa.get("salud", 100)) + puntos * AJ("abono_salud"))
         self._stat("kilos_abono", usados)
         self.p.pasar_horas(AJ("abono_horas"))
-        self.p.son("saco_cargar", cat="interfaz")
+        self.p.son(AJ.sonido("sonidos_abonar", self._azar), cat="interfaz")
         self.p.decir(AJ.frase("frases_abonar", kilos=usados, origen=ORIGEN.get(origen, ORIGEN["compost"]), fert=int(self.fert())), True)
         return usados
 
@@ -271,7 +272,7 @@ class SanidadCultivos(Subsistema):
         if not p.pagar(AJ.entero(clave + "_precio")):
             return None
         p.pasar_horas(AJ(clave + "_horas"))
-        p.son("espray", cat="interfaz", vol=0.5, tono=0.7)
+        p.son(AJ.sonido("sonidos_tratar", self._azar), cat="interfaz", vol=0.6)
         self._stat("tratamientos")
         bien = self._azar.random() * 100 < AJ(clave + "_pct")
         if quimico:
