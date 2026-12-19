@@ -5,7 +5,7 @@ Traducción no oficial al alemán, hecha con inteligencia artificial a partir de
 - `de.json`: catálogo de trabajo completo, con las claves españolas intactas.
 - `correcciones.json`: correcciones manuales (vacío por ahora).
 - `mods/marisma_negra.json`: traducción del componente opcional.
-- `NOTAS_AUTOR_es.md` y `NOTES_AUTHOR_en.md`: cosas del original que afectan a la traducción (un texto español con dos sentidos, límites de gramática, erratas de la versión inglesa).
+- `AUTHOR_NOTES_es.md` y `AUTHOR_NOTES_en.md`: cosas del original que afectan a la traducción (un texto español con dos sentidos, límites de gramática, erratas de la versión inglesa).
 - `../../data/idiomas/de/`: lo que carga el juego (`textos.json`, `palabras.json`, `idioma.json`, `mando_teclas.json`, `mods/`).
 - `../../data/docs/*_de.html`: las cinco guías (manual, teclas, cambiar sonidos, servidor, editor de mods). Las novedades siguen sin traducir. Las grabaciones de voz se hicieron con los textos de la 1.8.6 y no se han regenerado.
 
