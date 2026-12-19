@@ -40,7 +40,7 @@ def test_el_catalogo_ingles_esta_completo_y_sin_huecos_rotos():
 def test_el_idioma_se_elige_por_el_sistema_y_la_opcion_manda(monkeypatch):
     monkeypatch.delenv("PUERTOBRAVO_IDIOMA", raising=False)
     monkeypatch.setattr(i18n, "_de_la_configuracion", lambda: "auto")
-    for sistema, sale in (("es", "es"), ("en", "en"), ("de", "en"), ("", "es")):
+    for sistema, sale in (("es", "es"), ("en", "en"), ("fr", "en"), ("", "es")):
         monkeypatch.setattr(i18n, "idioma_del_sistema", lambda s=sistema: s)
         assert i18n.elegir() == sale, sistema
     monkeypatch.setattr(i18n, "idioma_del_sistema", lambda: "es")
