@@ -110,7 +110,8 @@ SECCIONES_ESTADIO = ("vida_estadio", "grada_estadio", "ligas", "vida_universidad
 # Los trabajos de los que el mundo ya habla (trabajos_mundo.json, trabajos_mundo.py, issue 68): los números y las frases, las
 # minas, las cooperativas del campo, sus faenas, lo que se siembra en la parcela y las líneas del ferry
 SECCIONES_TRABAJOS_MUNDO = ("trabajos_mundo", "minas", "campos", "faenas_campo", "cultivos", "lineas_ferry",
-                            "agronomia", "sanidad_cultivos", "huerto", "hortalizas", "frutales", "agroindustria", "recetas_obrador")
+                            "agronomia", "sanidad_cultivos", "huerto", "hortalizas", "frutales", "agroindustria", "recetas_obrador",
+                            "registro_productos", "certificacion_campo", "agua_campo")
 # Los museos y el cementerio (museos.json, museos.py, 1.8.1): los números y las frases, los museos con sus salas y sus piezas, los grupos de
 # visitantes, las exposiciones, lo que el museo compra, los recuerdos del padre y los cementerios
 SECCIONES_MUSEOS = ("vida_museos", "cementerio", "museos", "salas_museo", "piezas_museo", "grupos_museo", "exposiciones_museo", "hallazgos_museo",
@@ -1165,7 +1166,7 @@ def configurar_modulos(d):
     from . import llevar_conocido, coche_pareja, suenos, dormir_calle, contactos_carcel, agresion_social      # noqa: F401  (la vida social del foro, 1.8.3: apuntan sus ajustes al cargarse)
     from . import foro_banda, proteccion_barrios, prestamo_vehiculos, tareas_grupo, antiguo_dueno, reserva_policia, duracion_dia, policia_equipo, academia_policia, policia_dureza      # noqa: F401  (tu banda y tu placa, 1.8.3: apuntan sus ajustes al cargarse)
     from . import contrabando_pesado                           # noqa: F401  (el contrabando en los tráileres: apunta sus ajustes al cargarse)
-    from . import agronomia, sanidad_cultivos                  # noqa: F401  (el silo de grano y el suelo de la parcela: apuntan sus ajustes al cargarse)
+    from . import agronomia, sanidad_cultivos, registro_productos, certificacion_campo, agua_campo     # noqa: F401  (el campo: apuntan sus ajustes al cargarse)
     ajustes.configurar_todos(d)
     from . import acustica                                       # cómo suena el mundo: grupos, ecos, suelas, lluvia y locales
     acustica.configurar(d)

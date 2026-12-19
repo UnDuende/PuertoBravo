@@ -9,7 +9,7 @@ import pygame
 
 from ayudas import elegir, partida, texto
 from ayudas.menus import cambiar_opcion
-from juego import agroindustria, agronomia, contenido, cultivo, huerto, menus_campo, menus_trabajos_mundo as MT, mundo as M, sanidad_cultivos, trabajos_mundo as TM
+from juego import agroindustria, agronomia, agua_campo, certificacion_campo, contenido, registro_productos, cultivo, huerto, menus_campo, menus_trabajos_mundo as MT, mundo as M, sanidad_cultivos, trabajos_mundo as TM
 from juego.entidades import Jugador
 from juego.menus import Menu
 
@@ -525,7 +525,8 @@ def test_los_datos_y_el_editor_lo_tienen_todo():
     from editor import esquema
     d = M.cargar_datos(con_mods=False, traducir=False)
     secciones = {s[0]: s[2] for s in esquema.SECCIONES}
-    for sec, mod in (("agronomia", agronomia), ("sanidad_cultivos", sanidad_cultivos), ("huerto", huerto), ("agroindustria", agroindustria)):
+    for sec, mod in (("agronomia", agronomia), ("sanidad_cultivos", sanidad_cultivos), ("huerto", huerto), ("agroindustria", agroindustria),
+                     ("registro_productos", registro_productos), ("certificacion_campo", certificacion_campo), ("agua_campo", agua_campo)):
         assert sec in M.SECCIONES_TRABAJOS_MUNDO and d[sec]
         assert set(mod.AJ._n) | set(mod.AJ._l) <= set(d[sec][0])
         campos = {c["k"] for c in esquema.ESQUEMAS[secciones[sec]]["campos"]}
@@ -536,6 +537,7 @@ def test_los_datos_y_el_editor_lo_tienen_todo():
         campos = {c["k"] for c in esquema.ESQUEMAS[tipo]["campos"]}
         assert all(set(x) <= campos for x in d[sec]), sec
     assert all("suelo" in c for c in d["cultivos"]) and "suelo" in {c["k"] for c in esquema.ESQUEMAS["cultivo"]["campos"]}
+    assert all("helada" in c for c in d["cultivos"]) and "helada" in {c["k"] for c in esquema.ESQUEMAS["cultivo"]["campos"]}
     crudos = {r["crudo"] for r in d["recetas_obrador"]}
     hay = {c["id"] for c in d["cultivos"]} | {f["fruto"] for f in d["frutales"]} | {h["id"] for h in d["hortalizas"]} | \
         {x.get("grupo") for x in d["frutales"] + d["hortalizas"]} | {"leche", "leche_cabra"} | {r["id"] for r in d["recetas_obrador"]}
@@ -581,56 +583,60 @@ def test_el_pan_y_la_cerveza_encadenan_lo_elaborado_en_el_obrador(robot):
     assert p.j.agroindustria.producto["cerveza"] == ai.salen(cerveza)
 
 
-def test_los_cultivos_nuevos_tienen_su_ficha_y_su_receta_enlazada():
-    for ident in ("cebada", "maiz", "patata", "cebolla"):
-        c = _cultivo(ident)
-        assert c["dias"] >= 8 and c["kg"] > 0 and c["semilla"] > 0 and c["precio_kg"] > 0
-    d = M.cargar_datos(con_mods=False, traducir=False)
-    for ident in ("berenjenas", "guisantes", "brocoli"):
-        h = next(x for x in d["hortalizas"] if x["id"] == ident)
-        assert h["dias"] >= 6 and h["kg"] > 0 and h["precio_kg"] > 0
-    for ident in ("peral", "ciruelo", "limonero", "naranjo"):
-        f = next(x for x in d["frutales"] if x["id"] == ident)
-        assert f["dias"] >= 21 and len(f["cosecha"]) <= 2 and f["fruto"]
-    for ident in ("pan", "pasta", "cerveza", "zumo_manzana", "sidra", "conserva_pimientos", "mermelada_ciruela", "queso_cabra"):
-        r = agroindustria.receta(ident)
-        assert r and r["kg"] > 0 and r["sale"] > 0 and r["precio"] > 0 and r["crudo"]
-
-def test_la_huerta_y_el_campo_amplian_cereales_legumbres_hortalizas_y_conservas(robot):
-    """Avena, centeno, legumbres, alfalfa, colza, remolacha y lúpulo; más hortalizas y frutales; y sus recetas encadenadas."""
+def test_cada_cultivo_en_su_estacion_y_con_cuentas_de_un_oficio():
+    """Lo que se siembra en otoño (el trigo, la cebada, la avena, el centeno, la colza) se siega al empezar el verano; lo de
+    primavera (el maíz, el arroz, la sandía) crece con el calor. Y ningún cultivo da mucho más al día que los de siempre."""
     d = M.cargar_datos(con_mods=False, traducir=False)
     cultivos = {c["id"]: c for c in d["cultivos"]}
-    for ident in ("avena", "centeno", "garbanzos", "lentejas", "alfalfa", "colza", "remolacha_azucarera", "lupulo"):
+    for c in d["cultivos"]:
+        assert set(c["siembra"]) <= set(c["crece"]), c["id"]            # no se siembra donde luego sufre
+        neto_dia = (c["kg"] * c["precio_kg"] - c["semilla"]) / c["dias"]
+        assert 5 <= neto_dia <= 25, (c["id"], neto_dia)                 # el trigo da unos 13 euros al día; los tomates, unos 19
+    for ident in ("trigo", "cebada", "avena", "centeno", "colza"):
         c = cultivos[ident]
-        assert c["dias"] >= 10 and c["kg"] > 100 and c["precio_kg"] > 0 and c["semilla"] > 0
-    hortalizas = {h["id"]: h for h in d["hortalizas"]}
-    for ident in ("coliflor", "apio", "puerro", "calabaza", "pepino", "alcachofa", "esparrago", "rucula"):
-        h = hortalizas[ident]
-        assert h["dias"] >= 5 and h["kg"] > 0 and h["precio_kg"] > 0
-    frutales = {f["id"]: f for f in d["frutales"]}
-    for ident in ("albaricoquero", "granado", "membrillero"):
-        f = frutales[ident]
-        assert f["dias"] >= 21 and f["cosecha"] and f["fruto"] and f["arboles"]
-    for ident in ("aceite_girasol", "aceite_colza", "azucar_remolacha", "harina_avena", "harina_centeno",
-                  "pan_centeno", "galletas_avena", "vinagre_manzana", "zumo_naranja", "mermelada_albaricoque", "conserva_garbanzos"):
-        r = agroindustria.receta(ident)
-        assert r and r["kg"] > 0 and r["sale"] > 0 and r["precio"] > 0 and r["crudo"]
-    # cadena de dos pasos: centeno -> harina de centeno -> pan de centeno, y sidra -> vinagre de manzana
+        assert c["siembra"] == ["otoño"] and "verano" in c["crece"] and c["dias"] >= 13, ident
+    for ident in ("maiz", "arroz", "sandia", "patata"):
+        assert cultivos[ident]["siembra"] == ["primavera"] and "verano" in cultivos[ident]["crece"], ident
+    assert cultivos["remolacha_azucarera"]["kg"] > 4 * cultivos["trigo"]["kg"]                 # muchos kilos...
+    assert cultivos["remolacha_azucarera"]["precio_kg"] < cultivos["trigo"]["precio_kg"] / 4     # ...y muy baratos
+    assert cultivos["azafran"]["kg"] <= 3 and cultivos["azafran"]["precio_kg"] >= 100   # poco y muy caro
+    for h in d["hortalizas"]:
+        assert set(h["siembra"]) <= set(h["crece"]), h["id"]
+        assert (h["kg"] * h["precio_kg"] - h["semilla"]) / h["dias"] <= 12, h["id"]     # un bancal es poca cosa
+    recetas = {r["id"]: r for r in d["recetas_obrador"]}
+    assert 6 <= recetas["queso_cabra"]["kg"] / recetas["queso_cabra"]["sale"] <= 8      # unos siete litros de leche de cabra por kilo
+    assert 0.1 <= recetas["azucar_remolacha"]["sale"] / recetas["azucar_remolacha"]["kg"] <= 0.2   # de cada cien kilos de remolacha, unos quince de azúcar
+    assert not {"mermelada_ciruela", "mermelada_albaricoque", "pimientos_asados", "biogas"} & set(recetas)   # la mermelada ya vale para toda la fruta
+    for f in d["frutales"]:
+        assert f["fruto"] and f["arboles"] and 0 <= f["helada"] <= 100
+    assert huerto.producto("ciruelas")["grupo"] == "fruta"               # las ciruelas hacen la mermelada de siempre
+
+
+def test_el_pan_y_la_cerveza_encadenan_lo_elaborado_en_el_obrador_y_la_mermelada_usa_la_fruta_nueva(robot):
+    """Centeno -> harina de centeno -> pan de centeno: lo que ya salió del obrador vuelve a entrar; y la mermelada de siempre
+    se hace con las ciruelas, que son fruta."""
     p = _partida(robot)
     _granja(p)
     ai = p.sis.agroindustria
     ai.montar()
     p.sis.agronomia.silo()["centeno"] = {"normal": 20}
     ai.elaborar(agroindustria.receta("harina_centeno"))
-    ai.montar()                                                       # nivel 2: el pan de centeno ya se hornea
-    ai.elaborar(agroindustria.receta("pan_centeno"))
-    assert p.j.agroindustria.producto.get("pan_centeno") == agroindustria.receta("pan_centeno")["sale"]
-    p.j.agroindustria.producto = {"sidra": 8}
-    vin = agroindustria.receta("vinagre_manzana")
-    ai.elaborar(vin)
-    assert p.j.agroindustria.proceso and "vinagre_manzana" not in p.j.agroindustria.producto
-    for _ in range(vin["dias"]):
+    harina = p.j.agroindustria.producto["harina_centeno"]
+    assert harina == ai.salen(agroindustria.receta("harina_centeno")) and "kilos de centeno" in robot.dicho()
+    pan = agroindustria.receta("pan_centeno")
+    ai.elaborar(pan)
+    assert "Hace falta un obrador de nivel 2" in robot.dicho() and "pan_centeno" not in p.j.agroindustria.producto
+    ai.montar()
+    ai.elaborar(pan)
+    assert p.j.agroindustria.producto["pan_centeno"] == ai.salen(pan) and p.j.agroindustria.producto["harina_centeno"] == harina - pan["kg"]
+    p.j.huerto.cosecha = {"ciruelas": 4}
+    ai.elaborar(agroindustria.receta("mermelada"))
+    assert "ciruelas" not in p.j.huerto.cosecha and p.j.agroindustria.producto["mermelada"] > 0
+    cerveza = agroindustria.receta("cerveza")
+    p.sis.agronomia.silo()["cebada"] = {"normal": 20}
+    ai.elaborar(cerveza)
+    assert p.j.agroindustria.proceso and "cerveza" not in p.j.agroindustria.producto
+    for _ in range(cerveza["dias"]):
         p.dia += 1
         ai._al_dia(p.dia)
-    assert p.j.agroindustria.producto.get("vinagre_manzana") == ai.salen(vin)
-
+    assert p.j.agroindustria.producto["cerveza"] == ai.salen(cerveza)

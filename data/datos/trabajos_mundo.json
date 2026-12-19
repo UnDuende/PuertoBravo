@@ -496,7 +496,8 @@
       "kg": 120,
       "precio_kg": 1.4,
       "semilla": 35,
-      "suelo": -8
+      "suelo": -8,
+      "helada": 60
     },
     {
       "id": "melon",
@@ -512,7 +513,8 @@
       "kg": 160,
       "precio_kg": 1.0,
       "semilla": 40,
-      "suelo": -6
+      "suelo": -6,
+      "helada": 60
     },
     {
       "id": "girasol",
@@ -529,7 +531,8 @@
       "kg": 180,
       "precio_kg": 0.8,
       "semilla": 30,
-      "suelo": -10
+      "suelo": -10,
+      "helada": 30
     },
     {
       "id": "trigo",
@@ -547,7 +550,8 @@
       "kg": 550,
       "precio_kg": 0.45,
       "semilla": 30,
-      "suelo": -8
+      "suelo": -8,
+      "helada": 0
     },
     {
       "id": "habas",
@@ -565,7 +569,8 @@
       "kg": 90,
       "precio_kg": 1.8,
       "semilla": 25,
-      "suelo": 10
+      "suelo": 10,
+      "helada": 10
     },
     {
       "id": "ajos",
@@ -582,7 +587,8 @@
       "kg": 70,
       "precio_kg": 2.6,
       "semilla": 35,
-      "suelo": -4
+      "suelo": -4,
+      "helada": 0
     },
     {
       "id": "cebada",
@@ -597,10 +603,11 @@
         "verano"
       ],
       "dias": 14,
-      "kg": 480,
-      "precio_kg": 0.42,
+      "kg": 500,
+      "precio_kg": 0.4,
       "semilla": 28,
-      "suelo": -7
+      "suelo": -7,
+      "helada": 0
     },
     {
       "id": "maiz",
@@ -613,11 +620,12 @@
         "verano",
         "otoño"
       ],
-      "dias": 11,
-      "kg": 420,
-      "precio_kg": 0.5,
-      "semilla": 32,
-      "suelo": -10
+      "dias": 12,
+      "kg": 650,
+      "precio_kg": 0.36,
+      "semilla": 35,
+      "suelo": -10,
+      "helada": 50
     },
     {
       "id": "patata",
@@ -631,28 +639,29 @@
         "otoño"
       ],
       "dias": 9,
-      "kg": 300,
-      "precio_kg": 0.55,
-      "semilla": 45,
-      "suelo": -5
+      "kg": 500,
+      "precio_kg": 0.35,
+      "semilla": 60,
+      "suelo": -5,
+      "helada": 40
     },
     {
       "id": "cebolla",
       "nombre": "cebollas",
       "siembra": [
-        "invierno",
-        "primavera"
+        "invierno"
       ],
       "crece": [
         "invierno",
         "primavera",
         "verano"
       ],
-      "dias": 8,
-      "kg": 180,
-      "precio_kg": 0.7,
+      "dias": 10,
+      "kg": 320,
+      "precio_kg": 0.45,
       "semilla": 30,
-      "suelo": -4
+      "suelo": -4,
+      "helada": 5
     },
     {
       "id": "avena",
@@ -668,9 +677,10 @@
       ],
       "dias": 13,
       "kg": 430,
-      "precio_kg": 0.4,
+      "precio_kg": 0.36,
       "semilla": 26,
-      "suelo": -6
+      "suelo": -6,
+      "helada": 0
     },
     {
       "id": "centeno",
@@ -688,7 +698,8 @@
       "kg": 440,
       "precio_kg": 0.38,
       "semilla": 25,
-      "suelo": -7
+      "suelo": -7,
+      "helada": 0
     },
     {
       "id": "garbanzos",
@@ -706,7 +717,8 @@
       "kg": 160,
       "precio_kg": 1.3,
       "semilla": 30,
-      "suelo": 8
+      "suelo": 8,
+      "helada": 15
     },
     {
       "id": "lentejas",
@@ -724,7 +736,8 @@
       "kg": 130,
       "precio_kg": 1.5,
       "semilla": 28,
-      "suelo": 8
+      "suelo": 8,
+      "helada": 10
     },
     {
       "id": "alfalfa",
@@ -740,10 +753,11 @@
         "verano"
       ],
       "dias": 12,
-      "kg": 220,
-      "precio_kg": 0.5,
+      "kg": 800,
+      "precio_kg": 0.2,
       "semilla": 22,
-      "suelo": 12
+      "suelo": 12,
+      "helada": 0
     },
     {
       "id": "colza",
@@ -754,13 +768,15 @@
       "crece": [
         "otoño",
         "invierno",
-        "primavera"
+        "primavera",
+        "verano"
       ],
       "dias": 13,
       "kg": 350,
       "precio_kg": 0.55,
       "semilla": 24,
-      "suelo": -6
+      "suelo": -6,
+      "helada": 0
     },
     {
       "id": "remolacha_azucarera",
@@ -773,11 +789,12 @@
         "verano",
         "otoño"
       ],
-      "dias": 12,
-      "kg": 420,
-      "precio_kg": 0.48,
-      "semilla": 38,
-      "suelo": -9
+      "dias": 13,
+      "kg": 2400,
+      "precio_kg": 0.08,
+      "semilla": 40,
+      "suelo": -9,
+      "helada": 20
     },
     {
       "id": "lupulo",
@@ -790,10 +807,11 @@
         "verano"
       ],
       "dias": 12,
-      "kg": 140,
-      "precio_kg": 3.5,
-      "semilla": 45,
-      "suelo": -5
+      "kg": 70,
+      "precio_kg": 3.2,
+      "semilla": 70,
+      "suelo": -5,
+      "helada": 30
     },
     {
       "id": "arroz",
@@ -803,13 +821,15 @@
       ],
       "crece": [
         "primavera",
-        "verano"
+        "verano",
+        "otoño"
       ],
-      "dias": 10,
-      "kg": 180,
-      "precio_kg": 1.1,
+      "dias": 11,
+      "kg": 600,
+      "precio_kg": 0.38,
       "semilla": 40,
-      "suelo": -10
+      "suelo": -10,
+      "helada": 50
     },
     {
       "id": "sandia",
@@ -822,10 +842,11 @@
         "verano"
       ],
       "dias": 9,
-      "kg": 160,
-      "precio_kg": 0.9,
+      "kg": 260,
+      "precio_kg": 0.55,
       "semilla": 32,
-      "suelo": -7
+      "suelo": -7,
+      "helada": 60
     },
     {
       "id": "azafran",
@@ -835,13 +856,15 @@
         "otoño"
       ],
       "crece": [
+        "verano",
         "otoño"
       ],
-      "dias": 12,
-      "kg": 1.5,
-      "precio_kg": 420.0,
+      "dias": 8,
+      "kg": 2,
+      "precio_kg": 120.0,
       "semilla": 120,
-      "suelo": -5
+      "suelo": -5,
+      "helada": 0
     }
   ],
   "lineas_ferry": [
@@ -1143,7 +1166,9 @@
       "dias": 5,
       "kg": 12,
       "precio_kg": 1.2,
-      "semilla": 4
+      "semilla": 4,
+      "perecedero": true,
+      "helada": 10
     },
     {
       "id": "rabanos",
@@ -1161,7 +1186,9 @@
       "dias": 3,
       "kg": 8,
       "precio_kg": 1.5,
-      "semilla": 3
+      "semilla": 3,
+      "perecedero": true,
+      "helada": 0
     },
     {
       "id": "espinacas",
@@ -1178,7 +1205,9 @@
       "dias": 4,
       "kg": 8,
       "precio_kg": 2.0,
-      "semilla": 4
+      "semilla": 4,
+      "perecedero": true,
+      "helada": 0
     },
     {
       "id": "acelgas",
@@ -1195,7 +1224,9 @@
       "dias": 5,
       "kg": 20,
       "precio_kg": 1.2,
-      "semilla": 4
+      "semilla": 4,
+      "perecedero": true,
+      "helada": 5
     },
     {
       "id": "zanahorias",
@@ -1213,7 +1244,9 @@
       "dias": 7,
       "kg": 30,
       "precio_kg": 0.8,
-      "semilla": 5
+      "semilla": 5,
+      "perecedero": true,
+      "helada": 5
     },
     {
       "id": "judias",
@@ -1229,7 +1262,9 @@
       "dias": 5,
       "kg": 15,
       "precio_kg": 2.5,
-      "semilla": 6
+      "semilla": 6,
+      "perecedero": true,
+      "helada": 60
     },
     {
       "id": "calabacines",
@@ -1245,7 +1280,9 @@
       "dias": 4,
       "kg": 40,
       "precio_kg": 1.0,
-      "semilla": 6
+      "semilla": 6,
+      "perecedero": true,
+      "helada": 60
     },
     {
       "id": "pimientos",
@@ -1260,7 +1297,9 @@
       "dias": 8,
       "kg": 25,
       "precio_kg": 1.8,
-      "semilla": 8
+      "semilla": 8,
+      "perecedero": true,
+      "helada": 60
     },
     {
       "id": "fresas",
@@ -1277,7 +1316,9 @@
       "kg": 12,
       "precio_kg": 4.0,
       "semilla": 10,
-      "grupo": "fruta"
+      "grupo": "fruta",
+      "perecedero": true,
+      "helada": 20
     },
     {
       "id": "berenjenas",
@@ -1293,7 +1334,9 @@
       "dias": 7,
       "kg": 35,
       "precio_kg": 1.6,
-      "semilla": 7
+      "semilla": 7,
+      "perecedero": true,
+      "helada": 60
     },
     {
       "id": "guisantes",
@@ -1310,7 +1353,9 @@
       "dias": 8,
       "kg": 12,
       "precio_kg": 3.2,
-      "semilla": 6
+      "semilla": 6,
+      "perecedero": true,
+      "helada": 10
     },
     {
       "id": "brocoli",
@@ -1327,7 +1372,9 @@
       "dias": 6,
       "kg": 18,
       "precio_kg": 2.2,
-      "semilla": 6
+      "semilla": 6,
+      "perecedero": true,
+      "helada": 5
     },
     {
       "id": "coliflor",
@@ -1344,7 +1391,9 @@
       "dias": 7,
       "kg": 22,
       "precio_kg": 2.1,
-      "semilla": 6
+      "semilla": 6,
+      "perecedero": true,
+      "helada": 10
     },
     {
       "id": "apio",
@@ -1361,7 +1410,9 @@
       "dias": 7,
       "kg": 18,
       "precio_kg": 1.8,
-      "semilla": 5
+      "semilla": 5,
+      "perecedero": true,
+      "helada": 20
     },
     {
       "id": "puerro",
@@ -1378,7 +1429,9 @@
       "dias": 8,
       "kg": 20,
       "precio_kg": 1.6,
-      "semilla": 5
+      "semilla": 5,
+      "perecedero": true,
+      "helada": 0
     },
     {
       "id": "calabaza",
@@ -1394,7 +1447,9 @@
       "dias": 7,
       "kg": 45,
       "precio_kg": 0.8,
-      "semilla": 8
+      "semilla": 8,
+      "perecedero": true,
+      "helada": 50
     },
     {
       "id": "pepino",
@@ -1410,7 +1465,9 @@
       "dias": 6,
       "kg": 30,
       "precio_kg": 1.4,
-      "semilla": 7
+      "semilla": 7,
+      "perecedero": true,
+      "helada": 60
     },
     {
       "id": "alcachofa",
@@ -1427,7 +1484,9 @@
       "dias": 8,
       "kg": 16,
       "precio_kg": 2.6,
-      "semilla": 8
+      "semilla": 8,
+      "perecedero": true,
+      "helada": 20
     },
     {
       "id": "esparrago",
@@ -1442,7 +1501,9 @@
       "dias": 8,
       "kg": 10,
       "precio_kg": 4.8,
-      "semilla": 12
+      "semilla": 12,
+      "perecedero": true,
+      "helada": 10
     },
     {
       "id": "rucula",
@@ -1458,7 +1519,9 @@
       "dias": 5,
       "kg": 8,
       "precio_kg": 3.0,
-      "semilla": 4
+      "semilla": 4,
+      "perecedero": true,
+      "helada": 5
     },
     {
       "id": "repollo",
@@ -1475,7 +1538,9 @@
       "dias": 6,
       "kg": 16,
       "precio_kg": 1.1,
-      "semilla": 4
+      "semilla": 4,
+      "perecedero": true,
+      "helada": 0
     },
     {
       "id": "remolacha",
@@ -1491,7 +1556,9 @@
       "dias": 6,
       "kg": 14,
       "precio_kg": 1.3,
-      "semilla": 4
+      "semilla": 4,
+      "perecedero": true,
+      "helada": 5
     },
     {
       "id": "nabo",
@@ -1507,25 +1574,9 @@
       "dias": 5,
       "kg": 12,
       "precio_kg": 1.0,
-      "semilla": 3
-    },
-    {
-      "id": "champinon",
-      "nombre": "champiñones",
-      "siembra": [
-        "primavera",
-        "otoño",
-        "invierno"
-      ],
-      "crece": [
-        "primavera",
-        "otoño",
-        "invierno"
-      ],
-      "dias": 4,
-      "kg": 7,
-      "precio_kg": 4.2,
-      "semilla": 8
+      "semilla": 3,
+      "perecedero": true,
+      "helada": 0
     },
     {
       "id": "oregano",
@@ -1540,7 +1591,9 @@
       "dias": 5,
       "kg": 3,
       "precio_kg": 7.5,
-      "semilla": 5
+      "semilla": 5,
+      "perecedero": true,
+      "helada": 10
     },
     {
       "id": "albahaca",
@@ -1556,7 +1609,9 @@
       "dias": 4,
       "kg": 3,
       "precio_kg": 8.0,
-      "semilla": 5
+      "semilla": 5,
+      "perecedero": true,
+      "helada": 70
     },
     {
       "id": "perejil",
@@ -1573,7 +1628,9 @@
       "dias": 4,
       "kg": 4,
       "precio_kg": 5.5,
-      "semilla": 3
+      "semilla": 3,
+      "perecedero": true,
+      "helada": 10
     },
     {
       "id": "comino",
@@ -1586,9 +1643,11 @@
         "verano"
       ],
       "dias": 6,
-      "kg": 2.5,
-      "precio_kg": 9.0,
-      "semilla": 6
+      "kg": 3,
+      "precio_kg": 8.0,
+      "semilla": 6,
+      "perecedero": false,
+      "helada": 40
     },
     {
       "id": "cilantro",
@@ -1602,9 +1661,11 @@
         "otoño"
       ],
       "dias": 4,
-      "kg": 3.5,
-      "precio_kg": 6.5,
-      "semilla": 4
+      "kg": 4,
+      "precio_kg": 6.0,
+      "semilla": 4,
+      "perecedero": true,
+      "helada": 20
     }
   ],
   "frutales": [
@@ -1621,7 +1682,9 @@
         "otoño",
         "invierno"
       ],
-      "precio_kg": 0.6
+      "precio_kg": 0.6,
+      "perecedero": true,
+      "helada": 5
     },
     {
       "id": "vid",
@@ -1635,7 +1698,9 @@
       "cosecha": [
         "otoño"
       ],
-      "precio_kg": 0.5
+      "precio_kg": 0.5,
+      "perecedero": true,
+      "helada": 25
     },
     {
       "id": "manzano",
@@ -1649,7 +1714,9 @@
       "cosecha": [
         "otoño"
       ],
-      "precio_kg": 0.5
+      "precio_kg": 0.5,
+      "perecedero": true,
+      "helada": 15
     },
     {
       "id": "cerezo",
@@ -1663,7 +1730,9 @@
       "cosecha": [
         "primavera"
       ],
-      "precio_kg": 3.0
+      "precio_kg": 3.0,
+      "perecedero": true,
+      "helada": 30
     },
     {
       "id": "melocotonero",
@@ -1677,7 +1746,9 @@
       "cosecha": [
         "verano"
       ],
-      "precio_kg": 0.8
+      "precio_kg": 0.8,
+      "perecedero": true,
+      "helada": 30
     },
     {
       "id": "higuera",
@@ -1691,7 +1762,9 @@
       "cosecha": [
         "verano"
       ],
-      "precio_kg": 1.5
+      "precio_kg": 1.5,
+      "perecedero": true,
+      "helada": 10
     },
     {
       "id": "almendro",
@@ -1705,7 +1778,9 @@
       "cosecha": [
         "verano"
       ],
-      "precio_kg": 2.5
+      "precio_kg": 2.5,
+      "perecedero": false,
+      "helada": 35
     },
     {
       "id": "peral",
@@ -1720,7 +1795,9 @@
       "cosecha": [
         "verano",
         "otoño"
-      ]
+      ],
+      "perecedero": true,
+      "helada": 20
     },
     {
       "id": "ciruelo",
@@ -1734,7 +1811,9 @@
       "precio": 24,
       "cosecha": [
         "verano"
-      ]
+      ],
+      "perecedero": true,
+      "helada": 25
     },
     {
       "id": "limonero",
@@ -1749,7 +1828,9 @@
       "cosecha": [
         "invierno",
         "primavera"
-      ]
+      ],
+      "perecedero": true,
+      "helada": 35
     },
     {
       "id": "naranjo",
@@ -1763,7 +1844,9 @@
       "precio": 30,
       "cosecha": [
         "invierno"
-      ]
+      ],
+      "perecedero": true,
+      "helada": 30
     },
     {
       "id": "albaricoquero",
@@ -1777,7 +1860,9 @@
       "precio": 26,
       "cosecha": [
         "verano"
-      ]
+      ],
+      "perecedero": true,
+      "helada": 35
     },
     {
       "id": "granado",
@@ -1791,7 +1876,9 @@
       "precio": 24,
       "cosecha": [
         "otoño"
-      ]
+      ],
+      "perecedero": true,
+      "helada": 10
     },
     {
       "id": "membrillero",
@@ -1805,81 +1892,89 @@
       "precio": 24,
       "cosecha": [
         "otoño"
-      ]
+      ],
+      "perecedero": true,
+      "helada": 10
     },
     {
       "id": "caqui",
       "arboles": "caquis",
-      "fruto": "caqui",
-      "nombre": "caqui",
-      "grupo": "",
+      "fruto": "caquis",
+      "nombre": "caquis",
+      "grupo": "fruta",
       "precio": 22,
       "dias": 28,
       "kg": 18,
       "cosecha": [
         "otoño"
       ],
-      "precio_kg": 1.1
+      "precio_kg": 1.1,
+      "perecedero": true,
+      "helada": 10
     },
     {
       "id": "nispero",
       "arboles": "nísperos",
-      "fruto": "nispero",
-      "nombre": "níspero",
-      "grupo": "",
+      "fruto": "nisperos",
+      "nombre": "nísperos",
+      "grupo": "fruta",
       "precio": 20,
-      "dias": 26,
+      "dias": 28,
       "kg": 14,
       "cosecha": [
         "primavera"
       ],
-      "precio_kg": 1.4
+      "precio_kg": 1.4,
+      "perecedero": true,
+      "helada": 30
     },
     {
       "id": "avellano",
       "arboles": "avellanos",
-      "fruto": "avellana",
-      "nombre": "avellana",
+      "fruto": "avellanas",
+      "nombre": "avellanas",
       "grupo": "",
       "precio": 24,
-      "dias": 30,
+      "dias": 28,
       "kg": 8,
       "cosecha": [
         "otoño"
       ],
-      "precio_kg": 3.8
+      "precio_kg": 3.8,
+      "perecedero": false,
+      "helada": 10
     },
     {
       "id": "algarrobo",
       "arboles": "algarrobos",
-      "fruto": "algarroba",
-      "nombre": "algarroba",
+      "fruto": "algarrobas",
+      "nombre": "algarrobas",
       "grupo": "",
       "precio": 18,
-      "dias": 30,
+      "dias": 28,
       "kg": 16,
       "cosecha": [
-        "verano",
-        "otoño"
+        "verano"
       ],
-      "precio_kg": 0.9
+      "precio_kg": 0.9,
+      "perecedero": false,
+      "helada": 30
     },
     {
       "id": "laurel",
       "arboles": "laureles",
-      "fruto": "hoja_laurel",
-      "nombre": "hoja de laurel",
+      "fruto": "laurel",
+      "nombre": "hojas de laurel",
       "grupo": "",
       "precio": 14,
-      "dias": 20,
+      "dias": 21,
       "kg": 3,
       "cosecha": [
-        "primavera",
-        "verano",
-        "otoño",
-        "invierno"
+        "verano"
       ],
-      "precio_kg": 6.0
+      "precio_kg": 6.0,
+      "perecedero": false,
+      "helada": 5
     }
   ],
   "recetas_obrador": [
@@ -2017,7 +2112,7 @@
       "coste": 1,
       "horas": 2,
       "dias": 0,
-      "precio": 2,
+      "precio": 1.5,
       "precio_mayor": 1,
       "nivel": 1,
       "comprar": 0
@@ -2108,36 +2203,19 @@
       "comprar": 0
     },
     {
-      "id": "mermelada_ciruela",
-      "nombre": "Mermelada de ciruela",
-      "crudo": "ciruelas",
-      "crudo_nombre": "ciruelas",
-      "kg": 4,
-      "sale": 10,
-      "una": "un tarro de mermelada de ciruela",
-      "unidades": "tarros de mermelada de ciruela",
-      "coste": 6,
-      "horas": 3,
-      "dias": 0,
-      "precio": 4,
-      "precio_mayor": 2,
-      "nivel": 1,
-      "comprar": 0
-    },
-    {
       "id": "queso_cabra",
       "nombre": "Queso de cabra curado",
       "crudo": "leche_cabra",
       "crudo_nombre": "leche de cabra",
-      "kg": 8,
+      "kg": 28,
       "sale": 4,
-      "una": "una pieza de queso de cabra",
-      "unidades": "piezas de queso de cabra",
+      "una": "un queso de cabra curado de un kilo",
+      "unidades": "quesos de cabra curados de un kilo",
       "coste": 6,
       "horas": 3,
       "dias": 3,
-      "precio": 8,
-      "precio_mayor": 5,
+      "precio": 14,
+      "precio_mayor": 8,
       "nivel": 2,
       "comprar": 0
     },
@@ -2153,7 +2231,7 @@
       "coste": 6,
       "horas": 3,
       "dias": 0,
-      "precio": 5,
+      "precio": 4,
       "precio_mayor": 3,
       "nivel": 2,
       "comprar": 0
@@ -2170,7 +2248,7 @@
       "coste": 5,
       "horas": 3,
       "dias": 0,
-      "precio": 4,
+      "precio": 3.5,
       "precio_mayor": 2,
       "nivel": 2,
       "comprar": 0
@@ -2180,14 +2258,14 @@
       "nombre": "Azúcar de remolacha",
       "crudo": "remolacha_azucarera",
       "crudo_nombre": "remolacha azucarera",
-      "kg": 25,
-      "sale": 8,
-      "una": "un paquete de azúcar",
-      "unidades": "paquetes de azúcar",
+      "kg": 50,
+      "sale": 7,
+      "una": "un paquete de azúcar de un kilo",
+      "unidades": "paquetes de azúcar de un kilo",
       "coste": 4,
       "horas": 3,
       "dias": 0,
-      "precio": 3,
+      "precio": 1.5,
       "precio_mayor": 1,
       "nivel": 2,
       "comprar": 0
@@ -2263,15 +2341,15 @@
     {
       "id": "vinagre_manzana",
       "nombre": "Vinagre de manzana",
-      "crudo": "sidra",
-      "crudo_nombre": "sidra",
-      "kg": 4,
+      "crudo": "manzanas",
+      "crudo_nombre": "manzanas",
+      "kg": 10,
       "sale": 8,
       "una": "una botella de vinagre de manzana",
       "unidades": "botellas de vinagre de manzana",
       "coste": 1,
       "horas": 2,
-      "dias": 2,
+      "dias": 6,
       "precio": 3,
       "precio_mayor": 2,
       "nivel": 2,
@@ -2290,23 +2368,6 @@
       "horas": 2,
       "dias": 0,
       "precio": 3,
-      "precio_mayor": 2,
-      "nivel": 1,
-      "comprar": 0
-    },
-    {
-      "id": "mermelada_albaricoque",
-      "nombre": "Mermelada de albaricoque",
-      "crudo": "albaricoques",
-      "crudo_nombre": "albaricoques",
-      "kg": 4,
-      "sale": 10,
-      "una": "un tarro de mermelada de albaricoque",
-      "unidades": "tarros de mermelada de albaricoque",
-      "coste": 6,
-      "horas": 3,
-      "dias": 0,
-      "precio": 4,
       "precio_mayor": 2,
       "nivel": 1,
       "comprar": 0
@@ -2335,45 +2396,43 @@
       "crudo": "uva",
       "crudo_nombre": "uva",
       "kg": 12,
-      "sale": 6,
+      "sale": 8,
       "una": "una botella de vinagre de vino",
       "unidades": "botellas de vinagre de vino",
       "coste": 2,
       "horas": 2,
-      "dias": 3,
+      "dias": 6,
       "precio": 4,
-      "precio_mayor": 2.5,
-      "nivel": 1,
+      "precio_mayor": 2,
+      "nivel": 2,
       "comprar": 0
     },
     {
       "id": "fruta_seca",
-      "sonido": "obrador_prensa",
-      "nombre": "Fruta desecada",
+      "nombre": "Higos secos",
       "crudo": "higos",
       "crudo_nombre": "higos",
       "kg": 8,
       "sale": 4,
-      "una": "una bolsa de fruta desecada",
-      "unidades": "bolsas de fruta desecada",
-      "coste": 1.5,
+      "una": "una bolsa de higos secos de medio kilo",
+      "unidades": "bolsas de higos secos de medio kilo",
+      "coste": 1,
       "horas": 2,
       "dias": 2,
-      "precio": 6,
-      "precio_mayor": 3.8,
+      "precio": 5,
+      "precio_mayor": 3,
       "nivel": 1,
       "comprar": 0
     },
     {
       "id": "sirope_fruta",
-      "sonido": "obrador_prensa",
-      "nombre": "Sirope de fruta",
+      "nombre": "Sirope de fresa",
       "crudo": "fresas",
       "crudo_nombre": "fresas",
       "kg": 6,
       "sale": 4,
-      "una": "un frasco de sirope de fruta",
-      "unidades": "frascos de sirope de fruta",
+      "una": "un frasco de sirope de fresa",
+      "unidades": "frascos de sirope de fresa",
       "coste": 2,
       "horas": 2,
       "dias": 0,
@@ -2383,34 +2442,15 @@
       "comprar": 0
     },
     {
-      "id": "pimientos_asados",
-      "sonido": "obrador_prensa",
-      "nombre": "Pimientos asados",
-      "crudo": "pimientos",
-      "crudo_nombre": "pimientos",
-      "kg": 10,
-      "sale": 5,
-      "una": "un tarro de pimientos asados",
-      "unidades": "tarros de pimientos asados",
-      "coste": 2.5,
-      "horas": 2,
-      "dias": 0,
-      "precio": 5,
-      "precio_mayor": 3.2,
-      "nivel": 1,
-      "comprar": 0
-    },
-    {
       "id": "conserva_verduras",
-      "sonido": "obrador_prensa",
-      "nombre": "Conserva de verduras",
+      "nombre": "Judías verdes en conserva",
       "crudo": "judias",
       "crudo_nombre": "judías verdes",
       "kg": 10,
       "sale": 6,
-      "una": "un tarro de conserva de verduras",
-      "unidades": "tarros de conserva de verduras",
-      "coste": 2.5,
+      "una": "un tarro de judías verdes",
+      "unidades": "tarros de judías verdes",
+      "coste": 2,
       "horas": 2,
       "dias": 0,
       "precio": 4.5,
@@ -2420,14 +2460,13 @@
     },
     {
       "id": "verdura_congelada",
-      "sonido": "obrador_prensa",
-      "nombre": "Verdura congelada",
+      "nombre": "Espinacas congeladas",
       "crudo": "espinacas",
       "crudo_nombre": "espinacas",
       "kg": 10,
       "sale": 6,
-      "una": "una bolsa de verdura congelada",
-      "unidades": "bolsas de verdura congelada",
+      "una": "una bolsa de espinacas congeladas",
+      "unidades": "bolsas de espinacas congeladas",
       "coste": 2,
       "horas": 1,
       "dias": 0,
@@ -2438,14 +2477,13 @@
     },
     {
       "id": "encurtidos",
-      "sonido": "obrador_prensa",
-      "nombre": "Encurtidos en vinagre",
-      "crudo": "rabanos",
-      "crudo_nombre": "rábanos",
+      "nombre": "Pepinillos en vinagre",
+      "crudo": "pepino",
+      "crudo_nombre": "pepinos",
       "kg": 8,
       "sale": 5,
-      "una": "un tarro de encurtidos",
-      "unidades": "tarros de encurtidos",
+      "una": "un tarro de pepinillos en vinagre",
+      "unidades": "tarros de pepinillos en vinagre",
       "coste": 2,
       "horas": 2,
       "dias": 2,
@@ -2453,24 +2491,146 @@
       "precio_mayor": 2.8,
       "nivel": 1,
       "comprar": 0
-    },
+    }
+  ],
+  "registro_productos": [
     {
-      "id": "biogas",
-      "sonido": "obrador_prensa",
-      "nombre": "Biogás de restos agrícolas",
-      "crudo": "habas",
-      "crudo_nombre": "rastrojo de habas",
-      "kg": 20,
-      "sale": 5,
-      "una": "una bombona de biogás agrícola",
-      "unidades": "bombonas de biogás agrícola",
-      "coste": 3,
-      "horas": 2,
-      "dias": 1,
-      "precio": 7,
-      "precio_mayor": 4.5,
-      "nivel": 2,
-      "comprar": 0
+      "id": "general",
+      "max_lotes": 30,
+      "frases_vacio": [
+        "En tu cuaderno de campo no hay nada: ni cosecha guardada, ni ganado que haya dado nada, ni madera, ni nada elaborado."
+      ],
+      "frases_sin_lotes": [
+        "Todavía no has vendido nada del campo desde que llevas el cuaderno."
+      ]
+    }
+  ],
+  "certificacion_campo": [
+    {
+      "id": "general",
+      "camara_precio": 2800,
+      "merma_dia": 8,
+      "merma_camara": 1,
+      "inspeccion_precio": 60,
+      "inspeccion_dias": 28,
+      "inspeccion_horas": 2,
+      "suspenso_pct": 20,
+      "suspenso_camara": 5,
+      "eco_precio": 200,
+      "eco_dias": 28,
+      "eco_sin_quimico": 14,
+      "eco_prima": 20,
+      "origen_precio": 150,
+      "origen_dias": 28,
+      "origen_prima": 12,
+      "sonidos_camara": [
+        "nevera"
+      ],
+      "sonidos_sello": [
+        "sello_documentos"
+      ],
+      "sonidos_inspeccion": [
+        "inspeccion"
+      ],
+      "frases_camara": [
+        "Montan la cámara frigorífica en la nave de la granja: paneles aislantes, una puerta gruesa y el compresor zumbando. Lo fresco aguantará mucho más."
+      ],
+      "frases_merma": [
+        "En tu granja se ha echado a perder algo de lo fresco: {lista}."
+      ],
+      "frases_inspeccion_bien": [
+        "El inspector de la cooperativa repasa la nave, el obrador y tu cuaderno de campo, y firma el acta: aprobado hasta el día {dia}."
+      ],
+      "frases_inspeccion_mal": [
+        "El inspector encuentra fruta y verdura pasada en la nave y te suspende. Vuelve a pedir la inspección cuando lo tengas en orden."
+      ],
+      "frases_eco": [
+        "La cooperativa te da el sello ecológico hasta el día {dia}: lo de tu parcela, tu huerto y tu obrador se pagará un {pct} por ciento más."
+      ],
+      "frases_origen": [
+        "La cooperativa te da el sello de origen de la comarca hasta el día {dia}: lo de tu obrador se pagará un {pct} por ciento más."
+      ],
+      "frases_eco_retirado": [
+        "Has tratado con químico: la cooperativa te retira el sello ecológico."
+      ],
+      "frases_caducado": [
+        "Se te ha acabado {que}. Se renueva en la cooperativa del campo."
+      ]
+    }
+  ],
+  "agua_campo": [
+    {
+      "id": "general",
+      "dotacion_m3": 2800,
+      "riego_m3": 400,
+      "agua_precio_m3": 0.08,
+      "goteo_precio": 900,
+      "goteo_ahorro": 40,
+      "sequia_dias": 10,
+      "sequia_pct": 10,
+      "sequia_corte": 50,
+      "sequia_secado": 30,
+      "calor_secado": 20,
+      "helada_pct": 20,
+      "helada_primavera_pct": 15,
+      "helada_primavera_dias": 3,
+      "antiheladas_precio": 1200,
+      "antiheladas_pct": 70,
+      "granizo_pct": 3,
+      "granizo_dano": 35,
+      "malla_precio": 1500,
+      "malla_pct": 70,
+      "seguro_pct": 3,
+      "seguro_cubre": 70,
+      "seguro_min": 15,
+      "sonidos_helada": [
+        "notificacion"
+      ],
+      "sonidos_granizo": [
+        "trueno"
+      ],
+      "sonidos_agua": [
+        "riego"
+      ],
+      "frases_sin_agua": [
+        "La comunidad de regantes ya no te da más agua esta estación: te quedan {m3} metros cúbicos y un riego pide {riego}. Compra un turno de agua en la cooperativa."
+      ],
+      "frases_turno": [
+        "Compras a la comunidad de regantes un turno de agua de {m3} metros cúbicos por {euros}."
+      ],
+      "frases_goteo": [
+        "Tiendes las gomas del riego por goteo por toda la parcela: cada riego gastará menos agua y la tierra se secará más despacio."
+      ],
+      "frases_antiheladas": [
+        "Instalan en tus frutales la protección antiheladas: ventiladores altos y aspersores que se encienden solos las noches de helada."
+      ],
+      "frases_malla": [
+        "Tienden sobre tus frutales la malla antigranizo, de poste a poste."
+      ],
+      "frases_helada": [
+        "Esta noche ha helado en el campo. La escarcha ha quemado {lista}."
+      ],
+      "frases_granizo": [
+        "Ha caído una granizada sobre el campo. El pedrisco ha estropeado {lista}."
+      ],
+      "frases_sequia": [
+        "La comunidad de regantes declara la sequía: lleva {dias} días sin llover. La concesión de agua se recorta y la tierra se seca antes."
+      ],
+      "frases_sequia_fin": [
+        "Por fin llueve en el campo: la comunidad de regantes da por acabada la sequía."
+      ],
+      "frases_seguro_alta": [
+        "Aseguras tus cosechas contra la helada y el granizo: pagas {euros} cada semana, del banco, y te cubre el {pct} por ciento de lo que se lleve el tiempo."
+      ],
+      "frases_seguro_baja": [
+        "Das de baja el seguro agrario de las cosechas."
+      ],
+      "frases_seguro_paga": [
+        "El seguro agrario de las cosechas te ingresa {euros} en el banco por los daños."
+      ],
+      "frases_seguro_impago": [
+        "No te llega el dinero del banco para la cuota del seguro de las cosechas: te dan de baja."
+      ]
     }
   ]
 }

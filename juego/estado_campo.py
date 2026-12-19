@@ -1,5 +1,6 @@
 """Lo que se guarda de los cultivos del jugador: el silo de grano (agronomia.py), el suelo y las plagas de la parcela
-(sanidad_cultivos.py), el huerto y los frutales de la granja (huerto.py) y el obrador (agroindustria.py)."""
+(sanidad_cultivos.py), el huerto y los frutales de la granja (huerto.py), el obrador (agroindustria.py), el cuaderno de campo
+(registro_productos.py), los sellos (certificacion_campo.py) y el agua y el tiempo del campo (agua_campo.py)."""
 from .subsistemas import Estado
 
 
@@ -53,4 +54,40 @@ class EstadoAgroindustria(Estado):
         ("puesto_dia", "ai_puesto_dia", -1),       # el día de lo vendido en el puesto
         ("puesto_hoy", "ai_puesto_hoy", 0),        # unidades vendidas hoy en el puesto
         ("stats", "ai_stats", {}),
+    )
+
+
+class EstadoRegistroProductos(Estado):
+    """j.registro_productos: el cuaderno de campo, con los últimos lotes vendidos."""
+    CAMPOS = (
+        ("lotes", "rp_lotes", []),                 # [{"codigo", "dia", "origen", "que", "euros", "sellos"}], los últimos
+        ("contador", "rp_contador", 0),            # para el código de cada lote
+        ("stats", "rp_stats", {}),                 # {origen: euros vendidos}
+    )
+
+
+class EstadoCertificacionCampo(Estado):
+    """j.certificacion_campo: la cámara frigorífica de la granja, la inspección sanitaria y los sellos."""
+    CAMPOS = (
+        ("camara", "cs_camara", False),
+        ("inspeccion_hasta", "cs_inspeccion_hasta", -1),   # el último día en que vale la inspección
+        ("eco_hasta", "cs_eco_hasta", -1),                 # el último día del sello ecológico
+        ("origen_hasta", "cs_origen_hasta", -1),           # el último día del sello de origen
+        ("stats", "cs_stats", {}),
+    )
+
+
+class EstadoAguaCampo(Estado):
+    """j.agua_campo: el agua de riego de la parcela, la sequía, las protecciones de los frutales y el seguro de las cosechas."""
+    CAMPOS = (
+        ("dotacion", "ad_dotacion", 0),            # metros cúbicos que quedan esta estación
+        ("periodo", "ad_periodo", ""),             # la estación de la dotación: «año-estación»
+        ("goteo", "ad_goteo", False),              # riego por goteo en la parcela
+        ("antiheladas", "ad_antiheladas", False),  # protección antiheladas de los frutales
+        ("malla", "ad_malla", False),              # malla antigranizo de los frutales
+        ("sin_lluvia", "ad_sin_lluvia", 0),        # días seguidos sin llover, fuera del verano
+        ("sequia", "ad_sequia", False),
+        ("seguro", "ad_seguro", False),            # el seguro agrario de las cosechas
+        ("seguro_dia", "ad_seguro_dia", -1),       # el día del alta: la cuota se paga cada siete
+        ("stats", "ad_stats", {}),
     )

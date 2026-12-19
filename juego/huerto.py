@@ -274,6 +274,8 @@ class Huerto(Subsistema):
         kg = int(n * cultivo.num(f, "kg", 10) * poda * random.Random(int(p.dia) * 31 + n).uniform(0.9, 1.1))
         if int(x.get("comido_anio", -1)) == self.anio():        # lo que se han comido los jabalíes este año
             kg = int(kg * max(0.0, 100.0 - float(x.get("comido", 0) or 0)) / 100.0)
+        kg = int(kg * p.sis.agua_campo.factor_frutal(x))      # lo que se han llevado la helada y el granizo desde la última cosecha
+        x.pop("tiempo", None)
         x["cosechado"] = self.anio()
         self._guardar(f["fruto"], kg)
         self._stat("kilos_frutales", kg)
@@ -352,6 +354,7 @@ class Huerto(Subsistema):
         detalle = self.detalle()
         if not detalle:
             return p.decir(tr("No tienes cosecha de la granja que vender."), True)
+        total = p.sis.registro_productos.al_vender("huerto", detalle, total)
         self.st.cosecha = {}
         self._stat("euros", total)
         contenido.ingreso(p, "vida", total)

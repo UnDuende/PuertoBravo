@@ -585,6 +585,10 @@ class TrabajosMundo:
         pa = self.parcela()
         if self.parcela_cultivo() is None:
             return self.decir(tr("No hay nada sembrado que regar."), True)
+        mot = self.sis.agua_campo.al_regar()                 # la concesión de agua de la comunidad de regantes (agua_campo.py)
+        if mot:
+            self.app.son("error")
+            return self.decir(mot, True)
         pa["agua"] = 100.0
         self.pasar_horas(AJ("parcela_regar_horas"))
         self.son("riego", cat="interfaz")
@@ -649,8 +653,8 @@ class TrabajosMundo:
             return self.decir(tr("No tienes cosecha que vender."), True)
         if not contenido.permite(self, "parcela_campo"):
             return self.decir(contenido.motivo(self, "parcela_campo"), True)
-        euros = int(kg * self.parcela_precio_hoy())
         nombre = pa.get("kg_nombre", "")
+        euros = self.sis.registro_productos.al_vender("parcela", tr("{kg} kilos de {cultivo}").format(kg=kg, cultivo=nombre), int(kg * self.parcela_precio_hoy()))
         pa["kg"] = 0
         contenido.ingreso(self, "vida", euros)
         self.dar_dinero(euros)
@@ -685,6 +689,8 @@ class TrabajosMundo:
         n = {"agua_dia": AJ("parcela_agua_dia"), "agua_verano": AJ("parcela_agua_verano"), "hierba_dia": AJ("parcela_hierba_dia"),
              "dano_seca": AJ("parcela_dano_seca"), "dano_hierba": AJ("parcela_dano_hierba"), "dano_fuera": AJ("parcela_dano_fuera"),
              "mejora": AJ("parcela_mejora"), "pasada_dias": AJ.entero("parcela_pasada_dias"), "tope": tope(pa)}
+        seca = self.sis.agua_campo.secado()                  # el goteo, la sequía y el calor (agua_campo.py)
+        n["agua_dia"], n["agua_verano"] = n["agua_dia"] * seca, n["agua_verano"] * seca
         pasa = cultivo.crecer(pa, c, est, self.lluvia, self.dia, n, ajuste)
         if "seca" in pasa:
             self.decir(AJ.frase("frases_parcela_seca", cultivo=c["nombre"]))

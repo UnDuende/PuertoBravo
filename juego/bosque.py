@@ -321,7 +321,8 @@ class Bosque(Subsistema):
         kg = sum(float(v or 0) for v in pila.values())
         if kg <= 0:
             return AJ.frase("frases_sin_troncos" if que == "troncos" else "frases_sin_tablones", rng=AZAR)
-        total = self.valor_troncos() if que == "troncos" else self.valor_tablones()
+        total = p.sis.registro_productos.al_vender("madera", tr("{kg} kilos de madera en troncos").format(kg=_kg(kg)) if que == "troncos" else tr("{kg} kilos de tablones").format(kg=_kg(kg)),
+                                                   self.valor_troncos() if que == "troncos" else self.valor_tablones())
         if que == "troncos":
             st.troncos = {}
         else:

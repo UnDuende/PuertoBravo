@@ -228,7 +228,7 @@ class Agroindustria(Subsistema):
         if not vendido:
             return p.decir(tr("No tienes nada elaborado que vender."), True)
         st.producto = {k: v for k, v in st.producto.items() if int(v or 0) > 0}
-        total = int(total)
+        total = p.sis.registro_productos.al_vender("obrador", ", ".join(lista), int(total))
         if en_puesto:
             if int(st.puesto_dia) != int(p.dia):
                 st.puesto_dia, st.puesto_hoy = int(p.dia), 0

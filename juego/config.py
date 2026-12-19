@@ -309,6 +309,11 @@ POR_DEFECTO = {
     "huerto": True,         # el huerto de la granja, con su invernadero (huerto.py)
     "frutales": True,       # los frutales, olivos y viñas de la granja (huerto.py)
     "agroindustria": True,  # el obrador de la granja y vender lo elaborado (agroindustria.py)
+    "registro_productos": True,    # el cuaderno de campo: lo que tienes del campo y los lotes vendidos (registro_productos.py)
+    "certificacion_campo": True,   # la inspección sanitaria y los sellos ecológico y de origen (certificacion_campo.py)
+    "merma_campo": "normal",       # lo fresco de la granja se estropea: normal | poca | no (certificacion_campo.py)
+    "agua_riego": True,            # la concesión de agua de riego de la parcela (agua_campo.py)
+    "desastres_campo": "normal",   # la sequía, las heladas y el granizo: normal | pocos | muchos | no (agua_campo.py)
     "ganaderia": True,      # la ganadería de la granja: pienso, crías, pastoreo, veterinario, seguro y lo que da (ganaderia.py)
     "campo_vida": True,     # la vida rural: concurso, verbena, rescates, catástrofes y prestigio en la cooperativa (campo_vida.py)
     "casa_rural": "normal",      # las casas rurales: normal | tranquila | no (campo_vida.py)
@@ -850,6 +855,8 @@ OPCIONES = {
     "celos_pareja": ["normales", "solo_ligue", "nunca"],
     "casa_rural": ["normal", "tranquila", "no"],
     "campo_conflictos": ["normal", "pocos", "no"],
+    "merma_campo": ["normal", "poca", "no"],
+    "desastres_campo": ["normal", "pocos", "muchos", "no"],
     "campo_crimen": ["normal", "suave", "realista", "no"],
     "embarazo_imprevisto": ["normal", "poco", "mucho", "no"],
     "tope_ingresos": ["normal", "alto", "muy_alto", "sin_tope"],

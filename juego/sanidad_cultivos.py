@@ -277,6 +277,7 @@ class SanidadCultivos(Subsistema):
         bien = self._azar.random() * 100 < AJ(clave + "_pct")
         if quimico:
             st.quimico_dia, st.quimico_ciclo = int(p.dia), True
+            p.sis.certificacion_campo.al_quimico()                # el sello ecológico se pierde (certificacion_campo.py)
             self._sumar_fert(-AJ("quimico_suelo"))
             if bien:
                 st.plaga, st.plaga_vista = 0.0, False
