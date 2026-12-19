@@ -37,6 +37,7 @@ from .estado_evolucion import (EstadoApagones, EstadoBandaNegocios, EstadoBandaV
                                EstadoMundoAbierto, EstadoNegocios, EstadoSedes, EstadoSeguridad, EstadoTalentos, EstadoTallerArmas, EstadoTratosHampa)
 from .estado_acuicultura import EstadoAcuicultura
 from .estado_conservera import EstadoConservera
+from .estado_litoral import EstadoLitoral
 from .estado_bosque import EstadoBosque
 from .estado_silvicultura import EstadoSilvicultura
 from .estado_criptas import EstadoCriptas
@@ -95,6 +96,7 @@ class Jugador:
         self.pesca_mas = EstadoPescaMas()             # el vivero de peces (pesca_mas.py, issue 144)
         self.acuicultura = EstadoAcuicultura()        # el estanque de engorde de la lonja (acuicultura.py)
         self.conservera = EstadoConservera()          # la pesca que se cura en el ahumadero (conservera.py)
+        self.litoral = EstadoLitoral()                # el marisco, las algas, las salinas y la harina de pescado (litoral.py)
         self.bosque = EstadoBosque()                  # la parcela forestal, sus árboles y la madera (bosque.py)
         self.silvicultura = EstadoSilvicultura()    # los aprovechamientos del bosque: corcho, leña, setas, resina y elaborados (silvicultura.py)
         self.criptas = EstadoCriptas()                # las bajadas a las criptas del cementerio (criptas.py)

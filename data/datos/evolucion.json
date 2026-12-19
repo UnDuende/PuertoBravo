@@ -13638,5 +13638,112 @@
       "coste": 10,
       "precio": 90
     }
+  ],
+  "litoral": [
+    {
+      "id": "general",
+      "precio_var": 8,
+      "vender_horas": 1.0
+    }
+  ],
+  "productos_litoral": [
+    {
+      "id": "almejas",
+      "nombre": "Almejas",
+      "temporada": [],
+      "kg": 12,
+      "precio_kg": 4.5,
+      "horas": 2,
+      "coste": 0
+    },
+    {
+      "id": "mejillones",
+      "nombre": "Mejillones",
+      "temporada": [],
+      "kg": 20,
+      "precio_kg": 2.0,
+      "horas": 2,
+      "coste": 0
+    },
+    {
+      "id": "percebes",
+      "nombre": "Percebes",
+      "temporada": [
+        "otoño",
+        "invierno"
+      ],
+      "kg": 4,
+      "precio_kg": 14.0,
+      "horas": 3,
+      "coste": 0
+    },
+    {
+      "id": "algas",
+      "nombre": "Algas",
+      "temporada": [],
+      "kg": 18,
+      "precio_kg": 1.2,
+      "horas": 2,
+      "coste": 0
+    },
+    {
+      "id": "agua_mar",
+      "nombre": "Agua de mar",
+      "temporada": [],
+      "kg": 100,
+      "precio_kg": 0,
+      "horas": 1,
+      "coste": 0
+    }
+  ],
+  "recetas_litoral": [
+    {
+      "id": "alga_desecada",
+      "nombre": "Alga desecada",
+      "entrada": "algas",
+      "kg": 10,
+      "sale": 4,
+      "una": "una bolsa de alga desecada",
+      "unidades": "bolsas de alga desecada",
+      "horas": 3,
+      "coste": 1,
+      "precio": 5.0
+    },
+    {
+      "id": "harina_pescado",
+      "nombre": "Harina de pescado",
+      "entrada": "pescado",
+      "kg": 6,
+      "sale": 10,
+      "una": "un kilo de harina de pescado",
+      "unidades": "kilos de harina de pescado",
+      "horas": 4,
+      "coste": 2,
+      "precio": 2.4
+    },
+    {
+      "id": "sal_marina",
+      "nombre": "Sal marina",
+      "entrada": "agua_mar",
+      "kg": 100,
+      "sale": 15,
+      "una": "un kilo de sal marina",
+      "unidades": "kilos de sal marina",
+      "horas": 8,
+      "coste": 2,
+      "precio": 1.8
+    },
+    {
+      "id": "sal_escamas",
+      "nombre": "Sal en escamas",
+      "entrada": "sal_marina",
+      "kg": 10,
+      "sale": 5,
+      "una": "una bolsa de sal en escamas",
+      "unidades": "bolsas de sal en escamas",
+      "horas": 3,
+      "coste": 1,
+      "precio": 5.5
+    }
   ]
 }

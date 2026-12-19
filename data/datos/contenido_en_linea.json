@@ -418,7 +418,8 @@
    "capacidad": "pesca",
    "contrato": "liquidacion",
    "sistemas": [
-    "pesca_mas"
+    "pesca_mas",
+    "litoral"
    ],
    "estado": "online",
    "version_cambio": "",
