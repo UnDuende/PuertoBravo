@@ -1106,3 +1106,30 @@ def test_el_manual_las_teclas_y_la_guia_del_editor_cuentan_lo_nuevo(robot):
     assert any("cesta" in d for _, d in ayuda.TECLAS_RECORRIDO)
     # la opción de la vida realista cuenta que se puede cocinar
     assert "cocinar" in cambiar_opcion(robot, "vida_realista").ayuda
+
+
+def test_la_cocina_vacia_abre_el_menu_si_lo_eliges(robot, datos_de_serie):
+    """Opción «La cocina con la nevera vacía» (PR 255): con «abre el menú», la cocina sin nada se abre igual, con el aviso
+    de la despensa y Comer algo rápido dentro. De serie, come lo que haya (test_la_cocina_de_casa_el_menu_la_nevera_y_la_despensa)."""
+    p = _empezar(robot, vida_realista=True)
+    _sin_azar()
+    j = p.j
+    assert config.POR_DEFECTO["cocina_vacia"] == "come" and config.OPCIONES["cocina_vacia"] == ["come", "menu"]
+    c = cambiar_opcion(robot, "cocina_vacia")
+    assert c.despues == "menu" and "Comer algo rápido" in c.ayuda
+    p.cfg["cocina_vacia"] = "menu"
+    casa = p.lugares["casa_abuela"]
+    _a(p, casa, 2.0)
+    menus_juego.lugar(p, casa)
+    _elegir(robot, "Recorrer la casa por dentro")
+    interior = robot.app.pila[-1]
+    interior.i = next(k for k, h in enumerate(interior.habitaciones) if h[2] == "cocina")
+    j.salud = 40.0
+    robot.tecla(pygame.K_RETURN)
+    cocina_vacia = robot.app.pila[-1]
+    assert isinstance(cocina_vacia, Menu) and cocina_vacia is not interior and "La despensa está vacía" in _ultimo(robot)
+    assert j.salud == 40.0                                      # todavía no ha comido
+    _elegir(robot, "Comer algo rápido")
+    assert j.salud == 65.0 and j.dia_nevera == p.dia and "algo con lo que hay en la nevera" in _ultimo(robot)
+    robot.tecla(pygame.K_ESCAPE)
+    assert robot.app.pila[-1] is interior

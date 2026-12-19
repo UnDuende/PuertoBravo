@@ -36,9 +36,10 @@ Los números, las frases, sus sitios, sus dos fichas y las escenas están en vid
 import random
 import re
 
-from . import contenido
+from . import contenido, museos
 from .i18n import tr
 from .ajustes import Ajustes
+from .encuentros import dia_semana
 from .familia import huecos as _huecos
 from .menus import Dialogo, Menu, Opcion
 from .subsistemas import Subsistema, registrar
@@ -289,7 +290,7 @@ class Esquiva(Subsistema):
             st.sitio = ""                                        # con su número, se queda con ella como con cualquiera
             return
         rng = random.Random(f"{getattr(self.j, 'semilla', 0)}-esquiva-{dia}")
-        sitios = [s for s in (_sitio(x) for x in AJ.lista("sitios")) if s and p.lug(s[0]) is not None]
+        sitios = [s for s in (_sitio(x) for x in AJ.lista("sitios")) if s and p.lug(s[0]) is not None and self._abre(p.lug(s[0]), dia, s[1], s[2])]
         st.dia_sitio = dia
         st.sitio = ""
         if not sitios or dia < st.fuera_hasta or st.visto == dia - 1 or rng.random() * 100 >= self._n("aparece"):
@@ -297,6 +298,15 @@ class Esquiva(Subsistema):
         s = rng.choice(sitios)
         st.sitio = f"{s[0]}@{s[1]}-{s[2]}"
         st.visto = dia
+
+    def _abre(self, l, dia, desde, hasta):
+        """¿Se puede entrar ese día en ese sitio a esas horas? Un museo cierra su día de descanso y fuera de su horario."""
+        m = museos.museo(l)
+        if m is None:
+            return True
+        if m["descanso"] and museos.DIAS[dia_semana(self.p, dia)] == m["descanso"]:
+            return False
+        return m["abre"] <= desde and hasta <= m["cierra"]
 
     def aqui(self, l):
         """¿Está ahora en este sitio?"""
@@ -421,7 +431,7 @@ class Esquiva(Subsistema):
         rng = random.Random(f"{getattr(self.j, 'semilla', 0)}-esquiva-prueba-{dia}")
         if rng.random() * 100 >= AJ("prueba_pct"):
             return
-        sitios = [s for s in (_sitio(x) for x in AJ.lista("sitios")) if s and p.lug(s[0]) is not None]
+        sitios = [s for s in (_sitio(x) for x in AJ.lista("sitios")) if s and p.lug(s[0]) is not None and self._abre(p.lug(s[0]), dia, s[1], s[2])]
         if not sitios:
             return
         s = rng.choice(sitios)

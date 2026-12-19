@@ -2,8 +2,10 @@
 hace sepa que eso no hará nada en vez de creer que funciona.
 
 Lo que el juego lee de cada sección está escrito una sola vez, en los esquemas del editor de mods (editor/esquema*.py), que
-van con el juego. Si no están (un juego sin el editor), no se mira nada: el mod se carga igual.
+van con el juego. Si no están (un juego sin el editor), no se mira nada: el mod se carga igual. Si están pero no se pueden
+leer (un esquema roto), se registra el fallo y se hace lo mismo: avisar de los campos sin uso no es motivo para no cargar.
 """
+from . import registro
 from .i18n import tr
 
 MAX_DICHOS = 8                   # cuántos campos se nombran en el aviso de un mod; del resto se dice cuántos más hay
@@ -15,6 +17,9 @@ def _esquemas():
         try:
             from editor.esquema import ESQUEMAS, SECCIONES      # el editor importa el juego: se lee al hacer falta
         except ImportError:
+            ESQUEMAS, SECCIONES = None, ()
+        except Exception:                                      # un esquema roto no puede tirar la carga de un mod: se registra y se sigue
+            registro.excepcion("mods", "No se pudieron leer los esquemas del editor para avisar de los campos sin uso")
             ESQUEMAS, SECCIONES = None, ()
         _ESQ["esq"] = ESQUEMAS
         _ESQ["sec"] = {clave: esq for clave, _, esq in SECCIONES}

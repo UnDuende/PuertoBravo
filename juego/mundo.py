@@ -967,7 +967,13 @@ def cargar_datos(con_mods=True, traducir=True):
                     else:
                         lista[pos] = nuevo
             for nuevo in mod.get("peces", []):
-                d["peces"].append(nuevo)
+                if not isinstance(nuevo, dict):
+                    continue
+                pos = next((k for k, x in enumerate(d["peces"]) if isinstance(x, dict) and x.get("nombre") == nuevo.get("nombre")), None)
+                if pos is None:
+                    d["peces"].append(nuevo)
+                else:
+                    d["peces"][pos] = nuevo              # mismo nombre: sustituye al pez de serie, como el resto de secciones
             for nuevo in mod.get("mapas", []):
                 if not isinstance(nuevo, dict):
                     continue
@@ -1408,6 +1414,7 @@ class Mundo:
         self.salida_agua = str(c.get("salida_agua") or "").strip() or None      # el lugar del mar junto al que caes al tirarte al agua (salida_agua.py)
         self.guia_llegada = str(c.get("guia_llegada") or "")      # lo que el diario cuenta al llegar a otra época: qué se puede hacer allí (epocas.py, 1.8.4)
         self.sucesos = [] if c.get("sin_sucesos") else c.get("sucesos") if isinstance(c.get("sucesos"), list) else None    # los sucesos callejeros que admite; None, todos
+        self.peces_solo_locales = bool(c.get("peces_solo_locales"))      # pesca: solo peces con esta localidad en «mapas» (extras.py)
         self.nombre_objeto = c.get("nombre_objeto", tr("Cinta de casete"))
         self.nombre = c["nombre"]
         self.avenidas = c["avenidas"]

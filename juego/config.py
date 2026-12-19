@@ -572,6 +572,7 @@ POR_DEFECTO = {
     "mudanza_gastos": "mitad",     # tu parte de los gastos de su casa cada semana: mitad, poco o nada (mudanza.py)
     "tener_hijos": False,          # los hijos de las parejas (1.8.3, issue 78, familia.py): embarazo o adopción, crianza, custodia
     "familia_ritmo": "normal",     # cuánto duran el embarazo y las etapas de los hijos: normal, rapido o lento (familia.py)
+    "familia_tiempo": "juntos",    # mientras crecen tus hijos, tú y tu pareja cumplís los mismos años (juntos) o los hijos van más deprisa (hijos_deprisa) (vida_sigue._vs_anios_en)
     "familia_cuidados": "normal",  # cuánto te necesitan tus hijos: normal, poco, mucho o nada (familia.py)
     "citas_vuelven": "normal",     # Brava Cita: cuándo vuelven los perfiles que pasaste (normal, pronto, tarde o nunca) (1.8.3, issue 82)
     "mascotas_perdidas": "normal", # las mascotas perdidas de El Muelle: normal, a_menudo, poco o nunca (1.8.3, issue 82, mascotas.py)
@@ -737,6 +738,8 @@ POR_DEFECTO = {
     "aparatos_reparto": "los_dos",  # dónde van las aplicaciones del móvil que no has movido a mano: los_dos | recomendado (1.8.4, portatil.py)
     "portatil_bateria": "normal",  # la batería del portátil: normal | larga | corta | no
     "portatil_perdida": "normal",  # te pueden robar el portátil (en la calle durmiendo o en casa): normal | a_menudo | no
+    "cocina_vacia": "come",        # Intro en la cocina de casa sin nada guardado: come | menu (menus_cocina.usar_cocina, PR 255)
+    "movil_categorias": "lista",   # el móvil y el portátil: lista | categorias | categorias_ahora (issue 254, menus_movil.por_categorias)
     "caza_pistas": True,           # cazarrecompensas: los vecinos dan pistas y la zona del GPS se estrecha con el tiempo (1.8.3, recompensas.py)
     "radio_coches": True,          # en un servidor, oír floja la emisora del juego que lleva el vehículo de otro jugador que está cerca
     "reconectar": True,            # en un servidor: si se corta o se reinicia, esperar y volver a entrar solo, con la partida tal cual
@@ -835,6 +838,8 @@ OPCIONES = {
     "epoca_misiones": ["epoca", "todas"],
     "epoca_presente": ["pausa", "sigue"],
     "aparatos_reparto": ["los_dos", "recomendado"],
+    "movil_categorias": ["lista", "categorias", "categorias_ahora"],
+    "cocina_vacia": ["come", "menu"],
     "portatil_bateria": ["normal", "larga", "corta", "no"],
     "pareja_se_entera": ["realista", "al_momento", "dificil"],
     "celos_pareja": ["normales", "solo_ligue", "nunca"],
@@ -861,6 +866,7 @@ OPCIONES = {
     "busqueda_laboratorio": ["relacionan", "nunca", "siempre"],
     "barrios_otras_vidas": ["respetar", "rivales"],
     "familia_ritmo": ["normal", "rapido", "lento"],
+    "familia_tiempo": ["juntos", "hijos_deprisa"],
     "mudanza_pareja": ["ambos", "tu", "no"],
     "taller_formas": ["todas", "de_dia", "solo_turno"],          # más formas de trabajar de mecánico (1.8.4, issue 89)
     "taller_domicilio": ["normal", "a_menudo", "pocas", "nunca"],

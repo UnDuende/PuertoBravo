@@ -12,6 +12,10 @@ empezar una partida nueva; una partida guardada conserva su mapa y su sitio.
 
 El personaje propio (`propio`) pertenece a la historia de serie si no dice otra
 cosa. Un personaje sin `historia` sigue viendo todas las misiones, como antes.
+
+Si `intro` trae texto, es la narración con la que se abre una partida nueva con
+ese personaje, en lugar de la introducción de serie de Puerto Bravo: un párrafo
+por línea, que cuenta el narrador. Vacío, suena la introducción de serie.
 """
 PROPIO = "propio"
 
@@ -73,6 +77,18 @@ def resolver(p, ident=None):
     if mision and _mision(p, mision) is None:
         mision = ""
     return {"mapa": mapa, "lugar": lugar, "mision": mision, "intro": str(ini.get("intro", "") or "")}
+
+
+def apertura(p, ident=None):
+    """Los párrafos con los que el narrador abre una partida nueva con este personaje, o [] si suena la introducción de serie.
+
+    Es el `intro` de su `inicio`, un párrafo por cada línea no vacía. Sin `intro` (o sin `inicio`), la partida abre con
+    la introducción de serie de Puerto Bravo (ayuda.INTRO).
+    """
+    ini = resolver(p, ident)
+    if not ini:
+        return []
+    return [t.strip() for t in ini["intro"].splitlines() if t.strip()]
 
 
 def mundo_inicio(p, ident=None):

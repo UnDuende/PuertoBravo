@@ -250,7 +250,9 @@ def aplicar_efectos(p, ef):
 
 
 def extras(p, l):
-    """Lo que ponen los subsistemas en el menú de un sitio: los oficios, los deportes, los alquileres, la familia..."""
+    """Lo que ponen los subsistemas en el menú de un sitio: los oficios, los deportes, los alquileres, la familia...
+    Llega también a los menús propios de un sitio (el museo, el hotel, el golf) y, si hay algo, un sitio sin menú abre uno
+    (menus_lugar.lugar): por eso la persona que no se deja conquistar va aquí, para que se llegue a ella en todos sus sitios."""
     if l is None or not hasattr(p, "sis"):
         return []
     return (p.sis.oficios.opciones_lugar(l) + p.sis.deportes.opciones_lugar(l) + p.sis.alquileres.opciones_lugar(l)
@@ -259,65 +261,5 @@ def extras(p, l):
             + p.sis.criptas.opciones_lugar(l)                    # bajar a las criptas, en el cementerio; entregar lo hallado, en un museo (criptas.py)
             + p.sis.ring_calle.opciones_lugar(l)                 # el ring clandestino de noche, y denunciarlo en la comisaría (ring_calle.py)
             + p.sis.familia_prota.opciones_lugar(l) + p.sis.vehiculos_mas.opciones_lugar(l) + p.sis.negocios_vivos.opciones_lugar(l) + p.sis.afluencia.opciones_lugar(l) + p.sis.ciudad_mas.opciones_lugar(l) + p.sis.vida_mas.opciones_lugar(l) + p.sis.mundo_vida.opciones_lugar(l) + p.sis.adultos_ciudad.opciones_lugar(l) + p.sis.clasif.opciones_lugar(l) + p.sis.tratos_hampa.opciones_lugar(l) + p.sis.naturaleza.opciones_lugar(l) + p.sis.asociacion.opciones_lugar(l)
+            + p.sis.esquiva.opciones_lugar(l)
             + p.sis.campo_conflictos.opciones_lugar(l))      # denunciar el robo de tu ganado en el cuartel (campo_conflictos.py)
-
-
-def con_lugar(p, l, ops):
-    """Las opciones de un sitio con las de extras() delante de la de volver. Se rehacen cada vez que el menú se refresca
-    (al comprar el caballo deja de salir «Comprar un caballo»), y lo que el sitio ya tenía no se repite."""
-    if getattr(ops, "con_extras", None) is l:
-        return ops
-
-    def todas():
-        base = list(ops() if callable(ops) else ops)
-        ya = {o.texto for o in base}
-        mas = [o for o in extras(p, l) if o.texto not in ya]
-        if not mas:
-            return base
-        if base and str(base[-1].texto or "").startswith(SALIDAS):
-            return base[:-1] + mas + base[-1:]
-        return base + mas
-    todas.con_extras = l
-    return todas
-
-
-def en_menu(p, l, m):
-    """Pone las opciones de extras() en el menú que ha abierto un sitio por su cuenta, sin pasar por menus_lugar._menu_lugar
-    ni menus_lugares._menu (menus_lugar.lugar lo llama con el menú que haya quedado arriba). Un menú que ya las tiene, o del
-    que no se puede salir, se queda como está."""
-    if not isinstance(m, Menu) or m is p or not m.escapable or getattr(m._fuente, "con_extras", None) is l:
-        return
-    m._fuente = con_lugar(p, l, m._fuente)
-    m.refrescar(False)
-
-
-def opciones_movil(p, Opcion_):
-    """Los trabajos turbios que no tienen sitio: se hacen desde el móvil, en «Trabajos turbios»."""
-    of = p.sis.oficios
-    lista = [o for o in oficios() if o.get("movil") and of.vale(o)]
-    if not lista:
-        return []
-
-    def menu():
-        def ops():
-            out = []
-            for o in lista:
-                motivo = of.motivo(o)
-                out.append(Opcion(tr("{oficio}{m}").format(oficio=of.nombre_de(o).capitalize(), m=(". " + motivo) if motivo else ""), (lambda o=o: (p.app.cerrar(m), of.jornada(o))),
-                                  ayuda=o.get("intro") or tr("Unos cuantos casos: eliges qué haces, y cada cosa tiene sus consecuencias.")))
-            out.append(Opcion(tr("Volver"), lambda: p.app.cerrar(m)))
-            return out
-        m = Menu(p.app, tr("Trabajos turbios"), ops)
-        p.app.abrir(m)
-    return [Opcion_(tr("Trabajos turbios"), menu, ayuda=tr("Estafas por teléfono, pirateo con el portátil, chantajes y otros trabajos que no tienen sitio fijo. Cada uno con su riesgo."))]
-
-
-def opciones(si_no):
-    return [si_no("trabajos_turbios", tr("Trabajos turbios"),
-                  tr("Con sí, que es lo de serie, además de los oficios honrados salen trabajos turbios: carterismo, pirateo con el portátil, estafas, secuestros, "
-                     "falsificaciones, furgones blindados, chantajes, trampas en el casino, arte falso y más, cada uno en su sitio o desde el móvil. Cada respuesta tiene "
-                     "sus consecuencias: búsqueda de la policía, fama en la calle, antecedentes. Se cobra en negro. Con no, no salen.")),
-            si_no("oficios_jugados", tr("Oficios que se juegan"),
-                  tr("Con sí, que es lo de serie, en el hospital, la comisaría, la redacción de El Muelle, la playa, el restaurante, la discoteca, el cuartel y otros "
-                     "sitios puedes trabajar una jornada de enfermero, médico, abogado, periodista, fotógrafo, profesor, socorrista, cocinero, DJ, cartero, guía, "
-                     "guardacostas o soldado: casos en los que decides qué haces, y cobras según cómo te vaya. Algunos piden un título o estar en forma. Con no, no salen."))]
