@@ -10,7 +10,7 @@ import io
 import json
 import os
 
-from juego import config, contenido, menus_trabajos_mundo as MT, rutas
+from juego import config, contenido, menus_trabajos_mundo as MT, rutas, trabajos_mundo as TM_
 from juego.menus import Menu, Opcion
 from servidor import contenido as SC
 
@@ -56,7 +56,7 @@ def test_sin_conexion_la_parcela_se_alquila_y_se_vende_como_siempre(robot):
     p.dia = 15                                                    # primavera
     p.j.dinero = 1000
     assert contenido.permite(p, "parcela_campo")
-    assert p.parcela_alquilar(_campo()) and p.parcela_tiene() and p.j.dinero == 1000 - 90
+    assert p.parcela_alquilar(_campo()) and p.parcela_tiene() and p.j.dinero == 1000 - int(TM_._num(_campo(), "parcela_precio", TM_.AJ("parcela_precio")))
     pa = p.parcela()
     pa.update(kg=100, kg_nombre="tomate", kg_precio=1.5)
     dinero = p.j.dinero
@@ -69,7 +69,7 @@ def test_en_servidor_con_vida_la_parcela_se_juega_y_justifica_la_venta(robot, mo
     p.j.dinero = 1000
     _servidor(p, "rol_completo")
     assert contenido.permite(p, "parcela_campo")
-    assert p.parcela_alquilar(_campo()) and p.parcela_tiene() and p.j.dinero == 1000 - 90
+    assert p.parcela_alquilar(_campo()) and p.parcela_tiene() and p.j.dinero == 1000 - int(TM_._num(_campo(), "parcela_precio", TM_.AJ("parcela_precio")))
     pa = p.parcela()
     pa.update(cultivo="tomate", kg=100, kg_nombre="tomate", kg_precio=1.5)
 

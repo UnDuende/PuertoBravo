@@ -25,7 +25,7 @@ def opcion_movil(p):
     def abrir():
         ops = opciones(p)
         volver = Opcion(tr("Volver"), lambda: p.app.cerrar(m), ayuda=tr("Vuelve al móvil. También sirve Escape."))
-        m = Menu(p.app, tr("El campo"), ops + [volver])
+        m = Menu(p.app, tr("El campo: granja, cultivos, ganado, caza y pesca"), ops + [volver])
         p.app.abrir(m)
     o = Opcion(tr("El campo: granja, cultivos, ganado, caza y pesca"), abrir,
                ayuda=tr("Lo tuyo en el campo, junto: la parcela y el huerto, el ganado, el bosque, el coto de caza, la pesca y lo demás que tengas. "

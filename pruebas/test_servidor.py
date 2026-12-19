@@ -656,7 +656,10 @@ def test_la_hora_es_la_del_servidor_y_no_se_para(tmp_path):
         a.enviar({"t": "guardar", "p": {"dia": 4}, "ya": True})
         a.leer("guardado")
         a.cerrar()
-        time.sleep(0.3)
+        for _ in range(100):                                      # hasta que el servidor sabe que se ha ido (si no, el día cambia con él dentro)
+            if not banco.hacer(lambda: any(getattr(j, "nombre", "") == "Ana" for j in banco.srv.jugadores.values())):
+                break
+            time.sleep(0.05)
         banco.hacer(lambda: setattr(banco.srv, "dia", 7))         # pasan tres días sin él
         a2 = Cli(banco, "Ana", semilla=a.semilla)
         assert a2.ok["dias_fuera"] == 3 and a2.ok["hora"]["dia"] == 7

@@ -1850,6 +1850,7 @@ class Mar(Mundo):
         self.ancho = float(c["ancho"])
         self.alto = float(c["alto"])
         self.islas = c.get("islas", [])
+        self.peces_solo_locales = bool(c.get("peces_solo_locales"))      # pesca: solo peces con este mar en «mapas» (extras.py)
         self.barrios = [{"id": self.id, "nombre": self.nombre, "ambiente": "amb_mar", "vehiculos": c.get("barcos", ["lancha"]),
                          "descripcion": c.get("descripcion", tr("Mar abierto."))}]
         self.bloques = {}
