@@ -31,6 +31,7 @@ AJ = Ajustes("ajuste_emergencias_campo", {
 }, {
     "frases_aviso": [tr("La cooperativa del campo pide gente: {emergencia}. Si puedes echar una mano, pásate hoy o mañana.")],
     "frases_pasado": [tr("Ya no hace falta: la emergencia del campo se ha resuelto sin ti.")],
+    "sonidos_aviso": ["aviso_emergencia_campo"],
 }, cero=("practica_pct", "practica_max", "animo_mal", "animo_bien"))
 
 EMERGENCIAS = []       # las de los datos (emergencias_campo): se llenan en configurar()
@@ -100,7 +101,7 @@ class EmergenciasCampo(Subsistema):
         st.aviso = {"id": x["id"], "dia": int(self.p.dia)}
         t = AJ.frase("frases_aviso", rng=azar, emergencia=x["nombre"])
         self.p.sis.movil.notificar(t)
-        self.p.son("sirena_bomberos", vol=0.4)
+        self.p.son(AJ.sonido("sonidos_aviso", azar), vol=0.5)           # la campana de la cooperativa toca a rebato
         self.p.decir(t)
 
     def practica(self, x):

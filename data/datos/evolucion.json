@@ -13121,7 +13121,7 @@
       "carne_kg": 2.0,
       "carne_precio": 6.5,
       "estiercol": 0.15,
-      "sonido": "gallina",
+      "sonido": "pato",
       "cria_pct": 8,
       "crias_parto": 9,
       "cria_min": 2,
@@ -13170,7 +13170,7 @@
       "carne_kg": 4.5,
       "carne_precio": 9.0,
       "estiercol": 0.3,
-      "sonido": "gallina",
+      "sonido": "ganso",
       "cria_pct": 5,
       "crias_parto": 6,
       "cria_min": 2,
@@ -13216,7 +13216,7 @@
       "carne_kg": 8.0,
       "carne_precio": 5.5,
       "estiercol": 0.35,
-      "sonido": "gallina",
+      "sonido": "pavo",
       "cria_pct": 5,
       "crias_parto": 10,
       "cria_min": 2,
@@ -13306,7 +13306,7 @@
       "carne_kg": 1.2,
       "carne_precio": 4.5,
       "estiercol": 0.1,
-      "sonido": "cesta",
+      "sonido": "conejo",
       "cria_pct": 12,
       "crias_parto": 7,
       "cria_min": 2,
@@ -14007,7 +14007,7 @@
       "precio_kg": 1.8,
       "horas": 6,
       "coste": 0,
-      "sonido": "hacha"
+      "sonido": "corcho_descorche"
     },
     {
       "id": "resina",
@@ -14298,7 +14298,7 @@
         "salpicadura"
       ],
       "sonidos_rastrillar": [
-        "palada_mineral"
+        "sal_rastrillo"
       ],
       "sonidos_golpe": [
         "temporal_ola"
@@ -14365,7 +14365,7 @@
       "permiso": true,
       "riesgo_pct": 0,
       "riesgo_salud": 0,
-      "sonido": "tierra_pala"
+      "sonido": "marisqueo_rastro"
     },
     {
       "id": "mejillones",
@@ -14495,19 +14495,19 @@
         "Vendes al tratante {lista} por {euros}."
       ],
       "sonidos_despiece": [
-        "sierra_cinta"
+        "cuchillo_carnicero"
       ],
       "sonidos_compost": [
-        "surco_tierra"
+        "compost_horca"
       ],
       "sonidos_heno": [
-        "motor_tractor"
+        "empacadora_heno"
       ],
       "sonidos_pienso": [
-        "obrador_prensa"
+        "molino_pienso"
       ],
       "sonidos_digestor": [
-        "cocina_hervir"
+        "digestor_biogas"
       ]
     }
   ],
@@ -14561,10 +14561,10 @@
         "La cooperativa te compra a granel {lista} por {euros}."
       ],
       "sonidos_colmena": [
-        "tiempo_calor"
+        "abejas_colmena"
       ],
       "sonidos_catar": [
-        "cesta"
+        "ahumador_colmena"
       ],
       "sonidos_tratar": [
         "cultivo_fumigar"
@@ -14643,7 +14643,7 @@
       "ayuda": "De noche, con una goma y unos bidones, vacías los depósitos de la maquinaria de otros y vendes el gasóleo a mitad de precio.",
       "hecho": "Con una goma y un bidón vacías los depósitos de dos tractores. El gasóleo se lo queda un transportista sin preguntar: {euros}.",
       "pillado": "El dueño de un tractor te sorprende con la goma en la mano y llama a la guardia rural.",
-      "sonido": "repostar"
+      "sonido": "sifonar_gasoil"
     },
     {
       "id": "robo_cobre",
@@ -14876,7 +14876,8 @@
         "primavera",
         "otoño"
       ],
-      "cosecha": false
+      "cosecha": false,
+      "sonido": "motor_tractor"
     },
     {
       "id": "cosechadora",
@@ -14890,7 +14891,8 @@
       "temporada": [
         "verano"
       ],
-      "cosecha": true
+      "cosecha": true,
+      "sonido": "motor_cosechadora"
     }
   ],
   "servicios_rurales": [
@@ -15163,6 +15165,9 @@
       ],
       "frases_pasado": [
         "Ya no hace falta: la emergencia del campo se ha resuelto sin ti."
+      ],
+      "sonidos_aviso": [
+        "aviso_emergencia_campo"
       ]
     }
   ],

@@ -46,8 +46,8 @@ AJ = Ajustes("ganado_aprovecha", {
     "frases_pienso_propio": [tr("Mueles {trigo} de tu trigo con {corrector} de corrector, que te cuesta {euros}: {pienso} de pienso para el almacén.")],
     "frases_digestor": [tr("Montas un digestor de biogás junto al estercolero por {euros}. Desde mañana, el estiércol de cada día da electricidad que se vende a la red.")],
     "frases_venta_subproductos": [tr("Vendes al tratante {lista} por {euros}.")],
-    "sonidos_despiece": ["sierra_cinta"], "sonidos_compost": ["surco_tierra"], "sonidos_heno": ["motor_tractor"],
-    "sonidos_pienso": ["obrador_prensa"], "sonidos_digestor": ["cocina_hervir"],
+    "sonidos_despiece": ["cuchillo_carnicero"], "sonidos_compost": ["compost_horca"], "sonidos_heno": ["empacadora_heno"],
+    "sonidos_pienso": ["molino_pienso"], "sonidos_digestor": ["digestor_biogas"],
 }, cero=("despiece_pct", "compost_merma", "compost_precio", "heno_primavera", "heno_verano", "heno_otono", "heno_invierno",
          "heno_coste", "corrector_precio", "kwh_precio", "pienso_corrector"))
 

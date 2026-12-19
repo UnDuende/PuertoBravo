@@ -22,6 +22,8 @@ ESQUEMAS = {
         c("animo_mal", tr("Ánimo que baja si sale mal"), "entero", "", minimo=0, maximo=100, defecto=4, grupo=_N),
         c("frases_aviso", tr("El aviso de la cooperativa"), "textos", tr("Una por línea. Hueco: {emergencia}."), grupo=_F),
         c("frases_pasado", tr("La emergencia ya ha pasado"), "textos", tr("Una por línea."), grupo=_F),
+        c("sonidos_aviso", tr("Cómo suena el aviso de la cooperativa"), "refs", tr("Uno o varios sonidos del juego o de tu mod: suena uno al azar."),
+          ref="sonido", grupo=tr("Sonidos")),
     ]},
     "emergencia_campo": {"titulo": tr("Emergencia del campo"), "resumen": lambda d: tr("{n} ({i})").format(n=d.get("nombre", "?"), i=d.get("id", "?")), "campos": [
         c("id", tr("Identificador"), req=True, ayuda=tr("Una palabra en minúscula: fuego_monte, crecida...")),

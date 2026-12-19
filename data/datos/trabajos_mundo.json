@@ -2686,7 +2686,7 @@
       "horas": 4,
       "precio": 90,
       "precio_mayor": 55,
-      "sonido": "herramienta_banco"
+      "sonido": "curtir_piel"
     },
     {
       "comprar": 0,
@@ -2706,7 +2706,7 @@
       "horas": 3,
       "precio": 45,
       "precio_mayor": 28,
-      "sonido": "herramienta_banco"
+      "sonido": "curtir_piel"
     },
     {
       "comprar": 0,
@@ -2726,7 +2726,7 @@
       "horas": 3,
       "precio": 30,
       "precio_mayor": 18,
-      "sonido": "herramienta_banco"
+      "sonido": "curtir_piel"
     },
     {
       "comprar": 0,
@@ -2746,7 +2746,7 @@
       "horas": 2,
       "precio": 4,
       "precio_mayor": 2.5,
-      "sonido": "herramienta_banco"
+      "sonido": "curtir_piel"
     },
     {
       "comprar": 0,
@@ -2764,7 +2764,7 @@
       "horas": 6,
       "precio": 4,
       "precio_mayor": 2.2,
-      "sonido": "zurcir_ropa"
+      "sonido": "hilar_rueca"
     },
     {
       "comprar": 0,
@@ -2782,7 +2782,7 @@
       "horas": 12,
       "precio": 70,
       "precio_mayor": 40,
-      "sonido": "zurcir_ropa"
+      "sonido": "hilar_rueca"
     },
     {
       "comprar": 0,
@@ -2870,7 +2870,7 @@
       "horas": 1,
       "precio": 6,
       "precio_mayor": 4,
-      "sonido": "cesta"
+      "sonido": "envasar_miel"
     },
     {
       "id": "cerveza",
@@ -3322,10 +3322,10 @@
       "seguro_cubre": 70,
       "seguro_min": 15,
       "sonidos_helada": [
-        "notificacion"
+        "helada_campo"
       ],
       "sonidos_granizo": [
-        "trueno"
+        "granizo_campo"
       ],
       "sonidos_agua": [
         "riego"

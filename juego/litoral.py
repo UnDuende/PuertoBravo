@@ -34,7 +34,7 @@ AJ = Ajustes("litoral", {
     "precio_sal": 0.5, "precio_flor": 9,
 }, {
     "estaciones_sal": ["primavera", "verano"],
-    "sonidos_llenar": ["salpicadura"], "sonidos_rastrillar": ["palada_mineral"], "sonidos_golpe": ["temporal_ola"],
+    "sonidos_llenar": ["salpicadura"], "sonidos_rastrillar": ["sal_rastrillo"], "sonidos_golpe": ["temporal_ola"],
     "frases_permiso": [tr("Sacas el permiso de marisqueo en la lonja: {euros}. Vale para {dias} días.")],
     "frases_sin_permiso": [tr("Para sacar {producto} hace falta el permiso de marisqueo. Se saca aquí, en la lonja.")],
     "frases_veda": [tr("Ahora {producto} está en veda: se saca {cuando}.")],

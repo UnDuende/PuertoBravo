@@ -45,7 +45,7 @@ AJ = Ajustes("apicultura", {
     "frases_robada": [tr("Esta noche alguien ha cargado una de tus colmenas en una furgoneta. Te quedan {n}.")],
     "frases_tratada": [tr("Tratas tus colmenas contra la varroa: {euros} y {horas} horas de trabajo. Vuelven a estar sanas.")],
     "frases_venta": [tr("La cooperativa te compra a granel {lista} por {euros}.")],
-    "sonidos_colmena": ["tiempo_calor"], "sonidos_catar": ["cesta"], "sonidos_tratar": ["cultivo_fumigar"],
+    "sonidos_colmena": ["abejas_colmena"], "sonidos_catar": ["ahumador_colmena"], "sonidos_tratar": ["cultivo_fumigar"],
 }, cero=("flor_primavera", "flor_verano", "flor_otono", "flor_invierno", "cera_dia", "precio_var", "varroa_pct", "varroa_prod",
          "varroa_muerte_pct", "robo_pct", "bono_colmena", "tratar_precio", "catar_min"))
 
