@@ -260,3 +260,40 @@ def test_en_servidor_necesita_la_capacidad_vida(robot):
     p.sv = {"info": {"contenido": {"sis": {"vida": "privado"}}}}
     assert contenido.permite(p, "despensa_campo") and p.sis.despensa_campo.si()
     assert contenido.cap_de(p, "despensa_campo") == "vida"
+
+# ====================================================================== envasado y frío
+def test_envasado_camara_y_venta_con_mejor_precio(robot):
+    p = _partida(robot)
+    s, j = p.sis.despensa_campo, p.j
+    j.huerto.cosecha = {"lechugas": 10}
+    e = _entrada(p, "lechuga", "huerto")
+    assert s.envasar(e, 2) == 0 and "cámara frigorífica" in robot.dicho()
+    assert s.comprar_nevera() and s.nevera_comprada()
+    assert not s.comprar_nevera()
+    assert s.comprar_envases(5) == 5 and j.despensa_campo.envases == 5
+    assert s.envasar(e, 2) == 2
+    assert j.huerto.cosecha["lechugas"] == 8 and s.total_envasado() == 2 and j.despensa_campo.envases == 3
+    assert j.despensa_campo.lotes[0]["caduca"] == p.dia + DC.AJ.entero("conserva_dias")
+    l = p.lugares["vs_cooperativa"]
+    ops = s.opciones_lugar(l)
+    assert any("conservas de la cámara" in texto(o) for o in ops)
+    prod = p.producto("lechuga")
+    esperado = max(1, int(round(2 * prod["precio"] * (1 + DC.AJ("conserva_extra_pct") / 100.0))))
+    dinero = j.dinero
+    assert s.vender_conservas() == esperado and j.dinero == dinero + esperado
+    assert s.conservas() == [] and j.despensa_campo.stats["conservas_vendidas"] == 2
+
+
+def test_la_camara_tiene_tope_y_las_conservas_caducan(robot):
+    p = _partida(robot)
+    s, j = p.sis.despensa_campo, p.j
+    j.huerto.cosecha = {"lechugas": 60}
+    s.comprar_nevera()
+    s.comprar_envases(60)
+    e = _entrada(p, "lechuga", "huerto")
+    cap = DC.AJ.entero("nevera_cap")
+    assert s.envasar(e) == cap and s.total_envasado() == cap
+    assert s.envasar(e, 1) == 0 and "llena" in robot.dicho()
+    p.dia += DC.AJ.entero("conserva_dias") + 1
+    assert s.conservas() == [] and j.despensa_campo.stats["caducadas"] == cap
+    assert s.vender_conservas() == 0

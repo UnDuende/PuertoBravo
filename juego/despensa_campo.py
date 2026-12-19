@@ -11,6 +11,7 @@
 Subsistema p.sis.despensa_campo; el estado en j.despensa_campo (estado_despensa_campo.py).
 """
 from . import contenido
+from . import trabajos_mundo as TM
 from .ajustes import Ajustes
 from .formato import euros
 from .i18n import tr
@@ -22,6 +23,13 @@ AJ = Ajustes("despensa_campo", {
     "restaurante_pct": 15,        # cuánto pagan de más que en la tienda
     "restaurante_tope": 12,       # unidades de granja que compran entre todos los locales cada día
     "restaurante_horas": 0.5,     # lo que se tarda en hacer el reparto
+    "envase_precio": 2,           # lo que cuesta cada envase de vidrio o lata
+    "nevera_precio": 350,         # la cámara frigorífica de la granja, una sola vez
+    "nevera_cap": 40,             # unidades envasadas que caben en la cámara
+    "conserva_dias": 60,          # días que aguanta una unidad envasada
+    "conserva_extra_pct": 30,     # lo que pagan de más en la cooperativa por lo envasado
+    "envasar_horas": 0.5,         # lo que se tarda en envasar una tanda
+    "conserva_vender_horas": 0.25,
 }, {
     "frases_cesta": ["Llevas a casa {detalle} de la granja. Está en la bolsa; guárdalo en la cocina cuando llegues."],
     "frases_falta_sitio": ["No te cabe más encima: guarda antes la compra en la cocina de tu casa."],
@@ -29,6 +37,16 @@ AJ = Ajustes("despensa_campo", {
     "frases_rest": ["El restaurante de {lugar} se queda lo de tu granja: {detalle}. Te paga {euros}."],
     "frases_rest_hecho": ["Hoy ya le has llevado género a {lugar}. Vuelve mañana."],
     "frases_rest_nada": ["Ahora mismo no tienes nada en la granja que interese al restaurante."],
+    "frases_nevera_comprada": ["Montas la cámara frigorífica de la granja: {euros} y ya tienes sitio para {cap} envases."],
+    "frases_nevera_ya": ["Ya tienes la cámara frigorífica de la granja."],
+    "frases_envases_comprados": ["Compras {n} envases de vidrio y lata por {euros}."],
+    "frases_sin_envases": ["No te quedan envases: compra más en el menú de envasado."],
+    "frases_sin_nevera": ["Primero hace falta la cámara frigorífica de la granja para guardar lo envasado."],
+    "frases_nevera_llena": ["La cámara frigorífica está llena: vende conservas o espera a que caduquen."],
+    "frases_envasado": ["Envansas {n} × {producto}: aguantarán {dias} días en la cámara."],
+    "frases_sin_conservas": ["No tienes conservas en la cámara."],
+    "frases_conserva_vendida": ["Vendes en la cooperativa {detalle}. Te pagan {euros}."],
+    "frases_conserva_caducada": ["Se han caducado {n} unidades envasadas en la cámara."],
 }, cero=("restaurante_tope",))
 
 TIPOS_RESTAURANTE = ("restaurante", "meson", "mesón", "taberna", "bar", "comida", "pizzeria", "pizzería", "hotel")
@@ -153,6 +171,212 @@ class DespensaCampo(Subsistema):
         p.decir(AJ.frase("frases_cesta", detalle=detalle), True)
         return hechas
 
+    # ------------------------------------------------------------------ envasado y frío
+    def _limpiar_lotes(self, avisar=False):
+        p, st = self.p, self.st()
+        lotes = [dict(x) for x in (st.lotes or []) if isinstance(x, dict) and x.get("id") and int(x.get("n", 0) or 0) > 0]
+        vivos, cad_ = [], 0
+        for x in lotes:
+            if int(x.get("caduca", 999999) or 999999) < int(p.dia):
+                cad_ += int(x.get("n", 0) or 0)
+            else:
+                vivos.append(x)
+        st.lotes = vivos
+        if cad_ > 0:
+            self._stat("caducadas", cad_)
+            if avisar:
+                p.decir(AJ.frase("frases_conserva_caducada", n=cad_), True)
+        return cad_
+
+    def nevera_comprada(self):
+        return bool(self.st().nevera)
+
+    def comprar_nevera(self):
+        p, st = self.p, self.st()
+        if not self.si():
+            return False
+        if st.nevera:
+            p.decir(AJ.frase("frases_nevera_ya"), True)
+            return False
+        precio = AJ.entero("nevera_precio")
+        if not p.pagar(precio):
+            return False
+        st.nevera = 1
+        self._stat("neveras", 1)
+        p.decir(AJ.frase("frases_nevera_comprada", euros=euros(precio), cap=AJ.entero("nevera_cap")), True)
+        return True
+
+    def comprar_envases(self, n=5):
+        p = self.p
+        n = max(1, int(n))
+        if not self.si():
+            return 0
+        precio = AJ.entero("envase_precio") * n
+        if not p.pagar(precio):
+            return 0
+        st = self.st()
+        st.envases = int(st.envases or 0) + n
+        self._stat("envases", n)
+        p.decir(AJ.frase("frases_envases_comprados", n=n, euros=euros(precio)), True)
+        return n
+
+    def total_envasado(self):
+        self._limpiar_lotes(False)
+        return sum(int(x.get("n", 0) or 0) for x in (self.st().lotes or []) if isinstance(x, dict))
+
+    def envasar(self, entrada, maximo=None):
+        p, st = self.p, self.st()
+        if not self.si() or not self._origen_activo(entrada["origen"]):
+            return 0
+        if not st.nevera:
+            p.decir(AJ.frase("frases_sin_nevera"), True)
+            return 0
+        hay = self._unidades(entrada)
+        if hay <= 0:
+            p.decir(AJ.frase("frases_no_queda"), True)
+            return 0
+        envases = int(st.envases or 0)
+        if envases <= 0:
+            p.decir(AJ.frase("frases_sin_envases"), True)
+            return 0
+        libre = max(0, AJ.entero("nevera_cap") - self.total_envasado())
+        if libre <= 0:
+            p.decir(AJ.frase("frases_nevera_llena"), True)
+            return 0
+        n = min(hay, envases, libre)
+        if maximo is not None:
+            n = min(n, int(maximo))
+        if n <= 0:
+            return 0
+        factor = float(entrada.get("kg_por_unidad", 1) or 1)
+        sacado = self._sacar(entrada, n * factor)
+        hechas = min(n, int(sacado / factor + 1e-9))
+        if hechas <= 0:
+            return 0
+        st.envases = max(0, envases - hechas)
+        caduca = int(p.dia) + AJ.entero("conserva_dias")
+        lotes = list(st.lotes or [])
+        for x in lotes:
+            if isinstance(x, dict) and x.get("id") == entrada["id"] and int(x.get("caduca", -1)) == caduca:
+                x["n"] = int(x.get("n", 0) or 0) + hechas
+                break
+        else:
+            lotes.append({"id": entrada["id"], "n": hechas, "caduca": caduca})
+        st.lotes = lotes
+        p.pasar_horas(AJ("envasar_horas"))
+        self._stat("envasadas", hechas)
+        prod = p.producto(entrada["id"])
+        p.decir(AJ.frase("frases_envasado", n=hechas, producto=str(prod.get("nombre", entrada["id"])).lower(),
+                         dias=AJ.entero("conserva_dias")), True)
+        return hechas
+
+    def conservas(self):
+        self._limpiar_lotes(False)
+        return [dict(x) for x in (self.st().lotes or []) if isinstance(x, dict) and int(x.get("n", 0) or 0) > 0]
+
+    def vender_conservas(self):
+        p = self.p
+        if not self.si():
+            return 0
+        lotes = self.conservas()
+        if not lotes:
+            p.decir(AJ.frase("frases_sin_conservas"), True)
+            return 0
+        detalle, base, total_u = [], 0.0, 0
+        for x in lotes:
+            prod = p.producto(x["id"])
+            if prod is None:
+                continue
+            n = int(x.get("n", 0) or 0)
+            total_u += n
+            base += n * self._precio(prod)
+            detalle.append(f"{n} × {str(prod.get('nombre', x['id'])).lower()}")
+        if total_u <= 0:
+            p.decir(AJ.frase("frases_sin_conservas"), True)
+            return 0
+        total = max(1, int(round(base * (1.0 + AJ("conserva_extra_pct") / 100.0))))
+        p.pasar_horas(AJ("conserva_vender_horas"))
+        contenido.ingreso(p, "vida", total)
+        p.dar_dinero(total)
+        self.st().lotes = []
+        self._stat("conservas_vendidas", total_u)
+        p.son("dinero", cat="interfaz")
+        p.decir(AJ.frase("frases_conserva_vendida", detalle=", ".join(detalle), euros=euros(total)), True)
+        return total
+
+    def _menu_envasado(self, refrescar=None):
+        p, app = self.p, self.p.app
+        em = None
+
+        def ops():
+            self._limpiar_lotes(False)
+            st = self.st()
+            res = []
+            if not st.nevera:
+                res.append(Opcion(tr("Montar la cámara frigorífica: {euros}").format(euros=euros(AJ.entero("nevera_precio"))),
+                                  lambda: self._compra_nevera(em, refrescar),
+                                  ayuda=tr("Cabe {cap} unidades envasadas. Sin ella no se puede guardar lo envasado.").format(cap=AJ.entero("nevera_cap"))))
+            else:
+                libre = max(0, AJ.entero("nevera_cap") - self.total_envasado())
+                res.append(Opcion(tr("Cámara frigorífica: {n} envases libres y {e} envases vacíos").format(
+                    n=libre, e=int(st.envases or 0)), ayuda=tr("Cada conserva aguanta {dias} días antes de caducar.").format(dias=AJ.entero("conserva_dias"))))
+                for cantidad in (5, 10):
+                    res.append(Opcion(tr("Comprar {n} envases: {euros}").format(n=cantidad, euros=euros(AJ.entero("envase_precio") * cantidad)),
+                                      lambda cantidad=cantidad: self._compra_envases(em, refrescar, cantidad),
+                                      ayuda=tr("Vidrio y lata para envasar lo que cosechas o elaboras en la granja.")))
+                for e, hay in self.disponibles():
+                    prod = p.producto(e["id"])
+                    nombre = str(prod.get("nombre", e["id"])).lower()
+                    n_cabe = min(hay, int(st.envases or 0), libre)
+                    if n_cabe <= 0:
+                        continue
+                    res.append(Opcion(tr("Envasar 1: {producto} ({n} disponibles)").format(producto=nombre.title(), n=hay),
+                                      lambda e=e: self._envasar_y_refrescar(e, em, refrescar, 1), callado=True,
+                                      ayuda=tr("Lo guarda en la cámara {dias} días y luego se vende mejor en la cooperativa.").format(dias=AJ.entero("conserva_dias"))))
+                    if n_cabe > 1:
+                        res.append(Opcion(tr("Envasar tanda: hasta {n} de {producto}").format(n=n_cabe, producto=nombre),
+                                          lambda e=e: self._envasar_y_refrescar(e, em, refrescar, None), callado=True,
+                                          ayuda=tr("Gasta los envases y el sitio libre de la cámara.")))
+            if self.conservas():
+                base = sum(int(x["n"]) * self._precio(p.producto(x["id"])) for x in self.conservas() if p.producto(x["id"]))
+                euros_tot = max(1, int(round(base * (1.0 + AJ("conserva_extra_pct") / 100.0))))
+                res.append(Opcion(tr("Vender las conservas en la cooperativa: {euros}").format(euros=euros(euros_tot)),
+                                  lambda: self._vender_y_refrescar(em, refrescar),
+                                  ayuda=tr("Las conservas se venden aquí, en la cooperativa, con un {pct}% más que el género fresco.").format(pct=AJ.entero("conserva_extra_pct"))))
+            res.append(Opcion(tr("Volver"), lambda: app.cerrar(em), ayuda=tr("Vuelve al menú de Tu granja.")))
+            return res
+
+        em = Menu(app, tr("Envasado y frío de la granja"), ops)
+        app.abrir(em)
+
+    def _compra_nevera(self, em, refrescar):
+        self.comprar_nevera()
+        if em is not None:
+            em.refrescar(False)
+        if refrescar is not None:
+            refrescar()
+
+    def _compra_envases(self, em, refrescar, cantidad):
+        self.comprar_envases(cantidad)
+        if em is not None:
+            em.refrescar(False)
+        if refrescar is not None:
+            refrescar()
+
+    def _envasar_y_refrescar(self, entrada, em, refrescar, maximo):
+        self.envasar(entrada, maximo)
+        if em is not None:
+            em.refrescar(False)
+        if refrescar is not None:
+            refrescar()
+
+    def _vender_y_refrescar(self, em, refrescar):
+        self.vender_conservas()
+        if em is not None:
+            em.refrescar(False)
+        if refrescar is not None:
+            refrescar()
+
     def _menu_cesta(self, refrescar=None):
         p, app = self.p, self.p.app
         cm = None
@@ -201,7 +425,11 @@ class DespensaCampo(Subsistema):
             return []
         return [Opcion_(lambda: tr("La cesta de la granja: {n} cosas listas para llevar a casa").format(n=total),
                         lambda: self._menu_cesta(refrescar), callado=True,
-                        ayuda=tr("Elige qué te llevas a casa. Lo que cojas va a la bolsa de la compra y lo puedes guardar y cocinar en la cocina de tu casa."))]
+                        ayuda=tr("Elige qué te llevas a casa. Lo que cojas va a la bolsa de la compra y lo puedes guardar y cocinar en la cocina de tu casa.")),
+                Opcion_(lambda: tr("Envasado y frío de la granja: {n} conservas en la cámara").format(n=self.total_envasado()),
+                        lambda: self._menu_envasado(refrescar), callado=True,
+                        ayuda=tr("Compra la cámara frigorífica y los envases, envasa lo que cosechas o elaboras y véndelo en la cooperativa con un {pct}% más. Aguanta {dias} días.").format(
+                            pct=AJ.entero("conserva_extra_pct"), dias=AJ.entero("conserva_dias")))]
 
     def opciones_campo(self, Opcion_):
         if not self.si():
@@ -290,25 +518,39 @@ class DespensaCampo(Subsistema):
 
     def opciones_lugar(self, l):
         p = self.p
-        if not self.si() or not self._es_restaurante(l):
+        if not self.si():
             return []
+        res = []
+        if l is not None and getattr(l, "id", None) and TM.campo_de(l) is not None:
+            self._limpiar_lotes(True)
+            lotes = self.conservas()
+            if lotes:
+                base = sum(int(x["n"]) * self._precio(p.producto(x["id"])) for x in lotes if p.producto(x["id"]))
+                total = max(1, int(round(base * (1.0 + AJ("conserva_extra_pct") / 100.0))))
+                n = sum(int(x["n"]) for x in lotes)
+                res.append(Opcion(tr("Vender las conservas de la cámara: {n} unidades, {euros}").format(n=n, euros=euros(total)),
+                                  lambda: self.vender_conservas(), callado=True,
+                                  ayuda=tr("Lo envasado en la granja se paga un {pct}% más que el género fresco.").format(pct=AJ.entero("conserva_extra_pct"))))
+        if not self._es_restaurante(l):
+            return res
         st = self._poner_al_dia()
         tope = AJ.entero("restaurante_tope")
         quedan = max(0, tope - int(st.rest_hecho or 0))
         cesta = self._cesta_restaurante(quedan) if quedan > 0 else []
         if not cesta:
             if quedan <= 0 and self.disponibles():
-                return [Opcion(tr("Hoy ya has surtido de género de la granja a {lugar}").format(lugar=l.nombre),
-                               ayuda=tr("Los restaurantes compran una cantidad limitada al día. Vuelve mañana."))]
-            return []
+                res.append(Opcion(tr("Hoy ya has surtido de género de la granja a {lugar}").format(lugar=l.nombre),
+                                  ayuda=tr("Los restaurantes compran una cantidad limitada al día. Vuelve mañana.")))
+            return res
         unidades = sum(n for _, _, n, _ in cesta)
         base = sum(n * precio for _, _, n, precio in cesta)
         total = max(1, int(round(base * (1.0 + AJ("restaurante_pct") / 100.0))))
-        return [Opcion(tr("Vender lo de la granja a {lugar}: {n} unidades, {euros}").format(
+        res.append(Opcion(tr("Vender lo de la granja a {lugar}: {n} unidades, {euros}").format(
                     lugar=l.nombre, n=unidades, euros=euros(total)),
                        lambda: self.vender_restaurante(l), callado=True,
                        ayuda=tr("El restaurante paga un {pct}% más que la tienda por lo que tienes en la granja. "
-                                "Hoy quedan {q} unidades de tope.").format(pct=AJ.entero("restaurante_pct"), q=quedan))]
+                                "Hoy quedan {q} unidades de tope.").format(pct=AJ.entero("restaurante_pct"), q=quedan)))
+        return res
 
 
 def opciones(si_no):
