@@ -1072,6 +1072,44 @@
    "entrada": "En el móvil, En línea, La calle",
    "prueba": "pruebas/test_212_issue171_paridad.py",
    "perfil_min": "basico"
+  },
+  {
+   "id": "ganaderia",
+   "n": 58,
+   "nombre": "La ganadería de la granja y la vida rural",
+   "version": "1.8.9",
+   "clase": "B",
+   "oleada": 1,
+   "capacidad": "vida",
+   "contrato": "liquidacion",
+   "sistemas": [
+    "ganaderia",
+    "campo_vida"
+   ],
+   "estado": "online",
+   "version_cambio": "",
+   "entrada": "En la cooperativa de Villaseca, Tu granja; la casa rural, en el menú de una casa tuya de un pueblo",
+   "prueba": "pruebas/test_campo_ganaderia.py",
+   "perfil_min": "rol_completo"
+  },
+  {
+   "id": "campo_delitos",
+   "n": 59,
+   "nombre": "Lo malo del campo: cuatreros, jabalíes y los delitos del campo",
+   "version": "1.8.9",
+   "clase": "D",
+   "oleada": 2,
+   "capacidad": "delitos",
+   "contrato": "instancia",
+   "sistemas": [
+    "campo_conflictos",
+    "campo_crimen"
+   ],
+   "estado": "private",
+   "version_cambio": "",
+   "entrada": "En la cooperativa de Villaseca, Tu granja; la denuncia, en el cuartel",
+   "prueba": "pruebas/test_campo_conflictos_crimen.py",
+   "perfil_min": "rol_completo"
   }
  ],
  "nunca_en_linea": [

@@ -53,7 +53,8 @@ AJ = Ajustes("trabajos_mundo", {
     "parcela_precio": 90, "parcela_dias": 7, "parcela_agua_dia": 25, "parcela_agua_verano": 40, "parcela_hierba_dia": 12,
     "parcela_dano_seca": 15, "parcela_dano_hierba": 10, "parcela_dano_fuera": 20, "parcela_mejora": 5, "parcela_labrada": 15,
     "parcela_pasada_dias": 4, "parcela_regar_horas": 1, "parcela_escardar_horas": 2, "parcela_cosechar_horas": 3, "parcela_labrar_surcos": 2,
-    "parcela_precio_var": 15,
+    "parcela_precio_var": 15, "parcela_abono_max": 2, "parcela_abono_rendimiento": 15,
+    "parcela_abono_estiercol": 10, "parcela_abono_horas": 0.5,
     # el ferry
     "ferry_espera_max": 4, "ferry_cafe": 2, "ferry_bocadillo": 5, "ferry_mareo_pct": 40, "ferry_seg": 6,
     "marinero_orden_s": 4, "marinero_ordenes": 6, "marinero_sucesos": 3, "marinero_resta": 10, "marinero_estachas": 3,
@@ -516,7 +517,7 @@ class TrabajosMundo:
         pa["campo"] = campo["id"]
         pa.pop("avisado", None)
         if nueva:
-            pa.update(cultivo=None, kg=pa.get("kg", 0), labrada=False, agua=60.0, hierba=0.0, salud=100.0)
+            pa.update(cultivo=None, kg=pa.get("kg", 0), labrada=False, agua=60.0, hierba=0.0, salud=100.0, abono=0.0)
             self.j.stats["parcelas"] = self.j.stats.get("parcelas", 0) + 1
             self.son("llaves_local", cat="interfaz")
             self.decir(AJ.frase("frases_parcela_alquiler", jefe=campo.get("jefe", ""), dias=dias), True)
@@ -538,6 +539,7 @@ class TrabajosMundo:
             partes.append(tr("salud del cultivo {n} de 100").format(n=int(pa.get("salud", 100))))
             partes.append(tr("agua {n}").format(n=int(pa.get("agua", 0))))
             partes.append(tr("malas hierbas {n}").format(n=int(pa.get("hierba", 0))))
+            partes.append(tr("abono {n} de {max}").format(n=int(pa.get("abono", 0) or 0), max=AJ.entero("parcela_abono_max")))
         if int(pa.get("kg", 0) or 0):
             partes.append(tr("en el almacén, {n} kilos de {cultivo}").format(n=int(pa["kg"]), cultivo=pa.get("kg_nombre", "")))
         return ". ".join(partes) + "."
@@ -589,11 +591,13 @@ class TrabajosMundo:
         if c is None or not self.parcela_lista():
             return self.decir(tr("Todavía no hay nada que cosechar."), True)
         kg = int(_num(c, "kg", 100) * max(0.0, min(115.0, float(pa.get("salud", 100)))) / 100.0)
+        abono = max(0, min(AJ.entero("parcela_abono_max"), int(pa.get("abono", 0) or 0)))
+        kg = int(round(kg * (1.0 + AJ("parcela_abono_rendimiento") * abono / 100.0)))
         if pa.get("kg_nombre") and pa["kg_nombre"] != c["nombre"] and int(pa.get("kg", 0) or 0):
             self.parcela_vender_todo(silencio=True)
         pa["kg"] = int(pa.get("kg", 0) or 0) + kg
         pa["kg_nombre"], pa["kg_precio"] = c["nombre"], _num(c, "precio_kg", 1.0)
-        pa.update(cultivo=None, labrada=False, hierba=0.0)
+        pa.update(cultivo=None, labrada=False, hierba=0.0, abono=0.0)
         self.j.stats["cosechas"] = self.j.stats.get("cosechas", 0) + 1
         self.j.stats["kilos_cosechados"] = self.j.stats.get("kilos_cosechados", 0) + kg
         self.pasar_horas(AJ("parcela_cosechar_horas"))

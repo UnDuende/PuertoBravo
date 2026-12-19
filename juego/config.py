@@ -300,6 +300,11 @@ POR_DEFECTO = {
     "perdida_oido": False,         # la pérdida de oído (sonido_mas.py)
     "viajes": True,         # mundo_vida.py (1.8.6, issue 144)
     "granja": True,         # mundo_vida.py (1.8.6, issue 144)
+    "ganaderia": True,      # la ganadería de la granja: pienso, crías, pastoreo, veterinario, seguro y lo que da (ganaderia.py)
+    "campo_vida": True,     # la vida rural: concurso, verbena, rescates, catástrofes y prestigio en la cooperativa (campo_vida.py)
+    "casa_rural": "normal",      # las casas rurales: normal | tranquila | no (campo_vida.py)
+    "campo_conflictos": "normal",      # cuatreros, jabalíes y robar ganado: normal | pocos | no (campo_conflictos.py)
+    "campo_crimen": "normal",      # los delitos del campo: normal | suave | realista | no (campo_crimen.py)
     "salidas": True,        # mundo_vida.py (1.8.6, issue 144)
     "sociedad": True,       # mundo_vida.py (1.8.6, issue 144)
     "catastrofes": True,    # mundo_vida.py (1.8.6, issue 144)
@@ -813,6 +818,9 @@ OPCIONES = {
     "portatil_bateria": ["normal", "larga", "corta", "no"],
     "pareja_se_entera": ["realista", "al_momento", "dificil"],
     "celos_pareja": ["normales", "solo_ligue", "nunca"],
+    "casa_rural": ["normal", "tranquila", "no"],
+    "campo_conflictos": ["normal", "pocos", "no"],
+    "campo_crimen": ["normal", "suave", "realista", "no"],
     "embarazo_imprevisto": ["normal", "poco", "mucho", "no"],
     "tope_ingresos": ["normal", "alto", "muy_alto", "sin_tope"],
     "noche_casa_pareja": ["nunca", "riesgo"],

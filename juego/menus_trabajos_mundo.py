@@ -165,6 +165,7 @@ def menu_campo(p, l, campo):
                                 ayuda=ayuda_faena(f, motivo), callado=True))
         lista.append(Opcion(lambda: tr("Tu parcela. ") + p.parcela_estado_txt(), parcela,
                             ayuda=tr("Alquila una parcela pequeña, siembra lo que toque en la estación, riégala, escárdala, cosecha y vende aquí tu cosecha.")))
+        lista += p.sis.ganaderia.opciones_lugar(l)
         lista += _opciones_contrato(p, campo.get("empleo"), lambda: m.refrescar(False))
         return lista
     if not TM.activo(p):
@@ -232,6 +233,11 @@ def menu_parcela(p, l, campo):
                                     ayuda=tr("La tierra se seca cada día, más en verano. La lluvia riega sola.")))
                 lista.append(Opcion(tr("Escardar las malas hierbas: {h} horas").format(h=int(AJ("parcela_escardar_horas"))), lambda: (p.parcela_escardar(), m.refrescar(False)),
                                     ayuda=tr("Las malas hierbas crecen cada día y le quitan fuerza al cultivo.")))
+                if p.sis.ganaderia.parcela_abonable():      # el estiércol de tu ganado (ganaderia.py)
+                    lista.append(Opcion(tr("Abonar la parcela con el estiércol de tu granja: {n} kilos").format(n=TM.AJ.entero("parcela_abono_estiercol")),
+                                        lambda: (p.app.decir(p.sis.ganaderia.abonar_parcela(), True), m.refrescar(False)),
+                                        ayuda=tr("Cada abono da un {p} por ciento más de cosecha. El abono se gasta al cosechar.").format(p=int(TM.AJ("parcela_abono_rendimiento")))))
+            lista += p.sis.campo_conflictos.opciones_parcela(lambda: m.refrescar(False))      # el pastor eléctrico contra los jabalíes (campo_conflictos.py)
         kg = int(p.parcela().get("kg", 0) or 0)
         if kg:
             lista.append(Opcion(lambda: tr("Vender tu cosecha a la cooperativa: {kg} kilos de {c} a {e} el kilo").format(kg=int(p.parcela().get("kg", 0) or 0), c=p.parcela().get("kg_nombre", ""), e=round(p.parcela_precio_hoy(), 2)),
