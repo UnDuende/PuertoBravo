@@ -330,6 +330,7 @@ POR_DEFECTO = {
     "pesca_real": True,            # la pesca de verdad: mareas, vedas, subasta, vivero y turistas (pesca_mas.py, issue 144)
     "acuicultura": "normal",       # el estanque de engorde de la lonja: normal (con enfermedades y temporales) | tranquila | no (acuicultura.py)
     "conservera": "normal",        # curar la pesca en salazón, al humo o en lata: normal | corta (la mitad de espera) | no (conservera.py)
+    "litoral": True,               # el marisco, las algas, las salinas y la harina de pescado (litoral.py)
     "bosque": "normal",            # la parcela forestal de la cooperativa: normal (con incendios en verano) | sin_incendios | no (bosque.py)
     "criptas": "normal",           # bajar a las criptas del cementerio: normal | suave (la mitad de derrumbes y de que te pillen) | no (criptas.py)
     "ring_calle": "normal",        # el ring clandestino de noche y denunciarlo: normal | suave (la mitad de redadas y represalias) | no (ring_calle.py)

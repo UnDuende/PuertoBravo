@@ -1938,6 +1938,8 @@ from . import esquema_cultivos  # noqa: E402  (el silo de grano, el suelo y las 
 esquema_cultivos.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_ganaderia  # noqa: E402  (ganaderia.py: el ganado, el pienso y los productos de la granja)
 esquema_ganaderia.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_litoral  # noqa: E402  (litoral.py: el marisco, las algas, las salinas y la harina de pescado)
+esquema_litoral.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_ambito  # noqa: E402  (issues 173, 174 y 176: dónde vale cada entrada, los tipos de lugar de los mods, el karma y el objeto de un suceso; al final, con todas las secciones)
 esquema_ambito.aplicar(ESQUEMAS, SECCIONES, TIPOS_LUGAR)
 from . import esquema_categorias_lugar  # noqa: E402  (issues 188 y 189: los grupos de la lista de lugares, y el grupo de un lugar y de un tipo de un mod)
