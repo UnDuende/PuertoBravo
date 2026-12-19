@@ -13411,5 +13411,41 @@
       "ayuda": "Lo más pagado y lo más vigilado. Un incendio se ve desde lejos y la Guardia lo investiga.",
       "hecho": "El pajar arde como una antorcha{con}. Cuando llegan los vecinos con los cubos ya estás lejos. El cacique te paga {euros}, en negro."
     }
+  ],
+  "recursos_rurales_extra": [
+    {
+      "id": "general",
+      "horas_cosecha": 2,
+      "horas_patrulla": 2,
+      "pago_patrulla_trampas": 55,
+      "precio_ostras": 14,
+      "precio_carpa": 6,
+      "precio_anguila": 16,
+      "precio_trufa": 45,
+      "precio_avellanas": 9,
+      "precio_pinones": 18,
+      "precio_mantillo": 4,
+      "frases_cosecha_agua": [
+        "Recoges {n} kg de {recurso} con el agua al {cal}% de calidad."
+      ],
+      "frases_agua_mala": [
+        "El agua está demasiado turbia ({cal}%). Conviene depurar antes de recoger {recurso}."
+      ],
+      "frases_depurar": [
+        "Limpias filtros y oxigenas el estanque: calidad del agua recuperada al 100%."
+      ],
+      "frases_bosque": [
+        "Recolectas {n} kg de {recurso} en el sotobosque."
+      ],
+      "frases_patrulla": [
+        "Retiras un lazo ilegal en el monte y avisas a los guardas. Cobras {euros}."
+      ],
+      "frases_venta": [
+        "Vendes {detalle} en la cooperativa por {euros}."
+      ],
+      "frases_sin_stock": [
+        "No tienes existencias de estos productos para vender."
+      ]
+    }
   ]
 }
