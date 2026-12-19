@@ -30,8 +30,9 @@ from .sintesis_electricos import _sonidos_electricos  # noqa: F401
 from .sintesis_grada import _sonidos_grada  # noqa: F401
 from .sintesis_prensa import _sonidos_prensa  # noqa: F401
 from .sintesis_monte import _sonidos_monte  # noqa: F401
+from .sintesis_cuidados import _sonidos_cuidados  # noqa: F401
 
-VERSION_CACHE = 75
+VERSION_CACHE = 76
 
 
 def _noqueado():
@@ -1076,6 +1077,7 @@ def generar(semilla=7):
     S.update(_sonidos_grada())                                  # la grada del estadio: cada lado, la vuvuzela, lo que se lanza y los altercados
     S.update(_sonidos_prensa())                                 # el trabajo de periodista y el furgón blindado robado
     S.update(_sonidos_monte())                                  # el campo, la caza, la pesca y el ring clandestino (1.8.9)
+    S.update(_sonidos_cuidados())                               # el peine, el secador, el zurcido y la ropa que se dona (1.8.9)
     return S
 
 

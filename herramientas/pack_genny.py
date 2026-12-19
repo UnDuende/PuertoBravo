@@ -1617,6 +1617,29 @@ r("caza_caracola", [nota("french_horn", "A#3", 1.55, vel=0.9, gain=0.8, fx=[vib(
 r("pastor_electrico", [sfx("zap", dur=0.05, freq=120, at=0.02), sfx("click", tone=2500, at=0.02, gain=0.5),
                        sfx("tone", freq=100, dur=0.45, wave="square", at=0.035, gain=0.15, fx=[lp(1200), fade(0.01, 0.4)])], dur=1.0)
 
+# ================================================================== el pelo y la ropa: peinarse, el secador, zurcir y donar (1.8.9)
+# El peine son pasadas de ruido fino con las púas a tics muy seguidos (la cremallera, lenta y apagada); el secador, un
+# motor pequeño (tono) con su aire (ruido) que sube de potencia tras un clic; el zurcido, la aguja que pincha, el hilo que
+# roza a tirones y la tijera; la bolsa de tela, un roce de ropa y un golpe blando en el contenedor de chapa. Sin agudos.
+r("peine_pelo", [sfx("noise", dur=dd, color="pink", at=t, gain=0.45, fx=[bp(2600, 0.8), lp(5500), fade(dd * 0.4, dd * 0.5)])
+                 for t, dd in ((0.04, 0.4), (0.5, 0.36), (0.93, 0.44), (1.42, 0.34))]
+  + [sfx("zipper", direction="down", dur=dd, seed=403 + i, at=t, gain=0.3, fx=[lp(5000)]) for i, (t, dd) in enumerate(((0.04, 0.4), (0.5, 0.36), (0.93, 0.44), (1.42, 0.34)))]
+  + [sfx("knock", count=1, surface="wood", force=0.25, seed=407, at=1.84, gain=0.35, fx=[lp(4000)])], dur=2.0)
+r("secador_pelo", [sfx("tone", freq=210, dur=1.8, wave="saw", gain=0.25, fx=[lp(1800), fade(0.35, 0.0)]),
+                   sfx("tone", freq=280, dur=1.85, wave="saw", at=1.75, gain=0.28, fx=[lp(2000), fade(0.25, 0.4)]),
+                   sfx("noise", dur=1.8, color="pink", gain=0.45, fx=[bp(1400, 0.6), lp(4000), fade(0.35, 0.0)]),
+                   sfx("noise", dur=1.85, color="pink", at=1.75, gain=0.6, fx=[bp(1600, 0.6), lp(4200), fade(0.2, 0.4)])]
+  + [sfx("click", tone=1800, at=t, gain=0.4) for t in (0.02, 1.75, 3.55)], fx=[trem(0.8, 0.08)], dur=4.0)
+r("zurcir_ropa", [sfx("click", tone=2200, at=t, gain=0.35) for t in (0.05, 0.75, 1.45)]
+  + [sfx("cloth", dur=0.12, weight=0.3, seed=408 + i, at=t + 0.01, gain=0.3) for i, t in enumerate((0.05, 0.75, 1.45))]
+  + [sfx("noise", dur=0.45, color="pink", at=t + 0.1, gain=0.35, fx=[bp(2200, 1.0), trem(40.0, 0.5), fade(0.05, 0.08)]) for t in (0.05, 0.75, 1.45)]
+  + [sfx("click", tone=2900, at=t, gain=0.45) for t in (2.3, 2.55)]
+  + [sfx("noise", dur=0.04, color="white", at=t, gain=0.2, fx=[bp(3500, 1.5)]) for t in (2.3, 2.55)], fx=[lp(6000)], dur=3.0)
+r("ropa_donar", [sfx("cloth", dur=0.5, weight=0.8, seed=411, gain=0.5), sfx("hit", dur=0.4, tone=120, crunch=0.2, at=0.62, gain=0.6, fx=[lp(900)]),
+                 sfx("knock", count=1, surface="metal", force=0.3, seed=412, at=0.63, gain=0.25, fx=[lp(1500)]),
+                 sfx("cloth", dur=0.4, weight=0.6, seed=413, at=0.72, gain=0.3),
+                 sfx("knock", count=1, surface="metal", force=0.2, seed=414, at=1.38, gain=0.3, fx=[lp(2500)])], dur=2.0)
+
 # ================================================================== colas recortadas
 # El eco y la reverberación alargan algunos sonidos mucho más que el original del juego: se cortan donde la cola baja
 # de este nivel (dB), para que duren lo que deben y no se pisen al repetirse.

@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Dónde está cada cosa</h2>
 <ul>
 <li><code>data\sonidos</code>: todos los efectos de sonido, repartidos en subcarpetas.</li>
-<li><code>data\sonidos\por_defecto</code>: los sonidos de serie, un archivo por sonido. Son 910 archivos. Si falta alguno o lo borras, el juego lo vuelve a crear.</li>
+<li><code>data\sonidos\por_defecto</code>: los sonidos de serie, un archivo por sonido. Son 914 archivos. Si falta alguno o lo borras, el juego lo vuelve a crear.</li>
 <li><code>data\radio</code>: la música de las emisoras, un archivo por emisora.</li>
 <li><code>data\radio\mi_musica</code>: tu propia emisora. Copia aquí las canciones que quieras.</li>
 <li><code>data\musica</code>: la música de ambiente, con una carpeta por situación y varias piezas en cada una.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Cada grabación viene a un volumen distinto. Para que eso no estropee el equilibrio del juego, al cargar un sonido que has cambiado el juego lo lleva al mismo nivel que tenía el original: mide el tramo más fuerte de tu archivo, lo compara con el del sonido original y lo sube o lo baja lo que haga falta, sin dejar que sature. Así unos pasos no pueden quedar más fuertes que un disparo, ni una baliza inaudible. Se puede desactivar en Opciones, Sonido y música, Igualar el volumen de los sonidos cambiados.</p>
 <p>Si aun así un sonido concreto te parece fuerte o flojo, ve a Opciones, Sonido y música, Ajustar el volumen de cada sonido. Están todos, por los mismos grupos que la lista del final de este documento: Intro lo hace sonar y las flechas izquierda y derecha lo bajan o lo suben, del 30 al 200 por ciento. Buscar un sonido lo encuentra por una palabra de su nombre, sin tener que saber en qué grupo está. El menú dice cuántos sonidos tienes cambiados, en total y en cada grupo, y deja devolver a su volumen de serie uno solo, un grupo entero o todos. El ajuste se guarda con tus opciones y va por el nombre del archivo, así que no se pierde al actualizar el juego.</p>
 <h3>Escuchar cualquier sonido dentro del juego</h3>
-<p>En el menú principal y en el de pausa, Aprender los sonidos tiene los 910 sonidos del juego: primero el grupo Los más importantes, después Buscar un sonido y después todos, por los mismos grupos que la lista del final de este documento y en el mismo orden. Entra en un grupo y pulsa Intro sobre un sonido: el juego dice cómo se llama y qué significa, y lo hace sonar a él solo, con el pack que tengas puesto. Con Buscar un sonido escribes una palabra, por ejemplo sirena, y salen todos los que la tienen en el nombre o en la explicación, con tildes o sin ellas. Sirve para comprobar cómo ha quedado una grabación tuya sin tener que provocar el sonido jugando.</p>
+<p>En el menú principal y en el de pausa, Aprender los sonidos tiene los 914 sonidos del juego: primero el grupo Los más importantes, después Buscar un sonido y después todos, por los mismos grupos que la lista del final de este documento y en el mismo orden. Entra en un grupo y pulsa Intro sobre un sonido: el juego dice cómo se llama y qué significa, y lo hace sonar a él solo, con el pack que tengas puesto. Con Buscar un sonido escribes una palabra, por ejemplo sirena, y salen todos los que la tienen en el nombre o en la explicación, con tildes o sin ellas. Sirve para comprobar cómo ha quedado una grabación tuya sin tener que provocar el sonido jugando.</p>
 
 <h2>3. Packs de sonidos</h2>
 <p>Un pack es una carpeta con archivos que se llaman igual que los sonidos del juego. Los packs van dentro de <code>data\sonidos</code>, cada uno en su subcarpeta, al lado de <code>por_defecto</code>, y se eligen dentro del juego en Opciones, Sonido y música, Pack de sonidos, con las flechas izquierda y derecha. El cambio se oye al momento y no toca tus archivos de <code>data\sonidos\por_defecto</code>: para volver atrás, elige «por defecto».</p>
@@ -165,7 +165,7 @@ li { margin-bottom: .3em; }
 <li>Museos y cementerio: 15 sonidos.</li>
 <li>El juicio y la cárcel: 11 sonidos.</li>
 <li>El taller del mecánico: 32 sonidos.</li>
-<li>Tu imagen, la tele, la consola y el móvil: 23 sonidos.</li>
+<li>Tu imagen, la tele, la consola y el móvil: 27 sonidos.</li>
 <li>Los trucos: 9 sonidos.</li>
 <li>Familia e hijos: 26 sonidos.</li>
 <li>Voces interiores, estrés, gustos y testamento: 16 sonidos.</li>
@@ -1012,7 +1012,7 @@ li { margin-bottom: .3em; }
 <li><code>herramienta_suelta</code>: Una herramienta olvidada dentro del motor. El motor al ralentí y un traqueteo de metal irregular: te has dejado algo en el vano del motor. Dura 2,60 segundos.</li>
 </ul>
 <h3>Tu imagen, la tele, la consola y el móvil</h3>
-<p>23 sonidos. La peluquería, la estética y el estudio de tatuajes, la tele y la consola de casa, la red social y la aplicación de citas, la báscula y el cambio de protagonista. La aguja del tatuaje se repite sin corte: el final debe empalmar con el principio.</p>
+<p>27 sonidos. La peluquería, la estética y el estudio de tatuajes, la tele y la consola de casa, la red social y la aplicación de citas, la báscula y el cambio de protagonista. La aguja del tatuaje se repite sin corte: el final debe empalmar con el principio.</p>
 <ul>
 <li><code>aguja_tatuaje</code>: Aguja de tatuar. El zumbido a golpes de la máquina de tatuar, mientras dura el tatuaje. Dura 1,00 segundos.</li>
 <li><code>red_notificacion</code>: Aviso de la red social. Una gota y dos notas: algo nuevo en El Muelle o un mensaje en la aplicación de citas. Dura 0,70 segundos.</li>
@@ -1021,6 +1021,9 @@ li { margin-bottom: .3em; }
 <li><code>citas_match</code>: Coincidencia en las citas. Un latido y tres notas dulces: le gustas a alguien que te gusta en Brava Cita. Dura 1,40 segundos.</li>
 <li><code>depilacion_cera</code>: Depilación. Se alisa la tira y un tirón seco que rasga: te depilas, con cera en un centro de estética o en casa. Dura 1,50 segundos.</li>
 <li><code>citas_deslizar</code>: Deslizar un perfil. El dedo que roza el cristal: pasas al siguiente perfil. Dura 0,25 segundos.</li>
+<li><code>ropa_donar</code>: Donar ropa. Una bolsa de tela llena que cae blanda dentro de un contenedor de chapa y la trampilla que vuelve: donas ropa que ya no usas. Dura 2,00 segundos.</li>
+<li><code>peine_pelo</code>: El peine. Las púas de un peine o las cerdas de un cepillo que pasan por el pelo, cuatro veces, y el peine que se deja en el lavabo: te peinas, en casa, en el hotel, en el gimnasio o en la peluquería. Dura 2,00 segundos.</li>
+<li><code>secador_pelo</code>: El secador de pelo. El zumbido de un secador de mano y su chorro de aire; a mitad, un clic y sopla más fuerte: te secan el pelo en la peluquería. Dura 4,00 segundos.</li>
 <li><code>tele_pelicula</code>: Empieza la película. Cuerdas graves que crecen y un golpe de timbal: empieza una película o una serie en la tele. Dura 2,60 segundos.</li>
 <li><code>consola_choque</code>: Fallo en el juego. Un ruido de ocho bits que cae: has fallado la nota o has chocado. Dura 0,45 segundos.</li>
 <li><code>consola_victoria</code>: Fin de la partida. Una melodía corta de ocho bits: acaba una partida en la consola. Dura 1,60 segundos.</li>
@@ -1037,6 +1040,7 @@ li { margin-bottom: .3em; }
 <li><code>tele_concurso</code>: Sintonía del concurso. Unas notas alegres y aplausos: empieza el concurso de la tele. Dura 2,20 segundos.</li>
 <li><code>tele_noticias</code>: Sintonía del informativo. Timbales y un acorde de metal: empieza el informativo de la tele. Dura 2,40 segundos.</li>
 <li><code>tijeras_pelo</code>: Tijeras de peluquería. Unos tijeretazos secos junto a la oreja: te están cortando el pelo. Dura 1,20 segundos.</li>
+<li><code>zurcir_ropa</code>: Zurcir la ropa. La aguja que atraviesa la tela, el hilo que corre tirante, tres puntadas y dos cortes de tijera: zurces tu ropa en casa o te la arreglan en la sastrería. Dura 3,00 segundos.</li>
 </ul>
 <h3>Los trucos</h3>
 <p>9 sonidos. Poner y quitar un truco, las acciones al momento y lo que traen los trucos: aparecer en otro sitio, el extintor, el lanzallamas, las minas y el fuego que se extiende.</p>
