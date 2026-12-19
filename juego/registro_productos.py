@@ -125,7 +125,7 @@ class RegistroProductos(Subsistema):
         def lotes():
             ops_l = [Opcion(self.lote_txt(x), ayuda=tr("Un lote vendido: su código, el día, lo que era, lo que cobraste y sus sellos.")) for x in reversed(list(self.st.lotes or []))]
             if not ops_l:
-                ops_l = [Opcion(AJ.frase("frases_sin_lotes"))]
+                ops_l = [Opcion(AJ.frase("frases_sin_lotes"), ayuda=tr("Cada venta del campo se apunta aquí como un lote."))]
             ml = Menu(app, tr("Lo último que has vendido del campo"), ops_l + [Opcion(tr("Volver"), lambda: app.cerrar(ml))])
             app.abrir(ml)
 
@@ -133,7 +133,7 @@ class RegistroProductos(Subsistema):
             ex = self.existencias()
             lista = [Opcion(tr("{origen}: {lista}.").format(origen=o, lista=", ".join(items)), ayuda=tr("Lo que hay ahí ahora. Se vende en su sitio.")) for o, items in ex]
             if not lista:
-                lista = [Opcion(AJ.frase("frases_vacio"))]
+                lista = [Opcion(AJ.frase("frases_vacio"), ayuda=tr("Aquí sale lo que tengas del campo cuando lo tengas."))]
             lista.append(Opcion(lambda: tr("Lo último que has vendido: {n} lotes").format(n=len(self.st.lotes or [])), lotes,
                                 ayuda=tr("Cada venta del campo queda apuntada como un lote, con su código. Se guardan los últimos {n}.").format(n=AJ.entero("max_lotes"))))
             return lista + [Opcion(tr("Volver"), lambda: app.cerrar(m))]
