@@ -180,6 +180,8 @@ class Huerto(Subsistema):
         if h is None or not cultivo.lista(b, h, p.dia):
             return p.decir(tr("Ese bancal todavía no tiene nada que coger."), True)
         kg = cultivo.kilos(h, b.get("salud", 100), tope=100.0)
+        if not b.get("invernadero"):                            # al aire libre lo polinizan tus abejas (apicultura.py)
+            kg = int(kg * p.sis.apicultura.factor_polinizacion(h))
         self._guardar(h["id"], kg)
         inv = b.get("invernadero")
         b.clear()
@@ -275,6 +277,7 @@ class Huerto(Subsistema):
         if int(x.get("comido_anio", -1)) == self.anio():        # lo que se han comido los jabalíes este año
             kg = int(kg * max(0.0, 100.0 - float(x.get("comido", 0) or 0)) / 100.0)
         kg = int(kg * p.sis.agua_campo.factor_frutal(x))      # lo que se han llevado la helada y el granizo desde la última cosecha
+        kg = int(kg * p.sis.apicultura.factor_polinizacion(f))      # lo que han polinizado tus abejas en la floración (apicultura.py)
         x.pop("tiempo", None)
         x["cosechado"] = self.anio()
         self._guardar(f["fruto"], kg)

@@ -3,8 +3,9 @@
 - Se monta en la granja (mundo_vida.py) y se mejora por niveles: cada nivel saca algo más de cada lote y deja hacer
   recetas que piden más oficio (el vino, el queso).
 - Cada receta gasta tu cosecha: el trigo y los tomates del silo de la parcela (agronomia.py), la aceituna, la uva y la
-  fruta del huerto y los frutales (huerto.py) y la leche de tu ganado, si lo tienes (p.sis.ganaderia, con existencias()
-  y quitar()). Lo que no se cosecha en la granja, como la leche sin ganado, se puede comprar en la cooperativa si la
+  fruta del huerto y los frutales (huerto.py), lo que sale de tu ganado, si lo tienes (p.sis.ganaderia: la leche, la carne,
+  la lana, las pieles, el sebo y las plumas), y la miel y la cera de tus colmenas (p.sis.apicultura), todos con
+  existencias() y quitar(). Lo que no se pesa en kilos (las pieles) lo dice la receta con crudo_uno y crudo_varios. Lo que no se cosecha en la granja, como la leche sin ganado, se puede comprar en la cooperativa si la
   receta lo permite. Cada lote lleva horas y lo que haga falta además (botellas, tarros, azúcar, la almazara); el vino
   fermenta y el queso cura unos días antes de estar listos.
 - Se vende en tu puesto del mercado (puesto_mercado.py), al precio de la calle y con lo que el mercado pide cada día, o a
@@ -30,9 +31,9 @@ AJ = Ajustes("agroindustria", {
     "obrador_precio": 3000, "mejora_precio": 2500, "niveles": 3, "nivel_rinde": 10, "demanda_dia": 15, "puesto_horas": 2,
     "precio_var": 10,
 }, {
-    "frases_obrador": [tr("Montas el obrador en la nave de la granja: mesas de acero, un molino de piedra, la prensa y una cámara para curar.")],
+    "frases_obrador": [tr("Montas el obrador en la nave de la granja: mesas de acero, un molino de piedra, la prensa, una cámara para curar y un banco de taller para la piel, la lana y la cera.")],
     "frases_mejora": [tr("Mejoras el obrador: ya es de nivel {n}. Sacas más de cada lote y puedes hacer más cosas.")],
-    "frases_elaborar": [tr("Pasas {horas} horas en el obrador: {lote}, de {kg} kilos de {crudo}.")],
+    "frases_elaborar": [tr("Pasas {horas} horas en el obrador: {lote}, de {cantidad}.")],
     "frases_proceso": [tr("Queda reposando: estará listo en {dias} días.")],
     "frases_listo": [tr("En el obrador de tu granja ya está listo: {lote}.")],
     "frases_puesto": [tr("Pones en tu puesto lo de tu granja y la gente se lo lleva: {lista}. Sacas {euros}.")],
@@ -51,6 +52,15 @@ def configurar(datos):
 
 def receta(ident):
     return next((r for r in RECETAS if r["id"] == ident), None)
+
+
+def crudo_txt(r, n):
+    """Lo que gasta un lote: «10 kilos de leche», o lo que diga la receta si no se pesa («una piel de vaca», «3 pieles de vaca»)."""
+    n = int(n)
+    if r.get("crudo_varios"):
+        return str(r.get("crudo_uno") or r["crudo_varios"]) if n == 1 else str(r["crudo_varios"]).replace("{n}", str(n))
+    nombre = r.get("crudo_nombre", r["crudo"])
+    return (tr("1 kilo de {crudo}") if n == 1 else tr("{kg} kilos de {crudo}")).format(kg=n, crudo=nombre)
 
 
 def unidades_txt(r, n):
@@ -83,9 +93,9 @@ class Agroindustria(Subsistema):
 
     # ------------------------------------------------------------------ de dónde sale el crudo
     def _fuentes(self):
-        """Lo que guarda tu cosecha, en el orden en que se gasta: el huerto y los frutales, el silo y el ganado."""
+        """Lo que guarda tu cosecha, en el orden en que se gasta: el huerto y los frutales, el silo, el ganado y las colmenas."""
         sis = self.p.sis
-        return [sis.huerto, sis.agronomia, sis.ganaderia]
+        return [sis.huerto, sis.agronomia, sis.ganaderia, sis.apicultura]
 
     def tienes(self, crudo):
         """Kilos de un crudo (un producto o un grupo, como «fruta») que tienes: lo cosechado, lo comprado y lo elaborado antes
@@ -151,7 +161,7 @@ class Agroindustria(Subsistema):
             return tr("Hace falta un obrador de nivel {n}.").format(n=max(1, int(cultivo.num(r, "nivel", 1))))
         kg = int(cultivo.num(r, "kg", 10))
         if self.tienes(r["crudo"]) < kg:
-            return tr("Hacen falta {kg} kilos de {crudo} y tienes {n}.").format(kg=kg, crudo=r.get("crudo_nombre", r["crudo"]), n=self.tienes(r["crudo"]))
+            return tr("Hacen falta {cantidad} y tienes {n}.").format(cantidad=crudo_txt(r, kg), n=self.tienes(r["crudo"]))
         return ""
 
     def elaborar(self, r):
@@ -169,7 +179,7 @@ class Agroindustria(Subsistema):
         horas = max(1, int(cultivo.num(r, "horas", 2)))
         p.pasar_horas(horas)
         p.son(str(r.get("sonido") or "cocina_hervir"), cat="interfaz", vol=0.6)
-        texto = AJ.frase("frases_elaborar", horas=horas, lote=unidades_txt(r, n), kg=kg, crudo=r.get("crudo_nombre", r["crudo"]))
+        texto = AJ.frase("frases_elaborar", horas=horas, lote=unidades_txt(r, n), cantidad=crudo_txt(r, kg), kg=kg, crudo=r.get("crudo_nombre", r["crudo"]))
         dias = int(cultivo.num(r, "dias", 0))
         if dias > 0:
             st.proceso = list(st.proceso or []) + [{"receta": r["id"], "n": n, "listo": int(p.dia) + dias}]
@@ -279,7 +289,8 @@ class Agroindustria(Subsistema):
         if not self.si():
             return []
         out = [Opcion_(lambda: tr("El obrador. ") + self.estado_txt(), self.menu,
-                       ayuda=tr("Harina, aceite, vino, mermelada, conservas de tomate, queso y mantequilla, con lo que cosechas en la parcela, el huerto, los frutales y tu ganado."))]
+                       ayuda=tr("Harina, aceite, vino, mermelada, conservas, lácteos, embutidos, cuero, lana, jabón, velas y miel, con lo que cosechas en la parcela, el huerto y los "
+                                "frutales, lo que sale de tu ganado y lo de tus colmenas."))]
         if self.producto_txt():
             out.append(Opcion_(tr("Vender lo elaborado a la cooperativa, al por mayor"), lambda: self.vender(False),
                                ayuda=lambda: tr("Tienes {lista}. Al por mayor se paga menos que en tu puesto del mercado, pero se lo quedan todo.").format(lista=self.producto_txt())))
@@ -309,8 +320,8 @@ class Agroindustria(Subsistema):
             if n:
                 for r in RECETAS:
                     mot = self.motivo(r)
-                    texto = tr("{nombre}: {kg} kilos de {crudo} dan {lote}").format(nombre=r.get("nombre", r["id"]), kg=int(cultivo.num(r, "kg", 10)), crudo=r.get("crudo_nombre", r["crudo"]),
-                                                                                lote=unidades_txt(r, self.salen(r)))
+                    texto = tr("{nombre}: {cantidad} para {lote}").format(nombre=r.get("nombre", r["id"]), cantidad=crudo_txt(r, int(cultivo.num(r, "kg", 10))),
+                                                                          lote=unidades_txt(r, self.salen(r)))
                     ayuda = tr("Lleva {h} horas y {e} de lo demás. En tu puesto del mercado, el lote vale unos {p}; a la cooperativa, unos {m}.").format(
                         h=max(1, int(cultivo.num(r, "horas", 2))), e=euros(int(cultivo.num(r, "coste", 0))),
                         p=euros(int(self.salen(r) * cultivo.num(r, "precio", 1))), m=euros(int(self.salen(r) * cultivo.num(r, "precio_mayor", 1))))
@@ -329,7 +340,9 @@ class Agroindustria(Subsistema):
 
 def opciones(si_no, D):
     return [si_no("agroindustria", tr("El obrador de la granja"),
-                  tr("Con sí, que es lo de serie, en tu granja puedes montar un obrador y elaborar harina, aceite, vino, mermelada, conservas de tomate, queso y mantequilla con lo que "
-                     "cosechas: el trigo y los tomates del silo, la aceituna, la uva y la fruta del huerto y los frutales, y la leche de tu ganado. El vino fermenta y el queso cura unos días. "
+                  tr("Con sí, que es lo de serie, en tu granja puedes montar un obrador y elaborar harina, aceite, vino, mermelada, conservas de tomate, queso, mantequilla, yogur, "
+                     "requesón, embutidos, jamón, cuero curtido, lana hilada, mantas, almohadas de plumas, jabón, velas y tarros de miel con lo que cosechas: el trigo y los tomates del "
+                     "silo, la aceituna, la uva y la fruta del huerto y los frutales, lo que sale de tu ganado y la miel y la cera de tus colmenas. El vino fermenta, y el queso, los "
+                     "embutidos, el jamón y el cuero curan unos días. "
                      "Se vende en tu puesto del mercado, a mejor precio, o a la cooperativa, al por mayor. Con no, no hay obrador."),
                   depende=D("granja"))]

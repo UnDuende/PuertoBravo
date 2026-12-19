@@ -81,6 +81,17 @@ ENFERMEDADES_SERIE = [
        alergicos=True),
     _e(id="muelas", nombre=tr("el dolor de muelas"), estaciones=[], prob=0.4, dias=10, remedio="", receta=False, dentista=True,
        precio=0, animo=-8, punteria=-0.03, velocidad=1.0, sonido="prot_queja", sintoma=tr("una muela te late. Esto es cosa del dentista.")),
+    # las del trabajo en el campo: no llegan solas, las trae una faena (riesgos_campo.py)
+    _e(id="golpe_calor", nombre=tr("el golpe de calor"), estaciones=[], prob=0.0, dias=1, remedio=tr("un suero oral"), receta=False,
+       precio=6, animo=-8, punteria=-0.05, velocidad=0.85, sonido="prot_queja", sintoma=tr("la cabeza te da vueltas, sudas frío y tienes náuseas: un golpe de calor por trabajar al sol.")),
+    _e(id="fiebre_garrapata", nombre=tr("la fiebre de la garrapata"), estaciones=[], prob=0.0, dias=6, remedio=tr("un antibiótico"), receta=True,
+       precio=15, animo=-8, punteria=-0.04, velocidad=0.9, sonido="tos", sintoma=tr("fiebre, dolor de cabeza y una mancha roja alrededor de una picadura: una garrapata del monte. Mejor ver al médico.")),
+    _e(id="brucelosis", nombre=tr("la brucelosis"), estaciones=[], prob=0.0, dias=14, remedio=tr("un tratamiento antibiótico largo"), receta=True,
+       precio=40, animo=-12, punteria=-0.05, velocidad=0.85, sonido="tos", sintoma=tr("fiebre que va y viene, sudores de noche y dolor en las articulaciones: una brucelosis, que se pega del ganado. Hay que ir al médico.")),
+    _e(id="intoxicacion_fitosanitario", nombre=tr("la intoxicación por fitosanitarios"), estaciones=[], prob=0.0, dias=3, remedio=tr("un tratamiento para la intoxicación"), receta=True,
+       precio=30, animo=-10, punteria=-0.06, velocidad=0.85, sonido="tos", sintoma=tr("te escuecen los ojos, te cuesta respirar y te duele la cabeza: te ha intoxicado el producto de la plaga. Mejor ver al médico.")),
+    _e(id="tetanos", nombre=tr("el tétanos"), estaciones=[], prob=0.0, dias=12, remedio=tr("una antitoxina tetánica"), receta=True,
+       precio=60, animo=-15, punteria=-0.12, velocidad=0.7, sonido="prot_queja", sintoma=tr("la mandíbula agarrotada y espasmos en los músculos: la herida se ha infectado de tétanos. Ve al médico cuanto antes.")),
 ]
 _DATOS = {"enfermedades": [dict(e) for e in ENFERMEDADES_SERIE]}
 
@@ -469,5 +480,5 @@ class Salud(Subsistema):
 def opciones(lista_p):
     return [lista_p("enfermedades", tr("Enfermedades comunes"), {"normales": tr("normales"), "suaves": tr("suaves"), "no": tr("no")},
                     tr("Con normales, que es lo de serie, a veces te pones malo: un resfriado o la gripe en invierno, una intoxicación por algo que te sentó mal, "
-                       "resaca, una quemadura del sol, alergia en primavera o dolor de muelas. Se nota mientras dura y se cura sola, o antes con la farmacia, el "
+                       "resaca, una quemadura del sol, alergia en primavera o dolor de muelas, y lo que traen las faenas del campo, como un golpe de calor o la brucelosis. Se nota mientras dura y se cura sola, o antes con la farmacia, el "
                        "médico de cabecera o el dentista; con seguro médico, más barato. Tu familia también enferma. Con suaves, menos a menudo y más cortas. Con no, nada de esto."))]

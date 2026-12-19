@@ -317,6 +317,10 @@ POR_DEFECTO = {
     "desastres_campo": "normal",   # la sequía, las heladas y el granizo: normal | pocos | muchos | no (agua_campo.py)
     "despensa_campo": "todo",  # lo de tu granja fuera de ella: todo | casa (la cesta y el compost) | no (despensa_campo.py)
     "ganaderia": True,      # la ganadería de la granja: pienso, crías, pastoreo, veterinario, seguro y lo que da (ganaderia.py)
+    "retirada_veterinaria": True,  # lo que cura el veterinario no se vende ni se sacrifica unos días (ganaderia.py)
+    "ganado_aprovechar": True,     # pieles, plumas, despiece y sebo, compost, heno, pienso de tu trigo y biogás (ganado_aprovecha.py)
+    "apicultura": "normal",        # las colmenas de la granja: normal | tranquila | no (apicultura.py)
+    "riesgos_campo": "normal",     # los riesgos de trabajar en el campo: normal | pocos | no (riesgos_campo.py)
     "campo_vida": True,     # la vida rural: concurso, verbena, rescates, catástrofes y prestigio en la cooperativa (campo_vida.py)
     "casa_rural": "normal",      # las casas rurales: normal | tranquila | no (campo_vida.py)
     "campo_conflictos": "normal",      # cuatreros, jabalíes y robar ganado: normal | pocos | no (campo_conflictos.py)
@@ -863,6 +867,8 @@ OPCIONES = {
     "campo_conflictos": ["normal", "pocos", "no"],
     "merma_campo": ["normal", "poca", "no"],
     "desastres_campo": ["normal", "pocos", "muchos", "no"],
+    "apicultura": ["normal", "tranquila", "no"],
+    "riesgos_campo": ["normal", "pocos", "no"],
     "campo_crimen": ["normal", "suave", "realista", "no"],
     "embarazo_imprevisto": ["normal", "poco", "mucho", "no"],
     "tope_ingresos": ["normal", "alto", "muy_alto", "sin_tope"],

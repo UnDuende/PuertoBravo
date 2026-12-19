@@ -497,7 +497,8 @@
       "precio_kg": 1.4,
       "semilla": 35,
       "suelo": -8,
-      "helada": 60
+      "helada": 60,
+      "polinizacion": 10
     },
     {
       "id": "melon",
@@ -514,7 +515,8 @@
       "precio_kg": 1.0,
       "semilla": 40,
       "suelo": -6,
-      "helada": 60
+      "helada": 60,
+      "polinizacion": 100
     },
     {
       "id": "girasol",
@@ -532,7 +534,8 @@
       "precio_kg": 0.8,
       "semilla": 30,
       "suelo": -10,
-      "helada": 30
+      "helada": 30,
+      "polinizacion": 50
     },
     {
       "id": "trigo",
@@ -551,7 +554,8 @@
       "precio_kg": 0.45,
       "semilla": 30,
       "suelo": -8,
-      "helada": 0
+      "helada": 0,
+      "polinizacion": 0
     },
     {
       "id": "habas",
@@ -570,7 +574,8 @@
       "precio_kg": 1.8,
       "semilla": 25,
       "suelo": 10,
-      "helada": 10
+      "helada": 10,
+      "polinizacion": 40
     },
     {
       "id": "ajos",
@@ -588,7 +593,8 @@
       "precio_kg": 2.6,
       "semilla": 35,
       "suelo": -4,
-      "helada": 0
+      "helada": 0,
+      "polinizacion": 0
     },
     {
       "id": "cebada",
@@ -1128,13 +1134,13 @@
       "puesto_horas": 2,
       "precio_var": 10,
       "frases_obrador": [
-        "Montas el obrador en la nave de la granja: mesas de acero, un molino de piedra, la prensa y una cámara para curar."
+        "Montas el obrador en la nave de la granja: mesas de acero, un molino de piedra, la prensa, una cámara para curar y un banco de taller para la piel, la lana y la cera."
       ],
       "frases_mejora": [
         "Mejoras el obrador: ya es de nivel {n}. Sacas más de cada lote y puedes hacer más cosas."
       ],
       "frases_elaborar": [
-        "Pasas {horas} horas en el obrador: {lote}, de {kg} kilos de {crudo}."
+        "Pasas {horas} horas en el obrador: {lote}, de {cantidad}."
       ],
       "frases_proceso": [
         "Queda reposando: estará listo en {dias} días."
@@ -1168,7 +1174,8 @@
       "precio_kg": 1.2,
       "semilla": 4,
       "perecedero": true,
-      "helada": 10
+      "helada": 10,
+      "polinizacion": 0
     },
     {
       "id": "rabanos",
@@ -1188,7 +1195,8 @@
       "precio_kg": 1.5,
       "semilla": 3,
       "perecedero": true,
-      "helada": 0
+      "helada": 0,
+      "polinizacion": 0
     },
     {
       "id": "espinacas",
@@ -1207,7 +1215,8 @@
       "precio_kg": 2.0,
       "semilla": 4,
       "perecedero": true,
-      "helada": 0
+      "helada": 0,
+      "polinizacion": 0
     },
     {
       "id": "acelgas",
@@ -1226,7 +1235,8 @@
       "precio_kg": 1.2,
       "semilla": 4,
       "perecedero": true,
-      "helada": 5
+      "helada": 5,
+      "polinizacion": 0
     },
     {
       "id": "zanahorias",
@@ -1246,7 +1256,8 @@
       "precio_kg": 0.8,
       "semilla": 5,
       "perecedero": true,
-      "helada": 5
+      "helada": 5,
+      "polinizacion": 0
     },
     {
       "id": "judias",
@@ -1264,7 +1275,8 @@
       "precio_kg": 2.5,
       "semilla": 6,
       "perecedero": true,
-      "helada": 60
+      "helada": 60,
+      "polinizacion": 10
     },
     {
       "id": "calabacines",
@@ -1282,7 +1294,8 @@
       "precio_kg": 1.0,
       "semilla": 6,
       "perecedero": true,
-      "helada": 60
+      "helada": 60,
+      "polinizacion": 100
     },
     {
       "id": "pimientos",
@@ -1299,7 +1312,8 @@
       "precio_kg": 1.8,
       "semilla": 8,
       "perecedero": true,
-      "helada": 60
+      "helada": 60,
+      "polinizacion": 20
     },
     {
       "id": "fresas",
@@ -1318,7 +1332,8 @@
       "semilla": 10,
       "grupo": "fruta",
       "perecedero": true,
-      "helada": 20
+      "helada": 20,
+      "polinizacion": 60
     },
     {
       "id": "berenjenas",
@@ -1684,7 +1699,8 @@
       ],
       "precio_kg": 0.6,
       "perecedero": true,
-      "helada": 5
+      "helada": 5,
+      "polinizacion": 0
     },
     {
       "id": "vid",
@@ -1700,7 +1716,8 @@
       ],
       "precio_kg": 0.5,
       "perecedero": true,
-      "helada": 25
+      "helada": 25,
+      "polinizacion": 0
     },
     {
       "id": "manzano",
@@ -1716,7 +1733,8 @@
       ],
       "precio_kg": 0.5,
       "perecedero": true,
-      "helada": 15
+      "helada": 15,
+      "polinizacion": 100
     },
     {
       "id": "cerezo",
@@ -1732,7 +1750,8 @@
       ],
       "precio_kg": 3.0,
       "perecedero": true,
-      "helada": 30
+      "helada": 30,
+      "polinizacion": 100
     },
     {
       "id": "melocotonero",
@@ -1748,7 +1767,8 @@
       ],
       "precio_kg": 0.8,
       "perecedero": true,
-      "helada": 30
+      "helada": 30,
+      "polinizacion": 70
     },
     {
       "id": "higuera",
@@ -1764,7 +1784,8 @@
       ],
       "precio_kg": 1.5,
       "perecedero": true,
-      "helada": 10
+      "helada": 10,
+      "polinizacion": 0
     },
     {
       "id": "almendro",
@@ -1780,7 +1801,8 @@
       ],
       "precio_kg": 2.5,
       "perecedero": false,
-      "helada": 35
+      "helada": 35,
+      "polinizacion": 100
     },
     {
       "id": "peral",
@@ -2167,6 +2189,281 @@
       "precio_mayor": 0.9,
       "nivel": 1,
       "comprar": 0.5
+    },
+    {
+      "comprar": 0.5,
+      "dias": 0,
+      "nivel": 1,
+      "id": "requeson",
+      "nombre": "Requesón",
+      "crudo": "leche",
+      "crudo_nombre": "leche",
+      "kg": 10,
+      "sale": 4,
+      "una": "una tarrina de requesón de medio kilo",
+      "unidades": "tarrinas de requesón de medio kilo",
+      "coste": 1,
+      "horas": 2,
+      "precio": 3.5,
+      "precio_mayor": 2.0
+    },
+    {
+      "comprar": 0,
+      "dias": 4,
+      "nivel": 2,
+      "id": "chorizo",
+      "nombre": "Chorizo curado",
+      "crudo": "carne_cerdo",
+      "crudo_nombre": "carne de cerdo",
+      "kg": 6,
+      "sale": 16,
+      "una": "un chorizo de un cuarto de kilo",
+      "unidades": "chorizos de un cuarto de kilo",
+      "coste": 4,
+      "horas": 3,
+      "precio": 3.5,
+      "precio_mayor": 2.0
+    },
+    {
+      "comprar": 0,
+      "dias": 5,
+      "nivel": 2,
+      "id": "salchichon",
+      "nombre": "Salchichón curado",
+      "crudo": "carne_cerdo",
+      "crudo_nombre": "carne de cerdo",
+      "kg": 6,
+      "sale": 14,
+      "una": "un salchichón de trescientos gramos",
+      "unidades": "salchichones de trescientos gramos",
+      "coste": 4,
+      "horas": 3,
+      "precio": 4.0,
+      "precio_mayor": 2.3
+    },
+    {
+      "comprar": 0,
+      "dias": 21,
+      "nivel": 3,
+      "id": "jamon",
+      "nombre": "Jamón curado",
+      "crudo": "pernil_cerdo",
+      "crudo_nombre": "pernil de cerdo",
+      "crudo_uno": "un pernil de cerdo",
+      "crudo_varios": "{n} perniles de cerdo",
+      "kg": 1,
+      "sale": 1,
+      "una": "un jamón curado",
+      "unidades": "jamones curados",
+      "coste": 4,
+      "horas": 2,
+      "precio": 110,
+      "precio_mayor": 65,
+      "sonido": "herramienta_banco"
+    },
+    {
+      "comprar": 0,
+      "dias": 10,
+      "nivel": 2,
+      "id": "cuero",
+      "nombre": "Cuero curtido",
+      "crudo": "piel_vaca",
+      "crudo_nombre": "piel de vaca",
+      "crudo_uno": "una piel de vaca",
+      "crudo_varios": "{n} pieles de vaca",
+      "kg": 1,
+      "sale": 1,
+      "una": "un cuero curtido",
+      "unidades": "cueros curtidos",
+      "coste": 12,
+      "horas": 4,
+      "precio": 90,
+      "precio_mayor": 55,
+      "sonido": "herramienta_banco"
+    },
+    {
+      "comprar": 0,
+      "dias": 7,
+      "nivel": 2,
+      "id": "zalea",
+      "nombre": "Zalea curtida",
+      "crudo": "piel_oveja",
+      "crudo_nombre": "piel de oveja",
+      "crudo_uno": "una piel de oveja",
+      "crudo_varios": "{n} pieles de oveja",
+      "kg": 1,
+      "sale": 1,
+      "una": "una zalea curtida",
+      "unidades": "zaleas curtidas",
+      "coste": 5,
+      "horas": 3,
+      "precio": 45,
+      "precio_mayor": 28,
+      "sonido": "herramienta_banco"
+    },
+    {
+      "comprar": 0,
+      "dias": 7,
+      "nivel": 2,
+      "id": "piel_cabra_curtida",
+      "nombre": "Piel de cabra curtida",
+      "crudo": "piel_cabra",
+      "crudo_nombre": "piel de cabra",
+      "crudo_uno": "una piel de cabra",
+      "crudo_varios": "{n} pieles de cabra",
+      "kg": 1,
+      "sale": 1,
+      "una": "una piel de cabra curtida",
+      "unidades": "pieles de cabra curtidas",
+      "coste": 4,
+      "horas": 3,
+      "precio": 30,
+      "precio_mayor": 18,
+      "sonido": "herramienta_banco"
+    },
+    {
+      "comprar": 0,
+      "dias": 5,
+      "nivel": 2,
+      "id": "piel_conejo_curtida",
+      "nombre": "Pieles de conejo curtidas",
+      "crudo": "piel_conejo",
+      "crudo_nombre": "piel de conejo",
+      "crudo_uno": "una piel de conejo",
+      "crudo_varios": "{n} pieles de conejo",
+      "kg": 5,
+      "sale": 5,
+      "una": "una piel de conejo curtida",
+      "unidades": "pieles de conejo curtidas",
+      "coste": 3,
+      "horas": 2,
+      "precio": 4,
+      "precio_mayor": 2.5,
+      "sonido": "herramienta_banco"
+    },
+    {
+      "comprar": 0,
+      "dias": 0,
+      "nivel": 1,
+      "id": "madejas",
+      "nombre": "Lana hilada",
+      "crudo": "lana",
+      "crudo_nombre": "lana",
+      "kg": 2,
+      "sale": 8,
+      "una": "una madeja de lana de cien gramos",
+      "unidades": "madejas de lana de cien gramos",
+      "coste": 2,
+      "horas": 6,
+      "precio": 4,
+      "precio_mayor": 2.2,
+      "sonido": "zurcir_ropa"
+    },
+    {
+      "comprar": 0,
+      "dias": 0,
+      "nivel": 2,
+      "id": "manta",
+      "nombre": "Manta de lana",
+      "crudo": "lana",
+      "crudo_nombre": "lana",
+      "kg": 4,
+      "sale": 1,
+      "una": "una manta de lana",
+      "unidades": "mantas de lana",
+      "coste": 3,
+      "horas": 12,
+      "precio": 70,
+      "precio_mayor": 40,
+      "sonido": "zurcir_ropa"
+    },
+    {
+      "comprar": 0,
+      "dias": 0,
+      "nivel": 1,
+      "id": "almohada",
+      "nombre": "Almohada de plumas",
+      "crudo": "plumas",
+      "crudo_nombre": "plumas",
+      "kg": 1,
+      "sale": 1,
+      "una": "una almohada de plumas",
+      "unidades": "almohadas de plumas",
+      "coste": 6,
+      "horas": 2,
+      "precio": 28,
+      "precio_mayor": 16,
+      "sonido": "zurcir_ropa"
+    },
+    {
+      "comprar": 0,
+      "dias": 3,
+      "nivel": 1,
+      "id": "jabon_sebo",
+      "nombre": "Jabón de sebo",
+      "crudo": "sebo",
+      "crudo_nombre": "sebo",
+      "kg": 2,
+      "sale": 20,
+      "una": "una pastilla de jabón de sebo",
+      "unidades": "pastillas de jabón de sebo",
+      "coste": 3,
+      "horas": 2,
+      "precio": 3,
+      "precio_mayor": 1.5
+    },
+    {
+      "comprar": 0,
+      "dias": 0,
+      "nivel": 1,
+      "id": "velas",
+      "nombre": "Velas de cera",
+      "crudo": "cera",
+      "crudo_nombre": "cera",
+      "kg": 1,
+      "sale": 10,
+      "una": "una vela de cera",
+      "unidades": "velas de cera",
+      "coste": 2,
+      "horas": 2,
+      "precio": 3,
+      "precio_mayor": 1.8,
+      "sonido": "vela_encender"
+    },
+    {
+      "comprar": 0,
+      "dias": 2,
+      "nivel": 1,
+      "id": "jabon_miel",
+      "nombre": "Jabón de miel",
+      "crudo": "miel",
+      "crudo_nombre": "miel",
+      "kg": 1,
+      "sale": 12,
+      "una": "una pastilla de jabón de miel",
+      "unidades": "pastillas de jabón de miel",
+      "coste": 6,
+      "horas": 2,
+      "precio": 3.5,
+      "precio_mayor": 2.0
+    },
+    {
+      "comprar": 0,
+      "dias": 0,
+      "nivel": 1,
+      "id": "tarros_miel",
+      "nombre": "Miel envasada",
+      "crudo": "miel",
+      "crudo_nombre": "miel",
+      "kg": 10,
+      "sale": 20,
+      "una": "un tarro de miel de medio kilo",
+      "unidades": "tarros de miel de medio kilo",
+      "coste": 5,
+      "horas": 1,
+      "precio": 6,
+      "precio_mayor": 4,
+      "sonido": "cesta"
     },
     {
       "id": "cerveza",

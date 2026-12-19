@@ -284,6 +284,9 @@ class SanidadCultivos(Subsistema):
             if bien:
                 st.plaga, st.plaga_vista = 0.0, False
             p.decir(AJ.frase("frases_quimico_bien", dias=AJ.entero("plazo_seguridad")) if bien else AJ.frase("frases_quimico_mal"), True)
+            riesgo = self.p.sis.riesgos_campo.al_trabajar("fitosanitario")      # sin protección, el producto intoxica (riesgos_campo.py)
+            if riesgo:
+                p.decir(riesgo)
         else:
             st.plaga = max(0.0, self.plaga() - (AJ("eco_baja") if bien else AJ("eco_baja_fallo")))
             if st.plaga <= 0:

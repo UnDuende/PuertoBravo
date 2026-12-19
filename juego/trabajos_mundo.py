@@ -618,6 +618,7 @@ class TrabajosMundo:
         if mot:
             return self.decir(mot, True)
         factor, tope_calidad = self.sis.sanidad_cultivos.al_cosechar(c)
+        factor *= self.sis.apicultura.factor_polinizacion(c)     # lo que han polinizado tus colmenas (apicultura.py)
         salud = float(pa.get("salud", 100))
         kg = cultivo.kilos(c, salud, factor, tope(pa))
         if pa.get("kg_nombre") and pa["kg_nombre"] != c["nombre"] and int(pa.get("kg", 0) or 0):

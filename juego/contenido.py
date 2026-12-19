@@ -53,7 +53,7 @@ SISTEMAS = {
     "tragaperras": "azar", "caballos": "azar", "bolsa": "azar",
     "epocas": "epocas",
     # el campo: la ganadería y la vida rural son la vida diaria; los conflictos y los delitos del campo, los delitos
-    "ganaderia": "vida", "campo_vida": "vida", "campo_conflictos": "delitos", "campo_crimen": "delitos",
+    "ganaderia": "vida", "ganado_aprovecha": "vida", "apicultura": "vida", "riesgos_campo": "vida", "campo_vida": "vida", "campo_conflictos": "delitos", "campo_crimen": "delitos",
 }
 
 # De dónde sale el dinero que se justifica (el mensaje «ing»), y su capacidad. Las mismas que servidor/liquidacion.py.

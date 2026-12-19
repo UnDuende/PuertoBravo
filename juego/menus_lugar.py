@@ -955,7 +955,7 @@ def _hospital(p, l):
             p.app.decir(tr("Te curan. Salud al máximo."), True)
     ops = [Opcion(lambda: tr('Que te curen: {v} euros. Salud actual {int}').format(v=int(max(0, int(j.salud_max - j.salud)) * p.precio('cura_punto', 2) * p.sis.salud.factor_hospital()), int=(int(j.salud))), curar,
                   ayuda=tr("Te dejan la salud al máximo. Pagas por cada punto que te falta; si no te falta ninguno, no pagas nada.")), _comprar_objeto(p, "botiquin")]
-    ops[1:1] = p.vc_opciones_hospital(Opcion) + p.sis.salud.opciones_hospital()      # un hueso roto, el médico de cabecera, el dentista y el seguro
+    ops[1:1] = p.vc_opciones_hospital(Opcion) + p.sis.salud.opciones_hospital() + p.sis.riesgos_campo.opciones_hospital()      # un hueso roto, el médico de cabecera, el dentista, el seguro y la vacuna del tétanos
     if p.modo_adulto():
         from . import menus_adultos as ma
         ops.append(Opcion(tr('Desintoxicación: {precio} euros y dos días en la clínica').format(precio=(p.precio('desintoxicacion', 800))), lambda: ma.desintoxicar(p), ayuda=tr("Elimina todas tus dependencias.")))
