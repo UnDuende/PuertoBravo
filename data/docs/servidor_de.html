@@ -373,43 +373,43 @@ a { color: #9fd0ff; }
 <p>Seit Version 1.7.3 funktioniert jeder Befehl auf Englisch und auf Spanisch, gleichzeitig und unabhängig von der Serversprache: <code>help</code> oder <code>ayuda</code>, <code>players</code> oder <code>jugadores</code>, <code>kick</code> oder <code>expulsar</code>, <code>ban</code> oder <code>vetar</code>, <code>shutdown</code> oder <code>apagar</code>, und so bei allen. Die Hilfe listet sie in der Sprache der Konsole: auf Englisch mit dem spanischen in Klammern. Und mit <code>rename name: new name</code> änderst du den Spielernamen eines Kontos, ohne dass es etwas verliert; seit 1.7.3 tritt niemand mehr ohne Spielernamen erstmals bei, sodass Konten wie "Player 3" nicht mehr nötig sind.</p>
 <!-- ORDENES:INICIO -->
 <ul>
-<li><code>help (ayuda)</code>: listet alle Befehle.</li>
-<li><code>status (estado)</code>: wie es dem Server geht: Port, Verschlüsselung, Welt, Laufzeit und wie viele da sind.</li>
+<li><code>help (ayuda)</code>: nennt alle Befehle.</li>
+<li><code>status (estado)</code>: wie es dem Server geht: Port, Verschlüsselung, Welt, Laufzeit und wie viele Leute da sind.</li>
 <li><code>players (jugadores)</code>: wer online ist und wo.</li>
-<li><code>accounts (cuentas)</code>: alle Konten des Servers, mit den gesperrten und den Administratoren.</li>
-<li><code>announce (aviso) text</code>: sagt etwas allen, die online sind.</li>
-<li><code>tell (decir) name: text</code>: sagt etwas nur einem Spieler.</li>
-<li><code>kick (expulsar) name</code>: wirft einen Spieler hinaus; er darf wiederkommen. Nach einem Doppelpunkt kannst du ihm den Grund nennen.</li>
-<li><code>ban (vetar) name</code>: wirft einen Spieler hinaus und lässt ihn nicht wiederkommen.</li>
-<li><code>unban (perdonar) name</code>: hebt die Sperre auf.</li>
-<li><code>op (admin) name</code>: macht einen Spieler zum Administrator.</li>
-<li><code>deop (quitaradmin) name</code>: nimmt ihm die Administratorrechte.</li>
-<li><code>rename (renombrar) name: new name</code>: ändert den Spielernamen eines Kontos, ohne etwas zu verlieren; ist er online, tritt er mit dem neuen wieder bei.</li>
-<li><code>deleteaccount (borrarcuenta) name</code>: löscht ein Konto mit Figur, Besitz und Platz in der Bande; das lässt sich nicht rückgängig machen.</li>
-<li><code>invite (invitar)</code>: erstellt einen Einmal-Einladungscode; mit einer Zahl dahinter mehrere.</li>
-<li><code>invites (invitaciones)</code>: die vorhandenen Einladungen, frei und benutzt.</li>
-<li><code>revoke (anular) code</code>: widerruft eine noch unbenutzte Einladung.</li>
-<li><code>motd (mensaje) text</code>: ändert die Nachricht des Tages; ohne Text wird sie entfernt.</li>
-<li><code>time (hora) number</code>: stellt die Spielzeit, von 0 bis 23.</li>
+<li><code>accounts (cuentas)</code>: alle Konten des Servers, mit den gebannten und den Admins.</li>
+<li><code>announce (aviso) Text</code>: sagt allen, die online sind, etwas.</li>
+<li><code>tell (decir) name: text</code>: sagt nur einem Spieler etwas.</li>
+<li><code>kick (expulsar) Name</code>: wirft einen Spieler hinaus; er kann wieder hereinkommen. Nach einem Doppelpunkt kannst du ihm den Grund nennen.</li>
+<li><code>ban (vetar) Name</code>: wirft einen Spieler hinaus und lässt ihn nicht wieder herein.</li>
+<li><code>unban (perdonar) Name</code>: hebt den Bann auf.</li>
+<li><code>op (admin) Name</code>: macht einen Spieler zum Verwalter.</li>
+<li><code>deop (quitaradmin) Name</code>: entzieht die Adminrechte.</li>
+<li><code>rename (renombrar) name: neuer name</code>: ändert den Spielernamen eines Kontos, ohne etwas zu verlieren; ist die Person online, tritt sie mit dem neuen Namen wieder bei.</li>
+<li><code>deleteaccount (borrarcuenta) Name</code>: löscht ein Konto mit seiner Figur, seinem Besitz und seinem Platz in der Bande; das lässt sich nicht rückgängig machen.</li>
+<li><code>invite (invitar)</code>: erstellt einen Einladungscode zum einmaligen Gebrauch; mit einer Zahl dahinter mehrere.</li>
+<li><code>invites (invitaciones)</code>: die vorhandenen Einladungen, freie und benutzte.</li>
+<li><code>revoke (anular) code</code>: widerruft eine Einladung, die noch niemand benutzt hat.</li>
+<li><code>motd (mensaje) Text</code>: ändert die Nachricht des Tages; ohne Text wird sie entfernt.</li>
+<li><code>time (hora) Nummer</code>: stellt die Uhrzeit im Spiel, von 0 bis 23.</li>
 <li><code>gangs (bandas)</code>: die Banden mit ihren Leuten und ihrer Kasse.</li>
 <li><code>save (guardar)</code>: speichert jetzt alles.</li>
-<li><code>backup (copia)</code>: macht eine Sicherung.</li>
+<li><code>backup (copia)</code>: macht eine Sicherungskopie.</li>
 <li><code>backups (copias)</code>: die vorhandenen Sicherungen.</li>
-<li><code>reload (recargar)</code>: liest servidor.conf neu und übernimmt, was ohne Neustart geht.</li>
-<li><code>update (actualizar)</code>: warnt alle, dass der Server zum Aktualisieren neu startet, wartet den Countdown ab, speichert alles und hält an; die Spiele warten und kommen von selbst wieder, wenn du ihn neu startest. Dahinter kannst du die Sekunden der Vorwarnung angeben.</li>
-<li><code>restart (reiniciar)</code>: dasselbe, mit Wartung als Grund. Dahinter kannst du die Sekunden der Vorwarnung angeben.</li>
-<li><code>shutdown (apagar)</code>: warnt alle, speichert alles und hält den Server an.</li>
-<li><code>notes (notas)</code>: die hinterlassenen Spielernachrichten; notas borrar und die Nummer, todas oder ein Spielername entfernt sie.</li>
-<li><code>market (mercado)</code>: die Schwarzmarktpreise; mercado boletin liest die Meldung jetzt vor; mercado, die Ware und ein Prozentsatz setzt einen Preis.</li>
+<li><code>reload (recargar)</code>: liest servidor.conf erneut und übernimmt, was sich ohne Neustart ändern lässt.</li>
+<li><code>update (actualizar)</code>: warnt alle, dass der Server zum Aktualisieren neu startet, wartet den Countdown ab, speichert alles und stoppt ihn; die Spiele warten und kommen von selbst wieder herein, wenn du ihn neu startest. Dahinter kann man die Sekunden der Vorwarnung angeben.</li>
+<li><code>restart (reiniciar)</code>: dasselbe, aber mit dem Hinweis, dass es zur Wartung ist. Dahinter kann man die Sekunden der Vorwarnung angeben.</li>
+<li><code>shutdown (apagar)</code>: warnt alle, speichert alles und stoppt den Server.</li>
+<li><code>notes (notas)</code>: die Notizen, die Spieler hinterlassen haben; notas borrar und die Nummer, todas oder der Name eines Spielers entfernt sie.</li>
+<li><code>market (mercado)</code>: die Preise auf dem Schwarzmarkt; mercado boletin liest jetzt die Meldungen vor; mercado, die Ware und ein Prozentsatz legt einen Preis fest.</li>
 <li><code>season (temporada)</code>: das laufende Saisonereignis und die Liste; temporada lanzar und das Ereignis, temporada programar, das Ereignis und die Uhrzeit, temporada parar und temporada quitar, das die geplanten absagt.</li>
-<li><code>content (contenido)</code>: was online gespielt wird: das Profil, jede Fähigkeit und die Abrechnungszahlen; contenido preajuste und der Name ändert es (basico, rol_completo, pve_realista, amigos); contenido oleada und eine Zahl schaltet im Stillen die Fähigkeiten bis zu dieser Welle ein.</li>
-<li><code>settlements (liquidaciones)</code>: die letzten Geldabrechnungen und die markierten Konten; mit einem Namen dahinter seine.</li>
-<li><code>release (liberar) name</code>: gibt zurück, was der Server wegen seltsamer Einnahmen einbehalten hatte, und entfernt die Markierung.</li>
-<li><code>revert (revertir) name euros</code>: zieht diese Euro von dem ab, was er bei sich trägt, höchstens so viel er hat; Häuser, Geschäfte und Fahrzeuge bleiben unberührt.</li>
-<li><code>instances (instancias)</code>: die laufenden privaten Szenen und die wiederherstellbaren.</li>
-<li><code>settings (ajustes)</code>: die Serveroptionen ohne Dateien zu bearbeiten: allein die Abschnitte; ajustes und ein Abschnitt, seine Optionen mit Wert; ajustes und eine Option, ihre Hilfe und ihr Wert; ajustes, Option und Wert ändert sie, übernimmt sie wenn möglich ohne Neustart und speichert sie in servidor.conf. Um einen Text leer zu lassen, zwei Anführungszeichen hintereinander.</li>
-<li><code>leaderboard (clasificacion)</code>: die Rangliste: ob sie an ist, ihre Tabellen, die Saison und wie viele erscheinen; clasificacion ver und eine Tabelle gibt ihre Ersten; clasificacion ocultar, descalificar oder rehabilitar, ein Name und wahlweise eine Tabelle dahinter; clasificacion borrar und eine Tabelle setzt sie auf null (du musst es mit confirmar am Ende wiederholen); clasificacion temporada cerrar schließt die Saison und sichert ihren Stand.</li>
-<li><code>mayor (alcaldia)</code>: das Online-Bürgermeisteramt, falls eingeschaltet: allein sein Stand; alcaldia nombrar und ein Name ernennt ihn zum Bürgermeister; alcaldia cesar; alcaldia elecciones ruft eine Wahl aus; alcaldia vetar und die Nummer eines Projekts stoppt es und gibt das Ausgegebene zurück, oder hebt seine Wirkung auf, falls es schon fertig ist; alcaldia suspender und alcaldia reanudar; alcaldia ajustar und ein Betrag in Euro (mit Minus davor zieht er ab) ändert den Haushalt; alcaldia registro und eine Zahl liest die letzten Buchungen; alcaldia proyectos und alcaldia recargar, die Liste in alcaldia.json; alcaldia reiniciar confirmar setzt es wie neu zurück, ohne eine Figur anzurühren.</li>
+<li><code>content (contenido)</code>: was online gespielt wird: das Profil, jede Fähigkeit und die Zahlen der Abrechnung; contenido preajuste und der Name ändert es (basico, rol_completo, pve_realista, amigos); contenido oleada und eine Zahl schaltet privat die Fähigkeiten bis zu dieser Welle ein.</li>
+<li><code>settlements (liquidaciones)</code>: die letzten Geldabrechnungen und die markierten Konten; mit einem Namen dahinter die zu dieser Person.</li>
+<li><code>release (liberar) Name</code>: gibt zurück, was der Server wegen seltsamer Einnahmen einbehalten hatte, und entfernt die Markierung.</li>
+<li><code>revert (revertir) name euro</code>: nimmt diese Euro von dem weg, was die Person dabeihat, höchstens so viel, wie sie hat; Häuser, Geschäfte und Fahrzeuge werden nie angerührt.</li>
+<li><code>instances (instancias)</code>: die laufenden und die wiederherstellbaren privaten Szenen.</li>
+<li><code>settings (ajustes)</code>: die Serveroptionen ohne Dateien zu bearbeiten: ohne Zusatz die Rubriken; ajustes und eine Rubrik ihre Optionen mit ihrem Wert; ajustes und eine Option ihre Hilfe und ihren Wert; ajustes, die Option und der Wert ändert sie, übernimmt sie, wenn möglich ohne Neustart, und speichert sie in servidor.conf. Um einen Text zu leeren, zwei Anführungszeichen hintereinander.</li>
+<li><code>leaderboard (clasificacion)</code>: die Ranglisten: ob sie eingeschaltet sind, ihre Tabellen, die Saison und wie viele Leute erscheinen; clasificacion ver und eine Tabelle nennt ihre Spitze; clasificacion ocultar, descalificar oder rehabilitar, ein Name und, wenn man will, eine Tabelle dahinter; clasificacion borrar und eine Tabelle setzt sie auf null (man muss es mit confirmar am Ende wiederholen); clasificacion temporada cerrar beendet die Saison und hält ihren Stand fest.</li>
+<li><code>mayor (alcaldia)</code>: das Bürgermeisteramt online, falls es eingeschaltet ist: allein den Stand; alcaldia nombrar und ein Name ernennt die Person ins Bürgermeisteramt; alcaldia cesar; alcaldia elecciones setzt eine Wahl an; alcaldia vetar und die Nummer eines Projekts stoppt es und gibt das Ausgegebene zurück oder nimmt ihm die Wirkung, wenn es schon fertig ist; alcaldia suspender und alcaldia reanudar; alcaldia ajustar und ein Betrag in Euro (mit Minus davor wird abgezogen) ändert das Budget; alcaldia registro und eine Zahl nennt die letzten Buchungen; alcaldia proyectos und alcaldia recargar die Liste aus alcaldia.json; alcaldia reiniciar confirmar versetzt es in den Neuzustand, ohne eine Figur anzurühren.</li>
 </ul>
 <!-- ORDENES:FIN -->
 <p>Spielernamen tippt man wie sie sind, mit Leerzeichen. Zum Beispiel <code>expulsar Ana la Rápida</code> oder <code>decir Ana la Rápida: turn the music down</code>.</p>
@@ -776,89 +776,89 @@ a { color: #9fd0ff; }
 <p>Seit 1.8.7 stammt die folgende Tabelle aus derselben Liste, die das Spiel benutzt. Für jedes System steht da, ob es online gespielt wird, in einer privaten Szene, teilweise, ob es absichtlich nur ohne Server geht oder online keinen Sinn hat; das einfachste Profil, in dem es gespielt wird, wo man hineinkommt und, wenn es nicht vollständig ist, warum. Die Spieler sehen sie im Handy unter Online, Daten und Regeln dieses Servers, Die ganze Liste, System für System, und wenn sie deinen Server aus der Liste prüfen, ohne beizutreten.</p>
 <!-- PARIDAD:INICIO -->
 <ul id="paridad">
-<li><strong>Gesundheit im Alltag, Krankheiten und Medikamente</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Einstieg: im Gesundheitszentrum, in der Apotheke und beim Zahnarzt.</li>
-<li><strong>Das lebendige Handy: Kontakte und Apps</strong>: wird online gespielt. Version: 1.8.6, geändert in 1.8.7. Mindestprofil: volles Rollenspiel. Einstieg: auf dem Handy bei Mitteilungen, Mailbox und den Handyeinstellungen.</li>
-<li><strong>Führerscheine und ihre Prüfungen</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Einstieg: in der Fahrschule und im Schützenklub.</li>
-<li><strong>Die dreizehn spielbaren Berufe</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Einstieg: an jedem Arbeitsplatz; die krummen vom Handy aus.</li>
-<li><strong>Sport, Wettkämpfe im Fitnessstudio und die Jagd im Jagdrevier</strong>: wird online gespielt. Version: 1.8.6, geändert in 1.8.9. Mindestprofil: volles Rollenspiel. Einstieg: im Fitnessstudio, an den Stränden, im Stall und in der Hütte des Jagdreviers.</li>
-<li><strong>Die Lebensziele</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Einstieg: auf dem Handy unter „Deine Lebensziele“.</li>
-<li><strong>Vermietungen</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Einstieg: an den Flughäfen, den Bahnhöfen, auf der Plaza Mayor, an der Playa Dorada und an den Anlegern.</li>
-<li><strong>Die Familie der Hauptfigur</strong>: wird online gespielt. Version: 1.8.6, geändert in 1.8.7. Mindestprofil: volles Rollenspiel. Einstieg: auf dem Handy unter „Deine Familie“ und in den Ortschaften, wo sie wohnt.</li>
-<li><strong>Das Leben geht weiter: Stress, Tagebuch, Vorlieben, Geburtstage und Altern</strong>: wird online gespielt. Version: 1.8.3. Mindestprofil: volles Rollenspiel. Einstieg: im ganzen Spiel; das Tagebuch auf dem Handy.</li>
-<li><strong>Die Geschichte und die Beziehungen der Hauptfigur</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Einstieg: auf dem Handy bei deiner Geschichte und deinen Beziehungen.</li>
-<li><strong>Das Nachtleben der Stadt für Erwachsene</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Einstieg: in deinen Lokalen, nachts, mit den Inhalten für Erwachsene.</li>
-<li><strong>Die Babysitterin und die Kita</strong>: wird online gespielt. Version: 1.8.5. Mindestprofil: volles Rollenspiel. Einstieg: auf dem Handy und bei dir zu Hause.</li>
-<li><strong>Die Kleidung der Kinder</strong>: wird online gespielt. Version: 1.8.5. Mindestprofil: volles Rollenspiel. Einstieg: in den Bekleidungsgeschäften.</li>
-<li><strong>Dein Aussehen: Friseure, Tattoos und der Körper</strong>: wird online gespielt. Version: 1.8.2. Mindestprofil: Basis. Einstieg: beim Friseur, beim Tätowierer und im Fitnessstudio.</li>
-<li><strong>Sich von der Partnerperson abholen lassen, ihr Auto und persönliche Treffen</strong>: wird online gespielt. Version: 1.8.1. Mindestprofil: volles Rollenspiel. Einstieg: auf dem Handy unter „Privatleben“.</li>
-<li><strong>Stimmung, Stress und Ruf</strong>: wird online gespielt. Version: 1.8.3. Mindestprofil: volles Rollenspiel. Einstieg: im ganzen Spiel.</li>
-<li><strong>Kursnoten und die Universität</strong>: wird online gespielt. Version: 1.8.4. Mindestprofil: volles Rollenspiel. Einstieg: an der Universität und in der Abendschule.</li>
-<li><strong>Theater, Konzerte und Beerdigungen</strong>: wird online gespielt. Version: 1.8.3. Mindestprofil: Basis. Einstieg: im Theater, im Konzertsaal und auf dem Friedhof.</li>
-<li><strong>Echte Kunden und das Geschlecht</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Einstieg: in deinen Geschäften mit Theke, und ihr Teil auf dem Handy.</li>
-<li><strong>Die sechzehn neuen Geschäfte</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Einstieg: in jedem Geschäft, das zum Verkauf steht.</li>
-<li><strong>Lebendige Geschäfte: Bewertungen, Kontrollen und Preiskämpfe</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Einstieg: in deinen Geschäften und auf dem Handy.</li>
-<li><strong>Echtes Angeln und die Fischhalle</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Einstieg: an der Mole, auf deinem Boot und in der Fischhalle.</li>
-<li><strong>Das Stadtleben und die Wirtschaft der Viertel</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Einstieg: in der ganzen Stadt; Einkaufen im Netz auf dem Handy.</li>
-<li><strong>Die dreizehn krummen Dinger</strong>: online, in einer privaten Szene. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Einstieg: auf dem Handy und an jedem Ort.</li>
-<li><strong>In Häuser einbrechen</strong>: online, in einer privaten Szene. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Einstieg: auf dem Handy unter „In ein Haus einbrechen“.</li>
-<li><strong>Die Unterwelt und die Wilderei</strong>: online, in einer privaten Szene. Version: 1.8.6, geändert in 1.8.9. Mindestprofil: volles Rollenspiel. Einstieg: auf dem Handy bei Unterwelt; der Schwarzmarkt für Wild in den Pfandhäusern, an den Schmuggelorten, in der Taverne und in der Hütte des Jagdreviers.</li>
-<li><strong>Die acht Geschichten aus der Stadt</strong>: online, in einer privaten Szene. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Einstieg: auf dem Handy unter „Verfügbare Missionen“.</li>
-<li><strong>Die sieben Missionen von „Die Wahlurne“</strong>: online, in einer privaten Szene. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Einstieg: auf dem Handy unter „Verfügbare Missionen“.</li>
-<li><strong>Vorbereitete Coups, Betrügereien und Aufträge</strong>: online, in einer privaten Szene. Version: 1.8.3. Mindestprofil: volles Rollenspiel. Einstieg: an den Plätzen auf der Straße und auf dem Handy.</li>
-<li><strong>Das Juweliergeschäft und wie man es ausraubt</strong>: online, in einer privaten Szene. Version: 1.8.4. Mindestprofil: volles Rollenspiel. Einstieg: im Juweliergeschäft.</li>
-<li><strong>Fahrzeugdiebstahl und Versicherungen</strong>: wird online gespielt. Version: 1.8.4, geändert in 1.8.7. Mindestprofil: volles Rollenspiel. Einstieg: auf der Straße neben einem geparkten Auto; die Alarmanlage in der Werkstatt.</li>
-<li><strong>Die Feste und der Kalender</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Einstieg: nach dem Kalender des Servers, der für alle gilt.</li>
-<li><strong>Die Regeln der Welt und ihre Ereignisse</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Einstieg: im ganzen Spiel.</li>
-<li><strong>Die Zeitung, die Radio-Talkshow und die Nachrichtensendung</strong>: wird online gespielt. Version: 1.8.3. Mindestprofil: volles Rollenspiel. Einstieg: am Kiosk und auf dem Handy.</li>
-<li><strong>Die Gruppen der Stadt, die Geheimnisse der Mächtigen und das Wählen</strong>: wird online gespielt. Version: 1.8.3. Mindestprofil: volles Rollenspiel. Einstieg: im Rathaus und in den Wahllokalen.</li>
-<li><strong>Gerüchte, Verschwörungen, der Hehler und die Überwachung</strong>: wird online gespielt. Version: 1.8.3. Mindestprofil: volles Rollenspiel. Einstieg: auf der Straße und auf der Wache.</li>
-<li><strong>Einen Tatort untersuchen</strong>: wird online gespielt. Version: 1.8.3. Mindestprofil: volles Rollenspiel. Einstieg: in deiner Arbeit als Detektiv.</li>
-<li><strong>Turniere und das Gedächtnis deiner Rivalen</strong>: wird online gespielt. Version: 1.8.3. Mindestprofil: volles Rollenspiel. Einstieg: in den Bars und im Gesellschaftsklub.</li>
-<li><strong>Das Bürgermeisteramt und die Bürgermeisterwahl</strong>: nur ohne Server. Version: 1.8.4. Mindestprofil: keines. Einstieg: im Rathaus. Warum: Auf diesem Server wird das Bürgermeisteramt nur ohne Server gespielt: Die Stadt aller führt die Serververwaltung, und sie hat das Bürgermeisteramt online nicht eingeschaltet. Kandidieren, Regieren und Bauprojekte spielst du in deinem eigenen Spiel, ohne Server.</li>
-<li><strong>Deine Bande: Hauptquartier, Leute, Aufgaben, Romanze und Fahrdienst</strong>: wird online gespielt. Version: 1.8.6, geändert in 1.8.7. Mindestprofil: volles Rollenspiel. Einstieg: auf dem Handy unter „Deine Bande“ und „Was deine Leute von dir wollen“.</li>
-<li><strong>Die Geschäfte, die deine Bande führt</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Einstieg: auf dem Handy unter „Griffe in die Kasse deiner Geschäfte“ und in jedem Geschäft.</li>
-<li><strong>Die Einheit der Polizei gegen die Banden</strong>: wird online gespielt. Version: 1.8.4. Mindestprofil: volles Rollenspiel. Einstieg: auf dem Handy unter „Gebiete“.</li>
-<li><strong>Verletzungen, Munition, Sperrfeuer, Querschläger und Wind</strong>: wird online gespielt. Version: 1.8.6, geändert in 1.8.7. Mindestprofil: Realismus ohne Spielerkampf. Einstieg: in jedem Kampf.</li>
-<li><strong>Fahrzeuge in der Tiefe: Gänge, Ladung, Fahrbahn, Pannen und Sprit</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Einstieg: am Steuer und auf dem Handy unter „Dein Fahrzeug jetzt“.</li>
-<li><strong>Fahrzeuge demolieren und wie die Leute reagieren</strong>: wird online gespielt. Version: 1.8.4, geändert in 1.8.7. Mindestprofil: Realismus ohne Spielerkampf. Einstieg: auf der Straße, an geparkten und vorbeifahrenden Autos.</li>
-<li><strong>Bandenkriege auf der Straße, Krankenwagen, Streifen und das Ergeben</strong>: wird online gespielt. Version: 1.7.1, geändert in 1.8.7. Mindestprofil: Realismus ohne Spielerkampf. Einstieg: auf der Straße, gegen die Banden.</li>
-<li><strong>Reisen in andere Zeiten und New Calder, 1929</strong>: online, in einer privaten Szene. Version: 1.8.3. Mindestprofil: volles Rollenspiel. Einstieg: in der Truhe auf dem Dachboden und am Bahnhof von 1929.</li>
-<li><strong>Extreme Spiele, endgültiger Tod und die Länge des Tages</strong>: nur ohne Server. Version: 1.8.3. Mindestprofil: keines. Einstieg: beim Start eines Spiels. Warum: Auf einem Server bewahrt der Server die Figur auf, und die Uhr ist für alle gleich.</li>
-<li><strong>Die Spielautomaten, die Pferde und die Börse</strong>: wird online gespielt. Version: 1.8.6, geändert in 1.8.7. Mindestprofil: volles Rollenspiel. Einstieg: in den Bars, im Casino, auf der Rennbahn und an der Börse.</li>
-<li><strong>Deine Geschäftsführer vom Handy aus anrufen</strong>: wird online gespielt. Version: 1.8.7. Mindestprofil: volles Rollenspiel. Einstieg: auf dem Handy unter „Deine Geschäftsführer anrufen“.</li>
-<li><strong>Was man auf der Straße und bei der Polizei über dich weiß</strong>: wird online gespielt. Version: 1.8.3. Mindestprofil: volles Rollenspiel. Einstieg: an den Plätzen auf der Straße.</li>
-<li><strong>Die Akte jedes Fahrzeugs</strong>: online, teilweise. Version: 1.8.7. Mindestprofil: Basis. Einstieg: auf dem Handy unter „Meine Fahrzeuge“ und in der Garage. Warum: Gewonnene Rennen werden auch auf einem Server vermerkt und beim Fahrzeug gespeichert, aber was die Polizei über die Straßenrennen eines gestohlenen Wagens weiß, zählt nur ohne Server: Auf einem Server liegt die Fahndungsstufe bei der gemeinsamen Polizei.</li>
-<li><strong>Die Ranglisten und die Ruhmeshalle</strong>: wird online gespielt. Version: 1.8.7. Mindestprofil: Basis. Einstieg: im Hauptmenü unter „Ranglisten“.</li>
-<li><strong>Der Tower, mit H im Hubschrauber oder Kleinflugzeug</strong>: wird online gespielt. Version: 1.8.7. Mindestprofil: Basis. Einstieg: am Steuer eines Hubschraubers oder Kleinflugzeugs, H.</li>
-<li><strong>Der GPS-Autopilot auf Booten und in Fluggeräten</strong>: wird online gespielt. Version: 1.8.6, geändert in 1.8.7. Mindestprofil: Basis. Einstieg: am Ruder oder am Steuerknüppel, Y.</li>
-<li><strong>Die Servereinstellungen aus dem Spiel heraus, für die Verwaltung</strong>: wird online gespielt. Version: 1.8.7. Mindestprofil: Basis. Einstieg: auf dem Handy unter „Online“, „Servereinstellungen“.</li>
-<li><strong>Die Gemeinschaft eines Servers: Allianzen, Presse, Hilfsfonds, Mentoren, Verträge und Versteigerungen</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: Basis. Einstieg: auf dem Handy unter „Online“, „Die Straße“.</li>
-<li><strong>Das Mastbecken: Setzlinge, Futter, Krankheiten und Ernte</strong>: wird online gespielt. Version: 1.8.9. Mindestprofil: volles Rollenspiel. Einstieg: in der Fischhalle und im Fischladen.</li>
-<li><strong>Die Räucherei und die Fischkonserven</strong>: wird online gespielt. Version: 1.8.9. Mindestprofil: volles Rollenspiel. Einstieg: im Fischladen, in der Fischhalle und an jedem Ort von dir mit Küche.</li>
-<li><strong>Der Wald und das Holz: das Waldgrundstück, das Fällen und das Sägewerk</strong>: wird online gespielt. Version: 1.8.9. Mindestprofil: volles Rollenspiel. Einstieg: in der Landgenossenschaft.</li>
-<li><strong>Die Krypten des Friedhofs und was man aus ihnen holt</strong>: wird online gespielt. Version: 1.8.9. Mindestprofil: volles Rollenspiel. Einstieg: auf dem Friedhof; was man findet, im Museum oder im Pfandhaus.</li>
-<li><strong>Die illegalen Kämpfe und sie anzeigen</strong>: wird online gespielt. Version: 1.8.9. Mindestprofil: volles Rollenspiel. Einstieg: nachts in den Tavernen und auf den Schrottplätzen; die Anzeige auf einer Wache.</li>
-<li><strong>Die Viehzucht des Hofs und das Landleben</strong>: wird online gespielt. Version: 1.8.9. Mindestprofil: volles Rollenspiel. Einstieg: in der Genossenschaft von Villaseca, Dein Hof; das Landhaus im Menü eines Hauses von dir in einem Dorf.</li>
-<li><strong>Das Schlimme auf dem Land: Viehdiebe, Wildschweine und die Straftaten auf dem Land</strong>: online, in einer privaten Szene. Version: 1.8.9. Mindestprofil: volles Rollenspiel. Einstieg: in der Genossenschaft von Villaseca, Dein Hof; die Anzeige in der Kaserne der Guardia.</li>
-<li><strong>Der Baumodus</strong>: nur ohne Server. Version: 1.8.4. Mindestprofil: keines. Einstieg: im Baumodus. Warum: Bauen ändert die Karte aller; auf einem Server geht das nicht.</li>
-<li><strong>Das Wetter und die Länge des Tages</strong>: nur ohne Server. Version: 1.8.3. Mindestprofil: keines. Einstieg: in den Optionen bei Wetter und Tageslänge. Warum: Wetter und Uhrzeit bestimmt die gemeinsame Uhr des Servers.</li>
-<li><strong>Die Welt, die sich nach und nach öffnet</strong>: nur ohne Server. Version: 1.8.5. Mindestprofil: keines. Einstieg: beim Start eines Spiels. Warum: Auf einem Server steht allen die ganze Welt offen.</li>
-<li><strong>Das Gefängnis und der Polizeiberuf</strong>: nur ohne Server. Version: 1.8.1. Mindestprofil: keines. Einstieg: wenn du ins Gefängnis kommst. Warum: Sie vertragen sich nicht mit der normalen Polizei, die der Server führt.</li>
-<li><strong>Die Viertel deiner Bande aus Spielfiguren</strong>: nur ohne Server. Version: 1.7.1. Mindestprofil: keines. Einstieg: auf dem Handy unter „Gebiete“. Warum: Die Viertel gehören den Banden der Spieler, und der Server führt sie.</li>
-<li><strong>Die Krankenwagen</strong>: nur ohne Server. Version: 1.7.1. Mindestprofil: keines. Einstieg: wenn du verwundet zu Boden gehst. Warum: Wer auf einem Server fällt, um den kümmert sich der Server.</li>
-<li><strong>Kredite, Steuern und Hypotheken</strong>: nur ohne Server. Version: 1.8.1. Mindestprofil: keines. Einstieg: in der Bank. Warum: Das Geld der Bank führt der Server, und er verleiht nichts.</li>
-<li><strong>Die Gegenwart anhalten, während du in eine andere Zeit reist</strong>: nur ohne Server. Version: 1.8.5. Mindestprofil: keines. Einstieg: wenn du in eine andere Zeit reist. Warum: Die Uhr des Servers bleibt für niemanden stehen.</li>
-<li><strong>Auf der Landstraße zwischen Ortschaften fahren</strong>: nur ohne Server. Version: 1.8.6. Mindestprofil: keines. Einstieg: an einer Ortsausfahrt, am Steuer. Warum: Auf einem Server ist die Fahrt zwischen Ortschaften für alle gleich, und niemand sonst würde deine eigene Landstraße sehen: Du nimmst die Straße wie immer, ohne sie Kilometer für Kilometer zu fahren.</li>
-<li><strong>Auf der Landstraße aussteigen und dich umsehen</strong>: online ohne Sinn. Version: 1.8.7. Mindestprofil: keines. Einstieg: auf der Landstraße, F. Warum: Es gehört zum Fahren auf der Landstraße, das online nicht gespielt wird.</li>
-<li><strong>Die Fenster auf der Landstraße</strong>: online ohne Sinn. Version: 1.8.7. Mindestprofil: keines. Einstieg: auf der Landstraße, Umschalt P. Warum: Sie gehören zum Fahren auf der Landstraße, das online nicht gespielt wird. In der Stadt fährt Umschalt P die Fenster sehr wohl hoch und runter.</li>
-<li><strong>Sattelzüge und Frachtaufträge</strong>: nur ohne Server. Version: 1.8.6. Mindestprofil: keines. Einstieg: in den Güterzentralen. Warum: Die Aufträge führen über die Landstraße zwischen Ortschaften, die auf einem Server nicht gefahren wird.</li>
-<li><strong>Der Rampenpark La Colina</strong>: nur ohne Server. Version: 1.8.6. Mindestprofil: keines. Einstieg: oben auf La Colina. Warum: Er ist ein Gelände nur für dich, ohne Verkehr und Polizei, mit bezahlten Sprüngen; auf einem Server gehören Straße und Polizei allen.</li>
-<li><strong>Die Träume beim Schlafen</strong>: nur ohne Server. Version: 1.8.6. Mindestprofil: keines. Einstieg: wenn du ein paar Stunden schläfst. Warum: Auf einem Server bleibt die Welt nicht stehen, während du schläfst: Die spielbaren Träume sind für das Spielen ohne Server.</li>
-<li><strong>Echtes Wetter und die Uhrzeit des Computers</strong>: nur ohne Server. Version: 1.8.6. Mindestprofil: keines. Einstieg: in den Optionen bei der Tageslänge. Warum: Die Zeit bestimmt die gemeinsame Uhr des Servers.</li>
-<li><strong>Die mit deiner Bande vorbereiteten Coups</strong>: nur ohne Server. Version: 1.7.1. Mindestprofil: keines. Einstieg: auf dem Handy unter „Coups“. Warum: Auf einem Server sind deine Leute die anderen Spieler, und um Beute und Polizei kümmert sich der Server. Dort spielt man, wenn die Verwaltung sie einschaltet, die großen Coups mit der Gruppe oder der Spielerbande, von der Tür eines Geschäfts mit Kasse oder der Bank aus; und den gewöhnlichen Überfall auch.</li>
-<li><strong>Marli, die Heilerin von Fuentefría, und ihre Schutzmittel</strong>: nur ohne Server. Version: 1.8.7. Mindestprofil: keines. Einstieg: in Marlis Hütte, hoch am Berg über Fuentefría. Warum: Ihre Schutzmittel ändern, wie andere dich sehen, wie oft sie dich treffen und wie viel Glück du hast, und auf einem Server müsste der Server das für alle gleich entscheiden. Ihre Hütte, ihre Beratungen und ihre Schutzmittel spielst du in deinem eigenen Spiel, ohne Server.</li>
-<li><strong>Die Geschichte „Das Geheimnis der verschwundenen Kinder“</strong>: nur ohne Server. Version: 1.8.7. Mindestprofil: keines. Einstieg: in Marlis Hütte, mit der Option Geschichten mit heiklen Themen. Warum: Es ist eine Geschichte für eine einzelne Hauptfigur, mit Entscheidungen, die Marli und Fuentefría verändern, und auf einem Server gehört die Welt allen. Du spielst sie in deinem eigenen Spiel, ohne Server.</li>
-<li><strong>Schmutzige Geschäfte: der Maulwurf auf der Wache, der Anwalt der Bande, der Besitzer des Casinos und die Schläge gegen die Polizei</strong>: nur ohne Server. Version: 1.8.7. Mindestprofil: keines. Einstieg: auf dem Handy unter „Schmutzige Geschäfte“; und im Casino das Treffen mit dem, der es führt. Warum: Sie ändern, wann die Polizei ausrückt, die Razzien, die Beweise und die Prozesse, und auf einem Server gehören Polizei und Justiz allen. Du spielst sie in deinem eigenen Spiel, ohne Server.</li>
+<li><strong>Gesundheit im Alltag, Krankheiten und Medikamente</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Im Gesundheitszentrum, in der Apotheke und beim Zahnarzt.</li>
+<li><strong>Das lebendige Handy: Kontakte und Apps</strong>: wird online gespielt. Version: 1.8.6, geändert in der 1.8.7. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Auf dem Handy: Benachrichtigungen, Mailbox und die Handy-Einstellungen.</li>
+<li><strong>Führerscheine und ihre Prüfungen</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Wo man hineingeht: In der Fahrschule und im Schützenklub.</li>
+<li><strong>Die dreizehn spielbaren Berufe</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Wo man hineingeht: An jeder Arbeitsstelle; die krummen Sachen über das Handy.</li>
+<li><strong>Der Sport, die Wettkämpfe des Fitnessstudios und die Jagd im Jagdrevier</strong>: wird online gespielt. Version: 1.8.6, geändert in der 1.8.9. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Im Fitnessstudio, an den Stränden, im Stall und in der Hütte des Jagdreviers.</li>
+<li><strong>Die Lebensziele</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Auf dem Handy unter „Deine Lebensziele“.</li>
+<li><strong>Die Vermietungen</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Wo man hineingeht: An den Flughäfen, den Bahnhöfen, auf der Plaza Mayor, an der Playa Dorada und an den Stegen.</li>
+<li><strong>Die Familie der Hauptfigur</strong>: wird online gespielt. Version: 1.8.6, geändert in der 1.8.7. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Auf dem Handy unter „Deine Familie“ und in den Orten, wo sie lebt.</li>
+<li><strong>Das Leben geht weiter: Stress, Tagebuch, Vorlieben, Geburtstage und Älterwerden</strong>: wird online gespielt. Version: 1.8.3. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Im ganzen Spiel; das Tagebuch auf dem Handy.</li>
+<li><strong>Geschichte und Beziehungen der Hauptfigur</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Auf dem Handy: deine Geschichte und deine Beziehungen.</li>
+<li><strong>Das Nachtleben der Stadt für Erwachsene</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Wo man hineingeht: In deinen Lokalen, nachts, mit den Inhalten für Erwachsene.</li>
+<li><strong>Die Babysitterin und die Kita</strong>: wird online gespielt. Version: 1.8.5. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Auf dem Handy und bei dir zu Hause.</li>
+<li><strong>Die Kinderkleidung</strong>: wird online gespielt. Version: 1.8.5. Mindestprofil: volles Rollenspiel. Wo man hineingeht: In den Bekleidungsgeschäften.</li>
+<li><strong>Dein Aussehen: Friseur, Tattoos und der Körper</strong>: wird online gespielt. Version: 1.8.2. Mindestprofil: Basis. Wo man hineingeht: Beim Friseur, beim Tätowierer und im Fitnessstudio.</li>
+<li><strong>Dich von deinem Partner abholen lassen, das Auto deines Partners und persönliche Treffen</strong>: wird online gespielt. Version: 1.8.1. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Auf dem Handy unter „Privatleben“.</li>
+<li><strong>Stimmung, Stress und Ruf</strong>: wird online gespielt. Version: 1.8.3. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Im ganzen Spiel.</li>
+<li><strong>Kursnoten und die Universität</strong>: wird online gespielt. Version: 1.8.4. Mindestprofil: volles Rollenspiel. Wo man hineingeht: An der Universität und in der Abendschule.</li>
+<li><strong>Theater, Konzerte und Beerdigungen</strong>: wird online gespielt. Version: 1.8.3. Mindestprofil: Basis. Wo man hineingeht: Im Theater, im Konzertsaal und auf dem Friedhof.</li>
+<li><strong>Echte Kunden und das Geschlecht</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Wo man hineingeht: In deinen Geschäften mit Theke, und ihr Teil auf dem Handy.</li>
+<li><strong>Die sechzehn neuen Geschäfte</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Wo man hineingeht: In jedem Geschäft, das zum Verkauf steht.</li>
+<li><strong>Lebendige Geschäfte: Bewertungen, Inspektionen und Preiskämpfe</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Wo man hineingeht: In deinen Geschäften und auf dem Handy.</li>
+<li><strong>Echtes Angeln und die Fischhalle</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Am Kai, auf deinem Boot und in der Fischhalle.</li>
+<li><strong>Das Stadtleben und die Wirtschaft der Viertel</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Wo man hineingeht: In der ganzen Stadt; der Online-Einkauf auf dem Handy.</li>
+<li><strong>Die dreizehn krummen Dinger</strong>: online, in einer privaten Szene. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Auf dem Handy und an jedem Ort.</li>
+<li><strong>In Häuser einbrechen</strong>: online, in einer privaten Szene. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Auf dem Handy unter „In ein Haus einbrechen“.</li>
+<li><strong>Die Unterwelt und die Wilderei</strong>: online, in einer privaten Szene. Version: 1.8.6, geändert in der 1.8.9. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Auf dem Handy, Unterwelt; der Schwarzmarkt für Wild, in den Pfandhäusern, beim Schmuggel, in der Taverne und in der Hütte des Jagdreviers.</li>
+<li><strong>Die acht Geschichten aus der Stadt</strong>: online, in einer privaten Szene. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Auf dem Handy unter „Verfügbare Missionen“.</li>
+<li><strong>Die sieben Missionen von „Die Wahlurne“</strong>: online, in einer privaten Szene. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Auf dem Handy unter „Verfügbare Missionen“.</li>
+<li><strong>Vorbereitete Coups, Betrügereien und Aufträge</strong>: online, in einer privaten Szene. Version: 1.8.3. Mindestprofil: volles Rollenspiel. Wo man hineingeht: An den Plätzen auf der Straße und auf dem Handy.</li>
+<li><strong>Das Juweliergeschäft und wie man es ausraubt</strong>: online, in einer privaten Szene. Version: 1.8.4. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Im Juweliergeschäft.</li>
+<li><strong>Fahrzeugdiebstahl und Versicherungen</strong>: wird online gespielt. Version: 1.8.4, geändert in der 1.8.7. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Auf der Straße neben einem geparkten Auto; die Alarmanlage in der Werkstatt.</li>
+<li><strong>Die Feste und der Kalender</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Nach dem Kalender des Servers, der für alle gilt.</li>
+<li><strong>Die Regeln der Welt und ihre Ereignisse</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Im ganzen Spiel.</li>
+<li><strong>Die Zeitung, die Talkrunde im Radio und die Nachrichtensendung</strong>: wird online gespielt. Version: 1.8.3. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Am Kiosk und auf dem Handy.</li>
+<li><strong>Die Gruppen der Stadt, die Geheimnisse der Mächtigen und das Wählen</strong>: wird online gespielt. Version: 1.8.3. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Im Rathaus und in den Wahllokalen.</li>
+<li><strong>Gerüchte, Verschwörungen, der Hehler und die Überwachung</strong>: wird online gespielt. Version: 1.8.3. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Auf der Straße und auf der Wache.</li>
+<li><strong>Einen Tatort untersuchen</strong>: wird online gespielt. Version: 1.8.3. Mindestprofil: volles Rollenspiel. Wo man hineingeht: In deiner Arbeit als Detektiv.</li>
+<li><strong>Turniere und das Gedächtnis deiner Rivalen</strong>: wird online gespielt. Version: 1.8.3. Mindestprofil: volles Rollenspiel. Wo man hineingeht: In den Bars und im Gesellschaftsklub.</li>
+<li><strong>Das Bürgermeisteramt und die Bürgermeisterwahl</strong>: nur offline. Version: 1.8.4. Mindestprofil: keiner. Wo man hineingeht: Im Rathaus. Warum: Auf diesem Server gibt es das Bürgermeisteramt nur offline: Die Stadt aller wird von den Serverbetreibern geführt, und sie haben das Online-Bürgermeisteramt nicht eingeschaltet. Kandidieren, regieren und Bauprojekte spielst du in deinem eigenen Spiel, ohne Verbindung.</li>
+<li><strong>Deine Bande: Hauptquartier, Mannschaft, Aufgaben, Romanze und Fahrdienst</strong>: wird online gespielt. Version: 1.8.6, geändert in der 1.8.7. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Auf dem Handy unter „Deine Bande“ und „Was deine Leute von dir wollen“.</li>
+<li><strong>Die Geschäfte, die deine Bande führt</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Auf dem Handy unter „Abschöpfen in deinen Geschäften“ und in jedem Geschäft.</li>
+<li><strong>Die Einheit der Polizei gegen die Banden</strong>: wird online gespielt. Version: 1.8.4. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Auf dem Handy unter „Gebiete“.</li>
+<li><strong>Verletzungen, Munition, Sperrfeuer, Querschläger und Wind</strong>: wird online gespielt. Version: 1.8.6, geändert in der 1.8.7. Mindestprofil: Realismus ohne Kämpfe zwischen Spielern. Wo man hineingeht: In jedem Kampf.</li>
+<li><strong>Fahrzeuge im Detail: Gänge, Ladung, Fahrbahn, Pannen und Benzin</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Am Lenkrad, und auf dem Handy: „Dein Fahrzeug jetzt“.</li>
+<li><strong>Fahrzeuge demolieren und wie die Leute reagieren</strong>: wird online gespielt. Version: 1.8.4, geändert in der 1.8.7. Mindestprofil: Realismus ohne Kämpfe zwischen Spielern. Wo man hineingeht: Auf der Straße, gegen geparkte und vorbeifahrende Autos.</li>
+<li><strong>Bandenkriege auf der Straße, Krankenwagen, Streifen und sich ergeben</strong>: wird online gespielt. Version: 1.7.1, geändert in der 1.8.7. Mindestprofil: Realismus ohne Kämpfe zwischen Spielern. Wo man hineingeht: Auf der Straße, gegen die Banden.</li>
+<li><strong>Reisen in andere Zeiten und New Calder, 1929</strong>: online, in einer privaten Szene. Version: 1.8.3. Mindestprofil: volles Rollenspiel. Wo man hineingeht: In der Truhe auf dem Dachboden und am Bahnhof von 1929.</li>
+<li><strong>Extreme Spiele, endgültiger Tod und die Länge des Tages</strong>: nur offline. Version: 1.8.3. Mindestprofil: keiner. Wo man hineingeht: Beim Start eines Spiels. Warum: Auf einem Server führt der Server die Figur, und die Uhr ist für alle gleich.</li>
+<li><strong>Die Spielautomaten, die Pferde und die Börse</strong>: wird online gespielt. Version: 1.8.6, geändert in der 1.8.7. Mindestprofil: volles Rollenspiel. Wo man hineingeht: In den Bars, im Casino, auf der Rennbahn und an der Börse.</li>
+<li><strong>Deine Geschäftsführer vom Handy aus anrufen</strong>: wird online gespielt. Version: 1.8.7. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Auf dem Handy unter „Deine Geschäftsführer anrufen“.</li>
+<li><strong>Was man auf der Straße und bei der Polizei über dich weiß</strong>: wird online gespielt. Version: 1.8.3. Mindestprofil: volles Rollenspiel. Wo man hineingeht: An den Plätzen auf der Straße.</li>
+<li><strong>Die Erfolgsbilanz jedes Fahrzeugs</strong>: online, teilweise. Version: 1.8.7. Mindestprofil: Basis. Wo man hineingeht: Auf dem Handy unter „Meine Fahrzeuge“ und in der Garage. Warum: Gewonnene Rennen werden auch auf einem Server vermerkt und mit dem Fahrzeug gespeichert, aber was die Polizei über die Rennen eines gestohlenen Autos weiß, zählt nur offline: Auf einem Server regelt die gemeinsame Polizei die Fahndungsstufe.</li>
+<li><strong>Die Ranglisten und die Ruhmeshalle</strong>: wird online gespielt. Version: 1.8.7. Mindestprofil: Basis. Wo man hineingeht: Im Hauptmenü unter „Ranglisten“.</li>
+<li><strong>Der Tower, mit H in einem Hubschrauber oder Sportflugzeug</strong>: wird online gespielt. Version: 1.8.7. Mindestprofil: Basis. Wo man hineingeht: Am Steuer eines Hubschraubers oder Sportflugzeugs: H.</li>
+<li><strong>Der GPS-Autopilot auf Booten und in Fluggeräten</strong>: wird online gespielt. Version: 1.8.6, geändert in der 1.8.7. Mindestprofil: Basis. Wo man hineingeht: Am Ruder oder an den Steuerknüppeln: Y.</li>
+<li><strong>Die Servereinstellungen aus dem Spiel heraus, für die Betreiber</strong>: wird online gespielt. Version: 1.8.7. Mindestprofil: Basis. Wo man hineingeht: Auf dem Handy unter „Online“, „Servereinstellungen“.</li>
+<li><strong>Die Gemeinschaft eines Servers: Allianzen, Presse, Hilfsfonds, Mentoren, Verträge und Versteigerungen</strong>: wird online gespielt. Version: 1.8.6. Mindestprofil: Basis. Wo man hineingeht: Auf dem Handy unter „Online“, „Die Straße“.</li>
+<li><strong>Das Mastbecken: Setzlinge, Futter, Krankheiten und Ernte</strong>: wird online gespielt. Version: 1.8.9. Mindestprofil: volles Rollenspiel. Wo man hineingeht: In der Fischhalle und im Fischladen.</li>
+<li><strong>Die Räucherei und die Fischkonserven</strong>: wird online gespielt. Version: 1.8.9. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Im Fischladen, in der Fischhalle und in einem Lokal von dir mit Küche.</li>
+<li><strong>Der Wald und das Holz: das Waldgrundstück, das Fällen und das Sägewerk</strong>: wird online gespielt. Version: 1.8.9. Mindestprofil: volles Rollenspiel. Wo man hineingeht: In der Landgenossenschaft.</li>
+<li><strong>Die Krypten des Friedhofs und was man aus ihnen holt</strong>: wird online gespielt. Version: 1.8.9. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Auf dem Friedhof; das Gefundene in einem Museum oder in einem Pfandhaus.</li>
+<li><strong>Die illegalen Kämpfe und sie anzeigen</strong>: wird online gespielt. Version: 1.8.9. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Nachts, in den Tavernen und auf den Schrottplätzen; die Anzeige auf einer Wache.</li>
+<li><strong>Die Viehzucht des Hofs und das Landleben</strong>: wird online gespielt. Version: 1.8.9. Mindestprofil: volles Rollenspiel. Wo man hineingeht: In der Genossenschaft von Villaseca, Dein Hof; das Landhaus im Menü eines Hauses von dir in einem Dorf.</li>
+<li><strong>Das Schlimme auf dem Land: Viehdiebe, Wildschweine und die Straftaten auf dem Land</strong>: online, in einer privaten Szene. Version: 1.8.9. Mindestprofil: volles Rollenspiel. Wo man hineingeht: In der Genossenschaft von Villaseca, Dein Hof; die Anzeige in der Kaserne.</li>
+<li><strong>Der Baumodus</strong>: nur offline. Version: 1.8.4. Mindestprofil: keiner. Wo man hineingeht: Im Baumodus. Warum: Bauen verändert die Karte für alle; auf einem Server geht das nicht.</li>
+<li><strong>Das Wetter und die Länge des Tages</strong>: nur offline. Version: 1.8.3. Mindestprofil: keiner. Wo man hineingeht: Unter „Optionen“: das Wetter und die Länge des Tages. Warum: Wetter und Uhrzeit bestimmt die gemeinsame Uhr des Servers.</li>
+<li><strong>Die Welt, die sich nach und nach öffnet</strong>: nur offline. Version: 1.8.5. Mindestprofil: keiner. Wo man hineingeht: Beim Start eines Spiels. Warum: auf einem Server ist die ganze Welt für alle offen.</li>
+<li><strong>Das Gefängnis und der Polizeiberuf</strong>: nur offline. Version: 1.8.1. Mindestprofil: keiner. Wo man hineingeht: Wenn du ins Gefängnis kommst. Warum: sie vertragen sich nicht mit der normalen Polizei, die der Server führt.</li>
+<li><strong>Die Viertel deiner Bande aus Spielfiguren</strong>: nur offline. Version: 1.7.1. Mindestprofil: keiner. Wo man hineingeht: Auf dem Handy unter „Gebiete“. Warum: die Viertel gehören den Banden der Spieler, und der Server führt sie.</li>
+<li><strong>Die Krankenwagen</strong>: nur offline. Version: 1.7.1. Mindestprofil: keiner. Wo man hineingeht: Wenn du verwundet zu Boden gehst. Warum: wer auf einem Server fällt, um den kümmert sich der Server.</li>
+<li><strong>Kredite, Steuern und Hypotheken</strong>: nur offline. Version: 1.8.1. Mindestprofil: keiner. Wo man hineingeht: In der Bank. Warum: das Geld der Bank führt der Server, und er verleiht nichts.</li>
+<li><strong>Die Gegenwart anhalten, während du in eine andere Zeit reist</strong>: nur offline. Version: 1.8.5. Mindestprofil: keiner. Wo man hineingeht: Wenn du in eine andere Zeit reist. Warum: die Uhr des Servers hält für niemanden an.</li>
+<li><strong>Die Landstraße zwischen den Orten selbst fahren</strong>: nur offline. Version: 1.8.6. Mindestprofil: keiner. Wo man hineingeht: An einer Ortsausfahrt, am Steuer. Warum: auf einem Server ist die Fahrt zwischen den Orten für alle gleich, und niemand sonst würde deine eigene Straße sehen: Du nimmst die Straße wie immer, ohne sie Kilometer für Kilometer zu fahren.</li>
+<li><strong>Auf der Landstraße aussteigen und dich umsehen</strong>: gilt online nicht. Version: 1.8.7. Mindestprofil: keiner. Wo man hineingeht: Auf der Landstraße: F. Warum: das gehört zum Fahren auf der Landstraße, das online nicht gespielt wird.</li>
+<li><strong>Die Fenster auf der Landstraße</strong>: gilt online nicht. Version: 1.8.7. Mindestprofil: keiner. Wo man hineingeht: Auf der Landstraße: Umschalt P. Warum: sie gehören zum Fahren auf der Landstraße, das online nicht gespielt wird. In der Stadt kurbelst du mit Umschalt P die Fenster trotzdem hoch und runter.</li>
+<li><strong>Sattelzüge und Frachtaufträge</strong>: nur offline. Version: 1.8.6. Mindestprofil: keiner. Wo man hineingeht: In den Güterzentralen. Warum: die Aufträge werden über die Landstraße zwischen den Orten gefahren, die man auf einem Server nicht fährt.</li>
+<li><strong>Der Rampenpark La Colina</strong>: nur offline. Version: 1.8.6. Mindestprofil: keiner. Wo man hineingeht: Oben auf La Colina. Warum: das ist ein Gelände nur für dich, ohne Verkehr und Polizei, mit bezahlten Sprüngen; auf einem Server gehören Straße und Polizei allen.</li>
+<li><strong>Die Träume beim Schlafen</strong>: nur offline. Version: 1.8.6. Mindestprofil: keiner. Wo man hineingeht: Wenn du ein paar Stunden schläfst. Warum: auf einem Server steht die Welt nicht still, während du schläfst: Die spielbaren Träume gibt es nur im Spiel ohne Verbindung.</li>
+<li><strong>Das echte Wetter und die Uhrzeit des Computers</strong>: nur offline. Version: 1.8.6. Mindestprofil: keiner. Wo man hineingeht: Unter „Optionen“: die Länge des Tages. Warum: die Uhrzeit bestimmt die gemeinsame Uhr des Servers.</li>
+<li><strong>Die mit deiner Bande vorbereiteten Coups</strong>: nur offline. Version: 1.7.1. Mindestprofil: keiner. Wo man hineingeht: Auf dem Handy unter „Coups“. Warum: auf einem Server sind deine Leute die anderen Spieler, und um Beute und Polizei kümmert sich der Server. Schalten die Betreiber sie ein, werden dort die großen Coups mit deiner Gruppe oder deiner Spielerbande gespielt, von der Tür eines Geschäfts mit Kasse oder der Bank aus; und auch der gewöhnliche Überfall.</li>
+<li><strong>Marli, die Heilerin von Fuentefría, und ihre Schutzzauber</strong>: nur offline. Version: 1.8.7. Mindestprofil: keiner. Wo man hineingeht: In Marlis Hütte, hoch oben auf dem Berg über Fuentefría. Warum: ihre Schutzzauber verändern, wie andere dich sehen, wie oft du getroffen wirst und dein Glück, und auf einem Server müsste der Server das für alle gleich entscheiden. Ihre Hütte, ihre Sprechstunden und ihre Schutzzauber spielst du in deinem eigenen Spiel, ohne Verbindung.</li>
+<li><strong>Die Geschichte „Das Geheimnis der verschwundenen Kinder“</strong>: nur offline. Version: 1.8.7. Mindestprofil: keiner. Wo man hineingeht: In Marlis Hütte, mit der Option „Geschichten mit heiklen Themen“. Warum: es ist eine Geschichte für eine einzige Hauptfigur, mit Entscheidungen, die Marli und Fuentefría verändern, und auf einem Server gehört die Welt allen. Sie wird in deinem eigenen Spiel gespielt, ohne Verbindung.</li>
+<li><strong>Schmutzige Geschäfte: der Maulwurf auf der Wache, der Anwalt der Bande, der Casinobesitzer und die Anschläge auf die Polizei</strong>: nur offline. Version: 1.8.7. Mindestprofil: keiner. Wo man hineingeht: Auf dem Handy unter „Schmutzige Geschäfte“, und im Casino das Treffen mit der Leitung. Warum: sie ändern, wann die Polizei ausrückt, die Razzien, die Beweise und die Prozesse, und auf einem Server gehören Polizei und Justiz allen. Sie werden in deinem eigenen Spiel gespielt, ohne Verbindung.</li>
 </ul>
 <!-- PARIDAD:FIN -->
 <h3>Das Bürgermeisteramt online</h3>
@@ -880,63 +880,64 @@ a { color: #9fd0ff; }
 <p>Jede Option steht in einer Zeile der <code>servidor.conf</code>, in der Form <code>nombre = valor</code> (Name = Wert). Zeilen, die mit einem Rautezeichen beginnen, sind Kommentare. Im Verwaltungsfenster stehen sie unter Einstellungen, Strg+P, jede Gruppe in ihrem Reiter.</p>
 <p>Die meisten gelten bei laufendem Server: im Verwaltungsfenster beim Bestätigen; im Textmodus mit dem Befehl <code>reload</code>. Einige Regeln wie Verkehr, Polizei, Fußgänger, Kampf, Inhalte für Erwachsene und Preise erreichen jedes Spiel beim Beitritt: Wer schon drin ist, merkt sie vollständig beim nächsten Beitritt. Die, die einen Neustart des Servers brauchen, sagen es.</p>
 <!-- OPCIONES:INICIO -->
-<h3>General</h3>
-<p>Wie der Server heißt, was man beim Beitritt gesagt bekommt und wie viele hineinpassen.</p>
+<h3>Allgemein</h3>
+<p>Wie der Server heißt, was man Ankommenden sagt und wie viele Leute hineinpassen.</p>
 <h4>Name des Servers: <code>nombre</code></h4>
 <p>Der Name, unter dem die Spieler deinen Server in ihrer Liste sehen.</p>
 <ul>
-<li>Ein Text von bis zu 60 Zeichen.</li>
+<li>Ein Text mit höchstens 60 Buchstaben.</li>
 <li>Vorgabe: <code>Servidor de Puerto Bravo</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Willkommen: <code>bienvenida</code></h4>
-<p>Was jeder Spieler gleich beim Beitritt gesagt bekommt.</p>
+<p>Was jedem Spieler beim Hereinkommen gesagt wird.</p>
 <ul>
-<li>Ein Text von bis zu 300 Zeichen.</li>
+<li>Ein Text mit höchstens 300 Buchstaben.</li>
 <li>Vorgabe: <code>Bienvenido. Juega limpio.</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Nachricht des Tages: <code>mensaje_dia</code></h4>
-<p>Ein Hinweis, den jeder beim Beitritt nach der Begrüßung hört: ein Treffen, eine neue Regel. Leer heißt keiner. Lässt sich bei laufendem Server ändern.</p>
+<p>Eine Meldung, die alle Spieler beim Hereinkommen nach der Begrüßung hören: ein Treffen, eine neue Regel. Leer: keine. Man kann sie bei laufendem Server ändern.</p>
 <ul>
-<li>Ein Text von bis zu 300 Zeichen.</li>
+<li>Ein Text mit höchstens 300 Buchstaben.</li>
 <li>Vorgabe: leer.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Höchstzahl gleichzeitiger Spieler: <code>max_jugadores</code></h4>
-<p>Wie viele Spieler gleichzeitig verbunden sein können. Mit 0 gibt es keine Grenze. Die Verwaltung kommt auch bei vollem Server hinein. Figuren, die der Server führt, zählen nicht.</p>
+<h4>Höchstzahl der Spieler gleichzeitig: <code>max_jugadores</code></h4>
+<p>Wie viele Spieler gleichzeitig online sein können. Bei 0 gibt es keine Grenze. Admins kommen auch bei vollem Server hinein. Die vom Server geführten Figuren zählen nicht.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 100000.</li>
 <li>Vorgabe: <code>32</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Inhalte für Erwachsene: <code>adultos</code></h4>
-<p>Ist es aus, spielt man ohne Inhalte für Erwachsene, auch wenn man sie im eigenen Spiel eingeschaltet hat.</p>
+<p>Aus: Wer hereinkommt, spielt ohne Inhalte für Erwachsene, auch wenn sie im eigenen Spiel eingeschaltet sind.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>no</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Sekunden Vorwarnung vor einem Neustart zur Aktualisierung oder Wartung: <code>parada_aviso</code></h4>
-<p>Wenn der Server zum Aktualisieren oder zur Wartung anhalten wird (Befehle actualizar und reiniciar, oder die Spielaktualisierung unter Windows), warnt er die Spieler mit diesem Countdown, bevor er schließt. Mit 0 schließt er sofort. Die Spiele warten und kommen von selbst zurück, wenn der Server wieder da ist.</p>
+<h4>Sekunden Vorwarnung vor dem Neustart für Aktualisierung oder Wartung: <code>parada_aviso</code></h4>
+<p>Wenn der Server gleich stoppt, um sich zu aktualisieren oder zur Wartung (die Befehle actualizar und reiniciar oder die Spielaktualisierung unter Windows), warnt er die Spieler mit diesem Countdown, bevor er schließt. Bei 0 schließt er sofort. Die Spiele warten und verbinden sich von selbst wieder, wenn der Server zurück ist.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 120.</li>
 <li>Vorgabe: <code>20</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Letztes Speichern: Wartesekunden beim Anhalten: <code>parada_espera</code></h4>
-<p>Beim Anhalten bittet der Server jedes Spiel, seine Figur zu speichern, und wartet bis zu diese Sekunden darauf. Sind alle früher fertig, wartet er nicht länger.</p>
+<h4>Letztes Speichern: Sekunden Wartezeit beim Stoppen: <code>parada_espera</code></h4>
+<p>Beim Stoppen bittet der Server jedes Spiel, seine Figur zu speichern, und wartet höchstens so viele Sekunden darauf. Speichern alle früher, wartet er nicht länger.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 30.</li>
 <li>Vorgabe: <code>6</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Sprache des Servers: <code>idioma</code></h4>
-<p>Die Sprache, die der Server für das benutzt, was seine Verwaltung liest: Konsole, Protokoll, Befehlshilfe und die Kommentare der servidor.conf. Was die Spieler hören, ändert sich nicht: Der Server schickt es ihnen auf Spanisch, und jedes Spiel sagt es in seiner Sprache, sodass Leute mit verschiedenen Sprachen auf demselben Server spielen können. Läuft der Server im Verwaltungsfenster, spricht er die Sprache des Spiels.</p>
+<p>Die Sprache, die der Server für das benutzt, was seine Verwaltung liest: die Konsole, das Protokoll, die Befehlshilfe und die Kommentare der servidor.conf. Was die Spieler hören, ändert sich nicht: Der Server schickt es ihnen auf Spanisch, und das Spiel jedes Spielers sagt es in seiner Sprache, so dass Leute mit verschiedenen Sprachen auf demselben Server spielen können. Läuft der Server im Verwaltungsfenster, spricht er die Sprache des Spiels.</p>
 <ul>
 <li>Werte:<ul>
-<li><code>auto</code>: die des Systems: Spanisch, wenn das System auf Spanisch steht; sonst Englisch oder die Sprache des Systems, wenn es eine Übersetzung dafür gibt.</li>
+<li><code>auto</code>: die des Systems: Spanisch, wenn das System auf Spanisch ist; sonst Englisch oder die Sprache des Systems, wenn es eine Übersetzung dafür gibt.</li>
 <li><code>es</code>: Español.</li>
+<li><code>de</code>: Deutsch.</li>
 <li><code>en</code>: English.</li>
 <li><code>pl</code>: Polski.</li>
 <li><code>pt</code>: Português do Brasil.</li>
@@ -947,64 +948,64 @@ a { color: #9fd0ff; }
 <li>Vorgabe: <code>auto</code>.</li>
 <li>Braucht einen Neustart des Servers.</li>
 </ul>
-<h3>Netz und Verschlüsselung</h3>
+<h3>Netzwerk und Verschlüsselung</h3>
 <p>Wo der Server lauscht und wie er die Verbindung schützt.</p>
 <h4>Hafen: <code>puerto</code></h4>
-<p>Der Port, auf dem der Server lauscht. Das ist der, den man im Router öffnet, damit man von außerhalb hineinkommt. Mit 0 wählt das System jedes Mal einen freien, was nur zum Testen taugt.</p>
+<p>Der Port, auf dem der Server lauscht. Ihn musst du am Router öffnen, damit man von außerhalb deines Zuhauses hineinkommt. Bei 0 wählt das System jedes Mal einen freien, was nur zum Testen taugt.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 65535.</li>
 <li>Vorgabe: <code>47820</code>.</li>
 <li>Braucht einen Neustart des Servers.</li>
 </ul>
 <h4>Adresse, auf der er lauscht: <code>interfaz</code></h4>
-<p>Mit 0.0.0.0 lauscht er auf allen Verbindungen des Rechners, wie üblich. Mit 127.0.0.1 kommt man nur von diesem Rechner aus hinein. Auch die Adresse einer einzelnen deiner Netzwerkverbindungen geht.</p>
+<p>Mit 0.0.0.0 lauscht er auf allen Verbindungen des Computers, das ist das Übliche. Mit 127.0.0.1 kommt man nur von diesem Computer aus hinein. Die Adresse nur einer deiner Netzwerkverbindungen geht auch.</p>
 <ul>
-<li>Ein Text von bis zu 60 Zeichen.</li>
+<li>Ein Text mit höchstens 60 Buchstaben.</li>
 <li>Vorgabe: <code>0.0.0.0</code>.</li>
 <li>Braucht einen Neustart des Servers.</li>
 </ul>
 <h4>Verschlüsselung der Verbindung: <code>cifrado</code></h4>
-<p>Mit auto erzeugt der Server beim ersten Start sein eigenes Zertifikat und verschlüsselt; zu installieren ist nichts.</p>
+<p>Mit auto erzeugt der Server beim ersten Start sein eigenes Zertifikat und verschlüsselt; du musst nichts installieren.</p>
 <ul>
 <li>Werte:<ul>
-<li><code>auto</code>: verschlüsselt, wenn er kann, und er kann fast immer.</li>
-<li><code>si</code>: Pflicht: Kann er nicht verschlüsseln, startet er nicht.</li>
+<li><code>auto</code>: verschlüsselt, wenn möglich, und das geht fast immer.</li>
+<li><code>si</code>: Pflicht: Ohne Verschlüsselung startet er nicht.</li>
 <li><code>no</code>: verschlüsselt nie.</li>
 </ul></li>
 <li>Vorgabe: <code>auto</code>.</li>
 <li>Braucht einen Neustart des Servers.</li>
 </ul>
-<h4>Zertifikatsdatei: <code>certificado</code></h4>
-<p>Nur wenn du dein eigenes Zertifikat benutzen willst: der Pfad seiner PEM-Datei. Leer: Der Server nimmt das, das er selbst im Datenordner erzeugt.</p>
+<h4>Datei des Zertifikats: <code>certificado</code></h4>
+<p>Nur wenn du dein eigenes Zertifikat benutzen willst: der Pfad seiner PEM-Datei. Leer: Der Server benutzt das, das er selbst im Datenordner erzeugt.</p>
 <ul>
-<li>Ein Text von bis zu 260 Zeichen.</li>
+<li>Ein Text mit höchstens 260 Buchstaben.</li>
 <li>Vorgabe: leer.</li>
 <li>Braucht einen Neustart des Servers.</li>
 </ul>
 <h4>Schlüsseldatei des Zertifikats: <code>llave</code></h4>
 <p>Der Pfad der PEM-Datei mit dem privaten Schlüssel deines Zertifikats. Leer, wenn der Schlüssel im Zertifikat selbst steckt oder du das vom Server erzeugte benutzt.</p>
 <ul>
-<li>Ein Text von bis zu 260 Zeichen.</li>
+<li>Ein Text mit höchstens 260 Buchstaben.</li>
 <li>Vorgabe: leer.</li>
 <li>Braucht einen Neustart des Servers.</li>
 </ul>
 <h4>Gleichzeitige Verbindungen von derselben Adresse: <code>conexiones_por_ip</code></h4>
-<p>Wie viele gleichzeitige Verbindungen von derselben Netzwerkadresse erlaubt sind. In der Vorgabe 4: So kann niemand den Server von einem einzigen Ort aus mit Verbindungen überschwemmen, und für einen Haushalt ist reichlich Platz. Mit 0 gibt es keine Grenze. Achtung: Wer von derselben Wohnung aus spielt, teilt sich eine Adresse, und hinter Docker oder einem Proxy sehen womöglich alle gleich aus: Erhöhe sie dort oder setze sie auf 0.</p>
+<p>Wie viele gleichzeitige Verbindungen von derselben Netzwerkadresse erlaubt sind. Die Vorgabe ist 4: So kann niemand den Server von einem Ort aus mit Verbindungen überfluten, und für einen Haushalt ist reichlich Platz. Bei 0 gibt es keine Grenze. Achtung: Wer im selben Haus spielt, teilt sich eine Adresse, und hinter Docker oder einem Proxy sehen vielleicht alle gleich aus: Erhöhe den Wert dort oder setze ihn auf 0.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 100000.</li>
 <li>Vorgabe: <code>4</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Adresse der Verbindenden protokollieren: <code>registro_ip</code></h4>
-<p>Ist es an, schreibt das Protokoll die Netzwerkadresse jeder Verbindung mit, und das Verwaltungsfenster zeigt sie. In der Vorgabe aus: Der Server speichert keine persönlichen Daten.</p>
+<h4>Adresse aller Verbindungen notieren: <code>registro_ip</code></h4>
+<p>An: Das Protokoll vermerkt die Netzwerkadresse jeder Verbindung, und das Verwaltungsfenster zeigt sie. Die Vorgabe ist aus: Der Server speichert keine persönlichen Daten.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>no</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h3>Zugang und Verwaltung</h3>
-<p>Wer hinein darf, wer das Sagen hat und wer nicht hineinkommt.</p>
-<h4>Wer eine Figur anlegen darf: <code>entrada</code></h4>
+<p>Wer hereinkommen darf, wer das Sagen hat und wer nicht eingelassen wird.</p>
+<h4>Wer eine Figur erstellen darf: <code>entrada</code></h4>
 <p>Betrifft nur, wer zum ersten Mal kommt: Wer schon eine Figur hat, kann immer wieder herein.</p>
 <ul>
 <li>Werte:<ul>
@@ -1016,100 +1017,100 @@ a { color: #9fd0ff; }
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Zugangspasswort: <code>clave</code></h4>
-<p>Das Passwort, das man kennen muss, um eine Figur anzulegen, wenn der Zugang per Passwort läuft.</p>
+<p>Das Passwort, das man kennen muss, um eine Figur zu erstellen, wenn der Zugang per Passwort ist.</p>
 <ul>
-<li>Ein Text von bis zu 60 Zeichen. Er steht unverschlüsselt in der Datei: Zeig sie niemandem.</li>
+<li>Ein Text mit höchstens 60 Buchstaben. Er wird so in der Datei gespeichert: Zeig sie niemandem.</li>
 <li>Vorgabe: leer.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Verwalter: <code>admins</code></h4>
-<p>Spielernamen, die den Server verwalten, durch Kommas getrennt. Sie kommen zu denen dazu, die mit dem Befehl admin ernannt wurden. Ein Name zählt nur für das Konto, das es schon gab, als du ihn eingetragen hast: Wer ihn später registriert, verwaltet nicht. Für ein neues Konto nimm den Befehl admin.</p>
+<h4>Admins: <code>admins</code></h4>
+<p>Spielernamen, die den Server verwalten, durch Kommas getrennt. Sie kommen zu den mit dem Befehl admin ernannten hinzu. Ein Name zählt nur für das Konto, das beim Eintragen schon bestand: Wer diesen Namen später registriert, verwaltet nicht. Für ein neues Konto nimm den Befehl admin.</p>
 <ul>
-<li>Ein Text von bis zu 600 Zeichen.</li>
+<li>Ein Text mit höchstens 600 Buchstaben.</li>
 <li>Vorgabe: leer.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Das erste Konto ist Verwalter: <code>primer_admin</code></h4>
-<p>Ist es an, ist das erste auf dem Server angelegte Konto Verwalter: Normalerweise bist du das.</p>
+<h4>Das erste Konto ist Admin: <code>primer_admin</code></h4>
+<p>An: Das erste Konto, das auf dem Server angelegt wird, ist Admin: Normalerweise bist du das.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Gesperrte Namen: <code>vetados</code></h4>
-<p>Spielernamen, die nicht hineindürfen, durch Kommas getrennt. Sie kommen zu den Konten dazu, die mit dem Befehl vetar gesperrt wurden.</p>
+<h4>Gebannte Namen: <code>vetados</code></h4>
+<p>Spielernamen, die nicht hereinkommen dürfen, durch Kommas getrennt. Sie kommen zu den mit dem Befehl vetar gebannten Konten hinzu.</p>
 <ul>
-<li>Ein Text von bis zu 600 Zeichen.</li>
+<li>Ein Text mit höchstens 600 Buchstaben.</li>
 <li>Vorgabe: leer.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Rauswurf bei Untätigkeit, in Minuten: <code>inactividad_minutos</code></h4>
-<p>Nach wie vielen Minuten ohne Bewegung oder Handlung ein Spieler hinausgeworfen wird, um Platz zu schaffen. Mit 0 nie. Verwalter werden nicht hinausgeworfen.</p>
+<h4>Wegen Untätigkeit hinauswerfen, in Minuten: <code>inactividad_minutos</code></h4>
+<p>Minuten ohne Bewegung oder Aktion, nach denen ein Spieler hinausgeworfen wird, um Platz zu schaffen. Bei 0 nie. Admins werden nicht hinausgeworfen.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 1440.</li>
 <li>Vorgabe: <code>0</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Welche Cheats erlaubt sind: <code>permitir_trucos</code></h4>
-<p>Die Cheats des Spiels, für alle, die sie in ihren Optionen erlaubt haben. Aus (no, die Vorgabe): keine; der Abschnitt Cheats im Handy sagt, dass es hier keine gibt. Nur die harmlosen (si): nur solche, die keinen Vorteil gegenüber anderen bringen und kein Geld erzeugen: heilen, Hunger und Müdigkeit loswerden, das eigene Fahrzeug reparieren und volltanken, unendlich Sprit, sofort an einen Ort kommen, Orte betreten, ohne auszusteigen, die GPS-Autopiloten für Boote und Flugzeuge und wählen, was Q erfasst. Auch die der Figur (personaje): zusätzlich solche, die nur die eigene Figur betreffen: unendlich Munition und Munition auffüllen, keinen Schaden nehmen, der Rucksack ohne Grenze, das Fahrzeug, das nicht kaputtgeht, und die Uhrzeit nur für sich stellen. Was Geld oder Gegenstände aus dem Nichts schafft, anderen Spielern schadet oder die Welt aller ändert, ist nie erlaubt. Das Geld bleibt Sache des Servers.</p>
+<h4>Welche Cheats benutzt werden können: <code>permitir_trucos</code></h4>
+<p>Die Cheats des Spiels, für alle, die sie in ihren Optionen erlaubt haben. Bei „keine Cheats“ (no), der Vorgabe, keine: Die Rubrik „Cheats“ am Handy sagt, dass es hier keine gibt. Bei „nur die, die keinen Vorteil bringen“ (si) nur die, die keinen Vorteil gegenüber anderen bringen und kein Geld erzeugen: sich heilen, Hunger und Müdigkeit loswerden, das eigene Fahrzeug reparieren und tanken, unendlicher Sprit, sofort an einen Ort gehen, Orte betreten, ohne auszusteigen, die GPS-Autopiloten für Boote und Flugzeuge und wählen, was Q erfasst. Bei „auch die, die nur deine Figur betreffen“ (personaje) zusätzlich die, die nur die eigene Figur betreffen: unendliche Munition und Munition auffüllen, keinen Schaden nehmen, der Rucksack ohne Grenze, das unzerstörbare Fahrzeug und die Uhrzeit nur für sich stellen. Nie erlaubt sind die, die Geld oder Gegenstände aus dem Nichts erzeugen, anderen Spielern schaden oder die Welt aller verändern. Über das Geld bestimmt weiterhin der Server.</p>
 <ul>
 <li>Werte:<ul>
 <li><code>no</code>: keine Cheats.</li>
-<li><code>si</code>: nur die ohne Vorteil.</li>
+<li><code>si</code>: nur die, die keinen Vorteil bringen.</li>
 <li><code>personaje</code>: auch die, die nur deine Figur betreffen.</li>
 </ul></li>
 <li>Vorgabe: <code>no</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Zwei Sitzungen mit derselben Identität erlauben: <code>varias_sesiones</code></h4>
-<p>Nur zum Testen. In der Vorgabe aus: Kommt jemand mit seiner Figur von anderswo, wird die frühere Sitzung geschlossen.</p>
+<p>Nur zum Testen. Die Vorgabe ist aus: Kommt jemand mit seiner Figur von woanders herein, wird die vorige Sitzung geschlossen.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>no</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h3>Spielversionen</h3>
-<p>Welche Versionen des Spiels auf diesem Server zusammen spielen können.</p>
-<h4>Die Spieldaten der Beitretenden prüfen: <code>comprobar_datos</code></h4>
-<p>Ist es an, prüft der Server, ob die Welt, die das Spiel des Beitretenden mitbringt, seine eigene ist, die einer anderen echten Version oder eine mit Mods veränderte, und handelt nach den folgenden Optionen. Ist es aus, prüft er nichts: Jeder kommt mit dem herein, was er mitbringt, und der Server holt die Welt neuer Versionen nicht nach.</p>
+<p>Welche Spielversionen auf diesem Server zusammen spielen können.</p>
+<h4>Spieldaten aller prüfen, die hereinkommen: <code>comprobar_datos</code></h4>
+<p>An: Der Server prüft, ob die Welt, die das Spiel eines Ankommenden mitbringt, seine eigene ist, die einer anderen echten Version oder eine durch Mods veränderte, und handelt nach den folgenden Optionen. Aus: Er prüft nichts, jeder kommt mit dem herein, was er mitbringt, und der Server holt die Welt neuer Versionen nicht nach.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Was mit Daten geschieht, die sich nicht prüfen lassen: <code>mundo_distinto</code></h4>
-<p>Spieler mit Mods, die die Welt ändern, oder mit einer Version, deren Daten der Server nicht prüfen kann. Mit einer echten Version, die von der des Servers abweicht, kommt man immer hinein, was du hier auch einstellst.</p>
+<h4>Was mit Leuten geschieht, die Daten mitbringen, die sich nicht prüfen lassen: <code>mundo_distinto</code></h4>
+<p>Spieler mit Mods, die die Welt verändern, oder mit einer Version, deren Daten der Server nicht prüfen kann. Mit einer echten Version, die von der des Servers abweicht, kommt man immer hinein, egal, was du hier einstellst.</p>
 <ul>
 <li>Werte:<ul>
-<li><code>admitir</code>: kommt hinein und spielt mit dem, was er mit dem Server gemeinsam hat; er erfährt, was nicht übereinstimmt, und was andere betrifft, entscheidet der Server mit seiner Welt.</li>
-<li><code>rechazar</code>: kommt nicht hinein: Gespielt wird nur mit den Daten einer echten Version.</li>
+<li><code>admitir</code>: kommt hinein und spielt mit dem, was es mit dem Server gemeinsam hat; es wird gesagt, was nicht passt, und über das, was andere betrifft, entscheidet der Server mit seiner Welt.</li>
+<li><code>rechazar</code>: kommt nicht hinein: Gespielt werden nur die Daten einer echten Version.</li>
 </ul></li>
 <li>Vorgabe: <code>admitir</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Versionen, die zusammen spielen können: <code>versiones</code></h4>
-<p>Der Server arbeitet mit der Welt der neuesten Version, die er gesehen hat, und spricht mit jedem Spiel über das, was seine Version kennt: Eine Waffe oder ein Fahrzeug, das es nicht hat, kommt als das Ähnlichste seiner eigenen an.</p>
+<p>Der Server arbeitet mit der Welt der neuesten Version, die er gesehen hat, und spricht mit jedem Spiel über das, was dessen Version kennt: Eine Waffe oder ein Fahrzeug, das sie nicht hat, kommt als das Ähnlichste aus den eigenen an.</p>
 <ul>
 <li>Werte:<ul>
 <li><code>compatibles</code>: Spieler mit verschiedenen Spielversionen können zusammen spielen, jeder mit dem, was seine Version kennt.</li>
-<li><code>iguales</code>: Nur wer genau dieselben Daten wie der Server hat, kommt hinein.</li>
+<li><code>iguales</code>: hinein kommen nur Leute mit genau denselben Daten wie der Server.</li>
 </ul></li>
 <li>Vorgabe: <code>compatibles</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Mindestversion des Spiels: <code>version_minima</code></h4>
-<p>Die älteste Spielversion, die hinein darf, zum Beispiel 1.7.0. Leer heißt jede.</p>
+<h4>Älteste erlaubte Spielversion: <code>version_minima</code></h4>
+<p>Die älteste Spielversion, die hereinkommen darf, zum Beispiel 1.7.0. Leer: jede.</p>
 <ul>
-<li>Ein Text von bis zu 20 Zeichen.</li>
+<li>Ein Text mit höchstens 20 Buchstaben.</li>
 <li>Vorgabe: leer.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Wer eine neue Welt mitbringen darf: <code>actualizar_mundo</code></h4>
-<p>Die Spielwelt (Orte, Waffen, Missionen) ist nicht an den Server gebunden: Das Spiel des Beitretenden bringt sie mit. Ein Server ohne Welt nimmt die des ersten Beitretenden; ist sie nicht signiert, ersetzt er sie durch die erste signierte, die eintrifft.</p>
+<p>Die Spielwelt (Orte, Waffen, Missionen) ist nicht an den Server gebunden: Das Spiel der Ankommenden bringt sie mit. Ein Server ohne Welt nimmt die des ersten Ankommenden; ist die nicht signiert, ersetzt er sie durch die erste signierte, die ankommt.</p>
 <ul>
 <li>Werte:<ul>
-<li><code>firmado</code>: die einer neueren Version wird von jedem angenommen, wenn der Herausgeber des Spiels sie signiert hat.</li>
-<li><code>admin</code>: außerdem unsigniert von einem Verwalter: für Server mit Mods.</li>
+<li><code>firmado</code>: die einer neueren Version wird von allen angenommen, wenn sie vom Herausgeber des Spiels signiert ist.</li>
+<li><code>admin</code>: zusätzlich, ohne Signatur, von einem Admin: für Server mit Mods.</li>
 <li><code>no</code>: nie: Der Server behält seine Welt.</li>
 </ul></li>
 <li>Vorgabe: <code>firmado</code>.</li>
@@ -1120,90 +1121,90 @@ a { color: #9fd0ff; }
 <h4>Datenordner: <code>datos</code></h4>
 <p>Der Ordner, in dem alles gespeichert wird: Figuren, Banden, Gebiete, Fahrzeuge, das Zertifikat und die Sicherungen.</p>
 <ul>
-<li>Ein Text von bis zu 260 Zeichen.</li>
+<li>Ein Text mit höchstens 260 Buchstaben.</li>
 <li>Vorgabe: <code>datos_servidor</code>.</li>
 <li>Braucht einen Neustart des Servers.</li>
 </ul>
 <h4>Alle wie viele Minuten gespeichert wird: <code>guardado_minutos</code></h4>
-<p>In welchem Abstand in Minuten alles auf die Platte geschrieben wird. Beim Anhalten des Servers wird immer gespeichert.</p>
+<p>Alle wie viele Minuten alles auf die Festplatte gespeichert wird. Beim Stoppen des Servers wird immer gespeichert.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 1 und 120.</li>
 <li>Vorgabe: <code>1</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Automatische Sicherung, alle wie viele Stunden: <code>copia_auto_horas</code></h4>
-<p>In welchem Abstand in Stunden der Server eine Sicherung im Ordner copias im Datenordner anlegt. Mit 0 keine.</p>
+<p>Alle wie viele Stunden der Server eine Sicherung im Ordner copias im Datenordner anlegt. Bei 0 keine.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 720.</li>
 <li>Vorgabe: <code>24</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Aufbewahrte Sicherungen: <code>copias_guardar</code></h4>
-<p>Wie viele automatische Sicherungen behalten werden: Bei einer neuen werden die ältesten gelöscht. Die von Hand mit anderem Namen angelegten bleiben unberührt.</p>
+<p>Wie viele automatische Sicherungen aufbewahrt werden: Wird eine neue angelegt, werden die ältesten gelöscht. Die von Hand mit anderem Namen angelegten bleiben unberührt.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 1 und 365.</li>
 <li>Vorgabe: <code>7</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Das Protokoll in eine Datei schreiben: <code>registro_archivo</code></h4>
-<p>Ist es an, wird das, was der Server sagt, auch in registro.txt im Datenordner geschrieben.</p>
+<h4>Protokoll in einer Datei speichern: <code>registro_archivo</code></h4>
+<p>An: Was der Server meldet, wird zusätzlich in die registro.txt im Datenordner geschrieben.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>no</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h3>Kampf zwischen Spielern</h3>
-<p>Die Regeln für Schlägereien, Überfälle und Kopfgelder.</p>
+<p>Die Regeln für Prügeleien, Überfälle und Kopfgelder.</p>
 <h4>Kampf zwischen Spielern: <code>pvp</code></h4>
-<p>Ist es aus, können Spieler einander weder verletzen noch ausrauben, und auch nicht die Fahrzeuge nehmen, die andere geparkt lassen.</p>
+<p>Aus: Spieler können sich nicht verletzen, überfallen oder bestehlen und auch nicht die Fahrzeuge nehmen, die die anderen abgestellt haben.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Sichere Zonen: <code>zonas_seguras</code></h4>
-<p>Ist es an, kann in Krankenhäusern, Wachen, Häusern und in Lokalen niemand jemanden verletzen.</p>
+<p>An: In Krankenhäusern, Polizeiwachen, Häusern und in Lokalen kann niemand jemanden verletzen.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Passiven Modus erlauben: <code>modo_pasivo</code></h4>
-<p>Ist es an, kann jeder in den passiven Modus wechseln: Er verletzt keine anderen Spieler und wird nicht verletzt.</p>
+<p>An: Jeder Spieler kann in den passiven Modus gehen: Dann verletzt er andere Spieler nicht und wird nicht verletzt.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Sekunden Schutz bei der Ankunft: <code>proteccion</code></h4>
-<p>Wie viele Sekunden man beim Beitritt und beim Wiedereinstieg weder verletzen noch verletzt werden kann.</p>
+<p>Sekunden, in denen man beim Hereinkommen und beim Wiedereinstieg weder verletzen noch verletzt werden kann.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 600.</li>
 <li>Vorgabe: <code>20</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Beute beim Niederschlagen eines anderen Spielers, in Prozent: <code>botin</code></h4>
-<p>Der Prozentsatz des Geldes in der Tasche, den verliert, wer durch einen anderen Spieler fällt.</p>
+<h4>Beute, wenn man einen anderen Spieler niederschlägt, in Prozent: <code>botin</code></h4>
+<p>Der Prozentsatz des Bargelds, den man verliert, wenn man gegen einen anderen Spieler zu Boden geht.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 100.</li>
 <li>Vorgabe: <code>10</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Höchste Beute: <code>botin_max</code></h4>
-<p>Das Höchste, was man verlieren kann, wenn man durch einen anderen Spieler fällt, in Euro.</p>
+<p>Das Höchste, was man verlieren kann, wenn man gegen einen anderen Spieler zu Boden geht, in Euro.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 100000000.</li>
 <li>Vorgabe: <code>5000</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Einen anderen Spieler ausrauben, in Prozent: <code>atraco</code></h4>
-<p>Der Prozentsatz des Geldes in der Tasche, den nimmt, wer einen anderen Spieler ausraubt.</p>
+<h4>Überfall auf einen anderen Spieler, in Prozent: <code>atraco</code></h4>
+<p>Der Prozentsatz des Bargelds, den jemand beim Überfall auf einen anderen Spieler nimmt.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 100.</li>
 <li>Vorgabe: <code>15</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Höchster Überfall: <code>atraco_max</code></h4>
+<h4>Höchstbetrag beim Überfall: <code>atraco_max</code></h4>
 <p>Das Höchste, was man bei einem Überfall auf einen anderen Spieler nehmen kann, in Euro.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 100000000.</li>
@@ -1211,209 +1212,209 @@ a { color: #9fd0ff; }
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Sekunden, um ein Geschäft auszurauben: <code>robo_segundos</code></h4>
-<p>Wie viele Sekunden du an der Tür durchhalten musst, um die Kasse des Geschäfts eines anderen Spielers zu leeren. Der Besitzer wird alarmiert.</p>
+<p>Die Sekunden, die man an der Tür durchhalten muss, um die Kasse des Geschäfts eines anderen Spielers zu leeren. Die Person, der es gehört, bekommt die Warnung.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 1 und 600.</li>
 <li>Vorgabe: <code>20</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Kopfgeld für das Niederschlagen eines Unschuldigen: <code>recompensa</code></h4>
-<p>Um wie viele Euro das Kopfgeld auf den steigt, der jemanden niederschlägt, der sich nicht gewehrt hat.</p>
+<h4>Belohnung für das Niederschlagen einer unschuldigen Person: <code>recompensa</code></h4>
+<p>Um wie viel, in Euro, das Kopfgeld auf jemanden steigt, der eine Person niederschlägt, die sich nicht gewehrt hat.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 100000000.</li>
 <li>Vorgabe: <code>500</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h3>Lebendige Welt</h3>
-<p>Verkehr, Leute auf der Straße, die Polizei und die Figuren, die der Server führt.</p>
+<p>Der Verkehr, die Leute auf der Straße, die Polizei und die Figuren, die der Server führt.</p>
 <h4>Gemeinsamer Verkehr: <code>trafico</code></h4>
-<p>Ist es an, führt der Server die Autos auf der Straße, für alle gleich. Ist es aus, sieht jeder seinen eigenen Verkehr.</p>
+<p>An: Die Autos auf der Straße führt der Server, und sie sind für alle gleich. Aus: Jeder Spieler sieht seinen eigenen Verkehr.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Autos je Zone mit Spielern: <code>trafico_max</code></h4>
-<p>Wie viele Autos der Server höchstens je Zone einer Ortschaft führt, in der Spieler sind. Für ein paar Freunde, die zusammen unterwegs sind, ist das die Gesamtzahl der Autos in der Ortschaft.</p>
+<p>Wie viele Autos der Server höchstens für jede Zone einer Ortschaft mit Spielern führt. Für ein paar Freunde, die zusammen unterwegs sind, ist es die Gesamtzahl der Autos in der Ortschaft.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 200.</li>
 <li>Vorgabe: <code>8</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Autos je Ortschaft, höchstens: <code>trafico_total</code></h4>
-<p>Die Obergrenze für Autos in einer Ortschaft, wenn die Spieler über viele Zonen verteilt sind. Mit 0 gibt es keine.</p>
+<p>Die Höchstzahl der Autos in einer Ortschaft, wenn Spieler über viele Zonen verteilt sind. Bei 0 ohne Grenze.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 5000.</li>
 <li>Vorgabe: <code>60</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Streifenwagen je Ortschaft: <code>patrullas</code></h4>
-<p>Streifenwagen des Servers, die durch jede Ortschaft mit Spielern fahren. Mit 0 keine.</p>
+<p>Streifenwagen des Servers, die durch jede Ortschaft mit Spielern fahren. Bei 0 keine.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 50.</li>
 <li>Vorgabe: <code>1</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Gemeinsame Polizei: <code>policia</code></h4>
-<p>Ist es an, führt der Server die Fahndungsstufe, die Verfolgung und die Festnahme, und alle in der Nähe sehen und hören sie. Ist es aus, führt sie jedes Spiel selbst.</p>
+<p>An: Fahndungsstufe, Verfolgung und Festnahme führt der Server, und alle in der Nähe sehen und hören sie. Aus: Das macht das Spiel jedes Spielers.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Gemeinsame Leute auf der Straße: <code>peatones</code></h4>
-<p>Ist es an, führt der Server die Fußgänger, für alle gleich.</p>
+<p>An: Die Fußgänger führt der Server, und sie sind für alle gleich.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Fußgänger je Zone mit Spielern: <code>peatones_max</code></h4>
-<p>Wie viele Fußgänger der Server höchstens je Zone einer Ortschaft führt, in der Spieler sind.</p>
+<p>Wie viele Fußgänger der Server höchstens für jede Zone einer Ortschaft mit Spielern führt.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 200.</li>
 <li>Vorgabe: <code>10</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Fußgänger je Ortschaft, höchstens: <code>peatones_total</code></h4>
-<p>Die Obergrenze für Fußgänger in einer Ortschaft, wenn die Spieler über viele Zonen verteilt sind. Mit 0 gibt es keine.</p>
+<h4>Höchstzahl der Fußgänger je Ortschaft: <code>peatones_total</code></h4>
+<p>Die Höchstzahl der Fußgänger in einer Ortschaft, wenn Spieler über viele Zonen verteilt sind. Bei 0 ohne Grenze.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 5000.</li>
 <li>Vorgabe: <code>80</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Figuren, die der Server führt: <code>personajes</code></h4>
-<p>Passanten, Taschendiebe, Bewaffnete, Autodiebe und Räuber, die der Server führt, für alle gleich. Sie erscheinen nur, wo Spieler sind. Mit 0 keine.</p>
+<p>Passanten, Taschendiebe, Bewaffnete, Autodiebe und Räuber, die der Server führt, für alle gleich. Sie erscheinen nur, wo Spieler sind. Bei 0 keine.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 200.</li>
 <li>Vorgabe: <code>6</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Meter, in denen andere genau verfolgt werden: <code>radio_detalle</code></h4>
-<p>Jedem Spieler wird zehnmal je Sekunde gesagt, wo die sind, die näher als diese Entfernung sind, und einmal je Sekunde, wo die übrigen in seiner Ortschaft sind. Das spart auf Servern mit vielen Leuten am meisten Netz und Prozessor. Mit 0 alle ständig genau, was nur für wenige Leute taugt.</p>
+<h4>Meter, innerhalb derer andere genau verfolgt werden: <code>radio_detalle</code></h4>
+<p>Jeder Spieler erfährt zehnmal pro Sekunde, wo die sind, die näher als dieser Abstand sind, und einmal pro Sekunde, wo die anderen in seiner Ortschaft sind. Das spart auf vollen Servern am meisten Netz und Rechenleistung. Bei 0 alle ständig in allen Einzelheiten, was sich nur für wenige Leute eignet.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 100000.</li>
 <li>Vorgabe: <code>150</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h3>Wirtschaft und Fahrzeuge</h3>
-<p>Das Geld, das der Server anerkennt, und die Fahrzeuge, die auf der Straße bleiben.</p>
+<p>Das Geld, das der Server anerkennt, und die auf der Straße gelassenen Fahrzeuge.</p>
 <h4>Der Server führt Buch über das Geld: <code>economia</code></h4>
-<p>Ist es an, führt der Server das Geld jedes Spielers mit und nimmt nicht an, was er nicht belegen kann.</p>
+<p>An: Der Server führt Buch über das Geld jedes Spielers und erkennt nicht an, was er nicht belegen kann.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Höchster Verdienst je Stunde: <code>ganancia_hora</code></h4>
-<p>Das Höchste, was in einer Uhrstunde mit Arbeit, Verkäufen, Glücksspiel und Beute auf der Straße verdient werden kann, in Euro. Was der Server selbst gibt, zählt nicht.</p>
+<h4>Höchste Einnahmen je Stunde: <code>ganancia_hora</code></h4>
+<p>Das Höchste, was man in einer Uhrenstunde mit Aufträgen, Verkäufen, Glücksspiel und Beute auf der Straße verdienen kann, in Euro. Was der Server selbst gibt, zählt nicht.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 1000000000.</li>
 <li>Vorgabe: <code>30000</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Stunden an Verdienst, die sich ansammeln dürfen: <code>ganancia_acumula</code></h4>
-<p>Der nicht genutzte Stundenverdienst verfällt nicht: Er wird bis zu dieser Stundenzahl aufgehoben, auch während man weg ist, sodass eine gute Serie ganz hineinpasst. Mit 1 gibt es nie mehr Spielraum als den einer Stunde.</p>
+<h4>Stunden an Einnahmen, die sich ansammeln können: <code>ganancia_acumula</code></h4>
+<p>Die Einnahmen der Stunde, die ein Spieler nicht nutzt, gehen nicht verloren: Sie werden bis zu dieser Zahl von Stunden aufbewahrt, auch während seiner Abwesenheit, so dass eine gute Serie ganz hineinpasst. Bei 1 gibt es nie mehr Platz als den einer Stunde.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 1 und 48.</li>
 <li>Vorgabe: <code>3</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Anerkannte wiederholbare Aufträge je Stunde und Art: <code>encargos_hora</code></h4>
-<p>Wirklich abgeschlossene Aufträge, Kämpfe im Fitnessstudio, Überfälle und Autoaufträge verbrauchen den Stundenverdienst nicht: Der Server nimmt sie an, bis zu dieser Zahl je Art und Stunde. Mit 0 nimmt er keine an, und alle zählen zum Stundenverdienst. Achtung: Der Server sieht nicht, wie diese Aufträge gespielt werden, und es gibt etwa fünfzehn Arten. Ohne weitere Grenze könnte ein manipuliertes Spiel jede Stunde diese Zahl je Art zum Höchstlohn verlangen, Hunderttausende Euro: Deshalb gilt zusätzlich die Eurogrenze je Stunde für wiederholbare Aufträge.</p>
+<h4>Anerkannte wiederholbare Aufträge je Stunde, je Art: <code>encargos_hora</code></h4>
+<p>Verträge, Prügeleien im Fitnessstudio, Überfälle und Autoaufträge, die wirklich erledigt werden, verbrauchen die Einnahmen der Stunde nicht: Der Server nimmt sie an, bis zu dieser Zahl je Stunde und Art. Bei 0 nimmt er keine an, und alle zählen gegen die Einnahmen der Stunde. Achtung: Der Server sieht nicht, wie diese Aufträge gespielt werden, und es sind etwa fünfzehn Arten. Ohne weitere Grenze könnte ein verändertes Spiel jede Stunde diese Zahl jeder Art zur Höchstbezahlung beanspruchen, Hunderttausende Euro: Deshalb gilt zusätzlich die Euro-Grenze je Stunde für wiederholbare Aufträge.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 1000.</li>
 <li>Vorgabe: <code>6</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Euro je Stunde aus anerkannten wiederholbaren Aufträgen, alle zusammen: <code>encargos_euros_hora</code></h4>
-<p>Das Höchste, was in einer Stunde aus allen wiederholbaren Aufträgen zusammen angenommen wird, in Euro, ohne den Stundenverdienst zu verbrauchen. Alles darüber zählt zum Stundenverdienst. Mit 0 gilt nur die Grenze jeder Art.</p>
+<p>Das Höchste, was in einer Stunde aus allen wiederholbaren Aufträgen zusammen angenommen wird, in Euro, ohne die Einnahmen der Stunde zu verbrauchen. Was darüber hinausgeht, zählt gegen die Einnahmen der Stunde. Bei 0 gibt es keine Grenze außer der je Art.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 1000000000.</li>
 <li>Vorgabe: <code>60000</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Getrennt bezahlte Missionen der Geschichte je Stunde: <code>misiones_hora</code></h4>
-<p>Der Server sieht nicht, wie Missionen der Geschichte gespielt werden: Ihre Belohnung wird angenommen, ohne den Stundenverdienst zu verbrauchen, bis zu dieser Zahl von Missionen je Stunde, mit mindestens einer Minute dazwischen. Die übrigen zählen zum Stundenverdienst. Jede Mission wird je Konto nur einmal bezahlt. Mit 0 zählen alle zum Stundenverdienst.</p>
+<h4>Missionen der Geschichte, die je Stunde einzeln bezahlt werden: <code>misiones_hora</code></h4>
+<p>Der Server sieht nicht, wie die Missionen der Geschichte gespielt werden: Ihre Belohnung wird bis zu dieser Zahl von Missionen pro Stunde anerkannt, ohne die Einnahmen der Stunde zu verbrauchen, mit mindestens einer Minute dazwischen. Die übrigen zählen gegen die Einnahmen der Stunde. Jede Mission wird pro Konto nur einmal bezahlt. Bei 0 zählen alle gegen die Einnahmen der Stunde.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 1000.</li>
 <li>Vorgabe: <code>6</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Höchster anerkannter Lohn eines wiederholbaren Auftrags: <code>encargo_max</code></h4>
-<p>Das Höchste, was vom Lohn eines einzelnen wiederholbaren Auftrags angenommen wird, in Euro. Was darüber liegt, zählt zum Stundenverdienst.</p>
+<h4>Höchste anerkannte Bezahlung für einen wiederholbaren Auftrag: <code>encargo_max</code></h4>
+<p>Das Höchste, was von der Bezahlung eines einzelnen wiederholbaren Auftrags angenommen wird, in Euro. Was darüber liegt, zählt gegen die Einnahmen der Stunde.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 1000000000.</li>
 <li>Vorgabe: <code>15000</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Höchstes Startgeld: <code>saldo_inicial</code></h4>
-<p>Das Höchste, womit eine neue Figur beginnen kann, in Euro.</p>
+<p>Das Höchste, womit eine neue Figur anfangen kann, in Euro.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 1000000000.</li>
 <li>Vorgabe: <code>5000</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Stunden, die ein Fahrzeug auf der Straße bleibt: <code>vehiculos_horas</code></h4>
-<p>Wie viele echte Stunden ein auf der Straße gelassenes Fahrzeug dort bleibt.</p>
+<p>Echte Stunden, die ein auf der Straße abgestelltes Fahrzeug dort bleibt.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 1 und 8760.</li>
 <li>Vorgabe: <code>12</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Geparkte Fahrzeuge je Spieler: <code>vehiculos_por_jugador</code></h4>
-<p>Wie viele Fahrzeuge jeder auf der Straße geparkt haben kann. Kommt eines dazu, verschwindet das älteste. Seit 1.8.4 speichert der Server Werkstattumbauten schon beim Kauf, und beim nächsten Anmelden bekommt jeder dasselbe Fahrzeug zurück, ohne Kopien: Früher blieb beim erneuten Verbinden eine Kopie ohne Umbauten liegen, die zu dieser Grenze zählte und echte Fahrzeuge verschwinden lassen konnte. Dafür müssen Server und Spiel aktualisiert sein.</p>
+<p>Wie viele Fahrzeuge jeder Spieler auf der Straße geparkt haben kann. Kommt eines mehr dazu, verschwindet das älteste. Seit 1.8.4 speichert der Server Werkstattausbauten sofort beim Kauf, und beim Wiederanmelden bekommt jeder Spieler dasselbe Fahrzeug zurück, ohne Kopien: Früher blieb beim erneuten Verbinden eine Kopie ohne Ausbauten zurück, die für diese Grenze zählte und echte Fahrzeuge verschwinden lassen konnte. Dafür müssen Server und Spiel aktualisiert sein.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 1 und 100.</li>
 <li>Vorgabe: <code>3</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h3>Wohnungen und Geschäfte</h3>
-<p>Verkaufen, sie durch Fernbleiben verlieren und dafür sorgen, dass niemand alle Geschäfte an sich reißt.</p>
+<p>Verkaufen, Verlust durch Fernbleiben und dafür sorgen, dass niemand sich alle Geschäfte unter den Nagel reißt.</p>
 <h4>Verkauf an den Markt, in Prozent: <code>venta_mercado</code></h4>
-<p>Der Prozentsatz des Preises, den zurückbekommt, wer sein Haus oder Geschäft an den Markt verkauft.</p>
+<p>Der Prozentsatz des Preises, den man zurückbekommt, wenn man Haus oder Geschäft an den Markt verkauft.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 100.</li>
 <li>Vorgabe: <code>70</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Tage ohne Beitritt, bis man Besitz verliert: <code>propiedad_dias</code></h4>
-<p>Nach wie vielen echten Tagen ohne Beitritt der Besitz eines Spielers wieder auf den Markt kommt. Sein Anteil wird für ihn aufbewahrt.</p>
+<h4>Tage ohne Besuch, bis der Besitz verloren geht: <code>propiedad_dias</code></h4>
+<p>Echte Tage ohne Besuch, nach denen der Besitz eines Spielers wieder auf den Markt kommt. Der Anteil wird für ihn aufbewahrt.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 1 und 3650.</li>
 <li>Vorgabe: <code>30</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Geschäfte je Spieler: <code>negocios_max</code></h4>
-<p>Wie viele Geschäfte ein Spieler gleichzeitig besitzen kann, damit niemand alle an sich reißt. Mit 0 gibt es keine Grenze. Hat jemand mehr, als die Grenze erlaubt, gehen um Mitternacht die zuletzt gekauften zurück an den Markt, und er bekommt zurück, was er bezahlt hat.</p>
+<p>Wie viele Geschäfte ein Spieler gleichzeitig besitzen kann, damit niemand alle an sich nimmt. Bei 0 gibt es keine Grenze. Hat jemand mehr, als die Grenze erlaubt, kommen um Mitternacht die zuletzt gekauften wieder auf den Markt, und das Gezahlte wird erstattet.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 1000.</li>
 <li>Vorgabe: <code>3</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Ein fremdes Geschäft mit Gewalt übernehmen, in Prozent seines Preises: <code>compra_forzosa</code></h4>
-<p>Jeder Spieler kann das Geschäft eines anderen übernehmen, indem er ihm diesen Prozentsatz des Preises zahlt, auch wenn dieser nicht verkaufen will. Der Besitzer bekommt das Geld. Nicht bei Geschäften deiner Bande oder einer verbündeten Bande. Mit 0 geht es nicht.</p>
+<h4>Das Geschäft eines anderen mit Gewalt an sich reißen, in Prozent seines Preises: <code>compra_forzosa</code></h4>
+<p>Jeder Spieler kann das Geschäft eines anderen an sich reißen, indem er ihm diesen Prozentsatz des Preises zahlt, auch wenn es nicht zum Verkauf steht. Das Geld geht an den Besitzer. Nicht bei den Geschäften deiner Bande oder einer verbündeten Bande. Bei 0 geht es nicht.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 10000.</li>
 <li>Vorgabe: <code>200</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Schutztage für ein neu gekauftes Geschäft: <code>forzosa_dias</code></h4>
-<p>So viele echte Tage nach dem Kauf kann niemand das Geschäft mit Gewalt übernehmen.</p>
+<p>So viele echte Tage nach dem Kauf kann niemand dieses Geschäft mit Gewalt an sich reißen.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 365.</li>
 <li>Vorgabe: <code>3</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Markt für Häuser, Geschäfte, Waffen und Fahrzeuge: <code>mercado_precios</code></h4>
-<p>Mit si führt der Server die Preise: Jedes Haus, Geschäft, jede Waffe und jedes Fahrzeug im Verkauf ist so viel wert, wie Viertel, Angebot und Nachfrage, Regen, Feste, Saisonereignisse und die Nachfrage der Geschäfte es ergeben, und ändert sich jeden Tag ein wenig. Die Spieler sehen im Markt auf Handy und Laptop nach und zahlen diesen Preis im Laden; beim Kauf eines Hauses oder Geschäfts prüft der Server, dass es der genannte ist. Dafür braucht es das Spiel ab 1.8.7. Mit no gelten die üblichen Preise.</p>
+<p>Bei Ja führt der Server die Preise: Jedes Haus, Geschäft, Fahrzeug und jede Waffe, die zum Verkauf stehen, ist nach Bezirk, Angebot und Nachfrage, Regen, Festen, Saisonereignissen und Nachfrage nach Geschäften etwas wert, und das ändert sich jeden Tag ein wenig. Die Spieler sehen es unter „Der Markt“ am Handy und am Laptop und zahlen im Laden diesen Preis; beim Kauf eines Hauses oder Geschäfts prüft der Server, dass es der ist, den er genannt hat. Dafür braucht es Version 1.8.7 des Spiels oder neuer. Bei Nein gelten die gewöhnlichen Preise.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>no</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Minuten, die ein Marktpreis gilt: <code>mercado_ventana</code></h4>
-<p>Wie viele echte Minuten zwischen zwei neuen Preisen des Servers liegen und wie lange danach ein früherer beim Kauf noch gilt. Bei abgeschaltetem Markt zählt das nicht.</p>
+<p>Wie viele echte Minuten zwischen neuen Preisen des Servers liegen und wie lange danach ein früherer beim Kauf noch gilt. Bei ausgeschaltetem Markt zählt das nicht.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 1 und 1440.</li>
 <li>Vorgabe: <code>10</code>.</li>
@@ -1421,7 +1422,7 @@ a { color: #9fd0ff; }
 </ul>
 <h3>Banden und Gebiete</h3>
 <p>Was es kostet, eine Bande zu gründen, ein Viertel zu beanspruchen und einen Krieg zu erklären.</p>
-<h4>Preis für die Gründung einer Bande: <code>precio_banda</code></h4>
+<h4>Preis einer Bandengründung: <code>precio_banda</code></h4>
 <p>In Euro.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 1000000000.</li>
@@ -1429,35 +1430,35 @@ a { color: #9fd0ff; }
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Höchstzahl der Mitglieder einer Bande: <code>banda_miembros_max</code></h4>
-<p>Den Boss mitgezählt. Mit 0 ohne Grenze: Jedes Viertel braucht trotzdem Leute, die es halten.</p>
+<p>Den Boss mitgezählt. Bei 0 ohne Grenze: Jedes Viertel braucht trotzdem Leute, um es zu halten.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 1000.</li>
 <li>Vorgabe: <code>0</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Preis für das Beanspruchen eines Viertels: <code>precio_barrio</code></h4>
-<p>In Euro, aus der Bandenkasse.</p>
+<p>In Euro, aus der Kasse der Bande.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 1000000000.</li>
 <li>Vorgabe: <code>3000</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Tägliche Einnahmen jedes Viertels: <code>renta_barrio</code></h4>
-<p>Was jedes Viertel um Mitternacht in die Bandenkasse bringt, in Euro.</p>
+<h4>Tägliche Einnahme jedes Viertels: <code>renta_barrio</code></h4>
+<p>Was jedes Viertel um Mitternacht in die Kasse der Bande bringt, in Euro.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 1000000000.</li>
 <li>Vorgabe: <code>300</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Preis einer Kriegserklärung: <code>precio_guerra</code></h4>
-<p>In Euro, aus der Bandenkasse.</p>
+<p>In Euro, aus der Kasse der Bande.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 1000000000.</li>
 <li>Vorgabe: <code>1000</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Minuten bis zum Beginn eines Krieges: <code>guerra_espera</code></h4>
-<p>Echte Minuten zwischen der Kriegserklärung und dem Beginn.</p>
+<h4>Minuten, bis ein Krieg beginnt: <code>guerra_espera</code></h4>
+<p>Echte Minuten zwischen der Kriegserklärung und ihrem Beginn.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 1 und 10080.</li>
 <li>Vorgabe: <code>20</code>.</li>
@@ -1473,37 +1474,37 @@ a { color: #9fd0ff; }
 <h3>Rollenspiel und Zusammenleben</h3>
 <p>Die Chatkanäle, um deine Figur zu spielen, und was du von den anderen Spielern hörst.</p>
 <h4>Rollenspielkanäle: <code>rol</code></h4>
-<p>Ist es an, haben die Spieler einen Kanal, um in der Rolle zu sprechen, den nur die in der Nähe hören, einen für außerhalb der Rolle, den der ganze Server hört, einen Befehl, um zu beschreiben, was ihre Figur tut, und eine Profilzeile, die andere lesen können. Ist es aus, bleibt nur der normale Chat.</p>
+<p>An: Die Spieler haben einen Kanal, um in der Rolle zu sprechen, den nur Leute in der Nähe hören, einen für außerhalb der Rolle, den der ganze Server hört, einen Befehl, um zu beschreiben, was ihre Figur tut, und eine Profilzeile, die andere lesen können. Aus: Es bleibt nur der gewöhnliche Chat.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Wie viele Meter weit man in der Rolle Gesagtes hört: <code>rol_metros</code></h4>
-<p>Wie weit zu hören ist, was jemand in der Rolle sagt, und die Handlungen, die er beschreibt. Was außerhalb der Rolle gesagt wird, erreicht immer den ganzen Server.</p>
+<h4>Meter, so weit das in der Rolle Gesagte reicht: <code>rol_metros</code></h4>
+<p>Wie weit zu hören ist, was ein Spieler in der Rolle sagt, und die Handlungen, die er beschreibt. Was außerhalb der Rolle gesagt wird, erreicht immer den ganzen Server.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 5 und 2000.</li>
 <li>Vorgabe: <code>30</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Autoradio anderer Spieler: <code>radio_coches</code></h4>
-<p>Ist es an, hört, wer in der Nähe des Fahrzeugs eines anderen ist, leise den Spielsender, der dort läuft. Geteilt wird nur, welcher Sender es ist: Musik oder Persönliches wird nie übertragen. Ist es aus, hört man niemandes Radio.</p>
+<h4>Autoradio der anderen Spieler: <code>radio_coches</code></h4>
+<p>An: Wer nahe am Fahrzeug eines anderen Spielers steht, hört leise den Spielsender, den er eingeschaltet hat. Geteilt wird nur, welcher Sender des Spiels es ist: Musik oder Persönliches wird nie übertragen. Aus: Niemandes Radio ist zu hören.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h3>Ehrliches Leben</h3>
-<p>Feste Verträge mit ihrem Gehalt, wie Läden jeden nach seinem Ansehen behandeln, und Spielelemente zwischen Spielern.</p>
-<h4>Gehälter für feste Verträge: <code>nominas</code></h4>
-<p>Ist es an, bekommt, wer im Arbeitsamt einen festen Vertrag unterschreibt, am Ende jedes Zeitraums sein Gehalt. Der Server zahlt es: Er zählt die Schichten und legt den Betrag fest, der aus den Spieldaten kommt und den Stundenverdienst nicht verbraucht. Ist es aus, gibt es auf diesem Server keine festen Verträge. Die Welt des Servers muss aus Version 1.7.1 oder neuer sein.</p>
+<p>Feste Verträge mit Lohn, wie die Läden jeden Spieler nach seinem Ansehen behandeln, und Mechaniker unter den Spielern.</p>
+<h4>Löhne für feste Verträge: <code>nominas</code></h4>
+<p>An: Wer beim Arbeitsamt einen festen Vertrag unterschreibt, bekommt am Ende jedes Zeitraums seinen Lohn. Den zahlt der Server: Er zählt die Schichten und legt den Betrag fest, der aus den Spieldaten kommt und die Einnahmen der Stunde nicht verbraucht. Aus: Auf diesem Server gibt es keine festen Verträge. Die Welt des Servers muss mindestens Version 1.7.1 sein.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Höchstbetrag je Gehalt: <code>nomina_max</code></h4>
-<p>Das Höchste, was der Server für das Gehalt eines Zeitraums zahlt, in Euro, was Spielwelt oder ein Mod auch sagen.</p>
+<h4>Höchster Lohn je Abrechnung: <code>nomina_max</code></h4>
+<p>Das Höchste, was der Server für den Lohn eines Zeitraums zahlt, in Euro, egal, was die Spielwelt oder ein Mod sagt.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 1000000000.</li>
 <li>Vorgabe: <code>2000</code>.</li>
@@ -1516,47 +1517,47 @@ a { color: #9fd0ff; }
 <li>Vorgabe: <code>3</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Rabatte in Läden nach Ansehen: <code>trato_prestigio</code></h4>
-<p>Ist es an, geben Läden Leuten mit gutem Namen bei den Nachbarn einen kleinen Rabatt und nehmen von Leuten mit sehr schlechtem mehr, wie beim Spielen ohne Server auf der sanften Stufe. Das merken nur Spieler mit Version 1.7.1 oder neuer. Ist es aus, zahlen alle gleich viel.</p>
+<h4>Rabatte in den Läden nach Ansehen: <code>trato_prestigio</code></h4>
+<p>An: Die Läden geben Leuten mit gutem Namen in der Nachbarschaft einen kleinen Rabatt und verlangen von denen mit sehr schlechtem mehr, wie beim Offline-Spiel auf der milden Stufe. Nur Spieler ab Version 1.7.1 merken es. Aus: Alle zahlen dasselbe.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Spielelemente zwischen Spielern: <code>mecanicos_jugadores</code></h4>
-<p>Ist es an, kann, wer als Mechaniker in einer Werkstatt arbeitet, das Auto eines anderen Spielers reparieren, das in diese Werkstatt kommt, die Pannenrufe annehmen, die andere vom Handy aus absetzen (das Auto auf der Straße richten oder in eine Werkstatt abschleppen), und bei einer großen Reparatur eines anderen Mechanikers mitmachen. Der Server legt den Preis fest, bucht beim Kunden ab, bezahlt die Mechaniker nach dem, was jeder getan hat, und hinterlässt das Auto repariert; er prüft, dass alle in derselben Werkstatt sind und die Arbeit getan wird. Arbeitet niemand als Mechaniker, reparieren die Werkstätten wie immer. Dafür braucht es das Spiel ab 1.8.1. Ist es aus, bleibt alles wie früher.</p>
+<h4>Mechaniker unter den Spielern: <code>mecanicos_jugadores</code></h4>
+<p>An: Wer in einer Werkstatt als Mechaniker arbeitet, kann das Auto eines anderen Spielers reparieren, das in diese Werkstatt kommt, die Pannenrufe annehmen, die andere vom Handy aus absetzen (das Auto auf der Straße reparieren oder in eine Werkstatt schleppen), und bei einer großen Reparatur mit jemandem aus der Mechanik zusammenarbeiten. Der Server legt den Preis fest, kassiert bei der Kundschaft, bezahlt die Leute aus der Mechanik nach dem, was sie jeweils getan haben, und gibt das Auto repariert zurück; er prüft, dass alle in derselben Werkstatt sind und die Arbeit getan ist. Arbeitet niemand in der Mechanik, reparieren die Werkstätten wie gewohnt. Dafür braucht es Version 1.8.1 des Spiels oder neuer. Aus: Alles bleibt wie bisher.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Preis der Reparaturen zwischen Spielern, in Prozent: <code>taller_precio_pct</code></h4>
-<p>Die Tarife für Reparaturen und Pannenhilfe zwischen Spielern kommen aus den Spieldaten, je nach Schaden des Autos. Mit 100 wird genau das verlangt; mit 50 die Hälfte; mit 200 das Doppelte.</p>
+<h4>Preis für Reparaturen unter Spielern, in Prozent: <code>taller_precio_pct</code></h4>
+<p>Die Tarife für Reparaturen und Pannenhilfe zwischen Spielern kommen aus den Spieldaten, nach dem Schaden des Autos. Bei 100 wird das verlangt; bei 50 die Hälfte; bei 200 das Doppelte.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 10 und 1000.</li>
 <li>Vorgabe: <code>100</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Höchstpreis einer Reparatur zwischen Spielern: <code>taller_precio_max</code></h4>
-<p>Das Höchste, was für eine Reparatur oder Pannenhilfe zwischen Spielern verlangt wird, in Euro, was der Tarif auch sagt.</p>
+<h4>Höchstpreis einer Reparatur unter Spielern: <code>taller_precio_max</code></h4>
+<p>Das Höchste, was für eine Reparatur oder Pannenhilfe zwischen Spielern verlangt wird, in Euro, egal, was der Tarif sagt.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 1 und 1000000.</li>
 <li>Vorgabe: <code>3000</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Sekunden, die ein Pannenruf wartet: <code>aviso_espera</code></h4>
-<p>Wie lange ein Pannenruf darauf wartet, dass ein Mechaniker ihn annimmt, bevor dem Anrufer gesagt wird, dass niemand kommt und der übliche Abschleppwagen folgt. Mit 0 gilt, was die Spieldaten sagen.</p>
+<p>Wie lange ein Pannenruf darauf wartet, dass jemand aus der Mechanik ihn annimmt, bevor der rufenden Person gesagt wird, dass niemand kommt und der gewöhnliche Abschleppwagen folgt. Bei 0 gilt, was die Spieldaten vorgeben.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 3600.</li>
 <li>Vorgabe: <code>0</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h3>Die Stadt</h3>
-<p>Die Liga Atlético Bravo mit ihren Wetten und der Schutz während Szenen in Abschnitten.</p>
-<h4>Liga Atlético Bravo und ihre Wetten: <code>liga_futbol</code></h4>
-<p>Ist sie an, führt der Server die Saison des Atlético Bravo, für alle gleich: dieselben Spiele, Ergebnisse und Tabelle. Ergebnisse kennt man erst beim Anpfiff. Wetten kann man im Stadion und in Wettbüros: Der Server bucht den Einsatz ab, vermerkt ihn und zahlt beim Spielende den Gewinn aus, ohne den Stundenverdienst zu verbrauchen. Dafür braucht es das Spiel ab 1.8.1. Ist sie aus, ist die Stadionkarte gratis, und Wetten gibt es nicht.</p>
+<p>Die Liga von Atlético Bravo mit ihren Wetten und die Sicherheit während der Szenen mit mehreren Schritten.</p>
+<h4>Liga von Atlético Bravo und ihre Wetten: <code>liga_futbol</code></h4>
+<p>An: Die Saison von Atlético Bravo führt der Server, und sie ist für alle gleich: dieselben Spiele, dieselben Ergebnisse und dieselbe Tabelle. Ergebnisse kennt man erst, wenn das jeweilige Spiel beginnt. Wetten kann man im Stadion und in Wettbüros: Der Server kassiert den Einsatz, vermerkt ihn und zahlt am Spielende den Gewinn aus, ohne die Einnahmen der Stunde zu verbrauchen. Dafür braucht es Version 1.8.1 des Spiels oder neuer. Aus: Die Stadionkarte ist gratis, und es gibt keine Wetten.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
@@ -1567,82 +1568,82 @@ a { color: #9fd0ff; }
 <li>Vorgabe: <code>500</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Gleichzeitige Fußballwetten: <code>apuestas_a_la_vez</code></h4>
+<h4>Fußballwetten auf einmal: <code>apuestas_a_la_vez</code></h4>
 <p>Wie viele offene Wetten ein Spieler gleichzeitig haben kann.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 1 und 50.</li>
 <li>Vorgabe: <code>5</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Geschützt während Szenen: <code>escenas_a_salvo</code></h4>
-<p>Ist es an, kann man mitten in einer Szene, die in einem Gebäude Schritt für Schritt abläuft (Unterricht, Prüfung, Schicht im Museum, Fußballspiel von der Tribüne, Messe), weder verletzt noch ausgeraubt werden und auch niemanden verletzen, bis man sie verlässt. Aus einem Kampf kann sich niemand in eine Szene retten. Ist es aus, kann man wie jeder andere angegriffen werden. Das merken Spieler ab Version 1.8.1.</p>
+<h4>Während Szenen in Sicherheit: <code>escenas_a_salvo</code></h4>
+<p>An: Wer mitten in einer Szene mit mehreren Schritten in einem Gebäude ist (ein Unterricht, eine Prüfung, eine Schicht im Museum, ein Spiel auf der Tribüne, eine Messe), kann nicht verletzt oder ausgeraubt werden und auch niemanden verletzen, bis er sie verlässt. Wer aus einem Kampf kommt, kann nicht durch das Betreten einer Szene entkommen. Aus: Man kann ihn angreifen wie jeden anderen. Spieler ab Version 1.8.1 merken es.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h3>Straße, Markt und Saison</h3>
-<p>Die Zettel und Echos der Spieler, die Auftragsbörse, die Wirtschaftsmeldungen und die Saisonereignisse.</p>
-<h4>Zettel der Spieler: <code>notas_jugadores</code></h4>
-<p>Ist es an, kann jeder dort, wo er ist, gesprochene Zettel hinterlassen, aus Sätzen einer Liste (Vorsicht: Polizei, Gutes Versteck), ohne freien Text. Wer in der Nähe vorbeikommt, hört sie und kann sie bewerten; die schlecht bewerteten verschwinden, und alle verfallen. Ansehen und löschen kann man sie im Verwaltungsfenster und mit dem Befehl notas. Dafür braucht es das Spiel ab 1.8.3. Ist es aus, werden weder welche hinterlassen noch gehört.</p>
+<h3>Straße, Markt und Jahreszeit</h3>
+<p>Die Notizen und Echos der Spieler, die Auftragsbörse, die Wirtschaftsmeldungen und die Saisonereignisse.</p>
+<h4>Notizen der Spieler: <code>notas_jugadores</code></h4>
+<p>An: Jeder Spieler kann dort, wo er ist, gesprochene Notizen hinterlassen, zusammengesetzt aus Sätzen einer Liste (Vorsicht: Polizei, Gutes Versteck), ohne freien Text. Wer in der Nähe vorbeikommt, hört sie und kann sie bewerten; die schlecht bewerteten verschwinden, und alle verfallen. Man sieht und löscht sie im Verwaltungsfenster und mit dem Befehl notas. Dafür braucht es Spielversion 1.8.3 oder neuer. Aus: Es werden keine hinterlassen oder gehört.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Echos der Gefallenen: <code>ecos_caidas</code></h4>
-<p>Ist es an, bleibt dort, wo ein Spieler fällt, für ein paar Minuten ein Echo: Wer in der Nähe vorbeikommt, hört einen Sound und kann anhören, was ihm passiert ist. Ist es aus, bleibt nichts.</p>
+<h4>Echos der Gestürzten: <code>ecos_caidas</code></h4>
+<p>An: Wo ein Spieler zu Boden geht, bleibt ein paar Minuten lang ein Echo: Wer in der Nähe vorbeikommt, hört ein Geräusch und kann anhören, was passiert ist. Aus: Es bleibt nichts zurück.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Auftragsbörse unter Spielern: <code>lonja</code></h4>
-<p>Ist es an, kann man vom Handy aus Gegenstände oder Ware zu einem Preis anfordern. Der Server bucht den ganzen Betrag sofort ab und hinterlegt ihn; ein anderer Spieler erfüllt den Auftrag, auch wenn beide nicht gleichzeitig da sind, und der Server tauscht in einem Zug. Was nicht rechtzeitig erfüllt oder storniert wird, geht an den Auftraggeber zurück. Ist es aus, gibt es keine Auftragsbörse; bestehende Aufträge bleiben gespeichert und kommen bei Ablauf zurück.</p>
+<p>An: Ein Spieler kann am Handy Gegenstände oder Ware zu einem Preis anfordern. Der Server kassiert den Betrag sofort und hält ihn als Pfand; ein anderer Spieler erfüllt den Auftrag, auch wenn beide nicht gleichzeitig da sind, und der Server macht den Tausch auf einmal. Was nicht rechtzeitig erfüllt oder abgesagt wird, geht an die anfordernde Person zurück. Aus: Es gibt keine Auftragsbörse; vorhandene Aufträge bleiben gespeichert und gehen zurück, wenn sie verfallen.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Gemeinschaft der Spieler: <code>comunidad_jugadores</code></h4>
-<p>Ist es an, können die Spieler im Menü Online Allianzen gründen, Schlagzeilen in der Spielerpresse veröffentlichen, in einen Hilfsfonds einzahlen, der Gefallenen hilft, sich als Mentor anbieten oder um einen bitten, Verträge mit Hinterlegung schließen und Gegenstände aus der Auftragsbörse versteigern. Dafür braucht es das Spiel ab 1.8.6. Ist es aus, nichts davon.</p>
+<h4>Spielergemeinschaft: <code>comunidad_jugadores</code></h4>
+<p>An: Über das Menü „Online“ können Spieler Bündnisse gründen, Schlagzeilen in der Spielerpresse veröffentlichen, in eine gemeinsame Hilfskasse einzahlen, die den Gestürzten hilft, um eine Patenschaft bitten oder sie anbieten, Verträge mit Pfand schließen und an der Auftragsbörse Gegenstände versteigern. Dafür braucht es Version 1.8.6 des Spiels oder neuer. Aus: nichts davon.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Regeln des Servers: <code>normas_servidor</code></h4>
-<p>Die Regeln deines Servers, die jeder in der Gemeinschaft lesen kann. Leer: Es gibt keine.</p>
+<p>Die Regeln deines Servers, die jeder Spieler unter „Spielergemeinschaft“ lesen kann. Leer: keine.</p>
 <ul>
-<li>Ein Text von bis zu 600 Zeichen.</li>
+<li>Ein Text mit höchstens 600 Buchstaben.</li>
 <li>Vorgabe: leer.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Grenze je Stunde für Auszahlungen der Auftragsbörse: <code>lonja_tope_hora</code></h4>
-<p>Das Höchste, was man je Stunde an der Börse einnehmen kann, in Euro. Was darüber liegt, geht nicht verloren: Es kommt in der nächsten Stunde. Zurückkommende Hinterlegungen zählen nicht. Mit 0 keine Grenze.</p>
+<h4>Auszahlungsgrenze der Börse je Stunde: <code>lonja_tope_hora</code></h4>
+<p>Das Höchste, was ein Spieler pro Stunde an der Börse kassieren kann, in Euro. Was darüber liegt, geht nicht verloren: Es wird in der nächsten Stunde kassiert. Zurückkommende Pfänder zählen nicht. Bei 0 ohne Grenze.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 100000000.</li>
 <li>Vorgabe: <code>20000</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Wirtschaftsmeldungen: <code>boletin_economico</code></h4>
-<p>Ist es an, hängen die Preise auf dem Schwarzmarkt (gestohlene Autos auf dem Schrottplatz und gestohlene Sachen im Pfandhaus) davon ab, was alle Spieler verkaufen, innerhalb der Grenzen der Spieldaten, und jeden Spielmontag liest das Radio Meldungen dazu, wie sie sich geändert haben. Eingestellt und abgelesen werden sie mit dem Befehl mercado. Ist es aus, gelten die üblichen Preise.</p>
+<p>An: Die Preise auf dem Schwarzmarkt (gestohlene Autos beim Schrottplatz und gestohlene Sachen im Pfandhaus) richten sich danach, was alle Spieler verkaufen, innerhalb der Grenzen der Spieldaten, und jeden Montag im Spiel liest das Radio einen Bericht vor, wie sie sich verändert haben. Man passt sie mit dem Befehl mercado an und liest sie damit. Aus: Es gelten die gewöhnlichen Preise.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Saisonereignisse: <code>sucesos_temporada</code></h4>
-<p>Ist es an, kann die Verwaltung ein Ereignis aus der Liste der Spieldaten starten, eine Belagerung durch die Hafenwache, eine Sendung zum Abfangen, eine Party mit Bonus auf Lieferungen, sofort oder zu einer festen Uhrzeit, im Verwaltungsfenster oder mit dem Befehl temporada. Ein Piratensender kündigt es an, es wirkt wirklich, und am Ende wird der Ausgang angesagt. Ist es aus, wird keines gestartet, und das laufende endet.</p>
+<p>An: Die Verwaltung kann ein Ereignis aus der Liste der Spieldaten auslösen, eine Belagerung der Hafenwache, eine Ladung zum Abfangen, ein Fest mit Prämie auf Lieferungen, sofort oder zu einer Uhrzeit, aus dem Verwaltungsfenster oder mit dem Befehl temporada. Ein Piratensender sagt es an, es hat echte Wirkung, und wie es endet, wird angesagt. Aus: Es wird keines ausgelöst, und das laufende endet.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h3>Online-Inhalte</h3>
-<p>Was von den Offline-Inhalten online gespielt wird: ein ganzes Profil oder, nach Maß, Alltag, Berufe, Geschäfte, Kundschaft, Angeln, Straftaten und Geschichten.</p>
+<p>Was online von dem gespielt wird, was es offline gibt: ein ganzes Profil oder, nach Maß, Leben, Berufe, Geschäfte, Kundschaft, Angeln, Straftaten und Geschichten.</p>
 <h4>Inhaltsprofil: <code>perfil_contenido</code></h4>
-<p>Was von dem, was das Spiel ohne Server hat, online gespielt wird. Mit Basis wie immer: Alles, was auf einem Server bisher aus war, bleibt aus. Mit vollem Rollenspiel wird fast alles gespielt: eigene Geschäfte, Kundschaft, Alltag, Berufe, die Bande aus Figuren, Straftaten auf eigene Faust, Geschichten, Epochen und Glücksspiel privat (jedes Spiel simuliert es, und der Server belegt das Geld sofort, prüft es jede Stunde und kürzt es auf seine Obergrenzen), Feste, Regeln der Welt und Angeln gemeinsam; Verletzungen aus. Mit Realismus ohne Spielerkampf wie volles Rollenspiel, dazu Verletzungen gegen die Leute des Spiels. Mit Freunden alles privat und Verletzungen auch bei Treffern zwischen Spielern. Nach Maß gilt jede Option dieses Reiters. Ein älteres Spiel als 1.8.6 spielt immer in Basis. Zurück zu Basis schaltet alles ab, ohne etwas zu löschen.</p>
+<p>Was online von dem gespielt wird, was das Spiel offline hat. Bei Basis wie immer: Alles, was früher auf einem Server abgeschaltet war, bleibt abgeschaltet. Bei vollem Rollenspiel wird fast alles gespielt: die eigenen Geschäfte, die Kundschaft, der Alltag, die Berufe, die Bande aus Figuren, Straftaten auf eigene Faust, die Geschichten, die Epochen und der Zufall, privat (das Spiel jedes Spielers simuliert es, und der Server belegt das Geld sofort, prüft es jede Stunde und kürzt es mit seinen Obergrenzen), und die Feste, die Regeln der Welt und das Angeln gemeinsam; die Verletzungen aus. Bei Realismus ohne Spielerkampf wie beim vollen Rollenspiel und zusätzlich die Verletzungen gegen die Leute des Spiels. Bei nur Freunde alles privat und die Verletzungen auch bei Schlägen zwischen Spielern. Bei nach Maß entscheidet jede der Optionen dieses Reiters. Ein Spiel, das älter als 1.8.6 ist, spielt immer in Basis. Zurück auf Basis schaltet alles ab, ohne etwas zu löschen.</p>
 <ul>
 <li>Werte:<ul>
 <li><code>basico</code>: Basis, wie immer (Core compatible).</li>
@@ -1655,10 +1656,10 @@ a { color: #9fd0ff; }
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Alltag: <code>cn_vida</code></h4>
-<p>Gesundheit, Handy, Familie, Ziele, Vermietungen, Sport, Psyche und Leben als Paar. Zählt nur beim Profil nach Maß. Mit no wie immer; mit privat simuliert es jedes Spiel, und der Server belegt und prüft das Geld. Gemeinsam zählt wie privat.</p>
+<p>Gesundheit, Handy, Familie, Ziele, Mietwohnungen, Sport, Psyche und Leben zu zweit. Zählt nur mit dem Profil „nach Maß“. Bei nein wie immer; bei privat simuliert es das Spiel jedes Spielers, und der Server belegt und prüft sein Geld. Gemeinsam zählt als privat.</p>
 <ul>
 <li>Werte:<ul>
-<li><code>no</code>: no.</li>
+<li><code>no</code>: nein.</li>
 <li><code>privado</code>: privat.</li>
 <li><code>comun</code>: gemeinsam.</li>
 </ul></li>
@@ -1666,10 +1667,10 @@ a { color: #9fd0ff; }
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Spielbare Berufe: <code>cn_oficios</code></h4>
-<p>Die dreizehn Berufe, die Rituale, Detektivarbeit und privater Sicherheitsdienst, mit ihrem Lohn. Zählt nur beim Profil nach Maß. Mit no wie immer; mit privat simuliert es jedes Spiel, und der Server belegt und prüft das Geld. Gemeinsam zählt wie privat.</p>
+<p>Die dreizehn Berufe, die Rituale, Detektiv und private Sicherheit, mit ihrer Bezahlung. Zählt nur mit dem Profil „nach Maß“. Bei nein wie immer; bei privat simuliert es das Spiel jedes Spielers, und der Server belegt und prüft sein Geld. Gemeinsam zählt als privat.</p>
 <ul>
 <li>Werte:<ul>
-<li><code>no</code>: no.</li>
+<li><code>no</code>: nein.</li>
 <li><code>privado</code>: privat.</li>
 <li><code>comun</code>: gemeinsam.</li>
 </ul></li>
@@ -1677,10 +1678,10 @@ a { color: #9fd0ff; }
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Eigene Geschäfte: <code>cn_negocios</code></h4>
-<p>Die neuen Geschäfte, die es nur im Spiel jedes Einzelnen gibt, die Werft, der frühere Besitzer und die Mieter. Zählt nur beim Profil nach Maß. Mit no wie immer; mit privat simuliert es jedes Spiel, und der Server belegt und prüft das Geld; mit gemeinsam richtet sich die Nachfrage außerdem nach dem, was alle verkaufen, und wird in den Stadtmeldungen angesagt.</p>
+<p>Die neuen Geschäfte, die es nur im Spiel jedes Spielers gibt, die Werft, der frühere Besitzer und die Mieter. Zählt nur mit dem Profil „nach Maß“. Bei nein wie immer; bei privat simuliert es das Spiel jedes Spielers, und der Server belegt und prüft sein Geld; bei gemeinsam ergibt sich außerdem die Nachfrage nach Geschäften aus dem, was alle verkaufen, und wird in den Stadtnachrichten angesagt.</p>
 <ul>
 <li>Werte:<ul>
-<li><code>no</code>: no.</li>
+<li><code>no</code>: nein.</li>
 <li><code>privado</code>: privat.</li>
 <li><code>comun</code>: gemeinsam.</li>
 </ul></li>
@@ -1688,10 +1689,10 @@ a { color: #9fd0ff; }
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Kundschaft der Geschäfte: <code>cn_clientela</code></h4>
-<p>Die Kunden, die hereinkommen, die Ware, das Personal, die Kontrollen und die Bewertungen deiner Geschäfte. Zählt nur beim Profil nach Maß. Mit no wie immer; mit privat simuliert es jedes Spiel, und der Server belegt und prüft das Geld. Gemeinsam zählt wie privat.</p>
+<p>Kundschaft, Ware, Personal, Kontrollen und Bewertungen deiner Geschäfte. Zählt nur mit dem Profil „nach Maß“. Bei nein wie immer; bei privat simuliert es das Spiel jedes Spielers, und der Server belegt und prüft sein Geld. Gemeinsam zählt als privat.</p>
 <ul>
 <li>Werte:<ul>
-<li><code>no</code>: no.</li>
+<li><code>no</code>: nein.</li>
 <li><code>privado</code>: privat.</li>
 <li><code>comun</code>: gemeinsam.</li>
 </ul></li>
@@ -1699,10 +1700,10 @@ a { color: #9fd0ff; }
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Echtes Angeln: <code>cn_pesca</code></h4>
-<p>Das Angeln mit seiner Versteigerung in der Fischhalle. Zählt nur beim Profil nach Maß. Mit no wie immer; mit privat simuliert es jedes Spiel, und der Server belegt und prüft das Geld; mit gemeinsam richtet sich außerdem der Fischpreis nach dem, was alle verkaufen.</p>
+<p>Das Angeln mit seiner Versteigerung in der Fischhalle. Zählt nur mit dem Profil „nach Maß“. Bei nein wie immer; bei privat simuliert es das Spiel jedes Spielers, und der Server belegt und prüft sein Geld; bei gemeinsam ergibt sich außerdem der Fischpreis aus dem, was alle verkaufen.</p>
 <ul>
 <li>Werte:<ul>
-<li><code>no</code>: no.</li>
+<li><code>no</code>: nein.</li>
 <li><code>privado</code>: privat.</li>
 <li><code>comun</code>: gemeinsam.</li>
 </ul></li>
@@ -1710,10 +1711,10 @@ a { color: #9fd0ff; }
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Straftaten auf eigene Faust: <code>cn_delitos</code></h4>
-<p>Hauseinbrüche, krumme Dinger, Unterwelt, Juweliergeschäft, Verkleidungen und das Gedächtnis der Straftaten, mit je Stunde begrenzter Fahndungsstufe. Zählt nur beim Profil nach Maß. Mit no wie immer; mit privat simuliert es jedes Spiel, und der Server belegt und prüft das Geld; mit gemeinsam laufen außerdem Überfälle in der Gruppe in einer privaten Szene, die der Server führt.</p>
+<p>Hauseinbrüche, zwielichtige Aufträge, die Unterwelt, das Juweliergeschäft, die Verkleidungen und das Gedächtnis des Verbrechens, mit ihrer Fahndungsstufe, je Stunde begrenzt. Zählt nur mit dem Profil „nach Maß“. Bei nein wie immer; bei privat simuliert es das Spiel jedes Spielers, und der Server belegt und prüft sein Geld; bei gemeinsam laufen außerdem Gruppenüberfälle in einer privaten Szene, die der Server führt.</p>
 <ul>
 <li>Werte:<ul>
-<li><code>no</code>: no.</li>
+<li><code>no</code>: nein.</li>
 <li><code>privado</code>: privat.</li>
 <li><code>comun</code>: gemeinsam.</li>
 </ul></li>
@@ -1721,10 +1722,10 @@ a { color: #9fd0ff; }
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Geschichten aus der Stadt und Die Wahlurne: <code>cn_historias</code></h4>
-<p>Die acht Geschichten aus der Stadt und die sieben Missionen von Die Wahlurne, mit ihrer Belohnung einmal je Konto. Zählt nur beim Profil nach Maß. Mit no wie immer; mit privat simuliert es jedes Spiel, und der Server belegt und prüft das Geld. Gemeinsam zählt wie privat.</p>
+<p>Die acht Geschichten aus der Stadt und die sieben Missionen der Wahlurne, mit ihrer Belohnung einmal je Konto. Zählt nur mit dem Profil „nach Maß“. Bei nein wie immer; bei privat simuliert es das Spiel jedes Spielers, und der Server belegt und prüft sein Geld. Gemeinsam zählt als privat.</p>
 <ul>
 <li>Werte:<ul>
-<li><code>no</code>: no.</li>
+<li><code>no</code>: nein.</li>
 <li><code>privado</code>: privat.</li>
 <li><code>comun</code>: gemeinsam.</li>
 </ul></li>
@@ -1732,23 +1733,23 @@ a { color: #9fd0ff; }
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h3>Online-Inhalte: mehr</h3>
-<p>Beim Profil nach Maß: Glücksspiel, Stadt, Feste, Regeln der Welt, Bande, Epochen, Fahrzeuge in der Tiefe und Verletzungen.</p>
+<p>Mit dem Profil nach Maß: Zufall, Stadt, Feste, Regeln der Welt, Bande, Epochen, Fahrzeuge im Detail und Verletzungen.</p>
 <h4>Glücksspiele: <code>cn_azar</code></h4>
-<p>Die Spielautomaten mit dem Startwert des Servers, der jeden Gewinn prüft, und die Pferderennen. Zählt nur beim Profil nach Maß. Mit no wie immer; mit privat simuliert es jedes Spiel, und der Server belegt und prüft das Geld; mit gemeinsam ist außerdem der Jackpot der Jackpot-Automaten für alle einer.</p>
+<p>Die Spielautomaten mit dem Zufallswert des Servers, der jeden Gewinn prüft, und die Pferderennen. Zählt nur mit dem Profil „nach Maß“. Bei nein wie immer; bei privat simuliert es das Spiel jedes Spielers, und der Server belegt und prüft sein Geld; bei gemeinsam ist außerdem der Jackpot der Jackpot-Automaten einer für alle.</p>
 <ul>
 <li>Werte:<ul>
-<li><code>no</code>: no.</li>
+<li><code>no</code>: nein.</li>
 <li><code>privado</code>: privat.</li>
 <li><code>comun</code>: gemeinsam.</li>
 </ul></li>
 <li>Vorgabe: <code>no</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Stadtleben: <code>cn_ciudad</code></h4>
-<p>Die Nächte, die Stromausfälle, die Nachrichtensendung, die Zeitung, die Radio-Talkshow, das Nachtleben für Erwachsene und die Überschneidungen zwischen den Systemen. Zählt nur beim Profil nach Maß. Mit no wie immer; mit privat simuliert es jedes Spiel, und der Server belegt und prüft das Geld. Gemeinsam zählt wie privat.</p>
+<h4>Leben der Stadt: <code>cn_ciudad</code></h4>
+<p>Die Nächte, die Stromausfälle, die Nachrichtensendung, die Zeitung, die Gesprächsrunde im Radio, das Nachtleben für Erwachsene und die Querverbindungen zwischen Systemen. Zählt nur mit dem Profil „nach Maß“. Bei nein wie immer; bei privat simuliert es das Spiel jedes Spielers, und der Server belegt und prüft sein Geld. Gemeinsam zählt als privat.</p>
 <ul>
 <li>Werte:<ul>
-<li><code>no</code>: no.</li>
+<li><code>no</code>: nein.</li>
 <li><code>privado</code>: privat.</li>
 <li><code>comun</code>: gemeinsam.</li>
 </ul></li>
@@ -1756,10 +1757,10 @@ a { color: #9fd0ff; }
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Feste des Kalenders: <code>cn_fiestas</code></h4>
-<p>Die Feste, Silvester und die Prozessionen, nach dem Tag des Servers, der für alle gilt. Zählt nur beim Profil nach Maß. Mit no wie immer; mit privat simuliert es jedes Spiel, und der Server belegt und prüft das Geld; mit gemeinsam sagt der Server außerdem allen, was heute gefeiert wird.</p>
+<p>Die Feste, Silvester und die Prozessionen, nach dem Tag des Servers, der für alle gilt. Zählt nur mit dem Profil „nach Maß“. Bei nein wie immer; bei privat simuliert es das Spiel jedes Spielers, und der Server belegt und prüft sein Geld; bei gemeinsam sagt der Server außerdem allen, was heute gefeiert wird.</p>
 <ul>
 <li>Werte:<ul>
-<li><code>no</code>: no.</li>
+<li><code>no</code>: nein.</li>
 <li><code>privado</code>: privat.</li>
 <li><code>comun</code>: gemeinsam.</li>
 </ul></li>
@@ -1767,10 +1768,10 @@ a { color: #9fd0ff; }
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Weltregeln: <code>cn_reglas</code></h4>
-<p>Die Regeln der Welt aus den Daten und den Mods, mit ihren Ereignissen. Zählt nur beim Profil nach Maß. Mit no wie immer; mit privat simuliert es jedes Spiel, und der Server belegt und prüft das Geld; mit gemeinsam sagt der Server außerdem allen gleichzeitig die Ereignisse an, die nur von Uhrzeit, Regen oder Tag abhängen.</p>
+<p>Die Weltregeln aus den Daten und den Mods, mit ihren Ereignissen. Zählt nur mit dem Profil „nach Maß“. Bei nein wie immer; bei privat simuliert es das Spiel jedes Spielers, und der Server belegt und prüft sein Geld; bei gemeinsam sagt der Server außerdem allen gleichzeitig die Ereignisse an, die nur von Uhrzeit, Regen oder Tag abhängen.</p>
 <ul>
 <li>Werte:<ul>
-<li><code>no</code>: no.</li>
+<li><code>no</code>: nein.</li>
 <li><code>privado</code>: privat.</li>
 <li><code>comun</code>: gemeinsam.</li>
 </ul></li>
@@ -1778,10 +1779,10 @@ a { color: #9fd0ff; }
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Bande aus Figuren: <code>cn_banda</code></h4>
-<p>Deine Bande aus Figuren mit Hauptquartier, Aufgaben, Fahrdienst, Geschäften, den Verhafteten und den Beerdigungen. Zählt nur beim Profil nach Maß. Mit no wie immer; mit privat simuliert es jedes Spiel, und der Server belegt und prüft das Geld. Gemeinsam zählt wie privat.</p>
+<p>Deine Bande aus Figuren mit Hauptquartier, Aufgaben, Fahrer, Geschäften, Festgenommenen und Beerdigungen. Zählt nur mit dem Profil „nach Maß“. Bei nein wie immer; bei privat simuliert es das Spiel jedes Spielers, und der Server belegt und prüft sein Geld. Gemeinsam zählt als privat.</p>
 <ul>
 <li>Werte:<ul>
-<li><code>no</code>: no.</li>
+<li><code>no</code>: nein.</li>
 <li><code>privado</code>: privat.</li>
 <li><code>comun</code>: gemeinsam.</li>
 </ul></li>
@@ -1789,21 +1790,21 @@ a { color: #9fd0ff; }
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Epochen: Zeitreisen: <code>cn_epocas</code></h4>
-<p>Die Waffen, Fahrzeuge und Leute einer anderen Zeit, die Truhe und die Sammler. Die Gegenwart hält nicht an: Die Uhr gilt für alle. Zählt nur beim Profil nach Maß. Mit no wie immer; mit privat simuliert es jedes Spiel, und der Server belegt und prüft das Geld. Gemeinsam zählt wie privat.</p>
+<p>Die Waffen, Fahrzeuge und Leute einer anderen Epoche, die Truhe und die Sammler. Die Gegenwart steht nicht still: Die Uhr gehört allen. Zählt nur mit dem Profil „nach Maß“. Bei nein wie immer; bei privat simuliert es das Spiel jedes Spielers, und der Server belegt und prüft sein Geld. Gemeinsam zählt als privat.</p>
 <ul>
 <li>Werte:<ul>
-<li><code>no</code>: no.</li>
+<li><code>no</code>: nein.</li>
 <li><code>privado</code>: privat.</li>
 <li><code>comun</code>: gemeinsam.</li>
 </ul></li>
 <li>Vorgabe: <code>no</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Fahrzeuge in der Tiefe: <code>cn_vehiculos</code></h4>
-<p>Gänge, Ladung, Fahrbahn, Pannen, Sprit und Verschleiß. Zählt nur beim Profil nach Maß. Mit no wie immer; mit privat simuliert es jedes Spiel, und der Server belegt und prüft das Geld. Gemeinsam zählt wie privat.</p>
+<h4>Fahrzeuge im Detail: <code>cn_vehiculos</code></h4>
+<p>Gänge, Ladung, Fahrbahn, Pannen, Sprit und Verschleiß. Zählt nur mit dem Profil „nach Maß“. Bei nein wie immer; bei privat simuliert es das Spiel jedes Spielers, und der Server belegt und prüft sein Geld. Gemeinsam zählt als privat.</p>
 <ul>
 <li>Werte:<ul>
-<li><code>no</code>: no.</li>
+<li><code>no</code>: nein.</li>
 <li><code>privado</code>: privat.</li>
 <li><code>comun</code>: gemeinsam.</li>
 </ul></li>
@@ -1811,10 +1812,10 @@ a { color: #9fd0ff; }
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Verletzungen und realistischer Kampf: <code>cn_heridas</code></h4>
-<p>Verletzungen nach Körperstelle, Blutung, Munition, Sperrfeuer und Querschläger, gegen die Leute des Spiels. Zählt nur beim Profil nach Maß. Mit no wie immer; mit privat simuliert es jedes Spiel, und der Server belegt und prüft das Geld; mit gemeinsam spürt auch das Opfer eines Treffers zwischen Spielern, den der Server ohnehin entscheidet, seine Wunden. Zusammen mit Spielerkampf und gemeinsamer Polizei ist das am riskantesten: Überleg es dir gut.</p>
+<p>Verletzungen nach Körperstellen, Blutungen, Munition, Unterdrückungsfeuer und Querschläger, gegen die Leute des Spiels. Zählt nur mit dem Profil „nach Maß“. Bei nein wie immer; bei privat simuliert es das Spiel jedes Spielers, und der Server belegt und prüft sein Geld; bei gemeinsam spürt außerdem, wer von einem anderen Spieler getroffen wird, was der Server schon als Schiedsrichter entschieden hat, auch seine Wunden. Mit Kampf zwischen Spielern und gemeinsamer Polizei ist es am riskantesten: Überleg es dir.</p>
 <ul>
 <li>Werte:<ul>
-<li><code>no</code>: no.</li>
+<li><code>no</code>: nein.</li>
 <li><code>privado</code>: privat.</li>
 <li><code>comun</code>: gemeinsam.</li>
 </ul></li>
@@ -1822,51 +1823,51 @@ a { color: #9fd0ff; }
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h3>Abrechnung und private Szenen</h3>
-<p>Die Grenzen für privates Geld, das Prüfprotokoll, die Auffälligkeiten und die privaten Szenen.</p>
-<h4>Obergrenze des Privaten, in Prozent: <code>techo_pct</code></h4>
-<p>Was der Server höchstens je Quelle privaten Geldes anerkennt, kommt aus den Spieldaten: was sie in einer Spielstunde höchstens hergibt. Mit 100 wird genau das anerkannt; mit 50 die Hälfte; mit 200 das Doppelte.</p>
+<p>Die Grenzen für privates Geld, die Prüfung, die Auffälligkeiten und die privaten Szenen.</p>
+<h4>Obergrenze für das Private, in Prozent: <code>techo_pct</code></h4>
+<p>Das Höchste, was der Server aus jeder Quelle privaten Geldes anerkennt, kommt aus den Spieldaten: das, was sie höchstens in einer Spielstunde hergibt. Bei 100 wird das anerkannt; bei 50 die Hälfte; bei 200 das Doppelte.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 10 und 1000.</li>
 <li>Vorgabe: <code>100</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Euro des Privaten je Stunde: <code>privado_euros_hora</code></h4>
-<p>Das Höchste, was der Server in einer Uhrstunde aus allem Privaten zusammen anerkennt, alle Quellen addiert, in Euro. Mit 0 nichts: Das Private wird gespielt, aber sein Geld zählt zum Stundenverdienst.</p>
+<h4>Euro aus dem Privaten je Stunde: <code>privado_euros_hora</code></h4>
+<p>Das Höchste, was der Server in einer Uhrenstunde aus allem Privaten zusammen anerkennt, alle Quellen addiert, in Euro. Bei 0 nichts: Das Private wird gespielt, aber sein Geld zählt gegen die Einnahmen der Stunde.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 1000000000.</li>
 <li>Vorgabe: <code>60000</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Tage, die das Prüfprotokoll aufbewahrt wird: <code>auditoria_dias</code></h4>
-<p>Wie viele Uhrtage die Abrechnungen jedes Spielers aufbewahrt werden, um sie mit dem Befehl liquidaciones zu prüfen.</p>
+<h4>Tage, die die Prüfprotokolle aufbewahrt werden: <code>auditoria_dias</code></h4>
+<p>Wie viele Uhrentage die Abrechnungen jedes Spielers aufbewahrt werden, um sie mit dem Befehl liquidaciones durchzusehen.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 1 und 3650.</li>
 <li>Vorgabe: <code>30</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Auffälligkeiten, bis ein Konto markiert wird: <code>anomalias_marca</code></h4>
-<p>Jede Abrechnung, die mehr meldet als belegt ist oder als die Daten hergeben, zählt dazu; das Gezählte wird nach und nach vergessen. Bei dieser Zahl wird das Konto markiert und im Protokoll vermerkt.</p>
+<h4>Auffälligkeiten, ab denen ein Konto markiert wird: <code>anomalias_marca</code></h4>
+<p>Jede Abrechnung, die mehr meldet, als belegt ist, oder mehr, als die Daten hergeben können, zählt mit; was sich angesammelt hat, wird langsam vergessen. Ab diesem Stand wird das Konto markiert und im Protokoll vermerkt.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 1 und 100.</li>
 <li>Vorgabe: <code>3</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Auffälligkeiten, bis Verdienst zurückbehalten wird: <code>anomalias_retener</code></h4>
-<p>Bei dieser Zahl wird zurückbehalten, was die Person danach allein verdient, ohne dass es verloren geht, bis du es mit dem Befehl liberar freigibst.</p>
+<h4>Auffälligkeiten, ab denen Einnahmen zurückgehalten werden: <code>anomalias_retener</code></h4>
+<p>Ab diesem Betrag wird zurückgehalten, was die Person danach allein verdient, ohne dass es verloren geht, bis du es mit dem Befehl liberar freigibst.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 1 und 100.</li>
 <li>Vorgabe: <code>6</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Private Szenen gleichzeitig: <code>instancias_max</code></h4>
-<p>Wie viele private Szenen (ein Überfall in der Gruppe, ein krummes Ding, eine der Geschichten) es gleichzeitig auf dem ganzen Server geben kann. Mit 0 keine: Gespielt wird trotzdem, aber ohne schützende Szene.</p>
+<p>Wie viele private Szenen (ein Gruppenüberfall, ein zwielichtiger Auftrag, eine aus den Geschichten) es gleichzeitig auf dem ganzen Server geben kann. Bei 0 keine: Man spielt sie genauso, aber ohne eine Szene, die schützt.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 10000.</li>
 <li>Vorgabe: <code>64</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Minuten, die eine private Szene dauert: <code>instancia_minutos</code></h4>
-<p>Nach dieser Zeit, oder wenn der Beginner geht und nicht innerhalb dieser Zeit zurückkommt, verfällt die Szene: Ihr letzter Zwischenstand wird anerkannt, ohne Fahndungsstufe, und sie bleibt im Prüfprotokoll.</p>
+<p>Nach dieser Zeit, oder wenn die beginnende Person geht und nicht innerhalb dieser Zeit zurückkommt, läuft die Szene ab: Ihr letzter Zwischenstand wird anerkannt, ohne Fahndungsstufe, und bleibt in der Prüfung.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 1 und 1440.</li>
 <li>Vorgabe: <code>30</code>.</li>
@@ -1880,273 +1881,273 @@ a { color: #9fd0ff; }
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h3>Online-Inhalte: Kampf</h3>
-<p>Bei eingeschalteten Verletzungen in den Online-Inhalten: Fahrzeugschäden und Kämpfe mit den Straßenbanden, die der Server entscheidet.</p>
-<h4>Fahrzeugschäden: <code>destrozos_en_linea</code></h4>
-<p>Ist es an, kann jeder mit eingeschalteten Verletzungen (privat oder gemeinsam) die Autos des gemeinsamen Verkehrs schlagen und demolieren, mit Scheiben, Alarmanlage, Rauch und Folgen. Der Server prüft jeden Schlag: Man muss nah genug sein und darf den Schaden der nächsten Option nicht überschreiten. Bei gemeinsamen Verletzungen kommt außerdem die Reaktion des Fahrers aus den Würfeln des Servers, und alle in der Nähe hören die Schläge. Ist es aus, demoliert man Fahrzeuge nur ohne Server. Das merken Spieler ab Version 1.8.7.</p>
+<p>Mit eingeschalteten Verletzungen in den Online-Inhalten: Fahrzeugschäden und Prügeleien mit den Straßenbanden, bei denen der Server Schiedsrichter ist.</p>
+<h4>Fahrzeugzerstörung: <code>destrozos_en_linea</code></h4>
+<p>An: Wer Verletzungen eingeschaltet hat (privat oder gemeinsam), kann die Autos im gemeinsamen Verkehr schlagen und zertrümmern, mit Scheiben, Alarm, Rauch und allen Folgen. Der Server prüft jeden Schlag: Man muss nah sein und darf den Schaden der nächsten Option nicht überschreiten. Bei gemeinsamen Verletzungen kommt außerdem die Reaktion des Fahrers aus den Würfeln des Servers, und alle in der Nähe hören die Schläge. Aus: Fahrzeuge zertrümmert man nur offline. Spieler ab Version 1.8.7 merken es.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Schaden an Fahrzeugen je zehn Sekunden: <code>destrozos_dano_max</code></h4>
-<p>Der höchste Schaden, den ein Spieler mit eingeschalteten Verletzungen in zehn Sekunden an Fahrzeugen auf der Straße anrichten kann, alle Schläge und Schüsse zusammen. Alles darüber zählt nicht.</p>
+<h4>Fahrzeugschaden alle zehn Sekunden: <code>destrozos_dano_max</code></h4>
+<p>Der höchste Schaden, den ein Spieler mit eingeschalteten Verletzungen in zehn Sekunden an Fahrzeugen auf der Straße anrichten kann, alle Schläge und Schüsse zusammen. Was darüber hinausgeht, zählt nicht.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 50 und 100000.</li>
 <li>Vorgabe: <code>600</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Kämpfe mit den Straßenbanden: <code>guerras_en_linea</code></h4>
-<p>Ist es an, kann jeder mit eingeschalteten Verletzungen Streit mit einer Straßenbande anfangen (auf dem Handy unter Gebiete): Sie kommen in Wellen, ohne dass ein Viertel auf dem Spiel steht. Sein Spiel startet den Kampf, der Server vermerkt ihn, und er nimmt den Sieg an und zahlt die Prämie aus den Daten. Bei gemeinsamen Verletzungen hören alle in der Nähe Anfang und Ende. Ist es aus, nur ohne Server. Das merken Spieler ab Version 1.8.7.</p>
+<h4>Prügeleien mit den Straßenbanden: <code>guerras_en_linea</code></h4>
+<p>An: Wer Verletzungen eingeschaltet hat, kann mit einer Straßenbande Streit anfangen (am Handy unter „Gebiete“): Sie kommen in Wellen, ohne dass ein Viertel auf dem Spiel steht. Das eigene Spiel beginnt es, der Server vermerkt es, und er ist es, der den Sieg anerkennt und den Preis aus den Daten zahlt. Bei gemeinsamen Verletzungen hören alle in der Nähe, wie es beginnt und endet. Aus: nur offline. Spieler ab Version 1.8.7 merken es.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Kampfprämie, höchstens: <code>guerra_calle_premio</code></h4>
-<p>Das Höchste, was der Server für den Sieg in einem Kampf mit einer Straßenbande zahlt, in Euro. Die Prämie kommt aus den Spieldaten (in der Vorgabe gibt es keine); das ist ihre Grenze. Mit 0 wird nie etwas gezahlt.</p>
+<h4>Höchster Preis einer Prügelei: <code>guerra_calle_premio</code></h4>
+<p>Das Höchste, was der Server für den Sieg in einer Prügelei mit einer Straßenbande zahlt, in Euro. Der Preis kommt aus den Spieldaten (in der Vorgabe gibt es keinen); das hier ist seine Obergrenze. Bei 0 wird nie etwas gezahlt.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 1000000.</li>
 <li>Vorgabe: <code>2000</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Minuten zwischen zwei Kämpfen: <code>guerra_calle_espera</code></h4>
-<p>Wie viele echte Minuten man seit Beginn des letzten Kampfes warten muss, um wieder einen mit einer Bande anzufangen.</p>
+<h4>Minuten zwischen Prügeleien: <code>guerra_calle_espera</code></h4>
+<p>Wie viele echte Minuten ein Spieler seit Beginn des vorigen Streits warten muss, um mit einer Bande neuen anzufangen.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 1440.</li>
 <li>Vorgabe: <code>5</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Sekunden je Welle, mindestens: <code>guerra_calle_segundos</code></h4>
-<p>Ein Kampf, der in weniger als so vielen Sekunden je Welle der Bande gewonnen wird, wird nicht angenommen: nicht bezahlt und protokolliert.</p>
+<p>Eine Prügelei, die in weniger als diesen Sekunden je Welle der Bande gewonnen wird, wird nicht angenommen: Sie wird nicht bezahlt und im Protokoll vermerkt.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 600.</li>
 <li>Vorgabe: <code>8</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h3>Bandenwerkstatt, Waffenlager und große Coups</h3>
-<p>Die Waffenwerkstatt und das Waffenlager, die jede Spielerbande teilt, und die in der Gruppe geplanten großen Coups, vom Server geführt.</p>
+<h3>Werkstatt, Waffenlager und große Coups der Banden</h3>
+<p>Die Waffenwerkstatt und das Waffenlager, die sich jede Bande aus Spielern teilt, und die großen Coups, die in der Gruppe geplant werden, geführt vom Server.</p>
 <h4>Waffenwerkstatt und Waffenlager der Banden: <code>taller_bandas</code></h4>
-<p>Mit si hat jede Spielerbande ihr Waffenlager und ihre Waffenwerkstatt, vom Server geführt: Alle in der Bande sehen dasselbe, unter Online, Deine Bande. Boss und rechte Hand kaufen mit der Kasse Material, bestellen Modelle an der Werkbank und verteilen die Waffen; jedes Mitglied kann eine tragen, die ins Lager zurückgeht, wenn es sie zurückgibt, die Bande verlässt, zu Boden geht oder verhaftet wird. Heraus kommen nur Waffen aus der Werkstatt: Kein Spiel kann welche hineinlegen. Mit no gibt es weder Werkstatt noch Waffenlager, und wer sie sucht, erfährt, warum. Das merkt, wer ab Version 1.8.7 spielt.</p>
+<p>Bei Ja hat jede Bande aus Spielern ihr Waffenlager und ihre Waffenwerkstatt, die der Server führt: Alle in der Bande sehen dasselbe, unter „Online“, „Deine Bande“. Der Boss und die rechte Hand kaufen mit der Kasse Material, bestellen Modelle an der Werkbank und verteilen die Waffen; jedes Mitglied kann eine tragen, die ins Lager zurückgeht, wenn man sie zurückgibt, die Bande verlässt, zu Boden geht oder festgenommen wird. Es kommen nur Waffen aus der Werkstatt heraus: Kein Spiel kann von sich aus welche hineinlegen. Bei Nein gibt es weder Werkstatt noch Lager, und wer danach sucht, hört, warum. Es merken alle, die mit Version 1.8.7 oder neuer spielen.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Werkbankstunden je Tag: <code>taller_horas_dia</code></h4>
-<p>Wie viele Stunden die Werkbank jeder Bande an einem Servertag arbeitet, über die Stunden verteilt. Jedes Modell braucht seine: eine Pistole zwei, ein Gewehr sechs; in feiner Verarbeitung die Hälfte mehr.</p>
+<h4>Werkbankstunden am Tag: <code>taller_horas_dia</code></h4>
+<p>Die Stunden, die die Werkbank jeder Bande an jedem Servertag arbeitet, über die Stunden verteilt. Jedes Modell braucht seine eigenen: eine Pistole zwei; ein Gewehr sechs; mit feiner Verarbeitung anderthalbmal so viele.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 1 und 24.</li>
 <li>Vorgabe: <code>6</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Bestellungen in der Werkstattschlange: <code>taller_cola_max</code></h4>
-<p>Wie viele Bestellungen gleichzeitig in die Schlange der Werkbank jeder Bande passen. Jede gilt einem Modell, von einer bis zehn Waffen.</p>
+<h4>Bestellungen in der Warteschlange der Werkstatt: <code>taller_cola_max</code></h4>
+<p>Wie viele Bestellungen gleichzeitig in die Warteschlange der Werkbank jeder Bande passen. Jede Bestellung gilt für ein Modell, von einer bis zehn Waffen.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 1 und 100.</li>
 <li>Vorgabe: <code>10</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Waffen im Lager, höchstens: <code>armero_max</code></h4>
-<p>Wie viele Waffen das Lager einer Bande fasst. Ist es voll, hält die Werkstatt zurück, was ins Lager soll, bis Platz ist.</p>
+<h4>Waffen im Waffenlager, höchstens: <code>armero_max</code></h4>
+<p>Die Waffen, die das Lager einer Bande fassen kann. Ist es voll, hält die Werkstatt zurück, was ins Lager geht, bis Platz ist.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 1 und 10000.</li>
 <li>Vorgabe: <code>200</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Große Coups in der Gruppe: <code>golpes_grandes</code></h4>
-<p>Mit si kann, wer in den Online-Inhalten die Straftaten eingeschaltet hat, an der Tür eines Lokals mit Kasse einen großen Coup planen, mit Mitgliedern der Gruppe oder Bande neben sich, jeder in seiner Rolle. Er läuft in einer privaten Szene: Der Server bemisst die Beute, teilt sie gleichmäßig und setzt die Fahndungsstufe. Geht, wer ihn anführt, oder fällt der Server aus, wartet er die Minuten der privaten Szene, und kommt niemand zurück, wird er ohne Beute und ohne Fahndungsstufe geschlossen. Mit no erfährt, wer ihn sucht, warum. Das merkt, wer ab Version 1.8.7 spielt.</p>
+<p>Bei Ja kann, wer in den Online-Inhalten Straftaten eingeschaltet hat, an der Tür eines Ortes mit Kasse einen großen Coup planen, mit Mitgliedern der eigenen Gruppe oder Bande daneben, jeweils in ihrer Rolle. Er läuft in einer privaten Szene: Der Server schätzt die Beute, teilt sie gleich auf und setzt die Fahndungsstufe. Geht die leitende Person oder fällt der Server aus, wartet er die Minuten der privaten Szene, und wenn niemand zurückkommt, endet er ohne Beute und ohne Fahndungsstufe. Bei Nein hört, wer danach sucht, warum. Es merken alle, die mit Version 1.8.7 oder neuer spielen.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Leute für einen großen Coup, mindestens: <code>golpe_grupo_min</code></h4>
-<p>Wie viele Leute mindestens nötig sind, wer plant, mitgezählt. Höchstens so viele, wie in eine private Szene passen.</p>
+<h4>Mindestzahl Leute für einen großen Coup: <code>golpe_grupo_min</code></h4>
+<p>Wie viele Leute mindestens nötig sind, die planende Person mitgezählt. Höchstens so viele, wie in eine private Szene passen.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 1 und 16.</li>
 <li>Vorgabe: <code>2</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Beute eines großen Coups, in Prozent: <code>golpe_botin_pct</code></h4>
-<p>Die Beute kommt aus der Kasse dieser Art von Lokal in den Spieldaten, zufällig zwischen dem Wenigen und dem Vielen, das darin liegt, mal diesen Prozentsatz. Mit 150 die Hälfte mehr als bei einem gewöhnlichen Überfall.</p>
+<p>Die Beute kommt aus der Kasse dieser Art von Ort in den Spieldaten, zufällig zwischen dem Wenigen und dem Vielen, das darin ist, mal diesen Prozentsatz. Bei 150 anderthalbmal so viel wie bei einem gewöhnlichen Überfall.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 10 und 1000.</li>
 <li>Vorgabe: <code>150</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Wartezeit zwischen großen Coups in Minuten: <code>golpe_espera_minutos</code></h4>
-<p>Wie viele echte Minuten das Lokal wachsam bleibt und jeder auf den nächsten großen Coup warten muss, ab dessen Beginn, ob er gut oder schlecht ausgeht.</p>
+<h4>Wartezeit in Minuten zwischen großen Coups: <code>golpe_espera_minutos</code></h4>
+<p>Echte Minuten, die der Ort in Alarmbereitschaft bleibt und die jede Person auf den nächsten großen Coup warten muss, ab dem Beginn des einen, ob er gut oder schlecht läuft.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 10080.</li>
 <li>Vorgabe: <code>60</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Sekunden, die ein großer Coup mindestens dauert: <code>golpe_segundos_min</code></h4>
-<p>Ein Coup, der vor diesen Sekunden oder ohne erreichte Flucht für beendet erklärt wird, zahlt nicht und wird protokolliert.</p>
+<h4>Sekunden, die ein großer Coup dauert, mindestens: <code>golpe_segundos_min</code></h4>
+<p>Ein Coup, der vor diesen Sekunden oder ohne Erreichen der Flucht für beendet erklärt wird, bringt nichts ein und wird im Protokoll vermerkt.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 3600.</li>
 <li>Vorgabe: <code>45</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h3>Ranglisten und Ruhmeshalle</h3>
-<p>Ob der Server Ranglisten, Saisons und eine Ruhmeshalle in jeder Stadt hat.</p>
-<h4>Ranglisten der Server: <code>clasificaciones</code></h4>
-<p>Ist es an, führt der Server Ranglisten seiner Spieler: Er berechnet sie aus dem, was er speichert und prüft (die bezahlten Missionen, die Viertel seiner Welt, das anerkannte Geld, die bezahlt gesehenen Häuser, die Rennbilanz der Fahrzeuge, die Gruppenmissionen und die Abschüsse zwischen Spielern), nie aus dem, was das Spiel sagt. Es erscheinen nur, die es erlauben, mit Namen oder anonym; wer Cheats oder ein verändertes Spiel nutzt, steht getrennt, ohne zu punkten. Ansehen kann man sie im Hauptmenü des Spiels, ohne beizutreten, vom Handy aus und in der Ruhmeshalle jeder Stadt. Es geht nur um die Ehre: Sie bringen weder Geld noch Vorteile. Dafür braucht es das Spiel ab 1.8.7. Ist es aus, die Vorgabe, gibt es keine Ranglisten; Gespeichertes bleibt.</p>
+<p>Ob der Server Ranglisten, Saisons und die Ruhmeshalle jeder Stadt hat.</p>
+<h4>Ranglisten des Servers: <code>clasificaciones</code></h4>
+<p>An: Der Server führt Ranglisten seiner Spieler: Er berechnet sie aus dem, was er speichert und prüft (die Missionen, die er bezahlt hat, die Viertel, die es in seiner Welt gibt, das Geld, das er anerkennt, die Häuser, deren Bezahlung er gesehen hat, die Rennrekorde der Fahrzeuge, die Gruppenmissionen und die Abschüsse zwischen Spielern), nie aus dem, was das Spiel behauptet. Es erscheinen nur die, die es erlauben, mit ihrem Namen oder anonym; was mit Cheats oder einem veränderten Spiel erreicht wurde, erscheint getrennt und ohne Wertung. Man kann sie ohne Beitritt im Hauptmenü des Spiels ansehen, am Handy und in der Ruhmeshalle jeder Stadt. Sie sind nur Ehre: Sie bringen weder Geld noch Vorteile. Dafür braucht es Version 1.8.7 des Spiels oder neuer. Aus, die Vorgabe: Es gibt keine Ranglisten; was gespeichert ist, bleibt erhalten.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>no</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Saisons: <code>clasif_temporadas</code></h4>
-<p>Ist es an, gibt es neben den ewigen Ranglisten Saisons: Jede dauert die Tage der nächsten Option, am Ende wird ihr Stand mit den Führenden jeder Tabelle gespeichert, und eine neue beginnt. Schließen kann man sie auch mit dem Befehl clasificacion temporada cerrar. Ist es aus, gibt es nur die ewigen.</p>
+<p>An: Neben den ewigen Ranglisten gibt es Saisons: Jede dauert die Tage der Option darunter, und am Ende wird ein Abbild mit den Ersten jeder Tabelle gespeichert, und die nächste beginnt. Man kann sie auch mit dem Befehl clasificacion temporada cerrar beenden. Aus: nur die ewigen.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>no</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Tage, die eine Saison dauert: <code>clasif_temporada_dias</code></h4>
-<p>Echte Tage. Sind sie um, schließt die Saison von selbst.</p>
+<h4>Tage, die jede Saison dauert: <code>clasif_temporada_dias</code></h4>
+<p>Echte Tage. Sind sie vorbei, endet die Saison von selbst.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 1 und 365.</li>
 <li>Vorgabe: <code>30</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Ruhmeshalle in Puerto Bravo: <code>clasif_salon_puerto_bravo</code></h4>
-<p>Ist es an, sehen die Spieler auf der Plaza Mayor von Puerto Bravo, neben dem Delfinbrunnen, die Ruhmeshalle dieses Servers. Ist es aus, gibt es dort keine.</p>
+<h4>Ruhmeshalle von Puerto Bravo: <code>clasif_salon_puerto_bravo</code></h4>
+<p>An: Auf der Plaza Mayor von Puerto Bravo, neben dem Delfinbrunnen, sehen die Spieler die Ruhmeshalle dieses Servers. Aus: Dort gibt es keine.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Ruhmeshalle in San Lucero: <code>clasif_salon_san_lucero</code></h4>
-<p>Ist es an, gibt es eine Ruhmeshalle auf dem Platz mit dem Löwenbrunnen in San Lucero. Ist es aus, gibt es dort keine.</p>
+<h4>Ruhmeshalle von San Lucero: <code>clasif_salon_san_lucero</code></h4>
+<p>An: Auf dem Platz des Löwenbrunnens in San Lucero gibt es eine Ruhmeshalle. Aus: Dort gibt es keine.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Ruhmeshalle in Monteferro: <code>clasif_salon_monteferro</code></h4>
-<p>Ist es an, gibt es eine Ruhmeshalle auf dem Vorplatz der Büros der Bergbaugesellschaft Monteferro. Ist es aus, gibt es dort keine.</p>
+<h4>Ruhmeshalle von Monteferro: <code>clasif_salon_monteferro</code></h4>
+<p>An: Auf dem Vorplatz der Büros der Bergbaugesellschaft Monteferro gibt es eine Ruhmeshalle. Aus: Dort gibt es keine.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h3>Ranglisten: die Tabellen</h3>
-<p>Welche Tabellen der Ranglisten eingeschaltet sind. Eine abzuschalten löscht nicht, was sie gespeichert hat.</p>
-<h4>Tabelle Geschichte: <code>clasif_historia</code></h4>
-<p>Die Missionen der Geschichte, die der Server jedem Spieler bezahlt hat. Bei Gleichstand liegt vorn, wer die Zahl zuerst erreicht hat.</p>
+<p>Welche Ranglistentabellen eingeschaltet sind. Eine auszuschalten löscht nicht, was sie gespeichert hat.</p>
+<h4>Tabelle: Geschichte: <code>clasif_historia</code></h4>
+<p>Die Missionen der Geschichte, die der Server jedem Spieler bezahlt hat. Bei Gleichstand gewinnt, wer die Zahl zuerst erreicht hat.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Tabelle Erkundung: <code>clasif_exploracion</code></h4>
-<p>Die verschiedenen Viertel und Ortschaften, die jede Figur besucht hat, aus denen der Welt des Servers. Man kann nach Stadt ansehen. Bei Gleichstand liegt vorn, wer die Zahl zuerst erreicht hat.</p>
+<h4>Tabelle: Erkundung: <code>clasif_exploracion</code></h4>
+<p>Die verschiedenen Viertel und Ortschaften, die jede Figur besucht hat, unter denen der Serverwelt. Man kann sie nach Stadt ansehen. Bei Gleichstand gewinnt, wer die Zahl zuerst erreicht hat.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Tabelle Vermögen: <code>clasif_fortuna</code></h4>
-<p>Das Geld, das der Server bei jedem Spieler anerkennt, in der Tasche und auf der Bank. Nur bei eingeschalteter Wirtschaft des Servers. Bei Gleichstand liegt vorn, wer die Zahl zuerst erreicht hat.</p>
+<h4>Tabelle: Vermögen: <code>clasif_fortuna</code></h4>
+<p>Das Geld, das der Server bei jedem Spieler anerkennt, bar und auf der Bank. Nur mit eingeschalteter Serverwirtschaft. Bei Gleichstand gewinnt, wer den Betrag zuerst erreicht hat.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Tabelle Besitz: <code>clasif_propiedades</code></h4>
-<p>Die Häuser und Geschäfte jedes Spielers, die der Server bezahlt gesehen hat. Man kann nach Stadt ansehen. Bei Gleichstand liegt vorn, wer die Zahl zuerst erreicht hat.</p>
+<h4>Tabelle: Besitz: <code>clasif_propiedades</code></h4>
+<p>Die Häuser und Geschäfte jedes Spielers, deren Bezahlung der Server gesehen hat. Man kann sie nach Stadt ansehen. Bei Gleichstand gewinnt, wer die Zahl zuerst erreicht hat.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Tabelle gewonnene Rennen: <code>clasif_carreras</code></h4>
-<p>Die Rennen und Straßenrennen, die die auf dem Server geparkten Fahrzeuge jedes Spielers gewonnen haben (ihre Rennbilanz). Bei Gleichstand liegt vorn, wer mehr verschiedene Rennen gewonnen hat, dann wer zuerst da war.</p>
+<h4>Tabelle: gewonnene Rennen: <code>clasif_carreras</code></h4>
+<p>Die Rennen und Straßenrennen, die die auf dem Server geparkten Fahrzeuge jedes Spielers gewonnen haben (ihre Rennbilanz). Bei Gleichstand gewinnt, wer mehr verschiedene Rennen gewonnen hat, dann, wer früher da war.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Tabelle Gruppenmissionen: <code>clasif_grupo</code></h4>
-<p>Die Gruppenmissionen, die der Server abgerechnet hat: Er zählt jeden, der hilft und seinen Anteil bekommt, und einmal den, der die Gruppe anführt. Bei Gleichstand liegt vorn, wer die Zahl zuerst erreicht hat.</p>
+<h4>Tabelle: Gruppenmissionen: <code>clasif_grupo</code></h4>
+<p>Die Gruppenmissionen, die der Server verteilt hat: Es zählt, wer hilft und seinen Anteil kassiert, und für die Gruppenleitung einmal. Bei Gleichstand gewinnt, wer die Zahl zuerst erreicht hat.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Tabelle Duelle zwischen Spielern: <code>clasif_duelos</code></h4>
-<p>Die Spieler, die jeder in vom Server entschiedenen Kämpfen niedergeschlagen hat. Bei Gleichstand liegt vorn, wer seltener zu Boden ging.</p>
+<h4>Tabelle: Duelle zwischen Spielern: <code>clasif_duelos</code></h4>
+<p>Die Spieler, die jeder in Prügeleien mit dem Server als Schiedsrichter niedergeschlagen hat. Bei Gleichstand gewinnt, wer seltener zu Boden gegangen ist.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h3>Das Bürgermeisteramt online</h3>
-<p>Ob es auf dem Server ein Bürgermeisteramt gibt, wie man hineinkommt, wie lange die Amtszeit dauert und wer wählen und kandidieren darf.</p>
+<p>Falls es auf dem Server ein Bürgermeisteramt gibt: wie man hineinkommt, wie lange die Amtszeit dauert und wer wählen und antreten darf.</p>
 <h4>Bürgermeisteramt online: <code>alcaldia</code></h4>
-<p>Mit si hat der Server ein Bürgermeisteramt: Ein Spieler regiert die Stadt nach den Regeln dieses Abschnitts, schlägt Steuer und Projekte aus alcaldia.json vor (im Datenordner, beim ersten Mal mit den vorgegebenen geschrieben), und der Server prüft jede Ausgabe gegen den Haushalt und schreibt sie in sein Kassenbuch. Niemand erschafft Geld oder rührt die Welt an: Gelungene Projekte senken für ein paar Tage Gebühren oder erhöhen die Gehälter aller. Die Verwaltung steuert es mit dem Befehl alcaldia (vetar, suspender, nombrar, reiniciar, registro). Dafür braucht es das Spiel ab 1.8.7. Mit no, der Vorgabe, wird das Bürgermeisteramt nur ohne Server gespielt, und das Spiel erklärt es im Rathaus und am Handy; Gespeichertes bleibt.</p>
+<p>Bei Ja hat der Server ein Bürgermeisteramt: Ein Spieler regiert die Stadt nach den Regeln dieser Rubrik, schlägt die Steuer und die Projekte aus alcaldia.json vor (im Datenordner, beim ersten Mal mit den vorgegebenen geschrieben), und der Server prüft jede Ausgabe gegen das Budget und vermerkt sie in seinem Buch. Niemand erzeugt Geld oder greift in die Welt ein: Gut verlaufende Projekte senken Gebühren oder heben für ein paar Tage die Löhne aller. Die Verwaltung steuert es mit dem Befehl alcaldia (vetar, suspender, nombrar, reiniciar, registro). Dafür braucht es Version 1.8.7 des Spiels oder neuer. Bei Nein, der Vorgabe, spielt man das Bürgermeisteramt nur offline, und das Spiel erklärt das im Rathaus und am Handy; was gespeichert ist, bleibt erhalten.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>no</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Wie man ins Bürgermeisteramt kommt: <code>alcaldia_metodo</code></h4>
-<p>Mit elecciones wird automatisch gewählt, wenn niemand regiert: Wer darf, kandidiert im Rathaus, die Wahl dauert die Stunden unten, und wer die meisten Stimmen hat, gewinnt (bei Gleichstand, wer zuerst kandidiert hat). Mit nombramiento setzt nur die Verwaltung jemanden ein, mit dem Befehl alcaldia nombrar; sie kann auch jederzeit eine Wahl ansetzen.</p>
+<p>Mit elecciones wird, wenn niemand regiert, von selbst eine Wahl angesetzt: Wer darf, tritt im Rathaus an, abgestimmt wird während der Stunden unten, und wer die meisten Stimmen hat, gewinnt (bei Gleichstand, wer früher angetreten ist). Mit nombramiento setzt nur die Verwaltung jemanden ein, mit dem Befehl alcaldia nombrar; sie kann auch jederzeit eine Wahl ansetzen.</p>
 <ul>
 <li>Werte:<ul>
-<li><code>elecciones</code>: Wahl unter den Kandidierenden.</li>
+<li><code>elecciones</code>: Wahl unter allen, die antreten.</li>
 <li><code>nombramiento</code>: von der Verwaltung ernannt.</li>
 </ul></li>
 <li>Vorgabe: <code>elecciones</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Tage einer Amtszeit: <code>alcaldia_mandato_dias</code></h4>
-<p>Echte Tage ab Wahl oder Ernennung. Ist sie um, ist das Bürgermeisteramt frei.</p>
+<h4>Tage, die eine Amtszeit dauert: <code>alcaldia_mandato_dias</code></h4>
+<p>Echte Tage, seit jemand gewinnt oder ernannt wird. Danach ist das Bürgermeisteramt frei.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 1 und 365.</li>
 <li>Vorgabe: <code>14</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Stunden einer Wahl: <code>alcaldia_eleccion_horas</code></h4>
-<p>Echte Stunden zum Kandidieren und Wählen. Beim Schluss wird ausgezählt.</p>
+<h4>Stunden, die eine Wahl dauert: <code>alcaldia_eleccion_horas</code></h4>
+<p>Echte Stunden zum Antreten und Abstimmen. Danach wird ausgezählt.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 1 und 720.</li>
 <li>Vorgabe: <code>48</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Kontotage zum Wählen und Kandidieren: <code>alcaldia_antiguedad_dias</code></h4>
-<p>Wie viele Tage alt das Konto auf diesem Server sein muss, um zu wählen oder zu kandidieren. Mit 0 darf jeder.</p>
+<h4>Kontotage zum Wählen und Antreten: <code>alcaldia_antiguedad_dias</code></h4>
+<p>Wie viele Tage alt das Konto eines Spielers auf diesem Server sein muss, um zu wählen oder anzutreten. Bei 0 darf das jeder.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 365.</li>
 <li>Vorgabe: <code>0</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Wiederwahl: <code>alcaldia_reeleccion</code></h4>
-<p>Mit si, der Vorgabe, darf, wer regiert, erneut kandidieren. Mit no nicht.</p>
+<h4>Amtszeit wiederholen: <code>alcaldia_reeleccion</code></h4>
+<p>Bei Ja, der Vorgabe, darf die regierende Person erneut antreten. Bei Nein nicht.</p>
 <ul>
-<li>Werte: si (an) oder no (aus).</li>
+<li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h3>Das Bürgermeisteramt online: Geld und Projekte</h3>
-<p>Der Haushalt der Stadt, die Steuer auf Gehälter und die Grenzen dessen, was die Regierenden ausgeben können.</p>
-<h4>Anfangshaushalt: <code>alcaldia_presupuesto_inicial</code></h4>
-<p>Die Euro, die die Stadt hat, wenn das Bürgermeisteramt eingeschaltet oder zurückgesetzt wird. Sie gehören niemandem: Ausgegeben werden sie nur für Projekte.</p>
+<p>Das Budget der Stadt, die Lohnsteuer und die Grenzen dafür, was die regierende Person ausgeben darf.</p>
+<h4>Anfangsbudget: <code>alcaldia_presupuesto_inicial</code></h4>
+<p>Die Euro, die die Stadt hat, wenn das Bürgermeisteramt eingeschaltet oder zurückgesetzt wird. Sie gehören niemandem: Sie werden nur für Projekte ausgegeben.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 100000000.</li>
 <li>Vorgabe: <code>50000</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Tägliche Einnahmen: <code>alcaldia_ingreso_dia</code></h4>
-<p>Die Euro, die die Stadt an jedem echten Tag erhält, zusätzlich zur Steuer. War der Server aus, werden höchstens drei Tage nachgeholt.</p>
+<h4>Tägliche Einnahme: <code>alcaldia_ingreso_dia</code></h4>
+<p>Die Euro, die die Stadt an jedem echten Tag zusätzlich zur Steuer bekommt. Bei gestopptem Server werden höchstens drei Tage nachgeholt.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 10000000.</li>
 <li>Vorgabe: <code>10000</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Höchster Haushalt: <code>alcaldia_presupuesto_max</code></h4>
+<h4>Höchstes Budget: <code>alcaldia_presupuesto_max</code></h4>
 <p>Das Höchste, was die Stadt in der Kasse haben kann. Was darüber liegt, kommt nicht hinein.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 1000000000.</li>
@@ -2154,35 +2155,35 @@ a { color: #9fd0ff; }
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Niedrigste Steuer: <code>alcaldia_impuesto_min</code></h4>
-<p>Der niedrigste Prozentsatz, den die Regierenden festlegen können. Das behält das Rathaus von den Gehältern, die der Server zahlt; zu Beginn steht die Steuer hier.</p>
+<p>Der niedrigste Prozentsatz, den die regierende Person einstellen kann. So viel behält das Rathaus von den Löhnen ein, die der Server zahlt; am Anfang steht die Steuer hier.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 50.</li>
 <li>Vorgabe: <code>0</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Höchste Steuer: <code>alcaldia_impuesto_max</code></h4>
-<p>Der höchste Prozentsatz, den die Regierenden festlegen können. Liegt er unter dem niedrigsten, gilt der niedrigste.</p>
+<p>Der höchste Prozentsatz, den die regierende Person einstellen kann. Liegt er unter dem Mindestwert, gilt der Mindestwert.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 50.</li>
 <li>Vorgabe: <code>15</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Grenze je Ausgabe: <code>alcaldia_gasto_max</code></h4>
-<p>Das Höchste, was ein Projekt kosten darf. Ein teureres lässt sich nicht beginnen.</p>
+<h4>Grenze für jede Ausgabe: <code>alcaldia_gasto_max</code></h4>
+<p>Das Höchste, was ein Projekt kosten darf. Ein teureres kann nicht begonnen werden.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 100000000.</li>
 <li>Vorgabe: <code>60000</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Tägliche Ausgabengrenze: <code>alcaldia_gasto_dia</code></h4>
-<p>Das Höchste, was die Regierenden an einem echten Tag ausgeben können, alle Projekte zusammen.</p>
+<h4>Grenze der Ausgaben je Tag: <code>alcaldia_gasto_dia</code></h4>
+<p>Das Höchste, was die regierende Person an einem echten Tag ausgeben darf, alle Projekte zusammen.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 0 und 100000000.</li>
 <li>Vorgabe: <code>80000</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
-<h4>Gleichzeitige Bauprojekte: <code>alcaldia_obras_a_la_vez</code></h4>
-<p>Wie viele Projekte gleichzeitig laufen können.</p>
+<h4>Projekte gleichzeitig im Bau: <code>alcaldia_obras_a_la_vez</code></h4>
+<p>Wie viele Projekte gleichzeitig im Bau sein können.</p>
 <ul>
 <li>Eine ganze Zahl zwischen 1 und 10.</li>
 <li>Vorgabe: <code>2</code>.</li>
