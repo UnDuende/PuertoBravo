@@ -1,0 +1,219 @@
+{
+"_info": "Wie die Tasten auf Deutsch in Sätzen heißen, damit sie beim Spielen mit Controller durch dessen Knöpfe ersetzt werden (juego/mando.py). Fälle: nom, acc, dat.",
+"teclas": {
+"Enter": "RETURN",
+"Eingabetaste": "RETURN",
+"Leertaste": "SPACE",
+"Tab": "TAB",
+"Tabulator": "TAB",
+"Escape": "ESCAPE",
+"Esc": "ESCAPE",
+"Pos 1": "HOME",
+"Pos1": "HOME",
+"Ende": "END",
+"Rücktaste": "BACKSPACE",
+"Entfernen": "DELETE",
+"Entf": "DELETE",
+"Bild auf": "PAGEUP",
+"Bild ab": "PAGEDOWN",
+"Strg": "LCTRL",
+"Komma": "COMMA",
+"Home": "HOME",
+"End": "END",
+"Backspace": "BACKSPACE",
+"Delete": "DELETE",
+"Page Up": "PAGEUP",
+"Page Down": "PAGEDOWN",
+"Space": "SPACE",
+"Ctrl": "LCTRL",
+"Control": "LCTRL"
+},
+"no_sueltas": [
+"Komma"
+],
+"modificadores": {
+"Umschalt": "S",
+"Shift": "S",
+"Strg": "C",
+"Ctrl": "C",
+"Control": "C",
+"Alt": "A"
+},
+"union": "\\s+(?:\\+\\s+|plus\\s+)?",
+"verbos": [
+{
+"re": "[Dd]rück(?:e|st|t|en)?",
+"caso": "acc"
+},
+{
+"re": "[Hh](?:alte|ältst|ält|alten)",
+"caso": "acc"
+},
+{
+"re": "[Tt]ipp(?:e|st|t|en)? auf",
+"caso": "acc"
+},
+{
+"re": "[Bb]enutz(?:e|t|en)",
+"caso": "acc"
+},
+{
+"re": "[Mm]it",
+"caso": "dat",
+"prep": true
+},
+{
+"re": "[Üü]ber",
+"caso": "acc",
+"prep": true
+},
+{
+"re": "[Pp]ress(?:ing|es|ed)?",
+"caso": "acc"
+},
+{
+"re": "[Hh]old(?:ing)?(?: down)?",
+"caso": "acc"
+},
+{
+"re": "[Ww]ith",
+"caso": "dat"
+}
+],
+"tecla_antes": [
+{
+"re": "[Tt]aste"
+},
+{
+"re": "[Tt]asten"
+}
+],
+"articulos": {
+"die": "",
+"Die": "",
+"der": "",
+"Der": "",
+"den": "",
+"dem": "",
+"the": "",
+"The": ""
+},
+"articulo": "",
+"conjunciones": "und|oder|noch|and|or",
+"para": ",?\\s+(?:um|damit|zum|zur|to)",
+"caso_lista": "acc",
+"letras_palabra": "AI",
+"ambiguas": [
+"Ende",
+"Entfernen",
+"End",
+"Delete",
+"Home",
+"Escape",
+"Space",
+"Control"
+],
+"ambigua_sigue": "\\s*(?:\\Z|[,.;:)!/]|\\s+(?:um|zum|zur|und|oder|noch einmal|noch|erneut|wieder|auch|ist|dann|zweimal|einmal|dort|hier|im|in|auf|bei)\\b)",
+"ambigua_verbo": "\\s+(?:bricht|schließt|öffnet|geht|kehrt|bringt|führt|beendet|beginnt|bestätigt|löscht|liest|sagt|springt|überspringt|wählt|wiederholt|hält|löst|setzt|startet|stoppt|wechselt|ändert|verlässt|entfernt|leert|tut|macht|kommt|lässt)\\b",
+"ambigua_tras": "(?<![\\w])(?:auch|dann|danach|wieder|nur|oder|und|Taste)\\s+\\Z",
+"boton": {
+"plantilla": "Knopf {n}",
+"ya": "(?i)knopf|touchpad|taste|steuerkreuz|stick|trigger|button"
+},
+"especiales": {
+"l3": {
+"nom": "Stick links gedrückt (L3)",
+"acc": "Stick links (L3)",
+"dat": "Stick links (L3)"
+},
+"r3": {
+"nom": "Stick rechts gedrückt (R3)",
+"acc": "Stick rechts (R3)",
+"dat": "Stick rechts (R3)"
+}
+},
+"combo": "{c} gehalten plus {b}",
+"cruceta": {
+"nom": "Steuerkreuz",
+"acc": "Steuerkreuz",
+"dat": "dem Steuerkreuz"
+},
+"cruceta_dirs": "{c} {dirs}",
+"palanca": {
+"nom": "linker Stick",
+"acc": "linken Stick",
+"dat": "dem linken Stick"
+},
+"palanca_lados": {
+"nom": "linker Stick zur Seite",
+"acc": "linken Stick zur Seite",
+"dat": "dem linken Stick zur Seite"
+},
+"palanca_delante": {
+"nom": "linker Stick nach vorn",
+"acc": "linken Stick nach vorn",
+"dat": "dem linken Stick nach vorn"
+},
+"palanca_atras": {
+"nom": "linker Stick nach hinten",
+"acc": "linken Stick nach hinten",
+"dat": "dem linken Stick nach hinten"
+},
+"direcciones": {
+"nach oben": "arriba",
+"nach unten": "abajo",
+"nach links": "izquierda",
+"nach rechts": "derecha",
+"auf": "arriba",
+"ab": "abajo",
+"links": "izquierda",
+"rechts": "derecha"
+},
+"dirs_union": " und | oder | noch |, |/",
+"flecha": [
+{
+"re": "\\b(?:[Dd]ie (?:Taste )?)?[Pp]feil {DIR}\\b(?! (?:und|oder|noch) (?:auf|ab|links|rechts)\\b)",
+"caso": "acc"
+}
+],
+"flechas": [
+{
+"re": "\\b(?P<pre>[Mm]it )(?:den )?[Pp]feiltasten(?: {DIRS})?\\b",
+"caso": "dat"
+},
+{
+"re": "\\b(?P<pre>[Mm]it )[Pp]feil {DIRS}\\b",
+"caso": "dat"
+},
+{
+"re": "\\b(?:[Dd]ie )?[Pp]feiltasten(?: {DIRS})?\\b",
+"caso": "acc",
+"modo": "pantalla"
+},
+{
+"re": "\\b[Pp]feil {DIRS}\\b",
+"caso": "acc",
+"modo": "pantalla"
+}
+],
+"mantener_shift": [
+{
+"re": "\\b[Hh]alte (?:die )?Umschalt(?:taste)? gedrückt\\b",
+"texto": "drücke den linken Stick ganz durch"
+}
+],
+"acelerar": "beschleunig|Gas ",
+"frenar": "brems|rückwärts",
+"pistas": {
+"freno_mano": "Handbremse",
+"atacar": "schieß|schlag|angreif|greif",
+"recargar": "nachlad",
+"radio": "Radio|Sender",
+"claxon": "hup",
+"gritar": "rufen|schrei",
+"media_vuelta": "wend",
+"paseo": "gehen|spazier",
+"trabajo": "arbeit|Schicht|Dienst",
+"hablar": "red|sprech|sprich"
+}
+}

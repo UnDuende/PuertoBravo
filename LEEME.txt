@@ -1,5 +1,5 @@
 PUERTO BRAVO: LEY DEL ASFALTO
-Audiojuego de mundo abierto, en español, en inglés, en vietnamita, en portugués de Brasil, en ruso, en polaco y en chino simplificado, y totalmente accesible. Versión 1.8.9.
+Audiojuego de mundo abierto, en español, en inglés, en vietnamita, en portugués de Brasil, en ruso, en polaco, en chino simplificado y en alemán, y totalmente accesible. Versión 1.8.9.
 Se juega con el oído, con teclado o con mando de Xbox o de PlayStation.
 
 PARA JUGAR
@@ -18,8 +18,8 @@ EL MANUAL
   Cada guía está también en inglés: las que acaban en _en.
 
 EL IDIOMA
-  El juego va en el idioma de Windows si lo tiene, y si no, en inglés. Está en siete idiomas: español,
-  inglés, vietnamita, portugués de Brasil, ruso, polaco y chino simplificado. Se puede elegir en Opciones,
+  El juego va en el idioma de Windows si lo tiene, y si no, en inglés. Está en ocho idiomas: español,
+  inglés, vietnamita, portugués de Brasil, ruso, polaco, chino simplificado y alemán. Se puede elegir en Opciones,
   en la primera línea, Idioma.
 
 PARA JUGAR CON AMIGOS

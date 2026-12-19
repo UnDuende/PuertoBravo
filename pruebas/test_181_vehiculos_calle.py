@@ -470,7 +470,7 @@ def test_las_opciones_estan_en_opciones_con_su_ayuda(robot):
     for r in cambiar_opciones(robot, ("atropellos_realistas", "coches_obstaculo", "bomberos_acuden")).values():
         assert r.antes is True and r.despues is False and r.ayuda, r
     assert any(e == "X" and "manguera" in q and "grúa" in q for e, q in ayuda.TECLAS["coche"])
-    for idioma in ("es", "en", "pt", "ru", "vi", "pl", "zh"):
+    for idioma in ("es", "en", "pt", "ru", "vi", "pl", "zh", "de"):
         assert "manguera" in open(os.path.join(rutas.DOCS, f"teclas_{idioma}.html"), encoding="utf-8").read() or idioma != "es"
 
 

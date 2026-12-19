@@ -53,7 +53,7 @@ Un ejemplo: «Que llueva siempre», un interruptor.
 5. **Sonido.** Si suena algo propio, se sintetiza en `juego/sintesis.py` con su semilla, se registra en `juego/catalogo_sonidos.py` (grupo `trucos`), se sube `VERSION_CACHE` y se genera en todos los packs (`herramientas/crear_packs.py anadir nombre`) y en los packs Genny y Modelado físico.
 6. **Traducción.** `herramientas/i18n/extraer.py --idioma en` (y pt, ru, vi, pl, zh) saca los textos nuevos; se traducen en `traduccion/<idioma>/correcciones.json` y se instalan con `herramientas/i18n/fusionar.py --idioma <idioma> --instalar`. Al acabar, 0 sin traducir.
 7. **La prueba.** En `pruebas/test_182_trucos.py`: ponlo con `_poner(p, "lluvia_siempre")`, deja pasar unos fotogramas con `robot.frames(...)` y comprueba el efecto. Comprueba también que sin el truco no pasa nada. La prueba `test_los_datos_tienen_cada_truco_con_su_codigo_y_su_categoria` falla si un truco está en el código y no en los datos, o al revés.
-8. **El manual.** Una línea en el apartado Trucos de `data/docs/manual_*.html`, en todos los idiomas del juego (español, inglés, vietnamita, portugués, ruso, polaco y chino).
+8. **El manual.** Una línea en el apartado Trucos de `data/docs/manual_*.html`, en todos los idiomas del juego (español, inglés, vietnamita, portugués, ruso, polaco, chino y alemán).
 
 Para una acción es igual, pero en el paso 3 escribes `_a_lluvia(p, t)` y la añades a `ACCIONES`; para un menú, `_lluvia(p, t)` en `menus_trucos.py` y la añades a `SUBMENUS`.
 

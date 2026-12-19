@@ -160,7 +160,7 @@ def test_la_policia_y_la_ambulancia_no_rodean_la_manzana_para_siempre(robot):
 def test_las_novedades_solo_en_espanol_ingles_y_chino():
     original = i18n.actual
     try:
-        for cod, esperado in (("es", "es"), ("en", "en"), ("vi", "en"), ("pt", "en"), ("zh", "zh"), ("ru", "en"), ("pl", "en")):
+        for cod, esperado in (("es", "es"), ("en", "en"), ("vi", "en"), ("pt", "en"), ("zh", "zh"), ("ru", "en"), ("pl", "en"), ("de", "en")):
             i18n.actual = lambda c=cod: c
             assert i18n.idioma_novedades() == esperado
     finally:

@@ -8,7 +8,8 @@
   "pt": "Rocaviva: Dívidas de Sangue",
   "ru": "Рокавива: Долги крови",
   "pl": "Rocaviva: Długi krwi",
-  "zh": "罗卡维瓦：血债"
+  "zh": "罗卡维瓦：血债",
+  "de": "Rocaviva: Blutschulden"
  },
  "descripcion": "Una ciudad nueva en la sierra, al norte de Puerto Bravo: Rocaviva, vieja ciudad minera junto al embalse de Peñanegra, con puerto fluvial, ocho barrios, tres bandas propias y todo lo que hay en Puerto Bravo. Una historia de treinta y cinco misiones con voces, tres bandos, traiciones y cinco finales. Se llega por la carretera de la sierra, en tren, en autobús, en avión o en barco. Solo se juega sin conexión.",
  "descripciones": {
@@ -17,7 +18,8 @@
   "pt": "Uma cidade nova na serra, ao norte de Puerto Bravo: Rocaviva, velha cidade mineira junto à represa de Peñanegra, com porto fluvial, oito bairros, três gangues próprias e tudo o que há em Puerto Bravo. Uma história de trinta e cinco missões com vozes, três lados, traições e cinco finais. Chega-se pela estrada da serra, de trem, ônibus, avião ou barco. Só se joga sem conexão.",
   "ru": "Новый город в горах к северу от Пуэрто-Браво: Рокавива, старый шахтёрский город у водохранилища Пеньянегра, с речным портом, восемью районами, тремя собственными бандами и всем, что есть в Пуэрто-Браво. История из тридцати пяти миссий с озвучкой, три стороны, предательства и пять концовок. Туда можно добраться по горной дороге, поездом, автобусом, самолётом или на лодке. Только без подключения к сети.",
   "pl": "Nowe miasto w górach na północ od Puerto Bravo: Rocaviva, stare miasto górnicze nad zbiornikiem Peñanegra, z portem rzecznym, ośmioma dzielnicami, trzema własnymi gangami i wszystkim, co jest w Puerto Bravo. Udźwiękowiona historia z trzydziestoma pięcioma misjami, trzema stronami, zdradami i pięcioma zakończeniami. Dojedziesz tam górską drogą, pociągiem, autobusem, samolotem lub łodzią. Tylko w trybie offline.",
-  "zh": "布拉沃港以北山区的一座新城市：罗卡维瓦，黑岩水库旁的老矿城，有内河港、八个街区、三个本地帮派，以及布拉沃港拥有的一切。由三十五个有配音的任务组成的故事，三方势力、背叛与五种结局。可经山路自驾，或乘火车、公交、飞机、船前往。只能离线游玩。"
+  "zh": "布拉沃港以北山区的一座新城市：罗卡维瓦，黑岩水库旁的老矿城，有内河港、八个街区、三个本地帮派，以及布拉沃港拥有的一切。由三十五个有配音的任务组成的故事，三方势力、背叛与五种结局。可经山路自驾，或乘火车、公交、飞机、船前往。只能离线游玩。",
+  "de": "Eine neue Stadt in den Bergen nördlich von Puerto Bravo: Rocaviva, eine alte Bergbaustadt am Stausee von Peñanegra, mit Flusshafen, acht Vierteln, drei eigenen Banden und allem, was es in Puerto Bravo gibt. Eine vertonte Geschichte mit fünfunddreißig Missionen, drei Seiten, Verrat und fünf Enden. Erreichbar über die Bergstraße, mit dem Zug, dem Bus, dem Flugzeug oder dem Schiff. Nur offline spielbar."
  },
  "archivos": [
   {
@@ -50,6 +52,10 @@
    "destino": "data/idiomas/zh/mods/rocaviva.json"
   },
   {
+   "origen": "../../traduccion/de/mods/rocaviva.json",
+   "destino": "data/idiomas/de/mods/rocaviva.json"
+  },
+  {
    "carpeta": "../../data/voces/rocaviva_es",
    "destino": "data/voces/rocaviva_es"
   },
@@ -60,6 +66,10 @@
   {
    "carpeta": "../../data/voces/rocaviva_pl",
    "destino": "data/voces/rocaviva_pl"
+  },
+  {
+   "carpeta": "../../data/voces/rocaviva_de",
+   "destino": "data/voces/rocaviva_de"
   }
  ]
 }

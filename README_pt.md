@@ -1,6 +1,6 @@
 # Puerto Bravo: Ley del Asfalto
 
-**Idioma deste documento:** [Español](README.md) · [English](README_en.md) · [Tiếng Việt](README_vi.md) · Português do Brasil · [Русский](README_ru.txt) · [Polski](README_pl.txt) · [简体中文](README_zh.txt)
+**Idioma deste documento:** [Español](README.md) · [English](README_en.md) · [Tiếng Việt](README_vi.md) · Português do Brasil · [Русский](README_ru.txt) · [Polski](README_pl.txt) · [简体中文](README_zh.txt) · [Deutsch](README_de.txt)
 
 > *Este README também está disponível em espanhol, inglês e vietnamita nos links acima.*
 

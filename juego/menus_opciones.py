@@ -174,7 +174,7 @@ def opciones(app, abrir=True, construir=False):
                 que = i18n.nombre_en(v)
             return tr("Idioma de las voces grabadas") + ": " + que
         return dep.marcar(Opcion(texto, ajuste=aj,
-                      ayuda=tr("Las voces de las escenas están grabadas en unos pocos idiomas: español, inglés y polaco en casi todas las historias. "
+                      ayuda=tr("Las voces de las escenas están grabadas en unos pocos idiomas: español, inglés, polaco y alemán en casi todas las historias. "
                                "Con automático, que es lo de serie, suenan en el idioma del juego y, si una historia no lo tiene grabado, en inglés, y si tampoco, en español. "
                                "O elige uno fijo de los que hay: cada historia y cada mod suena en ese idioma si lo tiene, y si no, en el siguiente que tenga (el del juego, el inglés o el español). "
                                "El texto en pantalla y lo que lee tu lector siguen en el idioma del juego. Las frases que se generan para tu propio personaje van en el mismo idioma, si el generador lo tiene. "

@@ -7,7 +7,8 @@
   "vi": "El Diablo",
   "pt": "El Diablo",
   "ru": "El Diablo",
-  "zh": "魔鬼"
+  "zh": "魔鬼",
+  "de": "El Diablo"
  },
  "descripcion": "Una agencia de sicarios en la trastienda de El Purgatorio, un bar del puerto de Puerto Bravo, y el hombre que la lleva: El Diablo, que no avisa ni negocia. Cuatro misiones con voces, de muertes y persecuciones, seis contratos nuevos en su tablón (también distraer a la policía cuando da con El Purgatorio) y un revólver silenciado, el Cuerno del Diablo.",
  "descripciones": {
@@ -15,7 +16,8 @@
   "pt": "Uma agência de matadores nos fundos de El Purgatorio, um bar do porto de Puerto Bravo, e o homem que a comanda: El Diablo, que não avisa nem negocia. Quatro missões com vozes, de mortes e perseguições, seis contratos novos no seu quadro (incluindo distrair a polícia quando ela descobre El Purgatorio) e um revólver com silenciador, o Chifre do Diabo. As cenas em português são faladas pelo leitor de tela.",
   "vi": "Một văn phòng sát thủ trong gian phòng sau của El Purgatorio, quán bar ở bến cảng Puerto Bravo, cùng người điều hành: El Diablo, kẻ không bao giờ cảnh báo hay thương lượng. Bốn nhiệm vụ có lồng tiếng về ám sát và truy đuổi nghẹt thở, sáu hợp đồng mới trên bảng của quán (gồm cả việc đánh lạc hướng cảnh sát khi chúng tìm ra El Purgatorio) và một khẩu súng lục ổ quay giảm thanh: Sừng Quỷ. Bằng tiếng Việt, các đoạn đối thoại được trình đọc màn hình xướng âm.",
   "ru": "Агентство наёмных убийц в подсобке Эль Пургаторио, портового бара в Пуэрто Браво, и человек, который им руководит: Эль Дьябло, который не предупреждает и не торгуется. Четыре миссии с убийствами и погонями, шесть новых контрактов на его доске заказов (включая отвлечение полиции во время облавы на Эль Пургаторио) и револьвер с глушителем, Рог Дьявола. По-русски сцены читает программа чтения экрана.",
-  "zh": "布拉沃港港口的炼狱酒吧后屋藏着一家杀手事务所，掌柜的就是“魔鬼”：他从不提前警告，也不讨价还价。四个有配音的暗杀与追逐任务，吧台公告板上的六份新合约（包括在警察搜出炼狱酒吧时引开警力），还有一把消音左轮“魔鬼之角”。"
+  "zh": "布拉沃港港口的炼狱酒吧后屋藏着一家杀手事务所，掌柜的就是“魔鬼”：他从不提前警告，也不讨价还价。四个有配音的暗杀与追逐任务，吧台公告板上的六份新合约（包括在警察搜出炼狱酒吧时引开警力），还有一把消音左轮“魔鬼之角”。",
+  "de": "Eine Auftragskiller-Agentur im Hinterzimmer von El Purgatorio, einer Hafenkneipe in Puerto Bravo, und der Mann, der sie führt: El Diablo, der weder warnt noch verhandelt. Vier vertonte Missionen mit Morden und Verfolgungsjagden, sechs neue Aufträge an seiner Tafel (darunter die Polizei ablenken, wenn sie El Purgatorio findet) und ein Revolver mit Schalldämpfer, das Teufelshorn."
  },
  "archivos": [
   {
@@ -44,12 +46,20 @@
    "destino": "data/idiomas/zh/mods/el_diablo.json"
   },
   {
+   "origen": "../../traduccion/de/mods/el_diablo.json",
+   "destino": "data/idiomas/de/mods/el_diablo.json"
+  },
+  {
    "carpeta": "../../data/voces/el_diablo_es",
    "destino": "data/voces/el_diablo_es"
   },
   {
    "carpeta": "../../data/voces/el_diablo_en",
    "destino": "data/voces/el_diablo_en"
+  },
+  {
+   "carpeta": "../../data/voces/el_diablo_de",
+   "destino": "data/voces/el_diablo_de"
   }
  ]
 }

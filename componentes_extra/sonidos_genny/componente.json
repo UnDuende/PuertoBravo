@@ -6,14 +6,16 @@
     "en": "Genny",
     "vi": "Genny",
     "pt": "Genny",
-    "zh": "Genny"
+    "zh": "Genny",
+    "de": "Genny"
   },
   "descripcion": "Pack de sonidos Genny: los 914 sonidos del juego, todos generados por síntesis con genny, sin grabaciones ni sonidos de otros packs. Cada sonido es distinto de los demás y sigue la lógica del juego: lo bueno sube, lo malo baja y las señales para orientarse son cortas y claras. Se elige en Opciones, Sonido y música, Pack de sonidos.",
   "descripciones": {
     "en": "Genny sound pack: all 914 sounds of the game, every one synthesized with genny, with no recordings and no sounds from other packs. Each sound is different from the rest and follows the game's logic: good things rise, bad things fall and the orientation signals are short and clear. Choose it in Options, Sound and music, Sound pack.",
     "vi": "Gói âm thanh Genny: toàn bộ 914 âm thanh của trò chơi, tất cả đều được tổng hợp bằng genny, không có bản ghi âm và không lấy âm thanh từ các gói khác. Mỗi âm thanh đều khác nhau và theo logic của trò chơi: điều tốt đi lên, điều xấu đi xuống, và các tín hiệu định hướng ngắn gọn, rõ ràng. Chọn trong Tùy chọn, Âm thanh và âm nhạc, Gói âm thanh.",
     "pt": "Pacote de sons Genny: os 914 sons do jogo, todos gerados por síntese com o genny, sem gravações nem sons de outros pacotes. Cada som é diferente dos outros e segue a lógica do jogo: o que é bom sobe, o que é ruim desce e os sinais de orientação são curtos e claros. Escolha-o em Opções, Som e música, Pacote de sons.",
-    "zh": "Genny 音效包：游戏的全部 914 个音效，全部用 genny 合成，没有录音，也不含其他音效包的声音。每个音效都与众不同，并遵循游戏的逻辑：好事音调上扬，坏事音调下沉，用于辨向的提示音简短清晰。在“选项 → 声音与音乐 → 音效包”中选择。"
+    "zh": "Genny 音效包：游戏的全部 914 个音效，全部用 genny 合成，没有录音，也不含其他音效包的声音。每个音效都与众不同，并遵循游戏的逻辑：好事音调上扬，坏事音调下沉，用于辨向的提示音简短清晰。在“选项 → 声音与音乐 → 音效包”中选择。",
+    "de": "Soundpaket Genny: alle 914 Sounds des Spiels, alle per Synthese mit genny erzeugt, ohne Aufnahmen und ohne Sounds aus anderen Paketen. Jeder Sound unterscheidet sich von den anderen und folgt der Logik des Spiels: Gutes steigt, Schlechtes fällt, und die Signale zur Orientierung sind kurz und klar. Auswählbar unter Optionen, Ton und Musik, Soundpaket."
   },
   "archivos": [
     {

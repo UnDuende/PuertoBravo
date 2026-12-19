@@ -8,7 +8,8 @@
     "ru": "Физическое моделирование",
     "vi": "Mô phỏng vật lý",
     "pl": "Modelowanie fizyczne",
-    "zh": "物理建模"
+    "zh": "物理建模",
+    "de": "Physikalische Modellierung"
   },
   "descripcion": "Pack de sonidos Modelado físico, un pack extendido: los 914 sonidos del juego calculados por modelado físico, sin grabaciones (motores con sus cilindros y su escape, disparos con su onda de boca, golpes según su material, agua con sus burbujas, salas con su eco), 192 variaciones de los que más se repiten, y además disparos y explosiones oídos de lejos y desde dentro de un local, y pitido de oídos tras un estallido cercano. Necesita la 1.8.3 o posterior. Se elige en Opciones, Sonido y música, Pack de sonidos; al elegirlo aparecen debajo sus opciones.",
   "descripciones": {
@@ -17,7 +18,8 @@
     "ru": "Набор звуков «Физическое моделирование», расширенный набор: все 914 звуков игры, рассчитанные физическим моделированием, без записей (двигатели с цилиндрами и выхлопом, выстрелы с дульной волной, удары в зависимости от материала, вода с пузырьками, помещения с эхом), 192 вариантов самых частых звуков, а также выстрелы и взрывы, слышимые издалека и изнутри заведения, и звон в ушах после близкого взрыва. Нужна версия 1.8.3 или новее. Выбирается в разделе «Настройки», «Звук и музыка», «Набор звуков»; после выбора ниже появляются его настройки.",
     "vi": "Gói âm thanh Mô phỏng vật lý, một gói mở rộng: toàn bộ 914 âm thanh của trò chơi được tính bằng mô phỏng vật lý, không có bản ghi âm (động cơ với xi-lanh và ống xả, tiếng súng với sóng đầu nòng, va chạm theo từng chất liệu, nước với bong bóng, căn phòng với tiếng vang), 192 biến thể của những âm thanh lặp lại nhiều nhất, cùng với tiếng súng và tiếng nổ nghe từ xa và từ bên trong một cơ sở, và tiếng ù tai sau một vụ nổ gần. Cần phiên bản 1.8.3 trở lên. Chọn trong Tùy chọn, Âm thanh và âm nhạc, Gói âm thanh; khi chọn, các tùy chọn của gói hiện ngay bên dưới.",
     "pl": "Pakiet dźwięków Modelowanie fizyczne, pakiet rozszerzony: wszystkie 914 dźwięków gry obliczonych metodą modelowania fizycznego, bez nagrań (silniki z cylindrami i wydechem, strzały z falą wylotową, uderzenia zależne od materiału, woda z bąbelkami, pomieszczenia z echem), 192 wariantów najczęściej powtarzanych dźwięków, a także strzały i wybuchy słyszane z daleka i z wnętrza lokalu oraz dzwonienie w uszach po bliskim wybuchu. Wymaga wersji 1.8.3 lub nowszej. Wybierz go w Opcjach, Dźwięk i muzyka, Pakiet dźwięków; po wybraniu jego opcje pojawią się poniżej.",
-    "zh": "物理建模音效包，属于扩展包：游戏的全部 914 个音效均以物理建模计算生成，没有录音（带气缸和排气声的发动机、带枪口冲击波的枪声、随材质变化的撞击声、带气泡的水声、带回声的房间），最常重复的音效另有 192 种变化；此外还有从远处和从室内听到的枪声与爆炸声，以及近处爆炸后的耳鸣。需要 1.8.3 或更高版本。在“选项 → 声音与音乐 → 音效包”中选择；选中后，它的选项会出现在下方。"
+    "zh": "物理建模音效包，属于扩展包：游戏的全部 914 个音效均以物理建模计算生成，没有录音（带气缸和排气声的发动机、带枪口冲击波的枪声、随材质变化的撞击声、带气泡的水声、带回声的房间），最常重复的音效另有 192 种变化；此外还有从远处和从室内听到的枪声与爆炸声，以及近处爆炸后的耳鸣。需要 1.8.3 或更高版本。在“选项 → 声音与音乐 → 音效包”中选择；选中后，它的选项会出现在下方。",
+    "de": "Soundpaket Physikalische Modellierung, ein erweitertes Paket: alle 914 Sounds des Spiels durch physikalische Modellierung berechnet, ohne Aufnahmen (Motoren mit ihren Zylindern und ihrem Auspuff, Schüsse mit ihrem Mündungsknall, Schläge je nach Material, Wasser mit seinen Blasen, Räume mit ihrem Hall), 192 Varianten der am häufigsten wiederholten Sounds sowie Schüsse und Explosionen aus der Ferne und aus dem Inneren eines Lokals gehört, und Ohrenpfeifen nach einer Explosion in der Nähe. Benötigt Version 1.8.3 oder neuer. Auswählbar unter Optionen, Ton und Musik, Soundpaket; nach der Auswahl erscheinen darunter seine Optionen."
   },
   "archivos": [
     {
