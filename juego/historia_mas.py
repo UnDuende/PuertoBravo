@@ -31,6 +31,10 @@ from .subsistemas import Subsistema, registrar
 from .menus import Menu, Opcion
 from .formato import euros
 from .familia_prota import parentesco_txt
+from .vida import PROPIO
+from .entidades import Jugador
+from .vida_sigue import AJV
+from . import genero, menus_vida_prot, vozgen
 
 AJ = Ajustes("historia_mas", {
     "origen_dias": 7, "impuesto_herencia": 20, "caso_paga": 600, "caso_fama": 1, "caso_fallo_animo": 5,
@@ -205,7 +209,6 @@ class HistoriaMas(Subsistema):
         """Tu hija o tu hijo pasa a ser otra de tus vidas (1.8.9): con su nombre, su edad y su aspecto, su casa si queda
         alguna libre y lo poco que tiene una persona que empieza; tú sigues siendo quien eras, con todo lo tuyo. En su
         familia estás tú, como su madre o su padre, y sus hermanos. Devuelve (vida nueva o None, frase)."""
-        from .vida import PROPIO
         p, j = self.p, self.p.j
         motivo = self.vida_motivo()
         h = next((h for h in p.fam_hijos() if h.get("id") == c.get("id")), None)
@@ -281,9 +284,6 @@ class HistoriaMas(Subsistema):
     def _ser_otra_persona(self, h):
         """Quien toma el testigo es otra persona (1.8.9): con su edad y su aspecto, su voz, su ropa, su cuerpo y su historial,
         y lo que sabe hacer, que es parte de lo que sabía quien se lo pasa (como en el relevo al morir, vida_sigue)."""
-        from .entidades import Jugador
-        from .vida_sigue import AJV
-        from . import genero
         p, j = self.p, self.p.j
         edad = p.fam_anios(h)
         aspecto = h.get("aspecto") if isinstance(h.get("aspecto"), dict) else {}
@@ -304,14 +304,12 @@ class HistoriaMas(Subsistema):
         genero.poner(j.genero)
         p._vs_aspecto_nuevo(aspecto, edad)
         try:
-            from . import vozgen
             vozgen.al_jugar(p)                                   # las frases que dicen tu nombre, con el nombre y la voz de ahora
         except Exception:
             pass
 
     def menu_testigo(self, c):
         """Lo que se puede hacer con una hija o un hijo mayor de edad: llevar también su vida o pasarle el testigo (1.8.9)."""
-        from . import menus_vida_prot
         p, app = self.p, self.p.app
         n = c["nombre"]
         motivo = self.vida_motivo()
