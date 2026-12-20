@@ -410,7 +410,7 @@
      "pregunta": "Has recuperado lo de Anselmo y queda un cuatrero vivo, con las manos en alto. ¿Qué haces?",
      "opciones": [
       {
-       "texto": "Entregarlo a la guardia civil",
+       "texto": "Entregarlo a la Guardia",
        "ayuda": "Lo legal. En Villaseca lo agradecen.",
        "dice": "Lo dejas atado a la puerta del cuartel con una nota.",
        "fama": 3

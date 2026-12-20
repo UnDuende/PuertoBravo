@@ -252,7 +252,7 @@
    "requiere": [
     "cd03"
    ],
-   "resumen": "Hay que sacar las cajas del faro antes de que alguien avise a la Guardia Civil.",
+   "resumen": "Hay que sacar las cajas del faro antes de que alguien avise a la Guardia.",
    "pasos": [
     {
      "tipo": "dialogo",

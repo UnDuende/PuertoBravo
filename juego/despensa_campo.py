@@ -335,7 +335,7 @@ class DespensaCampo(Subsistema):
             p.decir(AJ.frase("frases_rest_nada"), True)
             return 0
         # cada origen, su lote en el cuaderno de campo (y sus sellos, si los tiene)
-        total = max(1, sum(p.sis.registro_productos.al_vender(o, tr("A {lugar}: {detalle}").format(lugar=l.nombre, detalle=_detalle(det)), int(round(v)))
+        total = max(1, sum(p.sis.registro_productos.al_vender(o, tr("Vendido a {lugar}: {detalle}").format(lugar=l.nombre, detalle=_detalle(det)), int(round(v)))
                            for o, (v, det) in por_origen.items()))
         st = self.st()
         if int(st.rest_dia) != int(p.dia):

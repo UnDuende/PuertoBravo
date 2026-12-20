@@ -203,7 +203,7 @@
      "lineas": [
       [
        "Aurelio",
-       "Sale el último camión, por la carretera de Puerto Bravo. Si lo paras, se acabó. La Guardia Civil va a preguntar, así que no te quedes cerca."
+       "Sale el último camión, por la carretera de Puerto Bravo. Si lo paras, se acabó. La Guardia va a preguntar, así que no te quedes cerca."
       ]
      ]
     },
@@ -223,7 +223,7 @@
     },
     {
      "tipo": "policia",
-     "texto": "Han dado el aviso. Despista a la Guardia Civil.",
+     "texto": "Han dado el aviso. Despista a la Guardia.",
      "nivel": 2
     },
     {

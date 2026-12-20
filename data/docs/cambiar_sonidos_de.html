@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Wo alles liegt</h2>
 <ul>
 <li><code>data\sonidos</code>: alle Geräusche, auf Unterordner verteilt.</li>
-<li><code>data\sonidos\por_defecto</code>: die Standardgeräusche, eine Datei je Geräusch. Es sind 914 Dateien. Fehlt eine oder löschst du sie, legt das Spiel sie neu an.</li>
+<li><code>data\sonidos\por_defecto</code>: die Standardgeräusche, eine Datei je Geräusch. Es sind 936 Dateien. Fehlt eine oder löschst du sie, legt das Spiel sie neu an.</li>
 <li><code>data\radio</code>: die Musik der Radiosender, eine Datei je Sender.</li>
 <li><code>data\radio\mi_musica</code>: dein eigener Sender. Kopiere die Lieder hierher, die du willst.</li>
 <li><code>data\musica</code>: die Hintergrundmusik, mit einem Ordner je Situation und mehreren Stücken in jedem.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Jede Aufnahme kommt mit einer anderen Lautstärke. Damit das nicht das Gleichgewicht des Spiels stört, bringt das Spiel ein von dir geändertes Geräusch beim Laden auf denselben Pegel wie das Original: Es misst den lautesten Abschnitt deiner Datei, vergleicht ihn mit dem des ursprünglichen Geräuschs und hebt oder senkt ihn nach Bedarf, ohne dass er übersteuert. So können Schritte nicht lauter werden als ein Schuss und ein Signal nicht unhörbar. Du kannst das unter Optionen, Ton und Musik, „Lautstärke der ausgetauschten Geräusche angleichen“, ausschalten.</p>
 <p>Kommt dir ein bestimmtes Geräusch trotzdem zu laut oder zu leise vor, geh zu Optionen, Ton und Musik, „Lautstärke jedes Geräuschs anpassen“. Dort stehen alle, in denselben Gruppen wie die Liste am Ende dieses Dokuments: Enter spielt es ab, und Pfeil links und rechts machen es leiser oder lauter, von 30 bis 200 Prozent. „Ein Geräusch suchen“ findet es über ein Wort aus seinem Namen, ohne dass du wissen musst, in welcher Gruppe es steckt. Das Menü sagt, wie viele Geräusche du geändert hast, insgesamt und in jeder Gruppe, und lässt dich ein einzelnes, eine ganze Gruppe oder alle auf die normale Lautstärke zurücksetzen. Die Einstellung wird mit deinen Optionen gespeichert und richtet sich nach dem Dateinamen, sie geht also beim Aktualisieren des Spiels nicht verloren.</p>
 <h3>Jedes Geräusch im Spiel anhören</h3>
-<p>Im Hauptmenü und im Pausemenü enthält „Die Geräusche lernen“ die 914 Geräusche des Spiels: zuerst die Gruppe „Die wichtigsten“, dann „Ein Geräusch suchen“ und dann alle, in denselben Gruppen und in derselben Reihenfolge wie die Liste am Ende dieses Dokuments. Geh in eine Gruppe und drücke Enter auf einem Geräusch: Das Spiel sagt, wie es heißt und was es bedeutet, und spielt es allein ab, mit dem Paket, das du gewählt hast. Bei „Ein Geräusch suchen“ tippst du ein Wort, zum Beispiel Sirene, und bekommst alle, die es im Namen oder in der Erklärung haben. Das ist nützlich, um zu prüfen, wie eine deiner Aufnahmen geworden ist, ohne das Geräusch beim Spielen auslösen zu müssen.</p>
+<p>Im Hauptmenü und im Pausemenü enthält „Die Geräusche lernen“ die 936 Geräusche des Spiels: zuerst die Gruppe „Die wichtigsten“, dann „Ein Geräusch suchen“ und dann alle, in denselben Gruppen und in derselben Reihenfolge wie die Liste am Ende dieses Dokuments. Geh in eine Gruppe und drücke Enter auf einem Geräusch: Das Spiel sagt, wie es heißt und was es bedeutet, und spielt es allein ab, mit dem Paket, das du gewählt hast. Bei „Ein Geräusch suchen“ tippst du ein Wort, zum Beispiel Sirene, und bekommst alle, die es im Namen oder in der Erklärung haben. Das ist nützlich, um zu prüfen, wie eine deiner Aufnahmen geworden ist, ohne das Geräusch beim Spielen auslösen zu müssen.</p>
 
 <h2>3. Soundpakete</h2>
 <p>Ein Paket ist ein Ordner mit Dateien, die so heißen wie die Geräusche des Spiels. Pakete gehören nach <code>data\sonidos</code>, jedes in einen eigenen Unterordner neben <code>por_defecto</code>, und du wählst sie im Spiel unter Optionen, Ton und Musik, „Soundpaket“, mit Pfeil links und rechts. Den Wechsel hörst du sofort, und deine Dateien in <code>data\sonidos\por_defecto</code> bleiben unberührt: Um zurückzukehren, wähle „Vorgabe“.</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>Die Lautstärke jedes Geräuschs im Paket wird an die des Originals angeglichen, wie oben erklärt.</li>
 <li>Die mitgelieferten Pakete bringen genau dieselben Dateien wie <code>por_defecto</code> mit, mit denselben Namen: nicht eine mehr und nicht eine weniger. Ihre Aufnahmen sind gemeinfrei (Lizenz CC0) und stammen von kenney.nl, opengameart.org, freesound.org und bigsoundbank.com.</li>
 <li>Die Töne der Rollenspielkanäle (<code>chat_personaje</code>, <code>chat_fuera</code> und <code>chat_accion</code>) und der Ton beim Warten auf den Server (<code>espera_servidor</code>) sind in jedem Paket absichtlich die normalen: Sie sind ein Code aus Tönen, und es hilft, wenn sie immer gleich klingen.</li>
-<li>Diese Pakete sind standardmäßig installiert: „Alternativ“, mit 914 Geräuschen, „Raumklang“, mit 914 Geräuschen, „Realistisch“, mit 914 Geräuschen, „Retro“, mit 914 Geräuschen. Jedes bringt alle Geräusche des Spiels mit: Sie ersetzen alles, was nicht zur Orientierung dient, durch gemeinfreie Aufnahmen und behalten bei den Orientierungsgeräuschen das Original: Signale, Töne, Ampeln, Radar, Ortungsgeräte und die Geräusche der Orte. Die Datei <code>CREDITOS.txt</code> jedes Pakets sagt, woher jedes Geräusch stammt und welche original sind.</li>
+<li>Diese Pakete sind standardmäßig installiert: „Alternativ“, mit 936 Geräuschen, „Raumklang“, mit 936 Geräuschen, „Realistisch“, mit 936 Geräuschen, „Retro“, mit 936 Geräuschen. Jedes bringt alle Geräusche des Spiels mit: Sie ersetzen alles, was nicht zur Orientierung dient, durch gemeinfreie Aufnahmen und behalten bei den Orientierungsgeräuschen das Original: Signale, Töne, Ampeln, Radar, Ortungsgeräte und die Geräusche der Orte. Die Datei <code>CREDITOS.txt</code> jedes Pakets sagt, woher jedes Geräusch stammt und welche original sind.</li>
 </ul>
 <h3>Normale und erweiterte Pakete</h3>
 <p>Wählst du in den Optionen ein Paket, sagt das Spiel, was für eines es ist. Ein normales Paket bringt Spielgeräusche mit denselben Namen mit. Ein erweitertes Paket bringt außerdem Geräusche mit, die das Spiel nur benutzt, wenn das Paket sie hat:</p>
@@ -142,18 +142,18 @@ li { margin-bottom: .3em; }
 <li>Orientierung und GPS: 38 Geräusche.</li>
 <li>Geräusche der Orte: 40 Geräusche.</li>
 <li>Zu Fuß bewegen und schwimmen: 27 Geräusche.</li>
-<li>Fahrzeuge und Fahren: 43 Geräusche.</li>
-<li>Pannen, Werkstatt, Benzin und Fahrzeugdiebstahl: 16 Geräusche.</li>
+<li>Fahrzeuge und Fahren: 44 Geräusche.</li>
+<li>Pannen, Werkstatt, Benzin und Fahrzeugdiebstahl: 17 Geräusche.</li>
 <li>Boote, Hubschrauber, Zug, Straßenbahn und Flugzeug: 29 Geräusche.</li>
 <li>Tuning, Sprünge, Fallschirm und Tauchen: 27 Geräusche.</li>
 <li>Waffen, der Schuss jeder einzelnen: 16 Geräusche.</li>
 <li>Kampf, Zielen und Verletzungen: 35 Geräusche.</li>
-<li>Polizei und Notdienste: 44 Geräusche.</li>
-<li>Leute auf der Straße und Tiere: 31 Geräusche.</li>
+<li>Polizei und Notdienste: 45 Geräusche.</li>
+<li>Leute auf der Straße und Tiere: 36 Geräusche.</li>
 <li>Haus, Küche und Essen: 32 Geräusche.</li>
 <li>Läden, Geld und Gegenstände: 14 Geräusche.</li>
 <li>Menüs, Handy und Hinweise des Spiels: 38 Geräusche.</li>
-<li>Missionen, Arbeit, Ruf und Stimmung: 22 Geräusche.</li>
+<li>Missionen, Arbeit, Ruf und Stimmung: 29 Geräusche.</li>
 <li>Gebiete und Banden: 26 Geräusche.</li>
 <li>Online und im Rollenspiel spielen: 13 Geräusche.</li>
 <li>Brett- und Kartenspiele, Karaoke und Turniere: 25 Geräusche.</li>
@@ -161,7 +161,7 @@ li { margin-bottom: .3em; }
 <li>Spielautomaten und neue Geschäfte: 13 Geräusche.</li>
 <li>Kirchen, Messe, Feste und Hochzeiten: 22 Geräusche.</li>
 <li>Stadion, Theater, Konzerte, Universität und Bibliothek: 41 Geräusche.</li>
-<li>Bergwerk, Feld und Fähre: 38 Geräusche.</li>
+<li>Bergwerk, Feld und Fähre: 45 Geräusche.</li>
 <li>Museen und Friedhof: 15 Geräusche.</li>
 <li>Prozess und Gefängnis: 11 Geräusche.</li>
 <li>Die Werkstatt des Mechanikers: 32 Geräusche.</li>
@@ -292,7 +292,7 @@ li { margin-bottom: .3em; }
 <li><code>suela_blanda</code>: Weiche Sohle. Das begleitet deine Schritte, wenn du Turnschuhe, Sandalen oder Flipflops trägst: ein weiches Gummischleifen. Er dauert 0.09 Sekunden.</li>
 </ul>
 <h3>Fahrzeuge und Fahren</h3>
-<p>43 Geräusche. Motoren laufen in Schleife, und das Spiel hebt die Tonhöhe mit dem Tempo an. Nimm den Motor im Leerlauf auf, bei gleichbleibender Drehzahl.</p>
+<p>44 Geräusche. Motoren laufen in Schleife, und das Spiel hebt die Tonhöhe mit dem Tempo an. Nimm den Motor im Leerlauf auf, bei gleichbleibender Drehzahl.</p>
 <ul>
 <li><code>claxon</code>: Autohupe. Du hupst, oder jemand anderes hupt dich an. Dein Fahrer hupt bei der Ankunft zweimal, ebenso dein Mechaniker, wenn er ein Fahrzeug bringt. Er dauert 0.45 Sekunden.</li>
 <li><code>motor_coche</code>: Automotor. Der Motor eines Autos. Mit dem Tempo steigt die Tonhöhe. Es läuft in Schleife. Er dauert 1.00 Sekunden.</li>
@@ -311,6 +311,7 @@ li { margin-bottom: .3em; }
 <li><code>choque_leve</code>: Leichter Aufprall. Ein Schrammen oder leichter Stoß mit dem Fahrzeug. Er dauert 0.30 Sekunden.</li>
 <li><code>claxon_camion</code>: Lkw-Hupe. Die Hupe eines Lastwagens oder Busses. Er dauert 0.70 Sekunden.</li>
 <li><code>bascula_camion</code>: Lkw-Waage. Drei Schläge der Achsen auf der Stahlplattform, das unter dem Gewicht ächzende Blech und der gedruckte Zettel: Du wirst an einer Waage an der Landstraße gewogen. Er dauert 3.20 Sekunden.</li>
+<li><code>motor_cosechadora</code>: Mähdreschermotor. Der große Diesel eines Mähdreschers mit dem Dreschrotor und dem ratternden Mähbalken: Dein Mähdrescher fährt zur Arbeit aus, die Nachbarn mieten ihn, oder du erntest damit deine Parzelle. Es läuft in Schleife. Er dauert 3.00 Sekunden.</li>
 <li><code>claxon_helados</code>: Melodie des Eiswagens. Der Eiswagen spielt statt zu hupen seine kleine Melodie. Er dauert 1.47 Sekunden.</li>
 <li><code>motor_apagar</code>: Motor abstellen. Du drehst den Schlüssel, und der Motor läuft aus, bis er steht: Du hast ihn mit Umschalt E abgestellt. Es läuft in Schleife. Er dauert 1.29 Sekunden.</li>
 <li><code>motor_nc_berlina</code>: Motor einer Limousine von 1928. Das Auto in New Calder, 1929: vier langsame, raue Zylinder, tiefer als bei einem modernen Wagen, mit dem Klappern der Stößel und der Karosserie. Mit dem Tempo steigt die Tonhöhe. Es läuft in Schleife. Er dauert 1.00 Sekunden.</li>
@@ -339,7 +340,7 @@ li { margin-bottom: .3em; }
 <li><code>frenazo</code>: Vollbremsung. Ein Fahrzeug bremst scharf oder schlittert. Er dauert 0.90 Sekunden.</li>
 </ul>
 <h3>Pannen, Werkstatt, Benzin und Fahrzeugdiebstahl</h3>
-<p>16 Geräusche. Was mit einem Fahrzeug passiert, wenn du es einfach nicht fährst.</p>
+<p>17 Geräusche. Was mit einem Fahrzeug passiert, wenn du es einfach nicht fährst.</p>
 <ul>
 <li><code>ventanilla</code>: Aus dem Fenster sehen. Du schaust mit Umschalt I in ein geparktes Auto: zwei Klopfer mit den Knöcheln an die Scheibe und aufgelegte Hände. Auch der Beamte bei einer Polizeikontrolle, der an die Scheibe klopft. Er dauert 0.70 Sekunden.</li>
 <li><code>alarma</code>: Autoalarm. Die Alarmanlage eines Fahrzeugs oder Lokals ist losgegangen. Es läuft in Schleife. Er dauert 1.00 Sekunden.</li>
@@ -348,6 +349,7 @@ li { margin-bottom: .3em; }
 <li><code>ventanilla_baja</code>: Die Fenster herunterlassen. Mit Umschalt P am Steuer: der Fensterheber und die Scheibe, die ganz hinunterfährt. Er dauert 1.85 Sekunden.</li>
 <li><code>ventanilla_sube</code>: Die Fenster hochfahren. Mit Umschalt P am Steuer: der Fensterheber, der sich etwas mehr anstrengt, die Scheibe fährt hoch und das Gummi dichtet ab. Er dauert 1.85 Sekunden.</li>
 <li><code>cadenas_grua</code>: Die Ketten des Abschleppwagens. Klirrende Kettenglieder und ein einrastender Haken: Du hängst mit deinem Abschleppwagen ein Auto an oder ab. Er dauert 1.30 Sekunden.</li>
+<li><code>sifonar_gasoil</code>: Diesel abzapfen. Jemand saugt an einem Schlauch, spuckt aus, und der Diesel sprudelt in einen Plastikkanister: Du stiehlst den Diesel aus den Traktoren des Dorfs. Er dauert 2.00 Sekunden.</li>
 <li><code>ganzua</code>: Dietrich. Du knackst das Schloss eines Fahrzeugs. Es läuft in Schleife. Er dauert 1.00 Sekunden.</li>
 <li><code>fuego</code>: Feuer. Ein Fahrzeug oder Gebäude brennt. Ist es ein Fahrzeug, explodiert es gleich: Weg hier. Es läuft in Schleife. Er dauert 1.94 Sekunden.</li>
 <li><code>motor_seco</code>: Kein Treibstoff. Der Motor hustet und geht aus: Dir ist der Sprit ausgegangen. Es läuft in Schleife. Er dauert 0.69 Sekunden.</li>
@@ -482,7 +484,7 @@ li { margin-bottom: .3em; }
 <li><code>tono_mira</code>: Zielen von Hand. Ein winziges, sich wiederholendes Klicken: Beim Zielen von Hand wird es schneller und höher, je näher das Visier am Gegner ist. Er dauert 0.02 Sekunden.</li>
 </ul>
 <h3>Polizei und Notdienste</h3>
-<p>44 Geräusche. Hinweise zur Fahndungsstufe, Sirenen und der Polizeihubschrauber.</p>
+<p>45 Geräusche. Hinweise zur Fahndungsstufe, Sirenen und der Polizeihubschrauber.</p>
 <ul>
 <li><code>reserva_encargo</code>: Auftrag der Reserve. Das Piepen eines verschlüsselten Funkgeräts: Als Sonderreserve bekommst du einen Auftrag. Oben im Handy nimmst du ihn an oder lehnst ab. Er dauert 1.10 Sekunden.</li>
 <li><code>restos_ardiendo</code>: Brennende Trümmer. Ein tiefes Knistern von Plastik und Gummi: die Trümmer eines Fahrzeugs oder ein Geschäft, das brennt. Kommst du zu nah, verbrennst du dich. Es läuft in Schleife. Er dauert 3.85 Sekunden.</li>
@@ -490,6 +492,7 @@ li { margin-bottom: .3em; }
 <li><code>coche_quemar</code>: Das Auto anzünden. Benzin, das aus dem Kanister gluckert, ein Streichholz und die Stichflamme, die alles auf einmal entzündet: Das Auto brennt und explodiert gleich. Weg hier. Er dauert 3.20 Sekunden.</li>
 <li><code>estructura_cruje</code>: Der Rohbau knarrt. Balken und Decken, die unter der Last ächzen, während der Beton reißt: Bei einer Rettung stürzt das Gebäude gleich ein. Immer öfter; wenn es fällt, ist verloren, wer noch drin ist. Er dauert 2.40 Sekunden.</li>
 <li><code>manguera</code>: Der Schlauch. Wasser unter Druck: Die Feuerwehr löscht einen Brand, oder du tust es, mit dem Schlauch deines Löschfahrzeugs. Es läuft in Schleife. Er dauert 2.88 Sekunden.</li>
+<li><code>aviso_emergencia_campo</code>: Die Glocke der Genossenschaft. Eine Glocke, die Sturm läutet, vom Land aus gehört: Die Genossenschaft sucht Leute für einen Notfall in der Gegend. Man meldet sich in der Landgenossenschaft. Er dauert 2.00 Sekunden.</li>
 <li><code>casquillos</code>: Die Hülsen aufsammeln. Messing, das klimpernd auf dem Boden springt, und eine Hand, die es zusammenfegt: Du sammelst deine Patronenhülsen ein, ein Beweis weniger. Er dauert 1.30 Sekunden.</li>
 <li><code>pd_cerco</code>: Die Polizei umstellt den Ort des Coups. Abbrechende Sirenen, zuschlagende Türen, rennende Stiefel und der Funk: Du bist bei einem Coup umstellt. Sie schießen nicht: Sie wollen, dass du mit erhobenen Händen herauskommst. Tiefer, wenn ihnen die Geduld ausgeht und sie hereinkommen, um dich zu holen. Er dauert 3.00 Sekunden.</li>
 <li><code>camilla_desplegar</code>: Die Trage klappt auf. Der Riegel, die ausklappenden Aluminiumbeine und die Räder: Im Rettungswagen holst du mit X die Trage heraus; höher im Ton liegt die verletzte Person schon darauf. Er dauert 1.30 Sekunden.</li>
@@ -530,7 +533,7 @@ li { margin-bottom: .3em; }
 <li><code>motor_ralenti</code>: Zivilwagen im Leerlauf. Ein tiefes, gleichmäßiges Brummen in Schleife von einem geparkten Auto: ein Zivilstreifenwagen mit laufendem Motor. Was immer du davor tust, sie sehen es. Es läuft in Schleife. Er dauert 1.98 Sekunden.</li>
 </ul>
 <h3>Leute auf der Straße und Tiere</h3>
-<p>31 Geräusche. Stimmen ohne Worte, fremde Schritte und der Hund.</p>
+<p>36 Geräusche. Stimmen ohne Worte, fremde Schritte und der Hund.</p>
 <ul>
 <li><code>ladrido</code>: Bellen. Ein Hund bellt. Ist es deiner, warnt er vor einem Feind in der Nähe, davor, dass er etwas gewittert hat, oder davor, dass jemand versucht, in einen Ort einzudringen, den er bewacht. Er dauert 1.00 Sekunden.</li>
 <li><code>mordisco</code>: Biss des Polizeihunds. Ein Polizeihund holt dich ein: ein Knurren und ein Biss. Er bremst dich oder wirft dich kurz zu Boden. Auch der deines Hundes, wenn er den beißt, der dich angreift oder in einen von ihm bewachten Ort einzudringen versucht. Er dauert 0.70 Sekunden.</li>
@@ -540,15 +543,19 @@ li { margin-bottom: .3em; }
 <li><code>mascota_coger</code>: Das Haustier hochnehmen. Das Rascheln von Kleidung und ein ruhiges Schnurren: Du hältst sie im Arm. Er dauert 1.60 Sekunden.</li>
 <li><code>mascota_huye</code>: Das Haustier läuft weg. Kleine Pfoten, die über das Pflaster rennen und sich entfernen: Es hat sich erschreckt und etwas weiter weg versteckt. Achte darauf, wo es wieder klingt. Er dauert 1.40 Sekunden.</li>
 <li><code>mascota_entregar</code>: Das Haustier zurückgeben. Ein kleines, fröhliches Winseln und zwei aufsteigende Töne: Du hast es der Person zurückgegeben, die es verloren hatte. Er dauert 1.30 Sekunden.</li>
+<li><code>abejas_colmena</code>: Der Bienenstock. Der Schlag des Holzdeckels und das Summen der Bienen, das anschwillt, wenn die Waben offen liegen: Du stellst einen Bienenstock auf, oder die Varroa befällt deine Stöcke. Er dauert 3.00 Sekunden.</li>
 <li><code>perro_olfatea</code>: Der Hund schnüffelt. Dein Hund sucht am Geruch den nächsten Gegenstand oder spürt eine Person auf. Er dauert 0.36 Sekunden.</li>
 <li><code>carterista_tiron</code>: Ein Taschendieb. Ein dumpfer Rempler, ein kurzes Streifen von Kleidung und ein paar Münzen: In der Menge hat dir ein Taschendieb Geld genommen. Er dauert 0.90 Sekunden.</li>
+<li><code>pato</code>: Ente. Ein paar kurze, nasale und heisere „Quak, quak“: eine Ente deines Hofs. Ertönt beim Kauf, wenn die Jungen schlüpfen, und beim Schlachten. Er dauert 1.50 Sekunden.</li>
 <li><code>evento</code>: Ereignis auf der Straße. In der Nähe passiert etwas: ein Raubüberfall, ein paar Bandenmitglieder oder eine verlorene Aktentasche. Helfen ist freiwillig. Er dauert 0.74 Sekunden.</li>
+<li><code>ganso</code>: Gans. Zwei laute, metallische Schreie, die man im ganzen Hof hört: eine Gans deines Hofs. Ertönt beim Kauf, wenn die Jungen schlüpfen, und beim Schlachten. Er dauert 1.50 Sekunden.</li>
 <li><code>murmullo</code>: Gemurmel. Jemand zu Fuß murmelt, während er mit dir spricht, oder zwei Leute unterhalten sich miteinander. Er dauert 0.35 Sekunden.</li>
 <li><code>lobo_aullido</code>: Heulender Wolf. Ein langer Ruf, der steigt, bebt und fällt, weit oben im Gebirge: ein Wolf. Im Jagdrevier von dort, wo er ist; auf dem Land streift er ums Vieh. Er dauert 2.80 Sekunden.</li>
 <li><code>gallina</code>: Hühner. Nervöses „Gack, gack, gack“ und langes Gackern: auf dem Land Hühner, die aus dem Stall entkommen sind. Sie klingen dort, wo sie sind. Er dauert 1.90 Sekunden.</li>
 <li><code>tos</code>: Husten. Jemand hustet: wen das Pfefferspray erwischt hat, dort, wo die Person ist, oder du, wenn es dich erreicht hat. Er dauert 0.85 Sekunden.</li>
 <li><code>acecho</code>: Jemand folgt dir. Nachts folgt dir jemand zu Fuß: ein tiefes Brummen, das anwächst. Es ertönt erneut, wenn die Person schneller wird und wenn sie dir den Weg versperrt. Er dauert 1.80 Sekunden.</li>
 <li><code>vertido</code>: Jemand wirft Müll hin. Ein Boot oder Lastwagen wirft Müll in der Nähe des Wassers ab, an dem du bist: der Motor und die fallenden Säcke. Es klingt von dort, wo es passiert. Er dauert 2.20 Sekunden.</li>
+<li><code>conejo</code>: Kaninchen. Zähne, die schnell nagen, und ein Pfotenklopfen auf den Käfigboden: ein Kaninchen aus deinem Kaninchenstall. Ertönt beim Kauf, wenn die Jungen geboren werden, und beim Schlachten. Er dauert 1.00 Sekunden.</li>
 <li><code>vaca</code>: Kuh. Auf dem Hof muht eine Kuh: Du hörst sie bei den Arbeiten des Tages. Er dauert 2.00 Sekunden.</li>
 <li><code>tm_cencerro</code>: Kuhglocken. Blecherne Kuhglocken, die bei jedem Schritt der Kuh läuten: Auf dem Land und auf den Höfen von Tierra Mansa zieht die Herde in der Nähe vorbei. Er dauert 2.60 Sekunden.</li>
 <li><code>risa</code>: Lachen. Jemand lacht unter den Leuten in deiner Nähe. Er dauert 0.85 Sekunden.</li>
@@ -559,6 +566,7 @@ li { margin-bottom: .3em; }
 <li><code>grito_hombre</code>: Schrei eines erschrockenen Mannes. Ein Mann schreit vor Schreck auf und rennt weg. Er dauert 0.63 Sekunden.</li>
 <li><code>paso_npc</code>: Schritte einer anderen Person. Jemand geht in deiner Nähe. Er dauert 0.08 Sekunden.</li>
 <li><code>cerdo</code>: Schwein. Drei tiefe Grunzer durch die Nase: auf dem Land ein Schwein, das aus dem Stall ausgebüxt ist. Es klingt dort, wo es ist. Er dauert 1.50 Sekunden.</li>
+<li><code>pavo</code>: Truthahn. Ein schnelles, gurgelndes Kollern, das tiefer wird: ein Truthahn deines Hofs. Ertönt beim Kauf, wenn die Jungen schlüpfen, und beim Schlachten. Er dauert 1.50 Sekunden.</li>
 <li><code>mascota_gato</code>: Verlorene Katze. Ein langes, klagendes Miauen, dann Stille bis zum nächsten: Es läuft in Schleife von dort, wo die verlorene Katze ist, die du suchst. Folge ihm, um näher zu kommen. Er dauert 4.20 Sekunden.</li>
 <li><code>mascota_perro</code>: Verlorener Hund. Zweimal Bellen und ein Winseln, dann Stille bis zum nächsten Mal: Es läuft in Schleife von dort, wo der verlorene Hund ist, den du suchst. Folge ihm, um näher zu kommen. Er dauert 4.60 Sekunden.</li>
 <li><code>caballo_relincho</code>: Wieherndes Pferd. Ein schriller Wieherer, der zittert und abfällt, und ein Schnauben: auf dem Land ein freies Pferd. Es klingt dort, wo es ist. Er dauert 2.30 Sekunden.</li>
@@ -661,18 +669,25 @@ li { margin-bottom: .3em; }
 <li><code>periodico_diario</code>: Tagblatt von Puerto Bravo. Der dumpfe Schlag der Druckpresse und aufgeschlagenes Papier: Du kaufst die Zeitung von heute. Er dauert 1.30 Sekunden.</li>
 </ul>
 <h3>Missionen, Arbeit, Ruf und Stimmung</h3>
-<p>22 Geräusche. Was klingt, wenn du eine Mission beendest, bei ehrlicher Arbeit und wenn sich ändert, wie man dich sieht oder wie es dir geht.</p>
+<p>29 Geräusche. Was klingt, wenn du eine Mission beendest, bei ehrlicher Arbeit und wenn sich ändert, wie man dich sieht oder wie es dir geht.</p>
 <ul>
 <li><code>titulo</code>: Abschluss erworben. Du hast ein Studium abgeschlossen: eine kurze Fanfare und ein langer Akkord. Er dauert 1.50 Sekunden.</li>
 <li><code>fama</code>: Ändert deinen Ruf auf der Straße. Ändert, wie man dich auf der Straße sieht. Er dauert 0.68 Sekunden.</li>
 <li><code>prestigio</code>: Ansehen bei den Nachbarn. Die Nachbarn halten mehr von dir. Er dauert 0.83 Sekunden.</li>
 <li><code>jornada</code>: Arbeitstag. Du arbeitest einen Tag lang: die Werkssirene, und die Stunden vergehen. Er dauert 2.50 Sekunden.</li>
 <li><code>ascenso</code>: Beförderung. Du steigst in einem Beruf im Rang auf und verdienst mehr, oder du wirst in deiner festen Stelle befördert. Er dauert 1.40 Sekunden.</li>
+<li><code>hilar_rueca</code>: Das Spinnrad. Das Holzpedal, das Rad, das sich zischend dreht, und die Achse, die bei jeder Umdrehung knarrt: Du spinnst Wolle oder webst eine Decke in der Werkstatt. Er dauert 3.00 Sekunden.</li>
 <li><code>agua_limpia</code>: Das Wasser wird besser. Das Stück Wasser, das du säuberst, wird sauberer: ein klares Plätschern und drei aufsteigende Töne. Er dauert 0.90 Sekunden.</li>
+<li><code>cuchillo_carnicero</code>: Das Zerlegen. Messerschnitte auf dem Brett und zwei trockene Schläge des Fleischerbeils, die den Knochen spalten: Du zerlegst ein Tier deines Hofs. Er dauert 2.00 Sekunden.</li>
 <li><code>animo_sube</code>: Deine Stimmung wird besser. Deine Stimmung steigt um eine Stufe: Du zielst besser. Er dauert 0.48 Sekunden.</li>
 <li><code>animo_baja</code>: Deine Stimmung wird schlechter. Deine Stimmung sinkt um eine Stufe: Bei sehr schlechter Stimmung zielst du schlechter und läufst weniger. Er dauert 0.57 Sekunden.</li>
+<li><code>ahumador_colmena</code>: Der Smoker. Drei Stöße aus dem Blasebalg des Smokers und zwei Waben, die am Holz entlang herausgleiten, mit beruhigten Bienen: Du erntest den Honig deiner Bienenstöcke. Er dauert 3.00 Sekunden.</li>
+<li><code>digestor_biogas</code>: Die Biogasanlage. Ein tiefes Blubbern im Behälter, das Zischen des Gases in der Leitung und die Pumpe, die den Schlamm bewegt: Du baust die Biogasanlage deines Hofs auf. Er dauert 3.00 Sekunden.</li>
+<li><code>molino_pienso</code>: Die Futtermühle. Der Motor springt an, das Korn fällt durch den Trichter, und die Hämmer mahlen es: Du mahlst deinen Weizen zu Futter. Er dauert 3.00 Sekunden.</li>
+<li><code>curtir_piel</code>: Ein Fell gerben. Ein Schaber, der über die auf der Bank gespannte Haut fährt, in drei Zügen, die haften und sich lösen: Du gerbst Leder, Schaffelle oder Felle in der Werkstatt. Er dauert 2.50 Sekunden.</li>
 <li><code>ceder_llaves</code>: Ein Geschäft abgeben. Schlüssel, die den Besitzer wechseln, und kurzer Applaus: Du gibst eines deiner Geschäfte ab und lässt es, wie es war, mit seinen Leuten. Er dauert 2.20 Sekunden.</li>
 <li><code>separacion_maleta</code>: Getrennt leben. Der Reißverschluss eines Koffers, ein paar Schritte und eine zugeschlagene Tür: Deine Ehe zerbricht, und ihr trennt euch, auch wenn ihr noch verheiratet seid. Er dauert 2.60 Sekunden.</li>
+<li><code>envasar_miel</code>: Honig abfüllen. Das Glas auf dem Tisch, der zähe Honig, der langsam hineinläuft und es füllt, und der Deckel, der zugedreht wird: Du füllst den Honig in der Werkstatt ab. Er dauert 2.00 Sekunden.</li>
 <li><code>inspeccion</code>: Kontrolle. Eine Kontrolle war in einem deiner Geschäfte: Fingerknöchel an der Tür, Papiere und ein Stempel. Wurde etwas gefunden, steht es auf deinem Handy unter „Leben, Ruf und Folgen“. Er dauert 1.15 Sekunden.</li>
 <li><code>despido</code>: Kündigung. Dir wurde in deiner festen Stelle gekündigt: eine zugeschlagene Tür und drei fallende Töne. Er dauert 1.20 Sekunden.</li>
 <li><code>diploma</code>: Kurs abgeschlossen. Du hast einen Kurs an einer Akademie abgeschlossen, und eine Fähigkeit steigt. Er dauert 1.38 Sekunden.</li>
@@ -900,22 +915,27 @@ li { margin-bottom: .3em; }
 <li><code>vuvuzela</code>: Vuvuzela. Ein tiefer, brummender Plastikton, der im Atem wackelt: Du bläst die Vuvuzela auf der Tribüne. Übertreibst du, beschweren sich die Leute neben dir. Er dauert 1.60 Sekunden.</li>
 </ul>
 <h3>Bergwerk, Feld und Fähre</h3>
-<p>38 Geräusche. Die Arbeiten im Bergwerk La Esperanza, in der Genossenschaft von Villaseca und auf der Fähre zu den Inseln: was dich leitet, was vor Gefahr warnt und was du bei der Arbeit hörst. Stollen, Bohrer, Grubengaswarner, Furche, Fährmotor und Wellen laufen ohne Unterbrechung in Schleife: Das Ende muss an den Anfang anschließen.</p>
+<p>45 Geräusche. Die Arbeiten im Bergwerk La Esperanza, in der Genossenschaft von Villaseca und auf der Fähre zu den Inseln: was dich leitet, was vor Gefahr warnt und was du bei der Arbeit hörst. Stollen, Bohrer, Grubengaswarner, Furche, Fährmotor und Wellen laufen ohne Unterbrechung in Schleife: Das Ende muss an den Anfang anschließen.</p>
 <ul>
 <li><code>riego</code>: Bewässerung. Das Wasser läuft aus dem Bewässerungsgraben durch die Furchen deiner Parzelle. Er dauert 2.50 Sekunden.</li>
 <li><code>perforadora</code>: Bohrer. Der Presslufthammer gegen den Fels: Du bohrst ein Sprengloch. An den Stollenkreuzungen klingt das Bohren deiner Kumpel Richtung Abbau: Folge ihm. Es läuft in Schleife. Er dauert 1.92 Sekunden.</li>
 <li><code>frutal_poda</code>: Das Beschneiden. Die Baumschere, drei Schnitte mit dem Ast, der nachgibt, und ein Ast, der zwischen die Blätter fällt: Du beschneidest im Winter deine Obstbäume. Er dauert 2.20 Sekunden.</li>
+<li><code>corcho_descorche</code>: Das Entkorken. Die Axt, die auf die Rinde der Korkeiche schlägt, die Korkplatte, die beim Ablösen knackt und hohl zu Boden fällt: Du erntest den Kork deines Waldes. Er dauert 2.00 Sekunden.</li>
 <li><code>red_cosecha</code>: Das Netz des Teichs. Das aufspritzende Wasser, die Strahlen, die durch die Maschen rinnen, und die zappelnden Fische: Du holst die Charge aus deinem Teich mit dem Netz. Er dauert 2.20 Sekunden.</li>
+<li><code>sal_rastrillo</code>: Das Salz rechen. Ein Holzrechen, der das feuchte Salz im Salzbecken zusammenzieht, in zwei langen Zügen: Du erntest das Salz deiner Saline. Er dauert 2.50 Sekunden.</li>
 <li><code>crujido_entibado</code>: Der Ausbau knarrt. Das Holz, das die Decke hält, ächzt auf einer Seite unter der Last: Geh sofort weg, mit Pfeil ab. Er dauert 2.00 Sekunden.</li>
 <li><code>pastor_electrico</code>: Der Elektrozaun. Ein trockenes Klicken im Draht und ein kurzes Summen: der Elektrozaun, der das Vieh hütet, oder ein Tier, das ihn berührt hat. Er dauert 1.00 Sekunden.</li>
 <li><code>jaula_mina</code>: Der Förderkorb. Du fährst den Schacht hinunter oder hinauf: das knarrende Seil, das Gitter, das Rattern und der Wind im Schacht. Er dauert 4.00 Sekunden.</li>
 <li><code>desbrozadora</code>: Der Freischneider. Ein kleiner, hochdrehender Motor und der Faden, der summt und die trockenen Halme schlägt: Du schneidest dein Waldgrundstück frei, damit es nicht Feuer fängt. Er dauert 3.00 Sekunden.</li>
 <li><code>camion_descarga</code>: Der Lastwagen beim Abladen. Drei Rückfahrpiepser, das Zischen der Hydraulik und zwei abgesetzte Paletten: Material kommt auf der Baustelle an, oder du lädst es auf. Er dauert 2.80 Sekunden.</li>
+<li><code>marisqueo_rastro</code>: Der Rechen beim Muschelsammeln. Ein Rechen, der in den nassen Sand sinkt, das Wasser, das in die Furche läuft, und die Muscheln im Korb: Du sammelst Venusmuscheln am Strand. Er dauert 2.50 Sekunden.</li>
 <li><code>sierra_cinta</code>: Die Bandsäge. Ein summender Motor, das Band, das pfeift, und der Stamm, der Sägemehl spuckend hineinläuft: Das Sägewerk der Genossenschaft macht aus deinen Stämmen Bretter. Er dauert 3.00 Sekunden.</li>
 <li><code>hormigonera</code>: Die Betonmischmaschine. Der summende Motor und die sich drehende Trommel mit Kies darin: Das Fundament oder der Rohbau entsteht. Er dauert 2.60 Sekunden.</li>
 <li><code>lata_cierre</code>: Die Dosenverschließmaschine. Der Deckel, der sich setzt, der Teller, der sich dreht und den Rand einrollt, und die verschlossene Dose, die vom Band kommt: Du lässt Fisch für die Dosenkonserve da. Er dauert 2.00 Sekunden.</li>
 <li><code>surco_tierra</code>: Die Furche. Die Erde, die beim Pflügen oder Ernten aufbricht: Es klingt dorthin, wo die Furche ist. Halte sie mit dem Lenkrad vor dir. Es läuft in Schleife. Er dauert 3.85 Sekunden.</li>
+<li><code>empacadora_heno</code>: Die Heuballenpresse. Der ziehende Traktor, der ratternde Mähbalken und der Kolben der Ballenpresse, der stoßweise presst: Du mähst und presst Heu für dein Vieh. Er dauert 3.50 Sekunden.</li>
 <li><code>ladrillo_paleta</code>: Die Kelle und der Ziegel. Das Kratzen von Mörtel, der sich setzende Ziegel und zwei Klopfer mit dem Griff: Eine Wand wächst, oder du setzt einen Raum auf den Plan. Er dauert 1.30 Sekunden.</li>
+<li><code>compost_horca</code>: Die Kompostgabel. Eine Gabel, die sich in Stroh und feuchten Mist bohrt und ihn weich auf den Haufen wirft, zweimal: Du setzt Kompost an oder bringst ihn aus. Er dauert 2.00 Sekunden.</li>
 <li><code>obrador_prensa</code>: Die Presse und die Mühle. Der rollende Mühlstein, der zermalmt, und die knarrende Holzspindel beim Anziehen: In der Werkstatt mahlst du den Weizen oder presst die Oliven oder die Trauben. Er dauert 3.00 Sekunden.</li>
 <li><code>ahumadero</code>: Die Räucherei. Langsam brennendes Holz, knisternde Glut und der Rauch, der niedrig aus dem Gitter zieht: Du lässt Fisch zum Räuchern in der Konservenfabrik. Er dauert 3.00 Sekunden.</li>
 <li><code>cultivo_fumigar</code>: Die Rückenspritze. Zwei Hebelstöße, die Druck aufbauen, und das Zischen der Düse auf den Blättern: Du behandelst den Befall auf deinem Grundstück. Er dauert 2.20 Sekunden.</li>
@@ -927,9 +947,11 @@ li { margin-bottom: .3em; }
 <li><code>derrumbe</code>: Einsturz. Fallende Steine und ein tiefer Schlag: ein Einsturz im Bergwerk oder die Sprengung, die den Fels bricht. Er dauert 2.60 Sekunden.</li>
 <li><code>rampa_ferry</code>: Fährrampe. Knarrende Angeln und ein Eisenschlag: Die Fährrampe geht hinunter oder hoch. Er dauert 2.20 Sekunden.</li>
 <li><code>cabo_amarre</code>: Festmacherleine. Eine Leine, die fliegt, fällt und sich knarrend spannt: Du legst ab oder machst fest. Er dauert 1.30 Sekunden.</li>
+<li><code>helada_campo</code>: Frost auf dem Land. Die stille, eisige Nacht, der Raureif, der auf den Blättern knistert, und ein kalter Lufthauch: Frost legt sich auf deine Kulturen. Er dauert 3.00 Sekunden.</li>
 <li><code>estanque_peces</code>: Futter im Teich. Ein feiner Regen aus Körnern auf dem Wasser und die Fische, die danach aufsteigen: Du gibst den Fischen deines Teichs das Futter. Er dauert 2.00 Sekunden.</li>
 <li><code>alarma_grisu</code>: Grubengaswarner. Ein schneller, hoher Piepser: In der Luft ist Grubengas. Kein einziger Funke: Geh zurück in den belüfteten Stollen. Es läuft in Schleife. Er dauert 1.20 Sekunden.</li>
 <li><code>vagoneta</code>: Grubenwagen. Eisenräder auf den Schienen: Du schiebst einen Wagen Erz zum Schacht. Er dauert 2.20 Sekunden.</li>
+<li><code>granizo_campo</code>: Hagelschauer auf dem Land. Hagel, der auf Blätter, Erde und ein Blechdach prasselt, immer dichter, und fernes Donnergrollen: ein Hagelschauer über deinen Kulturen. Er dauert 4.00 Sekunden.</li>
 <li><code>ferry_motor</code>: Motor der Fähre. Ein großer, langsamer Diesel, der den Rumpf vibrieren lässt: Du bist an Bord der Fähre. Es läuft in Schleife. Er dauert 3.88 Sekunden.</li>
 <li><code>aceitunas_manta</code>: Oliven aufs Netz. Viele kleine Früchte, die aufs Tuch fallen: Du sammelst das Netz ein oder leerst den Eimer in den Anhänger. Er dauert 1.50 Sekunden.</li>
 <li><code>palada_mineral</code>: Schaufel Erz. Die Schaufel kratzt über den Boden und wirft das Erz in den Eisenwagen. Er dauert 1.10 Sekunden.</li>

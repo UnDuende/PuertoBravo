@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Onde está tudo</h2>
 <ul>
 <li><code>data\sonidos</code>: todos os efeitos sonoros, espalhados em subpastas.</li>
-<li><code>data\sonidos\por_defecto</code>: os sons padrão, um arquivo por som. Existem arquivos 914. Se algum estiver faltando ou você o excluir, o jogo o criará novamente.</li>
+<li><code>data\sonidos\por_defecto</code>: os sons padrão, um arquivo por som. Existem arquivos 936. Se algum estiver faltando ou você o excluir, o jogo o criará novamente.</li>
 <li><code>data\radio</code>: a música das estações de rádio, um arquivo por estação.</li>
 <li><code>data\radio\mi_musica</code>: sua própria estação. Copie aqui as músicas que você deseja.</li>
 <li><code>data\musica</code>: a música ambiente, com uma pasta por situação e diversas peças em cada.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Cada gravação tem um volume diferente. Para que isso não prejudique o equilíbrio do jogo, ao carregar um som que você alterou o jogo o coloca no mesmo nível que o original tinha: mede o trecho mais alto do seu arquivo, compara-o com o som original e aumenta ou diminui conforme necessário, sem deixá-lo cortar. Dessa forma, alguns passos não podem ser mais altos que um tiro ou um sinal sonoro inaudível. Você pode desligar isso em Opções, Som e música, equilibrando o volume dos sons alterados.</p>
 <p>Se um som específico ainda parecer alto ou baixo para você, vá para Opções, Som e música, Ajuste o volume de cada som. Eles estão todos lá, nos mesmos grupos da lista no final deste documento: Enter reproduz e as setas esquerda e direita diminuem ou aumentam, de 30 a 200 por cento. A busca por um som o encontra por uma palavra de seu nome, sem precisar saber em qual grupo ele está. O menu diz quantos sons você alterou, no total e em cada grupo, e permite retornar um único, um grupo inteiro ou todos eles ao volume padrão. A configuração é salva com suas opções e atende pelo nome do arquivo, para que não seja perdida quando você atualizar o jogo.</p>
 <h3>Ouvir qualquer som dentro do jogo</h3>
-<p>No menu principal e no menu de pausa, Aprender os sons tem os sons 914 do jogo: primeiro o grupo O mais importante, depois Procurar um som e depois todos eles, nos mesmos grupos da lista no final deste documento e na mesma ordem. Entre em um grupo e pressione Enter em um som: o jogo diz como se chama e o que significa, e joga sozinho, com o pack que você escolheu. Com Procurar um som você digita uma palavra, por exemplo sirene, e obtém todas as que a possuem no nome ou na explicação. É útil verificar como ficou uma de suas gravações sem precisar acionar o som durante a reprodução.</p>
+<p>No menu principal e no menu de pausa, Aprender os sons tem os sons 936 do jogo: primeiro o grupo O mais importante, depois Procurar um som e depois todos eles, nos mesmos grupos da lista no final deste documento e na mesma ordem. Entre em um grupo e pressione Enter em um som: o jogo diz como se chama e o que significa, e joga sozinho, com o pack que você escolheu. Com Procurar um som você digita uma palavra, por exemplo sirene, e obtém todas as que a possuem no nome ou na explicação. É útil verificar como ficou uma de suas gravações sem precisar acionar o som durante a reprodução.</p>
 
 <h2>3. Pacotes de som</h2>
 <p>Um pacote é uma pasta com arquivos com o mesmo nome dos sons do jogo. Os pacotes vão dentro de <code>data\sonidos</code>, cada um em sua subpasta, ao lado de <code>por_defecto</code>, e você os escolhe dentro do jogo em Opções, Som e música, Pacote de sons, com as setas esquerda e direita. A mudança é ouvida imediatamente e não afeta seus arquivos em <code>data\sonidos\por_defecto</code>: para voltar, escolha «default».</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>O volume de cada som do pacote é igual ao original, conforme explicado acima.</li>
 <li>Os pacotes que acompanham o jogo trazem exatamente os mesmos arquivos do <code>por_defecto</code>, com os mesmos nomes: nem um a mais e nem um a menos. Suas gravações são de domínio público (licença CC0) e vêm de kenney.nl, opengameart.org, freesound.org e bigsoundbank.com.</li>
 <li>Os tons dos canais interpretação de personagem (<code>chat_personaje</code>, <code>chat_fuera</code> e <code>chat_accion</code>) e o de espera pelo servidor (<code>espera_servidor</code>) são os padrões em cada pack, propositalmente: são um código de tons e isso ajuda se eles soarem sempre iguais.</li>
-<li>Os pacotes instalados como padrão são «Alternativo», com sons 914, «Envolvente», com sons 914, «Realista», com sons 914, «Retrô», com sons 914. Cada um traz todos os sons do jogo: substituem por gravações de domínio público tudo o que não é orientação, e mantêm o original para os sons de orientação: balizas, tons, semáforos, radar, localizadores e sons de lugares. O arquivo <code>CREDITOS.txt</code> de cada pacote diz de onde vem cada som e quais são originais.</li>
+<li>Os pacotes instalados como padrão são «Alternativo», com sons 936, «Envolvente», com sons 936, «Realista», com sons 936, «Retrô», com sons 936. Cada um traz todos os sons do jogo: substituem por gravações de domínio público tudo o que não é orientação, e mantêm o original para os sons de orientação: balizas, tons, semáforos, radar, localizadores e sons de lugares. O arquivo <code>CREDITOS.txt</code> de cada pacote diz de onde vem cada som e quais são originais.</li>
 </ul>
 <h3>Pacotes normais e estendidos</h3>
 <p>Ao escolher um pacote em Opções, o jogo diz que tipo de pacote é. Um pacote normal traz sons do jogo com o mesmo nome. Um pacote estendido traz também sons que o jogo só usa se o pacote os tiver:</p>
@@ -142,18 +142,18 @@ li { margin-bottom: .3em; }
 <li>Orientação e GPS: 38 sons.</li>
 <li>Sons de lugares: 40 sons.</li>
 <li>Movendo-se a pé e nadando: 27 sons.</li>
-<li>Veículos e condução: 43 sons.</li>
-<li>Avarias, oficina, gás e roubo de veículos: 16 sons.</li>
+<li>Veículos e condução: 44 sons.</li>
+<li>Avarias, oficina, gás e roubo de veículos: 17 sons.</li>
 <li>Barcos, helicópteros, trem, bonde e avião: 29 sons.</li>
 <li>Tunagem, saltos, paraquedas e mergulho: 27 sons.</li>
 <li>Armas, o tiro de cada uma: 16 sons.</li>
 <li>Combate, mira e ferimentos: 35 sons.</li>
-<li>Polícia e serviços de emergência: 44 sons.</li>
-<li>Pessoas na rua e animais: 31 sons.</li>
+<li>Polícia e serviços de emergência: 45 sons.</li>
+<li>Pessoas na rua e animais: 36 sons.</li>
 <li>Casa, cozinha e comida: 32 sons.</li>
 <li>Lojas, dinheiro e itens: 14 sons.</li>
 <li>Menus, telefone e alertas de jogos: 38 sons.</li>
-<li>Missões, trabalho, reputação e humor: 22 sons.</li>
+<li>Missões, trabalho, reputação e humor: 29 sons.</li>
 <li>Territórios e gangues: 26 sons.</li>
 <li>Jogo on-line e interpretação de personagem: 13 sons.</li>
 <li>Jogos de mesa, karaokê e torneios: 25 sons.</li>
@@ -161,7 +161,7 @@ li { margin-bottom: .3em; }
 <li>Caça-níqueis e negócios novos: 13 sons.</li>
 <li>Igrejas, missa, festas e casamentos: 22 sons.</li>
 <li>Estádio, teatro, shows, universidade e biblioteca: 41 sons.</li>
-<li>A mina, o campo e a balsa: 38 sons.</li>
+<li>A mina, o campo e a balsa: 45 sons.</li>
 <li>Museus e cemitério: 15 sons.</li>
 <li>O julgamento e a prisão: 11 sons.</li>
 <li>A oficina do mecânico: 32 sons.</li>
@@ -292,7 +292,7 @@ li { margin-bottom: .3em; }
 <li><code>aviso_coche</code>: Um carro parado à frente. Dois toques suaves numa lataria oca: você está andando em direção a um veículo parado, ou o scanner o encontra antes da parede. Soa a partir do carro. Dura 0.30 segundos.</li>
 </ul>
 <h3>Veículos e condução</h3>
-<p>43 sons. Os motores funcionam em loop e o jogo aumenta o tom com velocidade. Registre o motor em marcha lenta, em rpm constante.</p>
+<p>44 sons. Os motores funcionam em loop e o jogo aumenta o tom com velocidade. Registre o motor em marcha lenta, em rpm constante.</p>
 <ul>
 <li><code>puerta_autobus_abrir</code>: A porta do ônibus se abre. O sopro do ar e a batida das folhas dobráveis: as portas do ônibus se abrem no ponto. Dura 1.50 segundos.</li>
 <li><code>puerta_autobus_cerrar</code>: A porta do ônibus se fecha. Um bipe curto, o chiado do ar e a batida de borracha das folhas ao se juntarem: as portas do ônibus se fecham. Dura 1.50 segundos.</li>
@@ -316,6 +316,7 @@ li { margin-bottom: .3em; }
 <li><code>motor_coche</code>: Motor de carro. O motor de um carro. Ele aumenta de tom com velocidade. Ele toca em loop. Dura 1.00 segundos.</li>
 <li><code>motor_coche_electrico</code>: Motor de carro elétrico. Um zumbido limpo com um gemido agudo e um pouco de rolagem, sem explosões: um carro elétrico. Fica mais agudo com a velocidade. Ele toca em loop. Dura 2.00 segundos.</li>
 <li><code>motor_deportivo</code>: Motor de carro esportivo. O motor de um carro esportivo, mais áspero que um carro normal. Ele toca em loop. Dura 1.00 segundos.</li>
+<li><code>motor_cosechadora</code>: Motor de colheitadeira. O motor a diesel grande de uma colheitadeira com o rotor da debulha e a barra de corte que chacoalha: sua colheitadeira sai para trabalhar, os vizinhos a alugam ou você colhe com ela a sua parcela. Ele toca em loop. Dura 3.00 segundos.</li>
 <li><code>motor_chopper</code>: Motor de moto custom. Dois cilindros em V que retumbam em golpes graves e desiguais: a custom Bisonte. Ele toca em loop. Dura 1.00 segundos.</li>
 <li><code>motor_electrico</code>: Motor de moto elétrica. Um zumbido limpo que sobe com a velocidade, quase sem ruído: a elétrica Voltio. Ele toca em loop. Dura 1.00 segundos.</li>
 <li><code>motor_moto</code>: Motor de motocicleta. O motor de uma motocicleta. Ele toca em loop. Dura 1.00 segundos.</li>
@@ -339,7 +340,7 @@ li { margin-bottom: .3em; }
 <li><code>crucero_fijar</code>: Velocidade fixa ligada. Um clique e dois bipes que sobem: o carro fica na velocidade que você fixou, sem segurar a seta para cima. Dura 0.50 segundos.</li>
 </ul>
 <h3>Avarias, oficina, gás e roubo de veículos</h3>
-<p>16 sons. O que acontece com um veículo quando você simplesmente não o está dirigindo.</p>
+<p>17 sons. O que acontece com um veículo quando você simplesmente não o está dirigindo.</p>
 <ul>
 <li><code>alarma</code>: Alarme de carro. O alarme de um veículo ou local disparou. Ele toca em loop. Dura 1.00 segundos.</li>
 <li><code>cadenas_grua</code>: As correntes do guincho. Elos que batem e o gancho que encaixa: você engata ou solta um carro com o seu guincho. Dura 1.30 segundos.</li>
@@ -355,6 +356,7 @@ li { margin-bottom: .3em; }
 <li><code>repostar</code>: Reabastecer. A bomba está enchendo o tanque. Dura 1.60 segundos.</li>
 <li><code>reparar</code>: Reparar na oficina. Seu veículo está sendo reparado em uma oficina. Dura 0.75 segundos.</li>
 <li><code>motor_seco</code>: Sem combustível. O motor tosse e morre: você ficou sem combustível. Ele toca em loop. Dura 0.69 segundos.</li>
+<li><code>sifonar_gasoil</code>: Sifonar diesel. Alguém chupa por uma mangueira, cospe, e o diesel cai aos borbotões num galão de plástico: você rouba o diesel dos tratores do povoado. Dura 2.00 segundos.</li>
 <li><code>ventanilla_sube</code>: Subir os vidros. Com Shift P, ao volante: o motor do vidro elétrico que se esforça um pouco mais, o vidro que sobe e a borracha que veda. Dura 1.85 segundos.</li>
 <li><code>cristal</code>: Vidro quebrado. Quebra de vidro: janela de carro ou vitrine. Dura 0.70 segundos.</li>
 </ul>
@@ -430,8 +432,8 @@ li { margin-bottom: .3em; }
 <li><code>espray</code>: Spray de gás de pimenta. Você usa o spray de defesa: o clique do botão e o chiado do gás sob pressão. Dura 0.70 segundos.</li>
 <li><code>disparo_escopeta</code>: Tiro de espingarda. Alguém dispara uma espingarda: um grande estrondo. Dura 0.70 segundos.</li>
 <li><code>disparo_corredera</code>: Tiro de espingarda com ação de bombeamento. Um estrondo profundo e, logo atrás, o deslizamento. Dura 1.10 segundos.</li>
-<li><code>disparo_rafaga</code>: Tiro de pistola. Um tiro seco, muito curto, com repetição muito rápida. Dura 0.16 segundos.</li>
 <li><code>disparo_pistola</code>: Tiro de pistola. Alguém dispara uma pistola. Dura 0.35 segundos.</li>
+<li><code>disparo_rafaga</code>: Tiro de pistola. Um tiro seco, muito curto, com repetição muito rápida. Dura 0.16 segundos.</li>
 <li><code>disparo_silenciado</code>: Tiro de pistola silenciado. Um tiro abafado: quase ninguém ao redor ouve. Dura 0.12 segundos.</li>
 <li><code>disparo_revolver</code>: Tiro de revólver. Alguém dispara um revólver: mais profundo e mais forte que a pistola. Dura 0.50 segundos.</li>
 <li><code>disparo_rifle</code>: Tiro de rifle. Alguém dispara um rifle de precisão ou uma carabina: seco e com eco. Dura 0.80 segundos.</li>
@@ -482,7 +484,7 @@ li { margin-bottom: .3em; }
 <li><code>dolor</code>: Você foi ferido. Você sofreu danos. Dura 0.30 segundos.</li>
 </ul>
 <h3>Polícia e serviços de emergência</h3>
-<p>44 sons. Alertas de nível de procurado, sirenes e helicóptero da polícia.</p>
+<p>45 sons. Alertas de nível de procurado, sirenes e helicóptero da polícia.</p>
 <ul>
 <li><code>taller_golpe</code>: A bancada da oficina. Duas marteladas sobre aço: você encomenda armas na bancada da sua oficina, reforça uma porta ou amplia um armazém. Dura 0.90 segundos.</li>
 <li><code>estructura_cruje</code>: A estrutura range. As vigas e a laje que gemem sob o peso, com o concreto rachando: num resgate, o prédio está prestes a cair. Cada vez mais seguido; quando cai, quem ainda estiver dentro se perde. Dura 2.40 segundos.</li>
@@ -513,6 +515,7 @@ li { margin-bottom: .3em; }
 <li><code>multa</code>: Multa. Você recebeu uma multa: o apito do policial. Dura 0.76 segundos.</li>
 <li><code>estrella_baja</code>: O nível de procurado cai. A polícia está te procurando com menos zelo. Dura 0.70 segundos.</li>
 <li><code>estrella_sube</code>: O nível de procurado sobe. A polícia está te procurando com mais zelo. Dura 0.40 segundos.</li>
+<li><code>aviso_emergencia_campo</code>: O sino da cooperativa. Um sino que toca a rebate, ouvido do campo: a cooperativa pede gente para uma emergência da comarca. Atende-se pela cooperativa do campo. Dura 2.00 segundos.</li>
 <li><code>celda</code>: Porta da cela. Você foi preso e trancado: a porta da cela. Dura 0.90 segundos.</li>
 <li><code>coche_quemar</code>: Queimar o carro. A gasolina que borbulha ao sair do galão, um fósforo e a labareda que pega de repente: o carro pega fogo e vai explodir. Afaste-se. Dura 3.20 segundos.</li>
 <li><code>emisora</code>: Rádio policial. O estalo do canal e dois bipes. Quando você trabalha como agente: entra em serviço, chega um chamado ou termina o turno. E quando estão te procurando, com um scanner ou numa viatura roubada: o rádio da polícia diz algo. O que ele diz é lido em seguida. Dura 0.75 segundos.</li>
@@ -530,17 +533,20 @@ li { margin-bottom: .3em; }
 <li><code>testigo_alcanzado</code>: Você alcança a testemunha. Uma freada de solas na calçada e um ofegar assustado: você alcançou quem corria para te denunciar. Está ao seu lado: pressione Enter. Dura 1.20 segundos.</li>
 </ul>
 <h3>Pessoas na rua e animais</h3>
-<p>31 sons. Vozes sem palavras, passos alheios e o cachorro.</p>
+<p>36 sons. Vozes sem palavras, passos alheios e o cachorro.</p>
 <ul>
+<li><code>abejas_colmena</code>: A colmeia. A batida da tampa de madeira e o zumbido das abelhas, que aumenta ao ficarem os quadros expostos: você monta uma colmeia, ou a varroa ataca as suas. Dura 3.00 segundos.</li>
 <li><code>vertido</code>: Alguém joga lixo. Um barco ou um caminhão joga lixo perto da água onde você está: o motor e os sacos que caem. Soa de onde acontece. Dura 2.20 segundos.</li>
 <li><code>acecho</code>: Alguém segue você. À noite, alguém segue você a pé: um zumbido grave que cresce. Volta a soar quando ele apressa o passo e quando barra o seu caminho. Dura 1.80 segundos.</li>
 <li><code>tm_mono_aullador</code>: Bugios. Rugidos graves e ocos de vários macacos nas copas, longe: em La Espesura de Tierra Mansa, um bando de bugios. Dura 4.00 segundos.</li>
 <li><code>mascota_perro</code>: Cachorro perdido. Dois latidos e um gemido, e silêncio até os próximos: toca em loop de onde está o cachorro perdido que você procura. Aproxime-se seguindo o som. Dura 4.60 segundos.</li>
 <li><code>caballo_relincho</code>: Cavalo que relincha. Um relincho agudo que treme e desce, e um bufo: no campo, um cavalo solto. Soa onde está. Dura 2.30 segundos.</li>
 <li><code>tm_cencerro</code>: Chocalhos. Uns chocalhos de lata que soam a cada passo de cada vaca: no campo e nas fazendas de Tierra Mansa, o rebanho caminha perto. Dura 2.60 segundos.</li>
+<li><code>conejo</code>: Coelho. Dentes que roem depressa e uma batida de pata no chão da gaiola: um coelho da sua coelheira. Soa ao comprá-lo, quando nascem os filhotes e ao abatê-lo. Dura 1.00 segundos.</li>
 <li><code>mascota_entregar</code>: Devolver o animal. Um gemidinho contente e duas notas que sobem: você o devolveu a quem o perdeu. Dura 1.30 segundos.</li>
 <li><code>evento</code>: Evento de rua. Algo está acontecendo nas proximidades: um assalto, alguns membros da gangue ou uma pasta perdida. Ajudar é opcional. Dura 0.74 segundos.</li>
 <li><code>gallina</code>: Galinhas. Uns «có, có, có» nervosos e o cacarejo longo: no campo, galinhas fugidas do galinheiro. Soam onde estão. Dura 1.90 segundos.</li>
+<li><code>ganso</code>: Ganso. Dois grasnados fortes e metálicos que se ouvem em todo o curral: um ganso da sua fazenda. Soa ao comprá-lo, quando nascem os filhotes e ao abatê-lo. Dura 1.50 segundos.</li>
 <li><code>mascota_gato</code>: Gato perdido. Um miado longo e choroso, e silêncio até o próximo: toca em loop de onde está o gato perdido que você procura. Aproxime-se seguindo o som. Dura 4.20 segundos.</li>
 <li><code>escozor</code>: Gemido de ardor. Quem você atingiu com o gás de pimenta geme e leva as mãos ao rosto: por alguns segundos não pode lhe fazer nada. Dura 1.00 segundos.</li>
 <li><code>grito</code>: Grito. Um grito: o seu para assustar as pessoas ou um inimigo que o viu e alertou seus amigos. Dura 0.75 segundos.</li>
@@ -556,7 +562,9 @@ li { margin-bottom: .3em; }
 <li><code>paso_npc</code>: Os passos de outra pessoa. Alguém está andando perto de você. Dura 0.08 segundos.</li>
 <li><code>oveja</code>: Ovelha. Um balido trêmulo, duas vezes: no campo, uma ovelha perdida. Soa onde está, para encontrá-la de ouvido. Dura 2.00 segundos.</li>
 <li><code>panico</code>: Pânico na rua. Muita gente grita e foge ao mesmo tempo: um tiroteio, uma explosão ou um atropelamento espalhou o pânico ao seu redor. Dura 2.20 segundos.</li>
+<li><code>pato</code>: Pato. Uns «quá, quá» curtos, nasais e roucos: um pato do seu curral. Soa ao comprá-lo, quando nascem os filhotes e ao abatê-lo. Dura 1.50 segundos.</li>
 <li><code>mascota_coger</code>: Pegar o animal. O roçar da roupa e um ronronar tranquilo: você já o tem nos braços. Dura 1.60 segundos.</li>
+<li><code>pavo</code>: Peru. Um glu-glu rápido que gorgoleja e desce de tom: um peru do seu curral. Soa ao comprá-lo, quando nascem os filhotes e ao abatê-lo. Dura 1.50 segundos.</li>
 <li><code>cerdo</code>: Porco. Três grunhidos graves pelo nariz: no campo, um porco fugido do chiqueiro. Soa onde está. Dura 1.50 segundos.</li>
 <li><code>risa</code>: Risada. Alguém ri entre as pessoas perto de você. Dura 0.85 segundos.</li>
 <li><code>tos</code>: Tosse. Alguém tosse: quem recebeu o gás de pimenta, de onde está, ou você, se chegou em você. Dura 0.85 segundos.</li>
@@ -661,24 +669,31 @@ li { margin-bottom: .3em; }
 <li><code>portatil_cerrar</code>: Você fecha o notebook. A tampa que desce, uma batida suave e o clique do ímã: você fecha o notebook, ou o deixa ligado na tomada em casa. Dura 0.60 segundos.</li>
 </ul>
 <h3>Missões, trabalho, reputação e humor</h3>
-<p>22 sons. O que acontece quando você termina uma missão, durante o trabalho honesto e quando a forma como as pessoas o veem ou como você se sente muda.</p>
+<p>29 sons. O que acontece quando você termina uma missão, durante o trabalho honesto e quando a forma como as pessoas o veem ou como você se sente muda.</p>
 <ul>
 <li><code>agua_limpia</code>: A água melhora. A zona de água que você está limpando fica mais limpa: um chapinhar claro e três notas que sobem. Dura 0.90 segundos.</li>
+<li><code>cuchillo_carnicero</code>: A desmancha. Cortes da faca sobre a tábua e dois golpes secos do cutelo que partem o osso: você destrincha um animal da sua fazenda. Dura 2.00 segundos.</li>
+<li><code>hilar_rueca</code>: A roca de fiar. O pedal de madeira, a roda que gira com seu chiado e o eixo que range a cada volta: você fia a lã ou tece uma manta na agroindústria. Dura 3.00 segundos.</li>
 <li><code>tarea_cancelada</code>: Cancela-se o que você tinha em andamento. Duas notas que descem e um risco de caneta: ao ceder um negócio, cancela-se o que você tinha em andamento nele, como uma encomenda dele ou a extorsão de uma gangue. Dura 0.90 segundos.</li>
 <li><code>ceder_llaves</code>: Ceder um negócio. Umas chaves que passam de mão e um aplauso curto: você cede um negócio seu e o deixa como estava, com o seu pessoal. Dura 2.20 segundos.</li>
 <li><code>cliente_impaciente</code>: Cliente impaciente. Atrás do balcão, o cliente tamborila com os dedos no balcão e bufa: está perdendo a paciência. Na segunda vez, vai embora no próximo passo que você der. Dura 1.25 segundos.</li>
 <li><code>cliente_enfadado</code>: Cliente irritado. Atrás do balcão, um cliente vai embora irritado ou sem comprar: um grunhido grave que desce. Dura 0.45 segundos.</li>
 <li><code>cliente_contento</code>: Cliente satisfeito. Atrás do balcão, um cliente vai embora contente: duas notas de marimba que sobem. Dura 0.55 segundos.</li>
 <li><code>diploma</code>: Curso concluído. Você concluiu um curso em uma academia e uma habilidade aumenta. Dura 1.38 segundos.</li>
+<li><code>curtir_piel</code>: Curtir uma pele. Um raspador que passa pela pele estendida na bancada, em três passadas que grudam e soltam: você curte couro, pelegos ou peles na agroindústria. Dura 2.50 segundos.</li>
 <li><code>despido</code>: Demissão. Você foi demitido do seu emprego permanente: uma porta batida e três notas descendentes. Dura 1.20 segundos.</li>
 <li><code>titulo</code>: Diploma obtido. Você terminou os estudos para obter um diploma: uma fanfarra curta e um acorde longo. Dura 1.50 segundos.</li>
 <li><code>donativo</code>: Doação. Você faz uma doação: moedas caindo. Dura 0.90 segundos.</li>
+<li><code>envasar_miel</code>: Envasar o mel. O pote de vidro na mesa, o mel espesso que cai devagar e o enche, e a tampa que se rosqueia: você envasa o mel na agroindústria. Dura 2.00 segundos.</li>
 <li><code>factura</code>: Fatura, imposto ou taxa. Suas contas, impostos ou pagamento de empréstimo foram cobrados: uma impressora de recibos e uma nota baixa. Dura 0.95 segundos.</li>
 <li><code>inspeccion</code>: Inspeção. Uma inspeção passou por uma de suas empresas: nós dos dedos batendo na porta, papéis e um carimbo. Se encontrou algo, está no seu telefone, em Vida, reputação e consequências. Dura 1.15 segundos.</li>
 <li><code>jornada</code>: Jornada de trabalho. Você trabalha um dia: a sirene da fábrica e as horas passam. Dura 2.50 segundos.</li>
 <li><code>mision_ok</code>: Missão concluída. Você completou uma missão. Dura 1.36 segundos.</li>
 <li><code>mision_fallo</code>: Missão falhou. Você falhou em uma missão ou caiu. Dura 1.60 segundos.</li>
 <li><code>fama</code>: Muda seu fama nas ruas. Muda a forma como você é visto na rua. Dura 0.68 segundos.</li>
+<li><code>digestor_biogas</code>: O biodigestor. Um borbulhar grave dentro do tanque, o chiado do gás pelo cano e a bomba que move o lodo: você monta o biodigestor da sua fazenda. Dura 3.00 segundos.</li>
+<li><code>ahumador_colmena</code>: O fumigador. Três sopros do fole do fumigador e dois quadros que saem raspando na madeira, com as abelhas calmas: você colhe o mel das suas colmeias. Dura 3.00 segundos.</li>
+<li><code>molino_pienso</code>: O moinho de ração. O motor que pega, o grão que cai pela tremonha e os martelos que o moem: você mói o seu trigo para fazer ração. Dura 3.00 segundos.</li>
 <li><code>firma_divorcio</code>: Papéis do divórcio. Uma caneta que arranha o papel e dois carimbos: assina-se o divórcio, começam os trâmites ou vocês mudam de regime diante do tabelião. Dura 2.20 segundos.</li>
 <li><code>prestigio</code>: Prestígio na cidade. Os vizinhos pensam melhor de você. Dura 0.83 segundos.</li>
 <li><code>ascenso</code>: Promoção. Você se classifica em uma profissão e ganha mais, ou é promovido em seu emprego permanente. Dura 1.40 segundos.</li>
@@ -900,11 +915,13 @@ li { margin-bottom: .3em; }
 <li><code>vuvuzela</code>: Vuvuzela. Uma buzinada grave e zumbidora de plástico que oscila com o fôlego: você toca a vuvuzela na arquibancada. Se exagerar, as pessoas do lado reclamam. Dura 1.60 segundos.</li>
 </ul>
 <h3>A mina, o campo e a balsa</h3>
-<p>38 sons. Os trabalhos da Mina La Esperanza, da cooperativa de Villaseca e da balsa para as ilhas: o que guia, o que avisa de um perigo e o que se ouve ao trabalhar. A galeria, a perfuratriz, o detector de grisu, o sulco, o motor da balsa e as ondas se repetem sem corte: o final deve emendar com o começo.</p>
+<p>45 sons. Os trabalhos da Mina La Esperanza, da cooperativa de Villaseca e da balsa para as ilhas: o que guia, o que avisa de um perigo e o que se ouve ao trabalhar. A galeria, a perfuratriz, o detector de grisu, o sulco, o motor da balsa e as ondas se repetem sem corte: o final deve emendar com o começo.</p>
 <ul>
 <li><code>hormigonera</code>: A betoneira. O motor que zumbe e o tambor que gira com o cascalho dentro: estão fazendo as fundações ou a estrutura. Dura 2.60 segundos.</li>
 <li><code>pastor_electrico</code>: A cerca elétrica. Um estalo seco no arame e um zumbido curto: a cerca elétrica que protege o gado, ou um animal que encostou nela. Dura 1.00 segundos.</li>
 <li><code>ladrillo_paleta</code>: A colher de pedreiro e o tijolo. A raspagem da argamassa, o tijolo que assenta e duas batidinhas com o cabo: sobe uma parede, ou você põe um cômodo na planta. Dura 1.30 segundos.</li>
+<li><code>empacadora_heno</code>: A enfardadeira de feno. O trator que puxa, a barra de corte que chacoalha e o pistão da enfardadeira que prensa aos golpes: você ceifa e enfarda o feno para o seu gado. Dura 3.50 segundos.</li>
+<li><code>corcho_descorche</code>: A extração da cortiça. O machado que golpeia a casca do sobreiro, a prancha de cortiça que estala ao se soltar e cai oca no chão: você tira a cortiça do seu bosque. Dura 2.00 segundos.</li>
 <li><code>jaula_mina</code>: A gaiola da mina. Você desce ou sobe pelo poço da mina: o cabo que range, a grade, o sacolejo e o vento do poço. Dura 4.00 segundos.</li>
 <li><code>frutal_poda</code>: A poda. A tesoura de poda, três cortes com o galho que cede, e um galho que cai entre as folhas: você poda seu pomar no inverno. Dura 2.20 segundos.</li>
 <li><code>obrador_prensa</code>: A prensa e o moinho. A mó de pedra que gira triturando e o fuso de madeira que range ao apertar: na agroindústria você mói o trigo ou prensa a azeitona ou a uva. Dura 3.00 segundos.</li>
@@ -917,14 +934,18 @@ li { margin-bottom: .3em; }
 <li><code>aceitunas_manta</code>: Azeitona na lona. Muitos frutos pequenos caindo sobre o tecido: você recolhe a lona ou esvazia o balde na carreta. Dura 1.50 segundos.</li>
 <li><code>ferry_bocina</code>: Buzina da balsa. Duas notas graves e longas: a balsa zarpa, chega ou avisa um veleiro. Dura 2.60 segundos.</li>
 <li><code>cabo_amarre</code>: Cabo de amarração. Um cabo que voa, cai e se estica rangendo: você solta ou recolhe as amarras. Dura 1.30 segundos.</li>
+<li><code>granizo_campo</code>: Chuva de granizo no campo. Granizo que bate nas folhas, na terra e numa chapa, cada vez mais seguido, e um trovão distante: uma chuva de granizo sobre as suas plantações. Dura 4.00 segundos.</li>
 <li><code>derrumbe</code>: Desabamento. Pedras que caem e um golpe grave: um desabamento na mina, ou a detonação que rompe a rocha. Dura 2.60 segundos.</li>
 <li><code>alarma_grisu</code>: Detector de grisu. Um bipe agudo e rápido: há grisu no ar. Nem uma faísca: retire-se para a galeria ventilada. Ele toca em loop. Dura 1.20 segundos.</li>
 <li><code>galeria_mina</code>: Galeria da mina. Você está debaixo da terra: o gotejar, o ar da ventilação e marteletes muito longe. Ele toca em loop. Dura 7.80 segundos.</li>
 <li><code>hojas_rama</code>: Galho com fruto. Um sussurro de folhas: o galho com fruto que é para varejar ou cortar soa à sua esquerda, à sua direita ou à frente. Também ao plantar. Dura 0.80 segundos.</li>
+<li><code>helada_campo</code>: Geada no campo. A noite parada e gelada, a geada que estala nas folhas e um sopro de ar frio: cai uma geada sobre as suas plantações. Dura 3.00 segundos.</li>
 <li><code>riego</code>: Irrigação. A água sai do canal de irrigação e corre pelos sulcos da sua parcela. Dura 2.50 segundos.</li>
 <li><code>ferry_motor</code>: Motor da balsa. Um diesel grande e lento, com a vibração do casco: você está a bordo da balsa. Ele toca em loop. Dura 3.88 segundos.</li>
+<li><code>marisqueo_rastro</code>: O ancinho da mariscagem. Um ancinho que afunda na areia molhada, a água que entra no sulco e as conchas no cesto: você cata amêijoas na praia. Dura 2.50 segundos.</li>
 <li><code>camion_descarga</code>: O caminhão que descarrega. Três bipes de marcha a ré, o chiado hidráulico e dois paletes que caem: chega material à obra, ou você o carrega. Dura 2.80 segundos.</li>
 <li><code>ahumadero</code>: O defumadouro. Lenha que arde devagar, brasas que estalam e a fumaça que sai baixinho pela grelha: você deixa peixe para defumar na fábrica de conservas. Dura 3.00 segundos.</li>
+<li><code>compost_horca</code>: O forcado do composto. Um forcado que se crava na palha e no esterco úmido e o joga macio na pilha, duas vezes: você faz ou espalha o composto. Dura 2.00 segundos.</li>
 <li><code>cultivo_fumigar</code>: O pulverizador costal. Duas bombadas de alavanca que dão pressão e o chiado do bico sobre as folhas: você trata a praga da sua parcela. Dura 2.20 segundos.</li>
 <li><code>surco_tierra</code>: O sulco. A terra que se abre ao arar ou ao colher: soa na direção do sulco. Mantenha-o à frente com o volante. Ele toca em loop. Dura 3.85 segundos.</li>
 <li><code>olas_casco</code>: Ondas contra o casco. Golpes lentos de água e o chiado da espuma: o mar contra a balsa. Ele toca em loop. Dura 5.80 segundos.</li>
@@ -934,6 +955,7 @@ li { margin-bottom: .3em; }
 <li><code>estanque_peces</code>: Ração no tanque. Uma chuva fina de grãos sobre a água e os peixes que sobem para pegá-los: você dá a ração aos peixes do seu tanque. Dura 2.00 segundos.</li>
 <li><code>rampa_ferry</code>: Rampa da balsa. As dobradiças que rangem e o golpe de ferro: a rampa da balsa desce ou sobe. Dura 2.20 segundos.</li>
 <li><code>crujido_entibado</code>: Range o escoramento. A madeira que segura o teto geme sob o peso, de um lado: afaste-se já, com seta para baixo. Dura 2.00 segundos.</li>
+<li><code>sal_rastrillo</code>: Rastelar o sal. Um rastelo de madeira que arrasta o sal úmido na eira, em duas passadas longas: você recolhe o sal da sua salina. Dura 2.50 segundos.</li>
 <li><code>tijera_vendimia</code>: Tesoura de vindima. Dois cortes secos e o cacho que cai no balde. Dura 0.90 segundos.</li>
 <li><code>saco_cargar</code>: Um saco. O roçar da juta e um golpe surdo e pesado: você carrega um saco, ou guarda a sua colheita. Dura 1.00 segundos.</li>
 <li><code>arbol_cae</code>: Uma árvore caindo. A motosserra que termina o corte, o tronco que estala, a copa que varre o ar e a pancada contra o chão: você corta uma árvore da sua parcela florestal. Dura 3.40 segundos.</li>

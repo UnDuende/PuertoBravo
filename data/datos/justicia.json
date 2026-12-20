@@ -634,7 +634,7 @@
       "nombre": "Nuria Bello",
       "apodo": "la Nena",
       "fuera": [
-        "Se ríe al otro lado del teléfono: ha ido a una boda en el puerto y esta vez no ha acabado con la guardia civil. «Por poco.»",
+        "Se ríe al otro lado del teléfono: ha ido a una boda en el puerto y esta vez no ha acabado con la Guardia. «Por poco.»",
         "«He pagado a la mitad de los que debía. La otra mitad, que esperen», te cuenta, encantada de la vida."
       ],
       "genero": "m",
@@ -643,7 +643,7 @@
       "oficio": "encargos",
       "desc": "Se ríe de todo, hasta de su condena. Conoce a medio puerto y al otro medio le debe dinero.",
       "charla": [
-        "{apodo} te hace reír con una historia de una boda en el puerto que acabó con la guardia civil.",
+        "{apodo} te hace reír con una historia de una boda en el puerto que acabó con la Guardia.",
         "«Cuando salgamos, te presento a gente. Gente que paga»."
       ],
       "favores": [
