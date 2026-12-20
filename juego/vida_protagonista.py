@@ -1218,10 +1218,11 @@ class VidaProtagonista:
                 return self.vp_nombre_otro(o)
         return ""
 
-    def vp_crear(self, ident, genero_elegido=None):
+    def vp_crear(self, ident, genero_elegido=None, ajustar=None):
         """Un protagonista nuevo en esta misma partida: con lo de su personaje, sin historia y con una casa libre si la hay.
         `ident` es el id de uno de la lista o, desde la 1.8.3, el diccionario de un personaje hecho a tu gusto con el creador
-        del principio (vida.personaje_propio), igual que al empezar la partida."""
+        del principio (vida.personaje_propio), igual que al empezar la partida. `ajustar` (1.8.9), si viene, se llama con el
+        protagonista nuevo puesto como el de ahora, para ponerle su edad, su aspecto y su familia (historia_mas.llevar_vida)."""
         motivo = self.vp_crear_motivo()
         if motivo:
             return None, motivo
@@ -1243,6 +1244,8 @@ class VidaProtagonista:
             ids = {self.vp_prot_id()} | {o["id"] for o in self.vp_otros}
             nid = next(f"p{k}" for k in range(2, 99) if f"p{k}" not in ids)
             nuevo.vida_prot = {"prot_id": nid}
+            if ajustar is not None:
+                ajustar()
             jd = nuevo.a_dict()
         finally:
             self.j = viejo

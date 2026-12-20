@@ -70546,6 +70546,9 @@
 "Esa persona ya no está conectada.": [
 "juego/marcadores.py"
 ],
+"Esa persona ya no está en tu familia.": [
+"juego/historia_mas.py"
+],
 "Esa persona ya no está esperando.": [
 "juego/banda_propia.py"
 ],
@@ -107488,6 +107491,15 @@
 "data/mods/tierra_mansa.json",
 "data/mods/tierra_mansa.json"
 ],
+"Llevar también la vida de {n}": [
+"juego/historia_mas.py"
+],
+"Llevar también la vida de {n}: ahora no se puede": [
+"juego/historia_mas.py"
+],
+"Llevar también su vida, que se puede deshacer, o pasarle el testigo y retirarte, que no.": [
+"juego/historia_mas.py"
+],
 "Llevar tú el control": [
 "data/datos/noches.json",
 "data/datos/noches.json",
@@ -130904,6 +130916,9 @@
 "No pasa nada por no darla.": [
 "juego/menus_iglesia.py"
 ],
+"No pasa nada y vuelves a elegir.": [
+"juego/historia_mas.py"
+],
 "No pasa nada, pero has jugado a la suerte. Ante una posible alergia, se para y se consulta.": [
 "data/datos/evolucion.json"
 ],
@@ -131341,6 +131356,9 @@
 ],
 "No se da cuenta y paga {dices}. Son {sobra} de más.": [
 "data/datos/vida.json"
+],
+"No se deshace. Si te arrepientes, solo te queda cargar una partida guardada de antes.": [
+"juego/historia_mas.py"
 ],
 "No se encontró el manual del editor. Debería estar en data, docs, editor_mods_es.html.": [
 "editor/ventana.py"
@@ -132993,6 +133011,7 @@
 "juego/menus_enlinea.py"
 ],
 "No, volver": [
+"juego/historia_mas.py",
 "juego/menus_alcaldia.py",
 "juego/menus_alcaldia_red.py",
 "juego/menus_almacenes_locales.py",
@@ -136031,6 +136050,9 @@
 "Otra curva justo después": [
 "editor/esquema_accesibilidad.py"
 ],
+"Otra de tus vidas. Desde el móvil, en Protagonistas, vuelves a llevarla cuando quieras.": [
+"juego/historia_mas.py"
+],
 "Otra denuncia que prospera: en la calle eres la cara de la policía, y te pasa factura en el ascenso.": [
 "juego/estilos.py",
 "data/datos/estilos.json"
@@ -137516,6 +137538,9 @@
 ],
 "Para calor, el de antes. Esto no es nada.": [
 "juego/respuestas_datos1.py"
+],
+"Para cambiar entre las vidas que ya llevas, usa el móvil, Protagonistas.": [
+"juego/historia_mas.py"
 ],
 "Para caminar solo, marca antes un destino en el GPS con la tecla L.": [
 "juego/partida.py"
@@ -139799,7 +139824,10 @@
 "Pasar dinero negro por las cuentas de la granja: hasta {euros} esta semana": [
 "juego/campo_crimen.py"
 ],
-"Pasar el testigo a {n}": [
+"Pasar el testigo a {n} no se deshace: dejas de jugar como quien eres y sigues como {n}, con lo tuyo menos el impuesto. Quien eres ahora no será otra de tus vidas: queda en su familia, retirad[o|a]. ¿Seguir?": [
+"juego/historia_mas.py"
+],
+"Pasar el testigo a {n} y retirarte": [
 "juego/historia_mas.py"
 ],
 "Pasar la caja del local a la caja común": [
@@ -165198,6 +165226,9 @@
 "Seguir con la historia": [
 "juego/marli_historia.py"
 ],
+"Seguir con {n}": [
+"juego/historia_mas.py"
+],
 "Seguir con {pieza}": [
 "juego/carpinteria_ataudes.py"
 ],
@@ -169130,7 +169161,7 @@
 "Sigues igual, será casualidad": [
 "data/datos/evolucion.json"
 ],
-"Sigues jugando como esa persona, con lo tuyo menos el impuesto. No se deshace.": [
+"Sigues jugando como {n}, con su edad y su aspecto, y con lo tuyo menos el impuesto. No se deshace: pide confirmación.": [
 "juego/historia_mas.py"
 ],
 "Sigues jugando desde lo que llevabas cuando se cerró el juego.": [
@@ -174238,6 +174269,9 @@
 "Sí, pasamos por su casa": [
 "juego/coche_funebre.py"
 ],
+"Sí, pasar el testigo": [
+"juego/historia_mas.py"
+],
 "Sí, pedirle que se vaya": [
 "juego/convivencia.py"
 ],
@@ -178570,6 +178604,9 @@
 ],
 "Te pasas unos días observando cómo funciona el sistema y quién lo vigila": [
 "data/datos/evolucion.json"
+],
+"Te pasó el testigo y se retiró. Le llamas desde el móvil, en tu familia.": [
+"juego/historia_mas.py"
 ],
 "Te pedirá la dirección que te ha dado tu amigo y la contraseña, si tiene.": [
 "juego/menus_online.py"
@@ -187044,6 +187081,7 @@
 ],
 "Tu árbol de familia": [
 "juego/historia_mas.py",
+"juego/historia_mas.py",
 "juego/historia_mas.py"
 ],
 "Tu último guardado, en {donde}, es del {fecha}: lo que hayas hecho después, con cualquiera de tus vidas, se pierde si sales sin guardar.": [
@@ -187495,7 +187533,7 @@
 "Tus opciones pasan a ser las del archivo. Tu idioma, tus servidores y tu nombre en la red no se tocan. Antes, si quieres, exporta las tuyas para poder volver a ellas.": [
 "juego/asistente.py"
 ],
-"Tus padres y hermanos, tu pareja y tus hijos. Con hijos mayores de edad, puedes seguir con tu heredero.": [
+"Tus padres y hermanos, tu pareja y tus hijos. Con hijos mayores de edad, puedes llevar también su vida o seguir con tu heredero.": [
 "juego/historia_mas.py"
 ],
 "Tus pasos, uno a cada lado": [
@@ -203540,6 +203578,7 @@
 "juego/golpes.py",
 "juego/golpes.py",
 "juego/golpes.py",
+"juego/historia_mas.py",
 "juego/historia_mas.py",
 "juego/historia_mas.py",
 "juego/huerto.py",
@@ -236939,6 +236978,9 @@
 "{h} {franja}": [
 "juego/iglesias.py"
 ],
+"{h}, otra de tus vidas": [
+"juego/historia_mas.py"
+],
 "{idea}: {lugar}, {metros}": [
 "juego/agenda.py"
 ],
@@ -241749,6 +241791,9 @@
 ],
 "{n} pasa a buscarte en su coche: sí": [
 "juego/recogida.py"
+],
+"{n} pasa a ser otra de tus vidas, con lo suyo, y tú sigues siendo quien eres, con todo lo tuyo. Vuelves cuando quieras desde el móvil, en Protagonistas. Antes de cambiar te pregunta si guardas.": [
+"juego/historia_mas.py"
 ],
 "{n} pasa a ser {grado}. «No se me olvidará.»": [
 "juego/ascensos.py",
@@ -252363,6 +252408,9 @@
 ],
 "¿Cómo se orientan los murciélagos?": [
 "data/datos/museos.json"
+],
+"¿Cómo sigue tu historia con {n}?": [
+"juego/historia_mas.py"
 ],
 "¿Cómo te hacemos las uñas?": [
 "juego/menus_vida_prot.py"

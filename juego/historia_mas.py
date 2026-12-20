@@ -4,8 +4,11 @@
   recién llegad[o|a] o una familia con dinero). Cada origen da lo suyo: algo de dinero, una habilidad, fama o prestigio.
 - Tus relaciones: en el móvil, cada persona importante (tu pareja, tu familia, los tuyos de la banda, los contactos de la
   cárcel) en cinco ejes: confianza, cariño, respeto, miedo y deuda.
-- El árbol de familia y el heredero: tus padres y hermanos, tu pareja y tus hijos. Puedes nombrar heredero y, cuando
-  quieras, pasarle el testigo: sigues jugando como esa persona, con lo que le dejas (menos la parte del impuesto).
+- El árbol de familia y el heredero: tus padres y hermanos, tu pareja y tus hijos. Con una hija o un hijo mayor de edad
+  hay dos caminos (1.8.9). Llevar también su vida: pasa a ser otra de tus vidas, con lo suyo, y tú sigues siendo quien
+  eras; se vuelve desde el móvil, en Protagonistas. O pasarle el testigo y retirarte: sigues jugando como esa persona,
+  con su edad y su aspecto, con lo que le dejas (menos la parte del impuesto), y quien eras queda en su familia como su
+  madre o su padre. Esto no se deshace y pide confirmación.
 - Casos de investigación: un detective privado te pasa casos. Hablas con tres testigos que cuentan el mismo suceso desde
   su punto de vista: uno dice la verdad, otro recuerda mal un detalle y otro miente por proteger a alguien. Comparas y
   señalas al culpable.
@@ -173,19 +176,75 @@ class HistoriaMas(Subsistema):
                     que = parentesco_txt(h["tutela"], h.get("genero"))
                 else:
                     que = tr("tu hija") if h.get("genero") == "m" else tr("tu hijo")
+                if self._vida_de(h):
+                    que = tr("{h}, otra de tus vidas").format(h=que)
                 lineas.append(tr("{n}: {h}").format(n=h["nombre"], h=que))
         return lineas
+
+    def _vida_de(self, h):
+        """Si esa hija o ese hijo es otra de tus vidas (llevar_vida), su identificador de protagonista; si no, vacío."""
+        v = h.get("vida") if isinstance(h, dict) else None
+        p = self.p
+        if not v:
+            return ""
+        ids = {o.get("id") for o in getattr(p, "vp_otros", [])} | {p.vp_prot_id()}
+        return v if v in ids else ""
 
     def candidatos(self):
         """Quien puede tomar el testigo: tus hijas e hijos mayores de edad."""
         p = self.p
         return [{"nombre": h["nombre"], "genero": "m" if h.get("genero") == "m" else "h", "id": h.get("id")}
-                for h in p.fam_hijos() if h.get("nombre") and not h.get("tutela") and p.fam_es_adulto(h)]
+                for h in p.fam_hijos() if h.get("nombre") and not h.get("tutela") and p.fam_es_adulto(h) and not self._vida_de(h)]
+
+    def vida_motivo(self):
+        """Por qué no se puede llevar ahora también la vida de una hija o un hijo, o vacío."""
+        p = self.p
+        return p.vp_cambio_motivo() or p.vp_crear_motivo()
+
+    def llevar_vida(self, c):
+        """Tu hija o tu hijo pasa a ser otra de tus vidas (1.8.9): con su nombre, su edad y su aspecto, su casa si queda
+        alguna libre y lo poco que tiene una persona que empieza; tú sigues siendo quien eras, con todo lo tuyo. En su
+        familia estás tú, como su madre o su padre, y sus hermanos. Devuelve (vida nueva o None, frase)."""
+        from .vida import PROPIO
+        p, j = self.p, self.p.j
+        motivo = self.vida_motivo()
+        h = next((h for h in p.fam_hijos() if h.get("id") == c.get("id")), None)
+        if motivo or h is None:
+            return None, motivo or tr("Esa persona ya no está en tu familia.")
+        edad = p.fam_anios(h)
+        aspecto = h.get("aspecto") if isinstance(h.get("aspecto"), dict) else {}
+        voces = ("dani", "alex", "sam", "cris")
+        voz = getattr(j, "voz", "dani")
+        voz = voces[(voces.index(voz) + 1) % len(voces)] if voz in voces else "alex"
+        yo = {"id": "vida_" + p.vp_prot_id(), "nombre": f"{j.nombre} {j.apellido}".strip(), "genero": j.genero}
+        hermanos = [x for x in p.fam_hijos() if x is not h and x.get("nombre") and not x.get("tutela")]
+        carino = int(max(0, min(100, float(h.get("carino", 60) or 60))))
+
+        def ajustar():
+            d = p.mv()
+            d.update(edad=edad, edad_dia=p.dia, edad_frac=0.0, edad_visto=p.dia)
+            p._vs_aspecto_nuevo(aspecto, edad)
+            fp = p.sis.familia_prota
+            stf = fp.st()
+            extra = [x for x in stf.extra if isinstance(x, dict)] if isinstance(stf.extra, list) else []
+            extra.append({"id": yo["id"], "nombre": yo["nombre"], "genero": yo["genero"], "rol": "progenitor",
+                          "parentesco": parentesco_txt("progenitor", yo["genero"]), "lugar": "",
+                          "desc": tr("Otra de tus vidas. Desde el móvil, en Protagonistas, vuelves a llevarla cuando quieras.")})
+            stf.gente[yo["id"]] = {"carino": carino, "llamada": -1, "visita": -1, "ultimo": p.dia}
+            for x in hermanos:
+                extra.append(fp._de_hijo(x, "hermano", parentesco_txt("hermano", x.get("genero"))))
+            stf.extra = extra
+        o, texto = p.vp_crear({"id": PROPIO, "nombre": h["nombre"], "apellido": j.apellido, "genero": "m" if h.get("genero") == "m" else "h",
+                               "voz": voz}, ajustar=ajustar)
+        if o is not None:
+            h["vida"] = o["id"]
+        return o, texto
 
     def pasar_testigo(self, c):
         """Sigues como tu hija o tu hijo: deja de ser tu hijo, y sus hermanos son tus hermanos (familia_prota.al_relevo)."""
         p, st, j = self.p, self.st(), self.j
         h = next((h for h in p.fam_hijos() if h.get("id") == c.get("id")), None)
+        yo = {"nombre": f"{j.nombre} {j.apellido}".strip(), "genero": j.genero, "carino": h.get("carino", 60) if h else 60}
         if h is not None:
             p.fam()["hijos"].remove(h)
             if j.pareja:                                         # la pareja de quien pasa el testigo es tu madre o tu padre
@@ -196,8 +255,15 @@ class HistoriaMas(Subsistema):
                 if j.convive == j.pareja:
                     j.convive, j.convive_casa, j.convive_desde = "", "", 0
                 j.pareja = ""
-            p.sis.familia_prota.al_relevo("hijo")
+            fp = p.sis.familia_prota
+            fp.al_relevo("hijo")
             j.personaje = "propio"
+            mid = fp._nuevo_id("retirado")                       # quien pasa el testigo no muere: se retira y es tu madre o tu padre (1.8.9)
+            extra = [x for x in fp.st().extra if isinstance(x, dict)] if isinstance(fp.st().extra, list) else []
+            fp.st().extra = extra + [{"id": mid, "nombre": yo["nombre"], "genero": yo["genero"], "rol": "progenitor",
+                                      "parentesco": parentesco_txt("progenitor", yo["genero"]), "lugar": "",
+                                      "desc": tr("Te pasó el testigo y se retiró. Le llamas desde el móvil, en tu familia.")}]
+            fp.st().gente[mid] = {"carino": int(max(0, min(100, float(yo["carino"] or 60)))), "llamada": -1, "visita": -1, "ultimo": p.dia}
         imp = AJ("impuesto_herencia") / 100.0
         j.dinero = int(j.dinero * (1 - imp))
         j.banco = int(j.banco * (1 - imp))
@@ -208,7 +274,84 @@ class HistoriaMas(Subsistema):
         j.estrellas = 0
         j.salud = j.salud_max
         st.heredero = ""
+        if h is not None:
+            self._ser_otra_persona(h)
         return AJ.frase("frases_heredero", nombre=c["nombre"])
+
+    def _ser_otra_persona(self, h):
+        """Quien toma el testigo es otra persona (1.8.9): con su edad y su aspecto, su voz, su ropa, su cuerpo y su historial,
+        y lo que sabe hacer, que es parte de lo que sabía quien se lo pasa (como en el relevo al morir, vida_sigue)."""
+        from .entidades import Jugador
+        from .vida_sigue import AJV
+        from . import genero
+        p, j = self.p, self.p.j
+        edad = p.fam_anios(h)
+        aspecto = h.get("aspecto") if isinstance(h.get("aspecto"), dict) else {}
+        base = Jugador()
+        for k in p.PERSONAL:
+            if hasattr(base, k):
+                setattr(j, k, getattr(base, k))
+        voces = ("dani", "alex", "sam", "cris")
+        voz = getattr(j, "voz", "dani")
+        j.voz = voces[(voces.index(voz) + 1) % len(voces)] if voz in voces else "alex"
+        j.nombre_dicho = ""
+        for k in list(j.hab):
+            j.hab[k] = j.hab[k] * AJV("herencia_habilidad")
+        j.stats["generacion"] = int(j.stats.get("generacion", 0)) + 1
+        d = p.mv()
+        d.update(edad=edad, edad_dia=p.dia, edad_frac=0.0, edad_visto=p.dia, pens={}, habitos={}, afronta={}, secuelas={},
+                 testamento=None, ropa={}, cotilleos=[], hoy_citas=[])
+        genero.poner(j.genero)
+        p._vs_aspecto_nuevo(aspecto, edad)
+        try:
+            from . import vozgen
+            vozgen.al_jugar(p)                                   # las frases que dicen tu nombre, con el nombre y la voz de ahora
+        except Exception:
+            pass
+
+    def menu_testigo(self, c):
+        """Lo que se puede hacer con una hija o un hijo mayor de edad: llevar también su vida o pasarle el testigo (1.8.9)."""
+        from . import menus_vida_prot
+        p, app = self.p, self.p.app
+        n = c["nombre"]
+        motivo = self.vida_motivo()
+
+        def llevar():
+            app.cerrar(m)
+            o, texto = self.llevar_vida(c)
+            if o is None:
+                app.son("error")
+                app.decir(texto, True)
+                return
+            app.decir(texto, True)
+            menus_vida_prot.cambiar_a(p, o)
+
+        def confirmar():
+            def si():
+                app.cerrar(conf)
+                app.cerrar(m)
+                if app.pila and app.pila[-1] is not None and getattr(app.pila[-1], "titulo", "") == tr("Tu árbol de familia"):
+                    app.cerrar(app.pila[-1])
+                app.decir(self.pasar_testigo(c), True)
+            conf = Menu(app, tr("Pasar el testigo a {n} no se deshace: dejas de jugar como quien eres y sigues como {n}, con lo tuyo menos el impuesto. "
+                                "Quien eres ahora no será otra de tus vidas: queda en su familia, retirad[o|a]. ¿Seguir?").format(n=n), [
+                Opcion(tr("Sí, pasar el testigo"), si, ayuda=tr("No se deshace. Si te arrepientes, solo te queda cargar una partida guardada de antes.")),
+                Opcion(tr("No, volver"), lambda: app.cerrar(conf), ayuda=tr("No pasa nada y vuelves a elegir."))])
+            app.abrir(conf)
+        ops = []
+        if motivo:
+            ops.append(Opcion(tr("Llevar también la vida de {n}: ahora no se puede").format(n=n), lambda: (app.son("error"), app.decir(motivo, True)),
+                              ayuda=motivo))
+        else:
+            ops.append(Opcion(tr("Llevar también la vida de {n}").format(n=n), llevar,
+                              ayuda=tr("{n} pasa a ser otra de tus vidas, con lo suyo, y tú sigues siendo quien eres, con todo lo tuyo. "
+                                       "Vuelves cuando quieras desde el móvil, en Protagonistas. Antes de cambiar te pregunta si guardas.").format(n=n)))
+        ops.append(Opcion(tr("Pasar el testigo a {n} y retirarte").format(n=n), confirmar,
+                          ayuda=tr("Sigues jugando como {n}, con su edad y su aspecto, y con lo tuyo menos el impuesto. No se deshace: pide confirmación.").format(n=n)))
+        ops.append(Opcion(tr("Volver"), lambda: app.cerrar(m)))
+        m = Menu(app, tr("¿Cómo sigue tu historia con {n}?").format(n=n), ops,
+                 intro=tr("Para cambiar entre las vidas que ya llevas, usa el móvil, Protagonistas."))
+        app.abrir(m)
 
     # ------------------------------------------------------------------ casos de investigación
     def nuevo_caso(self, azar=_AZAR):
@@ -350,9 +493,9 @@ class HistoriaMas(Subsistema):
                            ayuda=tr("Confianza, cariño, respeto, miedo y deuda.")) for n, q, e in self.gente()] or [Opcion(tr("Aún no hay nadie importante en tu vida."), ayuda=tr("Tu pareja, tu familia y los tuyos aparecerán aquí."))]),
                                     ayuda=tr("Cada persona importante en cinco ejes.")))
                 lista.append(Opcion(tr("Tu árbol de familia"), lista_menu(tr("Tu árbol de familia"), lambda: [Opcion(t, ayuda=tr("Alguien de tu familia.")) for t in self.arbol()] + [
-                    Opcion(tr("Pasar el testigo a {n}").format(n=c["nombre"]), (lambda c=c: (p.app.cerrar(p.app.pila[-1]), p.app.decir(self.pasar_testigo(c), True))),
-                           ayuda=tr("Sigues jugando como esa persona, con lo tuyo menos el impuesto. No se deshace.")) for c in self.candidatos()]),
-                                    ayuda=tr("Tus padres y hermanos, tu pareja y tus hijos. Con hijos mayores de edad, puedes seguir con tu heredero.")))
+                    Opcion(tr("Seguir con {n}").format(n=c["nombre"]), (lambda c=c: self.menu_testigo(c)),
+                           ayuda=tr("Llevar también su vida, que se puede deshacer, o pasarle el testigo y retirarte, que no.")) for c in self.candidatos()]),
+                                    ayuda=tr("Tus padres y hermanos, tu pareja y tus hijos. Con hijos mayores de edad, puedes llevar también su vida o seguir con tu heredero.")))
             if self.si("casos_investigacion"):
                 if not st.caso:
                     lista.append(Opcion(tr("Pedir un caso al detective"), decir(self.nuevo_caso), ayuda=tr("Tres testigos, tres versiones, un culpable.")))
