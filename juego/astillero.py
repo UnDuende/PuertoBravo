@@ -13,6 +13,9 @@ amarrado en un embarcadero de esa localidad, se le monta:
 - Luces de navegación y foco: de noche se oyen las balizas de los muelles y los lugares del mar desde más lejos («luces»).
 - Bodega con nevera: el pescado sacado desde tu barco llega fresco y vale más en la lonja («bodega»).
 
+En el astillero también se reparan los golpes del casco: una parte fija y un tanto por ciento del precio del barco según
+lo tocado que esté, menos si sabes mecánica, como en el taller de los coches.
+
 Las mejoras van con el barco (en su ficha de j.barcos, «astillero») y salen en la ficha técnica comparada. Con el
 combustible activado, en el astillero también se llena el depósito, en los muelles del mar se reposta y, si te quedas
 seco, se pide un remolque desde el móvil (Servicios, asistencia). Los números, las frases y las mejoras están en los
@@ -26,7 +29,7 @@ from .ajustes import Ajustes
 
 AJ = Ajustes("astillero", {
     "deposito_base": 40, "deposito_por_salud": 0.4, "precio_litro": 1.9, "remolque_precio": 250, "remolque_litros": 20,
-    "sonar_peces_pct": 60, "obra_horas": 2,
+    "sonar_peces_pct": 60, "obra_horas": 2, "reparar_base": 60, "reparar_pct": 10, "reparar_horas": 1,
 }, {
     "lugares": ["nautica_pb", "sl_nautica", "cb_nautica"],
     "frases_entrar": [tr("El astillero huele a resina y a gasóleo. Se oyen lijadoras, martillos y el agua contra el varadero."),
@@ -37,7 +40,8 @@ AJ = Ajustes("astillero", {
     "frases_seco": [tr("El motor tose y se para: te has quedado sin gasóleo. Desde el móvil, en Servicios, pide un remolque."),],
     "frases_remolque": [tr("Llega la lancha de Salvamento y te remolca hasta {lugar}. Te dejan el barco amarrado con {litros} litros para que no vuelva a pasar."),],
     "frases_sonar": [tr("La ecosonda pita: hay un banco de peces justo debajo."), tr("La ecosonda marca peces a poca profundidad.")],
-}, cero=("deposito_base", "deposito_por_salud", "remolque_litros", "sonar_peces_pct", "obra_horas"))
+    "frases_reparado": [tr("Sacan {barco} al varadero, lijan los golpes y le dan resina nueva. A las {hora} está de vuelta en su amarre, como nuevo.")],
+}, cero=("deposito_base", "deposito_por_salud", "remolque_litros", "sonar_peces_pct", "obra_horas", "reparar_base", "reparar_pct", "reparar_horas"))
 
 # Las mejoras del astillero (los datos: mejoras_barco). Lo que no digan los datos vale esto.
 _MEJORAS_SERIE = [
@@ -265,14 +269,51 @@ class Astillero:
             return False, ""
         b.setdefault("astillero", {})[m["id"]] = n + 1
         if m["efecto"] == "blindaje":                            # el casco nuevo sale del varadero como nuevo
-            mo = self.modelos.get(b.get("modelo")) or {}
-            b["salud"] = float(mo.get("salud", 100)) * (1.0 + efecto(_Barco(b), "blindaje"))
+            b["salud"] = self.ast_salud_max(b)
         self.son(m["sonido"], cat="interfaz", vol=0.8)
         self.pasar_horas(AJ("obra_horas"))
         st = self.j.stats
         st["mejoras_barco"] = st.get("mejoras_barco", 0) + 1
         from .iglesias import hora_dicha
         return True, AJ.frase("frases_montada", barco=b.get("nombre") or b.get("modelo"), mejora=m["nombre"], nivel=n + 1, hora=hora_dicha(self.reloj))
+
+    def ast_salud_max(self, b):
+        """Lo que aguanta un barco amarrado entero: la resistencia de su modelo con el casco reforzado que lleve."""
+        mo = self.modelos.get(b.get("modelo")) or {}
+        return float(mo.get("salud", 100)) * (1.0 + efecto(_Barco(b), "blindaje"))
+
+    def ast_estado(self, b):
+        """Cómo está el casco de un barco amarrado, de 0 a 1. Sin dato de salud, entero."""
+        tope = self.ast_salud_max(b)
+        if b.get("salud") is None or tope <= 0:
+            return 1.0
+        return max(0.0, min(1.0, float(b["salud"]) / tope))
+
+    def ast_coste_reparar(self, b):
+        """Lo que cuesta dejar el casco como nuevo: una parte fija y un tanto por ciento del precio del barco según lo tocado
+        que esté; si sabes mecánica, menos, como en el taller. 0 si no tiene golpes."""
+        golpes = 1.0 - self.ast_estado(b)
+        if golpes < 0.005:
+            return 0
+        from .biblioteca import factor_taller
+        mo = self.modelos.get(b.get("modelo")) or {}
+        return max(1, int((AJ("reparar_base") + golpes * float(mo.get("precio", 0) or 0) * AJ("reparar_pct") / 100.0) * factor_taller(self)))
+
+    def ast_reparar(self, b):
+        """Repara los golpes de un barco amarrado. (bien, texto)"""
+        coste = self.ast_coste_reparar(b)
+        nombre = b.get("nombre") or b.get("modelo")
+        if not coste:
+            return False, tr("{barco} está como nuevo: no hay nada que reparar.").format(barco=nombre)
+        if not self.pagar(coste):
+            return False, ""
+        b["salud"] = self.ast_salud_max(b)
+        self.son("casco_lijado", cat="interfaz", vol=0.8)
+        self.pasar_horas(AJ("reparar_horas"))
+        st = self.j.stats
+        st["reparaciones_barco"] = st.get("reparaciones_barco", 0) + 1
+        from .iglesias import hora_dicha
+        return True, AJ.frase("frases_reparado", barco=nombre, hora=hora_dicha(self.reloj))
 
     def ast_capacidad(self, b):
         mo = self.modelos.get(b.get("modelo")) or {}
@@ -371,8 +412,24 @@ def menu_barco(p, b, Menu, Opcion):
                 app.son("error")
             app.decir(texto, True)
 
+    def reparar():
+        ok, texto = p.ast_reparar(b)
+        if texto:
+            if not ok:
+                app.son("error")
+            app.decir(texto, True)
+        mb.refrescar(False)
+
+    def reparar_txt():
+        coste = p.ast_coste_reparar(b)
+        if not coste:
+            return tr("Reparar los golpes del casco: está como nuevo")
+        return tr("Reparar los golpes del casco: está al {n} por ciento, {e}").format(n=int(p.ast_estado(b) * 100), e=euros_txt(coste))
+
     def ops():
-        lista = [Opcion(tr("Ficha técnica"), lambda: app.decir(p.ast_ficha(b), True), ayuda=tr("Lo que corre, acelera, frena y aguanta con lo que lleva, y lo demás que tiene montado."))]
+        lista = [Opcion(tr("Ficha técnica"), lambda: app.decir(p.ast_ficha(b), True), ayuda=tr("Lo que corre, acelera, frena y aguanta con lo que lleva, y lo demás que tiene montado.")),
+                 Opcion(reparar_txt, reparar, callado=True,
+                        ayuda=tr("Lo sacan al varadero y le arreglan los golpes contra las rocas, los muelles y otros barcos. Cuanto más tocado está, más cuesta."))]
         for mj in MEJORAS:
             n = p.ast_nivel(b, mj)
             if n >= mj["niveles"]:
