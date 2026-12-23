@@ -883,6 +883,13 @@
       "donar_prestigio": 2,
       "donar_fama": 1,
       "seg_paso": 4,
+      "piezas_max": 2,
+      "sala_horas": 0.5,
+      "salud_minima": 15,
+      "atajo_vigilante": 0.5,
+      "perro_hallazgo": 10,
+      "banda_vigilante": 0.5,
+      "banda_dano": 0.5,
       "frases_hoy": [
         "Hoy ya has bajado a las criptas. Vuelve mañana."
       ],
@@ -922,8 +929,53 @@
       "frases_perista": [
         "El prestamista se va de la lengua: la policía ya sabe que vendes piezas sacadas de las tumbas."
       ],
-      "frases_donar": [
-        "Entregas al museo lo que sacaste de las criptas: {piezas}. Te dan las gracias en público y lo estudiarán."
+      "frases_sin_salud": [
+        "Con lo mal que estás no aguantarías ni un tropiezo ahí abajo. Cúrate antes."
+      ],
+      "frases_bajada_permiso": [
+        "Llevas el permiso del museo en el bolsillo."
+      ],
+      "frases_con_perro": [
+        "{nombre} baja delante, olfateando cada escalón."
+      ],
+      "frases_con_banda": [
+        "{nombre} se queda en la reja, con un ojo en la verja y una cuerda en la mano."
+      ],
+      "frases_atajo": [
+        "Descubres un atajo: {atajo}. Desde ahora puedes entrar y salir por ahí."
+      ],
+      "frases_lado": [
+        "Suena por {lado}."
+      ],
+      "frases_lado_losas": [
+        "La que suena firme es la de {lado}."
+      ],
+      "frases_perro_avisa": [
+        "{nombre} gruñe y tira de ti hacia {lado}."
+      ],
+      "frases_sin_fuerzas": [
+        "No te quedan fuerzas para seguir. Vuelves a la escalera apoyándote en la pared."
+      ],
+      "frases_derrumbe_banda": [
+        "Un tramo del techo cede. {nombre} tira de la cuerda y te saca de entre las piedras: pierdes {dano} de salud, pero no lo que llevabas."
+      ],
+      "frases_hallazgo_permiso": [
+        "Entre el polvo de un nicho encuentras {pieza}. Le pones su etiqueta, para el museo."
+      ],
+      "frases_bastante": [
+        "No puedes cargar con nada más sin que se rompa. Toca subir."
+      ],
+      "frases_decidir": [
+        "¿Qué haces?"
+      ],
+      "frases_sigues": [
+        "Te metes por el pasillo, más adentro."
+      ],
+      "frases_sales_atajo": [
+        "Sales por {atajo}, lejos de la verja."
+      ],
+      "frases_fin_permiso": [
+        "En la verja enseñas el permiso y te dan las buenas tardes. Para el taller del museo: {pieza}."
       ],
       "frases_fin": [
         "Vuelves a la luz con {pieza}."
@@ -984,6 +1036,421 @@
         "mascara_funeraria",
         "moneda_plata_antigua"
       ]
+    }
+  ],
+  "salas_cripta": [
+    {
+      "id": "capilla_sepulcro",
+      "cripta": "capilla_vieja",
+      "nombre": "el sepulcro de los fundadores",
+      "texto": "Una sala baja con dos lápidas en el suelo. Tus pasos suenan cortos y secos.",
+      "sonidos": [
+        "pasos_nave"
+      ],
+      "lleva": [
+        "capilla_osario"
+      ],
+      "derrumbe_pct": 5,
+      "hallazgo_pct": 30,
+      "trampa_pct": 35,
+      "trampas": [
+        "viga"
+      ],
+      "piezas": [
+        "rosario_hueso",
+        "cruz_hierro"
+      ]
+    },
+    {
+      "id": "capilla_osario",
+      "cripta": "capilla_vieja",
+      "nombre": "el osario",
+      "texto": "Estantes de piedra hasta el techo. Por una rendija baja un hilo de aire con olor a incienso.",
+      "sonidos": [
+        "crujido_entibado"
+      ],
+      "lleva": [],
+      "derrumbe_pct": 8,
+      "hallazgo_pct": 45,
+      "trampa_pct": 45,
+      "trampas": [
+        "viga",
+        "losas"
+      ],
+      "atajo": "la trampilla de la sacristía"
+    },
+    {
+      "id": "panteon_vestibulo",
+      "cripta": "panteon_noble",
+      "nombre": "el vestíbulo de mármol",
+      "texto": "Mármol por todas partes: cada paso rebota tres veces antes de callarse.",
+      "sonidos": [
+        "pasos_nave"
+      ],
+      "lleva": [
+        "panteon_capilla"
+      ],
+      "derrumbe_pct": 4,
+      "hallazgo_pct": 15,
+      "trampa_pct": 40,
+      "trampas": [
+        "losas"
+      ],
+      "piezas": [
+        "broche_azabache"
+      ]
+    },
+    {
+      "id": "panteon_capilla",
+      "cripta": "panteon_noble",
+      "nombre": "la capilla subterránea",
+      "texto": "Un altar pequeño y bancos de piedra. La cera vieja cruje bajo los zapatos.",
+      "sonidos": [
+        "pasos_nave"
+      ],
+      "lleva": [
+        "panteon_camara"
+      ],
+      "derrumbe_pct": 8,
+      "hallazgo_pct": 35,
+      "trampa_pct": 40,
+      "trampas": [
+        "viga",
+        "losas"
+      ],
+      "piezas": [
+        "broche_azabache",
+        "anillo_sello"
+      ]
+    },
+    {
+      "id": "panteon_camara",
+      "cripta": "panteon_noble",
+      "nombre": "la cámara de los sarcófagos",
+      "texto": "El eco se vuelve grave: es la sala más grande, con los sarcófagos en fila contra el muro.",
+      "sonidos": [
+        "pecio_cruje"
+      ],
+      "lleva": [],
+      "derrumbe_pct": 12,
+      "hallazgo_pct": 45,
+      "trampa_pct": 50,
+      "trampas": [
+        "losas"
+      ],
+      "atajo": "el respiradero del muro norte"
+    },
+    {
+      "id": "catacumbas_galeria",
+      "cripta": "catacumbas",
+      "nombre": "la galería de los nichos",
+      "texto": "Un pasillo largo con nichos a los dos lados. El goteo se oye delante, más hondo.",
+      "sonidos": [
+        "pasos_nave"
+      ],
+      "lleva": [
+        "catacumbas_pozo",
+        "catacumbas_hundida"
+      ],
+      "derrumbe_pct": 8,
+      "hallazgo_pct": 20,
+      "trampa_pct": 30,
+      "trampas": [
+        "viga"
+      ],
+      "piezas": [
+        "moneda_plata_antigua",
+        "caliz_estano"
+      ]
+    },
+    {
+      "id": "catacumbas_pozo",
+      "cripta": "catacumbas",
+      "nombre": "la sala del pozo",
+      "texto": "El aire se mueve y huele a hierba: arriba, muy lejos, hay cielo.",
+      "sonidos": [
+        "pasos_nave"
+      ],
+      "lleva": [
+        "catacumbas_santuario"
+      ],
+      "derrumbe_pct": 10,
+      "hallazgo_pct": 25,
+      "trampa_pct": 35,
+      "trampas": [
+        "losas"
+      ],
+      "piezas": [
+        "moneda_plata_antigua",
+        "estatuilla_terracota"
+      ],
+      "atajo": "el pozo de ventilación"
+    },
+    {
+      "id": "catacumbas_hundida",
+      "cripta": "catacumbas",
+      "nombre": "la galería hundida",
+      "texto": "Hay que pasar encogiendo los hombros entre vigas torcidas. Algo cruje a cada paso.",
+      "sonidos": [
+        "crujido_entibado"
+      ],
+      "lleva": [
+        "catacumbas_santuario"
+      ],
+      "derrumbe_pct": 22,
+      "hallazgo_pct": 45,
+      "trampa_pct": 60,
+      "trampas": [
+        "viga"
+      ],
+      "piezas": [
+        "estatuilla_terracota",
+        "caliz_estano"
+      ]
+    },
+    {
+      "id": "catacumbas_santuario",
+      "cripta": "catacumbas",
+      "nombre": "el santuario del fondo",
+      "texto": "Una sala redonda. Si carraspeas, el sonido te da la vuelta entera y vuelve por la espalda.",
+      "sonidos": [
+        "pecio_cruje"
+      ],
+      "lleva": [],
+      "derrumbe_pct": 18,
+      "hallazgo_pct": 55,
+      "trampa_pct": 60,
+      "trampas": [
+        "viga",
+        "losas"
+      ],
+      "piezas": [
+        "mascara_funeraria",
+        "estatuilla_terracota",
+        "caliz_estano"
+      ]
+    }
+  ],
+  "trampas_cripta": [
+    {
+      "id": "viga",
+      "tipo": "lado",
+      "aviso": "Alto: una viga podrida aguanta el paso por un solo lado. Escucha por dónde cruje.",
+      "pregunta": "¿Por dónde pasas?",
+      "ayuda": "Pasa por el lado contrario al del crujido.",
+      "bien": "Pasas pegándote a la pared buena. Detrás de ti cae un puñado de arena, y nada más.",
+      "mal": "La viga se parte y te cae encima del hombro: pierdes {dano} de salud.",
+      "sonidos": [
+        "crujido_entibado"
+      ],
+      "sonidos_salta": [
+        "derrumbe"
+      ],
+      "dano_min": 8,
+      "dano_max": 18
+    },
+    {
+      "id": "losas",
+      "tipo": "losas",
+      "aviso": "Alto: tres losas cruzan el paso y dos están huecas. Las tanteas con el bastón, de izquierda a derecha.",
+      "pregunta": "¿Cuál pisas?",
+      "ayuda": "Pisa la que ha sonado firme y aguda. Las otras dos suenan huecas y graves.",
+      "bien": "La losa ni se mueve. Pasas al otro lado.",
+      "mal": "La losa se hunde y metes la pierna hasta la rodilla entre los cascotes: pierdes {dano} de salud.",
+      "sonidos": [
+        "cripta_losa",
+        "pico_roca"
+      ],
+      "sonidos_salta": [
+        "cripta_losa_cae",
+        "derrumbe"
+      ],
+      "dano_min": 6,
+      "dano_max": 14
+    }
+  ],
+  "criptas_museo": [
+    {
+      "id": "general",
+      "permiso_precio": 120,
+      "permiso_dias": 7,
+      "permiso_veto_dias": 5,
+      "recompensa_pct": 30,
+      "recompensa_restaurada_pct": 45,
+      "recompensa_estropeada_pct": 12,
+      "restaurada_prestigio": 1,
+      "restaurar_precio": 15,
+      "restaurar_horas": 1,
+      "encargo_por": 3,
+      "pasadas_max": 4,
+      "seg_paso": 3,
+      "frases_permiso": [
+        "Te firman el permiso de excavación. Vale {dias} días, contando hoy: baja a las criptas sin miedo al vigilante. Lo que saques irá al taller del museo, a tu nombre."
+      ],
+      "frases_permiso_veto": [
+        "«Le pillaron sacando cosas de las tumbas hace nada», te dicen en la ventanilla. Vuelve a pedir el permiso dentro de {dias} días."
+      ],
+      "frases_permiso_fin": [
+        "Tu permiso para excavar en las criptas ha caducado. Se renueva en cualquier museo."
+      ],
+      "frases_taller": [
+        "Te dejan una mesa con luz, guantes y una pieza delante: {pieza}."
+      ],
+      "frases_con_que": [
+        "¿Con qué la limpias?"
+      ],
+      "frases_explica": [
+        "Mientras frotas, escucha: si suena grave, queda suciedad; cuando suene claro, está limpia y hay que parar."
+      ],
+      "frases_mal_util": [
+        "Eso no era para esta pieza: le dejas una marca que ya no se quita. Queda estropeada."
+      ],
+      "frases_sucia": [
+        "Aún está sucia."
+      ],
+      "frases_limpia": [
+        "Ya está limpia."
+      ],
+      "frases_sigues": [
+        "¿Otra pasada o paras?"
+      ],
+      "frases_a_medias": [
+        "Paras demasiado pronto: sigue sucia. Puedes volver a intentarlo."
+      ],
+      "frases_estropeada": [
+        "Una pasada de más: te llevas parte de la superficie. Queda estropeada."
+      ],
+      "frases_restaurada": [
+        "La levantas a la luz: {pieza}, como el día que la hicieron. Queda restaurada."
+      ],
+      "frases_encargo": [
+        "La restauradora del museo se la lleva a su mesa. Un rato después te devuelve {pieza}, impecable."
+      ],
+      "frases_entregar": [
+        "Entregas al museo lo que sacaste de las criptas: {piezas}. Te dan las gracias en público y lo estudiarán."
+      ],
+      "frases_recompensa": [
+        "Por lo que has excavado con permiso te pagan {euros}."
+      ],
+      "frases_coleccion": [
+        "¡Colección completa: {coleccion}! El museo le pone una vitrina con tu nombre."
+      ],
+      "frases_coleccion_premio": [
+        "El patronato te da un premio de {euros}."
+      ],
+      "frases_coleccion_sin_premio": [
+        "Sin premio en dinero: parte de las piezas salió de las tumbas sin permiso."
+      ],
+      "sonidos_frotar": [
+        "restaurar_frotar",
+        "lima_unas"
+      ],
+      "sonidos_estropeada": [
+        "restaurar_rompe",
+        "vitrina"
+      ]
+    }
+  ],
+  "materiales_cripta": [
+    {
+      "id": "metal_fino",
+      "util": "la pasta de bicarbonato",
+      "ayuda": "Para la plata, el oro y el estaño, que se ponen negros.",
+      "pista": "Es de metal fino, negro de años. Al darle con la uña da una nota clara y larga.",
+      "tono": 1.2,
+      "piezas": [
+        "moneda_plata_antigua",
+        "relicario_plata",
+        "anillo_sello",
+        "caliz_estano"
+      ]
+    },
+    {
+      "id": "bronce",
+      "util": "el cepillo de cerdas",
+      "ayuda": "Para el bronce, que cría una costra verde.",
+      "pista": "Tiene una costra verde que se deshace en polvo. Al darle con la uña suena grave, como una campana tapada.",
+      "tono": 0.9,
+      "piezas": [
+        "lucerna_bronce",
+        "mascara_funeraria"
+      ]
+    },
+    {
+      "id": "hierro",
+      "util": "la lana de acero",
+      "ayuda": "Para el hierro oxidado.",
+      "pista": "Pesa mucho y deja arenilla roja en los dedos. Al darle con la uña apenas suena.",
+      "tono": 0.8,
+      "piezas": [
+        "cruz_hierro"
+      ]
+    },
+    {
+      "id": "barro",
+      "util": "la esponja húmeda",
+      "ayuda": "Para el barro cocido, con la tierra pegada.",
+      "pista": "Tiene tierra pegada y es áspera. Al darle con la uña suena a maceta.",
+      "tono": 1.0,
+      "piezas": [
+        "estatuilla_terracota"
+      ]
+    },
+    {
+      "id": "delicado",
+      "util": "el pincel seco",
+      "ayuda": "Para lo que se raya con nada: el hueso y el azabache.",
+      "pista": "Pesa muy poco y está tibia al tacto. Al darle con la uña suena seca, a botón.",
+      "tono": 1.4,
+      "piezas": [
+        "rosario_hueso",
+        "broche_azabache"
+      ]
+    }
+  ],
+  "colecciones_cripta": [
+    {
+      "id": "ajuar_capilla",
+      "nombre": "el ajuar de la capilla vieja",
+      "piezas": [
+        "moneda_plata_antigua",
+        "lucerna_bronce",
+        "rosario_hueso",
+        "cruz_hierro"
+      ],
+      "premio": 300,
+      "prestigio": 3,
+      "fama": 4,
+      "sala": "mar_barcos",
+      "cartela": "Lo que los fundadores se llevaron a la tumba: una moneda para el viaje, una luz, un rosario y una cruz."
+    },
+    {
+      "id": "joyas_panteon",
+      "nombre": "las joyas del panteón",
+      "piezas": [
+        "broche_azabache",
+        "anillo_sello",
+        "relicario_plata"
+      ],
+      "premio": 500,
+      "prestigio": 4,
+      "fama": 5,
+      "sala": "mar_barcos",
+      "cartela": "Un broche de luto, el sello con el que se firmaban las cartas y un relicario que nadie se ha atrevido a abrir."
+    },
+    {
+      "id": "ritos_catacumbas",
+      "nombre": "los ritos de las catacumbas",
+      "piezas": [
+        "estatuilla_terracota",
+        "caliz_estano",
+        "mascara_funeraria"
+      ],
+      "premio": 700,
+      "prestigio": 5,
+      "fama": 6,
+      "sala": "mar_tuerto",
+      "cartela": "Una estatuilla, un cáliz y una máscara de bronce: de antes de que hubiera cementerio, y de antes de que hubiera ciudad."
     }
   ]
 }

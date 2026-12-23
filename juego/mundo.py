@@ -116,7 +116,7 @@ SECCIONES_TRABAJOS_MUNDO = ("trabajos_mundo", "minas", "campos", "faenas_campo",
 # Los museos y el cementerio (museos.json, museos.py, 1.8.1): los números y las frases, los museos con sus salas y sus piezas, los grupos de
 # visitantes, las exposiciones, lo que el museo compra, los recuerdos del padre y los cementerios
 SECCIONES_MUSEOS = ("vida_museos", "cementerio", "museos", "salas_museo", "piezas_museo", "grupos_museo", "exposiciones_museo", "hallazgos_museo",
-                    "recuerdos_padre", "cementerios", "criptas", "sitios_cripta")
+                    "recuerdos_padre", "cementerios", "criptas", "sitios_cripta", "salas_cripta", "trampas_cripta", "criptas_museo", "materiales_cripta", "colecciones_cripta")
 # El juicio y la cárcel (justicia.json, justicia.py, 1.8.1): los números y las frases, los cargos, los abogados, los jueces, los
 # juzgados, los presos de Monteferro, sus bandas, los planes de fuga y las familias que van de visita
 SECCIONES_JUSTICIA = ("justicia", "cargos_justicia", "abogados", "jueces", "juzgados", "presos", "bandas_carcel", "planes_fuga", "familias_carcel")
