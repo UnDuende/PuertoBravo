@@ -19,6 +19,9 @@ Formas de recortar:
     ... {"dur": 0.5, "veces": (0.0, 0.42, 0.72)}           la misma toma repetida en esos instantes (tres golpes de un tambor)
     ... {"dur": 2.4, "mezcla": [(col, archivo, {op}, t0, ganancia), ...]}
                                               encima, otras grabaciones en esos instantes (la gente que grita a la vez)
+    ... {"dur": 0.8, "hi": 4500}              sin lo que pasa de esa frecuencia (una grabación con siseo, o algo que se oye de lejos)
+    ... {"dur": 0.4, "lo": 200}               sin lo que baja de esa frecuencia (el retumbo de quien sujeta el micrófono)
+    ... {"dur": 0.09, "largo": 0.74}          con silencio detrás hasta esa duración exacta (un bucle que lleva su compás)
 """
 import json
 import os
@@ -103,6 +106,10 @@ DETALLE = {
     "redoble_2406": ("Drum roll 3 S", "Joseph SARDIN", "https://bigsoundbank.com/drum-roll-3-s-s2406.html"),
     "redoble_2402": ("Drum Roll 1 L", "Joseph SARDIN", "https://bigsoundbank.com/drum-roll-1-l-s2402.html"),
 }
+DETALLE.update({_a: ("6 short water splashes", "ezwa, cortadas por qubodup", "https://opengameart.org/content/6-short-water-splashes") for _a in ("water_splash-04", "water_splash-05", "water_splash-06")})
+DETALLE.update({_a: ("Fantasy Accessory SFX Library", "Jan Schupke", "https://opengameart.org/content/fantasy-accessory-sfx-library")
+                for _a in ("vial-glass-round-uncork-01", "vial-glass-round-uncork-02", "metal-pot-drop-grain-03")})
+DETALLE["qubodup-megaswosh2"] = ("Wind Hit Time Morph", "qubodup", "https://opengameart.org/content/wind-hit-time-morph")
 
 PACKS = {
     "realista": {
@@ -440,6 +447,65 @@ V171 = {
 }
 for _clave, _tabla in V171.items():
     PACKS[_clave]["sonidos"].update(_tabla)
+# El viaje por carretera, la casa y las criptas. Se quedan en todos los packs con el sonido del juego: los dos avisos del móvil
+# (son un código de tonos), la losa que se tantea y el pincel del taller (se juega a distinguirlos por su altura, y una grabación
+# sin tono no lo permite), y los que no tienen una grabación que sirva: los hermanos, la sequía, la marea roja, la escoba, la
+# fregona, el altavoz, el túnel por dentro, la barrera que se mueve, el tren que cruza y el limpiaparabrisas.
+
+
+def _al_doble(archivo):
+    """Un intermitente grabado, al doble de velocidad: sus dos clics, cuatro veces en lo que dura la vuelta."""
+    col, tic, tac = "@car-blinker-sfx", {"dur": 0.085, "fundido": 0.05}, {"desde": 0.186, "dur": 0.085, "fundido": 0.05}
+    return (col, archivo, dict(tic, largo=0.74, mezcla=[(col, archivo, tac, 0.185, 0.6), (col, archivo, tic, 0.37, 0.9), (col, archivo, tac, 0.555, 0.6)]))
+
+
+_MADERA_ROTA, _LATIGAZO = "100-CC0-wood-metal-SFX/wood_breaking_0", ("@wind-hit-time-morph", "qubodup-timehitwind/qubodup-megaswosh2", {"dur": 0.6, "fundido": 0.15})
+_MADERA_CRUJE = "100-CC0-wood-metal-SFX/wood_cracking_0"
+_FRASCO, _AGUA6 = "accessory/sfx/", "ezwa-water_splash/ezwa-water_splash/water_splash-0"
+VIAJE_CASA = {
+    "realista": {"intermitente_rapido": _al_doble("blinker02"),
+                 "vacuna": ("@fantasy-accessory-sfx-library", _FRASCO + "vial-glass-round-uncork-01", {"dur": 0.35, "hi": 5000, "largo": 1.5, "mezcla": [
+                     ("RK", "cloth1", {"lo": 220, "dur": 0.5, "hi": 4500}, 0.42, 0.5), ("@6-short-water-splashes", _AGUA6 + "5", {"hi": 4500}, 1.1, 0.4)]}),
+                 "quitar_polvo": ("RK", "cloth3", {"lo": 220, "dur": 0.4, "hi": 5000, "mezcla": [
+                     ("RK", "cloth4", {"lo": 220, "dur": 0.35, "hi": 5000}, 0.36, 0.8), ("RK", "cloth3", {"lo": 220, "dur": 0.4, "hi": 5000}, 0.72, 0.9), ("RK", "cloth2", {"lo": 220, "hi": 5000}, 1.08, 0.7)]}),
+                 "fregar_platos": ("WAT", "loop_water_01", {"dur": 2.5, "entrada": 0.15, "fundido": 0.3, "hi": 5000, "mezcla": [
+                     ("C100", "dishes_03", {"hi": 5000}, 0.2, 0.7), ("C100", "dishes_01", {"hi": 5000}, 0.95, 0.8), ("C100", "dishes_04", {"hi": 5000}, 1.7, 0.8)]}),
+                 "echar_sal": ("@fantasy-accessory-sfx-library", _FRASCO + "metal-pot-drop-grain-03", {"lo": 350, "desde": 0.52, "dur": 0.32, "entrada": 0.02, "fundido": 0.15, "hi": 2800}),
+                 "bano_nino": ("WAT", "splash_07", {"lo": 130, "hi": 4500, "mezcla": [
+                     ("@6-short-water-splashes", _AGUA6 + "4", {"lo": 130, "dur": 0.6, "hi": 4500}, 0.75, 0.8), ("WAT", "splash_03", {"lo": 130, "hi": 4500}, 1.25, 0.7),
+                     ("@6-short-water-splashes", _AGUA6 + "6", {"lo": 130, "dur": 1.1, "hi": 4500, "fundido": 0.4}, 1.5, 0.5)]}),
+                 "puente_agua": ("V2", "sfx100v2_loop_water_02", {"bucle": 8.0, "desde": 0.3, "hi": 2200}),
+                 "puente_junta": ("K", "impactPlate_heavy_001", {"lo": 60, "dur": 0.14, "fundido": 0.05, "veces": (0.0, 0.15)}),
+                 "tunel_boca": _LATIGAZO,
+                 "barrera_rota": ("@100-cc0-metal-and-wood-sfx", _MADERA_ROTA + "1", {"hi": 5000, "mezcla": [
+                     ("BF", "bfh1_metal_hit_05", {"hi": 4500}, 0.04, 0.5), ("BF", "bfh1_wood_falling_02", {"hi": 4500}, 0.5, 0.4)]}),
+                 "coche_pasa": ("V2", "sfx100v2_loop_highway", {"desde": 2.6, "dur": 0.8, "entrada": 0.25, "fundido": 0.4}),
+                 "cripta_losa_cae": ("@various-sound-effects-0", "break_stone", {"dur": 1.0, "fundido": 0.5, "hi": 4500, "mezcla": [
+                     ("BF", "bfh1_rock_falling_01", {"dur": 0.65, "hi": 4500}, 0.3, 0.5)]}),
+                 "restaurar_rompe": ("BF", "bfh1_rock_breaking_03", {"hi": 5000})},
+    "alternativo": {"intermitente_rapido": _al_doble("blinker03"),
+                    "vacuna": ("@fantasy-accessory-sfx-library", _FRASCO + "vial-glass-round-uncork-02", {"dur": 0.35, "hi": 5000, "largo": 1.5, "mezcla": [
+                        ("RK", "cloth2", {"lo": 220, "hi": 4500}, 0.45, 0.45), ("@6-short-water-splashes", _AGUA6 + "5", {"hi": 4000}, 1.1, 0.4)]}),
+                    "quitar_polvo": ("RPG", "inventory/cloth", {"lo": 220, "dur": 0.4, "hi": 5000, "mezcla": [
+                        ("RK", "cloth4", {"lo": 220, "dur": 0.35, "hi": 5000}, 0.4, 0.8), ("RPG", "inventory/cloth", {"lo": 220, "dur": 0.4, "hi": 5000}, 0.76, 0.9), ("RK", "cloth3", {"lo": 220, "dur": 0.35, "hi": 5000}, 1.14, 0.7)]}),
+                    "fregar_platos": ("WAT", "loop_water_01", {"desde": 0.7, "dur": 2.5, "entrada": 0.15, "fundido": 0.3, "hi": 5000, "mezcla": [
+                        ("C100", "dishes_02", {"hi": 5000}, 0.3, 0.7), ("C100", "dishes_04", {"hi": 5000}, 1.05, 0.8), ("C100", "dishes_03", {"hi": 5000}, 1.6, 0.6)]}),
+                    "echar_sal": ("@fantasy-accessory-sfx-library", _FRASCO + "metal-pot-drop-grain-03", {"lo": 350, "desde": 0.7, "dur": 0.32, "entrada": 0.02, "fundido": 0.15, "hi": 2800}),
+                    "bano_nino": ("@6-short-water-splashes", _AGUA6 + "4", {"lo": 130, "dur": 0.6, "hi": 4500, "mezcla": [
+                        ("WAT", "splash_03", {"lo": 130, "hi": 4500}, 0.45, 0.8), ("WAT", "splash_07", {"lo": 130, "hi": 4500, "fundido": 0.3}, 1.1, 0.8), ("@6-short-water-splashes", _AGUA6 + "6", {"lo": 130, "dur": 0.9, "hi": 4500, "fundido": 0.4}, 1.6, 0.4)]}),
+                    "puente_agua": ("WAT", "loop_water_02", {"bucle": 6.7, "desde": 0.05, "hi": 1800}),
+                    "puente_junta": ("BF", "bfh1_metal_hit_05", {"dur": 0.14, "fundido": 0.06, "hi": 3500, "veces": (0.0, 0.15)}),
+                    "tunel_boca": _LATIGAZO,
+                    "barrera_rota": ("@100-cc0-metal-and-wood-sfx", _MADERA_ROTA + "2", {"hi": 3000, "mezcla": [
+                        ("BF", "bfh1_metal_hit_03", {"hi": 4000}, 0.03, 0.45), ("BF", "bfh1_wood_falling_01", {"dur": 0.6, "hi": 3500}, 0.4, 0.4)]}),
+                    "coche_pasa": ("V2", "sfx100v2_loop_highway", {"desde": 10.4, "dur": 0.8, "entrada": 0.25, "fundido": 0.4, "hi": 2600}),
+                    "cripta_losa_cae": ("BF", "bfh1_rock_breaking_02", {"hi": 4500, "mezcla": [
+                        ("K", "impactPlate_heavy_001", {}, 0.0, 0.7), ("BF", "bfh1_rock_falling_01", {"dur": 0.6, "hi": 4500}, 0.4, 0.5)]}),
+                    "restaurar_rompe": ("@100-cc0-metal-and-wood-sfx", _MADERA_CRUJE + "3", {"lo": 180, "hi": 3200, "mezcla": [
+                        ("@100-cc0-metal-and-wood-sfx", _MADERA_CRUJE + "2", {"lo": 180, "hi": 3200}, 0.15, 0.9), ("@100-cc0-metal-and-wood-sfx", _MADERA_CRUJE + "4", {"hi": 3200}, 0.33, 0.6)]})},
+}
+for _clave, _tabla in VIAJE_CASA.items():
+    PACKS[_clave]["sonidos"].update(_tabla)
 for _clave in ("realista", "alternativo"):
     for _sonido, _origen in EXTRA.items():
         PACKS[_clave]["sonidos"].setdefault(_sonido, _origen)
@@ -479,10 +545,26 @@ for _pack in PACKS.values():
 ORIENTACION = ("baliza", "tono_", "semaforo_", "lugar_", "loc_", "radar", "sonar", "cruce", "bordillo", "cursor_mapa")
 
 
-def credito(sonido, col, archivo, dur):
-    """La línea de CREDITOS.txt de una grabación. Si el archivo está en DETALLE, con su título, autor, licencia y página."""
+def mezcladas(col, archivo, op):
+    """Las otras grabaciones que lleva encima un sonido, cada una una vez: [(colección, archivo)]."""
+    lista = []
+    for c, a, *_ in op.get("mezcla", ()):
+        if (c, a) != (col, archivo) and (c, a) not in lista:
+            lista.append((c, a))
+    return lista
+
+
+def credito(sonido, col, archivo, dur, encima=()):
+    """La línea de CREDITOS.txt de una grabación. Si el archivo está en DETALLE, con su título, autor, licencia y página.
+    `encima` son las que se le han mezclado (mezcladas): también se dice de dónde sale cada una."""
     det = DETALLE.get(os.path.splitext(archivo)[0])
     de = f"«{det[0]}», de {det[1]}. Licencia CC0 (dominio público). {det[2]}" if det else f"de {info(col)[1]}"
+    if encima:
+        otras = []
+        for c, a in encima:
+            d = DETALLE.get(a.split("/")[-1])
+            otras.append(a.split("/")[-1] + (f", «{d[0]}», de {d[1]}" if d else f", de {info(c)[1]}"))
+        de += ". Mezclada con " + "; ".join(otras)
     return f"  {sonido}{sintesis.FORMATO}: {archivo}, {de}. Dura " + f"{dur:.2f}".replace(".", ",") + " segundos."
 
 
@@ -509,6 +591,8 @@ def _fundir(d, entrada=0.003, salida=0.03):
 
 
 def preparar(d, op):
+    if "hi" in op or "lo" in op:
+        d = sintesis._filtro(np.asarray(d, dtype=np.float64), op.get("lo"), op.get("hi"))
     pico = float(np.max(np.abs(d))) or 1.0
     if "bucle" in op:
         ini = int(op.get("desde", 0.0) * SR)
@@ -555,6 +639,9 @@ def preparar(d, op):
                 if i + len(x) > len(d):
                     d = np.concatenate([d, np.zeros(i + len(x) - len(d), dtype=np.float32)])
                 d[i:i + len(x)] += x * g
+        if "largo" in op:                                        # hasta su duración exacta, con silencio detrás
+            n = int(op["largo"] * SR)
+            d = np.concatenate([d, np.zeros(max(0, n - len(d)), dtype=np.float32)])[:n]
     p = float(np.max(np.abs(d))) or 1.0
     return (d * (0.9 / p)).astype(np.float32)
 
@@ -580,8 +667,9 @@ def montar(clave, pack):
             faltan.append(f"{sonido}: queda vacío")
             continue
         sintesis.escribir_audio(os.path.join(dest, sonido), d)
-        hechos.append((sonido, col, os.path.basename(ruta), len(d) / SR))
-        usadas[col] = True
+        encima = mezcladas(col, nombre, op)
+        hechos.append((sonido, col, os.path.basename(ruta), len(d) / SR, encima))
+        usadas.update({c: True for c in [col] + [c for c, _a in encima]})
     # el pack queda completo: los sonidos para los que no hay grabación llevan el sonido original del juego
     originales = []
     for sonido, d in sorted(ORIGINALES.items()):
@@ -602,7 +690,7 @@ def montar(clave, pack):
               "  Opciones, Sonido y música, Pack de sonidos.", "", "COLECCIONES USADAS"]
     lineas += [f"  {info(c)[1]}: {info(c)[2]}" for c in usadas]
     lineas += ["", "QUÉ SONIDO SALE DE DÓNDE"]
-    lineas += [credito(s, c, a, dur) for s, c, a, dur in hechos]
+    lineas += [credito(*h) for h in hechos]
     lineas += ["", "SONIDOS ORIGINALES DEL JUEGO INCLUIDOS PARA QUE EL PACK ESTÉ COMPLETO",
                "  Sustituye cualquiera de ellos por una grabación tuya con el mismo nombre.", "  " + ", ".join(originales)]
     with open(os.path.join(dest, "CREDITOS.txt"), "w", encoding="utf-8-sig", newline="\r\n") as f:
@@ -692,8 +780,9 @@ def anadir(sonidos):
             if ruta is not None:
                 d = preparar(sintesis.leer_audio(ruta), origen[2] if len(origen) > 2 else {})
                 sintesis.escribir_audio(os.path.join(dest, sonido), d)
-                lineas[sonido] = credito(sonido, origen[0], os.path.basename(ruta), len(d) / SR)
-                usadas.append(origen[0])
+                encima = mezcladas(*origen) if len(origen) > 2 else []
+                lineas[sonido] = credito(sonido, origen[0], os.path.basename(ruta), len(d) / SR, encima)
+                usadas += [origen[0]] + [c for c, _a in encima]
             else:
                 sintesis.escribir_audio(os.path.join(dest, sonido), ORIGINALES[sonido])
                 lineas[sonido] = f"  {sonido}{sintesis.FORMATO}: sonido original del juego."

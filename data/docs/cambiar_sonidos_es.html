@@ -19,7 +19,7 @@ li { margin-bottom: .3em; }
 <h2>1. Dónde está cada cosa</h2>
 <ul>
 <li><code>data\sonidos</code>: todos los efectos de sonido, repartidos en subcarpetas.</li>
-<li><code>data\sonidos\por_defecto</code>: los sonidos de serie, un archivo por sonido. Son 936 archivos. Si falta alguno o lo borras, el juego lo vuelve a crear.</li>
+<li><code>data\sonidos\por_defecto</code>: los sonidos de serie, un archivo por sonido. Son 965 archivos. Si falta alguno o lo borras, el juego lo vuelve a crear.</li>
 <li><code>data\radio</code>: la música de las emisoras, un archivo por emisora.</li>
 <li><code>data\radio\mi_musica</code>: tu propia emisora. Copia aquí las canciones que quieras.</li>
 <li><code>data\musica</code>: la música de ambiente, con una carpeta por situación y varias piezas en cada una.</li>
@@ -55,7 +55,7 @@ li { margin-bottom: .3em; }
 <p>Cada grabación viene a un volumen distinto. Para que eso no estropee el equilibrio del juego, al cargar un sonido que has cambiado el juego lo lleva al mismo nivel que tenía el original: mide el tramo más fuerte de tu archivo, lo compara con el del sonido original y lo sube o lo baja lo que haga falta, sin dejar que sature. Así unos pasos no pueden quedar más fuertes que un disparo, ni una baliza inaudible. Se puede desactivar en Opciones, Sonido y música, Igualar el volumen de los sonidos cambiados.</p>
 <p>Si aun así un sonido concreto te parece fuerte o flojo, ve a Opciones, Sonido y música, Ajustar el volumen de cada sonido. Están todos, por los mismos grupos que la lista del final de este documento: Intro lo hace sonar y las flechas izquierda y derecha lo bajan o lo suben, del 30 al 200 por ciento. Buscar un sonido lo encuentra por una palabra de su nombre, sin tener que saber en qué grupo está. El menú dice cuántos sonidos tienes cambiados, en total y en cada grupo, y deja devolver a su volumen de serie uno solo, un grupo entero o todos. El ajuste se guarda con tus opciones y va por el nombre del archivo, así que no se pierde al actualizar el juego.</p>
 <h3>Escuchar cualquier sonido dentro del juego</h3>
-<p>En el menú principal y en el de pausa, Aprender los sonidos tiene los 936 sonidos del juego: primero el grupo Los más importantes, después Buscar un sonido y después todos, por los mismos grupos que la lista del final de este documento y en el mismo orden. Entra en un grupo y pulsa Intro sobre un sonido: el juego dice cómo se llama y qué significa, y lo hace sonar a él solo, con el pack que tengas puesto. Con Buscar un sonido escribes una palabra, por ejemplo sirena, y salen todos los que la tienen en el nombre o en la explicación, con tildes o sin ellas. Sirve para comprobar cómo ha quedado una grabación tuya sin tener que provocar el sonido jugando.</p>
+<p>En el menú principal y en el de pausa, Aprender los sonidos tiene los 965 sonidos del juego: primero el grupo Los más importantes, después Buscar un sonido y después todos, por los mismos grupos que la lista del final de este documento y en el mismo orden. Entra en un grupo y pulsa Intro sobre un sonido: el juego dice cómo se llama y qué significa, y lo hace sonar a él solo, con el pack que tengas puesto. Con Buscar un sonido escribes una palabra, por ejemplo sirena, y salen todos los que la tienen en el nombre o en la explicación, con tildes o sin ellas. Sirve para comprobar cómo ha quedado una grabación tuya sin tener que provocar el sonido jugando.</p>
 
 <h2>3. Packs de sonidos</h2>
 <p>Un pack es una carpeta con archivos que se llaman igual que los sonidos del juego. Los packs van dentro de <code>data\sonidos</code>, cada uno en su subcarpeta, al lado de <code>por_defecto</code>, y se eligen dentro del juego en Opciones, Sonido y música, Pack de sonidos, con las flechas izquierda y derecha. El cambio se oye al momento y no toca tus archivos de <code>data\sonidos\por_defecto</code>: para volver atrás, elige «por defecto».</p>
@@ -64,7 +64,7 @@ li { margin-bottom: .3em; }
 <li>El volumen de cada sonido del pack se iguala al del original, como se explica arriba.</li>
 <li>Los packs que vienen con el juego traen exactamente los mismos archivos que <code>por_defecto</code>, con los mismos nombres: ni uno más ni uno menos. Sus grabaciones son de dominio público (licencia CC0) y salen de kenney.nl, opengameart.org, freesound.org y bigsoundbank.com.</li>
 <li>Los tonos de los canales de rol (<code>chat_personaje</code>, <code>chat_fuera</code> y <code>chat_accion</code>) y el de la espera al servidor (<code>espera_servidor</code>) son en todos los packs los de serie, a propósito: son un código de tonos y conviene que suenen siempre igual.</li>
-<li>De serie vienen instalados los packs «Alternativo», con 936 sonidos, «Envolvente», con 936 sonidos, «Realista», con 936 sonidos, «Retro», con 936 sonidos. Cada uno trae todos los sonidos del juego: sustituyen por grabaciones de dominio público todo lo que no es orientación, y conservan el original en los sonidos de orientación: balizas, tonos, semáforos, radar, localizadores y sonidos de los lugares. El archivo <code>CREDITOS.txt</code> de cada pack dice de dónde sale cada sonido y cuáles son originales.</li>
+<li>De serie vienen instalados los packs «Alternativo», con 965 sonidos, «Envolvente», con 965 sonidos, «Realista», con 965 sonidos, «Retro», con 965 sonidos. Cada uno trae todos los sonidos del juego: sustituyen por grabaciones de dominio público todo lo que no es orientación, y conservan el original en los sonidos de orientación: balizas, tonos, semáforos, radar, localizadores y sonidos de los lugares. El archivo <code>CREDITOS.txt</code> de cada pack dice de dónde sale cada sonido y cuáles son originales.</li>
 </ul>
 <h3>Packs normales y extendidos</h3>
 <p>Al elegir un pack en Opciones, el juego dice qué clase de pack es. Un pack normal trae sonidos del juego con su mismo nombre. Un pack extendido trae además sonidos que el juego solo usa si el pack los tiene:</p>
@@ -137,22 +137,23 @@ li { margin-bottom: .3em; }
 <p>El nombre del archivo es el que aparece al principio de cada línea, con la extensión <code>.flac</code> en los que trae el juego. Los tuyos pueden llevar cualquiera de las admitidas. Detrás va el nombre con el que el juego lo dice en voz alta y lo que significa oírlo.</p>
 <p>Los grupos son los mismos, con los mismos nombres y en el mismo orden, que en Aprender los sonidos y en Opciones, Sonido y música, Ajustar el volumen de cada sonido. Van por lo que se hace en el juego. Dentro de cada grupo, los sonidos están por orden alfabético del nombre que se dice. Cada grupo es un encabezado: salta de uno a otro con la tecla H, o busca una palabra con la búsqueda de tu navegador.</p>
 
-<p>Son 34 grupos:</p>
+<p>Son 35 grupos:</p>
 <ol>
 <li>Orientación y GPS: 38 sonidos.</li>
 <li>Sonidos de los lugares: 40 sonidos.</li>
 <li>Moverse a pie y nadar: 27 sonidos.</li>
 <li>Vehículos y conducción: 44 sonidos.</li>
+<li>La carretera, con sus puentes, túneles y pasos a nivel: 10 sonidos.</li>
 <li>Averías, taller, gasolina y robo de vehículos: 17 sonidos.</li>
 <li>Barcos, helicópteros, tren, tranvía y avión: 29 sonidos.</li>
 <li>Tuneo, saltos, paracaídas y buceo: 27 sonidos.</li>
 <li>Armas, el disparo de cada una: 16 sonidos.</li>
-<li>Combate, puntería y heridas: 35 sonidos.</li>
+<li>Combate, puntería y heridas: 36 sonidos.</li>
 <li>Policía y emergencias: 45 sonidos.</li>
 <li>Gente de la calle y animales: 36 sonidos.</li>
-<li>Casa, cocina y comida: 32 sonidos.</li>
+<li>Casa, cocina y comida: 38 sonidos.</li>
 <li>Tiendas, dinero y objetos: 14 sonidos.</li>
-<li>Menús, móvil y avisos del juego: 38 sonidos.</li>
+<li>Menús, móvil y avisos del juego: 42 sonidos.</li>
 <li>Misiones, trabajo, reputación y ánimo: 29 sonidos.</li>
 <li>Territorios y bandas: 26 sonidos.</li>
 <li>Jugar en línea y rol: 13 sonidos.</li>
@@ -162,12 +163,12 @@ li { margin-bottom: .3em; }
 <li>Iglesias, misa, fiestas y bodas: 22 sonidos.</li>
 <li>Estadio, teatro, conciertos, universidad y biblioteca: 41 sonidos.</li>
 <li>La mina, el campo y el ferry: 45 sonidos.</li>
-<li>Museos y cementerio: 15 sonidos.</li>
+<li>Museos y cementerio: 19 sonidos.</li>
 <li>El juicio y la cárcel: 11 sonidos.</li>
-<li>El taller del mecánico: 32 sonidos.</li>
+<li>El taller del mecánico: 33 sonidos.</li>
 <li>Tu imagen, la tele, la consola y el móvil: 27 sonidos.</li>
 <li>Los trucos: 9 sonidos.</li>
-<li>Familia e hijos: 26 sonidos.</li>
+<li>Familia e hijos: 29 sonidos.</li>
 <li>Voces interiores, estrés, gustos y testamento: 16 sonidos.</li>
 <li>Golpes, oficios y encargos: 26 sonidos.</li>
 <li>Ambientes y clima: 45 sonidos.</li>
@@ -339,6 +340,20 @@ li { margin-bottom: .3em; }
 <li><code>crucero_fijar</code>: Velocidad fija puesta. Un clic y dos pitidos que suben: el coche se queda a la velocidad que has fijado, sin mantener la flecha arriba. Dura 0,50 segundos.</li>
 <li><code>crucero_soltar</code>: Velocidad fija quitada. Un clic y dos pitidos que bajan: la velocidad vuelve a ser libre. También cuando paras una ráfaga de disparos con una pulsación. Dura 0,50 segundos.</li>
 </ul>
+<h3>La carretera, con sus puentes, túneles y pasos a nivel</h3>
+<p>10 sonidos. Lo que te encuentras al conducir de una localidad a otra. El agua bajo el puente, el túnel por dentro, el tren que cruza y el limpiaparabrisas se repiten sin corte: el final debe empalmar con el principio.</p>
+<ul>
+<li><code>tunel_dentro</code>: Dentro de un túnel. Un retumbo hueco y grave que te envuelve: el motor y las ruedas rebotan en las paredes de un túnel. Dura hasta que sales. Se reproduce en bucle. Dura 7,00 segundos.</li>
+<li><code>puente_agua</code>: El agua bajo un puente. El río que corre muy abajo, ancho y sin prisa: vas por encima de un puente. Con las ventanillas bajadas se oye más. Se reproduce en bucle. Dura 9,00 segundos.</li>
+<li><code>tren_cruza</code>: El tren que cruza. El traqueteo pesado de las ruedas en las juntas de la vía: el tren cruza la carretera delante de ti, de un lado a otro. Se reproduce en bucle. Dura 7,00 segundos.</li>
+<li><code>tunel_boca</code>: La boca de un túnel. Un golpe de aire sordo: entras en un túnel o sales de él. Dura 0,80 segundos.</li>
+<li><code>puente_junta</code>: La junta de un puente. Dos golpes sordos y seguidos, uno por cada eje: las ruedas pasan por la junta de metal al entrar en un puente o al salir de él. Dura 0,40 segundos.</li>
+<li><code>barrera_baja</code>: Las barreras bajan. Un motor que zumba y un brazo que se posa con un golpe: bajan las barreras de un paso a nivel. Para antes de llegar. Dura 2,00 segundos.</li>
+<li><code>barrera_sube</code>: Las barreras suben. El mismo motor, ahora hacia arriba, y un tope: el tren ya ha pasado y puedes seguir. Dura 2,00 segundos.</li>
+<li><code>limpiaparabrisas</code>: Limpiaparabrisas. La goma que va y vuelve por el cristal mojado, con un golpecito en cada tope: llueve y vas en un vehículo con parabrisas. Se reproduce en bucle. Dura 2,00 segundos.</li>
+<li><code>coche_pasa</code>: Un coche que cruza. Un soplo de aire y ruedas que llega y se va: un coche pasa por la otra carretera del cruce. Sal cuando dejes de oírlos. Dura 0,80 segundos.</li>
+<li><code>barrera_rota</code>: Una barrera rota. Madera que se parte y trozos que caen al suelo: te has llevado por delante la barrera de un paso a nivel. Dura 1,00 segundos.</li>
+</ul>
 <h3>Averías, taller, gasolina y robo de vehículos</h3>
 <p>17 sonidos. Lo que le pasa a un vehículo cuando no lo estás conduciendo sin más.</p>
 <ul>
@@ -445,7 +460,7 @@ li { margin-bottom: .3em; }
 <li><code>lanzar</code>: Lanzamiento. Alguien lanza una granada o un cóctel molotov, o dispara una ballesta. Dura 0,30 segundos.</li>
 </ul>
 <h3>Combate, puntería y heridas</h3>
-<p>35 sonidos. Recargas, impactos, golpes, los tonos de la puntería y lo que se oye cuando hieren a alguien.</p>
+<p>36 sonidos. Recargas, impactos, golpes, los tonos de la puntería y lo que se oye cuando hieren a alguien.</p>
 <ul>
 <li><code>a_tiro_entra</code>: A tiro. Un tono corto que sube: alguien que va a por ti entra en el alcance del arma que llevas. Dura 0,16 segundos.</li>
 <li><code>alarma_robo</code>: Alarma del robo vigilado. Dos silbatazos y un timbre: has cogido lo que vigilaban y los vigilantes van a por ti. Dales esquinazo o acaba con ellos. Dura 2,40 segundos.</li>
@@ -467,6 +482,7 @@ li { margin-bottom: .3em; }
 <li><code>bala_impacto</code>: Impacto de bala. Una bala da en una pared, en un vehículo o en otra cosa. Dura 0,12 segundos.</li>
 <li><code>tono_mira</code>: La mira a mano. Un clic diminuto que se repite: apuntando a mano, va más deprisa y más agudo cuanto más cerca está la mira del enemigo. Dura 0,02 segundos.</li>
 <li><code>tono_mira_blanco</code>: La mira en el blanco. Un doble clic agudo con una nota: apuntando a mano, la mira está sobre el enemigo. Dispara. Dura 0,16 segundos.</li>
+<li><code>vacuna</code>: La vacuna. El tapón de un frasco, el roce de la manga y un pinchazo corto: te ponen una vacuna en el hospital. Dura 1,50 segundos.</li>
 <li><code>latido</code>: Latido. Te queda muy poca salud: cúrate o ponte a cubierto. Se reproduce en bucle. Dura 1,00 segundos.</li>
 <li><code>recoger_municion</code>: Munición recogida. Recoges munición o un arma que ha soltado un enemigo caído: un cargador que entra y el cerrojo. Dura 0,50 segundos.</li>
 <li><code>dolor_npc</code>: Quejido de un hombre. Has herido a un hombre. Dura 0,28 segundos.</li>
@@ -573,10 +589,11 @@ li { margin-bottom: .3em; }
 <li><code>vaca</code>: Vaca. Una vaca muge en la granja: lo oyes al hacer las faenas del día. Dura 2,00 segundos.</li>
 </ul>
 <h3>Casa, cocina y comida</h3>
-<p>32 sonidos. Comer, beber, cocinar en casa y que llamen a la puerta.</p>
+<p>38 sonidos. Comer, beber, cocinar en casa y que llamen a la puerta.</p>
 <ul>
 <li><code>calle_manta</code>: Alguien te deja una manta. Una manta que se despliega sobre ti y dos notas suaves: alguien amable te ha tapado mientras dormías en la calle. Dura 1,80 segundos.</li>
 <li><code>sueno_ayuda</code>: Ayudas con su sueño. Unos billetes que se cuentan y dos notas cálidas: le das dinero a alguien para su sueño y lo acepta. Dura 1,60 segundos.</li>
+<li><code>barrer_casa</code>: Barrer. Escobazos largos y secos sobre el suelo: barres tu casa. Dura 2,00 segundos.</li>
 <li><code>beber</code>: Beber. Bebes unos tragos. Dura 0,33 segundos.</li>
 <li><code>cocina_cortar</code>: Cocinar, el cuchillo. Empiezas a cocinar: el cuchillo picando sobre la tabla. Dura 1,50 segundos.</li>
 <li><code>cocina_hervir</code>: Cocinar, la olla. Cocinas a la olla: el agua borboteando. Dura 2,40 segundos.</li>
@@ -585,9 +602,12 @@ li { margin-bottom: .3em; }
 <li><code>sueno_salir</code>: Despiertas con calma. El mismo acorde al revés, que sube y se aclara, y una respiración honda: despiertas con calma de un sueño. Dura 2,40 segundos.</li>
 <li><code>sueno_sobresalto</code>: Despiertas de golpe. Un golpe sordo de bombo, un tirón de cuerda y una inspiración brusca: te despiertas de golpe de un sueño o de una pesadilla. Dura 1,30 segundos.</li>
 <li><code>coche_devuelto</code>: Devuelves su coche. El coche que se cierra con un pitido y unas llaves que se dejan en una mano: devuelves el coche de tu pareja, o te devuelve el tuyo. Dura 1,30 segundos.</li>
+<li><code>altavoz_ventanilla</code>: El altavoz de la ventanilla. Un chasquido y un zumbido corto: se enciende el altavoz de una ventanilla de comida y te preguntan qué quieres. Dura 1,00 segundos.</li>
 <li><code>sueno_entrar</code>: Empiezas a soñar. Un acorde suave de campanillas que baja y se aleja, con un soplo largo, como hundirse en la almohada: empiezas a soñar. Dura 2,60 segundos.</li>
 <li><code>amb_sueno</code>: Fondo de un sueño bonito. Un colchón de sonido cálido y lejano con notas sueltas que flotan: de fondo, mientras sueñas algo bonito. Se reproduce en bucle. Dura 7,60 segundos.</li>
 <li><code>amb_pesadilla</code>: Fondo de una pesadilla. Un zumbido grave que respira, un latido lejano y un roce metálico de vez en cuando: de fondo, en una pesadilla. Se reproduce en bucle. Dura 5,70 segundos.</li>
+<li><code>fregar_suelo</code>: Fregar el suelo. La fregona que se escurre en el cubo y pasa mojada por las baldosas: friegas el suelo de tu casa. Dura 2,50 segundos.</li>
+<li><code>fregar_platos</code>: Fregar los platos. Agua del grifo y platos que se rozan en la pila: limpias la cocina. Dura 2,50 segundos.</li>
 <li><code>calle_frio</code>: Frío o lluvia en la calle. Un viento que silba y unas gotas sobre el cartón, y un tiritón: la lluvia o el frío no te dejan dormir bien en la calle. Dura 2,60 segundos.</li>
 <li><code>cisterna</code>: La cisterna. Has ido al baño: el pulsador, el agua que baja y la cisterna que se vuelve a llenar. Dura 3,40 segundos.</li>
 <li><code>lavadora</code>: La lavadora. El tambor que gira, el agua que chapotea y el centrifugado que sube: tu ropa se lava, en casa o en la lavandería. Dura 3,00 segundos.</li>
@@ -598,6 +618,7 @@ li { margin-bottom: .3em; }
 <li><code>nevera</code>: Nevera. Abres la nevera de casa o guardas la compra: la goma de la puerta y el zumbido del motor. Dura 1,00 segundos.</li>
 <li><code>perfume</code>: Perfume. Dos pulsaciones de espray: te echas perfume y la gente te coge más confianza unas horas. Dura 0,80 segundos.</li>
 <li><code>plato_servido</code>: Plato servido. El plato está hecho: la loza en la mesa y los cubiertos. Dura 0,90 segundos.</li>
+<li><code>quitar_polvo</code>: Quitar el polvo. Pasadas cortas de un trapo: quitas el polvo de los muebles. Dura 1,50 segundos.</li>
 <li><code>coche_prestado</code>: Te dejan su coche. Un llavero que tintinea, el mando que abre el coche con dos pitidos y dos notas que suben: tu pareja te presta su coche, o tú le dejas el tuyo o le regalas uno. Dura 1,60 segundos.</li>
 <li><code>calle_acostarse</code>: Te echas a dormir en la calle. Unos cartones que se extienden en el suelo, la ropa que roza y un suspiro largo, con el tráfico lejos: te echas a dormir en la calle o en tu coche. Dura 3,00 segundos.</li>
 <li><code>calle_robo</code>: Te roban mientras duermes. Una cremallera que se abre despacio, unos pasos que se van corriendo y dos notas que caen: te han robado mientras dormías en la calle. Dura 2,40 segundos.</li>
@@ -605,6 +626,7 @@ li { margin-bottom: .3em; }
 <li><code>timbre</code>: Timbre de casa. Llaman al timbre de tu casa: llega la comida que has pedido a domicilio. Dos notas, din, don. Dura 1,30 segundos.</li>
 <li><code>casa_pareja_enfado</code>: Tu pareja se enfada en su casa. La puerta de un armario que se cierra con fuerza, un resoplido y dos notas que bajan: has incumplido una de las normas de su casa. Dura 1,50 segundos.</li>
 <li><code>sueno_giro</code>: Un giro sin lógica en el sueño. Un remolino de notas al revés que se tuerce y se para: algo cambia en el sueño sin ninguna lógica. Dura 1,50 segundos.</li>
+<li><code>echar_sal</code>: Un pellizco de sal. Unos granitos que caen: cada vez que echas sal al cocinar paso a paso. Cuéntalos, que se puede pasar. Dura 0,30 segundos.</li>
 <li><code>sueno_cumplido</code>: Un sueño cumplido. Una campanilla y cuatro notas que suben y se quedan sonando: el sueño de alguien que conoces se ha cumplido. Dura 2,60 segundos.</li>
 <li><code>olisquear</code>: Un vigilante olisquea. Tres inspiraciones cortas por la nariz: en un paso de sigilo, un vigilante te ha olido antes de verte. Quédate quiet[o|a] o aléjate. Dura 0,90 segundos.</li>
 </ul>
@@ -627,7 +649,7 @@ li { margin-bottom: .3em; }
 <li><code>sabotaje</code>: Sabotaje. Has saboteado un camión de una empresa de la bolsa: dos tijeretazos en el metal y el silbido del líquido de frenos. Dura 1,35 segundos.</li>
 </ul>
 <h3>Menús, móvil y avisos del juego</h3>
-<p>38 sonidos. Sonidos cortos de la interfaz. Conviene que sean breves y discretos.</p>
+<p>42 sonidos. Sonidos cortos de la interfaz. Conviene que sean breves y discretos.</p>
 <ul>
 <li><code>portatil_abrir</code>: Abres el portátil. La bisagra que roza al levantar la tapa y un clic suave: abres el ordenador portátil con Mayúsculas M. Dura 0,70 segundos.</li>
 <li><code>gallo</code>: Amanece. Son las siete de la mañana: canta un gallo. Dura 1,10 segundos.</li>
@@ -635,6 +657,8 @@ li { margin-bottom: .3em; }
 <li><code>aprender_teclas</code>: Aprender las teclas. El clic de una tecla y dos notas suaves que suben: entras en el modo para aprender las teclas, con Control F1, o sales de él. Dura 0,55 segundos.</li>
 <li><code>notificacion</code>: Aviso. Aviso general: una misión nueva, un destino marcado o un mensaje. Lo que es se dice a continuación. Dura 0,54 segundos.</li>
 <li><code>agenda_aviso</code>: Aviso de la agenda. Tres notas que suben, como la alarma del móvil: llega la hora de algo de tu agenda, o falta poco. Lo que es se dice a continuación. Dura 1,00 segundos.</li>
+<li><code>aviso_contestar</code>: Aviso que espera tu respuesta. Dos notas suaves que suben, como una pregunta: alguien espera que contestes. Se elige en Opciones. Dura 0,60 segundos.</li>
+<li><code>aviso_urgente</code>: Aviso urgente del móvil. Tres golpes graves, iguales y rápidos: algo que no puede esperar. Lo que es se dice a continuación. Se elige en Opciones. Dura 0,80 segundos.</li>
 <li><code>portatil_bateria</code>: Batería baja del portátil. Dos pitidos cortos que bajan: al portátil le queda poca batería. Dura 0,55 segundos.</li>
 <li><code>narrador_buenos_dias</code>: Buenos días del narrador. Tres notas suaves que suben, como una sintonía de madrugada: el narrador de los sucesos te da los buenos días. Dura 1,60 segundos.</li>
 <li><code>calma_respiro</code>: Calma después del peligro. Un aire que se suelta y un acorde que se abre despacio: tras la persecución o el tiroteo, un rato sin sucesos callejeros. Dura 2,20 segundos.</li>
@@ -655,6 +679,7 @@ li { margin-bottom: .3em; }
 <li><code>tertulia_llamada</code>: Llamada a la tertulia. El timbre doble de un teléfono oído por la radio: llama un oyente a la tertulia, o llamas tú. Dura 1,50 segundos.</li>
 <li><code>logro</code>: Logro conseguido. Has conseguido uno de los logros del juego. Dura 1,05 segundos.</li>
 <li><code>marcador_enviar</code>: Marcador enviado. Un barrido que sube: le has pasado un marcador a otro jugador. Dura 0,60 segundos.</li>
+<li><code>suceso_marea_roja</code>: Marea roja. Olas espesas que llegan despacio y burbujean en la orilla, con moscas: hay marea roja, o ayudas a limpiarla. Dura 3,00 segundos.</li>
 <li><code>campanadas</code>: Medianoche. Empieza un día nuevo: cobras tus negocios y cambian los precios. Dura 4,20 segundos.</li>
 <li><code>menu_ajuste</code>: Menú, cambiar un valor. Cambias el valor de una opción con izquierda o derecha. Dura 0,03 segundos.</li>
 <li><code>menu_ok</code>: Menú, elegir. Eliges una opción de un menú. Dura 0,27 segundos.</li>
@@ -664,6 +689,7 @@ li { margin-bottom: .3em; }
 <li><code>movil</code>: Móvil. Abres el móvil, o te llega una llamada o un mensaje. Dura 0,22 segundos.</li>
 <li><code>guardado</code>: Partida guardada. La partida se ha guardado. Dura 0,67 segundos.</li>
 <li><code>pasan_horas</code>: Pasan las horas. El tiempo pasa de golpe: duermes, te escondes o esperas. Dura 1,85 segundos.</li>
+<li><code>suceso_sequia</code>: Sequía. Un viento seco que arrastra polvo y tierra que cruje: la comarca lleva días sin lluvia, o declaran la sequía. Dura 3,00 segundos.</li>
 <li><code>nivel</code>: Sube una habilidad. Has mejorado en conducción, puntería, resistencia o pesca. Dura 0,80 segundos.</li>
 <li><code>portatil_teclear</code>: Tecleas en el portátil. Unas cuantas pulsaciones planas de teclado: eliges algo en el portátil. Dura 0,50 segundos.</li>
 <li><code>pr_entrevista</code>: Una entrevista con la grabadora. El clic de la grabadora, el siseo de la cinta y una voz que contesta: entrevistas a alguien para tu crónica. Dura 2,00 segundos.</li>
@@ -964,7 +990,7 @@ li { margin-bottom: .3em; }
 <li><code>varear</code>: Varear. La vara silba entre las ramas y caen las aceitunas. Dura 1,40 segundos.</li>
 </ul>
 <h3>Museos y cementerio</h3>
-<p>15 sonidos. Lo que suena en los museos, en el planetario, en el trabajo de conservador y en el Cementerio de la Alameda. La sala del museo, el planetario, el grupo de visita y el cementerio se repiten sin corte: el final debe empalmar con el principio.</p>
+<p>19 sonidos. Lo que suena en los museos, en el planetario, en el trabajo de conservador y en el Cementerio de la Alameda. La sala del museo, el planetario, el grupo de visita y el cementerio se repiten sin corte: el final debe empalmar con el principio.</p>
 <ul>
 <li><code>alarma_museo</code>: Alarma del museo. Un timbre metálico que suena, se corta y vuelve: ha saltado la alarma del museo. Dura 3,00 segundos.</li>
 <li><code>audioguia</code>: Audioguía. Un clic y dos tonos suaves que suben: la audioguía empieza a explicar una pieza. Dura 0,60 segundos.</li>
@@ -974,12 +1000,16 @@ li { margin-bottom: .3em; }
 <li><code>coche_funebre</code>: El coche fúnebre. Un motor grande al ralentí, la grava bajo las ruedas y la puerta de atrás: empieza el entierro de uno de los tuyos. Dura 5,30 segundos.</li>
 <li><code>pendulo</code>: El péndulo. El silbido largo de la bola del péndulo al pasar y un bolo de madera que cae. Dura 3,80 segundos.</li>
 <li><code>flores_tumba</code>: Flores en la tumba. El papel de envolver que cruje y un ramo que se deja en el jarrón. Dura 1,60 segundos.</li>
+<li><code>restaurar_frotar</code>: Frotar una pieza. El pincel que limpia una pieza antigua: suena más agudo cuanto más limpia está. Para a tiempo. Dura 1,00 segundos.</li>
 <li><code>grupo_visita</code>: Grupo de visita. Muchas voces que hablan bajito a la vez y pies que se arrastran: un grupo te sigue por el museo. Se reproduce en bucle. Dura 5,80 segundos.</li>
 <li><code>higrometro</code>: Higrómetro. Dos pitidos electrónicos cortos y un tic: mides la humedad y la temperatura de una sala. Dura 0,70 segundos.</li>
 <li><code>inauguracion</code>: Inauguración. Unas tijeras que cortan la cinta y un aplauso: se inaugura una exposición. Dura 3,00 segundos.</li>
 <li><code>tierra_pala</code>: La tierra sobre el ataúd. Tres paladas que caen sobre la madera, cada vez más sordas: el final de un entierro. Dura 3,60 segundos.</li>
 <li><code>grava_pasos</code>: Pasos en la grava. Las piedrecitas que crujen bajo cada pisada: caminas por los paseos del cementerio. Dura 2,40 segundos.</li>
 <li><code>planetario</code>: Planetario. Un acorde grave que respira despacio, con destellos agudos como estrellas: estás bajo la cúpula del planetario. Se reproduce en bucle. Dura 9,70 segundos.</li>
+<li><code>cripta_losa</code>: Una losa bajo el bastón. Un golpe de bastón en la piedra: agudo y seco, la losa está firme; grave y con hueco, debajo no hay nada. Dura 0,40 segundos.</li>
+<li><code>cripta_losa_cae</code>: Una losa que cede. Piedra que se parte y cae al fondo: has pisado una losa suelta en una cripta. Dura 1,00 segundos.</li>
+<li><code>restaurar_rompe</code>: Una pieza que se estropea. Un crujido y trocitos que saltan: has frotado de más al restaurar una pieza. Dura 0,60 segundos.</li>
 <li><code>vitrina</code>: Vitrina. El clic de una cerradura y un cristal que vibra: se abre una vitrina o llega una pieza. Dura 1,60 segundos.</li>
 </ul>
 <h3>El juicio y la cárcel</h3>
@@ -998,7 +1028,7 @@ li { margin-bottom: .3em; }
 <li><code>sala_juicio</code>: La sala del juicio. Estás en una sala de juicios: el aire quieto, un murmullo bajo, un papel que se pasa, una tos y una silla que cruje. Se reproduce en bucle. Dura 7,80 segundos.</li>
 </ul>
 <h3>El taller del mecánico</h3>
-<p>32 sonidos. Lo que suena en un turno de mecánico y en tu taller: cada avería que se encuentra de oído, las herramientas, el elevador, la máquina de diagnosis, la pintura y la grúa. La radio y el ambiente del taller se repiten sin corte: el final debe empalmar con el principio.</p>
+<p>33 sonidos. Lo que suena en un turno de mecánico y en tu taller: cada avería que se encuentra de oído, las herramientas, el elevador, la máquina de diagnosis, la pintura y la grúa. La radio y el ambiente del taller se repiten sin corte: el final debe empalmar con el principio.</p>
 <ul>
 <li><code>averia_bielas</code>: Bielas que golpean. El motor sube de vueltas y suena un golpe metálico seco a cada vuelta, toc, toc, toc: las bielas, hay que abrir el motor. Dura 3,20 segundos.</li>
 <li><code>averia_correa</code>: Correa que chirría. Al arrancar, un chirrido agudo que vibra y se va apagando: una correa destensada o gastada. Dura 3,00 segundos.</li>
@@ -1028,6 +1058,7 @@ li { margin-bottom: .3em; }
 <li><code>taller_listo</code>: Tu coche, listo. Las llaves que tintinean y un ding que sube: otro jugador te ha arreglado el coche. Dura 1,60 segundos.</li>
 <li><code>averia_turbo</code>: Turbo roto. Al acelerar, un silbido agudo que sube como una tetera, y un soplido al soltar: el turbo está roto. Dura 3,40 segundos.</li>
 <li><code>taller_aviso</code>: Un aviso de avería de otro jugador. La emisora de la grúa: dos tonos que se repiten tres veces y una llave que choca. En un servidor, a quien está de mecánico: alguien tiene el coche averiado. Dura 1,50 segundos.</li>
+<li><code>intermitente_rapido</code>: Un intermitente que va el doble de rápido. El tic-tac de siempre, pero con prisa: en ese lado hay una bombilla fundida. Se reproduce en bucle. Dura 0,80 segundos.</li>
 <li><code>averia_arranque</code>: Un motor de arranque que no engrana. Un golpe seco y un giro agudo que no arrastra el motor: el motor de arranque está mal. Dura 1,90 segundos.</li>
 <li><code>ralenti_sano</code>: Un motor sano. Un ralentí redondo y regular, con el capó abierto: por el motor, no es. Dura 2,60 segundos.</li>
 <li><code>averia_bateria</code>: Una batería sin fuerza. Giras la llave y el relé clica rápido sin que el motor se mueva: la batería está descargada. Dura 1,80 segundos.</li>
@@ -1078,14 +1109,17 @@ li { margin-bottom: .3em; }
 <li><code>truco_desactivar</code>: Truco quitado. Las mismas campanitas, bajando: has quitado un truco. Dura 0,80 segundos.</li>
 </ul>
 <h3>Familia e hijos</h3>
-<p>26 sonidos. Lo que suena con tus hijos: el bebé que llora o balbucea, la risa de un niño, la ecografía, la nana, el sonajero, el cuento, el colegio, el cumpleaños y el primer llanto en el parto. El latido de la ecografía se repite sin corte: el final debe empalmar con el principio.</p>
+<p>29 sonidos. Lo que suena con tus hijos: el bebé que llora o balbucea, la risa de un niño, la ecografía, la nana, el sonajero, el cuento, el colegio, el cumpleaños y el primer llanto en el parto. El latido de la ecografía se repite sin corte: el final debe empalmar con el principio.</p>
 <ul>
 <li><code>fp_proteger</code>: Alguien protege tu casa. Un coche que aparca, una puerta y un silbido grave: alguien de tu banda vigila tu casa. Dura 1,60 segundos.</li>
 <li><code>fp_rondando</code>: Alguien rondando tu casa. Pasos lentos sobre grava que se paran y vuelven: alguien ronda tu casa. Si estás cerca, suena desde allí. Dura 4,00 segundos.</li>
 <li><code>bebe_balbuceo</code>: Bebé contento. Balbuceos y gorjeos: tu bebé está a gusto contigo. Dura 1,80 segundos.</li>
 <li><code>bebe_llanto</code>: Bebé que llora. Tu bebé llora: necesita que le cuides, le des de comer o le duermas. Dura 3,20 segundos.</li>
 <li><code>fp_denuncia</code>: Denuncia en comisaría. Un sello sobre papel y una máquina de escribir: denuncias las amenazas, o llamas a la policía por el secuestro. Dura 1,40 segundos.</li>
+<li><code>bano_nino</code>: El baño de tu hijo. Chapoteos en la bañera y una risa pequeña: bañan a tu hijo. Dura 2,60 segundos.</li>
 <li><code>cumple_fiesta</code>: Fiesta de cumpleaños. El matasuegras, el soplido de las velas y unas palmas: el cumpleaños de tu hijo. Dura 2,80 segundos.</li>
+<li><code>hermanos_juegan</code>: Hermanos que juegan. Dos niños que se ríen por turnos y corretean: tus hijos juegan juntos. Dura 2,60 segundos.</li>
+<li><code>hermanos_pelea</code>: Hermanos que se pelean. Dos voces de niño que se pisan y se quejan: tus hijos discuten. Dura 2,00 segundos.</li>
 <li><code>fp_bolsa</code>: La bolsa del rescate. Una bolsa de deporte que cae al suelo y su cremallera: dejas el dinero del rescate donde te dijeron. Dura 1,20 segundos.</li>
 <li><code>ecografia_latido</code>: Latido en la ecografía. Un galope rápido sobre el soplo del ecógrafo: el corazón de vuestro bebé, en las visitas del embarazo. Dura 2,48 segundos.</li>
 <li><code>fp_liberar</code>: Le liberas. Una cuerda que se corta, una puerta que se abre y un respiro: has liberado a tu familiar. Ahora sal de allí. Dura 1,60 segundos.</li>
