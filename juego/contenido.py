@@ -48,7 +48,7 @@ SISTEMAS = {
     # la ciudad
     "ciudad_mas": "ciudad", "cruces": "ciudad", "adultos_ciudad": "ciudad", "noches": "ciudad", "apagones": "ciudad", "cronica": "ciudad",
     "periodico": "ciudad", "votar": "ciudad", "avisos_juego": "ciudad",
-    "pesca_mas": "pesca", "acuicultura": "pesca", "conservera": "pesca", "bosque": "vida", "silvicultura": "vida", "litoral": "pesca", "reglas": "reglas", "fiestas": "fiestas", "nochevieja": "fiestas", "iglesias": "fiestas",
+    "pesca_mas": "pesca", "acuicultura": "pesca", "conservera": "pesca", "bosque": "vida", "silvicultura": "vida", "litoral": "pesca", "reglas": "reglas", "sucesos_fases": "reglas", "acciones_lugar": "reglas", "fiestas": "fiestas", "nochevieja": "fiestas", "iglesias": "fiestas",
     "historia_mas": "historias", "historias": "historias",
     "tragaperras": "azar", "caballos": "azar", "bolsa": "azar",
     "epocas": "epocas",

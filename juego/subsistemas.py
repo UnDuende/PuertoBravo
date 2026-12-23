@@ -45,6 +45,7 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "embarazo_imprevisto", "amistades", "agronomia", "sanidad_cultivos", "huerto", "agroindustria", "registro_productos", "certificacion_campo", "agua_campo", "despensa_campo", "encargos_caza", "rastreo_caza", "caza_mayor", "caza_furtiva",
            "ganaderia", "ganado_aprovecha", "apicultura", "riesgos_campo", "campo_vida", "campo_conflictos", "campo_crimen",
            "maquinaria_campo", "servicios_rurales", "emergencias_campo",      # la maquinaria de la granja; el voluntariado y las emergencias del pueblo
+           "sucesos_fases", "acciones_lugar",      # lo que dura varios días, y las acciones de los sitios escritas en los datos
            "farmacia_clinica",      # el botiquín y las medicinas, encima de la salud
            "peinado", "ropa_usada", "plazos_fijos")      # peinarse, y la ropa gastada: renovarla, arreglarla, tirarla o donarla      # la ganadería, la vida rural y lo malo del campo
 

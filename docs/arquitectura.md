@@ -72,7 +72,8 @@ Cada uno en su módulo de `juego/`, con su Estado en `j.<nombre>` (`estado_evolu
 - `vehiculos_mas.py`, `negocios_vivos.py`, `pesca_mas.py`, `ciudad_mas.py`: conducir, los negocios, el mar y la ciudad.
 - `vida_mas.py`, `mundo_vida.py`, `sonido_mas.py`, `historia_mas.py`, `adultos_ciudad.py`: la vida, el tiempo libre y la
   sociedad, el sonido, la historia y la noche para adultos.
-- `vigia.py` y `reglas.py`: los eventos públicos y las reglas del mundo de los datos y los mods (con sucesos en dominó).
+- `vigia.py` y `reglas.py`: los eventos públicos y las reglas del mundo de los datos y los mods (con sucesos en dominó). `sucesos_fases.py` (lo que dura varios días) y
+  `acciones_lugar.py` (opciones en el menú de un sitio desde los datos) usan sus mismas condiciones y efectos.
 - `cruces.py`: los cruces entre sistemas. No es un subsistema: son funciones pequeñas que leen uno y devuelven lo que otro
   necesita (el tiempo para los vuelos, las heridas para el trabajo, los antecedentes para el banco...), con la opción
   `cruces`. Un cruce nuevo va ahí, y el sistema que decide lo llama.

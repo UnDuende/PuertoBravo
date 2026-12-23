@@ -54,13 +54,15 @@ class Azar:
 
     def azar_factor(self, que):
         """Multiplicador del día para tráfico o peatones."""
+        f = self.sis.fases.factor(que)                           # lo que está pasando estos días (sucesos_fases.py)
         if not self.azar_activo():
-            return 1.0
-        return float(self.dia_azar["efectos"].get(que, 1.0)) * self.mc_factor(que)      # el tiempo, la estación, las fiestas y las noticias (mundo_cuenta.py)
+            return f
+        return f * float(self.dia_azar["efectos"].get(que, 1.0)) * self.mc_factor(que)      # el tiempo, la estación, las fiestas y las noticias (mundo_cuenta.py)
 
     def mercado(self, categoria, lugar_id=""):
         """Multiplicador de precio de hoy en un comercio: el del día por el vaivén propio de esa tienda."""
         trato = self.hon_trato(categoria)                        # donde te aprecian te rebajan; donde te evitan, te recargan (honrado.py)
+        trato *= self.sis.fases.factor(categoria) * (1.0 if categoria == "empenos" else self.sis.fases.factor("precios"))      # la sequía y lo demás que dura días; lo que te pagan a ti, igual
         trato *= self.po_factor("precios")                      # lo que ha decidido el ayuntamiento (politica.py)
         if not self.azar_activo():
             return trato
@@ -71,4 +73,6 @@ class Azar:
         return round(f, 3)
 
     def dia_txt(self):
-        return self.dia_azar["texto"] if self.azar_activo() else ""
+        """Lo de hoy, y el suceso que dura varios días si hay alguno (sucesos_fases.py)."""
+        hoy = self.dia_azar["texto"] if self.azar_activo() else ""
+        return " ".join(t for t in (hoy, self.sis.fases.estado_txt()) if t)

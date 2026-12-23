@@ -142,7 +142,7 @@ class MundoVida(Subsistema):
 
     def factor_negocios(self):
         """clientela, vía negocios_vivos: el día del golpe, los negocios cierran."""
-        return 0.1 if self.fase() == "golpe" and self.si("catastrofes") else 1.0
+        return (0.1 if self.fase() == "golpe" and self.si("catastrofes") else 1.0) * self.p.sis.fases.factor("negocios")      # y los sucesos de varios días
 
     def ayudar_rescate(self):
         p, c = self.p, self.st().catastrofe

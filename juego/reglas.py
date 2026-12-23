@@ -15,7 +15,7 @@ Las reglas están en evolucion.json (sección reglas) y en los mods, y se editan
 """
 import random
 
-from . import contenido, contenido_techos
+from . import contenido, contenido_techos, genero
 from .i18n import tr
 from .subsistemas import Subsistema, registrar
 from . import ocio
@@ -31,6 +31,8 @@ CONDICIONES = {
     "dos_ruedas": tr("si vas en moto, bici o scooter"), "banda": tr("la gente de tu banda"), "barrios": tr("los barrios tuyos"),
     "pareja": tr("si tienes pareja"), "hijos": tr("los hijos que tienes"), "enfermo": tr("si estás malo"), "marca": tr("una marca que puso otra regla"),
     "stat": tr("una estadística de la partida (en «dato» su nombre)"), "opcion": tr("una opción (en «dato» su nombre)"),
+    "rep_banda": tr("cómo te llevas con una banda, de -100 a 100 (en «dato» su nombre)"), "confianza_barrio": tr("lo que confían en ti en el barrio donde estás"),
+    "comunidad": tr("lo que cuenta contigo la comunidad, de 0 a 100, con ese estilo de juego"), "fase": tr("la fase de un suceso por fases, desde 1; 0 si no está pasando (en «dato» su identificador)"),
     "azar": tr("una tirada, por ciento"), "dato": tr("un dato del evento (en «dato» su nombre)"), "dia": tr("el día de la partida"),
 }
 # Lo que puede hacer un efecto: «que», y «valor» o «texto».
@@ -41,6 +43,10 @@ EFECTOS = {
     "busqueda": tr("subir o bajar la búsqueda de la policía"), "marca": tr("poner una marca (valor: lo que vale; vacío la quita)"),
     "evento": tr("lanzar un evento propio, que otra regla puede escuchar"), "gps": tr("marcar un sitio en el GPS"),
     "enfermar": tr("ponerte malo de una enfermedad"), "stat": tr("sumar a una estadística"),
+    "rep_banda": tr("llevarte mejor o peor con una banda (en «dato» su nombre)"), "confianza_barrio": tr("que confíen más o menos en ti en el barrio donde estás"),
+    "comunidad": tr("que cuente como echar una mano a la comunidad, con ese estilo de juego"),
+    "suceso": tr("empezar un suceso por fases"), "acaba_suceso": tr("acabar un suceso por fases"), "llover": tr("que empiece a llover"),
+    "hambre": tr("subir o bajar el hambre"), "sed": tr("subir o bajar la sed"), "sueno": tr("subir o bajar el sueño"),
 }
 _OPS = {">=": lambda a, b: a >= b, "<=": lambda a, b: a <= b, "==": lambda a, b: a == b, "!=": lambda a, b: a != b,
         ">": lambda a, b: a > b, "<": lambda a, b: a < b}
@@ -79,6 +85,7 @@ class Reglas(Subsistema):
         eventos.escuchar("evento", self._al_evento)
         eventos.escuchar("tiempo", self._al_tiempo)
         self._saltos = 0
+        self._tope = None                                        # lo que aún puede dar la acción de un sitio que se está haciendo (acciones_lugar.py)
 
     def activo(self):
         return _cfg(self.p, "reglas_mundo", True) is not False and bool(reglas())
@@ -121,6 +128,14 @@ class Reglas(Subsistema):
                 return None
         if que == "marca":
             return self.st().marcas.get(str(dato))
+        if que == "rep_banda":
+            return p.rep_banda(str(dato or ""))
+        if que == "confianza_barrio":
+            return p.sis.emergencias.confianza_aqui()[0]
+        if que == "comunidad":
+            return float(j.estilos.comunidad)
+        if que == "fase":
+            return p.sis.fases.fase(dato)
         if que == "stat":
             return j.stats.get(str(dato), 0)
         if que == "opcion":
@@ -151,11 +166,29 @@ class Reglas(Subsistema):
             return False
 
     # ------------------------------------------------------------------ hacer
+    def _topar(self, n):
+        """El dinero que se da de verdad: en la acción de un sitio, lo que quede de su tope."""
+        if self._tope is None or n <= 0:
+            return n
+        n = min(n, self._tope)
+        self._tope -= n
+        return n
+
+    def hacer_con_tope(self, efectos, tope, datos):
+        """Hace los efectos de la acción de un sitio y lanza su evento, sin dar más dinero que el tope entre todo. Devuelve lo dado."""
+        self._tope = tope
+        try:
+            self.hacer(efectos)
+            self.p.eventos.emitir("evento", cual="accion_lugar", datos=datos)
+            return int(tope - self._tope)
+        finally:
+            self._tope = None
+
     def hacer(self, efectos):
         p, j = self.p, self.p.j
         for e in efectos or []:
             que, v = e.get("que"), e.get("valor")
-            texto = str(e.get("texto") or "")
+            texto = genero.resolver(str(e.get("texto") or ""))   # [o|a], con quien juega
             n = _num(v, 0)
             if que == "decir" and texto:
                 p.decir(texto)
@@ -165,9 +198,11 @@ class Reglas(Subsistema):
                 p.son("movil", cat="interfaz", vol=0.6)
                 p.decir(texto)
             elif que == "dinero":
+                n = self._topar(n)
                 contenido.ingreso(p, "reglas", n)                 # en un servidor con las reglas en privado, se justifica
                 j.dinero = max(0, int(j.dinero + n))
             elif que == "banco":
+                n = self._topar(n)
                 contenido.ingreso(p, "reglas", n)
                 j.banco = int(j.banco + n)
             elif que == "animo" and hasattr(p, "cambiar_animo"):
@@ -195,6 +230,20 @@ class Reglas(Subsistema):
                 p.gps_a_lugar(p.lugares[v], callar=True)
             elif que == "enfermar" and v and hasattr(p.sis, "salud"):
                 p.sis.salud.enfermar(str(v))
+            elif que == "rep_banda" and e.get("dato"):
+                p.cambiar_rep_banda(str(e["dato"]), n)
+            elif que == "confianza_barrio":
+                p.sis.emergencias._confianza(dict(p.cm_barrio() or {}, mapa=p.mundo.id), n)
+            elif que == "comunidad":
+                p.sis.estilos.al_ayudar()
+            elif que == "suceso" and v:
+                p.sis.fases.empezar(v)
+            elif que == "acaba_suceso" and v:
+                p.sis.fases.acabar(v)
+            elif que == "llover":
+                p.sis.fases.llover()
+            elif que in ("hambre", "sed", "sueno"):
+                setattr(j, que, max(0.0, min(100.0, float(getattr(j, que)) + n)))
             elif que == "stat" and e.get("dato"):
                 j.stats[str(e["dato"])] = j.stats.get(str(e["dato"]), 0) + n
 

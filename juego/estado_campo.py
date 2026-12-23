@@ -87,6 +87,7 @@ class EstadoAguaCampo(Estado):
         ("malla", "ad_malla", False),              # malla antigranizo de los frutales
         ("sin_lluvia", "ad_sin_lluvia", 0),        # días seguidos sin llover, fuera del verano
         ("sequia", "ad_sequia", False),
+        ("sequia_suceso", "ad_sequia_suceso", False),   # la sequía es la de un suceso por fases, y acaba con él (sucesos_fases.py)
         ("seguro", "ad_seguro", False),            # el seguro agrario de las cosechas
         ("seguro_dia", "ad_seguro_dia", -1),       # el día del alta: la cuota se paga cada siete
         ("stats", "ad_stats", {}),
