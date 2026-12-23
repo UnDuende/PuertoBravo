@@ -38,7 +38,7 @@
     {"id": "sl_desguace", "nombre": "Desguace San Lucero", "tipo": "desguace", "bloque": [5, 4], "lado": "O", "pos": 36, "vehiculo": "camion", "desc": "Compran vehículos de cualquier procedencia."},
     {"id": "sl_concesionario", "nombre": "Autos San Lucero", "tipo": "concesionario", "bloque": [4, 0], "lado": "N", "pos": 36, "desc": "Concesionario multimarca: del utilitario al deportivo."},
     {"id": "sl_taberna", "nombre": "Taberna El Estudiante", "tipo": "taberna", "carta": "taberna", "bloque": [3, 3], "lado": "S", "pos": 36, "desc": "Cañas baratas, dados y gente dispuesta a todo por un sueldo."},
-    {"id": "sl_bocateria", "nombre": "Bocatería Campus", "tipo": "comida", "carta": "bocateria", "bloque": [3, 2], "lado": "N", "pos": 30, "desc": "Bocadillos enormes a precios de estudiante."},
+    {"id": "sl_bocateria", "ventanilla": true, "nombre": "Bocatería Campus", "tipo": "comida", "carta": "bocateria", "bloque": [3, 2], "lado": "N", "pos": 30, "desc": "Bocadillos enormes a precios de estudiante."},
     {"id": "sl_marisqueria", "nombre": "Marisquería La Marina", "tipo": "comida", "carta": "marisqueria", "bloque": [0, 2], "lado": "E", "pos": 36, "caro": true, "desc": "El mejor marisco de la costa. La cuenta también es de las mejores."},
     {"id": "sl_super", "nombre": "Súper Campus", "tipo": "tienda", "vende": ["botiquin", "pienso", "walkman", "escaner", "camara_fotos", "pinturas"], "bloque": [4, 1], "lado": "O", "pos": 36, "desc": "Supermercado abierto hasta la madrugada."},
     {"id": "sl_farmacia", "nombre": "Farmacia de la Catedral", "tipo": "farmacia", "bloque": [2, 2], "lado": "S", "pos": 36, "desc": "Farmacia con botiquines."},

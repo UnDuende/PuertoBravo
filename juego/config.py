@@ -649,6 +649,9 @@ POR_DEFECTO = {
     "ropa_olor": "suave",          # la ropa que se mancha y se gasta, y el olor en el sigilo: no, suave o realista (vida_sigue.py)
     "ropa_sangre": "explica",      # la sangre de la ropa ante la policía: explica (la tuya, de servicio o en defensa no cuenta) | siempre | nunca (foro)
     "ropa_arreglos": True,         # zurcir en casa y los arreglos de costura de la ropa gastada (ropa_usada.py)
+    "cesta_ropa": "flechas",       # varias prendas y pagar una vez: flechas (Intro compra al momento; flecha derecha, a la cesta) | siempre | no (cesta_ropa.py)
+    "puerta_sucio": "no",          # no dejarte entrar en algunos sitios con mala pinta: no | suave | realista (puerta_sucio.py)
+    "limpiar_casa": "no",          # tus casas se ensucian y se limpian: no | suave | realista (casa_limpia.py)
     "peinarse": "suave",           # el pelo revuelto al dormir (suave) y también con la lluvia, el casco o el mar (realista), o no (peinado.py)
     "envejecer": "despacio",       # cumplir años: no, despacio o normal (vida_sigue.py)
     "muerte_permanente": False,    # al morir, se lee el testamento y sigue tu heredero; si no hay, acaba la partida (vida_sigue.py)
@@ -762,6 +765,8 @@ POR_DEFECTO = {
     "portatil_bateria": "normal",  # la batería del portátil: normal | larga | corta | no
     "portatil_perdida": "normal",  # te pueden robar el portátil (en la calle durmiendo o en casa): normal | a_menudo | no
     "cocina_vacia": "come",        # Intro en la cocina de casa sin nada guardado: come | menu (menus_cocina.usar_cocina, PR 255)
+    "cocina_pasos": "no",          # cocinar haciendo tú los pasos: no | sencillo | completo (cocina_pasos.py)
+    "ventanilla_comida": True,     # pedir comida sin bajarte del coche, en unos pocos sitios (ventanilla_comida.py)
     "movil_categorias": "lista",   # el móvil y el portátil: lista | categorias | categorias_ahora (issue 254, menus_movil.por_categorias)
     "caza_pistas": True,           # cazarrecompensas: los vecinos dan pistas y la zona del GPS se estrecha con el tiempo (1.8.3, recompensas.py)
     "radio_coches": True,          # en un servidor, oír floja la emisora del juego que lleva el vehículo de otro jugador que está cerca
@@ -863,6 +868,10 @@ OPCIONES = {
     "aparatos_reparto": ["los_dos", "recomendado"],
     "movil_categorias": ["lista", "categorias", "categorias_ahora"],
     "cocina_vacia": ["come", "menu"],
+    "cocina_pasos": ["no", "sencillo", "completo"],
+    "limpiar_casa": ["no", "suave", "realista"],
+    "puerta_sucio": ["no", "suave", "realista"],
+    "cesta_ropa": ["flechas", "siempre", "no"],
     "portatil_bateria": ["normal", "larga", "corta", "no"],
     "pareja_se_entera": ["realista", "al_momento", "dificil"],
     "celos_pareja": ["normales", "solo_ligue", "nunca"],

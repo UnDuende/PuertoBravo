@@ -415,7 +415,7 @@ class Compra:
     @staticmethod
     def _meter(lotes, lote):
         """Añade un lote a una lista, juntándolo con otro igual que caduque el mismo día."""
-        claves = ("id", "plato", "cad", "nombre", "hambre", "sed", "salud", "animo")
+        claves = ("id", "plato", "cad", "nombre", "hambre", "sed", "salud", "animo", "bebida", "cafeina")
         for x in lotes:
             if all(x.get(k) == lote.get(k) for k in claves):
                 x["n"] = int(x.get("n", 0)) + int(lote["n"])
@@ -430,8 +430,9 @@ class Compra:
     def lote_info(self, lote):
         """Lo que es un lote, de la despensa o de lo que llevas: nombre, dónde se guarda, si se come y lo que hace. None si ya no existe."""
         if lote.get("plato"):
-            return {"nombre": lote.get("nombre") or tr("Un plato cocinado"), "sitio": "nevera", "comestible": True, "bebida": False, "plato": True, "unidad": ("ración", "raciones"),
-                    "hambre": _num(lote, "hambre"), "sed": _num(lote, "sed"), "salud": _num(lote, "salud"), "animo": _num(lote, "animo")}
+            return {"nombre": lote.get("nombre") or tr("Un plato cocinado"), "sitio": "nevera", "comestible": True, "bebida": bool(lote.get("bebida")), "plato": True,
+                    "unidad": ("unidad", "unidades") if lote.get("bebida") else ("ración", "raciones"), "hambre": _num(lote, "hambre"), "sed": _num(lote, "sed"),
+                    "salud": _num(lote, "salud"), "animo": _num(lote, "animo"), "cafeina": _num(lote, "cafeina")}
         prod = self.producto(lote.get("id"))
         if prod is None:
             return None
@@ -589,7 +590,8 @@ class Compra:
         if info["animo"]:
             self.cambiar_animo(info["animo"])
         self.mez.sonar("beber" if info["bebida"] else "comer", cat="interfaz")
-        j.stats["comidas_caseras" if info["plato"] else "tentempies"] = j.stats.get("comidas_caseras" if info["plato"] else "tentempies", 0) + 1
+        cual = "comidas_caseras" if info["plato"] and not lote.get("fuera") else "tentempies"      # «fuera»: lo de una ventanilla
+        j.stats[cual] = j.stats.get(cual, 0) + 1
         from . import cafeina
         cafe = cafeina.tomar(self, info)                         # el café, el té, la bebida energética o la pastilla (1.8.4)
         if servido:
@@ -670,9 +672,10 @@ class Compra:
         plato = dict(r)
         return (tr('Lleva {_junta}. {int} minutos, {v}. Salen {_cuantos}, que aguantan {_cuantos2} en la nevera. Cada ración {efecto_txt}. {v2}').format(_junta=(_junta(nombres)), int=(int(_num(r, 'minutos', 20))), v=(FUEGOS.get(r.get('fuego'), FUEGOS['hervir'])[0]), _cuantos=(_cuantos(int(_num(r, 'raciones', 1)), 'ración', 'raciones')), _cuantos2=(_cuantos(int(_num(r, 'caduca', 2)), 'día', 'días')), efecto_txt=(efecto_txt(plato)), v2=(r.get('desc') or ''))).strip()
 
-    def cocinar(self, casa, r, rng=random):
+    def cocinar(self, casa, r, rng=random, mano=None):
         """Cocina una receta en una casa tuya: gasta los ingredientes, pasa el tiempo, decide cómo sale, te sirve una ración
-        y guarda las demás en la nevera. Devuelve la frase con lo que ha pasado, o None si falta algo (y lo dice)."""
+        y guarda las demás en la nevera. Devuelve la frase con lo que ha pasado, o None si falta algo (y lo dice). Con
+        `mano` (1 de categoría, 0 normal, -1 quemado), cómo sale lo deciden tus pasos (cocina_pasos.py) y no el azar."""
         j = self.j
         faltan = self.receta_falta(casa, r)
         if faltan:
@@ -689,11 +692,13 @@ class Compra:
         equipada = "cocina" in sistemas.muebles_de(j, casa)
         practica = max(0.0, min(100.0, float(j.cocina_practica or 0.0)))
         calidad = 0
-        if r.get("fuego", "hervir") != "no":
+        if mano is not None:
+            calidad = mano
+        elif r.get("fuego", "hervir") != "no":
             p_quemado = AJ("prob_quemado") * (1.0 - practica / 100.0 * AJ("practica_quemado") / 100.0) * (1.0 - AJ("equipada_quemado") / 100.0 if equipada else 1.0)
             if rng.random() * 100 < p_quemado:
                 calidad = -1
-        if calidad == 0 and rng.random() * 100 < AJ("prob_especial") + practica / 100.0 * AJ("practica_especial"):
+        if mano is None and calidad == 0 and rng.random() * 100 < AJ("prob_especial") + practica / 100.0 * AJ("practica_especial"):
             calidad = 1
         f = 1.0 + AJ("bono_especial") / 100.0 if calidad > 0 else 1.0 - AJ("merma_quemado") / 100.0 if calidad < 0 else 1.0
         nombre = r["nombre"] + (tr(", que salió de categoría") if calidad > 0 else tr(", algo quemado") if calidad < 0 else "")

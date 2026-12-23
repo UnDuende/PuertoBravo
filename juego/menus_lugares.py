@@ -16,10 +16,10 @@ PELICULAS = [
     tr("«Rápidos y jubilados»: persecuciones en utilitario a cuarenta por hora. Una joya."),
     tr("«La venganza del boquerón»: cine de terror marinero. Sales con hambre."),
 ]
-def _menu(p, l, ops, intro=None):
+def _menu(p, l, ops, intro=None, clase=Menu):
     ops = __import__("juego.golpes_oficios", fromlist=["x"]).con_lugar(p, l, ops)      # uniformes, retos a navaja, sitios, materiales, asignaturas (1.8.3)
     ops = oficios_jugados.con_lugar(p, l, ops)                   # los oficios, los deportes, los alquileres... como en menus_lugar._menu_lugar
-    m = Menu(p.app, lambda: tr('{nombre}. Tienes {dinero} euros').format(nombre=(l.nombre), dinero=(p.j.dinero)), ops, intro=intro)
+    m = clase(p.app, lambda: tr('{nombre}. Tienes {dinero} euros').format(nombre=(l.nombre), dinero=(p.j.dinero)), ops, intro=intro)
     p.app.abrir(m)
     return m
 
@@ -833,15 +833,17 @@ def gimnasio(p, l):
 
 
 def ropa(p, l):
-    """La tienda de ropa: ropa por estilos, calzado y complementos (vestuario.py), y la mochila grande."""
+    """La tienda de ropa: ropa por estilos, calzado y complementos (vestuario.py), la cesta (cesta_ropa.py) y la mochila grande."""
     from . import mochila, vestuario
+    p.sis.cesta_ropa.entrar()
     ops = vestuario.menu_tienda(p, l, Menu, Opcion, _menu)
     ops.append(Opcion(tr("Vestirte con lo que ya tienes"), lambda: vestuario.menu_vestirte(p, l),
                       ayuda=tr("Lo que has comprado alguna vez es tuyo: aquí, o en tus casas, te lo pones sin pagar.")))
     ops += mochila.opcion_mochila_grande(p, lambda: None)
     ops += p.sis.ropa_hijos.opciones_tienda()                  # ropa para tus hijos (1.8.5, issue 114)
     ops.append(Opcion(lambda: p.aspecto_txt(), ayuda=tr("Lo que llevas puesto ahora. Hay quien se fija en tu estilo, y en una cita se nota si vas a su gusto.")))
-    _menu(p, l, ops)
+    ops += p.sis.cesta_ropa.opcion(lambda: None)
+    _menu(p, l, ops, clase=p.sis.cesta_ropa.menu)
 
 
 def cine(p, l):

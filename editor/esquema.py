@@ -123,6 +123,8 @@ ESQUEMAS = {
         c("cajero", tr("Tiene un cajero automático"), "si_no", tr("En su menú sale el cajero, para sacar dinero del banco. Lo que se compra se paga con lo que llevas encima.")),
         c("fuente", tr("Tiene una fuente para beber"), "si_no", tr("Con la vida realista, aquí se bebe gratis: en su menú sale Beber agua de la fuente. "
           "Sirve para parques, plazas, paseos o cualquier lugar.")),
+        c("ventanilla", tr("Se puede pedir desde el coche"), "si_no", tr("Con la opción Pedir comida desde el coche, quien llega en coche o en moto para, pulsa Intro y pide de la "
+          "carta sin bajarse. El lugar tiene que tener carta. Mejor en unos pocos sitios."), si=_es("comida", "pizzeria", "bar", "taberna")),
         c("surtidor", tr("Es una gasolinera: tiene surtidor"), "si_no", tr("Con la opción de combustible activada, aquí se reposta sin bajarse del vehículo y se compran bidones. "
           "Pon al menos una en cada localidad con coches."), si=_es("tienda")),
         c("surtido", tr("Qué clase de tienda de comida es"), "ref", tr("Decide qué pasillos tiene al recorrerla por dentro y lo cara que es: supermercado, mercado, ultramarinos... "
@@ -1951,6 +1953,8 @@ from . import esquema_silvicultura  # noqa: E402  (silvicultura.py: los aprovech
 esquema_silvicultura.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_litoral  # noqa: E402  (litoral.py: el marisqueo con permiso, las algas y la salina)
 esquema_litoral.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_tiendas_casa  # noqa: E402  (la cesta de la ropa, el calzado que se gasta, cocinar por pasos, limpiar la casa, ir con mala pinta y la ventanilla)
+esquema_tiendas_casa.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_ambito  # noqa: E402  (issues 173, 174 y 176: dónde vale cada entrada, los tipos de lugar de los mods, el karma y el objeto de un suceso; al final, con todas las secciones)
 esquema_ambito.aplicar(ESQUEMAS, SECCIONES, TIPOS_LUGAR)
 from . import esquema_categorias_lugar  # noqa: E402  (issues 188 y 189: los grupos de la lista de lugares, y el grupo de un lugar y de un tipo de un mod)

@@ -1221,6 +1221,23 @@
    "entrada": "En la cooperativa de Villaseca, Tu granja; la denuncia, en el cuartel",
    "prueba": "pruebas/test_campo_conflictos_crimen.py",
    "perfil_min": "rol_completo"
+  },
+  {
+   "id": "ventanilla_comida",
+   "n": 65,
+   "nombre": "La cesta de las tiendas de ropa y la comida desde el coche",
+   "version": "1.8.9",
+   "clase": "A",
+   "oleada": 1,
+   "capacidad": "vida",
+   "contrato": "gasto",
+   "sistemas": [],
+   "ya": true,
+   "estado": "online",
+   "version_cambio": "",
+   "entrada": "En las tiendas de ropa, y en coche junto a un sitio de comida con ventanilla",
+   "prueba": "pruebas/test_ventanilla_comida.py",
+   "perfil_min": "basico"
   }
  ],
  "nunca_en_linea": [
@@ -1425,6 +1442,26 @@
    "version": "1.8.7",
    "entrada": "En el móvil, Tratos sucios; y en el casino, la cita con quien lo manda",
    "prueba": "pruebas/test_232_infiltrado_abogado_casino.py"
+  },
+  {
+   "id": "casa_limpia",
+   "nombre": "Limpiar la casa",
+   "modulo": "casa_limpia",
+   "motivo": "cada tarea pasa sus minutos, y en un servidor el reloj es de todos. Se juega en tu partida, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.9",
+   "entrada": "En el menú de una casa tuya, con la opción Limpiar la casa",
+   "prueba": "pruebas/test_cocina_pasos_y_casa.py"
+  },
+  {
+   "id": "puerta_sucio",
+   "nombre": "Los sitios que no te dejan entrar con mala pinta",
+   "modulo": "puerta_sucio",
+   "motivo": "va con la ropa que se mancha y se gasta, que en un servidor no cuenta. Se juega en tu partida, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.9",
+   "entrada": "En la puerta de los restaurantes caros, las joyerías y otros, con su opción",
+   "prueba": "pruebas/test_cocina_pasos_y_casa.py"
   }
  ]
 }

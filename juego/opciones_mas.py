@@ -3,6 +3,7 @@ no cabe más.
 
 Cada módulo da las suyas con opciones(si_no, lista_p, D), como los del campo (opciones_campo.py), y se apunta en la lista
 de su sección. Salen al final de ella, en el orden en que se leen aquí."""
+from . import casa_limpia, cesta_ropa, cocina_pasos, puerta_sucio, ventanilla_comida
 from .i18n import tr
 
 
@@ -14,7 +15,7 @@ def _por_seccion():
         tr("Orientación y avisos"): (),
         tr("Combate y dificultad"): (),
         tr("La calle: gente, policía y bandas"): (),
-        tr("Vida, reputación y consecuencias"): (),
+        tr("Vida, reputación y consecuencias"): (cesta_ropa, puerta_sucio, casa_limpia, cocina_pasos, ventanilla_comida),
         tr("El móvil y el portátil"): (),
         tr("Jugar en línea"): (),
     }

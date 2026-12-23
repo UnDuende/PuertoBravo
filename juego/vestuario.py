@@ -138,6 +138,25 @@ def bono_vendedor(p):
 
 
 # ====================================================================== ponerse y comprar
+CLASE = {"prenda": "prendas", "calzado": "calzado", "complemento": "complementos"}      # el tipo de cada cosa y su lista en el vestuario
+
+
+def _clave(tipo, nombre):
+    """Cómo se guarda el nombre en el vestuario: los complementos, tal cual; lo demás, en minúsculas."""
+    return nombre if tipo == "complemento" else str(nombre).lower()
+
+
+def es_tuyo(p, tipo, nombre):
+    return _clave(tipo, nombre) in vestuario(p)[CLASE[tipo]]
+
+
+def guardar(p, tipo, cosa):
+    """Una cosa recién comprada, a tu vestuario, sin ponértela."""
+    lista, clave = vestuario(p)[CLASE[tipo]], _clave(tipo, cosa["nombre"])
+    if clave not in lista:
+        lista.append(clave)
+
+
 def _despiste(p, txt):
     """Cambiarte de ropa con poca búsqueda y sin agentes cerca te quita la búsqueda."""
     from .menus_lugares import _policia_cerca
@@ -180,17 +199,25 @@ def poner_complemento(p, co):
     return tr('Te pones {lower}.').format(lower=(co['nombre'].lower()))
 
 
+PONER = {"prenda": poner_prenda, "calzado": poner_calzado, "complemento": poner_complemento}
+
+
 def menu_tienda(p, l, Menu, Opcion, menu_lugar):
     """La tienda de ropa: ropa por estilos, calzado y complementos. Lo que ya es tuyo, te lo pones gratis."""
     app, j = p.app, p.j
-    v = vestuario(p)
+    ru, cesta = p.sis.ropa_usada, p.sis.cesta_ropa
 
     def comprar(cosa, tipo, refrescar):
         def f():
             nombre = cosa["nombre"]
-            tuya = (nombre.lower() in v["prendas"]) if tipo == "prenda" else (nombre.lower() in v["calzado"]) if tipo == "calzado" else (nombre in v["complementos"])
-            if tuya and tipo == "prenda" and p.sis.ropa_usada.para_renovar(nombre):
-                return p.sis.ropa_usada.menu_renovar(cosa, refrescar)      # gastada: ponértela así o comprarla nueva (ropa_usada.py)
+            tuya = es_tuyo(p, tipo, nombre)
+            if tuya and ru.para_renovar(nombre, CLASE[tipo]):
+                return ru.menu_renovar(cosa, refrescar, tipo)      # gastado: ponértelo así o comprarlo nuevo (ropa_usada.py)
+            if not tuya and cesta.modo() == "siempre":           # a la cesta, para pagarlo todo junto (cesta_ropa.py)
+                txt = cesta.echar(tipo, cosa)
+                refrescar()
+                app.decir(txt, True)
+                return
             if not tuya:
                 if not p.pagar(int(cosa.get("precio", 0))):
                     return
@@ -199,18 +226,23 @@ def menu_tienda(p, l, Menu, Opcion, menu_lugar):
                     p.cambiar_animo(int(cosa["animo"]))
             else:
                 p.son("menu_ok", cat="interfaz")
-            txt = poner_prenda(p, cosa) if tipo == "prenda" else poner_calzado(p, cosa) if tipo == "calzado" else poner_complemento(p, cosa)
+            txt = PONER[tipo](p, cosa)
             app.decir(("" if tuya else tr("Te lo llevas. ")) + txt + " " + p.aspecto_txt(), True)
             refrescar()
         return f
 
     def texto(cosa, tipo):
         nombre = cosa["nombre"]
-        tuya = (nombre.lower() in v["prendas"]) if tipo == "prenda" else (nombre.lower() in v["calzado"]) if tipo == "calzado" else (nombre in v["complementos"])
+        tuya, clase = es_tuyo(p, tipo, nombre), CLASE[tipo]
         puesto = (j.ropa == nombre.lower()) if tipo == "prenda" else (j.calzado == nombre.lower()) if tipo == "calzado" else (j.accesorios.get(cosa.get("clase", "otros")) == nombre)
         estado = tr(". Lo llevas puesto") if puesto else tr(". Ya es tuyo: te lo pones gratis") if tuya else ""
-        if tuya and tipo == "prenda" and p.sis.ropa_usada.para_renovar(nombre):
-            estado += tr(", pero la tuya va {e}: aquí la puedes comprar nueva").format(e=p.sis.ropa_usada.estado_txt(nombre))
+        if tuya and ru.para_renovar(nombre, clase):
+            estado += (tr(", pero la tuya va {e}: aquí la puedes comprar nueva") if tipo == "prenda" else tr(", pero el tuyo va {e}: aquí lo puedes comprar nuevo")).format(
+                e=ru.estado_txt(nombre, clase))
+        elif tuya and ru.estado_txt(nombre, clase):
+            estado += ", " + ru.estado_txt(nombre, clase)
+        if cesta.lleva(tipo, cosa):
+            estado += tr(". En la cesta")
         return tr('{nombre}: {get} euros').format(nombre=(nombre), get=(cosa.get('precio', 0))) + (f", {ESTILOS.get(cosa.get('estilo'), '')}" if cosa.get("estilo") in ESTILOS else "") + estado
 
     def ayuda(cosa, tipo):
@@ -221,14 +253,17 @@ def menu_tienda(p, l, Menu, Opcion, menu_lugar):
             partes.append(tr("Cambiarte de ropa despista a la policía si tienes uno o dos niveles de búsqueda y no hay agentes cerca."))
         if tipo == "complemento":
             partes.append(tr("Se lleva además de la ropa: uno de cada clase. Estrenarlo sube el ánimo."))
+        if cesta.modo() != "no":
+            partes.append(tr("Flecha derecha lo echa a la cesta, para pagar varias cosas de una vez; flecha izquierda lo quita."))
         return " ".join(x for x in partes if x)
 
     def lista(cosas, tipo):
         def abrir():
             def ops():
-                return [Opcion(lambda c=c, t=tipo or c["_tipo"]: texto(c, t), comprar(c, tipo or c["_tipo"], lambda: m.refrescar(False)), ayuda=ayuda(c, tipo or c["_tipo"]))
-                        for c in cosas] + [Opcion(lambda: p.aspecto_txt(), ayuda=tr("Cómo vas vestido ahora mismo."))]
-            m = menu_lugar(p, l, ops)
+                return [Opcion(lambda c=c, t=tipo or c["_tipo"]: texto(c, t), comprar(c, tipo or c["_tipo"], lambda: m.refrescar(False)), ayuda=ayuda(c, tipo or c["_tipo"]),
+                               ajuste=cesta.ajuste(tipo or c["_tipo"], c, lambda: m.refrescar(False)))
+                        for c in cosas] + cesta.opcion(lambda: m.refrescar(False), vacia=False) + [Opcion(lambda: p.aspecto_txt(), ayuda=tr("Cómo vas vestido ahora mismo."))]
+            m = menu_lugar(p, l, ops, clase=cesta.lista)
         return abrir
 
     # Lo que se vende aquí (el campo «tiendas» de los datos; sin él, en todas). La ropa del Atlético va en su apartado, con su opción.
@@ -266,11 +301,16 @@ def menu_vestirte(p, l=None):
     """En casa, o en una tienda de ropa: te vistes con lo que ya tienes, sin pagar."""
     from .menus import Menu, Opcion
     app, j = p.app, p.j
-    v = vestuario(p)
+    v, ru = vestuario(p), p.sis.ropa_usada
 
     def ponerte(tipo, cosa):
         def f():
-            txt = poner_prenda(p, cosa) if tipo == "prenda" else poner_calzado(p, cosa) if tipo == "calzado" else poner_complemento(p, cosa)
+            no = ru.no_se_pone(CLASE[tipo], cosa["nombre"])      # deshecha del todo, con la ropa en realista (ropa_usada.py)
+            if no:
+                app.son("error")
+                app.decir(no, True)
+                return
+            txt = PONER[tipo](p, cosa)
             p.son("menu_ok", cat="interfaz")
             app.decir(txt + " " + p.aspecto_txt(), True)
             m.refrescar(False)
@@ -288,11 +328,11 @@ def menu_vestirte(p, l=None):
                         ayuda=tr("Cómo vas vestido ahora. Si el calzado va con el estilo de la ropa, vas conjuntado, y eso se nota en las citas."))]
         for n in v["prendas"]:
             pr = prenda(p, n) or {"nombre": n}
-            lista.append(Opcion(tr('Ponerte {lower}').format(lower=(pr['nombre'].lower())) + (tr(", lo llevas puesto") if j.ropa == n else ""), ponerte("prenda", pr),
+            lista.append(Opcion(tr('Ponerte {lower}').format(lower=(pr['nombre'].lower())) + ru.coma_estado(n) + (tr(", lo llevas puesto") if j.ropa == n else ""), ponerte("prenda", pr),
                                 ayuda=tr("Es tuya: te la pones gratis. Cambiarte de ropa despista a la policía si tienes uno o dos niveles de búsqueda y no hay agentes cerca.")))
         for n in v["calzado"]:
             ca = calzado(p, n) or {"nombre": n}
-            lista.append(Opcion(tr('Calzarte {lower}').format(lower=(ca['nombre'].lower())) + (tr(", lo llevas puesto") if j.calzado == n else ""), ponerte("calzado", ca),
+            lista.append(Opcion(tr('Calzarte {lower}').format(lower=(ca['nombre'].lower())) + ru.coma_estado(n, "calzado") + (tr(", lo llevas puesto") if j.calzado == n else ""), ponerte("calzado", ca),
                                 ayuda=tr("Es tuyo: te lo pones gratis. Si va con el estilo de la ropa, vas conjuntado.")))
         for n in v["complementos"]:
             co = complemento(p, n) or {"nombre": n, "clase": "otros"}

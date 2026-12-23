@@ -291,6 +291,7 @@ class HistoriaMas(Subsistema):
         for k in p.PERSONAL:
             if hasattr(base, k):
                 setattr(j, k, getattr(base, k))
+        j.tiendas_casa.calzado, j.tiendas_casa.roto_dicho = {}, []
         voces = ("dani", "alex", "sam", "cris")
         voz = getattr(j, "voz", "dani")
         j.voz = voces[(voces.index(voz) + 1) % len(voces)] if voz in voces else "alex"

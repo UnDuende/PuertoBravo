@@ -5,7 +5,7 @@ import random
 
 import pygame
 
-from . import compra as C
+from . import cocina_pasos, compra as C
 from .compra import AJ, _cuantos, _junta
 from .menus import Menu, Opcion
 
@@ -273,7 +273,7 @@ def menu_recetas(p, casa):
                 app.decir(tr('Para {lower} te falta {_junta}.').format(lower=(r['nombre'].lower()), _junta=(_junta(faltan))), True)
                 return
             app.cerrar(m)
-            app.abrir(Cocinando(p, casa, r))
+            app.abrir((Cocinando if cocina_pasos.modo(p) == "no" else cocina_pasos.CocinaPasos)(p, casa, r))
         return f
 
     def ops():

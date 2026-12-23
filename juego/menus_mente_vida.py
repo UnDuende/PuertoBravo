@@ -44,6 +44,7 @@ def estado_txt(p):
                 partes.append(t)
     if VS.ropa_activa(p):
         partes.append(p.vs_ropa_txt() or tr("Tu ropa está limpia."))
+        partes.append(p.sis.ropa_usada.resumen_txt())
     if VS.envejecer_activo(p):
         partes.append(tr("Tienes {e} años.").format(e=p.vs_edad()))
     return " ".join(x for x in partes if x) or tr("Nada que contar.")
