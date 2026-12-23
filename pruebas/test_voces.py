@@ -3,6 +3,7 @@ import os
 
 import numpy as np
 import pygame
+import pytest
 
 from juego import voces
 from juego.menus import Dialogo
@@ -221,3 +222,32 @@ def test_las_voces_de_la_version_llegan_por_el_puente_y_sustituyen_a_las_anterio
     # el nombre del puente no choca con nada de lo que el actualizador antiguo dejaba sin tocar
     antiguas = ("partidas", "config", "mi_musica", "actualizacion", "logs", "ia_local", "voces")
     assert "voces_puente" not in antiguas and "datos" not in antiguas and "voces_puente" not in actualizador.INTOCABLES
+
+
+def test_cerrar_el_juego_a_medias_de_colocar_las_voces_no_pierde_ninguna(monkeypatch, tmp_path):
+    """Tras actualizar, si el juego se cierra mientras coloca las voces, la próxima vez termina y no borra las ya colocadas (1.8.9)."""
+    datos = str(tmp_path / "data")
+    monkeypatch.setattr(voces, "carpeta", lambda: os.path.join(datos, "voces"))
+    monkeypatch.setattr(voces, "carpeta_puente", lambda: os.path.join(datos, "datos", "voces_puente"))
+    puente, destino = os.path.join(voces.carpeta_puente(), "historia_principal_es"), os.path.join(datos, "voces", "historia_principal_es")
+    os.makedirs(puente)
+    os.makedirs(destino)
+    nombres = [f"m01_1_{k}.ogg" for k in range(1, 7)]
+    for n in nombres:
+        open(os.path.join(puente, n), "wb").write(b"nueva")
+    open(os.path.join(destino, "m99_1_1.ogg"), "wb").write(b"de una frase que ya no existe")
+    mover, movidas = os.replace, []
+
+    def se_corta(a, b):
+        if a.endswith(".ogg"):
+            if len(movidas) == 3:
+                raise KeyboardInterrupt
+            movidas.append(a)
+        mover(a, b)
+    monkeypatch.setattr(os, "replace", se_corta)
+    with pytest.raises(KeyboardInterrupt):
+        voces.recoger_puente()
+    monkeypatch.setattr(os, "replace", mover)
+    assert len(os.listdir(destino)) == 3 and os.path.isdir(puente)
+    assert voces.recoger_puente() == 3
+    assert sorted(os.listdir(destino)) == nombres and not os.path.isdir(voces.carpeta_puente())

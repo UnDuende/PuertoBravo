@@ -19,6 +19,7 @@ frases sin archivo las sigue diciendo el lector de pantalla. El editor de mods e
 de un mod, con el nombre de archivo de cada frase, para repartirlo entre quienes vayan a grabar.
 """
 from .i18n import tr
+import json
 import os
 import re
 
@@ -31,6 +32,7 @@ _indice = {"t": None, "archivos": {}}
 
 
 PROPIAS = "propias"
+LISTA_PUENTE = "_lista.json"      # las voces que traía el puente, por si el juego se cierra a medias (_lista_del_puente)
 
 
 def carpeta():
@@ -73,6 +75,27 @@ def carpeta_puente():
     return os.path.join(rutas.DATA, "datos", "voces_puente")
 
 
+def _lista_del_puente(puente):
+    """{carpeta: voces que trae esta versión}, apuntado en el propio puente antes de mover nada.
+
+    Si el juego se cierra a medias, en el puente ya solo queda una parte: sin la lista, al volver a abrirlo las voces ya
+    colocadas parecerían de una versión anterior y se borrarían. Lo que haya en el puente se suma siempre a lo apuntado."""
+    ruta = os.path.join(puente, LISTA_PUENTE)
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            lista = {str(k): {str(n) for n in v} for k, v in json.load(f).items()}
+    except (OSError, ValueError, AttributeError, TypeError):
+        lista = {}
+    for base, _, nombres in os.walk(puente):
+        voces = {n.lower() for n in nombres if os.path.splitext(n)[1].lower() in EXT}
+        if voces:
+            lista.setdefault(os.path.relpath(base, puente).lower(), set()).update(voces)
+    with open(ruta + ".tmp", "w", encoding="utf-8") as f:
+        json.dump({k: sorted(v) for k, v in lista.items()}, f, ensure_ascii=False)
+    os.replace(ruta + ".tmp", ruta)
+    return lista
+
+
 def recoger_puente():
     """Al arrancar: lleva a data/voces las voces que trae esta versión y borra el puente. Devuelve cuántas ha puesto.
 
@@ -87,12 +110,13 @@ def recoger_puente():
         return 0
     puestas = quitadas = 0
     try:
+        lista = _lista_del_puente(puente)
         for base, _, nombres in os.walk(puente):
             rel = os.path.relpath(base, puente)
             if rel.split(os.sep)[0].lower() == PROPIAS:
                 continue
             destino = os.path.join(carpeta(), rel) if rel != "." else carpeta()
-            nuevas = {n.lower() for n in nombres if os.path.splitext(n)[1].lower() in EXT}
+            nuevas = lista.get(rel.lower())
             if not nuevas:
                 continue
             os.makedirs(destino, exist_ok=True)
