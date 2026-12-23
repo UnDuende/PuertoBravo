@@ -8008,6 +8008,9 @@
 "Agua de riego de tu parcela: te quedan {m3} metros cúbicos esta estación; un riego gasta {r}": [
 "juego/agua_campo.py"
 ],
+"Agua del grifo y platos que se rozan en la pila: limpias la cocina.": [
+"juego/catalogo_sonidos.py"
+],
 "Agua mineral": [
 "data/datos/vida.json",
 "data/datos/vida.json"
@@ -16884,8 +16887,14 @@
 "juego/foro_183c.py",
 "data/datos/foro_183c.json"
 ],
+"Aviso que espera tu respuesta": [
+"juego/catalogo_sonidos.py"
+],
 "Aviso resuelto": [
 "juego/agente.py"
+],
+"Aviso urgente del móvil": [
+"juego/catalogo_sonidos.py"
 ],
 "Aviso {a} segundos antes del golpe": [
 "editor/esquema_accesibilidad.py"
@@ -18511,6 +18520,9 @@
 ],
 "Barrenos que hay que perforar": [
 "editor/esquema_trabajos_mundo.py"
+],
+"Barrer": [
+"juego/catalogo_sonidos.py"
 ],
 "Barrer el suelo": [
 "juego/casa_limpia.py",
@@ -26497,6 +26509,9 @@
 "Chapa, pintura y suspensiones rebajadas. Aquí se hacen los coches que pasean por las Palmeras.": [
 "data/mods/bahia_del_ocaso.json",
 "data/mods/bahia_del_ocaso.json"
+],
+"Chapoteos en la bañera y una risa pequeña: bañan a tu hijo.": [
+"juego/catalogo_sonidos.py"
 ],
 "Chapuza": [
 "juego/mecanico_mas.py"
@@ -46424,6 +46439,9 @@
 "Dentro de un sitio, con la policía detrás o volando tú.": [
 "editor/esquema_calle_cielo.py"
 ],
+"Dentro de un túnel": [
+"juego/catalogo_sonidos.py"
+],
 "Dentro de un vehículo no puedes cubrirte.": [
 "juego/partida.py"
 ],
@@ -50154,6 +50172,9 @@
 "Dos golpes secos de madera sobre el estrado: se abre la sesión o se lee la sentencia.": [
 "juego/catalogo_sonidos.py"
 ],
+"Dos golpes sordos y seguidos, uno por cada eje: las ruedas pasan por la junta de metal al entrar en un puente o al salir de él.": [
+"juego/catalogo_sonidos.py"
+],
 "Dos graznidos fuertes y metálicos que se oyen en todo el corral: una oca de tu granja. Suena al comprarla, cuando nacen las crías y al sacrificarla.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -50248,6 +50269,9 @@
 "juego/vuelo.py",
 "data/datos/vida.json"
 ],
+"Dos niños que se ríen por turnos y corretean: tus hijos juegan juntos.": [
+"juego/catalogo_sonidos.py"
+],
 "Dos notas a la vez, como los coches europeos de antes.": [
 "data/datos/vida.json",
 "data/datos/vida.json"
@@ -50274,6 +50298,9 @@
 "juego/catalogo_sonidos.py"
 ],
 "Dos notas que suben: has acertado. También es un punto en los juegos de la consola.": [
+"juego/catalogo_sonidos.py"
+],
+"Dos notas suaves que suben, como una pregunta: alguien espera que contestes. Se elige en Opciones.": [
 "juego/catalogo_sonidos.py"
 ],
 "Dos notas suaves y claras, la segunda más aguda: con ese número tienes línea o bingo. Cántalo.": [
@@ -50404,6 +50431,9 @@
 ],
 "Dos viajeros se pelean en el vagón {vagon}.": [
 "juego/ferrocarril_sucesos.py"
+],
+"Dos voces de niño que se pisan y se quejan: tus hijos discuten.": [
+"juego/catalogo_sonidos.py"
 ],
 "Dos zumbidos cortos, como un móvil que vibra sobre la mesa o en el bolsillo: te llega una llamada o un mensaje con el móvil en vibración.": [
 "juego/catalogo_sonidos.py"
@@ -53924,6 +53954,7 @@
 "data/datos/mundo_cuenta.json"
 ],
 "El agua bajo un puente": [
+"juego/catalogo_sonidos.py",
 "editor/esquema_carretera.py"
 ],
 "El agua cae sobre la cabeza de {n}, que llora con todas sus fuerzas. Junto a la pila, con la vela encendida: {padrinos}.": [
@@ -54166,6 +54197,9 @@
 ],
 "El alquiler y los arreglos": [
 "editor/esquema_inquilinos.py"
+],
+"El altavoz de la ventanilla": [
+"juego/catalogo_sonidos.py"
 ],
 "El alternador no carga": [
 "data/datos/talleres.json",
@@ -54883,6 +54917,9 @@
 "editor/esquema.py",
 "data/datos/vida_comun.json",
 "data/datos/vida_comun.json"
+],
+"El baño de tu hijo": [
+"juego/catalogo_sonidos.py"
 ],
 "El baño: la ducha y el espejo": [
 "editor/esquema_constructor.py"
@@ -59306,6 +59343,9 @@
 "El mismo juego, con todo lo que haces por tu cuenta, misiones, trabajos, casas y negocios, y además jugadores de verdad: se les oye, se habla con ellos, se les da o se les quita dinero, armas y vehículos, se forman bandas, se pelea por los barrios y se hacen misiones en grupo. Tu personaje en línea es distinto de tus partidas de un jugador y se guarda en el servidor. La hora es la del servidor y no se para.": [
 "juego/menus_enlinea.py"
 ],
+"El mismo motor, ahora hacia arriba, y un tope: el tren ya ha pasado y puedes seguir.": [
+"juego/catalogo_sonidos.py"
+],
 "El mismo que la localidad.": [
 "editor/esquema_clasificaciones.py"
 ],
@@ -60601,6 +60641,9 @@
 "El piloto y el freno motor": [
 "editor/esquema_carretera.py"
 ],
+"El pincel que limpia una pieza antigua: suena más agudo cuanto más limpia está. Para a tiempo.": [
+"juego/catalogo_sonidos.py"
+],
 "El pirata del Mar de Poniente, entre lo que se cuenta y lo que se sabe. Gusta a los turistas.": [
 "data/datos/museos.json",
 "data/datos/museos.json"
@@ -61487,6 +61530,9 @@
 "data/mods/bahia_del_ocaso.json",
 "data/mods/bahia_del_ocaso.json"
 ],
+"El río que corre muy abajo, ancho y sin prisa: vas por encima de un puente. Con las ventanillas bajadas se oye más.": [
+"juego/catalogo_sonidos.py"
+],
 "El sacerdote": [
 "editor/esquema_iglesias.py"
 ],
@@ -62237,6 +62283,9 @@
 "El tanto por ciento más bajo que puede poner quien gobierna. Es lo que el ayuntamiento retiene de las nóminas que paga el servidor; al empezar, el impuesto está aquí.": [
 "servidor/opciones.py"
 ],
+"El tapón de un frasco, el roce de la manga y un pinchazo corto: te ponen una vacuna en el hospital.": [
+"juego/catalogo_sonidos.py"
+],
 "El tarro de cristal en la mesa, la miel espesa que cae despacio y lo llena, y la tapa que se enrosca: envasas la miel en el obrador.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -62419,6 +62468,9 @@
 ],
 "El texto, por partes": [
 "editor/esquema_estadio_universidad.py"
+],
+"El tic-tac de siempre, pero con prisa: en ese lado hay una bombilla fundida.": [
+"juego/catalogo_sonidos.py"
 ],
 "El tiempo": [
 "juego/periodico.py",
@@ -62655,6 +62707,9 @@
 "El traqueteo de las vías, en bucle.": [
 "editor/esquema_tren.py"
 ],
+"El traqueteo pesado de las ruedas en las juntas de la vía: el tren cruza la carretera delante de ti, de un lado a otro.": [
+"juego/catalogo_sonidos.py"
+],
 "El tratamiento de fertilidad": [
 "juego/menus_familia.py"
 ],
@@ -62700,6 +62755,7 @@
 "data/datos/misiones_extra3.json"
 ],
 "El tren que cruza": [
+"juego/catalogo_sonidos.py",
 "editor/esquema_carretera.py"
 ],
 "El tren que no frena": [
@@ -72768,6 +72824,9 @@
 "Escobas de {q}: {n}.": [
 "juego/mesa_escoba.py"
 ],
+"Escobazos largos y secos sobre el suelo: barres tu casa.": [
+"juego/catalogo_sonidos.py"
+],
 "Escolta": [
 "data/datos/gente.json",
 "data/datos/gente.json"
@@ -80364,8 +80423,12 @@
 ],
 "Fregar el suelo": [
 "juego/casa_limpia.py",
+"juego/catalogo_sonidos.py",
 "data/datos/tiendas_casa.json",
 "data/datos/tiendas_casa.json"
+],
+"Fregar los platos": [
+"juego/catalogo_sonidos.py"
 ],
 "Fregáis el suelo, las neveras y los baños. {local} reluce.": [
 "juego/negocios_vivos.py"
@@ -80574,6 +80637,9 @@
 ],
 "Frotar revienta las células que pican. El dolor se multiplica.": [
 "data/datos/evolucion.json"
+],
+"Frotar una pieza": [
+"juego/catalogo_sonidos.py"
 ],
 "Frutal, olivo o viña de la granja": [
 "editor/esquema_cultivos.py"
@@ -87277,6 +87343,12 @@
 "data/mods/penas_altas.json",
 "data/mods/penas_altas.json",
 "data/mods/penas_altas.json"
+],
+"Hermanos que juegan": [
+"juego/catalogo_sonidos.py"
+],
+"Hermanos que se pelean": [
+"juego/catalogo_sonidos.py"
 ],
 "Herminia": [
 "data/datos/golpes_oficios.json",
@@ -95995,6 +96067,9 @@
 "La bisagra que roza al levantar la tapa y un clic suave: abres el ordenador portátil con Mayúsculas M.": [
 "juego/catalogo_sonidos.py"
 ],
+"La boca de un túnel": [
+"juego/catalogo_sonidos.py"
+],
 "La boca del río Cárcavo, al oeste de Puerto Bravo. Río arriba, tras las esclusas, está el puerto fluvial de Rocaviva.": [
 "data/mods/rocaviva.json",
 "data/mods/rocaviva.json"
@@ -96635,6 +96710,9 @@
 "La carretera que sube hacia la sierra y el pueblo de Villaseca.": [
 "data/datos/ciudad.json",
 "data/datos/ciudad.json"
+],
+"La carretera, con sus puentes, túneles y pasos a nivel": [
+"juego/catalogo_sonidos.py"
 ],
 "La carretilla mete los palés en la caja y te firman el albarán: {carga}, {ton} toneladas, para {destino}.": [
 "juego/carretera.py",
@@ -98399,6 +98477,9 @@
 "La frase que ha escrito sobre su personaje.": [
 "juego/menus_enlinea.py"
 ],
+"La fregona que se escurre en el cubo y pasa mojada por las baldosas: friegas el suelo de tu casa.": [
+"juego/catalogo_sonidos.py"
+],
 "La frente de {n} encuentra el hueco de tu hombro. Notas que suelta el aire. Tenías los hombros tensos y también tú los aflojas.": [
 "data/datos/escenas_privadas.json"
 ],
@@ -98639,6 +98720,9 @@
 ],
 "La goleta Gaviota Negra, de unos pescadores de Puerto Bravo, trae ron escondido en latas de sardinas a la Cala del Contrabando.": [
 "data/mods/new_calder.json"
+],
+"La goma que va y vuelve por el cristal mojado, con un golpecito en cada tope: llueve y vas en un vehículo con parabrisas.": [
+"juego/catalogo_sonidos.py"
 ],
 "La gota fría inunda las calles.": [
 "juego/cronica.py",
@@ -99099,6 +99183,9 @@
 "La jueza toma nota y asiente: eso ha contado a tu favor.": [
 "juego/contrato_boda.py",
 "data/datos/mejoras_foro.json"
+],
+"La junta de un puente": [
+"juego/catalogo_sonidos.py"
 ],
 "La jura del cargo": [
 "editor/esquema_policia_equipo.py"
@@ -102489,6 +102576,9 @@
 "La vaca más vieja del rebaño se te acerca a olerte la mano. Su cencerro suena a cada paso.": [
 "data/datos/naturaleza.json"
 ],
+"La vacuna": [
+"juego/catalogo_sonidos.py"
+],
 "La vara silba entre las ramas y caen las aceitunas.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -103448,8 +103538,14 @@
 "Las bandas vencidas intentan recuperar tus barrios. La lealtad baja si pasan días sin que pises el barrio; la defensa sube con guardias, refuerzos, lealtad y tu banda; y la amenaza dice si se prepara algo contra él. Todo se maneja más abajo, en Defensa de tus barrios.": [
 "juego/menus_extra.py"
 ],
+"Las barreras bajan": [
+"juego/catalogo_sonidos.py"
+],
 "Las barreras están bajadas.": [
 "juego/carretera_entorno.py"
+],
+"Las barreras suben": [
+"juego/catalogo_sonidos.py"
 ],
 "Las bisagras que chirrían y el golpe de hierro: la rampa del ferry baja o sube.": [
 "juego/catalogo_sonidos.py"
@@ -108488,6 +108584,9 @@
 ],
 "Limpiando: quedan {n} montones de escombros.": [
 "juego/sitios_abandonados.py"
+],
+"Limpiaparabrisas": [
+"juego/catalogo_sonidos.py"
 ],
 "Limpiar": [
 "editor/esquema_crimen_memoria.py"
@@ -117371,6 +117470,9 @@
 "Lo que te encargaron. Ganas fama entre los locales.": [
 "data/mods/noches_de_neon.json"
 ],
+"Lo que te encuentras al conducir de una localidad a otra. El agua bajo el puente, el túnel por dentro, el tren que cruza y el limpiaparabrisas se repiten sin corte: el final debe empalmar con el principio.": [
+"juego/catalogo_sonidos.py"
+],
 "Lo que te encuentras por el camino al conducir una carretera, y se oye: puentes con el agua debajo, túneles que retumban y callan la lluvia, pasos a nivel con su campana, sus barreras y su tren, y cruces con otra carretera. Con los de cada carretera, que es lo de serie, cada una tiene los suyos, siempre en el mismo sitio. Cámbialo con las flechas izquierda y derecha.": [
 "juego/carretera_entorno.py"
 ],
@@ -121990,6 +122092,9 @@
 "Madera del taller": [
 "editor/esquema_funeraria.py"
 ],
+"Madera que se parte y trozos que caen al suelo: te has llevado por delante la barrera de un paso a nivel.": [
+"juego/catalogo_sonidos.py"
+],
 "Madera que se pierde al aserrar, por ciento": [
 "editor/esquema_bosque.py"
 ],
@@ -122770,6 +122875,7 @@
 "data/mods/bahia_del_ocaso.json"
 ],
 "Marea roja": [
+"juego/catalogo_sonidos.py",
 "data/datos/reglas_mundo.json",
 "data/datos/reglas_mundo.json"
 ],
@@ -138908,6 +139014,9 @@
 "Olas de una salida": [
 "editor/esquema_evolucion.py"
 ],
+"Olas espesas que llegan despacio y burbujean en la orilla, con moscas: hay marea roja, o ayudas a limpiarla.": [
+"juego/catalogo_sonidos.py"
+],
 "Olas por la mañana, chiringuito por la tarde. ¿Te vienes?": [
 "data/datos/vida_protagonista.json"
 ],
@@ -143630,6 +143739,9 @@
 "Pasada una semana, todo está tranquilo. ¿Qué haces con el dinero?": [
 "data/datos/evolucion.json"
 ],
+"Pasadas cortas de un trapo: quitas el polvo de los muebles.": [
+"juego/catalogo_sonidos.py"
+],
 "Pasadas de lima, de ida y vuelta, y el clic del bote de esmalte: te arreglas las uñas.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -146511,6 +146623,9 @@
 ],
 "Piedra preciosa, por quilates": [
 "editor/esquema_joyeria.py"
+],
+"Piedra que se parte y cae al fondo: has pisado una losa suelta en una cripta.": [
+"juego/catalogo_sonidos.py"
 ],
 "Piedras caídas en el camino a {metros}. Pasa por debajo de {vel}.": [
 "data/datos/carreteras.json"
@@ -157739,6 +157854,7 @@
 ],
 "Quitar el polvo": [
 "juego/casa_limpia.py",
+"juego/catalogo_sonidos.py",
 "data/datos/tiendas_casa.json",
 "data/datos/tiendas_casa.json"
 ],
@@ -171974,6 +172090,7 @@
 "data/mods/oficios_y_recados.json"
 ],
 "Sequía": [
+"juego/catalogo_sonidos.py",
 "data/datos/reglas_mundo.json",
 "data/datos/reglas_mundo.json"
 ],
@@ -190136,6 +190253,9 @@
 "Tres golpes en una puerta y un silbido corto: lo tienes en Tu banda, en los que piden entrar.": [
 "juego/catalogo_sonidos.py"
 ],
+"Tres golpes graves, iguales y rápidos: algo que no puede esperar. Lo que es se dice a continuación. Se elige en Opciones.": [
+"juego/catalogo_sonidos.py"
+],
 "Tres golpes secos y brillantes: suenan por la izquierda, la derecha, delante o detrás en la prueba de auriculares del asistente de configuración.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -194122,6 +194242,9 @@
 "juego/cielo_ambiente.py",
 "data/datos/calle_cielo.json"
 ],
+"Un avión que cruza el cielo": [
+"juego/catalogo_sonidos.py"
+],
 "Un año por línea, como 1929; la palabra presente es la época de hoy. La época es la de la localidad donde estás. Vacío: en todas.": [
 "editor/esquema_ficha_mod.py"
 ],
@@ -194624,6 +194747,9 @@
 "Un chasquido seco y un crepitar eléctrico: un agente te dispara el táser desde donde está. Si te da, caes y no puedes moverte unos segundos.": [
 "juego/catalogo_sonidos.py"
 ],
+"Un chasquido y un zumbido corto: se enciende el altavoz de una ventanilla de comida y te preguntan qué quieres.": [
+"juego/catalogo_sonidos.py"
+],
 "Un chasquido, estática y una alarma de dos tonos por el altavoz de la radio del barco: en el mar, alguien pide auxilio. Escucha dónde y ve.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -194912,6 +195038,9 @@
 "Un coche que aparca, una puerta y un silbido grave: alguien de tu banda vigila tu casa.": [
 "juego/catalogo_sonidos.py"
 ],
+"Un coche que cruza": [
+"juego/catalogo_sonidos.py"
+],
 "Un coche que da tirones": [
 "data/datos/talleres.json"
 ],
@@ -195183,6 +195312,9 @@
 ],
 "Un cruce y va el piloto": [
 "editor/esquema_carretera.py"
+],
+"Un crujido y trocitos que saltan: has frotado de más al restaurar una pieza.": [
+"juego/catalogo_sonidos.py"
 ],
 "Un crujido, polvo, y la salida se cierra a vuestra espalda. La cuadrilla cava sin parar, turnándose el pico, mientras Asun canta para que nadie se desanime. Con cada palada aparece algo que brilla.": [
 "data/datos/evolucion.json"
@@ -195801,6 +195933,12 @@
 "Un golpe de aire sacude el aparato.": [
 "juego/vuelo_pantalla.py"
 ],
+"Un golpe de aire sordo: entras en un túnel o sales de él.": [
+"juego/catalogo_sonidos.py"
+],
+"Un golpe de bastón en la piedra: agudo y seco, la losa está firme; grave y con hueco, debajo no hay nada.": [
+"juego/catalogo_sonidos.py"
+],
 "Un golpe de ficha contra ficha y otra que se aleja rodando: alguien se come una ficha y la manda a casa.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -196203,6 +196341,7 @@
 "juego/menus_familia.py"
 ],
 "Un intermitente que va el doble de rápido": [
+"juego/catalogo_sonidos.py",
 "data/datos/talleres.json",
 "data/datos/talleres.json"
 ],
@@ -196680,6 +196819,9 @@
 "Un motor que se acerca y un fajo de billetes: vuelve el viaje con la mercancía y te trae lo ganado.": [
 "juego/catalogo_sonidos.py"
 ],
+"Un motor que zumba y un brazo que se posa con un golpe: bajan las barreras de un paso a nivel. Para antes de llegar.": [
+"juego/catalogo_sonidos.py"
+],
 "Un motor que zumba, la cinta que silba y el tronco que entra escupiendo serrín: la serrería de la cooperativa convierte tus troncos en tablones.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -197057,6 +197199,9 @@
 "editor/esquema_vehiculos_calle.py"
 ],
 "Un peatón murmura al hablarte, o dos que pasan van hablando entre ellos.": [
+"juego/catalogo_sonidos.py"
+],
+"Un pellizco de sal": [
 "juego/catalogo_sonidos.py"
 ],
 "Un pensamiento madura": [
@@ -197642,6 +197787,9 @@
 "Un reto de la escuela de vuelo o de la de navegación. Se hacen en los aeropuertos y helipuertos, y en los embarcaderos.": [
 "juego/menus_lugar.py"
 ],
+"Un retumbo hueco y grave que te envuelve: el motor y las ruedas rebotan en las paredes de un túnel. Dura hasta que sales.": [
+"juego/catalogo_sonidos.py"
+],
 "Un retén grande, con varias patrullas y una cámara. Aquí nadie va a coger dinero delante de los demás.": [
 "data/datos/carreteras.json"
 ],
@@ -197693,6 +197841,9 @@
 ],
 "Un rumor en una taberna": [
 "editor/esquema_marli.py"
+],
+"Un rumor grave y ancho que llega de muy arriba, pasa y se aleja: un avión de pasajeros o de carga cruza el cielo. Es ambiente.": [
+"juego/catalogo_sonidos.py"
 ],
 "Un rumor grave y muchas piedrecillas que saltan: conduces por un camino de terracería. Suena más fuerte cuanto más corres.": [
 "juego/catalogo_sonidos.py"
@@ -198014,6 +198165,9 @@
 "juego/catalogo_sonidos.py"
 ],
 "Un soplido que sube y un toque: has publicado algo en El Muelle.": [
+"juego/catalogo_sonidos.py"
+],
+"Un soplo de aire y ruedas que llega y se va: un coche pasa por la otra carretera del cruce. Sal cuando dejes de oírlos.": [
 "juego/catalogo_sonidos.py"
 ],
 "Un soplo grave y una nota de bajo que resbala: habla por dentro la voz de la calle, la de tu fama. Lo que dice va justo después.": [
@@ -198637,6 +198791,9 @@
 "Un viento que silba y unas gotas sobre el cartón, y un tiritón: la lluvia o el frío no te dejan dormir bien en la calle.": [
 "juego/catalogo_sonidos.py"
 ],
+"Un viento seco que arrastra polvo y tierra que cruje: la comarca lleva días sin lluvia, o declaran la sequía.": [
+"juego/catalogo_sonidos.py"
+],
 "Un vigilante del museo te pregunta por qué vienes todos los días a mirar el mismo cuadro. ¿Qué haces?": [
 "data/datos/evolucion.json"
 ],
@@ -199027,6 +199184,9 @@
 "Una barra larga, la cafetera y los grifos de cerveza.": [
 "data/datos/constructor.json",
 "data/datos/constructor.json"
+],
+"Una barrera rota": [
+"juego/catalogo_sonidos.py"
 ],
 "Una bata blanca, una camisa de oficina, una chaqueta de camarero y algún sombrero. No se gasta. Abre los juegos de rol que lo piden.": [
 "data/datos/noches.json",
@@ -200712,9 +200872,15 @@
 "data/mods/tierra_mansa.json",
 "data/mods/tierra_mansa.json"
 ],
+"Una losa bajo el bastón": [
+"juego/catalogo_sonidos.py"
+],
 "Una losa de hormigón con una H pintada.": [
 "data/mods/penas_altas.json",
 "data/mods/penas_altas.json"
+],
+"Una losa que cede": [
+"juego/catalogo_sonidos.py"
 ],
 "Una lucecita roja parpadea en el salpicadero: tiene alarma.": [
 "juego/tactica.py"
@@ -201740,6 +201906,9 @@
 ],
 "Una pieza más del encargo": [
 "editor/esquema_caza.py"
+],
+"Una pieza que se estropea": [
+"juego/catalogo_sonidos.py"
 ],
 "Una pieza recogida": [
 "editor/esquema_limpieza.py"
@@ -204959,6 +205128,9 @@
 "Unos golpecitos con la porra: «Aquí no se puede dormir. Venga, circule.» Te levantas a las {hora}, sin haber descansado del todo.": [
 "juego/dormir_calle.py",
 "data/datos/social_foro.json"
+],
+"Unos granitos que caen: cada vez que echas sal al cocinar paso a paso. Cuéntalos, que se puede pasar.": [
+"juego/catalogo_sonidos.py"
 ],
 "Unos guantes finos de nitrilo, de los de obra. Con ellos puestos no dejas huellas en lo que tocas: se llevan solos mientras los tengas. A veces se rompen en un golpe y hay que comprar otros. Se venden en la ferretería.": [
 "data/datos/armas.json",
