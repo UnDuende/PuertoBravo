@@ -581,7 +581,19 @@ def leer_archivo(ruta):
     if not isinstance(d, dict):
         return None
     ops = d.get("opciones") if "puerto_bravo_opciones" in d else d
-    return ops if isinstance(ops, dict) else None
+    if not isinstance(ops, dict):
+        return None
+    if ops.get("act_fuente") == "servidor" and _de_antes_de_la_189(d.get("version")):
+        ops = {k: v for k, v in ops.items() if k != "act_fuente"}      # era lo de serie: no quita GitHub (config._revisar_fuente)
+    return ops
+
+
+def _de_antes_de_la_189(version):
+    from . import actualizador
+    try:
+        return actualizador.clave_version(str(version or "0")) < actualizador.clave_version("1.8.9")
+    except ValueError:
+        return True
 
 
 def importar(cfg, opciones):

@@ -519,7 +519,7 @@ def opciones(app):
                      "Vale a partir de la próxima actualización.")), "act_musica_radio"),
         serie.marcar(app, Opcion(lambda: tr('Actualizar desde: {v}').format(v=(TEXTO_FUENTE[cfg['act_fuente']])), ajuste=fuente,
                ayuda=tr("Con las flechas izquierda y derecha eliges de dónde se buscan y se descargan las versiones: el servidor del juego, GitHub, las dos o una dirección que escribas tú. "
-                     "Con las dos, se usa la versión más nueva y, si una falla, la otra. Venga de donde venga, solo se instala una versión firmada por quien publica el juego.")), "act_fuente"),
+                     "Con las dos, que es como viene, se usa la versión más nueva y, si una falla o no contesta, la otra. Venga de donde venga, solo se instala una versión firmada por quien publica el juego.")), "act_fuente"),
         Opcion(lambda: tr("Dirección personalizada: ") + (cfg["act_url"] or "ninguna"), direccion, ayuda=tr("Solo se usa si eliges actualizar desde una dirección personalizada. Intro para escribirla.")),
         Opcion(tr("Componentes: idiomas, voces, documentación, sonidos y mods"), lambda: __import__("juego.menus_componentes", fromlist=["x"]).buscar(app),
                ayuda=tr("Lo que se publica aparte del juego, sin esperar a una versión nueva: un idioma, sus voces, la documentación corregida, un pack de sonidos o un mod. "
