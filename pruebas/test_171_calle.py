@@ -968,6 +968,7 @@ def test_las_opciones_estan_en_el_menu_con_su_ayuda(robot):
              "infiltrado_comisaria": "normal", "abogado_banda": "normal", "tratos_casino": "normal", "golpes_policia": True,      # y los tratos sucios (foro 1202)
              "sucesos_entorno": True, "sucesos_campo": "normales", "sucesos_mar": "normales",      # y cada suceso en su sitio, el campo y el mar (foro 1293)
              "atropello_escena": True, "policia_dureza": "normal",      # y la escena del atropello (PR 226) y lo dura que es la policía (foro 1300)
+             "criptas_salas": "todas", "criptas_trampas": "oido", "criptas_restaurar": "oido", "criptas_permiso": True, "criptas_compania": True,
              "criptas": "normal", "ring_calle": "normal"}               # y las criptas del cementerio y las peleas clandestinas (1.8.9, PR 236 y 237)
     for k, v in serie.items():
         assert config.POR_DEFECTO[k] == v, k

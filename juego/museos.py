@@ -374,7 +374,7 @@ class Museos:
                 modo = tr("Donación de {quien}.") if donadas[h["objeto"]].get("modo") == "donado" else tr("Comprado a {quien}.")
                 out.append({"id": "h:" + h["id"], "sala": sid, "nombre": o["nombre"][:1].upper() + o["nombre"][1:], "texto": (h["cartela"] + " " + modo.format(quien=quien)).strip(),
                             "pregunta": "", "respuesta": "", "pista": "", "sonido": "", "decision": "", "delicada": False})
-        return out
+        return out + self.sis.criptas.vitrinas(sid)               # las colecciones de las criptas que has completado (criptas_museo.py)
 
     def mus_oir(self, x):
         """Escuchas una pieza: queda oída y, si guarda una pista del Tuerto, apuntada. Devuelve lo que hay que añadir al texto."""

@@ -357,6 +357,11 @@ POR_DEFECTO = {
     "silvicultura": "normal",      # lo que dan los árboles sin talarlos y lo que se elabora: normal (con plagas) | sin_plagas | no (silvicultura.py)
     "maquinaria_campo": "normal",  # la maquinaria agrícola de la granja: normal | tranquila | no (maquinaria_campo.py)
     "criptas": "normal",           # bajar a las criptas del cementerio: normal | suave (la mitad de derrumbes y de que te pillen) | no (criptas.py)
+    "criptas_salas": "todas",      # las criptas, con todas sus salas y atajos: todas | corta (un solo nicho) (criptas.py)
+    "criptas_trampas": "oido",     # las trampas de las criptas: oido | dicho (se dice por dónde se pasa) | no (criptas_escena.py)
+    "criptas_restaurar": "oido",   # restaurar las piezas de las criptas: oido | dicho (se dice si está limpia) | encargo | no (criptas_museo.py)
+    "criptas_permiso": True,       # pedir en un museo un permiso para bajar legalmente (criptas_museo.py)
+    "criptas_compania": True,      # bajar a las criptas con tu perro o con uno de tu banda (criptas.py)
     "ring_calle": "normal",        # el ring clandestino de noche y denunciarlo: normal | suave (la mitad de redadas y represalias) | no (ring_calle.py)
     "negocios_vivos": True,        # reseñas, limpieza, inspecciones, críticos, plantilla, rivales, traspaso y premios (negocios_vivos.py, issue 144)
     "cambio_manual": False,        # conducir con marchas: Mayúsculas flechas (vehiculos_mas.py, issue 143)
@@ -1033,6 +1038,9 @@ OPCIONES = {
     "criptas": ["normal", "suave", "no"],
     "sucesos_fases": ["normales", "pocos", "muchos", "no"],
     "sucesos_fases_efecto": ["normal", "suave", "nada"],
+    "criptas_salas": ["todas", "corta"],
+    "criptas_trampas": ["oido", "dicho", "no"],
+    "criptas_restaurar": ["oido", "dicho", "encargo", "no"],
     "ring_calle": ["normal", "suave", "no"],
     "proteccion_consecuencias": ["normales", "suaves", "duras", "ninguna"],
     "encargos_riesgo": ["normal", "bajo", "alto"],
