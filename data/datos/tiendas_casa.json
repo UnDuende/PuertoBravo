@@ -1,0 +1,229 @@
+{
+  "nota": "Las tiendas y la casa (1.8.9): la cesta de las tiendas de ropa (juego/cesta_ropa.py), el calzado que se gasta y lo que queda inservible (ropa_usada.py), cocinar por pasos (cocina_pasos.py), limpiar la casa con sus tareas (casa_limpia.py), los sitios que no te dejan entrar con mala pinta (puerta_sucio.py) y la comida por la ventanilla del coche (ventanilla_comida.py; los sitios que la tienen llevan el campo ventanilla en su lugar). Todo se cambia con el editor.",
+  "cesta_ropa": [
+    {
+      "id": "general",
+      "frases_echar": [
+        "{cosa}, a la cesta."
+      ],
+      "frases_quitar": [
+        "Dejas en su sitio {cosa}."
+      ],
+      "frases_pagar": [
+        "Pagas {euros}. Todo en una bolsa: queda en tu vestuario."
+      ],
+      "frases_dejar": [
+        "Dejas la cesta en la entrada y sales con las manos vacías."
+      ]
+    }
+  ],
+  "calzado_gasto": [
+    {
+      "id": "general",
+      "por_km": 2,
+      "por_dia": 1,
+      "lluvia": 1.5,
+      "inservible": 100,
+      "roto_andar": 0.9,
+      "frases_gastado": [
+        "Las suelas de tu calzado ya están muy gastadas. Que les pongan suelas nuevas donde hacen arreglos de costura, o compra otro par en una tienda de ropa."
+      ],
+      "frases_roto_prendas": [
+        "{prenda}: ya no aguanta más, está inservible. Hasta que te cambies la llevas puesta, pero luego no te la volverás a poner. Cómprala nueva en una tienda de ropa."
+      ],
+      "frases_roto_calzado": [
+        "{prenda}: suela abierta, inservible. Andas algo más despacio hasta que te cambies de calzado. Compra otro par en una tienda de ropa."
+      ],
+      "frases_suelas": [
+        "Suelas nuevas y un buen cepillado: {prenda}, casi como el primer día."
+      ]
+    }
+  ],
+  "cocina_pasos": [
+    {
+      "id": "general",
+      "cortes": 5,
+      "segundos_cortar": 4,
+      "pizcas_max": 3,
+      "fuego_freir": 3,
+      "fuego_hervir": 2,
+      "segundos_fuego": 8,
+      "segundos_sazonar": 8,
+      "punto_minimo": 3,
+      "punto_maximo": 7,
+      "margen_punto": 2,
+      "se_quema": 5,
+      "pasos_no": [
+        "cortar",
+        "sazonar"
+      ],
+      "pasos_freir": [
+        "cortar",
+        "fuego",
+        "sazonar",
+        "punto"
+      ],
+      "pasos_hervir": [
+        "cortar",
+        "fuego",
+        "sazonar",
+        "punto"
+      ],
+      "sonidos_sal": [
+        "paso_arena0"
+      ],
+      "sonidos_punto": [
+        "campanilla"
+      ],
+      "frases_bien": [
+        "Bien.",
+        "Eso es.",
+        "Perfecto."
+      ],
+      "frases_mal": [
+        "No ha quedado muy fino.",
+        "Regular.",
+        "Se podía hacer mejor."
+      ],
+      "frases_dejar": [
+        "Lo dejas para otro momento. No has gastado nada."
+      ]
+    }
+  ],
+  "casa_limpia": [
+    {
+      "id": "general",
+      "suave": 0.5,
+      "realista": 1.0,
+      "se_nota": 25,
+      "sucia": 60,
+      "limpio_hasta": 10,
+      "animo_sucia": 1,
+      "animo_limpia": 2,
+      "pareja_sucia": 1,
+      "pareja_limpia": 1,
+      "servicio_minimo": 25,
+      "servicio_por_punto": 0.15,
+      "servicio_horas": 2,
+      "frases_sucia": [
+        "La casa está hecha un desastre. Da pereza hasta entrar.",
+        "Huele a cerrado y hay cosas por el suelo: la casa pide una limpieza."
+      ],
+      "frases_ordenada": [
+        "La casa reluce. Da gusto estar aquí."
+      ],
+      "frases_servicio": [
+        "Vienen dos personas con sus cubos y sus trapos, y en un rato la casa parece otra. Pagas {euros}."
+      ],
+      "frases_pareja": [
+        "{n} se queja de cómo está la casa: «Esto no puede seguir así»."
+      ],
+      "frases_pareja_limpia": [
+        "{n} se da cuenta de que has limpiado y te lo agradece."
+      ]
+    }
+  ],
+  "tareas_casa": [
+    {
+      "id": "barrer",
+      "nombre": "Barrer el suelo",
+      "por_dia": 14,
+      "minutos": 20,
+      "sonido": "pie_arrastra",
+      "frase": "Barres de una punta a otra, también debajo del sofá."
+    },
+    {
+      "id": "fregar",
+      "nombre": "Fregar el suelo",
+      "por_dia": 9,
+      "minutos": 25,
+      "sonido": "salpicadura",
+      "frase": "Friegas el suelo y abres las ventanas para que seque."
+    },
+    {
+      "id": "polvo",
+      "nombre": "Quitar el polvo",
+      "por_dia": 7,
+      "minutos": 15,
+      "sonido": "peine_pelo",
+      "cerrada": true,
+      "frase": "Pasas el trapo por los muebles y las estanterías."
+    },
+    {
+      "id": "cocina",
+      "nombre": "Limpiar la cocina y los platos",
+      "por_dia": 18,
+      "minutos": 20,
+      "sonido": "plato_servido",
+      "frase": "Friegas los platos y dejas la encimera sin una miga."
+    },
+    {
+      "id": "bano",
+      "nombre": "Limpiar el baño",
+      "por_dia": 11,
+      "minutos": 20,
+      "sonido": "cisterna",
+      "frase": "Dejas el baño como para una visita."
+    },
+    {
+      "id": "basura",
+      "nombre": "Sacar la basura",
+      "por_dia": 25,
+      "minutos": 5,
+      "sonido": "basura_bolsa",
+      "frase": "Cierras la bolsa y la bajas al contenedor."
+    }
+  ],
+  "puerta_sucio": [
+    {
+      "id": "general",
+      "tipos_suave": [
+        "joyeria",
+        "casino",
+        "club"
+      ],
+      "tipos_realista": [
+        "concesionario",
+        "cine"
+      ],
+      "lugares_siempre": [
+        "ninguno"
+      ],
+      "lugares_nunca": [
+        "ninguno"
+      ],
+      "frases_olor": [
+        "En la puerta arrugan la nariz: «Así no puedes pasar». Dúchate en casa, en un hotel o en el gimnasio."
+      ],
+      "frases_mancha": [
+        "Te miran la ropa, manchada de {mancha}, y no te dejan pasar. Lávala en casa o en la lavandería, o ponte otra."
+      ],
+      "frases_gastada": [
+        "Miran cómo vas, con esa ropa tan gastada, y te cierran el paso. Ponte otra cosa, arréglala o cómprala nueva."
+      ]
+    }
+  ],
+  "ventanilla_comida": [
+    {
+      "id": "general",
+      "aguanta_dias": 1,
+      "recargo_pct": 0,
+      "frases_saludo": [
+        "«Buenas, dime qué te pongo», dice una voz por el altavoz.",
+        "Se abre la ventanilla: «¿Qué va a ser?»."
+      ],
+      "frases_servir": [
+        "Sale un brazo con la bolsa, todavía caliente: «Que aproveche»."
+      ],
+      "sonidos_abrir": [
+        "ventanilla_baja"
+      ],
+      "sonidos_dar": [
+        "caja"
+      ],
+      "sonidos_cerrar": [
+        "ventanilla_sube"
+      ]
+    }
+  ]
+}

@@ -919,6 +919,7 @@ class VidaSigue:
         for k in self.PERSONAL:                                  # su propio cuerpo, su ropa, su historial y su vida
             if hasattr(base, k):
                 setattr(j, k, getattr(base, k))
+        j.tiendas_casa.calzado, j.tiendas_casa.roto_dicho = {}, []      # y su calzado, sin gastar (ropa_usada.py)
         j.salud_max = float(AJV("relevo_salud_max"))
         j.salud = j.salud_max
         j.animo = float(AJV("relevo_animo"))

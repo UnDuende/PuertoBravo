@@ -55,6 +55,9 @@ def lugar(p, l):
     if p.hon_negativa(l):                                        # con el nivel exigente, donde te evitan hay comercios que no te atienden
         return
     en_coche = j.veh is not None
+    if en_coche and p.sis.ventanilla_comida.atiende(l):          # pedir comida sin bajarte (ventanilla_comida.py)
+        p.sis.ventanilla_comida.abrir(l)
+        return
     from .combustible import tiene_surtidor
     if en_coche and tiene_surtidor(l) and p.gasta(j.veh):
         pass                                                     # en una gasolinera se reposta sin bajarse
@@ -613,7 +616,7 @@ def _casa(p, l):
                                 ayuda=tr("Eliges de la carta, pagas el pedido y el envío, y al rato llaman al timbre. Quita el hambre y la sed de la vida realista y da algo de salud. "
                                       "Mientras estás en este menú el tiempo no corre: sal a la puerta y espera cerca.")))
         from . import menus_cocina
-        lista += menus_cocina.opcion_casa(p, l)
+        lista += menus_cocina.opcion_casa(p, l) + p.sis.casa_limpia.opciones_casa(l)      # la cocina y limpiar la casa (casa_limpia.py)
         puestos = len(sistemas.muebles_de(j, l))
         cuantos = sum(1 for mu in sistemas.MUEBLES if mu[1] != "garaje" or int(l.get("garaje", 0)))
         if not ajena:                                            # su casa la amuebla tu pareja: se le regala (mudanza.py)
@@ -646,7 +649,7 @@ def _casa(p, l):
         app.abrir(sistemas.Interior(p, l, {"descansar": descansar, "garaje": lambda: app.decir(
             tr('Garaje: {len} de {get} plazas ocupadas').format(len=(len(garaje)), get=(l.get('garaje', 0))) + ("." if not garaje else ": " + ", ".join(d.get("nombre", d["modelo"]) for d in garaje) + ".") +
             tr(" Para sacar un vehículo, usa el menú de la casa."), True)}))
-    m = _menu_lugar(p, l, ops, " ".join(x for x in (aviso, p.saludo_de_casa(l)) if x) or None)
+    m = _menu_lugar(p, l, ops, " ".join(x for x in (aviso, p.saludo_de_casa(l), p.sis.casa_limpia.al_llegar(l)) if x) or None)
 
 
 SIN_SILENCIADOR = ("escopeta", "escopeta_combate", "ametralladora", "minigun", "lanzacohetes", "ballesta")
@@ -925,8 +928,13 @@ def _agua(p):
     return [Opcion(tr('Botella de agua: {precio} euros').format(precio=(p.precio('agua', 1))), f, ayuda=tr("Quita la sed. La comida también quita algo, pero menos."))]
 
 
+def factor_comida(p, l):
+    """Lo que suben o bajan los precios de la carta en ese sitio."""
+    return (3.0 if l.get("caro") else 1.0) * p.mercado("comida", l.id)
+
+
 def _comida(p, l):
-    factor = (3.0 if l.get("caro") else 1.0) * p.mercado("comida", l.id)
+    factor = factor_comida(p, l)
     if carta_de(p, l):                                           # su propia carta: helados en la heladería, pizzas en la pizzería...
         ops = opciones_carta(p, l, factor)
     else:

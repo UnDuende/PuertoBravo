@@ -23,7 +23,7 @@
     {"id": "cb_nautica", "nombre": "Efectos Navales Mendoza", "tipo": "nautica", "bloque": [1, 0], "lado": "N", "pos": 56, "embarcadero": "cb_embarcadero", "desc": "El sobrino del capitán vende barcos. Baratos no, pero buenos."},
     {"id": "cb_estacion", "cajero": true, "nombre": "Parada del autobús de Cala Brava", "tipo": "estacion", "bloque": [1, 1], "lado": "N", "pos": 36, "precio": 15, "desc": "La parada del autobús de la costa."},
     {"id": "cb_espigon", "nombre": "Espigón de Cala Brava", "tipo": "pesca", "bloque": [2, 0], "xy": [50, 20], "desc": ""},
-    {"id": "cb_chiringuito", "nombre": "Freiduría La Ola", "tipo": "comida", "carta": "freiduria", "bloque": [2, 0], "lado": "N", "pos": 36, "desc": "Pescado frito recién sacado del mar."},
+    {"id": "cb_chiringuito", "ventanilla": true, "nombre": "Freiduría La Ola", "tipo": "comida", "carta": "freiduria", "bloque": [2, 0], "lado": "N", "pos": 36, "desc": "Pescado frito recién sacado del mar."},
     {"id": "cb_gimnasio", "nombre": "Club de remo de Cala Brava", "tipo": "gimnasio", "bloque": [2, 1], "lado": "N", "pos": 36, "desc": "Remos, pesas y un cuadrilátero improvisado entre barcas."},
     {"id": "cb_playa_tesoros", "nombre": "Playa de los Naufragios", "tipo": "tesoro", "bloque": [0, 0], "xy": [50, 40], "desc": "Cada temporal deja en esta playa restos de barcos antiguos."},
     {"id": "cb_contrabando", "nombre": "Almacén de redes", "tipo": "proveedor", "bloque": [1, 0], "xy": [10, 36], "adultos": true, "factor": {"hierba": 1.2, "polvo": 0.6, "pastillas": 1.2, "cristal": 1.1}, "desc": "Entre redes y boyas llegan por mar fardos que no vienen de pescar."},

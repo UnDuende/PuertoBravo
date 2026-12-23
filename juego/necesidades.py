@@ -180,14 +180,15 @@ class Necesidades:
         """En un sitio exigente, oliendo mal no se entra. Devuelve la frase, o cadena vacía."""
         if self.apesta() and l.tipo in AJ.lista("locales_exigentes") and l.id not in self.j.propiedades and not self.mision:
             return AJ.frase("frases_portero")
-        return ""
+        return self.sis.puerta_sucio.no_deja(l)                  # y en más sitios, con su opción (puerta_sucio.py)
 
     def mod_necesidades(self):
         """Factor de velocidad a pie por hambre y sueño."""
+        calzado = self.sis.ropa_usada.factor_andar()             # con la suela abierta se anda peor (ropa_usada.py)
         if not self.vida_realista():
-            return 1.0
+            return calzado
         j = self.j
-        return (0.88 if j.hambre >= 82 else 1.0) * (0.85 if j.sueno >= 85 else 1.0) * (0.88 if j.sed >= 85 else 1.0)
+        return calzado * (0.88 if j.hambre >= 82 else 1.0) * (0.85 if j.sueno >= 85 else 1.0) * (0.88 if j.sed >= 85 else 1.0)
 
     def mod_punteria_necesidades(self):
         if not self.vida_realista():

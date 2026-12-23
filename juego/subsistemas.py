@@ -51,6 +51,7 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "dinero_movimientos",      # los últimos movimientos de tu dinero
            "avisar", "por_contestar", "donde_tengo",      # los niveles de los avisos del móvil, lo que espera tu respuesta y dónde tienes cada cosa
            "encargos_red",      # los encargos con depósito entre jugadores de un servidor
+           "cesta_ropa", "casa_limpia", "puerta_sucio", "ventanilla_comida",      # la cesta de la ropa, limpiar la casa, ir con mala pinta y la comida desde el coche
            )
 
 _CLASES = []
