@@ -296,6 +296,13 @@ def sin_otro_sitio(p, pers):
     return l is not None and p.j.convive == pers.get("id") and l.id == p.j.convive_casa
 
 
+def es_su_sitio(p, pers, l):
+    """¿Es `l` el sitio de cada día de esta persona? El de ahora: con el negocio que le regalaste, ese, y no su trabajo de
+    antes (1.8.9, foro). Vuestra casa no cuenta: allí la convivencia tiene sus propias opciones."""
+    b = base(p, pers)
+    return l is not None and b is not None and l.id == b.id and not sin_otro_sitio(p, pers)
+
+
 def retenida(p, pers):
     """¿Se la han llevado y sigue secuestrada (familia_peligro.py)? Entonces no está en su sitio, ni en casa, ni contigo,
     ni coge el móvil."""

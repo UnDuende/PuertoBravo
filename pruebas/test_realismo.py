@@ -262,3 +262,29 @@ def test_agua_en_los_bares_y_curso_del_carne(robot):
     finally:
         p.cfg["vida_realista"] = False
         p.cfg["normas_trafico"] = False
+
+
+def test_de_pasajero_la_multa_no_es_tuya(robot):
+    """Conduce otro (tu pareja, un conocido, tu chófer): ni el semáforo, ni la velocidad, ni ir sin carné son cosa tuya (1.8.9, foro)."""
+    p = robot.nueva_partida()
+    p.cfg["normas_trafico"] = True
+    try:
+        v = _coche(p)
+        _patrulla_cerca(p, v)
+        i, jj = 3, 3
+        v.dir = 1 if p.mundo.verde_vertical(i, jj, p.t) else 0
+        v.vel = 45.0
+        p.j.dinero, p.j.carne_puntos = 1000, 12
+        p.chofer = {"estado": "contigo", "veh": v, "nombre": "Lucía"}
+        assert p.chofer_conduce() and not p.infraccion_semaforo(v, i, jj)
+        for _ in range(200):
+            p.vigilar_velocidad(v, 0.1)
+        p.j.carne_puntos = 0
+        p.vigilar_velocidad(v, 0.1)
+        assert p.j.dinero == 1000 and p.j.estrellas == 0 and p.t_exceso == 0.0
+        p.j.carne_puntos = 12
+        p.chofer = None                                          # en cuanto conduces tú, sí
+        assert p.infraccion_semaforo(v, i, jj) and p.j.carne_puntos == 12 - R.aj("puntos_semaforo")
+    finally:
+        p.chofer = None
+        p.cfg["normas_trafico"] = False

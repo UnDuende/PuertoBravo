@@ -217,8 +217,8 @@ class Realismo:
     def _exento(self, v):
         """Con sirena, en un vehículo de misión, con la policía ya detrás o en un tutorial, no hay multa que valga. Tampoco
         de servicio como agente (1.8.4, foro): tus compañeros no te multan ni te paran en pleno aviso; lo que hagas de servicio
-        lo juzga asuntos internos (agente.py)."""
-        return bool(self.sirena_propia) or self.j.estrellas > 0 or self.de_servicio() or self.res_cubierto() or (self.mision and self.mision["def"].get("tutorial")) \
+        lo juzga asuntos internos (agente.py). Y si conduce otro y tú vas de pasajero, la infracción es suya, no tuya (1.8.9, foro)."""
+        return self.chofer_conduce() or bool(self.sirena_propia) or self.j.estrellas > 0 or self.de_servicio() or self.res_cubierto() or (self.mision and self.mision["def"].get("tutorial")) \
             or self.mundo.tipo == "mar" or v.modelo.get("vuela") or v.modelo.get("barco")
 
     def multar(self, motivo, importe, puntos):

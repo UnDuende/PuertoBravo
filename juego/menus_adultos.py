@@ -405,14 +405,13 @@ def vida_social(p, directo=None):
                     p.cambiar_animo(1)
                 elif f["confianza"] < antes - 5:
                     p.sumar_afinidad(pid, -3)
-            donde = "" if (aqui is not None and aqui.id == pers["lugar"]) or encuentros.juntos(p, pers) else tr(" por teléfono")
+            donde = "" if encuentros.es_su_sitio(p, pers, aqui) or encuentros.juntos(p, pers) else tr(" por teléfono")
             app.abrir(EntradaTexto(app, tr('Qué le dices a {nombre}{donde}').format(nombre=(pers['nombre']), donde=(donde)), hecho, maximo=200,
                                    ayuda=tr("Escribe con tus palabras: cómo te ha ido, una pregunta, un cumplido, lo que quieras. ") +
                                          (tr("Con el modo IA, contesta con libertad.") if p.ia_disponible() else tr("El juego entiende de qué va lo que escribes y contesta a eso."))))
 
         def ops():
             r = j.relaciones.get(pid)
-            l = p.lug(pers["lugar"])
             from . import vestuario
             lista = [Opcion(tr('{nombre}, {edad} años. {desc} ').format(nombre=(pers['nombre']), edad=(p.vs_edad_de(pers)), desc=suenos.desc_de(p, pers)) + encuentros.donde_txt(p, pers)
                             + (" " + vestuario.estilo_sabido(p, pers) if vestuario.estilo_sabido(p, pers) else ""),
@@ -472,7 +471,7 @@ def vida_social(p, directo=None):
             if p.acompanante and p.acompanante["pid"] == pid:
                 lista.append(Opcion(tr("Despedirte: el paseo termina aquí"), lambda: (app.cerrar(), sistemas.terminar_paseo(p, calle=True)),
                                     ayuda=tr("Se despide y vuelve a lo suyo. Si lo habéis pasado bien, os acerca, te sube el ánimo y cuenta como una cita.")))
-            elif aqui is not None and aqui.id == pers["lugar"]:
+            elif encuentros.es_su_sitio(p, pers, aqui):
                 lista.append(Opcion(tr("Proponerle salir contigo a dar una vuelta"), lambda: sistemas.empezar_paseo(p, pers) and [app.cerrar(x) for x in list(app.pila) if x is not p],
                                     ayuda=tr("Se viene contigo de verdad: te sigue a pie y sube al vehículo que lleves. Pasear, llevarle a comer, a un bar, al cine o a la feria le gusta y os acerca. "
                                           "Si te metes en líos con la policía, no. Una vez al día; dura como mucho tres horas del juego.")))
@@ -555,7 +554,7 @@ def vida_social(p, directo=None):
                                     ayuda=tr("Deja de salir en Vida social. No se pierde lo que habéis vivido: al final de la lista, en Personas que has quitado, la puedes recuperar.")))
             lista.append(Opcion(tr("Volver"), lambda: app.cerrar()))
             return lista
-        if nuevo and aqui is not None and aqui.id == pers["lugar"]:
+        if nuevo and encuentros.es_su_sitio(p, pers, aqui):
             p.relacion(pid)
             j.stats["conocidos"] = j.stats.get("conocidos", 0) + 1
             app.decir(tr('Te presentas a {nombre}. {desc}').format(nombre=(pers['nombre']), desc=suenos.desc_de(p, pers)), True)
@@ -588,7 +587,7 @@ def vida_social(p, directo=None):
 
     def zona_de(pers):
         """El lugar de la persona, su localidad y su barrio, o None si el lugar ya no existe."""
-        l = p.lug(pers.get("lugar"))
+        l = encuentros.base(p, pers)                             # donde trabaja ahora, no donde trabajaba
         m = p.mapas.get(getattr(l, "mapa", None)) if l is not None else None
         if m is None:
             return None
@@ -690,7 +689,7 @@ def vida_social(p, directo=None):
             if r is None and por_ciudad and (m.id != filtro["mapa"] or (filtro["barrio"] and filtro["barrio"] != barrio_id)):
                 continue
             if r is None:
-                if aqui is not None and aqui.id == pers["lugar"]:
+                if encuentros.es_su_sitio(p, pers, aqui):
                     lista.append(Opcion(tr('Presentarte a {nombre}, que está aquí mismo').format(nombre=(pers['nombre'])), (lambda pers=pers: ficha(pers)),
                                         ayuda=tr("Te presentas y se abre su ficha: desde ahí podéis charlar, quedar o haceros regalos.")))
                 else:

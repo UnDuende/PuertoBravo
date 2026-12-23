@@ -1172,7 +1172,7 @@ def personas_aqui(p, lugar):
     if not p.vida_sentimental():
         return []
     from . import encuentros                                     # con horarios, solo la que está ahora (encuentros.py)
-    return [x for x in p.dato_adulto("personas") if x.get("lugar") == lugar.id and encuentros.presente(p, x)]
+    return [x for x in p.dato_adulto("personas") if encuentros.es_su_sitio(p, x, lugar) and encuentros.presente(p, x)]
 
 
 def empezar_paseo(p, pers, plan=None, noche=False):
@@ -1186,15 +1186,16 @@ def empezar_paseo(p, pers, plan=None, noche=False):
     if p._hecho_hoy(r, "paseo") and not noche:
         p.decir(tr('Hoy ya habéis salido. {nombre} tiene cosas que hacer.').format(nombre=(pers['nombre'])), True)
         return False
+    from . import encuentros
     x, y = p.pos()
-    p.acompanante = {"pid": pers["id"], "nombre": pers["nombre"], "lugar": pers["lugar"], "x": x, "y": y, "t_paso": 0.0, "metros": 0.0, "puntos": 0,
+    suyo = encuentros.base(p, pers)
+    p.acompanante = {"pid": pers["id"], "nombre": pers["nombre"], "lugar": suyo.id if suyo is not None else pers["lugar"], "x": x, "y": y, "t_paso": 0.0, "metros": 0.0, "puntos": 0,
                      "px": x, "py": y, "hasta": p.dia * 1440 + p.reloj + 180, "sitios": [], "plan": plan["id"] if plan else None}
     p.app.son("llegada")
-    from . import encuentros
     cumplida = encuentros.ya_juntos(p, pers["id"], decir=False)  # la quedada que teníais para más tarde ya está hecha
     cumplida = " " + cumplida if cumplida else ""
     if plan is not None:
-        sitio = encuentros.sitio_para(p, plan, p.lugar_cercano(16) or p.lug(pers["lugar"]))
+        sitio = encuentros.sitio_para(p, plan, p.lugar_cercano(16) or suyo)
         if sitio is not None and encuentros.sitios_de(plan):
             p.gps_a_lugar(sitio)
             p.decir(tr('{nombre} se viene contigo: {lower}. El GPS te lleva a {nombre2}; también vale otro sitio parecido. El plan pasa al llegar.').format(nombre=(pers['nombre']), lower=(plan['nombre'].lower()), nombre2=(sitio.nombre)) + cumplida, True)

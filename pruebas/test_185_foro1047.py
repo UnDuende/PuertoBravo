@@ -83,3 +83,31 @@ def test_con_no_solo_te_disparan_a_ti(robot, monkeypatch):
     monkeypatch.setattr(random, "random", lambda: 0.0)
     assert not p.sis.heridos.disparo_a_los_tuyos(e, {"dano": 60}, 50.0, 30.0)
     assert a.salud == 140
+
+
+# ====================================================================== quien trabaja en el negocio que le regalaste está allí (1.8.9, foro)
+def test_con_su_negocio_se_habla_con_ella_alli_y_no_en_su_trabajo_de_antes(robot, azar):
+    from juego import encuentros, menus_juego, sistemas
+    p = _partida(robot)
+    pers, _ = _persona(p, afinidad=80)
+    monto = p.lug(pers["lugar"])
+    nuevo = next(x for x in p.mundo.lugares.values() if x.tipo in ("bar", "taberna") and x.id != monto.id and locales.clase_de(p, x))
+    p.cfg["horarios"] = "apagado"
+    assert encuentros.presente(p, pers) and pers in sistemas.personas_aqui(p, monto) and pers not in sistemas.personas_aqui(p, nuevo)
+    locales.tomar(p, nuevo, "amenaza", elegir=False)
+    p.sn_actual(pers)
+    p.sn(pers["id"])["actual"] = "bar_propio"
+    azar(0.999)
+    assert p.sn_dar_negocio(pers, nuevo)[0]
+    assert pers in sistemas.personas_aqui(p, nuevo) and pers not in sistemas.personas_aqui(p, monto)
+    aqui = "{} está aquí".format(pers["nombre"])
+    for l, esta in ((nuevo, True), (monto, False)):
+        p.teletransportar(l.x, l.y)
+        menus_juego.lugar(p, l)
+        assert any(t.startswith(aqui) for t in _textos(p)) is esta, l.id
+        while p.app.pila[-1] is not p:
+            p.app.cerrar(p.app.pila[-1])
+        assert encuentros.juntos(p, pers) is esta
+    # y al salir contigo desde allí, «donde estaba» es su negocio
+    p.teletransportar(nuevo.x, nuevo.y)
+    assert sistemas.empezar_paseo(p, pers) and p.acompanante["lugar"] == nuevo.id
