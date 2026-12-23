@@ -211,9 +211,9 @@ def test_todo_lo_nuevo_esta_en_los_datos_y_el_editor_lo_edita(robot):
     from juego import mundo
     p = robot.nueva_partida()
     secciones = {s: e for s, _t, e in E.SECCIONES}
-    solo_de_mods = {"tipos_lugar"}                                # los tipos de lugar nuevos los declaran los mods (tipos_lugar.py)
+    solo_de_mods = {"tipos_lugar"}                                # los tipos de lugar nuevos los declaran los mods, como San Damián (tipos_lugar.py)
     for clave in mundo.SECCIONES_VIDA:
-        assert bool(p.datos[clave]) != (clave in solo_de_mods), clave      # el juego trae contenido en cada una
+        assert p.datos[clave] or clave in solo_de_mods, clave     # el juego trae contenido en cada una
         assert clave in secciones, clave                          # y el editor tiene su sección
         campos = {c["k"] for c in E.ESQUEMAS[secciones[clave]]["campos"]}
         for d in p.datos[clave]:

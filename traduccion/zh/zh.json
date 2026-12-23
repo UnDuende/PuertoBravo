@@ -78082,7 +78082,7 @@
 "¿Has visto el casino? Yo entré una vez y salí sin reloj.": "你见过那家赌场吗？我进去过一次，出来表没了。",
 "¿Qué haces con Julián?": "你拿胡利安怎么办？",
 "¿Qué haces con el cuaderno?": "你拿那本账怎么办？",
-"¿Tú eres Dani? Soy Marisa, la secretaria del ayuntamiento. Me han dicho que vienes a trabajar y que no preguntas mucho. Aquí eso es un currículum.": "你就是Dani？我是玛丽莎，市政厅的秘书。听说你来干活，而且不怎么问问题。在这儿这就算简历。",
+"¿Tú eres Dani? Soy Marisa, la secretaria del ayuntamiento. Me han dicho que vienes a trabajar y que no preguntas mucho. Aquí eso es un currículum.": "你就是 Dani？我是玛丽莎，市政厅的秘书。听说你来干活，而且不怎么问问题。在这儿这就算简历。",
 "¿Tú eres de los que vienen de Puerto Bravo? Se te nota en el acento.": "你是从布拉沃港来的那种人吧？听口音就知道。",
 "¿Y quién conduce?": "那谁开车？",
 "¿Y qué gano yo?": "那我能得到什么？",
@@ -78804,6 +78804,13 @@
 "Elige un mod y recorre su ficha con las flechas: el autor, quién ha hecho las voces, la versión, qué trae y sus novedades.": "选择一个模组，用方向键逐行浏览它的资料：作者、配音作者、版本、内容和更新。",
 "Quién ha hecho el mod. Se lee en su ficha, dentro del juego, en Opciones, Mods.": "谁制作了这个模组。显示在游戏内“选项→模组”的模组资料里。",
 "Voces hechas por": "配音制作",
-"Quién ha grabado o generado las voces del mod, si las trae. Se lee también en su ficha.": "谁录制或生成了模组的配音（如果有）。同样显示在模组资料里。"
+"Quién ha grabado o generado las voces del mod, si las trae. Se lee también en su ficha.": "谁录制或生成了模组的配音（如果有）。同样显示在模组资料里。",
+"el túnel del Pinar": "松林隧道",
+"el puente del Barranco": "巴兰科大桥",
+"el cruce de las Salinas": "拉斯萨利纳斯路口",
+"Parada de tranvía del Paseo de la Ría, en Las Eras": "里亚海滨大道电车站，在拉斯埃拉斯",
+"Una marquesina entre las huertas, con olor a tierra regada. Aquí se bajan los que van al mirador y los que vienen de dejar el coche fuera.": "菜园之间的候车亭，带着刚浇过水的泥土味。去观景台的人和把车停在城外的人都在这里下车。",
+"Parada de tranvía de la Calle del Barranco, en El Ensanche": "巴兰科街电车站，在新城区",
+"La parada del centro, a un paso del ayuntamiento. A primera hora sube y baja tanta gente que el tranvía tarda en cerrar las puertas.": "市中心的车站，离市政厅只有几步路。一大早上下车的人太多，电车要好一会儿才能关上门。"
 }
 }

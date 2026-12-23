@@ -27,8 +27,9 @@ def test_cada_localidad_tiene_su_transporte(robot):
         por_tierra = any(l.tipo == "salida" and not l.get("a_pie") for l in m.lugares.values()) and m.tipo != "mar"     # el paso a pie de New Calder no cuenta
         ciudad = m.tipo == "ciudad"
         assert (tipos.count("tren") == 1) == por_tierra, m.id                 # estación de tren donde se llega por tierra
-        assert (tipos.count("aeropuerto") == 1) == ((ciudad or por_tierra) and not m.epoca), m.id      # aeropuerto en las ciudades y aeródromo en los pueblos; en otra época (1929), no
-        assert all(bool(l.get("aerodromo")) != ciudad for l in m.lugares.values() if l.tipo == "aeropuerto"), m.id
+        pistas = [l for l in m.lugares.values() if l.tipo == "aeropuerto" and not (ciudad and l.get("aerodromo"))]      # una ciudad puede tener, además, un aeródromo (San Damián)
+        assert (len(pistas) == 1) == ((ciudad or por_tierra) and not m.epoca), m.id      # aeropuerto en las ciudades y aeródromo en los pueblos; en otra época (1929), no
+        assert all(bool(l.get("aerodromo")) != ciudad for l in pistas), m.id
         paradas = [l for l in m.lugares.values() if l.tipo == "tranvia"]
         assert (len(paradas) >= len(m.barrios)) == ciudad and (ciudad or not paradas), m.id
         if ciudad:
@@ -173,7 +174,7 @@ def test_aeropuerto(robot):
     textos = [o.texto for o in m.opciones]
     vuelos = [t for t in textos if t.startswith("Vuelo a ")]
     otras = sum(1 for m in p.mapas.values() if m.tipo == "ciudad" and m.id != p.mundo.id and not m.epoca)      # New Calder, 1929, no
-    assert len(vuelos) == otras == 4 and all(": 180 euros" in t for t in vuelos)       # a las otras ciudades: tres y Rocaviva (1.8.1)
+    assert len(vuelos) == otras == 5 and all((": 170 euros" if "San Damián" in t else ": 180 euros") in t for t in vuelos)       # a las otras ciudades: tres, Rocaviva (1.8.1) y San Damián (1.8.9)
     assert "Alquilar una avioneta: 600 euros" in textos and "Alquilar un helicóptero: 900 euros" in textos
     # vuelo de pasajeros con trayecto: despegue, cabina, y aterrizas en el otro aeropuerto
     sonidos = []

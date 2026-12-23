@@ -713,26 +713,27 @@ def test_todo_el_transporte_publico(robot):
     # avión: todos los vuelos entre todos los aeropuertos, y uno con trayecto
     aeropuertos = [l for l in p.lugares.values() if l.tipo == "aeropuerto"]
     for origen in aeropuertos:
-        for k in range(len(aeropuertos) - 1):
+        otros = [d for d in aeropuertos if d.mapa != origen.mapa]                # San Damián tiene aeropuerto y aeródromo: entre ellos no se vuela
+        for k in range(len(otros)):
             p = app.partida
             t.sano()
             t.ir(origen.mapa, origen.x, origen.y)
             menus_juego.lugar(p, origen)
             m = app.pila[-1]
             vuelos = [o for o in m.opciones if o.texto.startswith(("Vuelo a ", "Avioneta de línea a "))]      # avión entre ciudades, avioneta si hay un aeródromo
-            assert len(vuelos) == len(aeropuertos) - 1, origen.id
-            assert all(o.texto.startswith("Avioneta") == bool(origen.get("aerodromo") or "Aeródromo" in o.texto or any(
-                d.get("aerodromo") and p.mapas[d.mapa].nombre in o.texto for d in aeropuertos)) for o in vuelos), origen.id
+            assert sorted((o.texto.startswith("Avioneta"), o.texto.split(" a ", 1)[1].split(":")[0]) for o in vuelos) == sorted(
+                (bool(origen.get("aerodromo") or d.get("aerodromo")), p.mapas[d.mapa].nombre) for d in otros), origen.id
             m.i = m.opciones.index(vuelos[k])
             robot.tecla(pygame.K_RETURN)
             assert app.pila[-1] is app.partida and app.partida.mundo.id != origen.mapa, origen.id
             viajes["avion"] += 1
         t.voz(f"vuelos desde {origen.nombre}")
         _coherente(app.partida, f"vuelos desde {origen.nombre}")
-    # cinco ciudades (con Rocaviva, en la 1.8.1) y sus 60 paradas, más las 8 de New Calder (1.8.3); once estaciones y once aeropuertos
-    assert viajes["tranvia"] == 68 and viajes["tren"] == 132 and viajes["avion"] == 132, viajes
+    # cinco ciudades (con Rocaviva, en la 1.8.1) y sus 60 paradas, más las 8 de New Calder (1.8.3) y las 10 de San Damián (1.8.9);
+    # trece estaciones, y catorce pistas, dos de ellas en San Damián
+    assert viajes["tranvia"] == 78 and viajes["tren"] == 156 and viajes["avion"] == 180, viajes
     j = app.partida.j
-    assert j.stats["tranvias"] >= 65 and j.stats["trenes"] == 132 and j.stats["vuelos"] == 132
+    assert j.stats["tranvias"] >= 65 and j.stats["trenes"] == 156 and j.stats["vuelos"] == 180
 
 
 def test_veinte_minutos_junto_a_las_vias_en_cada_ciudad(robot):

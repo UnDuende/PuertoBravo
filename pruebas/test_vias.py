@@ -328,7 +328,7 @@ def test_el_transporte_esta_escrito_en_los_datos_y_se_puede_editar(robot):
             lugares = c.get("lugares", []) + [l for l in d.get("lugares", []) if l.get("mapa") == c["id"]]
             tipos = [l["tipo"] for l in lugares]
             if c.get("tipo", "ciudad") == "ciudad":
-                assert tipos.count("tranvia") >= len(c["barrios"]) and tipos.count("aeropuerto") == (0 if c.get("epoca") else 1) and len(c["vias"]) >= 4, (ruta, c["id"])
+                assert tipos.count("tranvia") >= len(c["barrios"]) and sum(l["tipo"] == "aeropuerto" and not l.get("aerodromo") for l in lugares) == (0 if c.get("epoca") else 1) and len(c["vias"]) >= 4, (ruta, c["id"])
             por_tierra = any(l["tipo"] == "salida" and not l.get("a_pie") for l in lugares)      # el paso a pie de New Calder no cuenta
             assert tipos.count("tren") == (1 if por_tierra else 0), (ruta, c["id"])
     # editar: cambiar el orden, cambiar las vías y quitar paradas se nota en el juego

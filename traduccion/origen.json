@@ -102130,6 +102130,9 @@
 "data/datos/mapas/cala_brava.json",
 "data/datos/mapas/cala_brava.json"
 ],
+"La parada del centro, a un paso del ayuntamiento. A primera hora sube y baja tanta gente que el tranvía tarda en cerrar las puertas.": [
+"data/mods/san_damian.json"
+],
 "La parada está delante del mercado. A media mañana el banco no cabe de gente con bolsas y el tranvía tarda en arrancar.": [
 "data/mods/san_damian.json"
 ],
@@ -145381,6 +145384,9 @@
 "Parada de tranvía de la Avenida del Mirador, en La Alameda": [
 "data/mods/san_damian.json"
 ],
+"Parada de tranvía de la Calle del Barranco, en El Ensanche": [
+"data/mods/san_damian.json"
+],
 "Parada de tranvía de la Calle del Garete, en El Muelle Viejo": [
 "data/mods/san_damian.json"
 ],
@@ -145422,6 +145428,9 @@
 "data/mods/san_damian.json"
 ],
 "Parada de tranvía del Paseo de la Ría, en El Ferial": [
+"data/mods/san_damian.json"
+],
+"Parada de tranvía del Paseo de la Ría, en Las Eras": [
 "data/mods/san_damian.json"
 ],
 "Parada de tranvía del Paseo de la Ría, en Las Salinas": [
@@ -204154,6 +204163,9 @@
 "data/mods/penas_altas.json",
 "data/mods/penas_altas.json"
 ],
+"Una marquesina entre las huertas, con olor a tierra regada. Aquí se bajan los que van al mirador y los que vienen de dejar el coche fuera.": [
+"data/mods/san_damian.json"
+],
 "Una marquesina junto al mercado.": [
 "data/mods/costa_dorada.json",
 "data/mods/costa_dorada.json"
@@ -224250,6 +224262,9 @@
 "data/datos/carreteras.json",
 "data/datos/carreteras.json"
 ],
+"el cruce de las Salinas": [
+"data/mods/san_damian.json"
+],
 "el cruce de las rutas": [
 "data/datos/carreteras.json"
 ],
@@ -225420,6 +225435,9 @@
 "data/datos/carreteras.json",
 "data/datos/carreteras.json"
 ],
+"el puente del Barranco": [
+"data/mods/san_damian.json"
+],
 "el puente del Barranco Hondo": [
 "data/datos/carreteras.json",
 "data/datos/carreteras.json"
@@ -225873,6 +225891,9 @@
 "el túnel del Encinar": [
 "data/datos/carreteras.json",
 "data/datos/carreteras.json"
+],
+"el túnel del Pinar": [
+"data/mods/san_damian.json"
 ],
 "el túnel del cerro": [
 "data/datos/carreteras.json"

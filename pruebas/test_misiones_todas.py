@@ -39,6 +39,8 @@ def _empezar(robot, p, m):
     if l.mapa != p.mundo.id:
         p.cambiar_mapa(l.mapa, l.x, l.y)
     p.teletransportar(l.x, l.y)
+    if p.mundo.tipo == "mar":                                    # a una misión del mar se llega embarcado, no a nado
+        p._subir(p.crear_vehiculo("lancha", l.x, l.y, 0.0, None), False, callar=True)
     p.completadas = [x for x in p.completadas if x != m["id"]]
     # Los pasos que dependen de una decisión de una misión anterior (Rocaviva, 1.8.1): jugando, esa decisión ya está
     # tomada al llegar aquí. Si esta prueba no la ha tomado aún, se da por elegida la primera opción, como en _escenas.
@@ -92,6 +94,9 @@ def test_fallar_y_reintentar_en_todas_las_misiones(robot):
             _empezar(robot, p, m)
             _escenas(robot, p)
             robot.frames(4)
+            while p.mision and _tipo(p) in HABLADOS and robot.app.pila[-1] is not p:      # un «ve a» al sitio donde ya estás se cumple solo y abre otra escena
+                _escenas(robot, p)
+                robot.frames(4)
             if not p.mision:
                 malas.append((m["id"], modo, "se acaba sola al empezar"))
                 continue

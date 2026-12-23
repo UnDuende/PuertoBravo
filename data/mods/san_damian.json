@@ -1159,6 +1159,18 @@
      6
     ],
     [
+     4,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
      1,
      6
     ]
@@ -2229,7 +2241,7 @@
      "tipo": "tren",
      "bloque": [
       5,
-      5
+      6
      ],
      "lado": "N",
      "pos": 45,
@@ -2440,7 +2452,7 @@
      ],
      "lado": "N",
      "pos": 10,
-     "orden": 6,
+     "orden": 7,
      "desc": "Parada delante del recinto ferial, con el banco lleno los días de atracciones y los papeles del suelo los demás."
     },
     {
@@ -2453,7 +2465,7 @@
      ],
      "lado": "N",
      "pos": 10,
-     "orden": 7,
+     "orden": 9,
      "desc": "Una marquesina con el hierro picado por la sal. Aquí bajan los que van a la gasolinera de camiones y a las naves."
     },
     {
@@ -2466,8 +2478,34 @@
      ],
      "lado": "O",
      "pos": 10,
-     "orden": 8,
+     "orden": 10,
      "desc": "Parada en la esquina de la avenida, con el cartel de la línea medio arrancado. Es la que más se usa de La Chumbera."
+    },
+    {
+     "id": "sd_tranvia_9",
+     "nombre": "Parada de tranvía del Paseo de la Ría, en Las Eras",
+     "tipo": "tranvia",
+     "bloque": [
+      6,
+      6
+     ],
+     "lado": "S",
+     "pos": 10,
+     "orden": 6,
+     "desc": "Una marquesina entre las huertas, con olor a tierra regada. Aquí se bajan los que van al mirador y los que vienen de dejar el coche fuera."
+    },
+    {
+     "id": "sd_tranvia_10",
+     "nombre": "Parada de tranvía de la Calle del Barranco, en El Ensanche",
+     "tipo": "tranvia",
+     "bloque": [
+      4,
+      4
+     ],
+     "lado": "N",
+     "pos": 10,
+     "orden": 8,
+     "desc": "La parada del centro, a un paso del ayuntamiento. A primera hora sube y baja tanta gente que el tranvía tarda en cerrar las puertas."
     },
     {
      "id": "sd_salida",
@@ -2973,6 +3011,25 @@
      "parte": 2,
      "nombre": "la bajada de las Salinas",
      "nombre_vuelta": "la cuesta de las Salinas"
+    }
+   ],
+   "elementos": [
+    {
+     "tipo": "tunel",
+     "nombre": "el túnel del Pinar",
+     "en": 0.14,
+     "largo": 0.7
+    },
+    {
+     "tipo": "puente",
+     "nombre": "el puente del Barranco",
+     "en": 0.4,
+     "largo": 0.4
+    },
+    {
+     "tipo": "cruce",
+     "nombre": "el cruce de las Salinas",
+     "en": 0.58
     }
    ],
    "paradas": [

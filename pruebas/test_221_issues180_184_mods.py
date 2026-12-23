@@ -113,7 +113,8 @@ def test_el_juego_y_sus_mods_de_serie_no_avisan_de_nada(datos_de_serie):
     d = M.cargar_datos()
     assert d["errores_mods"] == []
     archivos = sorted(f.rsplit(".", 1)[0] for f in os.listdir(rutas.MODS) if f.endswith(".json"))
-    assert [f["id"] for f in ficha_mod.activos()] == archivos            # sin «id» en su ficha: el nombre del archivo
+    con_id = {a: json.load(open(os.path.join(rutas.MODS, a + ".json"), encoding="utf-8")).get("info", {}).get("id") for a in archivos}
+    assert [f["id"] for f in ficha_mod.activos()] == [con_id[a] or a for a in archivos]      # sin «id» en su ficha: el nombre del archivo
     assert {m["id"] for m in sin["misiones"]} <= {m["id"] for m in d["misiones"]}
     assert not any(ambito.tiene(m) for m in d["misiones"])                 # ninguna misión de serie dice dónde se ofrece
     cat = modelo.Catalogo()

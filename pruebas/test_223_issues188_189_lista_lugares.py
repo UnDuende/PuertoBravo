@@ -68,7 +68,9 @@ def _tipos_de_los_mapas(d):
 def test_cada_tipo_de_lugar_del_juego_sale_en_algun_grupo_de_tipos(datos):
     cats = CL.para(datos)
     todos = set(tipos_lugar.TIPOS_DE_SERIE) | TIPOS_DEL_JUEGO | _tipos_de_los_mapas(datos)
-    sin = sorted(t for t in todos if not _grupos(cats, _Lugar(t)))
+    de_mod = {t["tipo"]: t.get("categoria") for t in datos["tipos_lugar"]}           # un tipo de un mod dice él mismo su grupo
+    assert set(de_mod.values()) <= {c["id"] for c in cats}
+    sin = sorted(t for t in todos if not _grupos(cats, _Lugar(t)) and not de_mod.get(t))
     assert not sin, f"Estos tipos de lugar no salen en ningún grupo de la lista de lugares (data/datos/vida.json, categorias_lugar): {sin}"
 
 

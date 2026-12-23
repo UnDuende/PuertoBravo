@@ -187,10 +187,11 @@ def test_el_juego_de_serie_no_cambia(datos_de_serie):
     ambito.reiniciar()
     d = M.cargar_datos()
     assert not d["errores_mods"]
-    assert d["tipos_lugar"] == []
+    propios = {t["tipo"] for t in d["tipos_lugar"]}                  # los que declara un mod de serie (San Damián) son solo de sus lugares
+    assert propios == {t["tipo"] for t in json.load(open(os.path.join(rutas.MODS, "san_damian.json"), encoding="utf-8"))["tipos_lugar"]}
     assert ambito.preparar(d) == {}                                 # nada con ámbito: no se toca nada
     mapas = M.crear_mapas(d)
-    assert not any(getattr(l, "tipo_mod", None) for m in mapas.values() for l in m.lugares_todos.values())
+    assert {m.id for m in mapas.values() for l in m.lugares_todos.values() if getattr(l, "tipo_mod", None)} == {"san_damian"}
     assert not tipos_lugar.revisar(d)
 
 

@@ -177,7 +177,7 @@
   "Gasolinera de las Salinas": "Заправка в Салинасе",
   "Genoveva": "Хеновева",
   "Gimnasio Hierro y Sal": "Спортзал «Иерро и Саль»",
-  "Gracias, Dani. Aquí no olvidamos estas cosas. Si algún día necesitas algo en la lonja, ya sabes dónde estoy.": "Спасибо, Дани. Здесь такого не забывают. Если когда-нибудь тебе что-то понадобится на рыбном рынке, ты знаешь, где меня найти.",
+  "Gracias, Dani. Aquí no olvidamos estas cosas. Si algún día necesitas algo en la lonja, ya sabes dónde estoy.": "Спасибо, Dani. Здесь такого не забывают. Если когда-нибудь тебе что-то понадобится на рыбном рынке, ты знаешь, где меня найти.",
   "Gran Casino del Ensanche": "Большое казино Энсанче",
   "Grúas San Damián": "Эвакуаторы Сан-Дамиана",
   "Hay una furgoneta aparcada en el muelle, junto a la caseta. Está abierta y lleva cajas que no son de pescado. Llévala a la lonja y no la abras.": "У причала, рядом с будкой, стоит фургон. Он открыт, и в нём ящики, в которых не рыба. Отвези его на рыбный рынок и не открывай.",
@@ -585,7 +585,7 @@
   "¿Has visto el casino? Yo entré una vez y salí sin reloj.": "Казино знаешь? Мне хватило одного раза, чтобы остаться без часов.",
   "¿Qué haces con Julián?": "Что вы сделаете с Хулианом?",
   "¿Qué haces con el cuaderno?": "Что вы сделаете с тетрадью?",
-  "¿Tú eres Dani? Soy Marisa, la secretaria del ayuntamiento. Me han dicho que vienes a trabajar y que no preguntas mucho. Aquí eso es un currículum.": "Ты Дани? Я Мариса, секретарша мэрии. Мне сказали, что ты приезжаешь сюда работать и не задаёшь лишних вопросов. Здесь это резюме.",
+  "¿Tú eres Dani? Soy Marisa, la secretaria del ayuntamiento. Me han dicho que vienes a trabajar y que no preguntas mucho. Aquí eso es un currículum.": "Ты Dani? Я Мариса, секретарша мэрии. Мне сказали, что ты приезжаешь сюда работать и не задаёшь лишних вопросов. Здесь это резюме.",
   "¿Tú eres de los que vienen de Puerto Bravo? Se te nota en el acento.": "Ты из тех, кто приезжает из Пуэрто-Браво? Это слышно по акценту.",
   "¿Y quién conduce?": "А кто за рулём?",
   "¿Y qué gano yo?": "А что я с этого получу?",
@@ -701,6 +701,13 @@
   "chatarrero": "старьёвщик",
   "chatarrera": "старьёвщица",
   "maestro": "учитель",
-  "maestra": "учительница"
+  "maestra": "учительница",
+  "el túnel del Pinar": "тоннель Эль-Пинар",
+  "el puente del Barranco": "мост Барранко",
+  "el cruce de las Salinas": "перекрёсток Лас-Салинас",
+  "Parada de tranvía del Paseo de la Ría, en Las Eras": "Трамвайная остановка на набережной Риа, в Лас-Эрасе",
+  "Una marquesina entre las huertas, con olor a tierra regada. Aquí se bajan los que van al mirador y los que vienen de dejar el coche fuera.": "Навес среди огородов, пахнет политой землёй. Здесь выходят те, кто идёт на смотровую площадку, и те, кто оставил машину за пределами центра.",
+  "Parada de tranvía de la Calle del Barranco, en El Ensanche": "Трамвайная остановка на улице Барранко, в Энсанче",
+  "La parada del centro, a un paso del ayuntamiento. A primera hora sube y baja tanta gente que el tranvía tarda en cerrar las puertas.": "Остановка в центре, в двух шагах от мэрии. Рано утром входит и выходит столько людей, что трамвай долго не может закрыть двери."
  }
 }

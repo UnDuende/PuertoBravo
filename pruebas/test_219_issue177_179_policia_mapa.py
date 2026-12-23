@@ -77,7 +77,9 @@ def test_true_y_false_siguen_igual_y_el_perfil_se_lee_con_sus_topes(robot):
         assert m.policia is activa and PM.actua_en(m) is activa, valor
     # los mapas de serie: igual que siempre, y en el servidor sin «policia_perfil» (la huella no cambia)
     for m in p.mapas.values():
-        assert not m.perfil_policia["declarado"]
+        assert m.perfil_policia["declarado"] == (m.id == "san_damian")        # la única de serie con su propia policía, y no va en el servidor
+        if m.id == "san_damian":
+            continue
         assert "policia_perfil" not in PM.para_servidor(m)
     assert p.mundo.policia and p._pol_ciudad() and p.pol_actua()
 

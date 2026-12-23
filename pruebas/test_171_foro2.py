@@ -1112,12 +1112,18 @@ def test_todos_los_embarcaderos_y_estaciones_dicen_que_hacer_a_pie_y_en_vehiculo
         p.teletransportar(l.x, l.y)
         robot.tecla(pygame.K_RETURN)
         cima = robot.app.pila[-1]
+        solo = f"Solo entrar en {l.nombre}"
+        if isinstance(cima, Menu) and any(o.texto == solo for o in cima.opciones):      # la de San Damián ofrece una misión en la puerta
+            _elegir(robot, solo)
+            cima = robot.app.pila[-1]
         assert isinstance(cima, Menu) and any(o.texto.startswith("Autobús a ") for o in cima.opciones), l.id
         robot.tecla(pygame.K_ESCAPE)
         _coche(p, l.x, l.y)
         assert p.lugar_al_alcance() is l or p.lugar_al_alcance().tipo == "salida"
         if p.lugar_al_alcance() is l:
             robot.tecla(pygame.K_RETURN)
+            if isinstance(robot.app.pila[-1], Menu) and any(o.texto == solo for o in robot.app.pila[-1].opciones):
+                _elegir(robot, solo)
             assert "Bájate del vehículo para coger el autobús" in robot.app.voz.registro[-1], l.id
             assert p.pista_de_llegada(l).startswith("Bájate del vehículo con F y pulsa Intro")
 
