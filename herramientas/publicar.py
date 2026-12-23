@@ -124,6 +124,7 @@ COLAS = {
     "es": "Hay más: la lista completa está en el menú principal del juego, en Acerca de, Novedades de esta versión.",
     "en": "There is more: the full list is in the game's main menu, in About, What's new in this version.",
     "zh": "还有更多：完整列表在游戏主菜单的“关于→本版本更新内容”中。",
+    "vi": "Vẫn còn nữa: danh sách đầy đủ nằm trong menu chính của trò chơi, mục Thông tin giới thiệu, Điểm mới trong phiên bản này.",
 }
 TITULO_NOTAS = {"es": "Novedades (español)", "en": "What's new (English)"}
 
