@@ -118,3 +118,38 @@ def test_las_canciones_normales_siguen_como_siempre(tmp_path):
     texto = r.siguiente_pista()
     _esperar_carga(r)
     assert texto == "Mi música: a corta" and r._larga is None and r._prox is None
+
+
+def test_la_cancion_larga_se_abre_una_vez_y_su_volumen_no_se_vuelve_a_medir(tmp_path, monkeypatch):
+    m, r, usuario = _radio(tmp_path, [("emisora entera.ogg", 6)])
+    abiertos, medidas, de_verdad, medir = [], [], sintesis.audio_abierto, r._ganancia_larga
+    monkeypatch.setattr(sintesis, "audio_abierto", lambda ruta: abiertos.append(ruta) or de_verdad(ruta))
+    monkeypatch.setattr(r, "_pedir_trozo", lambda k: None)       # solo lo que hace falta para que empiece a sonar
+    monkeypatch.setattr(r, "_ganancia_larga", lambda *a: medidas.append(1) or medir(*a))
+    r.sintonizar(usuario)
+    _esperar_carga(r)
+    assert r.canal is not None and len(abiertos) == 1 and len(medidas) == 1
+    g = r._larga["g"]
+    r.apagar()                                                   # queda guardado para la próxima vez que se juegue
+    otra = Radio(m, r.carpeta)
+    otra.esperar()
+    monkeypatch.setattr(otra, "_ganancia_larga", lambda *a: medidas.append(1) or medir(*a))
+    otra.sintonizar(usuario)
+    _esperar_carga(otra)
+    assert otra.canal is not None and len(medidas) == 1 and otra._larga["g"] == g
+
+
+def test_una_cancion_que_no_se_lee_se_dice(tmp_path):
+    m, r, usuario = _radio(tmp_path, [("b_buena.ogg", 1)])
+    with open(os.path.join(r.usuario, "a_falsa.mp3"), "wb") as f:
+        f.write(b"esto no es musica" * 500)
+    r.sintonizar(usuario)
+    _esperar_carga(r)
+    assert "No se puede leer «a falsa»" in r.aviso
+    _esperar_carga(r)
+    assert r.canal is not None and r.sonando.endswith("b_buena.ogg")        # y sigue con la buena
+    os.remove(os.path.join(r.usuario, "b_buena.ogg"))
+    r.pista_idx, r.aviso = 0, ""
+    r.sintonizar(usuario)
+    _esperar_carga(r)
+    assert "ninguna canción de Mi música" in r.aviso and not r.pendiente    # sin buena, se dice y se para

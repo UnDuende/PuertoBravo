@@ -275,6 +275,9 @@ class App:
                 deseada = p.estado_musica()
         self.ambiente.actualizar(dt, deseada, self.cfg["vol_ambiente_musical"] * 0.7)
         self.radio.actualizar(dt)
+        if self.radio.aviso:
+            texto, self.radio.aviso = self.radio.aviso, ""
+            self.decir(texto)
 
     def vibrar(self, grave, agudo, ms):
         self.mando.vibrar(grave, agudo, ms)

@@ -4,6 +4,7 @@ No hay ni un archivo de audio: cada sonido se genera al arrancar (y se guarda
 en caché). Para sustituir uno por una grabación propia basta con dejar un WAV
 con el mismo nombre en la carpeta mods/sonidos.
 """
+import contextlib
 import math
 import os
 
@@ -1190,12 +1191,24 @@ def leer_audio(ruta, mono=True, maximo=None, desde=0.0):
     Con `maximo` se leen como mucho esos segundos, y con `desde`, a partir de ese segundo. Del disco solo sale lo que
     se pide: un archivo de una hora no se carga entero para quedarse con un minuto.
     """
+    with audio_abierto(ruta) as f:
+        return leer_de(f, mono, maximo, desde)
+
+
+@contextlib.contextmanager
+def audio_abierto(ruta):
+    """Un archivo de audio abierto, para sacar de él varios trozos (leer_de). En un MP3 de horas, llegar a un sitio obliga a
+    recorrerlo desde el principio la primera vez: con el archivo abierto solo se recorre una."""
     import soundfile as sf
     with _abrir_audio(ruta, "rb") as archivo, sf.SoundFile(archivo) as f:
-        sr = f.samplerate
-        if desde > 0:
-            f.seek(min(int(desde * sr), f.frames))
-        d = f.read(frames=int(maximo * sr) if maximo else -1, dtype="float32", always_2d=True)
+        yield f
+
+
+def leer_de(f, mono=True, maximo=None, desde=0.0):
+    """Lo mismo que leer_audio, de un archivo ya abierto con audio_abierto."""
+    sr = f.samplerate
+    f.seek(min(int(max(0.0, desde) * sr), f.frames))
+    d = f.read(frames=int(maximo * sr) if maximo else -1, dtype="float32", always_2d=True)
     if mono:
         d = a_mono(d)
     elif d.shape[1] == 1:
