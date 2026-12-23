@@ -3,9 +3,11 @@ MODS DE PUERTO BRAVO: LEY DEL ASFALTO
 Un mod es una ampliación del juego: lugares, misiones, vehículos, armas o localidades enteras.
 Cada mod es un archivo de esta carpeta, y se carga solo al arrancar el juego.
 
-El juego trae once: Bahía del Ocaso, Costa Dorada, Valdeolmos, Peñas Altas, Isla de los Vientos, Noches de neón,
+El juego trae catorce: Bahía del Ocaso, Costa Dorada, Valdeolmos, Peñas Altas, Isla de los Vientos, Noches de neón,
 Oficios y recados, Motor y asfalto, El Diablo, Rocaviva: Deudas de Sangre, una ciudad entera de la sierra con
-su historia, que solo se juega sin conexión, y New Calder, 1929, que te lleva a otra época.
+su historia, que solo se juega sin conexión, New Calder, 1929, que te lleva a otra época,
+Tierra Mansa, una comarca de campo para vivir sin prisa, San Damián, la ciudad del asfalto, y Nadie salió
+del muelle, estos dos últimos de Josué, con las voces hechas por UnDuende.
 
 Para añadir un mod que te hayan pasado, copia aquí su archivo.
 Para quitar uno, bórralo de aquí o desactívalo en el juego, en Opciones, Mods, o en el editor con Control M.

@@ -3,21 +3,23 @@
  "tipo": "mod",
  "nombre": "Nadie salió del muelle",
  "nombres": {
-  "en": "Nadie salió del muelle",
-  "pl": "Nadie salió del muelle",
-  "pt": "Nadie salió del muelle",
-  "ru": "Nadie salió del muelle",
-  "vi": "Nadie salió del muelle",
-  "zh": "Nadie salió del muelle"
+  "en": "Nobody left the dock",
+  "pl": "Nikt nie wyszedł z nabrzeża",
+  "pt": "Ninguém saiu do cais",
+  "ru": "Из порта никто не вышел",
+  "vi": "Không ai ra khỏi bến cảng",
+  "zh": "没人离开那个码头",
+  "de": "Niemand verließ den Kai"
  },
- "descripcion": "Cincuenta y dos misiones enlazadas que empiezan con una persona desaparecida en Puerto Bravo y acaban, dos temporadas después, en el juicio contra los que se la llevaron. Se juega sin conexión.",
+ "descripcion": "Cincuenta y dos misiones enlazadas que empiezan con una persona desaparecida en Puerto Bravo y acaban, dos temporadas después, en el juicio contra los que se la llevaron. Se juega sin conexión. Hecho por Josué; voces de UnDuende.",
  "descripciones": {
-  "en": "Fifty-two linked missions that begin with a missing person in Puerto Bravo and end, two seasons later, in the trial of the people who took her. Playable offline.",
-  "pl": "Pięćdziesiąt dwie połączone misje, które zaczynają się od zaginionej osoby w Puerto Bravo, a kończą, dwa sezony później, procesem tych, którzy ją zabrali. Gra się offline.",
-  "pt": "Cinquenta e duas missões encadeadas que começam com uma pessoa desaparecida em Puerto Bravo e terminam, duas temporadas depois, no julgamento de quem a levou. Joga-se offline.",
-  "ru": "Пятьдесят две связанные миссии, которые начинаются с пропавшего человека в Пуэрто-Браво и заканчиваются два сезона спустя судом над теми, кто его забрал. Играется без подключения к сети.",
-  "vi": "Năm mươi hai nhiệm vụ nối tiếp nhau, bắt đầu bằng một người mất tích ở Puerto Bravo và kết thúc, hai mùa sau, bằng phiên tòa xử những kẻ đã bắt cô ấy. Chơi được ngoại tuyến.",
-  "zh": "五十二个串起来的任务，从波多布拉沃一个失踪的人开始，两个赛季之后，以对那些把她带走的人的审判收尾。可以离线玩。"
+  "en": "Fifty-two linked missions that begin with a missing person in Puerto Bravo and end, two seasons later, in the trial of the people who took her. Playable offline. Made by Josué; voices by UnDuende.",
+  "pl": "Pięćdziesiąt dwie połączone misje, które zaczynają się od zaginionej osoby w Puerto Bravo, a kończą, dwa sezony później, procesem tych, którzy ją zabrali. Gra się offline. Autor: Josué; głosy: UnDuende.",
+  "pt": "Cinquenta e duas missões encadeadas que começam com uma pessoa desaparecida em Puerto Bravo e terminam, duas temporadas depois, no julgamento de quem a levou. Joga-se offline. Feito por Josué; vozes de UnDuende.",
+  "ru": "Пятьдесят две связанные миссии, которые начинаются с пропавшего человека в Пуэрто-Браво и заканчиваются два сезона спустя судом над теми, кто его похитил. Играется без подключения к сети. Автор: Josué; голоса: UnDuende.",
+  "vi": "Năm mươi hai nhiệm vụ nối tiếp nhau, bắt đầu bằng một người mất tích ở Puerto Bravo và kết thúc, hai mùa sau, bằng phiên tòa xử những kẻ đã bắt cô ấy. Chơi được ngoại tuyến. Tác giả: Josué; giọng đọc: UnDuende.",
+  "zh": "五十二个串起来的任务，从布拉沃港一个失踪的人开始，两季之后，以对那些把她带走的人的审判收尾。可以离线玩。作者：Josué；配音：UnDuende。",
+  "de": "Zweiundfünfzig zusammenhängende Missionen, die mit einer vermissten Frau in Puerto Bravo beginnen und zwei Staffeln später mit dem Prozess gegen die enden, die sie verschleppt haben. Wird offline gespielt. Gemacht von Josué; Stimmen von UnDuende."
  },
  "archivos": [
   {
@@ -48,6 +50,10 @@
   {
    "origen": "../../traduccion/zh/mods/nadie_salio_del_muelle.json",
    "destino": "data/idiomas/zh/mods/nadie_salio_del_muelle.json"
+  },
+  {
+   "origen": "../../traduccion/de/mods/nadie_salio_del_muelle.json",
+   "destino": "data/idiomas/de/mods/nadie_salio_del_muelle.json"
   },
   {
    "carpeta": "../../data/voces/nadie_salio_del_muelle_es",

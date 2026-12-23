@@ -2,6 +2,7 @@
  "info": {
   "nombre": "Nadie salió del muelle",
   "autor": "Josué",
+  "voces": "UnDuende",
   "version": "1.4",
   "sin_conexion": "si",
   "descripcion": "Cincuenta y dos misiones enlazadas que empiezan con una persona desaparecida en Puerto Bravo y acaban, dos temporadas después, en el juicio contra los que se la llevaron. Se juega sin conexión.",
@@ -2754,7 +2755,7 @@
       ],
       [
        "Farero",
-       "Si te quedas esta noche, lo vas a oír tú mismo. El motor de un barco grande se oye desde aquí arriba."
+       "Si te quedas esta noche, lo vas a oír tú [mismo|misma]. El motor de un barco grande se oye desde aquí arriba."
       ]
      ]
     },

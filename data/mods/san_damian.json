@@ -2,10 +2,12 @@
  "info": {
   "nombre": "San Damián, la ciudad del asfalto",
   "autor": "Josué",
+  "voces": "UnDuende",
   "version": "1.0",
-  "descripcion": "San Damián es una ciudad de costa que vive del puerto, de las salinas y del asfalto. No es tan grande como Puerto Bravo y no perdona: en La Chumbera y en El Muelle Viejo manda quien tiene algo que perder, y en El Ensanche y La Alameda viven los que prefieren no enterarse. Tiene diez barrios y tres bandas que se reparten las calles. Tiene policía propia, casino, mercado, centro comercial, central de cargas, aeropuerto y estación de tren. La campaña son once misiones y la presenta entera. Se juega sin conexión y en un servidor.",
+  "descripcion": "San Damián es una ciudad de costa que vive del puerto, de las salinas y del asfalto. No es tan grande como Puerto Bravo y no perdona: en La Chumbera y en El Muelle Viejo manda quien tiene algo que perder, y en El Ensanche y La Alameda viven los que prefieren no enterarse. Tiene diez barrios y tres bandas que se reparten las calles. Tiene policía propia, casino, mercado, centro comercial, central de cargas, aeropuerto y estación de tren. La campaña son once misiones y la presenta entera. Se juega sin conexión.",
   "formato": 2,
-  "id": "san_damian-86f00ff6"
+  "id": "san_damian-86f00ff6",
+  "sin_conexion": true
  },
  "lugares": [
   {
@@ -1214,7 +1216,7 @@
     },
     {
      "id": "sd_nautica",
-     "nombre": "Náutica Costa Brava",
+     "nombre": "Náutica Costa de Sal",
      "tipo": "nautica",
      "bloque": [
       2,
@@ -1684,7 +1686,7 @@
      ],
      "lado": "N",
      "pos": 36,
-     "desc": "Una iglesia de piedra con una torre corta y un santo en la fachada al que le falta un brazo desde la guerra. Abre para misa y para los que necesitan hablar con alguien.",
+     "desc": "Una iglesia de piedra con una torre corta y un santo en la fachada al que le falta un brazo desde una riada vieja. Abre para misa y para los que necesitan hablar con alguien.",
      "sonido": "lugar_iglesia"
     },
     {
@@ -3501,7 +3503,7 @@
     },
     {
      "id": "calamares",
-     "nombre": "Calamares a la andaluza",
+     "nombre": "Calamares rebozados",
      "tipo": "comida",
      "precio": 8,
      "hambre": 40
@@ -3748,10 +3750,11 @@
    "nombre": "Peluquería La Percha",
    "servicios": [
     "pelo",
-    "barba"
+    "barba",
+    "estetica"
    ],
    "precio_factor": 0.9,
-   "desc": "Dos sillones, un espejo grande y una radio puesta en la emisora de la ciudad. Cortan el pelo y arreglan barbas sin prisa."
+   "desc": "Dos sillones, un espejo grande y una radio puesta en la emisora de la ciudad. Cortan el pelo, arreglan barbas y depilan sin prisa."
   },
   {
    "id": "sd_tatuajes",
