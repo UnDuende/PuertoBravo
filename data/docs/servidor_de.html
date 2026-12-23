@@ -420,16 +420,29 @@ a { color: #9fd0ff; }
 <li><code>temporada</code> nennt den Stand und die Ereignisliste. <code>temporada lanzar cargamento 30</code> startet dieses Ereignis für dreißig Minuten; ohne Minuten gelten die aus den Daten. <code>temporada programar cerco_puerto 21:30</code> setzt es auf diese Uhrzeit deiner Uhr, die Minuten kannst du dahinter angeben. <code>temporada parar</code> beendet das laufende, und <code>temporada quitar</code> sagt die geplanten ab.</li>
 </ul>
 <h3>Die Straße zwischen Spielern: Nachrichten, Echos, Jobbörse, Meldung und Saison</h3>
-<p>Seit 1.8.3 betreibt der Server fünf Dinge, die alle Spieler teilen. Jedes schaltest du in den Einstellungen unter Straße, Markt und Saison ein oder aus, ohne Neustart.</p>
+<p>Seit 1.8.3 betreibt der Server fünf Dinge und seit 1.8.9 sechs, die alle Spieler teilen. Jedes schaltest du in den Einstellungen unter Straße, Markt und Saison ein oder aus, ohne Neustart.</p>
 <ul>
 <li>Nachrichten: Ein Spieler hinterlässt dort, wo er ist, eine Nachricht aus ein oder zwei Sätzen einer festen Liste, etwa Vorsicht: Polizei oder Gutes Versteck; freien Text gibt es nicht. Wer in der Nähe vorbeikommt, hört sie und bewertet sie. Sie verfallen nach zwei Tagen von selbst, jeder hat nur wenige, und die von mehreren schlecht bewerteten verschwinden.</li>
 <li>Echos: Wo ein Spieler fällt, bleibt ein paar Minuten ein Echo, das sagt, was ihm passiert ist: ein anderer Spieler, die Polizei, das Wasser, ein Unfall oder die Straße.</li>
 <li>Die Jobbörse: Ein Spieler verlangt Gegenstände oder Waren zu einem Preis, und ein anderer erfüllt es, auch wenn beide nicht gleichzeitig da sind.</li>
+<li>Die Aufträge zwischen Spielern, seit 1.8.9: In der Auftragsbörse beauftragt ein Spieler andere mit etwas aus einer Liste und hinterlegt den Lohn; ein anderer nimmt an und erledigt es, und wer zahlt, bestätigt es.</li>
 <li>Die Wirtschaftsmeldung: Die Schwarzmarktpreise aller hängen davon ab, was jeder verkauft, und jeden Spielmontag liest der Piratensender die Meldung vor.</li>
 <li>Saisonereignisse: Du startest sie vom Verwaltungsfenster oder mit dem Befehl <code>temporada</code>. Mitgeliefert sind eine Hafenbelagerung, eine abzufangende Lieferung, eine Feier mit Lieferbonus, eine nächtliche Razzia und ein Busstreik. Der Piratensender kündigt Beginn und Ende an, und sie wirken wirklich: Bei einer Belagerung steigt die Fahndung schneller; eine Lieferung geht an den Ersten, der sie direkt daneben abfängt; bei einer Feier bringen die Jobs der Liste einen Bonus.</li>
 </ul>
 <p>Es braucht das Spiel ab 1.8.3: Der Server sagt an, dass er es hat, und jedes Spiel meldet, ob es das kennt. Ein älteres Spiel bekommt nichts davon, außer den Durchsagen des Piratensenders und den Meldungen, die es wie einen normalen Hinweis erreichen. Was dafür nötig ist, die Sätze, die Gegenstände und die Ereignisse, kommt mit der Spielwelt in einem Abschnitt, der nicht zum Fingerabdruck gehört; die Welt des Servers ändert sich also nicht. Fehlt er, nutzt der Server die eingebaute Kopie, die er mitbringt.</p>
 <p>Der Server prüft alles. Zettel enthalten nur Sätze aus der Liste, und jedes Konto stimmt einmal ab. Echos enthalten nur Ursachen aus der Liste, eines je zwanzig Sekunden und Spieler, und die Ursache „ein anderer Spieler“ setzt nur der Server. In der Auftragsbörse bucht der Server die Hinterlegung mit seinem eigenen Geldstand ab, prüft Gegenstand, Menge und Preis und wickelt den Tausch in einem Zug ab: Das Geld kommt aus der Hinterlegung und wird nie erschaffen, und was der Erfüllende abliefert, bekommt er zurück, wenn es nicht gültig ist. Die Sendung kann man nur direkt neben ihr abfangen.</p>
+<h4>Die Aufträge zwischen Spielern</h4>
+<p>Der Server kann nicht wissen, ob jemand ein Paket überbracht oder ein Lokal bewacht hat; was er verwahrt, sind also das Geld und die Fristen. In der Vorgabe und in echten Stunden:</p>
+<ul>
+<li>Ein Auftrag wartet 48 Stunden darauf, dass ihn jemand annimmt. Tut es niemand, oder zieht ihn die auftraggebende Person vorher zurück, geht das hinterlegte Geld vollständig zurück.</li>
+<li>Wer ihn annimmt, hat 24 Stunden, um ihn zu erledigen. In dieser Zeit lässt er sich nicht zurückziehen. Wird er nicht erledigt, geht das hinterlegte Geld vollständig zurück.</li>
+<li>Ist er als erledigt gemeldet, hat die zahlende Person 72 Stunden, um ihn zu bestätigen oder abzulehnen. Einmal abgelehnt, läuft er mit neuer Frist weiter; beim zweiten Mal wird er geschlossen, und das hinterlegte Geld geht zurück.</li>
+<li>Antwortet sie nicht, entscheidet <code>encargos_sin_respuesta</code>: <code>paga</code>, die Vorgabe; <code>devuelve</code> oder <code>mitad</code>. Ein schon angenommener Auftrag wird so abgeschlossen, wie es bei der Annahme eingestellt war.</li>
+<li>Jeder Spieler kann drei ausgeschriebene und zwei angenommene haben, von 100 bis 50.000 Euro. Diese Zahlen, die Fristen und die Liste dessen, womit man beauftragen kann, kommen mit der Spielwelt und lassen sich im Mod-Editor ändern.</li>
+</ul>
+<p>Steht der Server länger als zehn Minuten still, wird diese Zeit zu den Fristen addiert. Mit <code>encargos_jugadores = no</code> werden keine mehr ausgeschrieben oder angenommen, und die bestehenden laufen mit ihren Fristen aus. Was ausgezahlt wird, hält <code>lonja_tope_hora</code> ein.</p>
+<p>Das Geld wird nie erschaffen und nie zweimal gezahlt: Der Auftrag verschwindet aus der Liste, und die Zahlung wird beim selben Speichern vermerkt, und jede Zahlung hat ihre Nummer, die vermerkt bleibt, bis die gespeicherte Figur ankommt, die das Geld bekommen hat. Bricht die Verbindung mittendrin ab, wird sie noch einmal geschickt und nicht ein zweites Mal ausgezahlt. Das gilt, wenn der Server das Geld führt, mit <code>economia = si</code>; mit <code>no</code> sagt das Spiel jedes Einzelnen, was er hat, wie bei allem anderen.</p>
+<p>Einem Spiel vor 1.8.9 wird nichts davon geschickt, außer dem, womit es selbst beauftragt wird: Es sieht das als einen Vertrag der Gemeinschaft, was es früher war, und nimmt ihn an und bezahlt ihn wie immer. Verträge, die noch gespeichert waren, werden beim Start von selbst zu Aufträgen.</p>
 
 <h2 id="versiones">17. Mit verschiedenen Spielversionen spielen</h2>
 <p>Leute mit verschiedenen Spielversionen können auf deinem Server zusammen spielen. Niemand fliegt raus, weil er zurückliegt oder voraus ist: Abgewiesen wird man wegen der Version nur, wenn du das mit der Mindestversion verlangst. Und von da an werden alle so weit wie möglich gleichgestellt.</p>
@@ -704,7 +717,7 @@ a { color: #9fd0ff; }
 <li>Die Netzwerkadresse dessen, der sich verbindet, wird nur dann ins Protokoll geschrieben und nur im Verwaltungsfenster gezeigt, wenn du <code>registro_ip = si</code> setzt. Vorgabe: nein.</li>
 <li>Chatnachrichten werden nicht gespeichert, auch nicht die der Rollenspielkanäle. Die Profilzeile, die jeder schreibt, schon, bei seinem Konto, und sie wird mit ihm gelöscht.</li>
 <li>Vom Radio in Fahrzeugen läuft nur der Kurzname eines Spielsenders über den Server, und er wird nicht gespeichert.</li>
-<li>Seit 1.8.3, die Straße zwischen Spielern: Zettel, Aufträge der Auftragsbörse mit ihren Hinterlegungen und offenen Lieferungen, Schwarzmarktpreise und Saisonereignisse liegen in den Daten des Servers und überstehen Neustarts und Ausfälle. Jeder Zettel trägt den Namen dessen, der ihn hinterlassen hat, und löscht sich nach Ablauf selbst. Die Echos der Gefallenen leben nur im Arbeitsspeicher und werden nicht aufbewahrt.</li>
+<li>Seit 1.8.3, die Straße zwischen Spielern: Zettel, Aufträge der Auftragsbörse mit ihren Hinterlegungen und offenen Lieferungen, seit 1.8.9 die Aufträge zwischen Spielern, die noch ausstehenden Zahlungen und wie viele jeder erledigt und bezahlt hat, Schwarzmarktpreise und Saisonereignisse liegen in den Daten des Servers und überstehen Neustarts und Ausfälle. Jeder Zettel trägt den Namen dessen, der ihn hinterlassen hat, und löscht sich nach Ablauf selbst. Die Echos der Gefallenen leben nur im Arbeitsspeicher und werden nicht aufbewahrt.</li>
 <li>Seit 1.8.6, bei eingeschalteten Online-Inhalten: das Prüfprotokoll der Abrechnungen jedes Spielers (die Quelle, was gemeldet, was angenommen, was gekürzt wurde, und die Auffälligkeiten), das sich nach den Tagen aus <code>auditoria_dias</code> selbst löscht; und im Konto das Buch des Privaten: die gekauften eigenen Geschäfte, die schon ausgezahlten Missionen der Geschichten, die Auffälligkeiten und das Zurückbehaltene. Laufende private Szenen werden gespeichert, damit man sie nach einem Ausfall zurückholen kann.</li>
 <li>Das Zugangspasswort, falls du eines benutzt, steht in <code>servidor.conf</code>: Gib diese Datei nicht weiter.</li>
 <li>Betreibst du einen Server, der Fremden offensteht, bist du für ihre Daten verantwortlich: Sag es deinen Leuten und lösche das Konto jedes Einzelnen, der darum bittet. Das geht mit dem Knopf Konto löschen im Reiter Konten des Verwaltungsfensters oder mit dem Befehl <code>borrarcuenta</code> und dem Namen.</li>
@@ -840,6 +853,7 @@ a { color: #9fd0ff; }
 <li><strong>Die illegalen Kämpfe und sie anzeigen</strong>: wird online gespielt. Version: 1.8.9. Mindestprofil: volles Rollenspiel. Wo man hineingeht: Nachts, in den Tavernen und auf den Schrottplätzen; die Anzeige auf einer Wache.</li>
 <li><strong>Die Viehzucht auf dem Hof, die Bienenstöcke und das Landleben</strong>: wird online gespielt. Version: 1.8.9. Mindestprofil: volles Rollenspiel. Wo man hineingeht: In der Genossenschaft von Villaseca, Dein Hof; das Landhaus im Menü eines Hauses von dir in einem Dorf.</li>
 <li><strong>Das Schlimme auf dem Land: Viehdiebe, Wildschweine und die Straftaten auf dem Land</strong>: online, in einer privaten Szene. Version: 1.8.9. Mindestprofil: volles Rollenspiel. Wo man hineingeht: In der Genossenschaft von Villaseca, Dein Hof; die Anzeige in der Kaserne.</li>
+<li><strong>Der Korb der Kleiderläden und das Essen vom Auto aus</strong>: wird online gespielt. Version: 1.8.9. Mindestprofil: Basis. Wo man hineingeht: In den Kleiderläden und im Auto an einem Imbiss mit Autoschalter.</li>
 <li><strong>Der Baumodus</strong>: nur offline. Version: 1.8.4. Mindestprofil: keiner. Wo man hineingeht: Im Baumodus. Warum: Bauen verändert die Karte für alle; auf einem Server geht das nicht.</li>
 <li><strong>Das Wetter und die Länge des Tages</strong>: nur offline. Version: 1.8.3. Mindestprofil: keiner. Wo man hineingeht: Unter „Optionen“: das Wetter und die Länge des Tages. Warum: Wetter und Uhrzeit bestimmt die gemeinsame Uhr des Servers.</li>
 <li><strong>Die Welt, die sich nach und nach öffnet</strong>: nur offline. Version: 1.8.5. Mindestprofil: keiner. Wo man hineingeht: Beim Start eines Spiels. Warum: auf einem Server ist die ganze Welt für alle offen.</li>
@@ -860,6 +874,11 @@ a { color: #9fd0ff; }
 <li><strong>Marli, die Heilerin von Fuentefría, und ihre Schutzzauber</strong>: nur offline. Version: 1.8.7. Mindestprofil: keiner. Wo man hineingeht: In Marlis Hütte, hoch oben auf dem Berg über Fuentefría. Warum: ihre Schutzzauber verändern, wie andere dich sehen, wie oft du getroffen wirst und dein Glück, und auf einem Server müsste der Server das für alle gleich entscheiden. Ihre Hütte, ihre Sprechstunden und ihre Schutzzauber spielst du in deinem eigenen Spiel, ohne Verbindung.</li>
 <li><strong>Die Geschichte „Das Geheimnis der verschwundenen Kinder“</strong>: nur offline. Version: 1.8.7. Mindestprofil: keiner. Wo man hineingeht: In Marlis Hütte, mit der Option „Geschichten mit heiklen Themen“. Warum: es ist eine Geschichte für eine einzige Hauptfigur, mit Entscheidungen, die Marli und Fuentefría verändern, und auf einem Server gehört die Welt allen. Sie wird in deinem eigenen Spiel gespielt, ohne Verbindung.</li>
 <li><strong>Schmutzige Geschäfte: der Maulwurf auf der Wache, der Anwalt der Bande, der Casinobesitzer und die Anschläge auf die Polizei</strong>: nur offline. Version: 1.8.7. Mindestprofil: keiner. Wo man hineingeht: Auf dem Handy unter „Schmutzige Geschäfte“, und im Casino das Treffen mit der Leitung. Warum: sie ändern, wann die Polizei ausrückt, die Razzien, die Beweise und die Prozesse, und auf einem Server gehören Polizei und Justiz allen. Sie werden in deinem eigenen Spiel gespielt, ohne Verbindung.</li>
+<li><strong>Die Wohnung putzen</strong>: nur offline. Version: 1.8.9. Mindestprofil: keiner. Wo man hineingeht: Im Menü einer deiner Wohnungen, mit der Option Die Wohnung putzen. Warum: Jede Aufgabe dauert ihre Minuten, und auf einem Server gehört die Uhr allen. Man spielt es in der eigenen Partie, offline.</li>
+<li><strong>Die Orte, die dich ungepflegt nicht hineinlassen</strong>: nur offline. Version: 1.8.9. Mindestprofil: keiner. Wo man hineingeht: An der Tür teurer Restaurants, der Juweliere und anderer Orte, mit eigener Option. Warum: Es gehört zur Kleidung, die schmutzig wird und sich abnutzt, und die zählt auf einem Server nicht. Man spielt es in der eigenen Partie, offline.</li>
+<li><strong>Deine Sachen, während du im Gefängnis bist</strong>: nur offline. Version: 1.8.9. Mindestprofil: keiner. Wo man hineingeht: Wenn du aus dem Gefängnis kommst, und unter Optionen, Deine Sachen, während du im Gefängnis bist. Warum: Auf einem Server regelt der Server die Festnahme, und es gibt keine Strafen, die man tageweise absitzt. Man spielt es in der eigenen Partie, offline.</li>
+<li><strong>Am Ende eines Dates: zusammenbleiben, nach Hause begleiten oder sich verabschieden</strong>: nur offline. Version: 1.8.9. Mindestprofil: keiner. Wo man hineingeht: Am Ende eines Dates. Warum: Auf einem Server gibt es keine Dates mit den Leuten aus deinem Privatleben. Man spielt es in der eigenen Partie, offline.</li>
+<li><strong>Das Leben zu Hause: die Geschwister, die Gelüste in der Schwangerschaft und die Einladungen deiner Partnerperson</strong>: nur offline. Version: 1.8.9. Mindestprofil: keiner. Wo man hineingeht: Auf dem Handy, Deine Familie. Warum: Auf einem Server gibt es weder Kinder noch Zusammenleben: Deine Familie ist in deiner Partie, offline.</li>
 </ul>
 <!-- PARIDAD:FIN -->
 <h3>Das Bürgermeisteramt online</h3>
@@ -1604,6 +1623,24 @@ a { color: #9fd0ff; }
 <ul>
 <li>Werte: si oder no.</li>
 <li>Vorgabe: <code>si</code>.</li>
+<li>Gilt ohne Neustart des Servers.</li>
+</ul>
+<h4>Aufträge zwischen Spielern: <code>encargos_jugadores</code></h4>
+<p>Bei Ja kann ein Spieler einen anderen mit etwas beauftragen, aus einer Liste: ein Paket überbringen, ein Lokal bewachen, bei einem Coup fahren. Der Server zieht den Lohn sofort ein und verwahrt ihn als Hinterlegung; ein anderer Spieler nimmt an und erledigt es, und wer beauftragt hat, bestätigt es, damit das Geld ausgezahlt wird. Nimmt ihn niemand an, wird er nicht rechtzeitig erledigt oder vor der Annahme zurückgezogen, geht das hinterlegte Geld vollständig zurück. Dafür braucht es die Version 1.8.9 des Spiels oder eine neuere. Bei Nein werden keine mehr ausgeschrieben oder angenommen; die bestehenden laufen mit ihren Fristen aus.</p>
+<ul>
+<li>Werte: si oder no.</li>
+<li>Vorgabe: <code>si</code>.</li>
+<li>Gilt ohne Neustart des Servers.</li>
+</ul>
+<h4>Aufträge: wenn die zahlende Person nicht antwortet: <code>encargos_sin_respuesta</code></h4>
+<p>Was geschieht, wenn ein Spieler meldet, dass er einen Auftrag erledigt hat, und die auftraggebende Person ihn nicht innerhalb der Frist bestätigt oder ablehnt; sie beträgt in der Vorgabe 72 Stunden. Bei „paga“ bekommt das Geld, wer ihn erledigt hat; bei „devuelve“ geht das hinterlegte Geld an die auftraggebende Person zurück; bei „mitad“ bekommen beide die Hälfte. Beide erfahren es. Ein schon angenommener Auftrag wird so abgeschlossen, wie es bei der Annahme eingestellt war.</p>
+<ul>
+<li>Werte:<ul>
+<li><code>paga</code>: bezahlt wird, wer ihn erledigt hat.</li>
+<li><code>devuelve</code>: geht an die auftraggebende Person zurück.</li>
+<li><code>mitad</code>: die Hälfte für beide.</li>
+</ul></li>
+<li>Vorgabe: <code>paga</code>.</li>
 <li>Gilt ohne Neustart des Servers.</li>
 </ul>
 <h4>Spielergemeinschaft: <code>comunidad_jugadores</code></h4>

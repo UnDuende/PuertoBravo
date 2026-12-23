@@ -26862,5 +26862,6 @@
   "Solo para pruebas. De serie, no: si alguien entra con su personaje desde otro sitio, la sesión anterior se cierra.": "Chỉ dùng để thử nghiệm. Mặc định là tắt: nếu ai đó đăng nhập nhân vật từ nơi khác, phiên đăng nhập trước sẽ bị ngắt.",
   "Valores: si o no.": "Các giá trị: si (bật) hoặc no (tắt).",
   "tiene que ser si o no": "phải là si (bật) hoặc no (tắt)",
-  "Marcarlo en el GPS": "Đánh dấu trên GPS"
+  "Marcarlo en el GPS": "Đánh dấu trên GPS",
+  "Sigue, que ya casi estás.": "Cố lên, sắp xong rồi."
 }

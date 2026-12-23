@@ -420,16 +420,29 @@ a { color: #9fd0ff; }
 <li><code>temporada</code> đọc trạng thái và danh sách sự kiện. <code>temporada lanzar cargamento 30</code> phát động sự kiện đó trong ba mươi phút; không ghi số phút thì dùng số phút trong dữ liệu. <code>temporada programar cerco_puerto 21:30</code> hẹn nó vào giờ đó theo đồng hồ của bạn, và phía sau bạn có thể thêm số phút. <code>temporada parar</code> kết thúc sự kiện đang diễn ra, còn <code>temporada quitar</code> hủy các sự kiện đã lên lịch.</li>
 </ul>
 <h3>Đường phố chung giữa người chơi: ghi chú, tiếng vọng, chợ cá, bản tin và mùa</h3>
-<p>Từ bản 1.8.3, máy chủ quản lý năm thứ mà mọi người chơi cùng chia sẻ. Mỗi thứ được bật hoặc tắt trong cấu hình, ở mục Đường phố, chợ và mùa, và được áp dụng ngay mà không cần khởi động lại.</p>
+<p>Từ bản 1.8.3, máy chủ quản lý năm thứ, và từ bản 1.8.9 là sáu, mà mọi người chơi cùng chia sẻ. Mỗi thứ được bật hoặc tắt trong cấu hình, ở mục Đường phố, chợ và mùa, và được áp dụng ngay mà không cần khởi động lại.</p>
 <ul>
 <li>Ghi chú: người chơi để lại tại chỗ mình đứng một ghi chú gồm một hoặc hai câu chọn từ một danh sách cố định, như Cẩn thận: cảnh sát hoặc Chỗ trốn tốt; không có văn bản tự do. Ai đi ngang qua gần đó sẽ nghe thấy và đánh giá nó. Ghi chú tự hết hạn sau hai ngày, mỗi người chơi chỉ có vài ghi chú, và những ghi chú bị nhiều người đánh giá xấu sẽ biến mất.</li>
 <li>Tiếng vọng: nơi một người chơi gục ngã sẽ còn lại trong vài phút một tiếng vọng cho biết chuyện gì đã xảy ra với họ: một người chơi khác, cảnh sát, nước, một tai nạn hay đường phố.</li>
 <li>Chợ cá nhận đơn đặt hàng: một người chơi đặt mua đồ vật hoặc hàng hóa với một mức giá, và người khác hoàn thành đơn đó dù hai người không cùng lúc trực tuyến.</li>
+<li>Việc nhờ giữa người chơi, từ bản 1.8.9: trong chợ cá, một người chơi nhờ làm một việc trong danh sách và để tiền công làm tiền đặt cọc; người khác nhận và làm, rồi người trả tiền xác nhận.</li>
 <li>Bản tin kinh tế: giá ở chợ đen của mọi người phụ thuộc vào những gì mỗi người bán ra, và mỗi thứ Hai trong game, đài phát thanh lậu đọc bản tin.</li>
 <li>Các sự kiện theo mùa: do bạn phát động, từ bảng điều khiển hoặc bằng lệnh <code>temporada</code>. Các sự kiện có sẵn là một vòng vây ở cảng, một chuyến hàng cần chặn, một lễ hội có tiền thưởng cho các chuyến giao hàng, một cuộc đột kích ban đêm và một cuộc đình công xe buýt. Đài phát thanh lậu thông báo khi chúng bắt đầu và khi kết thúc, và chúng có tác dụng thật: trong một vòng vây, mức truy nã của cảnh sát tăng nhanh hơn; chuyến hàng thuộc về người đầu tiên chặn được nó, ngay bên cạnh nó; trong lễ hội, các công việc trong danh sách được trả thêm tiền thưởng.</li>
 </ul>
 <p>Cần trò chơi bản 1.8.3 trở lên: máy chủ thông báo là mình có những thứ này, và mỗi trò chơi cho biết nó có hiểu chúng không. Trò chơi bản cũ hơn không nhận được gì từ những thứ này, trừ các thông báo của đài phát thanh lậu và bản tin, được gửi tới như một thông báo bình thường. Những gì cần thiết, gồm các câu, các mặt hàng và các sự kiện, nằm trong thế giới của trò chơi ở một mục không tính vào dấu vân tay, nên không làm thay đổi thế giới của máy chủ; nếu thiếu, máy chủ dùng bản có sẵn mà nó mang theo.</p>
 <p>Máy chủ kiểm tra mọi thứ. Ghi chú chỉ được chứa các câu trong danh sách, và mỗi tài khoản chỉ bỏ phiếu một lần. Tiếng vọng chỉ được chứa các nguyên nhân trong danh sách, mỗi người chơi một tiếng vọng mỗi hai mươi giây, và nguyên nhân «một người chơi khác» chỉ máy chủ mới được ghi. Ở chợ cá, máy chủ thu tiền đặt cọc theo sổ sách tiền của chính nó, kiểm tra mặt hàng, số lượng và giá, rồi thực hiện trao đổi một lần duy nhất: tiền lấy từ khoản đặt cọc và không bao giờ được tạo ra từ hư không, còn những gì người hoàn thành đơn giao ra sẽ được trả lại cho họ nếu không hợp lệ. Chuyến hàng chỉ có thể bị chặn khi đứng ngay bên cạnh nó.</p>
+<h4>Việc nhờ giữa người chơi</h4>
+<p>Máy chủ không thể biết ai đó đã giao một gói hàng hay đã canh một cơ sở hay chưa, nên thứ nó giữ là tiền và các thời hạn. Theo mặc định, tính bằng giờ thực:</p>
+<ul>
+<li>Một việc chờ 48 giờ để có người nhận. Nếu không ai nhận, hoặc nếu người đăng rút lại trước đó, tiền đặt cọc được trả lại nguyên vẹn.</li>
+<li>Người nhận có 24 giờ để làm. Trong lúc đó không thể rút việc. Nếu người đó không làm, tiền đặt cọc được trả lại nguyên vẹn.</li>
+<li>Khi người đó báo đã xong, người trả tiền có 72 giờ để xác nhận hoặc từ chối. Bị từ chối một lần, việc được làm tiếp với thời hạn mới; đến lần thứ hai, việc đóng lại và tiền đặt cọc được trả lại.</li>
+<li>Nếu không trả lời, việc được giải quyết theo <code>encargos_sin_respuesta</code>: <code>paga</code>, là mặc định; <code>devuelve</code>, hoặc <code>mitad</code>. Một việc đã được nhận sẽ được giải quyết theo cài đặt lúc nhận.</li>
+<li>Mỗi người chơi có thể đăng ba việc và nhận hai việc, từ 100 đến 50.000 euro. Các con số này, các thời hạn và danh sách những việc có thể nhờ đi kèm với thế giới của trò chơi và được thay đổi bằng trình chỉnh sửa mod.</li>
+</ul>
+<p>Thời gian máy chủ dừng quá mười phút được cộng thêm vào các thời hạn. Với <code>encargos_jugadores = no</code>, không đăng và không nhận thêm được nữa, và những việc đang có sẽ kết thúc theo đúng thời hạn của chúng. Số tiền nhận được tuân theo <code>lonja_tope_hora</code>.</p>
+<p>Tiền không bao giờ tự sinh ra hay được trả hai lần: việc rời khỏi danh sách và khoản thanh toán được ghi trong cùng một lần lưu, và mỗi khoản thanh toán có số riêng, được ghi chờ cho đến khi nhân vật đã nhận tiền được lưu lại. Nếu kết nối bị ngắt giữa chừng, khoản đó được gửi lại và không bị tính tiền lần nữa. Điều này đúng khi máy chủ quản lý tiền, với <code>economia = si</code>; với <code>no</code>, số tiền mỗi người mang theo do trò chơi của người đó báo, như trong mọi thứ khác.</p>
+<p>Trò chơi bản cũ hơn 1.8.9 không nhận được gì từ những thứ này, trừ những việc được giao cho chính người chơi đó: họ thấy nó như một hợp đồng của cộng đồng, đúng như trước đây, và nhận rồi trả tiền như mọi khi. Các hợp đồng đã lưu tự chuyển thành việc nhờ khi khởi động.</p>
 
 <h2 id="versiones">17. Chơi cùng các phiên bản khác nhau của trò chơi</h2>
 <p>Những người chơi sử dụng các phiên bản trò chơi khác nhau đều có thể chơi cùng nhau trên máy chủ của bạn. Không ai bị đuổi ra ngoài chỉ vì dùng bản cũ hơn hay mới hơn: một người chơi chỉ bị từ chối do phiên bản nếu bạn chủ động yêu cầu điều đó qua tùy chọn phiên bản tối thiểu. Và từ thời điểm đó, mọi người chơi đều được đồng bộ công bằng nhất có thể.</p>
@@ -706,7 +719,7 @@ a { color: #9fd0ff; }
 <li>Địa chỉ mạng của người kết nối chỉ được ghi vào nhật ký và chỉ hiển thị trong bảng điều khiển nếu bạn đặt <code>registro_ip = si</code>. Mặc định là không.</li>
 <li>Tin nhắn trò chuyện không bao giờ được lưu lại, kể cả tin nhắn trên các kênh nhập vai. Dòng giới thiệu hồ sơ cá nhân của mỗi người chơi được lưu cùng tài khoản của họ và sẽ bị xóa khi tài khoản bị xóa.</li>
 <li>Từ radio trên phương tiện chỉ có tên viết tắt của kênh phát thanh trò chơi truyền qua máy chủ và không được lưu lại.</li>
-<li>Từ bản 1.8.3, đường phố chung giữa người chơi: các ghi chú, các đơn ở chợ cá cùng tiền đặt cọc và hàng chờ giao, giá ở chợ đen và các sự kiện theo mùa được lưu trong dữ liệu của máy chủ, và vẫn còn sau khi khởi động lại hay mất điện. Mỗi ghi chú mang tên người để lại nó, và tự xóa khi hết hạn. Tiếng vọng của những người gục ngã chỉ tồn tại trong bộ nhớ và không được lưu lại.</li>
+<li>Từ bản 1.8.3, đường phố chung giữa người chơi: các ghi chú, các đơn ở chợ cá cùng tiền đặt cọc và hàng chờ giao, từ bản 1.8.9 là việc nhờ giữa người chơi, các khoản tiền chưa nhận và số việc mỗi người đã hoàn thành và đã trả tiền, giá ở chợ đen và các sự kiện theo mùa được lưu trong dữ liệu của máy chủ, và vẫn còn sau khi khởi động lại hay mất điện. Mỗi ghi chú mang tên người để lại nó, và tự xóa khi hết hạn. Tiếng vọng của những người gục ngã chỉ tồn tại trong bộ nhớ và không được lưu lại.</li>
 <li>Từ bản 1.8.6, khi nội dung trực tuyến được bật: bản kiểm toán các lần tất toán của từng người chơi (nguồn, số đã khai, số được chấp nhận, số bị cắt và các bất thường), tự xóa sau số ngày của <code>auditoria_dias</code>; và, trong tài khoản của họ, sổ cái của phần riêng tư: các cơ sở kinh doanh riêng họ đã mua, các nhiệm vụ của Chuyện của thành phố đã nhận thưởng, các bất thường của họ và số tiền bị giữ lại. Các cảnh riêng tư đang diễn ra được lưu để có thể khôi phục sau khi mất kết nối.</li>
 <li>Mật khẩu tham gia nếu bạn sử dụng được ghi trong <code>servidor.conf</code>: đừng chia sẻ tệp đó cho người khác.</li>
 <li>Nếu bạn vận hành máy chủ mở cho người lạ, bạn chịu trách nhiệm về dữ liệu của họ: hãy thông báo cho bạn bè và xóa tài khoản của bất kỳ ai yêu cầu. Thao tác thực hiện bằng nút Xóa tài khoản trên thẻ Tài khoản trong bảng điều khiển hoặc bằng lệnh <code>borrarcuenta</code> kèm tên người chơi.</li>
@@ -842,6 +855,7 @@ a { color: #9fd0ff; }
 <li><strong>Đấu quyền trái phép và tố giác chúng</strong>: chơi được trực tuyến. Phiên bản: 1.8.9. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Ban đêm, ở quán rượu và bãi rã xe; tố giác thì ở đồn cảnh sát.</li>
 <li><strong>Chăn nuôi ở trang trại, tổ ong và cuộc sống đồng quê</strong>: chơi được trực tuyến. Phiên bản: 1.8.9. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Ở hợp tác xã Villaseca, Trang trại của bạn; nhà nghỉ đồng quê thì ở menu của một ngôi nhà của bạn trong làng.</li>
 <li><strong>Mặt trái của nông thôn: kẻ trộm gia súc, lợn rừng và tội phạm ở vùng quê</strong>: trực tuyến, trong một cảnh riêng tư. Phiên bản: 1.8.9. Hồ sơ tối thiểu: nhập vai đầy đủ. Vào từ đâu: Ở hợp tác xã Villaseca, Trang trại của bạn; tố giác thì ở đồn Dân Binh.</li>
+<li><strong>Giỏ hàng ở cửa hàng quần áo và mua đồ ăn từ trong xe</strong>: chơi được trực tuyến. Phiên bản: 1.8.9. Hồ sơ tối thiểu: cơ bản. Vào từ đâu: Ở các cửa hàng quần áo, và khi đi xe đến gần một quán ăn có quầy bán qua cửa xe.</li>
 <li><strong>Chế độ xây dựng</strong>: chỉ ngoại tuyến. Phiên bản: 1.8.4. Hồ sơ tối thiểu: không có. Vào từ đâu: Trong chế độ xây dựng. Lý do: việc xây dựng làm thay đổi bản đồ của mọi người; trên máy chủ thì không thể.</li>
 <li><strong>Thời tiết và độ dài của ngày</strong>: chỉ ngoại tuyến. Phiên bản: 1.8.3. Hồ sơ tối thiểu: không có. Vào từ đâu: Trong Tùy chọn, thời tiết và độ dài của ngày. Lý do: thời gian và giờ giấc do đồng hồ chung của máy chủ quyết định.</li>
 <li><strong>Thế giới dần dần mở ra</strong>: chỉ ngoại tuyến. Phiên bản: 1.8.5. Hồ sơ tối thiểu: không có. Vào từ đâu: Khi bắt đầu một ván chơi. Lý do: trên máy chủ, thế giới nguyên vẹn dành cho tất cả mọi người.</li>
@@ -862,6 +876,11 @@ a { color: #9fd0ff; }
 <li><strong>Marli, bà lang ở Fuentefría, và những bùa hộ thân của bà</strong>: chỉ ngoại tuyến. Phiên bản: 1.8.7. Hồ sơ tối thiểu: không có. Vào từ đâu: Trong căn chòi của Marli, trên đỉnh núi Fuentefría. Lý do: các bùa hộ thân của bà thay đổi việc người khác nhìn thấy bạn, việc họ bắn trúng bạn và vận may của bạn, mà trên máy chủ thì máy chủ phải phân xử điều đó như nhau cho mọi người. Căn chòi, các buổi xem bói và bùa hộ thân của bà được chơi trong ván của bạn, ngoại tuyến.</li>
 <li><strong>Câu chuyện «Bí mật của những đứa trẻ mất tích»</strong>: chỉ ngoại tuyến. Phiên bản: 1.8.7. Hồ sơ tối thiểu: không có. Vào từ đâu: Trong căn chòi của Marli, khi bật tùy chọn Những câu chuyện có chủ đề nhạy cảm. Lý do: là câu chuyện dành cho một nhân vật chính, với những quyết định làm thay đổi Marli và Fuentefría, mà trên máy chủ thì thế giới là của mọi người. Chơi trong ván của bạn, ngoại tuyến.</li>
 <li><strong>Những giao dịch bẩn: kẻ nằm vùng trong đồn cảnh sát, luật sư của băng, chủ sòng bạc và các phi vụ nhắm vào cảnh sát</strong>: chỉ ngoại tuyến. Phiên bản: 1.8.7. Hồ sơ tối thiểu: không có. Vào từ đâu: Trên điện thoại, mục Giao dịch bẩn; và ở sòng bạc, cuộc hẹn với kẻ cầm trịch. Lý do: thay đổi lúc cảnh sát xuất quân, các cuộc đột kích, chứng cứ và phiên tòa, còn trên máy chủ thì cảnh sát và công lý là của tất cả mọi người. Chúng diễn ra trong ván chơi của bạn, không cần kết nối.</li>
+<li><strong>Dọn nhà</strong>: chỉ ngoại tuyến. Phiên bản: 1.8.9. Hồ sơ tối thiểu: không có. Vào từ đâu: Trong menu của một căn nhà của bạn, với tùy chọn Dọn nhà. Lý do: mỗi việc nhà mất một số phút, mà trên máy chủ thì đồng hồ là của chung mọi người. Chơi trong ván của bạn, ngoại tuyến.</li>
+<li><strong>Những nơi không cho bạn vào khi trông nhếch nhác</strong>: chỉ ngoại tuyến. Phiên bản: 1.8.9. Hồ sơ tối thiểu: không có. Vào từ đâu: Ở cửa các nhà hàng sang trọng, tiệm kim hoàn và những nơi khác, với tùy chọn riêng. Lý do: nó đi cùng quần áo bị bẩn và mòn dần, thứ không được tính trên máy chủ. Chơi trong ván của bạn, ngoại tuyến.</li>
+<li><strong>Những gì của bạn khi bạn ở trong tù</strong>: chỉ ngoại tuyến. Phiên bản: 1.8.9. Hồ sơ tối thiểu: không có. Vào từ đâu: Khi ra tù, và trong Tùy chọn, Những gì của bạn khi bạn ở trong tù. Lý do: trên máy chủ, việc bắt giữ do máy chủ xử lý và không có án tù tính theo ngày. Chơi trong ván của bạn, ngoại tuyến.</li>
+<li><strong>Khi kết thúc buổi hẹn: đi tiếp cùng nhau, đưa về hoặc chào tạm biệt</strong>: chỉ ngoại tuyến. Phiên bản: 1.8.9. Hồ sơ tối thiểu: không có. Vào từ đâu: Khi buổi hẹn kết thúc. Lý do: trên máy chủ không có hẹn hò với những người trong đời sống xã hội của bạn. Chơi trong ván của bạn, ngoại tuyến.</li>
+<li><strong>Cuộc sống trong nhà: anh chị em, cơn thèm ăn khi mang thai và lời rủ của người yêu</strong>: chỉ ngoại tuyến. Phiên bản: 1.8.9. Hồ sơ tối thiểu: không có. Vào từ đâu: Trên điện thoại, Gia đình của bạn. Lý do: trên máy chủ không có con cái và cũng không sống chung: gia đình của bạn ở trong ván của bạn, ngoại tuyến.</li>
 </ul>
 <!-- PARIDAD:FIN -->
 <h3>Chức thị trưởng trực tuyến</h3>
@@ -1606,6 +1625,24 @@ a { color: #9fd0ff; }
 <ul>
 <li>Các giá trị: si (bật) hoặc no (tắt).</li>
 <li>Mặc định: <code>si</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h4>Việc nhờ giữa người chơi: <code>encargos_jugadores</code></h4>
+<p>Với si, một người chơi có thể nhờ người khác làm một việc trong danh sách: giao một gói hàng, canh một cơ sở, lái xe trong một vụ cướp. Máy chủ thu tiền công ngay và giữ làm tiền đặt cọc; người chơi khác nhận và làm, rồi người nhờ xác nhận để người kia được trả tiền. Nếu không ai nhận, nếu không làm kịp hạn hoặc nếu rút lại trước khi có người nhận, tiền đặt cọc được trả lại nguyên vẹn. Cần phiên bản 1.8.9 của trò chơi trở lên. Với no, không đăng và không nhận thêm được nữa; những việc đang có sẽ kết thúc theo đúng thời hạn của chúng.</p>
+<ul>
+<li>Các giá trị: si (bật) hoặc no (tắt).</li>
+<li>Mặc định: <code>si</code>.</li>
+<li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
+</ul>
+<h4>Việc nhờ: nếu người trả tiền không trả lời: <code>encargos_sin_respuesta</code></h4>
+<p>Làm gì khi một người chơi nói đã làm xong một việc mà người nhờ không xác nhận cũng không từ chối kịp hạn, mặc định là 72 giờ. Với paga, người làm được trả tiền; với devuelve, tiền đặt cọc trở về với người nhờ; với mitad, mỗi người một nửa. Cả hai đều được báo. Một việc đã được nhận sẽ được giải quyết theo cài đặt lúc nhận.</p>
+<ul>
+<li>Các giá trị:<ul>
+<li><code>paga</code>: người làm được trả tiền.</li>
+<li><code>devuelve</code>: trả lại cho người nhờ.</li>
+<li><code>mitad</code>: mỗi người một nửa.</li>
+</ul></li>
+<li>Mặc định: <code>paga</code>.</li>
 <li>Được áp dụng ngay mà không cần khởi động lại máy chủ.</li>
 </ul>
 <h4>Cộng đồng người chơi: <code>comunidad_jugadores</code></h4>

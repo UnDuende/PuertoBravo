@@ -420,16 +420,29 @@ a { color: #9fd0ff; }
 <li><code>temporada</code> podaje stan i listę wydarzeń. <code>temporada lanzar cargamento 30</code> uruchamia to wydarzenie na trzydzieści minut; bez minut trwa tyle, ile mówią dane. <code>temporada programar cerco_puerto 21:30</code> planuje je na tę godzinę według twojego zegara, a na końcu możesz dopisać minuty. <code>temporada parar</code> kończy trwające, a <code>temporada quitar</code> unieważnia zaplanowane.</li>
 </ul>
 <h3>Ulica między graczami: notatki, echa, targ zleceń, biuletyn i sezon</h3>
-<p>Od wersji 1.8.3 serwer prowadzi pięć rzeczy wspólnych dla wszystkich graczy. Każdą z nich włącza się albo wyłącza w konfiguracji, w sekcji Ulica, rynek i sezon, i działa to bez ponownego uruchomienia.</p>
+<p>Od wersji 1.8.3 serwer prowadzi pięć rzeczy, a od wersji 1.8.9 sześć, wspólnych dla wszystkich graczy. Każdą z nich włącza się albo wyłącza w konfiguracji, w sekcji Ulica, rynek i sezon, i działa to bez ponownego uruchomienia.</p>
 <ul>
 <li>Notatki: gracz zostawia tam, gdzie stoi, notatkę złożoną z jednego albo dwóch zdań z zamkniętej listy, na przykład Uwaga: policja albo Dobra kryjówka; nie ma wolnego tekstu. Kto przechodzi obok, słyszy ją i ocenia. Wygasają same po dwóch dniach, każdy gracz ma ich tylko kilka, a te, które kilka osób oceni źle, znikają.</li>
 <li>Echa: tam, gdzie pada gracz, przez kilka minut zostaje echo, które mówi, co mu się stało: inny gracz, policja, woda, wypadek albo ulica.</li>
 <li>Targ zleceń: gracz zamawia przedmioty albo towary po jakiejś cenie, a inny realizuje zlecenie, nawet jeśli nie grają w tym samym czasie.</li>
+<li>Zlecenia między graczami, od wersji 1.8.9: wewnątrz targu zleceń gracz zleca zrobienie czegoś, z listy, i zostawia zapłatę w depozycie; inny gracz przyjmuje zlecenie i je wykonuje, a płacący to potwierdza.</li>
 <li>Biuletyn ekonomiczny: ceny na czarnym rynku zależą od tego, co sprzedaje każdy z graczy, a w każdy poniedziałek w grze pirackie radio czyta biuletyn.</li>
 <li>Wydarzenia sezonowe: uruchamiasz je ty, z panelu albo poleceniem <code>temporada</code>. Domyślne to oblężenie portu, ładunek do przechwycenia, święto z premią za dostawy, nocna obława i strajk autobusów. Pirackie radio ogłasza je na początku i na końcu, a ich skutki są prawdziwe: podczas oblężenia poszukiwania policji rosną szybciej; ładunek bierze pierwszy, kto go przechwyci, stojąc przy nim; podczas święta prace z listy dają premię.</li>
 </ul>
 <p>Potrzebna jest gra 1.8.3 lub nowsza: serwer ogłasza, że to ma, a każda gra mówi, czy to obsługuje. Do starszej gry nic z tego nie jest wysyłane, poza ogłoszeniami pirackiego radia i biuletynem, które docierają jako zwykłe powiadomienie. To, czego potrzeba, czyli zdania, artykuły i wydarzenia, przynosi świat gry w sekcji, która nie wchodzi do odcisku, więc nie zmienia świata serwera; jeśli jej nie ma, serwer używa domyślnej kopii, którą ma u siebie.</p>
 <p>Serwer wszystko sprawdza. Notatki zawierają tylko zdania z listy, a każde konto głosuje raz. Echa zawierają tylko przyczyny z listy, jedno na dwadzieścia sekund na gracza, a przyczynę „inny gracz” ustawia tylko serwer. Na targu zleceń serwer pobiera depozyt według własnego zapisu pieniędzy, sprawdza artykuł, ilość i cenę i dokonuje wymiany za jednym razem: pieniądze wychodzą z depozytu i nigdy nie powstają z niczego, a to, co oddaje realizujący, wraca do niego, jeśli się nie nadaje. Ładunek można przechwycić tylko, stojąc przy nim.</p>
+<h4>Zlecenia między graczami</h4>
+<p>Serwer nie może wiedzieć, czy ktoś dostarczył paczkę albo pilnował lokalu, dlatego przechowuje pieniądze i terminy. Domyślnie i w prawdziwych godzinach:</p>
+<ul>
+<li>Zlecenie czeka 48 godzin, aż ktoś je przyjmie. Jeśli nikt tego nie zrobi albo zleceniodawca wycofa je wcześniej, depozyt wraca w całości.</li>
+<li>Kto je przyjmie, ma 24 godziny na wykonanie. W tym czasie nie można go wycofać. Jeśli nie zostanie wykonane, depozyt wraca w całości.</li>
+<li>Gdy wykonawca zgłosi, że jest wykonane, płacący ma 72 godziny, żeby to potwierdzić albo odrzucić. Odrzucone raz wraca do realizacji z nowym terminem; za drugim razem zostaje zamknięte i depozyt wraca.</li>
+<li>Jeśli płacący nie odpowie, sprawę rozstrzyga <code>encargos_sin_respuesta</code>: <code>paga</code>, co jest domyślne; <code>devuelve</code> albo <code>mitad</code>. Już przyjęte zlecenie rozstrzyga się według tego, co było ustawione przy przyjęciu.</li>
+<li>Każdy gracz może mieć trzy wystawione i dwa przyjęte, od 100 do 50 000 euro. Te liczby, terminy i lista tego, co można zlecić, przychodzą razem ze światem gry i zmienia się je w edytorze modów.</li>
+</ul>
+<p>Czas, przez który serwer nie działa dłużej niż dziesięć minut, dolicza się do terminów. Przy <code>encargos_jugadores = no</code> nie można już zostawiać ani przyjmować nowych, a te, które już są, kończą się według swoich terminów. Wypłaty przestrzegają <code>lonja_tope_hora</code>.</p>
+<p>Pieniądze nigdy nie powstają z niczego ani nie są wypłacane dwa razy: zlecenie znika z listy i wypłata zostaje zapisana w tym samym zapisie, a każda wypłata ma swój numer, który czeka zapisany, dopóki nie nadejdzie zapisana postać, która ją dostała. Jeśli połączenie zerwie się w trakcie, wypłata jest wysyłana jeszcze raz, ale nie wypłacana ponownie. Działa to, gdy pieniądze prowadzi serwer, przy <code>economia = si</code>; przy <code>no</code> o tym, ile kto ma, mówi jego gra, jak we wszystkim innym.</p>
+<p>Do gry starszej niż 1.8.9 nic z tego nie jest wysyłane, poza tym, co ktoś zleca właśnie temu graczowi: widzi to jako umowę społeczności, bo tym to było, i przyjmuje ją oraz płaci jak zawsze. Zapisane wcześniej umowy same zamieniają się w zlecenia przy uruchomieniu.</p>
 
 <h2 id="versiones">17. Gra na różnych wersjach gry</h2>
 <p>Na twoim serwerze mogą grać razem osoby z różnymi wersjami gry. Nikt nie jest wyrzucany za to, że ma starszą albo nowszą wersję: odrzuca się kogoś z powodu wersji tylko wtedy, gdy tego chcesz, ustawiając wersję minimalną. A poza tym wszyscy są możliwie równo traktowani.</p>
@@ -706,7 +719,7 @@ a { color: #9fd0ff; }
 <li>Adres sieciowy łączącej się osoby jest zapisywany w dzienniku i widoczny w panelu tylko wtedy, gdy ustawisz <code>registro_ip = si</code>. Domyślnie nie.</li>
 <li>Wiadomości z czatu nie są przechowywane, także te z kanałów fabularnych. Zdanie z karty, które pisze każdy gracz, jest przechowywane, razem z jego kontem, i usuwane razem z nim.</li>
 <li>Z radia w pojazdach przez serwer przechodzi tylko krótka nazwa stacji z gry, i nie jest przechowywana.</li>
-<li>Od wersji 1.8.3 ulica między graczami: notatki, zlecenia z targu zleceń z ich depozytami i oczekującymi dostawami, ceny na czarnym rynku i wydarzenia sezonowe są zapisywane w danych serwera i przetrwają ponowne uruchomienia i przerwy w zasilaniu. Każda notatka ma nazwę tego, kto ją zostawił, i usuwa się sama, gdy wygaśnie. Echa tych, którzy padają, istnieją tylko w pamięci i nie są zapisywane.</li>
+<li>Od wersji 1.8.3 ulica między graczami: notatki, zlecenia z targu zleceń z ich depozytami i oczekującymi dostawami, od wersji 1.8.9 zlecenia między graczami, wypłaty czekające na odbiór i to, ile zleceń każdy wykonał i opłacił, ceny na czarnym rynku i wydarzenia sezonowe są zapisywane w danych serwera i przetrwają ponowne uruchomienia i przerwy w zasilaniu. Każda notatka ma nazwę tego, kto ją zostawił, i usuwa się sama, gdy wygaśnie. Echa tych, którzy padają, istnieją tylko w pamięci i nie są zapisywane.</li>
 <li>Od wersji 1.8.6, przy włączonych treściach online: audyt rozliczeń każdego gracza (źródło, to, co zadeklarowano, uznano i obcięto, oraz anomalie), który sam się kasuje po upływie dni z <code>auditoria_dias</code>; a na jego koncie księga tego, co prywatne: kupione własne interesy, odebrane już misje Historii, jego anomalie i to, co zatrzymano. Sceny prywatne w toku są zapisywane, żeby można je było odzyskać po przerwie.</li>
 <li>Hasło wejścia, jeśli go używasz, jest zapisane w <code>servidor.conf</code>: nie udostępniaj tego pliku.</li>
 <li>Jeśli prowadzisz serwer otwarty dla obcych, odpowiadasz za ich dane: powiedz o tym swoim ludziom i usuń konto każdego, kto o to poprosi. Robi się to przyciskiem Usuń konto, na karcie Konta w panelu, albo poleceniem <code>borrarcuenta</code> z nazwą.</li>
@@ -842,6 +855,7 @@ a { color: #9fd0ff; }
 <li><strong>Nielegalne walki i zgłaszanie ich</strong>: gra się online. Wersja: 1.8.9. Profil minimalny: pełna rola. Gdzie się wchodzi: Nocą w tawernach i na złomowiskach; zgłoszenie na komisariacie.</li>
 <li><strong>Hodowla w gospodarstwie, ule i życie na wsi</strong>: gra się online. Wersja: 1.8.9. Profil minimalny: pełna rola. Gdzie się wchodzi: W spółdzielni w Villaseca, Twoje gospodarstwo; agroturystyka w menu twojego domu na wsi.</li>
 <li><strong>Ciemne strony wsi: złodzieje bydła, dziki i przestępstwa na wsi</strong>: online, w scenie prywatnej. Wersja: 1.8.9. Profil minimalny: pełna rola. Gdzie się wchodzi: W spółdzielni w Villaseca, Twoje gospodarstwo; zgłoszenie na posterunku.</li>
+<li><strong>Koszyk w sklepach z ubraniami i jedzenie prosto do auta</strong>: gra się online. Wersja: 1.8.9. Profil minimalny: podstawowy. Gdzie się wchodzi: W sklepach z ubraniami oraz w aucie przy lokalu z okienkiem dla kierowców.</li>
 <li><strong>Tryb budowniczego</strong>: tylko offline. Wersja: 1.8.4. Profil minimalny: żaden. Gdzie się wchodzi: W trybie budowy. Dlaczego: budowanie zmienia mapę wszystkim; na serwerze nie można budować.</li>
 <li><strong>Klimat i długość dnia</strong>: tylko offline. Wersja: 1.8.3. Profil minimalny: żaden. Gdzie się wchodzi: W Opcjach: pogoda i długość dnia. Dlaczego: czas i godzinę wyznacza wspólny zegar serwera.</li>
 <li><strong>Świat, który otwiera się powoli</strong>: tylko offline. Wersja: 1.8.5. Profil minimalny: żaden. Gdzie się wchodzi: Na początku rozgrywki. Dlaczego: na serwerze świat jest cały dla wszystkich.</li>
@@ -862,6 +876,11 @@ a { color: #9fd0ff; }
 <li><strong>Marli, uzdrowicielka z Fuentefría, i jej ochrony</strong>: tylko offline. Wersja: 1.8.7. Profil minimalny: żaden. Gdzie się wchodzi: W chacie Marli, wysoko na górze Fuentefría. Dlaczego: jej ochrony zmieniają to, jak cię widzą, jak często cię trafiają, i twoje szczęście, a na serwerze rozstrzyga to serwer, dla wszystkich jednakowo. Jej chata, porady i ochrony działają w twojej rozgrywce, bez połączenia.</li>
 <li><strong>Historia „Tajemnica zaginionych dzieci”</strong>: tylko offline. Wersja: 1.8.7. Profil minimalny: żaden. Gdzie się wchodzi: W chacie Marli, z opcją Historie o trudnych tematach. Dlaczego: to historia dla jednego bohatera, z decyzjami, które zmieniają Marli i Fuentefría, a na serwerze świat należy do wszystkich. Gra się w nią w twojej rozgrywce, bez połączenia.</li>
 <li><strong>Brudne interesy: wtyczka w komisariacie, adwokat bandy, właściciel kasyna i skoki na policję</strong>: tylko offline. Wersja: 1.8.7. Profil minimalny: żaden. Gdzie się wchodzi: W telefonie Brudne interesy; a w kasynie spotkanie z tym, kto tu rządzi. Dlaczego: zmieniają, kiedy wyjeżdża policja, naloty, dowody i procesy, a na serwerze policja i wymiar sprawiedliwości są wspólne dla wszystkich. Gra się w nie w twojej rozgrywce, bez połączenia.</li>
+<li><strong>Sprzątanie domu</strong>: tylko offline. Wersja: 1.8.9. Profil minimalny: żaden. Gdzie się wchodzi: W menu twojego domu, z opcją Sprzątanie domu. Dlaczego: każda czynność zajmuje swoje minuty, a na serwerze zegar jest wspólny. Gra się w to w twojej rozgrywce, bez połączenia.</li>
+<li><strong>Miejsca, do których cię nie wpuszczą, gdy źle wyglądasz</strong>: tylko offline. Wersja: 1.8.9. Profil minimalny: żaden. Gdzie się wchodzi: Przy drzwiach drogich restauracji, sklepów jubilerskich i innych miejsc, z odpowiednią opcją. Dlaczego: jest związane z ubraniami, które się brudzą i zużywają, a to na serwerze się nie liczy. Gra się w to w twojej rozgrywce, bez połączenia.</li>
+<li><strong>Twoje sprawy, gdy siedzisz w więzieniu</strong>: tylko offline. Wersja: 1.8.9. Profil minimalny: żaden. Gdzie się wchodzi: Po wyjściu z więzienia oraz w Opcjach, Twoje sprawy, gdy siedzisz w więzieniu. Dlaczego: na serwerze zatrzymaniem zajmuje się serwer i nie ma wyroków odsiadywanych dzień po dniu. Gra się w to w twojej rozgrywce, bez połączenia.</li>
+<li><strong>Pod koniec randki: zostać razem, odprowadzić albo się pożegnać</strong>: tylko offline. Wersja: 1.8.9. Profil minimalny: żaden. Gdzie się wchodzi: Na zakończenie randki. Dlaczego: na serwerze nie ma randek z ludźmi z twojego życia towarzyskiego. Gra się w to w twojej rozgrywce, bez połączenia.</li>
+<li><strong>Życie w domu: rodzeństwo, ciążowe zachcianki i zaproszenia od partnera lub partnerki</strong>: tylko offline. Wersja: 1.8.9. Profil minimalny: żaden. Gdzie się wchodzi: W telefonie, Twoja rodzina. Dlaczego: na serwerze nie ma dzieci ani wspólnego mieszkania: twoja rodzina jest w twojej rozgrywce, bez połączenia.</li>
 </ul>
 <!-- PARIDAD:FIN -->
 <h3>Urząd burmistrza online</h3>
@@ -1606,6 +1625,24 @@ a { color: #9fd0ff; }
 <ul>
 <li>Wartości: si (tak) albo no (nie).</li>
 <li>Domyślnie: <code>si</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h4>Zlecenia między graczami: <code>encargos_jugadores</code></h4>
+<p>Przy tak gracz może zlecić innemu coś do zrobienia, z listy: zawieźć paczkę, pilnować lokalu, prowadzić przy skoku. Serwer od razu pobiera zapłatę i trzyma ją w depozycie; inny gracz przyjmuje zlecenie i je wykonuje, a zleceniodawca potwierdza, żeby wypłacić pieniądze. Jeśli nikt go nie przyjmie, jeśli nie zostanie wykonane na czas albo jeśli zostanie wycofane przed przyjęciem, depozyt wraca w całości. Wymaga wersji gry 1.8.9 lub nowszej. Przy nie nie zostawia się ani nie przyjmuje kolejnych; trwające kończą się w swoich terminach.</p>
+<ul>
+<li>Wartości: si (tak) albo no (nie).</li>
+<li>Domyślnie: <code>si</code>.</li>
+<li>Działa bez ponownego uruchomienia serwera.</li>
+</ul>
+<h4>Zlecenia: gdy płacący nie odpowiada: <code>encargos_sin_respuesta</code></h4>
+<p>Co się robi, gdy gracz zgłosi wykonanie zlecenia, a zleceniodawca nie potwierdzi go ani nie odrzuci w terminie, który domyślnie wynosi 72 godziny. Przy zapłacie pieniądze dostaje wykonawca; przy zwrocie depozyt wraca do zleceniodawcy; przy połowie każda strona dostaje połowę. Obie strony dostają wiadomość. Zlecenie już przyjęte rozstrzyga się tak, jak było ustawione w chwili przyjęcia.</p>
+<ul>
+<li>Wartości:<ul>
+<li><code>paga</code>: pieniądze dostaje wykonawca.</li>
+<li><code>devuelve</code>: depozyt wraca do zleceniodawcy.</li>
+<li><code>mitad</code>: połowa dla każdej strony.</li>
+</ul></li>
+<li>Domyślnie: <code>paga</code>.</li>
 <li>Działa bez ponownego uruchomienia serwera.</li>
 </ul>
 <h4>Społeczność graczy: <code>comunidad_jugadores</code></h4>

@@ -420,16 +420,29 @@ a { color: #9fd0ff; }
 <li><code>temporada</code> diz o estado e a lista de eventos. <code>temporada lanzar cargamento 30</code> lança esse evento durante trinta minutos; sem os minutos, os dos dados. <code>temporada programar cerco_puerto 21:30</code> deixa para essa hora do seu relógio, e depois você pode pôr os minutos. <code>temporada parar</code> acaba o que está em andamento, e <code>temporada quitar</code> cancela os programados.</li>
 </ul>
 <h3>A rua entre jogadores: notas, ecos, lonja, boletim e temporada</h3>
-<p>Desde a 1.8.3, o servidor cuida de cinco coisas que todos os jogadores compartilham. Cada uma se liga ou se desliga na configuração, em Rua, mercado e temporada, e se aplica sem reiniciar.</p>
+<p>Desde a 1.8.3, o servidor cuida de cinco coisas, e desde a 1.8.9 seis, que todos os jogadores compartilham. Cada uma se liga ou se desliga na configuração, em Rua, mercado e temporada, e se aplica sem reiniciar.</p>
 <ul>
 <li>As notas: um jogador deixa onde está uma nota feita com uma ou duas frases de uma lista fechada, como Cuidado: polícia ou Bom esconderijo; não há texto livre. Quem passa perto a ouve e a avalia. Elas expiram sozinhas em dois dias, cada jogador tem poucas, e as que vários avaliam mal desaparecem.</li>
 <li>Os ecos: onde um jogador cai fica por alguns minutos um eco que diz o que aconteceu com ele: outro jogador, a polícia, a água, um acidente ou a rua.</li>
 <li>A lonja de encomendas: um jogador pede objetos ou mercadorias a um preço, e outro as cumpre mesmo que não estejam conectados ao mesmo tempo.</li>
+<li>As encomendas entre jogadores, desde a 1.8.9: dentro da lonja, um jogador encomenda algo para fazer, de uma lista, e deixa o pagamento em depósito; outro aceita e faz, e quem paga confirma.</li>
 <li>O boletim econômico: os preços do mercado negro de todos dependem do que cada um vende, e toda segunda-feira do jogo a rádio pirata lê o boletim.</li>
 <li>Os eventos de temporada: quem os lança é você, pelo painel ou com o comando <code>temporada</code>. Os de fábrica são um cerco no porto, uma remessa para interceptar, uma festa com bônus nas entregas, uma batida à noite e uma greve de ônibus. A rádio pirata os anuncia ao começar e ao acabar, e eles têm efeito de verdade: num cerco, a busca da polícia sobe mais cedo; uma remessa fica com o primeiro que a intercepta, ao lado dela; numa festa, os trabalhos da lista pagam um bônus.</li>
 </ul>
 <p>É preciso o jogo 1.8.3 ou posterior: o servidor anuncia que tem isso, e cada jogo diz se sabe. A um jogo anterior não se manda nada disso, exceto os anúncios da rádio pirata e o boletim, que chegam a ele como um aviso dos de sempre. O que é necessário, as frases, os artigos e os eventos, vem no mundo do jogo numa seção que não entra na impressão digital, então não muda o mundo do servidor; se não vier, o servidor usa a cópia de fábrica que traz.</p>
 <p>O servidor valida tudo. As notas só levam frases da lista, e cada conta vota uma vez. Os ecos só levam causas da lista, um a cada vinte segundos por jogador, e a causa «outro jogador» só o servidor põe. Na lonja, o servidor cobra o depósito com seu próprio registro do dinheiro, confere o artigo, a quantidade e o preço, e faz a troca de uma só vez: o dinheiro sai do depósito e nunca é criado, e o que entrega quem cumpre é devolvido a ele se não valer. A remessa só é interceptada ao lado dela.</p>
+<h4>As encomendas entre jogadores</h4>
+<p>O servidor não pode saber se alguém levou um pacote ou vigiou um estabelecimento, então o que ele guarda é o dinheiro e os prazos. Por padrão, e em horas de verdade:</p>
+<ul>
+<li>Uma encomenda espera 48 horas até alguém aceitá-la. Se ninguém o fizer, ou se quem a deixou a retirar antes, o depósito volta inteiro.</li>
+<li>Quem a aceita tem 24 horas para fazê-la. Enquanto isso não pode ser retirada. Se não a fizer, o depósito volta inteiro.</li>
+<li>Quando diz que está feita, quem paga tem 72 horas para confirmá-la ou recusá-la. Recusada uma vez, volta para a rua com prazo novo; na segunda se encerra e o depósito volta.</li>
+<li>Se não responder, resolve-se como disser <code>encargos_sin_respuesta</code>: <code>paga</code>, que é o padrão; <code>devuelve</code>, ou <code>mitad</code>. Uma encomenda já aceita se resolve com o que estivesse definido ao aceitá-la.</li>
+<li>Cada jogador pode ter três publicadas e duas aceitas, de 100 a 50.000 euros. Estes números, os prazos e a lista do que se encomenda vêm com o mundo do jogo e se mudam com o editor de mods.</li>
+</ul>
+<p>O tempo em que o servidor estiver parado por mais de dez minutos se soma aos prazos. Com <code>encargos_jugadores = no</code> não se deixam nem se aceitam mais, e as que já existem terminam com seus prazos. O que se recebe respeita <code>lonja_tope_hora</code>.</p>
+<p>O dinheiro nunca é criado nem pago duas vezes: a encomenda sai da lista e o pagamento é anotado no mesmo salvamento, e cada pagamento leva seu número, que espera anotado até chegar o personagem salvo que o recebeu. Se a conexão cair no meio, ele é enviado de novo e não se recebe outra vez. Isto vale quando o servidor cuida do dinheiro, com <code>economia = si</code>; com <code>no</code>, quem diz o que cada um leva é o seu jogo, como em todo o resto.</p>
+<p>A um jogo anterior à 1.8.9 não se envia nada disso, salvo o que se encomenda a ele: ele o vê como um contrato da comunidade, que é o que eram, e o aceita e paga como sempre. Os contratos que estiverem salvos passam sozinhos a encomendas ao iniciar.</p>
 
 <h2 id="versiones">17. Jogando com diferentes versões do jogo</h2>
 <p>Pessoas com diferentes versões do jogo podem jogar juntas no seu servidor. Ninguém leva chute por estar atrasado ou adiantado: alguém só é recusado por causa da sua versão se você pedir, com a versão mínima. E a partir daí, todos ficam o mais equilibrados possível.</p>
@@ -705,7 +718,7 @@ a { color: #9fd0ff; }
 <li>O endereço de rede de quem se conecta só é gravado no log, e só é mostrado no painel, se você configurar<code>registro_ip = si</code>. Por padrão, não.</li>
 <li>As mensagens de bate-papo não são mantidas, nem mesmo as dos canais de dramatização. A linha de perfil que cada jogador escreve é, com sua conta, e é excluída com ela.</li>
 <li>Nos rádios dos veículos, apenas o nome abreviado de uma estação de jogo passa pelo servidor e não é mantido.</li>
-<li>Desde a 1.8.3, a rua entre jogadores: as notas, as encomendas da lonja com seus depósitos e suas entregas pendentes, os preços do mercado negro e os eventos de temporada são guardados nos dados do servidor, e sobrevivem a reinícios e quedas. Cada nota leva o nome de quem a deixou, e se apaga sozinha ao expirar. Os ecos dos que caem só vivem na memória e não são guardados.</li>
+<li>Desde a 1.8.3, a rua entre jogadores: as notas, as encomendas da lonja com seus depósitos e suas entregas pendentes, desde a 1.8.9 as encomendas entre jogadores, os pagamentos que faltam receber e quantas cada um cumpriu e pagou, os preços do mercado negro e os eventos de temporada são guardados nos dados do servidor, e sobrevivem a reinícios e quedas. Cada nota leva o nome de quem a deixou, e se apaga sozinha ao expirar. Os ecos dos que caem só vivem na memória e não são guardados.</li>
 <li>Desde a 1.8.6, com o conteúdo online ligado: a auditoria das liquidações de cada jogador (a fonte, o declarado, o aceito, o cortado e as anomalias), que se apaga sozinha passados os dias de <code>auditoria_dias</code>; e, na sua conta, o livro do privado: os negócios próprios que comprou, as missões das Histórias já recebidas, as suas anomalias e o retido. As cenas privadas em andamento são guardadas para poderem ser recuperadas após uma queda.</li>
 <li>A senha de entrada, se você usar uma, está escrita em<code>servidor.conf</code>: não compartilhe esse arquivo.</li>
 <li>Se você administra um servidor aberto a estranhos, você é responsável pelos dados deles: informe seu pessoal e exclua a conta de qualquer pessoa que solicitar. Isso é feito com o botão Excluir conta, na aba Contas do painel, ou com o botão<code>borrarcuenta</code>comando e o nome.</li>
@@ -841,6 +854,7 @@ a { color: #9fd0ff; }
 <li><strong>As lutas clandestinas e como denunciá-las</strong>: joga-se online. Versão: 1.8.9. Perfil mínimo: role-play completo. Onde se entra: À noite, nas tavernas e nos ferros-velhos; a denúncia, numa delegacia.</li>
 <li><strong>A pecuária da fazenda, as colmeias e a vida rural</strong>: joga-se online. Versão: 1.8.9. Perfil mínimo: role-play completo. Onde se entra: Na cooperativa de Villaseca, Sua fazenda; a casa de campo, no menu de uma casa sua num povoado.</li>
 <li><strong>O lado ruim do campo: ladrões de gado, javalis e os crimes do campo</strong>: online, numa cena privada. Versão: 1.8.9. Perfil mínimo: role-play completo. Onde se entra: Na cooperativa de Villaseca, Sua fazenda; a denúncia, no quartel.</li>
+<li><strong>A cesta das lojas de roupas e a comida pelo carro</strong>: joga-se online. Versão: 1.8.9. Perfil mínimo: básico. Onde se entra: Nas lojas de roupas, e de carro junto a um lugar de comida com janela de serviço.</li>
 <li><strong>O modo construtor</strong>: só offline. Versão: 1.8.4. Perfil mínimo: nenhum. Onde se entra: No modo construtor. Por quê: construir muda o mapa de todos; num servidor não é possível.</li>
 <li><strong>O clima e a duração do dia</strong>: só offline. Versão: 1.8.3. Perfil mínimo: nenhum. Onde se entra: Em Opções, o clima e a duração do dia. Por quê: o tempo e a hora são ditados pelo relógio comum do servidor.</li>
 <li><strong>O mundo que se abre aos poucos</strong>: só offline. Versão: 1.8.5. Perfil mínimo: nenhum. Onde se entra: Ao começar uma partida. Por quê: num servidor o mundo está completo para todos.</li>
@@ -861,6 +875,11 @@ a { color: #9fd0ff; }
 <li><strong>Marli, a curandeira de Fuentefría, e suas proteções</strong>: só offline. Versão: 1.8.7. Perfil mínimo: nenhum. Onde se entra: Na cabana de Marli, no alto do monte de Fuentefría. Por quê: as proteções dela mudam o quanto te veem, o quanto te acertam e a sua sorte, e num servidor quem arbitra isso é o servidor, para todos por igual. A cabana, as consultas e as proteções dela se jogam no seu jogo, sem conexão.</li>
 <li><strong>A história «O segredo das crianças desaparecidas»</strong>: só offline. Versão: 1.8.7. Perfil mínimo: nenhum. Onde se entra: Na cabana de Marli, com a opção Histórias com temas delicados. Por quê: é uma história para um só protagonista, com decisões que mudam Marli e Fuentefría, e num servidor o mundo é de todos. Joga-se no seu jogo, sem conexão.</li>
 <li><strong>Os tratos sujos: o infiltrado na delegacia, o advogado da gangue, o dono do cassino e os golpes contra a polícia</strong>: só offline. Versão: 1.8.7. Perfil mínimo: nenhum. Onde se entra: No celular, Tratos sujos; e no cassino, o encontro com quem manda. Por quê: mudam quando a polícia sai, as batidas, as provas e os julgamentos, e num servidor a polícia e a justiça são de todos. Jogam-se na sua partida, sem conexão.</li>
+<li><strong>Limpar a casa</strong>: só offline. Versão: 1.8.9. Perfil mínimo: nenhum. Onde se entra: No menu de uma casa sua, com a opção Limpar a casa. Por quê: cada tarefa gasta seus minutos, e num servidor o relógio é de todos. Joga-se na sua partida, sem conexão.</li>
+<li><strong>Os lugares que não deixam você entrar com má aparência</strong>: só offline. Versão: 1.8.9. Perfil mínimo: nenhum. Onde se entra: Na porta dos restaurantes caros, das joalherias e outros, com sua opção. Por quê: tem a ver com a roupa que se suja e se gasta, que num servidor não conta. Joga-se na sua partida, sem conexão.</li>
+<li><strong>Suas coisas enquanto você está na prisão</strong>: só offline. Versão: 1.8.9. Perfil mínimo: nenhum. Onde se entra: Ao sair da prisão, e em Opções, Suas coisas enquanto você está na prisão. Por quê: num servidor a detenção fica por conta do servidor e não há penas que se cumpram por dias. Joga-se na sua partida, sem conexão.</li>
+<li><strong>Ao terminar um encontro: continuar juntos, acompanhar ou se despedir</strong>: só offline. Versão: 1.8.9. Perfil mínimo: nenhum. Onde se entra: Ao terminar um encontro. Por quê: num servidor não há encontros com as pessoas da sua vida social. Joga-se na sua partida, sem conexão.</li>
+<li><strong>A vida em casa: os irmãos, os desejos da gravidez e os convites do seu par</strong>: só offline. Versão: 1.8.9. Perfil mínimo: nenhum. Onde se entra: No celular, Sua família. Por quê: num servidor não há filhos nem convivência: sua família está na sua partida, sem conexão.</li>
 </ul>
 <!-- PARIDAD:FIN -->
 <h3>A prefeitura online</h3>
@@ -1605,6 +1624,24 @@ a { color: #9fd0ff; }
 <ul>
 <li>Valores: si (ativado) ou no (desativado).</li>
 <li>Padrão: <code>si</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h4>Encomendas entre jogadores: <code>encargos_jugadores</code></h4>
+<p>Com si, um jogador pode encomendar a outro algo para fazer, de uma lista: levar um pacote, vigiar um estabelecimento, dirigir num golpe. O servidor cobra o pagamento na hora e o guarda em depósito; outro jogador aceita e faz, e quem encomendou confirma para que ele receba. Se ninguém aceitar, se não for feita a tempo ou se for retirada antes de ser aceita, o depósito volta inteiro. É preciso a versão 1.8.9 do jogo ou uma posterior. Com no, não se deixam nem se aceitam mais; as que já existem terminam com seus prazos.</p>
+<ul>
+<li>Valores: si (ativado) ou no (desativado).</li>
+<li>Padrão: <code>si</code>.</li>
+<li>Aplica-se sem reiniciar o servidor.</li>
+</ul>
+<h4>Encomendas: se quem paga não responde: <code>encargos_sin_respuesta</code></h4>
+<p>O que se faz quando um jogador diz que fez uma encomenda e quem a encomendou não a confirma nem a recusa no prazo, que por padrão é de 72 horas. Com paga, recebe quem a fez; com devuelve, o depósito volta para quem a encomendou; com mitad, metade para cada um. Avisa-se aos dois. Uma encomenda já aceita se resolve como estava definido ao aceitá-la.</p>
+<ul>
+<li>Valores:<ul>
+<li><code>paga</code>: recebe quem a fez.</li>
+<li><code>devuelve</code>: volta para quem a encomendou.</li>
+<li><code>mitad</code>: metade para cada um.</li>
+</ul></li>
+<li>Padrão: <code>paga</code>.</li>
 <li>Aplica-se sem reiniciar o servidor.</li>
 </ul>
 <h4>Comunidade de jogadores: <code>comunidad_jugadores</code></h4>

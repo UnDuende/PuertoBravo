@@ -420,16 +420,29 @@ a { color: #9fd0ff; }
 <li><code>temporada</code> says the status and the list of events. <code>temporada lanzar cargamento 30</code> launches that event for thirty minutes; without the minutes, the ones in the data. <code>temporada programar cerco_puerto 21:30</code> sets it for that time on your clock, and you can add the minutes after it. <code>temporada parar</code> ends the one in progress, and <code>temporada quitar</code> cancels the scheduled ones.</li>
 </ul>
 <h3>The street between players: notes, echoes, job exchange, bulletin and season</h3>
-<p>Since 1.8.3, the server runs five things that all players share. Each one is turned on or off in the settings, in Street, market and season, and applies without restarting.</p>
+<p>Since 1.8.3, the server runs five things, and since 1.8.9 six, that all players share. Each one is turned on or off in the settings, in Street, market and season, and applies without restarting.</p>
 <ul>
 <li>Notes: a player leaves a note where they are, made of one or two phrases from a closed list, like Careful: police or Good hideout; there is no free text. Whoever passes nearby hears it and rates it. They expire by themselves after two days, each player has only a few, and the ones several people rate badly disappear.</li>
 <li>Echoes: where a player falls, an echo stays for a few minutes saying what happened to them: another player, the police, the water, an accident or the street.</li>
 <li>The job exchange: a player asks for items or goods at a price, and another one fulfills it even if they aren't on at the same time.</li>
+<li>Jobs between players, since 1.8.9: inside the job exchange, a player gives out something to do, from a list, and leaves the pay on deposit; another accepts it and does it, and whoever pays confirms it.</li>
 <li>The economic bulletin: everyone's black market prices depend on what each player sells, and every in-game Monday the pirate radio reads the bulletin.</li>
 <li>Seasonal events: you launch them, from the panel or with the <code>temporada</code> command. The built-in ones are a siege at the port, a shipment to intercept, a party with a bonus on deliveries, a night raid and a bus strike. The pirate radio announces them when they start and when they end, and they have a real effect: in a siege, the police search goes up sooner; a shipment goes to the first one who intercepts it, right next to it; at a party, the jobs on the list pay a bonus.</li>
 </ul>
 <p>It needs the 1.8.3 game or later: the server announces that it has it, and each game says whether it knows it. An older game is sent none of this, except the pirate radio announcements and the bulletin, which reach it as one of the usual notices. What it needs, the phrases, the items and the events, comes with the game world in a section that is not part of the fingerprint, so it does not change the server's world; if it is not there, the server uses the built-in copy it carries.</p>
 <p>The server validates everything. Notes only carry phrases from the list, and each account votes once. Echoes only carry causes from the list, one every twenty seconds per player, and the cause "another player" is only set by the server. In the job exchange, the server charges the deposit with its own record of the money, checks the item, the quantity and the price, and makes the exchange in one go: the money comes out of the deposit and is never created, and what the one fulfilling it delivers is given back to them if it is not valid. The shipment can only be intercepted right next to it.</p>
+<h4>Jobs between players</h4>
+<p>The server can't know whether someone has delivered a package or watched over a business, so what it keeps is the money and the deadlines. By default, and in real hours:</p>
+<ul>
+<li>A job waits 48 hours for someone to accept it. If nobody does, or if whoever left it withdraws it before then, the whole deposit is returned.</li>
+<li>Whoever accepts it has 24 hours to do it. Meanwhile it can't be withdrawn. If they don't do it, the whole deposit is returned.</li>
+<li>When they say it's done, whoever pays has 72 hours to confirm it or reject it. Rejected once, it goes back out with a new deadline; the second time it closes and the deposit is returned.</li>
+<li>If they don't answer, it's settled as <code>encargos_sin_respuesta</code> says: <code>paga</code> (pay), which is the default; <code>devuelve</code> (return), or <code>mitad</code> (half). A job already accepted is settled with whatever was set when it was accepted.</li>
+<li>Each player can have three posted and two accepted, from 100 to 50,000 euros. These numbers, the deadlines and the list of what can be asked for come with the game world and are changed with the mod editor.</li>
+</ul>
+<p>Any time the server is down for more than ten minutes is added to the deadlines. With <code>encargos_jugadores = no</code> no more are left or accepted, and the ones already there end within their deadlines. What is paid respects <code>lonja_tope_hora</code>.</p>
+<p>Money is never created or paid twice: the job leaves the list and the payment is recorded in the same save, and each payment carries its number, which stays on record until the saved character that has collected it arrives. If the connection is cut halfway, it's sent again and isn't collected twice. This applies when the server handles the money, with <code>economia = si</code>; with <code>no</code>, what each player carries is stated by their game, as in everything else.</p>
+<p>A game older than 1.8.9 is sent none of this, except what is asked of that player: they see it as a community contract, which is what they used to be, and accept it and pay it as always. Any saved contracts turn into jobs by themselves on startup.</p>
 
 <h2 id="versiones">17. Playing with different versions of the game</h2>
 <p>People with different versions of the game can play together on your server. Nobody is kicked for being behind or ahead: someone is only refused because of their version if you ask for it, with the minimum version. And from there, everyone is kept as even as possible.</p>
@@ -706,7 +719,7 @@ a { color: #9fd0ff; }
 <li>The network address of whoever connects is only written to the log, and only shown in the panel, if you set <code>registro_ip = si</code>. By default, no.</li>
 <li>Chat messages are not kept, not even those on the role-play channels. The profile line each player writes is, with their account, and it is deleted with it.</li>
 <li>From vehicle radios only the short name of a game station goes through the server, and it is not kept.</li>
-<li>Since 1.8.3, the street between players: the notes, the job exchange jobs with their deposits and pending deliveries, the black market prices and the seasonal events are kept in the server's data, and they survive restarts and outages. Each note carries the name of whoever left it, and it is deleted by itself when it expires. The echoes of those who fall only live in memory and are not kept.</li>
+<li>Since 1.8.3, the street between players: the notes, the job exchange jobs with their deposits and pending deliveries, since 1.8.9 the jobs between players, the payments still to be collected and how many each one has completed and paid, the black market prices and the seasonal events are kept in the server's data, and they survive restarts and outages. Each note carries the name of whoever left it, and it is deleted by itself when it expires. The echoes of those who fall only live in memory and are not kept.</li>
 <li>Since 1.8.6, with online content turned on: the audit of each player&#x27;s settlements (the source, what was declared, what was accepted, what was trimmed and the anomalies), which is deleted by itself after the days of <code>auditoria_dias</code>; and, in their account, the book of the private: the own businesses they have bought, the Stories missions already paid out, their anomalies and what is held back. The private scenes running are saved so they can be recovered after an outage.</li>
 <li>The entry password, if you use one, is written in <code>servidor.conf</code>: don't share that file.</li>
 <li>If you run a server open to strangers, you are responsible for their data: tell your people and delete the account of anyone who asks you to. It is done with the Delete the account button, in the panel's Accounts tab, or with the <code>borrarcuenta</code> command and the name.</li>
@@ -842,6 +855,7 @@ a { color: #9fd0ff; }
 <li><strong>Underground fights and reporting them</strong>: played online. Version: 1.8.9. Minimum profile: full role-play. Where you enter: At night, in taverns and scrapyards; reporting it, at a police station.</li>
 <li><strong>Farm livestock, beehives and rural life</strong>: played online. Version: 1.8.9. Minimum profile: full role-play. Where you enter: At the Villaseca cooperative, Your farm; the rural guesthouse, in the menu of one of your houses in a village.</li>
 <li><strong>The bad side of the countryside: rustlers, wild boars and rural crimes</strong>: online, in a private scene. Version: 1.8.9. Minimum profile: full role-play. Where you enter: At the Villaseca cooperative, Your farm; reporting it, at the Guard barracks.</li>
+<li><strong>The basket at clothing stores and food from the car</strong>: played online. Version: 1.8.9. Minimum profile: basic. Where you enter: At the clothing stores, and in a car next to a food place with a drive-through window.</li>
 <li><strong>Builder mode</strong>: offline only. Version: 1.8.4. Minimum profile: none. Where you enter: In builder mode. Why: building changes everyone&#x27;s map; on a server it can&#x27;t be done.</li>
 <li><strong>The weather and the length of the day</strong>: offline only. Version: 1.8.3. Minimum profile: none. Where you enter: In Options, the weather and the length of the day. Why: time and the hour are set by the server&#x27;s shared clock.</li>
 <li><strong>The world that opens up little by little</strong>: offline only. Version: 1.8.5. Minimum profile: none. Where you enter: When you start a game. Why: on a server the whole world is there for everyone.</li>
@@ -862,6 +876,11 @@ a { color: #9fd0ff; }
 <li><strong>Marli, the healer of Fuentefría, and her protections</strong>: offline only. Version: 1.8.7. Minimum profile: none. Where you enter: In Marli&#x27;s cabin, high on the mountain above Fuentefría. Why: her protections change how others see you, how often they hit you and your luck, and on a server that would have to be refereed by the server for everyone alike. Her cabin, her consultations and her protections are played in your own game, offline.</li>
 <li><strong>The story &quot;The secret of the missing children&quot;</strong>: offline only. Version: 1.8.7. Minimum profile: none. Where you enter: In Marli&#x27;s cabin, with the Stories with sensitive themes option. Why: it&#x27;s a story for a single protagonist, with decisions that change Marli and Fuentefría, and on a server the world belongs to everyone. It&#x27;s played in your own game, offline.</li>
 <li><strong>Dirty deals: the mole in the police station, the gang&#x27;s lawyer, the casino owner and the hits on the police</strong>: offline only. Version: 1.8.7. Minimum profile: none. Where you enter: On your phone, Dirty Deals; and at the casino, the meeting with whoever runs it. Why: they change when the police come out, the raids, the evidence and the trials, and on a server the police and the courts belong to everyone. They&#x27;re played in your own game, offline.</li>
+<li><strong>Clean the house</strong>: offline only. Version: 1.8.9. Minimum profile: none. Where you enter: In the menu of a house of yours, with the Clean the house option. Why: each chore takes its minutes, and on a server the clock belongs to everyone. It&#x27;s played in your own game, offline.</li>
+<li><strong>The places that won&#x27;t let you in looking a mess</strong>: offline only. Version: 1.8.9. Minimum profile: none. Where you enter: At the door of expensive restaurants, jewelry stores and others, with its option. Why: it goes with clothes that get stained and wear out, which don&#x27;t count on a server. It&#x27;s played in your own game, offline.</li>
+<li><strong>What&#x27;s yours while you&#x27;re in prison</strong>: offline only. Version: 1.8.9. Minimum profile: none. Where you enter: On leaving prison, and in Options, What&#x27;s yours while you&#x27;re in prison. Why: on a server, arrests are handled by the server and there are no sentences served by the day. It&#x27;s played in your own game, offline.</li>
+<li><strong>When a date ends: stay together, walk them home or say goodbye</strong>: offline only. Version: 1.8.9. Minimum profile: none. Where you enter: When a date ends. Why: on a server there are no dates with the people in your social life. It&#x27;s played in your own game, offline.</li>
+<li><strong>Life at home: the siblings, the pregnancy cravings and your partner&#x27;s invitations</strong>: offline only. Version: 1.8.9. Minimum profile: none. Where you enter: On the phone, Your family. Why: on a server there are no children and no living together: your family is in your own game, offline.</li>
 </ul>
 <!-- PARIDAD:FIN -->
 <h3>The mayor's office online</h3>
@@ -1606,6 +1625,24 @@ a { color: #9fd0ff; }
 <ul>
 <li>Values: si (on) or no (off).</li>
 <li>Default: <code>si</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h4>Jobs between players: <code>encargos_jugadores</code></h4>
+<p>With si, a player can give another something to do, from a list: deliver a package, watch over a business, drive in a heist. The server charges them the pay right away and holds it as a deposit; another player accepts it and does it, and whoever ordered it confirms it so they get paid. If nobody accepts it, if it isn&#x27;t done in time or if it&#x27;s withdrawn before anyone accepts it, the whole deposit is returned. Version 1.8.9 of the game or a later one is needed. With no, no more are left or accepted; the ones already there end within their deadlines.</p>
+<ul>
+<li>Values: si (on) or no (off).</li>
+<li>Default: <code>si</code>.</li>
+<li>It applies without restarting the server.</li>
+</ul>
+<h4>Jobs: if whoever pays doesn&#x27;t answer: <code>encargos_sin_respuesta</code></h4>
+<p>What&#x27;s done when a player says they&#x27;ve done a job and whoever ordered it neither confirms nor rejects it within the deadline, which is 72 hours by default. With paga, whoever did it gets paid; with devuelve, the deposit goes back to whoever ordered it; with mitad, half for each. Both are told. A job already accepted is settled as it was set when it was accepted.</p>
+<ul>
+<li>Values:<ul>
+<li><code>paga</code>: whoever did it gets paid.</li>
+<li><code>devuelve</code>: it goes back to whoever ordered it.</li>
+<li><code>mitad</code>: half for each.</li>
+</ul></li>
+<li>Default: <code>paga</code>.</li>
 <li>It applies without restarting the server.</li>
 </ul>
 <h4>Player community: <code>comunidad_jugadores</code></h4>
