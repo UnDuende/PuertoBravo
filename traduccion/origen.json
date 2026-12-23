@@ -4468,7 +4468,7 @@
 "juego/ocio_juegos.py",
 "juego/ocio_juegos.py"
 ],
-"<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n<meta charset=\"utf-8\">\n<title>Cambiar los sonidos y la música de Puerto Bravo</title>\n__ESTILO__\n</head>\n<body>\n<h1>Cambiar los sonidos y la música de Puerto Bravo</h1>\n<p>Todos los sonidos del juego son archivos normales que están en la carpeta <code>data</code>, junto al ejecutable. Puedes sustituir cualquiera por una grabación tuya. Este documento explica cómo y describe cada archivo. Está organizado por encabezados: con tu lector de pantalla puedes saltar de uno a otro con la tecla H.</p>\n\n<h2>1. Dónde está cada cosa</h2>\n<ul>\n<li><code>data\\sonidos</code>: todos los efectos de sonido, repartidos en subcarpetas.</li>\n<li><code>data\\sonidos\\por_defecto</code>: los sonidos de serie, un archivo por sonido. Son __N_SONIDOS__ archivos. Si falta alguno o lo borras, el juego lo vuelve a crear.</li>\n<li><code>data\\radio</code>: la música de las emisoras, un archivo por emisora.</li>\n<li><code>data\\radio\\mi_musica</code>: tu propia emisora. Copia aquí las canciones que quieras.</li>\n<li><code>data\\musica</code>: la música de ambiente, con una carpeta por situación y varias piezas en cada una.</li>\n<li><code>data\\sonidos\\realista</code>, <code>data\\sonidos\\alternativo</code>, <code>data\\sonidos\\retro</code> y las demás subcarpetas: los packs de sonidos, uno por carpeta. Se eligen en Opciones.</li>\n</ul>\n\n<h2>2. Cómo cambiar un efecto de sonido</h2>\n<ol>\n<li>Busca en la lista del final el nombre del sonido que quieres cambiar, por ejemplo <code>claxon</code>.</li>\n<li>Prepara tu grabación y ponle exactamente ese nombre: <code>claxon.wav</code>.</li>\n<li>Cópiala en <code>data\\sonidos\\por_defecto</code>. No hace falta borrar el archivo del juego, que se llama <code>claxon.flac</code>: si hay dos con el mismo nombre, suena el tuyo.</li>\n<li>Cierra el juego y vuelve a abrirlo. Los sonidos se cargan al arrancar.</li>\n</ol>\n<h3>Formatos admitidos</h3>\n<ul>\n<li>WAV, OGG, FLAC y MP3. Los sonidos que trae el juego están en FLAC. Si hay dos archivos con el mismo nombre y distinta extensión, se usa el que no es FLAC, que es el tuyo. Para volver al sonido del juego, borra el tuyo.</li>\n<li>Por qué FLAC: comprime sin pérdida. Al leerlo salen exactamente las mismas muestras que de un WAV, pero ocupa menos de la mitad. Hasta la versión 1.6.1 los sonidos del juego eran WAV; al actualizar, el juego borra los WAV antiguos que sean idénticos a los nuevos y respeta los que hayas cambiado tú. OGG y MP3 ocupan aún menos, pero pierden algo de calidad: valen para tus grabaciones si no te importa, y el juego solo los usa donde el original ya venía así, que son la música, la radio, las voces y los ambientes largos del pack Envolvente.</li>\n<li>Cualquier frecuencia de muestreo: el juego la convierte a 44100 hercios.</li>\n<li>Mono o estéreo. Los efectos se pasan siempre a mono, porque es el juego quien coloca cada sonido a tu izquierda, a tu derecha, delante o detrás.</li>\n</ul>\n<h3>Recuperar un sonido original</h3>\n<p>Borra el archivo. La próxima vez que arranque, el juego volverá a crear el sonido original. Para recuperarlos todos, borra la carpeta <code>data\\sonidos\\por_defecto</code> entera.</p>\n<h3>Consejos para que suene bien</h3>\n<ul>\n<li>Recorta el silencio del principio: si el sonido tarda en empezar, parecerá que el juego responde tarde.</li>\n<li>Mantén una duración parecida a la del original, sobre todo en pasos, avisos y balizas. La lista indica la duración de cada uno.</li>\n<li>No lo dejes al máximo volumen. Los originales tienen el pico entre el 30 y el 90 por ciento según su importancia. Si el tuyo suena demasiado fuerte o flojo, ajústalo en tu editor.</li>\n<li>Evita la reverberación larga en los sonidos de orientación: emborrona la dirección de la que vienen.</li>\n<li>Los sonidos marcados como bucle se repiten sin parar. El final debe empalmar con el principio sin chasquido ni salto: recorta en un cruce por cero o haz un fundido cruzado.</li>\n<li>Los motores se graban al ralentí y a régimen constante. El juego sube el tono al acelerar, hasta algo más del doble.</li>\n</ul>\n<h3>El volumen se iguala solo</h3>\n<p>Cada grabación viene a un volumen distinto. Para que eso no estropee el equilibrio del juego, al cargar un sonido que has cambiado el juego lo lleva al mismo nivel que tenía el original: mide el tramo más fuerte de tu archivo, lo compara con el del sonido original y lo sube o lo baja lo que haga falta, sin dejar que sature. Así unos pasos no pueden quedar más fuertes que un disparo, ni una baliza inaudible. Se puede desactivar en Opciones, Sonido y música, Igualar el volumen de los sonidos cambiados.</p>\n<p>Si aun así un sonido concreto te parece fuerte o flojo, ve a Opciones, Sonido y música, Ajustar el volumen de cada sonido. Están todos, por los mismos grupos que la lista del final de este documento: Intro lo hace sonar y las flechas izquierda y derecha lo bajan o lo suben, del 30 al 200 por ciento. Buscar un sonido lo encuentra por una palabra de su nombre, sin tener que saber en qué grupo está. El menú dice cuántos sonidos tienes cambiados, en total y en cada grupo, y deja devolver a su volumen de serie uno solo, un grupo entero o todos. El ajuste se guarda con tus opciones y va por el nombre del archivo, así que no se pierde al actualizar el juego.</p>\n<h3>Escuchar cualquier sonido dentro del juego</h3>\n<p>En el menú principal y en el de pausa, Aprender los sonidos tiene los __N_SONIDOS__ sonidos del juego: primero el grupo Los más importantes, después Buscar un sonido y después todos, por los mismos grupos que la lista del final de este documento y en el mismo orden. Entra en un grupo y pulsa Intro sobre un sonido: el juego dice cómo se llama y qué significa, y lo hace sonar a él solo, con el pack que tengas puesto. Con Buscar un sonido escribes una palabra, por ejemplo sirena, y salen todos los que la tienen en el nombre o en la explicación, con tildes o sin ellas. Sirve para comprobar cómo ha quedado una grabación tuya sin tener que provocar el sonido jugando.</p>\n\n<h2>3. Packs de sonidos</h2>\n<p>Un pack es una carpeta con archivos que se llaman igual que los sonidos del juego. Los packs van dentro de <code>data\\sonidos</code>, cada uno en su subcarpeta, al lado de <code>por_defecto</code>, y se eligen dentro del juego en Opciones, Sonido y música, Pack de sonidos, con las flechas izquierda y derecha. El cambio se oye al momento y no toca tus archivos de <code>data\\sonidos\\por_defecto</code>: para volver atrás, elige «por defecto».</p>\n<ul>\n<li>Un pack tuyo no tiene que traerlos todos: los sonidos que no traiga siguen sonando con el original.</li>\n<li>El volumen de cada sonido del pack se iguala al del original, como se explica arriba.</li>\n<li>Los packs que vienen con el juego traen exactamente los mismos archivos que <code>por_defecto</code>, con los mismos nombres: ni uno más ni uno menos. Sus grabaciones son de dominio público (licencia CC0) y salen de kenney.nl, opengameart.org, freesound.org y bigsoundbank.com.</li>\n<li>Los tonos de los canales de rol (<code>chat_personaje</code>, <code>chat_fuera</code> y <code>chat_accion</code>) y el de la espera al servidor (<code>espera_servidor</code>) son en todos los packs los de serie, a propósito: son un código de tonos y conviene que suenen siempre igual.</li>\n<li>De serie vienen instalados los packs __PACKS__. Cada uno trae todos los sonidos del juego: sustituyen por grabaciones de dominio público todo lo que no es orientación, y conservan el original en los sonidos de orientación: balizas, tonos, semáforos, radar, localizadores y sonidos de los lugares. El archivo <code>CREDITOS.txt</code> de cada pack dice de dónde sale cada sonido y cuáles son originales.</li>\n</ul>\n<h3>Hacer tu propio pack</h3>\n<ol>\n<li>Crea una carpeta dentro de <code>data\\sonidos</code> con el nombre del pack, sin espacios raros: por ejemplo <code>mi_pack</code>.</li>\n<li>Copia dentro tus grabaciones con el nombre exacto del sonido que sustituyen: <code>claxon.wav</code>, <code>paso_acera0.ogg</code>. La lista del final de este documento tiene todos los nombres.</li>\n<li>Abre el juego y elige el pack en Opciones.</li>\n</ol>\n<p>Si quieres, añade un archivo <code>pack.json</code> con el nombre que se leerá en Opciones y algunos ajustes:</p>\n<pre><code>{\n  \"nombre\": \"Mi pack\",\n  \"descripcion\": \"Grabado en mi calle\",\n  \"autor\": \"Tu nombre\",\n  \"licencia\": \"CC0\",\n  \"igualar\": true,\n  \"volumenes\": {\"claxon\": 0.8, \"ladrido\": 1.3}\n}</code></pre>\n<ul>\n<li><code>igualar</code>: con <code>false</code>, los sonidos de este pack entran tal cual, sin igualar el volumen. Úsalo solo si ya los has nivelado tú.</li>\n<li><code>volumenes</code>: retoque por sonido que se aplica después de igualar. 1 lo deja como está, 0.8 lo baja un veinte por ciento.</li>\n</ul>\n<p>Para compartir un pack, comprime su carpeta. Quien lo reciba la descomprime dentro de su <code>data\\sonidos</code>.</p>\n\n<h2>4. La radio</h2>\n<h3>Cambiar la música de una emisora</h3>\n<p>Cada emisora de serie tiene un nombre de archivo en <code>data\\radio</code>. Sustituye el archivo por otra canción con el mismo nombre y sonará esa.</p>\n<p>Una emisora puede tener varias canciones: todas las que se llamen como la emisora, o como la emisora seguida de un guion bajo y lo que quieras, son suyas. Por ejemplo <code>bravo.mp3</code>, <code>bravo_1.mp3</code> y <code>bravo_dos.ogg</code> son tres canciones de Bravo FM: suenan al azar y, cuando acaba una, entra otra distinta. Con una sola canción, se repite en bucle.</p>\n<ul>\n__EMISORAS__\n</ul>\n<p>Si borras uno de estos archivos, el juego vuelve a componer la música original. Las canciones se nivelan solas al cargarlas: da igual a qué volumen venga cada archivo.</p>\n<h3>Añadir emisoras nuevas</h3>\n<p>Cualquier otro archivo de audio que dejes en <code>data\\radio</code> es una emisora nueva, con el nombre del archivo. Por ejemplo, <code>radio_clasica.mp3</code> aparece en el dial como «Radio clasica». Los guiones bajos se leen como espacios.</p>\n<h3>Mi música</h3>\n<p>Los archivos de <code>data\\radio\\mi_musica</code> forman la emisora «Mi música». Dentro del coche, la tecla R pasa de una canción a la siguiente antes de saltar a la emisora siguiente.</p>\n\n<h2>5. La música de ambiente</h2>\n<p>Fuera de los vehículos, o con la radio apagada, suena una música de fondo suave que cambia con la situación. En cada situación hay varias piezas: el juego empieza por una al azar y, cuando termina, pasa a otra distinta. Al encender la radio de un vehículo la música de ambiente se calla, y vuelve cuando la apagas o te bajas.</p>\n<p>Cada situación es una carpeta dentro de <code>data\\musica</code>:</p>\n<ul>\n__AMBIENTES__\n</ul>\n<ul>\n<li>Para añadir música tuya, copia archivos de audio en la carpeta de la situación que quieras. Todos los archivos de la carpeta entran en la rotación, sean cuantos sean: si en <code>exploracion</code> dejas un <code>exploracion_5.wav</code>, o veinte canciones con cualquier nombre, se usan todas al azar junto a las que ya hay. Valen WAV, OGG, FLAC y MP3.</li>\n<li>Toda la música se nivela sola al cargarla: cada pieza de ambiente, cada emisora, cada emisora nueva y cada canción de Mi música quedan al mismo nivel, para que ninguna suene más fuerte que otra. Lo único que cambia el volumen es lo que tú elijas en Opciones.</li>\n<li>Para quitar una pieza de serie y que no vuelva, sustitúyela por otra con el mismo nombre. Si solo la borras, el juego la vuelve a componer.</li>\n<li>Para que en una situación suene solo tu música, sustituye todas las piezas de serie de su carpeta.</li>\n<li>La música de ambiente se activa, se desactiva y se ajusta de volumen en Opciones, Sonido y música.</li>\n</ul>\n\n<h2>6. Lista completa de sonidos</h2>\n<p>El nombre del archivo es el que aparece al principio de cada línea, con la extensión <code>.flac</code> en los que trae el juego. Los tuyos pueden llevar cualquiera de las admitidas. Detrás va el nombre con el que el juego lo dice en voz alta y lo que significa oírlo.</p>\n<p>Los grupos son los mismos, con los mismos nombres y en el mismo orden, que en Aprender los sonidos y en Opciones, Sonido y música, Ajustar el volumen de cada sonido. Van por lo que se hace en el juego. Dentro de cada grupo, los sonidos están por orden alfabético del nombre que se dice. Cada grupo es un encabezado: salta de uno a otro con la tecla H, o busca una palabra con la búsqueda de tu navegador.</p>\n": [
+"<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n<meta charset=\"utf-8\">\n<title>Cambiar los sonidos y la música de Puerto Bravo</title>\n__ESTILO__\n</head>\n<body>\n<h1>Cambiar los sonidos y la música de Puerto Bravo</h1>\n<p>Todos los sonidos del juego son archivos normales que están en la carpeta <code>data</code>, junto al ejecutable. Puedes sustituir cualquiera por una grabación tuya. Este documento explica cómo y describe cada archivo. Está organizado por encabezados: con tu lector de pantalla puedes saltar de uno a otro con la tecla H.</p>\n\n<h2>1. Dónde está cada cosa</h2>\n<ul>\n<li><code>data\\sonidos</code>: todos los efectos de sonido, repartidos en subcarpetas.</li>\n<li><code>data\\sonidos\\por_defecto</code>: los sonidos de serie, un archivo por sonido. Son __N_SONIDOS__ archivos. Si falta alguno o lo borras, el juego lo vuelve a crear.</li>\n<li><code>data\\radio</code>: la música de las emisoras, un archivo por emisora.</li>\n<li><code>data\\radio\\mi_musica</code>: tu propia emisora. Copia aquí las canciones que quieras.</li>\n<li><code>data\\musica</code>: la música de ambiente, con una carpeta por situación y varias piezas en cada una.</li>\n<li><code>data\\sonidos\\realista</code>, <code>data\\sonidos\\alternativo</code>, <code>data\\sonidos\\retro</code> y las demás subcarpetas: los packs de sonidos, uno por carpeta. Se eligen en Opciones.</li>\n</ul>\n\n<h2>2. Cómo cambiar un efecto de sonido</h2>\n<ol>\n<li>Busca en la lista del final el nombre del sonido que quieres cambiar, por ejemplo <code>claxon</code>.</li>\n<li>Prepara tu grabación y ponle exactamente ese nombre: <code>claxon.wav</code>.</li>\n<li>Cópiala en <code>data\\sonidos\\por_defecto</code>. No hace falta borrar el archivo del juego, que se llama <code>claxon.flac</code>: si hay dos con el mismo nombre, suena el tuyo.</li>\n<li>Cierra el juego y vuelve a abrirlo. Los sonidos se cargan al arrancar.</li>\n</ol>\n<h3>Formatos admitidos</h3>\n<ul>\n<li>WAV, OGG, FLAC y MP3. Los sonidos que trae el juego están en FLAC. Si hay dos archivos con el mismo nombre y distinta extensión, se usa el que no es FLAC, que es el tuyo. Para volver al sonido del juego, borra el tuyo.</li>\n<li>Por qué FLAC: comprime sin pérdida. Al leerlo salen exactamente las mismas muestras que de un WAV, pero ocupa menos de la mitad. Hasta la versión 1.6.1 los sonidos del juego eran WAV; al actualizar, el juego borra los WAV antiguos que sean idénticos a los nuevos y respeta los que hayas cambiado tú. OGG y MP3 ocupan aún menos, pero pierden algo de calidad: valen para tus grabaciones si no te importa, y el juego solo los usa donde el original ya venía así, que son la música, la radio, las voces y los ambientes largos del pack Envolvente.</li>\n<li>Cualquier frecuencia de muestreo: el juego la convierte a 44100 hercios.</li>\n<li>Mono o estéreo. Los ambientes (los que empiezan por <code>amb_</code>), la lluvia, la música y los sonidos de los menús y de los avisos suenan en estéreo si tu archivo lo es. Los demás se pasan a mono, porque es el juego quien coloca cada sonido a tu izquierda, a tu derecha, delante o detrás.</li>\n</ul>\n<h3>Recuperar un sonido original</h3>\n<p>Borra el archivo. La próxima vez que arranque, el juego volverá a crear el sonido original. Para recuperarlos todos, borra la carpeta <code>data\\sonidos\\por_defecto</code> entera.</p>\n<h3>Consejos para que suene bien</h3>\n<ul>\n<li>Recorta el silencio del principio: si el sonido tarda en empezar, parecerá que el juego responde tarde.</li>\n<li>Mantén una duración parecida a la del original, sobre todo en pasos, avisos y balizas. La lista indica la duración de cada uno.</li>\n<li>No lo dejes al máximo volumen. Los originales tienen el pico entre el 30 y el 90 por ciento según su importancia. Si el tuyo suena demasiado fuerte o flojo, ajústalo en tu editor.</li>\n<li>Evita la reverberación larga en los sonidos de orientación: emborrona la dirección de la que vienen.</li>\n<li>Los sonidos marcados como bucle se repiten sin parar. El final debe empalmar con el principio sin chasquido ni salto: recorta en un cruce por cero o haz un fundido cruzado.</li>\n<li>Los motores se graban al ralentí y a régimen constante. El juego sube el tono al acelerar, hasta algo más del doble.</li>\n</ul>\n<h3>El volumen se iguala solo</h3>\n<p>Cada grabación viene a un volumen distinto. Para que eso no estropee el equilibrio del juego, al cargar un sonido que has cambiado el juego lo lleva al mismo nivel que tenía el original: mide el tramo más fuerte de tu archivo, lo compara con el del sonido original y lo sube o lo baja lo que haga falta, sin dejar que sature. Así unos pasos no pueden quedar más fuertes que un disparo, ni una baliza inaudible. Se puede desactivar en Opciones, Sonido y música, Igualar el volumen de los sonidos cambiados.</p>\n<p>Si aun así un sonido concreto te parece fuerte o flojo, ve a Opciones, Sonido y música, Ajustar el volumen de cada sonido. Están todos, por los mismos grupos que la lista del final de este documento: Intro lo hace sonar y las flechas izquierda y derecha lo bajan o lo suben, del 30 al 200 por ciento. Buscar un sonido lo encuentra por una palabra de su nombre, sin tener que saber en qué grupo está. El menú dice cuántos sonidos tienes cambiados, en total y en cada grupo, y deja devolver a su volumen de serie uno solo, un grupo entero o todos. El ajuste se guarda con tus opciones y va por el nombre del archivo, así que no se pierde al actualizar el juego.</p>\n<h3>Escuchar cualquier sonido dentro del juego</h3>\n<p>En el menú principal y en el de pausa, Aprender los sonidos tiene los __N_SONIDOS__ sonidos del juego: primero el grupo Los más importantes, después Buscar un sonido y después todos, por los mismos grupos que la lista del final de este documento y en el mismo orden. Entra en un grupo y pulsa Intro sobre un sonido: el juego dice cómo se llama y qué significa, y lo hace sonar a él solo, con el pack que tengas puesto. Con Buscar un sonido escribes una palabra, por ejemplo sirena, y salen todos los que la tienen en el nombre o en la explicación, con tildes o sin ellas. Sirve para comprobar cómo ha quedado una grabación tuya sin tener que provocar el sonido jugando.</p>\n\n<h2>3. Packs de sonidos</h2>\n<p>Un pack es una carpeta con archivos que se llaman igual que los sonidos del juego. Los packs van dentro de <code>data\\sonidos</code>, cada uno en su subcarpeta, al lado de <code>por_defecto</code>, y se eligen dentro del juego en Opciones, Sonido y música, Pack de sonidos, con las flechas izquierda y derecha. El cambio se oye al momento y no toca tus archivos de <code>data\\sonidos\\por_defecto</code>: para volver atrás, elige «por defecto».</p>\n<ul>\n<li>Un pack tuyo no tiene que traerlos todos: los sonidos que no traiga siguen sonando con el original.</li>\n<li>El volumen de cada sonido del pack se iguala al del original, como se explica arriba.</li>\n<li>Los packs que vienen con el juego traen exactamente los mismos archivos que <code>por_defecto</code>, con los mismos nombres: ni uno más ni uno menos. Sus grabaciones son de dominio público (licencia CC0) y salen de kenney.nl, opengameart.org, freesound.org y bigsoundbank.com.</li>\n<li>Los tonos de los canales de rol (<code>chat_personaje</code>, <code>chat_fuera</code> y <code>chat_accion</code>) y el de la espera al servidor (<code>espera_servidor</code>) son en todos los packs los de serie, a propósito: son un código de tonos y conviene que suenen siempre igual.</li>\n<li>De serie vienen instalados los packs __PACKS__. Cada uno trae todos los sonidos del juego: sustituyen por grabaciones de dominio público todo lo que no es orientación, y conservan el original en los sonidos de orientación: balizas, tonos, semáforos, radar, localizadores y sonidos de los lugares. El archivo <code>CREDITOS.txt</code> de cada pack dice de dónde sale cada sonido y cuáles son originales.</li>\n</ul>\n<h3>Hacer tu propio pack</h3>\n<ol>\n<li>Crea una carpeta dentro de <code>data\\sonidos</code> con el nombre del pack, sin espacios raros: por ejemplo <code>mi_pack</code>.</li>\n<li>Copia dentro tus grabaciones con el nombre exacto del sonido que sustituyen: <code>claxon.wav</code>, <code>paso_acera0.ogg</code>. La lista del final de este documento tiene todos los nombres.</li>\n<li>Abre el juego y elige el pack en Opciones.</li>\n</ol>\n<p>Si quieres, añade un archivo <code>pack.json</code> con el nombre que se leerá en Opciones y algunos ajustes:</p>\n<pre><code>{\n  \"nombre\": \"Mi pack\",\n  \"descripcion\": \"Grabado en mi calle\",\n  \"autor\": \"Tu nombre\",\n  \"licencia\": \"CC0\",\n  \"igualar\": true,\n  \"volumenes\": {\"claxon\": 0.8, \"ladrido\": 1.3}\n}</code></pre>\n<ul>\n<li><code>igualar</code>: con <code>false</code>, los sonidos de este pack entran tal cual, sin igualar el volumen. Úsalo solo si ya los has nivelado tú.</li>\n<li><code>volumenes</code>: retoque por sonido que se aplica después de igualar. 1 lo deja como está, 0.8 lo baja un veinte por ciento.</li>\n</ul>\n<p>Para compartir un pack, comprime su carpeta. Quien lo reciba la descomprime dentro de su <code>data\\sonidos</code>.</p>\n\n<h2>4. La radio</h2>\n<h3>Cambiar la música de una emisora</h3>\n<p>Cada emisora de serie tiene un nombre de archivo en <code>data\\radio</code>. Sustituye el archivo por otra canción con el mismo nombre y sonará esa.</p>\n<p>Una emisora puede tener varias canciones: todas las que se llamen como la emisora, o como la emisora seguida de un guion bajo y lo que quieras, son suyas. Por ejemplo <code>bravo.mp3</code>, <code>bravo_1.mp3</code> y <code>bravo_dos.ogg</code> son tres canciones de Bravo FM: suenan al azar y, cuando acaba una, entra otra distinta. Con una sola canción, se repite en bucle.</p>\n<ul>\n__EMISORAS__\n</ul>\n<p>Si borras uno de estos archivos, el juego vuelve a componer la música original. Las canciones se nivelan solas al cargarlas: da igual a qué volumen venga cada archivo.</p>\n<h3>Añadir emisoras nuevas</h3>\n<p>Cualquier otro archivo de audio que dejes en <code>data\\radio</code> es una emisora nueva, con el nombre del archivo. Por ejemplo, <code>radio_clasica.mp3</code> aparece en el dial como «Radio clasica». Los guiones bajos se leen como espacios.</p>\n<h3>Mi música</h3>\n<p>Los archivos de <code>data\\radio\\mi_musica</code> forman la emisora «Mi música». Dentro del coche, la tecla R pasa de una canción a la siguiente antes de saltar a la emisora siguiente.</p>\n\n<h2>5. La música de ambiente</h2>\n<p>Fuera de los vehículos, o con la radio apagada, suena una música de fondo suave que cambia con la situación. En cada situación hay varias piezas: el juego empieza por una al azar y, cuando termina, pasa a otra distinta. Al encender la radio de un vehículo la música de ambiente se calla, y vuelve cuando la apagas o te bajas.</p>\n<p>Cada situación es una carpeta dentro de <code>data\\musica</code>:</p>\n<ul>\n__AMBIENTES__\n</ul>\n<ul>\n<li>Para añadir música tuya, copia archivos de audio en la carpeta de la situación que quieras. Todos los archivos de la carpeta entran en la rotación, sean cuantos sean: si en <code>exploracion</code> dejas un <code>exploracion_5.wav</code>, o veinte canciones con cualquier nombre, se usan todas al azar junto a las que ya hay. Valen WAV, OGG, FLAC y MP3.</li>\n<li>Toda la música se nivela sola al cargarla: cada pieza de ambiente, cada emisora, cada emisora nueva y cada canción de Mi música quedan al mismo nivel, para que ninguna suene más fuerte que otra. Lo único que cambia el volumen es lo que tú elijas en Opciones.</li>\n<li>Para quitar una pieza de serie y que no vuelva, sustitúyela por otra con el mismo nombre. Si solo la borras, el juego la vuelve a componer.</li>\n<li>Para que en una situación suene solo tu música, sustituye todas las piezas de serie de su carpeta.</li>\n<li>La música de ambiente se activa, se desactiva y se ajusta de volumen en Opciones, Sonido y música.</li>\n</ul>\n\n<h2>6. Lista completa de sonidos</h2>\n<p>El nombre del archivo es el que aparece al principio de cada línea, con la extensión <code>.flac</code> en los que trae el juego. Los tuyos pueden llevar cualquiera de las admitidas. Detrás va el nombre con el que el juego lo dice en voz alta y lo que significa oírlo.</p>\n<p>Los grupos son los mismos, con los mismos nombres y en el mismo orden, que en Aprender los sonidos y en Opciones, Sonido y música, Ajustar el volumen de cada sonido. Van por lo que se hace en el juego. Dentro de cada grupo, los sonidos están por orden alfabético del nombre que se dice. Cada grupo es un encabezado: salta de uno a otro con la tecla H, o busca una palabra con la búsqueda de tu navegador.</p>\n": [
 "herramientas/generar_datos.py"
 ],
 "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n<meta charset=\"utf-8\">\n<title>Teclas y botones de Puerto Bravo: Ley del Asfalto</title>\n{estilo}\n</head>\n<body>\n<h1>Teclas y botones de Puerto Bravo</h1>\n<p>Lista completa de teclas del juego. Sale del propio programa, así que siempre está al día. Dentro del juego la tienes con <kbd>F1</kbd>.</p>\n<h2>En los menús</h2>\n{menus}\n<p>En los diálogos de la historia, Intro pasa a la frase siguiente, flecha arriba la repite, flecha izquierda vuelve a la anterior y Escape salta el diálogo.</p>\n{teclas}\n<p>Los nombres de los botones del mando son los de Xbox. Con un mando de PlayStation el juego los dice con sus nombres: equis, círculo, cuadrado y triángulo.</p>\n{botones}\n<h2>En el panel del servidor</h2>\n<p>El panel es la ventana para llevar tu propio servidor en línea. Está en la carpeta servidor del juego.</p>\n<ul>\n<li><kbd>F5</kbd>: arranca el servidor.</li>\n<li><kbd>Mayúsculas F5</kbd>: para el servidor, avisando a los jugadores y guardándolo todo.</li>\n<li><kbd>Control F5</kbd>: reinicia el servidor.</li>\n<li><kbd>Control P</kbd>: configuración.</li>\n<li><kbd>Control Q</kbd>: salir del panel. Si el servidor está en marcha, pregunta y lo para antes.</li>\n<li><kbd>Control N</kbd>: anuncio a todos los jugadores.</li>\n<li><kbd>Control M</kbd>: mensaje al jugador elegido en la lista.</li>\n<li><kbd>Control E</kbd>: expulsar al jugador elegido.</li>\n<li><kbd>Control I</kbd>: crear una invitación y copiarla al portapapeles.</li>\n<li><kbd>Control D</kbd>: cambiar el mensaje del día.</li>\n<li><kbd>Control O</kbd>: ir al campo para escribir una orden.</li>\n<li><kbd>F6</kbd>: actualizar el estado y las listas.</li>\n<li><kbd>Control S</kbd>: guardar ahora.</li>\n<li><kbd>Control B</kbd>: copia de seguridad ahora.</li>\n<li><kbd>Control R</kbd>: restaurar una copia de seguridad.</li>\n<li><kbd>Control G</kbd>: guardar el registro en un archivo.</li>\n<li><kbd>F1</kbd>: abrir la guía del servidor.</li>\n<li><kbd>Control H</kbd>: explica el control en el que estás.</li>\n<li><kbd>Control Tabulador</kbd> y <kbd>Control Mayúsculas Tabulador</kbd>: cambiar de pestaña.</li>\n<li><kbd>Alt</kbd> más la letra subrayada: ir a un control de la pestaña o abrir un menú.</li>\n<li>Tecla Aplicaciones o <kbd>Mayúsculas F10</kbd>: en las listas de jugadores y de cuentas, acciones sobre lo elegido.</li>\n</ul>\n</body>\n</html>\n": [
@@ -6272,6 +6272,7 @@
 "data/datos/marli.json"
 ],
 "Abrir los surcos de la huerta con el tractor de la cooperativa. El tractor va solo y tú lo llevas por el surco de oído.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Abrir los surcos para la siembra. El tractor va solo y tú lo llevas por el surco de oído.": [
@@ -6562,6 +6563,8 @@
 "servidor/social.py"
 ],
 "Academia El Compás": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Academia Rosa de los Vientos": [
@@ -7326,7 +7329,8 @@
 "data/datos/vida_cotidiana.json"
 ],
 "Adela": [
-"data/datos/gente.json"
+"data/datos/gente.json",
+"data/mods/san_damian.json"
 ],
 "Adelantarte: asaltar su escondite": [
 "juego/familia_peligro.py",
@@ -7430,6 +7434,8 @@
 "juego/menus_vida_prot.py"
 ],
 "Administración de Lotería La Suerte del Puerto": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Administración de lotería.": [
@@ -7538,6 +7544,8 @@
 "data/datos/ciudad.json"
 ],
 "Aeropuerto de San Damián": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Aeropuerto de San Lucero": [
@@ -7567,6 +7575,8 @@
 "data/datos/mapas/fuentefria.json"
 ],
 "Aeródromo de Las Eras": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Aeródromo de Los Llanos": [
@@ -8891,6 +8901,7 @@
 "data/datos/misiones_extra2.json"
 ],
 "Ajuste de cuentas en la calle": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Ajustes del móvil": [
@@ -9102,6 +9113,12 @@
 ],
 "Al aconsejarte": [
 "editor/esquema_marli.py"
+],
+"Al actualizar, descargar": [
+"juego/asistente.py"
+],
+"Al actualizar, descargar: {v}": [
+"juego/menus_actualizar.py"
 ],
 "Al actualizar, la música y la radio": [
 "juego/asistente.py"
@@ -9940,6 +9957,7 @@
 "editor/esquema_vida_civica.py"
 ],
 "Al fondo del bazar, detrás de una cortina: una camilla, una máquina de tatuar y un álbum de dibujos que ha pasado por muchas manos.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Al fondo, bajo una puerta caída, encuentras al chico. Casi no respira, pero respira.": [
@@ -11178,6 +11196,7 @@
 "data/datos/ciudad.json"
 ],
 "Alfombras rojas, lámparas de araña y mesas de ruleta que no cierran hasta que amanece. Arriba, las máquinas tragaperras; abajo, la caja y los que deben dinero.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Algas secas": [
@@ -12033,6 +12052,8 @@
 "juego/menus_almacenes_locales.py"
 ],
 "Almacén de Materiales El Firme": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Almacén de contrabando, negocio del crimen": [
@@ -13165,6 +13186,7 @@
 "juego/menus_lugar.py"
 ],
 "Antes aquí había fábrica. Ahora hay cuatro bares y un descampado.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Antes con cien euros llenabas el carro. Ahora no llenas ni la cesta.": [
@@ -13623,6 +13645,8 @@
 "data/datos/ciudad.json"
 ],
 "Aparcamiento del Ensanche": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Aparcamiento grande para camiones, con aseos y almendros.": [
@@ -14404,6 +14428,7 @@
 "data/datos/ferrocarril.json"
 ],
 "Aquí el que no corre, descarga.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Aquí el que saca un arma acaba mal. Siempre.": [
@@ -14419,6 +14444,7 @@
 "juego/partida.py"
 ],
 "Aquí en el Ensanche todos son muy señores hasta que se cierra la puerta.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Aquí encalló un mercante hace cien años. La arena aún devuelve cosas.": [
@@ -14653,9 +14679,9 @@
 "editor/esquema_noqueo.py"
 ],
 "Aquí no hay policía que pueda seguirte: te has ido de su jurisdicción. Ya no te buscan.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "Aquí no hay policía.": [
 "juego/trucos.py"
@@ -14912,6 +14938,8 @@
 "data/datos/trabajos_mundo.json"
 ],
 "Arar la huerta de Las Eras": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Arcas: {a} euros. Cada día entran {i} y salen {g}.": [
@@ -15122,6 +15150,8 @@
 "data/datos/mapas/monteferro.json"
 ],
 "Armería El Cañón": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Armería El Plomo": [
@@ -16646,7 +16676,8 @@
 "data/datos/ciudad.json"
 ],
 "Avenida de la Estación": [
-"data/mods/rocaviva.json"
+"data/mods/rocaviva.json",
+"data/mods/san_damian.json"
 ],
 "Avenida de la Fundición": [
 "data/mods/rocaviva.json"
@@ -16684,7 +16715,8 @@
 ],
 "Avenida de los Astilleros": [
 "data/mods/bahia_del_ocaso.json",
-"data/mods/new_calder.json"
+"data/mods/new_calder.json",
+"data/mods/san_damian.json"
 ],
 "Avenida de los Estudiantes": [
 "data/datos/mapas/san_lucero.json"
@@ -17488,6 +17520,8 @@
 "data/mods/rocaviva.json"
 ],
 "Ayuntamiento de San Damián": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Ayuntamiento de Villaseca: obras y terrenos": [
@@ -18513,9 +18547,13 @@
 "data/mods/bahia_del_ocaso.json"
 ],
 "Banco de la Costa, oficina central": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Banco de la Costa, sucursal Chumbera": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Banco de los atunes": [
@@ -18626,15 +18664,23 @@
 "data/datos/mapas/villaseca.json"
 ],
 "Bar El Chumbo": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Bar El Descarrilamiento": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Bar El Pescador": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Bar La Chumbera": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Bar La Gaviota": [
@@ -18643,6 +18689,8 @@
 "data/datos/ciudad.json"
 ],
 "Bar Los Pescadores": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Bar de Encarna": [
@@ -18658,6 +18706,8 @@
 "data/datos/constructor.json"
 ],
 "Bar de la Sal": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Bar de tapas": [
@@ -19056,9 +19106,11 @@
 "juego/ocio_mesa.py"
 ],
 "Bazar": [
+"juego/compra.py",
+"data/datos/vida.json",
 "data/datos/vida.json",
 "data/mods/san_damian.json",
-"juego/compra.py"
+"data/mods/san_damian.json"
 ],
 "Bazar Las Olas": [
 "data/datos/ciudad.json",
@@ -19066,9 +19118,13 @@
 "data/datos/ciudad.json"
 ],
 "Bazar Los Arcos": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Bazar Los Dos Hermanos": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Bazar Oriental": [
@@ -20022,6 +20078,8 @@
 ],
 "Boquerones fritos": [
 "data/datos/vida.json",
+"data/datos/vida.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Borde del andén: la vía, a {metros}.": [
@@ -20479,6 +20537,7 @@
 "juego/ganaderia.py"
 ],
 "Bruma": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Bruno": [
@@ -22465,6 +22524,12 @@
 ],
 "Café solo": [
 "data/datos/vida.json",
+"data/datos/vida.json",
+"data/datos/vida.json",
+"data/datos/vida.json",
+"data/datos/vida.json",
+"data/datos/vida.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Café solo.": [
@@ -22613,6 +22678,7 @@
 "juego/menus_capo.py"
 ],
 "Cajones de clavos por medidas, sierras colgadas del techo y un hombre mayor que sabe dónde está cada cosa aunque lleve veinte años sin moverse del mostrador.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Cala Brava": [
@@ -22668,6 +22734,7 @@
 "data/datos/vida.json"
 ],
 "Calamares rebozados": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Calar el motor": [
@@ -23199,6 +23266,10 @@
 "Camarera del Chiringuito El Espeto. Risa fácil, lengua afilada y un tatuaje de un ancla en la muñeca. Sueña con tener su propio bar.": [
 "data/datos/adultos.json",
 "data/datos/adultos.json"
+],
+"Camarero": [
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json"
 ],
 "Camarero de los Scarano": [
 "data/mods/new_calder.json"
@@ -24047,8 +24118,10 @@
 "juego/menus_enlinea.py"
 ],
 "Cancelado.": [
+"juego/actualizacion_cambios.py",
 "juego/actualizacion_preparada.py",
 "juego/menus.py",
+"juego/menus_actualizar.py",
 "juego/menus_actualizar.py",
 "juego/menus_actualizar.py",
 "juego/menus_actualizar.py",
@@ -24106,7 +24179,8 @@
 "data/datos/gente.json",
 "data/datos/vida_protagonista.json",
 "data/datos/vida_protagonista.json",
-"data/datos/vida_protagonista.json"
+"data/datos/vida_protagonista.json",
+"data/mods/san_damian.json"
 ],
 "Cannabinoide": [
 "data/datos/sustancias.json",
@@ -24374,7 +24448,11 @@
 "data/mods/new_calder.json"
 ],
 "Capitán": [
-"juego/respuestas.py"
+"juego/respuestas.py",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json"
 ],
 "Capitán Harlan Briggs": [
 "data/mods/new_calder.json"
@@ -24473,6 +24551,7 @@
 "editor/esquema_imperio.py"
 ],
 "Carga caída en la acera": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Carga de cajas": [
@@ -24553,9 +24632,12 @@
 "juego/menus_partidas.py"
 ],
 "Cargar los sacos de la cooperativa": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Cargar los sacos de patata y de cebolla en el camión, del porche a la caja, uno detrás de otro.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Cargar partida": [
@@ -24877,7 +24959,8 @@
 "data/datos/misiones_extra2.json",
 "data/datos/misiones_extra2.json",
 "data/datos/misiones_extra2.json",
-"data/datos/misiones_extra2.json"
+"data/datos/misiones_extra2.json",
+"data/mods/san_damian.json"
 ],
 "Carmela, la de las gallinas": [
 "juego/sucesos_entorno.py",
@@ -25272,6 +25355,7 @@
 "data/datos/misiones_historias.json"
 ],
 "Carterista en el mercado": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Carteristas entre el gentío": [
@@ -25339,6 +25423,8 @@
 "data/mods/bahia_del_ocaso.json"
 ],
 "Casa Lola, comida casera": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Casa Paca": [
@@ -25369,6 +25455,8 @@
 "data/mods/new_calder.json"
 ],
 "Casa de Empeños La Dársena": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Casa de Huéspedes Ugarte": [
@@ -25421,6 +25509,8 @@
 "data/mods/bahia_del_ocaso.json"
 ],
 "Casa de la calle del Horno": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Casa de labor del Pinarejo": [
@@ -25439,6 +25529,8 @@
 "data/mods/rocaviva.json"
 ],
 "Casa del Mirador": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Casa del Pueblo del Horno": [
@@ -25470,6 +25562,8 @@
 "data/mods/new_calder.json"
 ],
 "Casa del pantalán": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Casa del pescador": [
@@ -25731,6 +25825,8 @@
 "editor/esquema.py"
 ],
 "Casino Bahía": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Casino Belmonte": [
@@ -26062,6 +26158,7 @@
 "data/datos/vida.json"
 ],
 "Caña de cerveza": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Cañada de los Pastores": [
@@ -26281,9 +26378,9 @@
 "data/datos/vida.json"
 ],
 "Central a guardacostas: lancha patrullera tras el sospechoso, {donde}.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "Central a patrulla: alarma de robo en {lugar}. Acuda.": [
 "juego/agente.py",
@@ -26304,9 +26401,9 @@
 "data/datos/vida.json"
 ],
 "Central a todas las unidades: cerradas las salidas de {localidad}. Que nadie salga sin pasar el control.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "Central a todas las unidades: el sospechoso está en {localidad}, donde no tenemos unidades. Nadie puede seguirle.": [
 "juego/persecucion.py",
@@ -26320,9 +26417,9 @@
 "data/mods/san_damian.json"
 ],
 "Central a todas las unidades: vehículo sospechoso, {vehiculo} de color {color}, circula hacia el {dir} por {calle}.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "Central a todas las unidades: {modelo} a la fuga tras un atraco, visto junto a {lugar}. Intercéptelo.": [
 "juego/agente.py",
@@ -26334,6 +26431,8 @@
 "data/datos/vida.json"
 ],
 "Central de Cargas de San Damián": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Central de cargas de La Fundición": [
@@ -26373,9 +26472,9 @@
 "data/datos/calle_cielo.json"
 ],
 "Central: el helicóptero despega. Rumbo a {calle}.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "Central: el sospechoso ha cruzado desde {origen}. Último avistamiento allí, en {calle}. Las unidades de {jurisdiccion} toman el relevo.": [
 "juego/persecucion.py",
@@ -26419,9 +26518,9 @@
 "juego/agente.py"
 ],
 "Central: levanten el control de {calle}. No ha pasado por ahí.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "Central: lleva demasiado tiempo con {nombre} en el coche. Una unidad se hace cargo; el traslado no se paga.": [
 "juego/agente.py",
@@ -26435,14 +26534,14 @@
 "juego/agente_servicio.py"
 ],
 "Central: mandamos refuerzos hacia {calle}.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "Central: nadie le ve. Que las unidades peinen {calle} y alrededores.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "Central: no dispare ni embista a un conductor que solo conduce mal. Póngase detrás con la sirena hasta que pare; solo si huye, puede usar la fuerza.": [
 "juego/agente.py",
@@ -26500,18 +26599,18 @@
 "data/datos/vida.json"
 ],
 "Central: sale la Unidad Especial en el furgón blindado, hacia {calle}.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "Central: soltamos a {perro}. Sigue el rastro por {calle}.": [
 "juego/persecucion.py",
 "data/datos/vida.json"
 ],
 "Central: sospechoso a pie, con {ropa}, se mueve hacia el {dir} por {calle}.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "Central: sospechoso abatido. Tendrá que hacer el informe.": [
 "juego/agente.py",
@@ -26526,9 +26625,9 @@
 "data/datos/vida.json"
 ],
 "Central: unidades {unidad} y {unidad2}, monten un control en {calle}, {tramo}. Crucen los coches.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "Central: varios avisos de un {modelo} saltándose semáforos por {lugar}. Párelo.": [
 "juego/agente.py",
@@ -26554,6 +26653,8 @@
 "data/mods/new_calder.json"
 ],
 "Centro Comercial Los Arcos": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Centro Español de New Calder": [
@@ -26562,6 +26663,7 @@
 "data/mods/new_calder.json"
 ],
 "Centro comercial": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Centro cívico del Barrio Viejo": [
@@ -26860,6 +26962,8 @@
 "juego/menus_lugar.py"
 ],
 "Chalet de la Alameda": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Chalé con jardín y piscina": [
@@ -27092,6 +27196,8 @@
 "data/mods/bahia_del_ocaso.json"
 ],
 "Chatarrería Las Salinas": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Chatarrería Los Hierros": [
@@ -27225,9 +27331,13 @@
 "data/datos/ciudad.json"
 ],
 "Chiringuito El Espigón": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Chiringuito La Caleta": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Chiringuito La Última Ola": [
@@ -27259,7 +27369,10 @@
 "data/datos/evolucion.json",
 "data/datos/evolucion.json",
 "data/datos/gente.json",
-"data/datos/golpes_oficios.json"
+"data/datos/golpes_oficios.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json"
 ],
 "Chispa con la que os quedáis, como mucho, al enterarte": [
 "editor/esquema_relaciones.py"
@@ -27754,6 +27867,9 @@
 ],
 "Cifuentes": [
 "data/mods/bahia_del_ocaso.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "Cifuentes arranca y se va. Recoge el coche de pruebas que te deja Autos San Lucero: el tuyo se queda aparcado y a salvo.": [
@@ -27849,6 +27965,7 @@
 "data/datos/misiones_urna.json"
 ],
 "Cincuenta y dos misiones enlazadas que empiezan con una persona desaparecida en Puerto Bravo y acaban, dos temporadas después, en el juicio contra los que se la llevaron. Se juega sin conexión.": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "Cine": [
@@ -27882,6 +27999,8 @@
 "data/datos/mapas/monteferro.json"
 ],
 "Cine San Damián": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Cine al aire libre con sillas de tijera y olor a mar.": [
@@ -28404,6 +28523,8 @@
 "data/datos/mapas/monteferro.json"
 ],
 "Club La Noria": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Club Medianoche": [
@@ -28511,6 +28632,8 @@
 "data/datos/ciudad.json"
 ],
 "Clínica de láser Los Arcos": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Co&piar el código": [
@@ -29834,6 +29957,8 @@
 "data/datos/ciudad.json"
 ],
 "Comisaría Central de San Damián": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Comisaría central de New Calder": [
@@ -29842,6 +29967,8 @@
 "data/mods/new_calder.json"
 ],
 "Comisaría de Distrito del Muelle": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Comisaría de Monteferro": [
@@ -33305,6 +33432,7 @@
 "juego/respuestas_datos1.py"
 ],
 "Con lo que cuesta un café aquí ya comes en Puerto Bravo.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Con lo que has decidido en la historia, este sitio ya no se abrirá para ti.": [
@@ -36047,6 +36175,9 @@
 "Con «solo acción», esconder del móvil lo apagado": [
 "juego/perfil_juego.py"
 ],
+"Con «solo lo que cambia», que es como viene, al actualizar se descargan solo los archivos distintos a los de tu versión: unas decenas de megas en lugar de casi mil. El resto se comprueba en tu carpeta, y si algo falta o está dañado se descarga también. Si no hay paquete para tu versión, porque es de hace tiempo, o algo no cuadra, se descarga el juego entero y te lo dice. Con «la versión completa siempre», se descarga entero cada vez, como antes. El resultado es el mismo.": [
+"juego/menus_actualizar.py"
+],
 "Con «solo se juega sin conexión», lo del mod no va a los servidores; si pones aquí sus capacidades, una por línea (vida, negocios, delitos, historias, epocas...), se juega en un servidor que las tenga encendidas. Vacío: nunca en línea.": [
 "editor/esquema_contenido.py"
 ],
@@ -36128,6 +36259,8 @@
 "editor/esquema_avisos_movil.py"
 ],
 "Concesionario Asfalto Motors": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Concesionario de coches de lujo. En el escaparate brillan deportivos que cuestan más que tu barrio entero.": [
@@ -37070,7 +37203,11 @@
 ],
 "Contable": [
 "data/datos/misiones.json",
-"data/datos/misiones.json"
+"data/datos/misiones.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json"
 ],
 "Contactas con el concejal de forma anónima, pidiendo una cantidad razonable": [
 "data/datos/evolucion.json"
@@ -37620,9 +37757,9 @@
 "juego/menus_enlinea.py"
 ],
 "Control a {metros}, en {calle}.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "Control de carretera": [
 "juego/catalogo_sonidos.py"
@@ -37772,6 +37909,10 @@
 "data/mods/tierra_mansa.json"
 ],
 "Cooperativa Agrícola Las Eras": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Cooperativa El Cabo": [
@@ -38086,6 +38227,7 @@
 "editor/esquema_vida_civica.py"
 ],
 "Corsario": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Corta la cinta en las inauguraciones.": [
@@ -39422,6 +39564,7 @@
 "data/datos/mapas/isla_tortuga.json"
 ],
 "Cuatro coches blancos con la franja verde esperando junto al bordillo, y un cartel de «libre» que casi nunca está apagado.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Cuatro de cuatro. Si alguna vez quieres cambiar de oficio, aquí tienes sitio.": [
@@ -39841,6 +39984,7 @@
 "data/datos/vida_honrada.json"
 ],
 "Cuidado con el Escorpión, que no perdona dos veces.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Cuidado con el agua": [
@@ -42803,6 +42947,63 @@
 "data/datos/personajes.json",
 "data/datos/personajes.json",
 "data/mods/el_diablo.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/new_calder.json",
 "data/mods/new_calder.json",
 "data/mods/new_calder.json",
@@ -42847,7 +43048,22 @@
 "data/mods/new_calder.json",
 "data/mods/new_calder.json",
 "data/mods/rocaviva.json",
-"data/mods/rocaviva.json"
+"data/mods/rocaviva.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json"
 ],
 "Dani Quintero": [
 "data/datos/estadio_universidad.json"
@@ -47309,6 +47525,12 @@
 "Dependencia: ": [
 "juego/menus_adultos.py"
 ],
+"Dependiente": [
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json"
+],
 "Depilación": [
 "juego/catalogo_sonidos.py",
 "editor/esquema_vida_protagonista.py"
@@ -47589,12 +47811,15 @@
 "data/datos/misiones_extra3.json"
 ],
 "Descarga cancelada.": [
+"juego/actualizacion_cambios.py",
 "juego/actualizador.py"
 ],
 "Descarga cancelada. No se ha instalado nada nuevo.": [
 "juego/menus_charla.py"
 ],
 "Descarga comprobada. Preparando la instalación.": [
+"juego/menus_actualizar.py",
+"juego/menus_actualizar.py",
 "juego/menus_actualizar.py"
 ],
 "Descarga e instala, uno tras otro, todos los componentes de las categorías que te interesan.": [
@@ -48356,6 +48581,8 @@
 "data/datos/evolucion.json"
 ],
 "Desguace El Ancla": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Desguace Hierro Viejo": [
@@ -49356,6 +49583,8 @@
 "editor/esquema_vehiculos.py"
 ],
 "Diario El Asfalto": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Diario de Puerto Bravo": [
@@ -50719,6 +50948,7 @@
 "data/datos/joyeria.json"
 ],
 "Dos aulas con mesas de formica y un tablón de notas. Preparan para el carné, para la oposición y para lo que haga falta.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Dos bandas aliadas": [
@@ -51069,6 +51299,7 @@
 "data/mods/rocaviva.json"
 ],
 "Dos plantas entre dos bloques, con un patio de cemento y un garaje con portón de chapa. El barrio es duro, pero la casa es tuya y tiene cerradura.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Dos plantas, espectáculo a medianoche y la cola más larga de la ciudad.": [
@@ -51102,6 +51333,7 @@
 "juego/sistemas.py"
 ],
 "Dos sillones, un espejo grande y una radio puesta en la emisora de la ciudad. Cortan el pelo, arreglan barbas y depilan sin prisa.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Dos sombras te cortan el paso en un callejón: «Suelta lo que lleves».": [
@@ -51116,6 +51348,7 @@
 "data/mods/tierra_mansa.json"
 ],
 "Dos surtidores, un aire comprimido y una tienda pequeña con café de máquina. Está abierta cuando todo lo demás está cerrado.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Dos taxis y un taxista dormido.": [
@@ -51220,7 +51453,15 @@
 "Doña Remedios": [
 "data/datos/misiones_extra3.json",
 "data/datos/ocio_mesa.json",
-"data/datos/ocio_mesa.json"
+"data/datos/ocio_mesa.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json"
 ],
 "Doña Remedios baraja sin mirar las cartas: «Siéntate, siéntate. Que no muerdo... mucho».": [
 "data/datos/ocio_mesa.json"
@@ -53899,9 +54140,12 @@
 "data/mods/isla_de_los_vientos.json"
 ],
 "El Alto del Mirador": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "El Alto del Mirador: casas bajas, pinos y el mirador desde el que se ve toda la bahía. Al otro lado de los pinos está el aeropuerto, y por eso aquí no duerme nadie bien. Los Escorpiones guardan entre los pinos lo que no puede esperar en un almacén.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "El Alto del Mirador: casas bajas, pinos y el mirador sobre la bahía. Los Escorpiones ya no guardan nada entre los pinos.": [
@@ -53975,6 +54219,11 @@
 "data/mods/new_calder.json"
 ],
 "El Bizco": [
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "El Bizco escribe dos líneas en un papel y te lo da con cuidado, como si pesara.": [
@@ -54156,12 +54405,16 @@
 ],
 "El Ensanche": [
 "data/datos/mapas/san_lucero.json",
-"data/datos/mapas/san_lucero.json"
+"data/datos/mapas/san_lucero.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json"
 ],
 "El Ensanche: el ayuntamiento, el banco, el hospital y los escaparates del centro comercial. Los Culebras ya no tienen aquí al del banco ni al del permiso.": [
 "data/mods/san_damian.json"
 ],
 "El Ensanche: el ayuntamiento, el banco, el hospital, el diario y los escaparates del centro comercial. Aquí se firman las licencias y se cobran las multas. Aquí también se dice «buenos días» a quien te acaba de arruinar. Los Culebras no ensucian la calle: tienen al del banco, al del centro comercial y al que vende los permisos.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "El Escorpión": [
@@ -54171,6 +54424,7 @@
 "data/mods/san_damian.json"
 ],
 "El Escorpión manda saludos.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "El Espigón": [
@@ -54231,9 +54485,11 @@
 "data/datos/alcaldia.json"
 ],
 "El Ferial": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "El Ferial: la estación de autobuses, la de tren, el recinto de las atracciones y los bares de mantel de papel. Los Escorpiones controlan la caseta, el aparcamiento y a quien se atreve a poner un puesto sin permiso.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "El Ferial: la estación, el recinto de las atracciones y los bares de mantel de papel. Los Escorpiones ya no controlan la caseta.": [
@@ -54409,9 +54665,11 @@
 "data/datos/vida_civica.json"
 ],
 "El Muelle Viejo": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "El Muelle Viejo: grúas viejas, naves de pesca y el olor a salitre y a gasóleo. Aquí se descarga de noche lo que no viene en el manifiesto, y los del Garete cobran por dejar atracar. Nadie llama a la policía por costumbre.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "El Muelle Viejo: grúas viejas, naves de pesca y olor a salitre. Hubo un tiempo en que los del Garete decidían quién atracaba aquí.": [
@@ -54528,6 +54786,8 @@
 "data/mods/isla_de_los_vientos.json"
 ],
 "El Sótano": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "El Tabulador pone el piloto automático, Intro dice cómo vas y F1 lo explica todo.": [
@@ -54954,6 +55214,7 @@
 "data/datos/evolucion.json"
 ],
 "El alcalde promete cada cuatro años lo mismo y luego se olvida.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "El alcalde sale al balcón, da las gracias a todo el mundo en un discurso cortísimo y la gente le aplaude, sobre todo por lo corto.": [
@@ -56797,7 +57058,8 @@
 "El cocinero": [
 "data/mods/isla_de_los_vientos.json",
 "data/mods/isla_de_los_vientos.json",
-"data/mods/isla_de_los_vientos.json"
+"data/mods/isla_de_los_vientos.json",
+"data/mods/nadie_salio_del_muelle.json"
 ],
 "El cocinero pesa la carne en la puerta de atrás y te paga {euros} por {kg} kilos, sin preguntar de dónde sale.": [
 "juego/caza_furtiva.py",
@@ -57778,6 +58040,7 @@
 "data/datos/iglesias.json"
 ],
 "El director": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "El director de El Asfalto": [
@@ -58305,6 +58568,8 @@
 "data/datos/museos.json"
 ],
 "El farero": [
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "El farero de Cala Brava lleva tres noches viendo un barco que entra sin luces y no descarga en el muelle.": [
@@ -60622,6 +60887,7 @@
 "data/datos/mapas/cala_brava.json"
 ],
 "El muelle de los pesqueros: norays, cuerdas y cajas de poliespán apiladas. Aquí se descarga lo que trae la marea y lo que no trae.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "El muelle de piedra de la Isla de los Vientos, mar adentro, al este.": [
@@ -61432,8 +61698,8 @@
 "editor/esquema_golpes_oficios.py"
 ],
 "El periódico": [
-"data/mods/nadie_salio_del_muelle.json",
-"editor/esquema_mundo_cuenta.py"
+"editor/esquema_mundo_cuenta.py",
+"data/mods/nadie_salio_del_muelle.json"
 ],
 "El periódico El Faro es el único que cuenta la verdad.": [
 "data/datos/gente.json",
@@ -62667,6 +62933,8 @@
 "editor/esquema_constructor.py"
 ],
 "El sargento": [
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "El sargento Olmedo": [
@@ -63805,6 +64073,7 @@
 "juego/menus_lugares.py"
 ],
 "El tranvía siempre llega tarde, pero llega.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "El tranvía va en marcha: espera a que pare en una parada.": [
@@ -65096,6 +65365,8 @@
 "data/mods/costa_dorada.json"
 ],
 "Embarcadero de San Damián": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Embarcadero de los Astilleros": [
@@ -66120,6 +66391,7 @@
 "data/mods/noches_de_neon.json"
 ],
 "En San Damián el dinero huele a salitre o no huele a nada.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "En San Lucero han puesto un cartel municipal que dice SILENCIO CULTURAL junto a una obra que empieza a las siete. Noa te enseña la foto y empieza a redactar el reglamento de vuestra noche. Primer artículo, los teléfonos boca abajo. Segundo, se admiten enmiendas. Le propones un tercero al oído. Lo piensa con una seriedad que te hace cosquillas.": [
@@ -66404,6 +66676,7 @@
 "data/mods/new_calder.json"
 ],
 "En el Ferial todo tiene dueño, hasta los bancos.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "En el Mercado Central me guardan una caja. Tráemela antes de que se siente a la mesa.": [
@@ -68778,9 +69051,11 @@
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "En las Salinas nadie pregunta qué llevas en el camión.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "En las Salinas no se pregunta qué hay en la caja.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "En las afueras, al pie de la presa: una terminal pequeña y la pista de los hidroaviones contra incendios. Salen aviones de pasajeros a las otras ciudades, y se alquilan avionetas y helicópteros.": [
@@ -68788,6 +69063,7 @@
 "data/mods/rocaviva.json"
 ],
 "En las afueras, entre pinos: una terminal pequeña, una pista y un hangar. Salen aviones de pasajeros a las otras ciudades y se alquilan avionetas.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "En las afueras: una terminal pequeña, una pista y un hangar. Salen aviones de pasajeros a las otras ciudades, y se alquilan avionetas y helicópteros.": [
@@ -75814,6 +76090,7 @@
 "data/mods/new_calder.json"
 ],
 "Esta ciudad se hunde un poco más cada año y nadie hace nada.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Esta copia del juego no trae el generador de voces.": [
@@ -76315,6 +76592,8 @@
 "data/mods/rocaviva.json"
 ],
 "Estación de autobuses de San Damián": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Estación de autobuses de San Lucero": [
@@ -76375,6 +76654,8 @@
 "data/mods/rocaviva.json"
 ],
 "Estación de tren de San Damián": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Estación de tren de San Lucero": [
@@ -76985,6 +77266,7 @@
 "data/mods/new_calder.json"
 ],
 "Esto no es nada personal.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Esto no es un negocio tuyo.": [
@@ -77039,6 +77321,7 @@
 "data/datos/misiones.json"
 ],
 "Esto se arregla en el agua.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Esto se lo llevo a la guardia. Y tú vienes conmigo.": [
@@ -77251,6 +77534,8 @@
 "data/datos/vida_protagonista.json"
 ],
 "Estudio de la Avenida de la Estación": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Estudio de tatuajes de la playa, con láser para quitarlos.": [
@@ -78534,7 +78819,8 @@
 ],
 "Eusebio": [
 "data/datos/golpes_oficios.json",
-"data/datos/golpes_oficios.json"
+"data/datos/golpes_oficios.json",
+"data/mods/san_damian.json"
 ],
 "Eusebio Morán": [
 "data/datos/alcaldia.json",
@@ -79645,6 +79931,17 @@
 "Fardo flotante": [
 "data/datos/misiones_extra.json"
 ],
+"Farero": [
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json"
+],
 "Farmacia": [
 "editor/esquema.py"
 ],
@@ -79659,9 +79956,13 @@
 "data/datos/ciudad.json"
 ],
 "Farmacia La Chumbera": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Farmacia Los Arcos": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Farmacia Luna": [
@@ -80057,7 +80358,10 @@
 "data/mods/penas_altas.json",
 "data/mods/penas_altas.json",
 "data/mods/penas_altas.json",
-"data/mods/penas_altas.json"
+"data/mods/penas_altas.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json"
 ],
 "Fermín Gil": [
 "juego/historia_mas.py"
@@ -80081,9 +80385,11 @@
 ],
 "Ferrer": [
 "data/datos/adultos.json",
-"data/datos/personajes.json"
+"data/datos/personajes.json",
+"data/mods/san_damian.json"
 ],
 "Ferretería": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Ferretería El Polvorín": [
@@ -80092,6 +80398,8 @@
 "data/mods/penas_altas.json"
 ],
 "Ferretería El Tornillo": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Ferretería El Yunque": [
@@ -80550,9 +80858,13 @@
 "data/datos/estadio_universidad.json"
 ],
 "Finca de Las Eras": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Finca del Alto del Mirador": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Fincas y Parcelas La Vega": [
@@ -82552,6 +82864,8 @@
 "data/datos/ciudad.json"
 ],
 "Funeraria La Última Parada": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Furgones blindados robados": [
@@ -83020,6 +83334,7 @@
 "editor/esquema_social_foro.py"
 ],
 "Gasolinera": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Gasolinera Levante": [
@@ -83069,6 +83384,8 @@
 "data/mods/rocaviva.json"
 ],
 "Gasolinera de la Ría": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Gasolinera de la Sierra": [
@@ -83077,6 +83394,8 @@
 "data/datos/mapas/monteferro.json"
 ],
 "Gasolinera de las Salinas": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Gasolinera de montaña.": [
@@ -83549,6 +83868,8 @@
 "data/mods/rocaviva.json"
 ],
 "Gimnasio Hierro y Sal": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Gimnasio Olas": [
@@ -83575,7 +83896,8 @@
 "data/datos/vida.json"
 ],
 "Ginés": [
-"data/datos/gente.json"
+"data/datos/gente.json",
+"data/mods/san_damian.json"
 ],
 "Ginés|h": [
 "data/datos/golpes_oficios.json",
@@ -84249,6 +84571,8 @@
 "data/datos/ciudad.json"
 ],
 "Gran Casino del Ensanche": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Gran Hotel Ocaso": [
@@ -84690,6 +85014,8 @@
 "juego/trabajos.py"
 ],
 "Grúas San Damián": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Grúas y Cisternas Barral": [
@@ -88758,6 +89084,8 @@
 "data/mods/costa_dorada.json"
 ],
 "Helipuerto del Hospital": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Helipuerto del campus": [
@@ -88846,7 +89174,8 @@
 "data/mods/rocaviva.json",
 "data/mods/rocaviva.json",
 "data/mods/rocaviva.json",
-"data/mods/rocaviva.json"
+"data/mods/rocaviva.json",
+"data/mods/san_damian.json"
 ],
 "Herminia Ruiz": [
 "data/mods/rocaviva.json"
@@ -90527,6 +90856,8 @@
 "editor/esquema_trabajos_mundo.py"
 ],
 "Hospital de San Damián": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Hospital de la Bahía": [
@@ -90573,6 +90904,8 @@
 "editor/esquema.py"
 ],
 "Hotel Costa de San Damián": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Hotel Marlowe": [
@@ -92798,6 +93131,8 @@
 "editor/esquema_iglesias.py"
 ],
 "Iglesia de San Damián": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Iglesia de San Isidro": [
@@ -95196,7 +95531,8 @@
 "Joaquín": [
 "data/datos/golpes_oficios.json",
 "data/datos/vida_protagonista.json",
-"data/datos/vida_protagonista.json"
+"data/datos/vida_protagonista.json",
+"data/mods/san_damian.json"
 ],
 "Joaquín Bernal": [
 "data/datos/poder.json",
@@ -95337,6 +95673,10 @@
 "Josefa": [
 "data/mods/san_damian.json"
 ],
+"Josué": [
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/san_damian.json"
+],
 "Joven, rápido con los puños y leal con los suyos. Fuera trabajaba para una banda de los muelles.": [
 "data/datos/justicia.json",
 "data/datos/justicia.json"
@@ -95350,6 +95690,8 @@
 "data/datos/ciudad.json"
 ],
 "Joyería El Reloj de Oro": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Joyería, oro y piedras preciosas": [
@@ -95546,7 +95888,8 @@
 ],
 "Juez": [
 "editor/esquema_justicia.py",
-"editor/esquema_vida_civica.py"
+"editor/esquema_vida_civica.py",
+"data/mods/nadie_salio_del_muelle.json"
 ],
 "Juez de guardia: la espera": [
 "editor/esquema_justicia.py"
@@ -95897,7 +96240,9 @@
 "juego/periodico.py",
 "data/datos/gente.json",
 "data/datos/mundo_cuenta.json",
-"data/datos/talleres.json"
+"data/datos/talleres.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json"
 ],
 "Julián Ferrer": [
 "data/datos/poder.json",
@@ -96068,6 +96413,8 @@
 "data/datos/vida.json"
 ],
 "Juzgado de San Damián": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Juzgado de guardia": [
@@ -96489,9 +96836,11 @@
 "juego/ferrocarril.py"
 ],
 "La Alameda": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "La Alameda: chalés con verja, el parque con sus bancos y una funeraria que nunca tiene prisa. Aquí vive la gente que no quiere saber nada de lo que pasa dos barrios más abajo, y los del Garete entran en sus casas de noche, con el coche en la esquina y las luces apagadas.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "La Alameda: chalés con verja, el parque y una funeraria que nunca tiene prisa. Los del Garete ya no entran en estas casas de noche.": [
@@ -96507,12 +96856,15 @@
 "editor/esquema_suenos_noche.py"
 ],
 "La Caleta": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "La Caleta: la playa, el hotel y el paseo marítimo. Los del Garete ya no venden en la arena.": [
 "data/mods/san_damian.json"
 ],
 "La Caleta: la playa, el hotel, el chiringuito y el paseo marítimo. En verano se llena de turistas; en invierno, los del Garete venden en la arena lo que no venden en el muelle.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "La Cazuela": [
@@ -96532,12 +96884,15 @@
 "data/datos/vida.json"
 ],
 "La Chumbera": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "La Chumbera: bloques de ladrillo sin pintar y tendederos de fachada a fachada. Los Escorpiones ya no mandan aquí.": [
 "data/mods/san_damian.json"
 ],
 "La Chumbera: bloques de ladrillo sin pintar, tendederos de fachada a fachada, el bar donde se cierra el trato y la iglesia donde el padre Casimiro sigue abriendo todos los días. Es el barrio más duro de San Damián y el que menos ayuda espera de nadie.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "La Cofradía": [
@@ -96859,9 +97214,11 @@
 "data/datos/misiones_extra.json"
 ],
 "La Ría": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "La Ría: el mercado de abastos, los bazares, la casa de empeños y las calles estrechas donde huele a pescado frito y a lejía. De día es un hervidero; de noche, los Culebras hacen la ronda por las trastiendas.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "La Ría: el mercado, los bazares y las calles estrechas. Los Culebras ya no hacen la ronda por las trastiendas.": [
@@ -98275,6 +98632,7 @@
 "data/datos/mapas/villaseca.json"
 ],
 "La carretera que baja de la sierra a la costa, hacia San Damián: noventa y cinco kilómetros de curvas, pinares y camiones.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "La carretera que baja entre trigales y alamedas hasta Puerto Bravo.": [
@@ -98290,6 +98648,7 @@
 "data/datos/mapas/monteferro.json"
 ],
 "La carretera que sube de la costa a la sierra: noventa y cinco kilómetros de curvas, camiones y controles hasta Monteferro. Por ahí se va a Villaseca y, más allá, a Puerto Bravo.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "La carretera que sube entre trigales hacia Tierra Mansa, el campo, el río y las dunas.": [
@@ -98788,6 +99147,7 @@
 "editor/esquema_tiendas_casa.py"
 ],
 "La comisaría central, frente al ayuntamiento: tres plantas, coches patrulla en la puerta y un mostrador de denuncias que no cierra nunca. Aquí está el despacho del comisario y la taquilla de los agentes.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "La comisaría de Bahía del Ocaso. En la puerta hay siempre un coche patrulla.": [
@@ -99564,6 +99924,7 @@
 "editor/esquema_foro_banda.py"
 ],
 "La dársena de San Damián vista desde el agua: los pantalanes, la lonja y las grúas del muelle viejo.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "La ecografía": [
@@ -99976,6 +100337,7 @@
 "juego/respuestas_datos1.py"
 ],
 "La farmacia del centro comercial, con mostrador de cristal y una fila de gente con recetas. Tiene cajero al lado.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "La farmacéutica": [
@@ -101181,6 +101543,7 @@
 "editor/esquema_servidor_social.py"
 ],
 "La lonja abre a las cinco. Si no estás, no comes.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "La lonja fluvial necesita que alguien lleve una camioneta de truchas al mercado antes de que abra.": [
@@ -101424,6 +101787,7 @@
 "editor/esquema.py"
 ],
 "La mercancía no se toca.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "La mercancía no te cabe: llevas la mochila llena.": [
@@ -102131,12 +102495,15 @@
 "data/datos/mapas/cala_brava.json"
 ],
 "La parada del centro, a un paso del ayuntamiento. A primera hora sube y baja tanta gente que el tranvía tarda en cerrar las puertas.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "La parada está delante del mercado. A media mañana el banco no cabe de gente con bolsas y el tranvía tarda en arrancar.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "La parada más alta de la línea, entre los pinos. Cuando llega el tranvía se oye la campana desde medio barrio.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "La parada principal de taxis. Puedes pedir que te lleven a cualquier sitio o ponerte tú al volante y hacer carreras.": [
@@ -102439,6 +102806,7 @@
 "editor/esquema_criptas.py"
 ],
 "La pista de la azotea del hospital, con la H pintada y el viento que sube del puerto. Aquí aterrizan los traslados y los que no quieren bajar por la carretera.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "La pista de los ejecutivos, en la azotea más baja de Las Torres. Aquí puedes coger un helicóptero o pagar un vuelo.": [
@@ -103416,6 +103784,7 @@
 "editor/esquema_mundo_cuenta.py"
 ],
 "La redacción del diario de la ciudad: mesas llenas de papeles, una máquina de café siempre encendida y un director que decide qué se cuenta y qué no.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "La redacción del último periódico independiente de la ciudad. Marta Salgado trabaja aquí hasta la madrugada.": [
@@ -104180,6 +104549,7 @@
 "data/datos/mapas/monteferro.json"
 ],
 "La tienda de ropa del centro comercial: escaparates con maniquíes, probadores y una dependienta que te dice si te queda bien aunque no te quede bien.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "La tienda se monta a pie, al aire libre y en tierra firme.": [
@@ -105123,9 +105493,12 @@
 "data/mods/tierra_mansa.json"
 ],
 "Las Eras": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Las Eras: las afueras de San Damián por el norte, donde se acaba el asfalto. Huertas pequeñas, una era de trilla, el establo de la cooperativa y el camino que sube a la carretera. Aquí se trabaja de sol a sol y se conoce a todo el mundo por su nombre; los Culebras se llevan su parte de cada camión que sale cargado.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Las Eras: las afueras donde se acaba el asfalto, las huertas, la era de trilla y el establo de la cooperativa. Los Culebras ya no se llevan parte de los camiones.": [
@@ -105150,12 +105523,15 @@
 "data/mods/bahia_del_ocaso.json"
 ],
 "Las Salinas": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Las Salinas: la gasolinera de camiones, las grúas y la chatarrería. Los Culebras ya no cobran en las naves.": [
 "data/mods/san_damian.json"
 ],
 "Las Salinas: la gasolinera de camiones, las grúas, la chatarrería y las naves donde se trabaja de noche sin que nadie pregunte. El aire sabe a sal y a hierro.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Las Torres": [
@@ -107117,6 +107493,8 @@
 "data/datos/ciudad.json"
 ],
 "Lavadero de coches El Charco": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Lavado de coches": [
@@ -107132,6 +107510,8 @@
 "data/datos/ciudad.json"
 ],
 "Lavandería San Damián": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Lavar está bien, pero un pinchazo hay que comunicarlo siempre para hacer el seguimiento.": [
@@ -109715,6 +110095,12 @@
 "Lector de la caja": [
 "juego/catalogo_sonidos.py"
 ],
+"Ledesma": [
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json"
+],
 "Ledesma baja al bar del hotel a las once, con dos hombres y una carpeta. Deja la carpeta en el coche.": [
 "data/mods/nadie_salio_del_muelle.json"
 ],
@@ -111486,9 +111872,9 @@
 "data/datos/mudanza.json"
 ],
 "Llega {nombre}: agentes con casco y fusil, en un vehículo que aguanta mucho. {situar}.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "Llegada": [
 "juego/catalogo_sonidos.py"
@@ -112815,6 +113201,7 @@
 "data/datos/misiones_historias.json"
 ],
 "Llevo veinte años cargando sacos. A ti te levanto con una mano.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Llevo veinte años jugando al mismo número. Algún día tocará.": [
@@ -118690,6 +119077,7 @@
 "editor/esquema_tactica.py"
 ],
 "Lo que se ve en el muelle de noche no se cuenta en el muelle de día.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Lo que se ve si no llevas dinero negro": [
@@ -120399,6 +120787,8 @@
 "data/mods/costa_dorada.json"
 ],
 "Lonja de Pescado de San Damián": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Lonja de San Lucero": [
@@ -120546,18 +120936,30 @@
 "data/datos/carreteras.json",
 "data/datos/gente.json",
 "data/datos/gente.json",
-"data/datos/vida.json"
+"data/datos/vida.json",
+"data/mods/nadie_salio_del_muelle.json"
 ],
 "Los Cuervos, los puños del despacho de Ledesma, no han olvidado tu nombre. Hay dos en la última fila del juzgado y no vienen a escuchar.": [
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "Los Culebras": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Los Culebras te pagan un sobre y te abren la puerta de la Ría. Desde hoy, en San Damián, todos saben tu nombre y ninguno te da la mano. La subasta del puerto se celebra el viernes y la lonja cambia de manos sin que nadie pregunte.": [
 "data/mods/san_damian.json"
 ],
 "Los Escorpiones": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Los Escorpiones están apretando a los del Ferial. Necesito saber cuánto cobran y a quién, y para eso hay que escuchar desde cerca.": [
@@ -121433,9 +121835,14 @@
 "data/datos/gente.json"
 ],
 "Los del Garete": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Los del Garete cobran hasta por respirar cerca del agua.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Los del Horno": [
@@ -121483,6 +121890,7 @@
 "data/datos/mundo_cuenta.json"
 ],
 "Los del puerto dicen que el mar no se cierra nunca. Y es verdad.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Los del ring de {lugar} se han enterado de quién los denunció. Te esperaban en un portal: te dan una paliza y pierdes {dano} de salud.": [
@@ -123520,7 +123928,8 @@
 "data/datos/mundo_cuenta.json"
 ],
 "Lozano": [
-"data/datos/gente.json"
+"data/datos/gente.json",
+"data/mods/san_damian.json"
 ],
 "Lubina a la sal": [
 "data/mods/isla_de_los_vientos.json",
@@ -123632,6 +124041,8 @@
 "data/mods/new_calder.json"
 ],
 "Lucinda": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Lucía": [
@@ -123904,7 +124315,8 @@
 "data/datos/gente.json",
 "data/datos/vida_protagonista.json",
 "data/datos/vida_protagonista.json",
-"data/datos/vida_protagonista.json"
+"data/datos/vida_protagonista.json",
+"data/mods/san_damian.json"
 ],
 "Lunas tintadas": [
 "data/datos/vida.json",
@@ -124544,6 +124956,7 @@
 "data/datos/ciudad.json"
 ],
 "Manteles blancos, vistas al puerto y una cocina que se oye desde la mesa. Es un negocio redondo para quien pueda pagarlo.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Mantener la velocidad con una tecla": [
@@ -124974,7 +125387,13 @@
 "data/mods/costa_dorada.json"
 ],
 "Marina de la Caleta": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
+],
+"Marinero": [
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json"
 ],
 "Marinero en el ferry": [
 "juego/faenas.py"
@@ -125006,12 +125425,16 @@
 ],
 "Marisa": [
 "data/datos/golpes_oficios.json",
-"data/datos/vida_protagonista.json"
+"data/datos/vida_protagonista.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json"
 ],
 "Marisa Cano": [
 "data/datos/estadio_universidad.json"
 ],
 "Marisa Cuadrado": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Marisa Ojeda": [
@@ -125244,7 +125667,23 @@
 "data/datos/misiones.json",
 "data/datos/misiones.json",
 "data/datos/misiones_extra2.json",
-"data/datos/suenos_noche.json"
+"data/datos/suenos_noche.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json"
 ],
 "Marta Esteve": [
 "data/datos/poder.json",
@@ -125259,6 +125698,23 @@
 "Marta Quiroga": [
 "juego/policia_equipo.py",
 "data/datos/vida.json"
+],
+"Marta Salgado": [
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json"
 ],
 "Marta acepta, pero te mira como quien apunta un nombre en una lista.": [
 "data/mods/nadie_salio_del_muelle.json"
@@ -126748,12 +127204,16 @@
 "data/mods/rocaviva.json"
 ],
 "Mercado de Abastos de la Ría": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Mercado de abastos": [
+"juego/compra.py",
+"data/datos/vida.json",
 "data/datos/vida.json",
 "data/mods/san_damian.json",
-"juego/compra.py"
+"data/mods/san_damian.json"
 ],
 "Mercado de casas, negocios, armas y vehículos": [
 "servidor/opciones.py"
@@ -126838,6 +127298,7 @@
 "data/mods/rocaviva.json"
 ],
 "Mercancías de San Damián al puerto": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Mercancías de la costa al puerto": [
@@ -126963,9 +127424,11 @@
 "data/datos/carreteras.json"
 ],
 "Mesas de piedra bajo una pérgola, aseos y el rumor del agua en las balsas.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Mesas de plástico sobre la arena, sardinas a la brasa y una radio que no cambia nunca de emisora. En verano no hay sitio ni de pie.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Mesas de póquer": [
@@ -126988,6 +127451,10 @@
 ],
 "Meses que tarda una cría en hacerse adulta en la vida real": [
 "editor/esquema_ganaderia.py"
+],
+"Mesonero": [
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json"
 ],
 "Mesón": [
 "data/datos/vida.json",
@@ -128418,6 +128885,7 @@
 "data/mods/rocaviva.json"
 ],
 "Mi hijo dice que se va a buscar trabajo a Puerto Bravo. Ya lo decía mi padre.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Mi hijo en la misma cárcel que su padre. Algún día sabré quién le vendió, y ese día habrá otra deuda.": [
@@ -128925,9 +129393,12 @@
 "data/datos/misiones_honrada.json"
 ],
 "Milagros": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Milagros Heredia": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Milagros te da la mano con la palma áspera y vuelve al cuaderno. En Las Eras ya te saludan por tu nombre.": [
@@ -129553,6 +130024,8 @@
 "data/datos/carreteras.json"
 ],
 "Mirador de la Punta": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Mirador de la Sierra": [
@@ -130525,6 +130998,7 @@
 "data/datos/ciudad.json"
 ],
 "Montañas de chatarra, una prensa que gime y un perro que no ladra a nadie porque ya no le queda voz. Se compran piezas y se venden coches que nunca existieron.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Montañas de chatarra, una radial que no para y coches que entran enteros y salen en piezas.": [
@@ -130532,6 +131006,7 @@
 "data/datos/ciudad.json"
 ],
 "Montañas de chatarra, una radial que no para y coches que entran enteros y salen en piezas. Un negocio que nunca pregunta de dónde viene el hierro.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Montañas de recortes de mármol. Entre las piedras sale de todo: herramientas, monedas y alguna chapa de minero.": [
@@ -130619,9 +131094,10 @@
 "juego/deportes.py"
 ],
 "Moro": [
+"juego/ganaderia.py",
 "data/datos/evolucion.json",
-"data/mods/san_damian.json",
-"juego/ganaderia.py"
+"data/datos/evolucion.json",
+"data/mods/san_damian.json"
 ],
 "Moroso, {quien}": [
 "juego/contratos.py"
@@ -131124,6 +131600,8 @@
 "data/datos/mapas/mar.json"
 ],
 "Muelle de Descarga": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Muelle de Isla Tortuga": [
@@ -131135,6 +131613,8 @@
 "data/datos/mapas/mar.json"
 ],
 "Muelle de San Damián, desde el mar": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Muelle de carga del mineral": [
@@ -132684,8 +133164,25 @@
 "data/datos/estadio_universidad.json"
 ],
 "Nadie": [
+"editor/esquema_vida_civica.py",
 "data/mods/nadie_salio_del_muelle.json",
-"editor/esquema_vida_civica.py"
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json"
 ],
 "Nadie a tu alcance lleva un arma que quitarle.": [
 "juego/desarme.py",
@@ -132916,6 +133413,9 @@
 "data/datos/misiones_historias.json"
 ],
 "Nadie salió del muelle": [
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "Nadie salió del muelle, otra vez": [
@@ -133039,6 +133539,11 @@
 ],
 "Naranjo": [
 "data/mods/costa_dorada.json"
+],
+"Nardo": [
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json"
 ],
 "Nardo carga las cajas en el desguace de Monteferro. Hay que verlo con sus hombres.": [
 "data/mods/nadie_salio_del_muelle.json"
@@ -133341,6 +133846,103 @@
 "data/mods/isla_de_los_vientos.json",
 "data/mods/isla_de_los_vientos.json",
 "data/mods/motor_y_asfalto.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/new_calder.json",
 "data/mods/new_calder.json",
 "data/mods/new_calder.json",
@@ -133443,6 +134045,20 @@
 "data/mods/rocaviva.json",
 "data/mods/rocaviva.json",
 "data/mods/rocaviva.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/tierra_mansa.json",
 "data/mods/tierra_mansa.json",
 "data/mods/tierra_mansa.json",
@@ -133518,6 +134134,8 @@
 "editor/esquema_imperio.py"
 ],
 "Nave de la calle del Barranco": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Nave industrial": [
@@ -133552,6 +134170,7 @@
 "data/datos/vida.json"
 ],
 "Naves con palés de ladrillo, sacos de cemento y andamios apilados. Te venden lo que haga falta para levantar una casa o un negocio.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Naves de reparto en las afueras del Ensanche, con muelles de carga y una báscula en la entrada. Tráileres y encargos de carga.": [
@@ -134205,7 +134824,8 @@
 "data/mods/rocaviva.json",
 "data/mods/rocaviva.json",
 "data/mods/rocaviva.json",
-"data/mods/rocaviva.json"
+"data/mods/rocaviva.json",
+"data/mods/san_damian.json"
 ],
 "Nieves Arroyo": [
 "juego/reserva_policia.py",
@@ -135280,6 +135900,9 @@
 "No ha podido ser en {loc}: {pct} por ciento de los votos. {concejal}": [
 "juego/alcaldia.py",
 "data/datos/alcaldia.json"
+],
+"No ha podido ser solo con lo que cambia. Descargo la versión completa: {megas} megas.": [
+"juego/menus_actualizar.py"
 ],
 "No ha quedado muy fino.": [
 "juego/cocina_pasos.py",
@@ -138119,6 +138742,7 @@
 "juego/respuestas.py"
 ],
 "No te metas en La Chumbera de noche, hazme caso.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "No te mira a los ojos al decirlo. No sabes si es por la pena o porque lo sabe.": [
@@ -140490,9 +141114,38 @@
 "Nuria": [
 "data/datos/gente.json",
 "data/datos/golpes_oficios.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "Nuria Barreiro": [
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "Nuria Barreiro. Once días.": [
@@ -140549,6 +141202,8 @@
 "data/mods/costa_dorada.json"
 ],
 "Náutica Costa de Sal": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Náutica El Timón": [
@@ -141024,9 +141679,13 @@
 "data/mods/tierra_mansa.json"
 ],
 "Oficina de Empleo del Ensanche": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Oficina de Tomás, en el muelle viejo": [
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "Oficina de Urbanismo de Monteferro": [
@@ -141041,6 +141700,8 @@
 "data/datos/constructor.json"
 ],
 "Oficina de Urbanismo de San Damián": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Oficina de Urbanismo de San Lucero": [
@@ -141342,6 +142003,7 @@
 "editor/esquema_caza.py"
 ],
 "Olmedo": [
+"data/mods/san_damian.json",
 "data/mods/valdeolmos.json"
 ],
 "Olmedo asiente. «Tengo a cuatro que me deben la vida. Con eso basta.»": [
@@ -141397,6 +142059,33 @@
 "juego/musica.py"
 ],
 "Onofre": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Onofre te ha citado en el casino para despedirse. Los del Escorpión te están esperando en la puerta.": [
@@ -143533,23 +144222,44 @@
 "data/mods/new_calder.json"
 ],
 "Pandillero": [
-"data/datos/gente.json",
-"data/datos/vida.json",
-"data/mods/san_damian.json",
 "juego/extras2.py",
 "juego/extras3.py",
 "juego/guerra.py",
 "juego/menus_trucos.py",
-"juego/reconquista.py"
+"juego/menus_trucos.py",
+"juego/reconquista.py",
+"data/datos/gente.json",
+"data/datos/gente.json",
+"data/datos/gente.json",
+"data/datos/gente.json",
+"data/datos/gente.json",
+"data/datos/gente.json",
+"data/datos/gente.json",
+"data/datos/gente.json",
+"data/datos/gente.json",
+"data/datos/gente.json",
+"data/datos/gente.json",
+"data/datos/gente.json",
+"data/datos/vida.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json"
 ],
 "Pandillero de Los Lagartos": [
 "data/datos/misiones_extra2.json",
 "data/datos/misiones_extra2.json"
 ],
 "Pandillero de los Culebras": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Pandillero de los Escorpiones": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Pandillero de {banda}": [
@@ -143561,12 +144271,18 @@
 "juego/sistemas.py"
 ],
 "Pandillero del Garete": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Pandillero del sueño": [
 "data/datos/suenos_noche.json"
 ],
 "Pandillero veterano": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Pandillero veterano de los Escorpiones": [
@@ -143590,6 +144306,7 @@
 "data/datos/ciudad.json"
 ],
 "Pantalanes de alquiler, una oficina con el suelo de madera y amarres que se pagan por adelantado. Es un negocio: se puede comprar y sacar dinero de él.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Pantalanes de madera junto al Camino del Rompeolas. Aquí puedes alquilar una lancha y salir al mar.": [
@@ -143597,6 +144314,7 @@
 "data/datos/ciudad.json"
 ],
 "Pantalanes de madera sobre el agua tranquila de la dársena. Desde aquí se sale al mar abierto y se alquilan lanchas para el día.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Pantalanes llenos de veleros. Desde aquí se sale al Mar de Poniente.": [
@@ -145012,6 +145730,7 @@
 "editor/esquema_carretera.py"
 ],
 "Parada al pie de la avenida, entre las verjas de los chalés. Los que suben aquí van al mirador y vuelven andando.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Parada de coches de alquiler": [
@@ -145032,6 +145751,8 @@
 "data/datos/mapas/san_lucero.json"
 ],
 "Parada de taxis de la Caleta": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Parada de taxis de la Catedral": [
@@ -145379,21 +146100,33 @@
 "data/mods/new_calder.json"
 ],
 "Parada de tranvía de la Avenida de la Lonja, en La Chumbera": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Parada de tranvía de la Avenida del Mirador, en La Alameda": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Parada de tranvía de la Calle del Barranco, en El Ensanche": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Parada de tranvía de la Calle del Garete, en El Muelle Viejo": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Parada de tranvía de la Calle del Garete, en La Caleta": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Parada de tranvía de la Calle del Garete, en La Ría": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Parada de tranvía de las Cocheras": [
@@ -145425,15 +146158,23 @@
 "data/mods/new_calder.json"
 ],
 "Parada de tranvía del Paseo de la Ría, en El Alto del Mirador": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Parada de tranvía del Paseo de la Ría, en El Ferial": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Parada de tranvía del Paseo de la Ría, en Las Eras": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Parada de tranvía del Paseo de la Ría, en Las Salinas": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Parada de tranvía, para moverse dentro de la ciudad": [
@@ -145478,12 +146219,14 @@
 "data/datos/mapas/villaseca.json"
 ],
 "Parada delante del recinto ferial, con el banco lleno los días de atracciones y los papeles del suelo los demás.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Parada en el segundo {s}.": [
 "juego/grabaciones.py"
 ],
 "Parada en la esquina de la avenida, con el cartel de la línea medio arrancado. Es la que más se usa de La Chumbera.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Parada hecha": [
@@ -145672,6 +146415,8 @@
 "editor/esquema_constructor.py"
 ],
 "Parcela de la Caleta": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Parcela labrada: lo que siembres crecerá con más fuerza. Son las {hora}.": [
@@ -145834,6 +146579,8 @@
 "data/datos/ciudad.json"
 ],
 "Parque de la Alameda": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Parque de rampas La Colina": [
@@ -146475,9 +147222,9 @@
 "data/datos/vida.json"
 ],
 "Pasas por encima de los pinchos, pero tus neumáticos reforzados aguantan.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "Pasas por encima. Por poco.": [
 "juego/vuelo.py",
@@ -147834,6 +148581,8 @@
 "data/mods/penas_altas.json"
 ],
 "Peluquería La Percha": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Peluquería, centro de estética o estudio de tatuajes": [
@@ -148288,6 +149037,7 @@
 "data/datos/vida_protagonista.json"
 ],
 "Persecución por la avenida": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Persecución: un vehículo que no para": [
@@ -149640,6 +150390,8 @@
 "data/datos/ciudad.json"
 ],
 "Piso de la calle de la Lonja": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Piso de la calle de los Herreros": [
@@ -149648,6 +150400,8 @@
 "data/mods/oficios_y_recados.json"
 ],
 "Piso de la calle del Barranco": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Piso de la calle del Hielo": [
@@ -149656,12 +150410,18 @@
 "data/mods/new_calder.json"
 ],
 "Piso del Ensanche, junto al ayuntamiento": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Piso del Ferial": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Piso del puerto deportivo": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Pisos de alquiler a precio de sueldo normal.": [
@@ -149849,6 +150609,8 @@
 "data/mods/rocaviva.json"
 ],
 "Pizzería La Cava": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Pizzería La Sequía": [
@@ -161741,7 +162503,10 @@
 "data/datos/gente.json",
 "data/datos/golpes_oficios.json",
 "data/datos/golpes_oficios.json",
-"data/datos/talleres.json"
+"data/datos/talleres.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json"
 ],
 "Ramiro Belmonte": [
 "data/datos/alcaldia.json",
@@ -162344,6 +163109,8 @@
 "data/datos/misiones_extra2.json"
 ],
 "Recinto Ferial de San Damián": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Recinto cerrado, solo sin conexión: un pabellón, una galería o un parque": [
@@ -163566,6 +164333,7 @@
 "data/datos/estadio_universidad.json"
 ],
 "Regional de San Damián": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Regional de San Lucero a Villaseca": [
@@ -164961,6 +165729,8 @@
 "data/datos/vida.json"
 ],
 "Restaurante El Faro de Levante": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Restaurante El Horizonte": [
@@ -165398,6 +166168,7 @@
 "data/mods/rocaviva.json"
 ],
 "Ricardo Beltrán": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Riega y escarda el huerto cada mañana. Cobra cada día; si no hay dinero, se va.": [
@@ -166132,6 +166903,7 @@
 "data/mods/rocaviva.json"
 ],
 "Ropa de trabajo, chándales y algún traje de rebaja en el escaparate. En el reservado del fondo cortan el pelo y arreglan barbas.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Ropa entre los helechos": [
@@ -167280,6 +168052,8 @@
 "data/mods/bahia_del_ocaso.json"
 ],
 "Sala El Escorpión": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Sala Marejada": [
@@ -167534,6 +168308,8 @@
 "juego/pareja_banda.py"
 ],
 "Sale de tu dinero. Si no lo llevas encima, no podrás pagarlo.": [
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "Sale de tu garaje y es suyo para siempre. Su sueño se cumple, si lo acepta.": [
@@ -168118,6 +168894,8 @@
 "data/mods/bahia_del_ocaso.json"
 ],
 "Salida este, carretera de San Damián": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Salida este, carretera de San Lucero": [
@@ -168174,6 +168952,8 @@
 "data/datos/ciudad.json"
 ],
 "Salida norte, carretera de la sierra a Monteferro": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Salida oeste, autovía de Bahía del Ocaso": [
@@ -169138,6 +169918,8 @@
 "data/datos/mapas/monteferro.json"
 ],
 "Salón Recreativo El Recreo": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Salón Recreativo Galaxia": [
@@ -169205,15 +169987,18 @@
 "data/datos/vida_civica.json"
 ],
 "San Damián": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "San Damián es una ciudad de costa que vive del puerto, de las salinas y del asfalto. No es tan grande como Puerto Bravo y no perdona: en La Chumbera y en El Muelle Viejo manda quien tiene algo que perder, y en El Ensanche y La Alameda viven los que prefieren no enterarse. Tiene diez barrios y tres bandas que se reparten las calles. Tiene policía propia, casino, mercado, centro comercial, central de cargas, aeropuerto y estación de tren. La campaña son once misiones y la presenta entera. Se juega sin conexión.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "San Damián se queda atrás con las luces del puerto encendidas. Aquí no has venido a quedarte, pero esto no se ha acabado.": [
 "data/mods/san_damian.json"
 ],
 "San Damián, la ciudad del asfalto": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "San Damián: el autobús de las siete": [
@@ -169385,6 +170170,7 @@
 "juego/extras.py"
 ],
 "Sardinas a la brasa": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Sardinas a la brasa y refrescos fríos a pie de playa.": [
@@ -169394,6 +170180,21 @@
 "Sardinas al espeto y limonada. El agua del grifo, de pago.": [
 "data/mods/bahia_del_ocaso.json",
 "data/mods/bahia_del_ocaso.json"
+],
+"Sargento": [
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json"
 ],
 "Sargento de Briggs": [
 "data/mods/new_calder.json",
@@ -174448,6 +175249,7 @@
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "Seis dársenas, una taquilla y un bar con sillas fijas al suelo. De aquí salen autobuses a Puerto Bravo y a las demás localidades de la costa.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Seis horas de ladrillo, cemento y andamio, con un juego de oído al compás: cuanto mejor y más mano, más avanza y mejor queda. Una jornada al día. Sube el oficio de albañil.": [
@@ -176520,6 +177322,7 @@
 "juego/decisiones_pendientes.py"
 ],
 "Si ves a alguien correr por la Caleta, no preguntes: aparta.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Si ves los fallos en la visita": [
@@ -178378,9 +179181,13 @@
 "juego/menus_familia.py"
 ],
 "Solar de la calle del Horno": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Solar del Ensanche": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Soldadora y delegada del sindicato en Monteferro. Dura por fuera, leal hasta el final y la mejor bailando en las verbenas.": [
@@ -179066,6 +179873,9 @@
 "Solo se consigue en la granja": [
 "editor/esquema.py"
 ],
+"Solo se descarga lo que cambia desde tu versión: el juego entero son {megas} megas.": [
+"juego/menus_actualizar.py"
+],
 "Solo se describe": [
 "editor/esquema_constructor.py",
 "editor/esquema_constructor.py"
@@ -179083,6 +179893,7 @@
 "editor/esquema_funeraria.py"
 ],
 "Solo se juega sin conexión": [
+"juego/gestor_mods.py",
 "editor/esquema.py"
 ],
 "Solo se les puede dar papel a los que están contigo. Llámalos desde este menú o desde Territorios, Tu banda.": [
@@ -181876,9 +182687,11 @@
 "data/datos/mapas/san_lucero.json"
 ],
 "Surtidores de gasóleo para camiones, una báscula al lado y una tienda con café, bocadillos y aceite. Aquí paran los tráileres antes de salir a la carretera.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Surtidores de gasóleo para camiones, una tienda con café y una barra donde se come de pie.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Surtidores de gasóleo para camiones, una tienda y una barra con café.": [
@@ -182532,6 +183345,8 @@
 "data/datos/mapas/san_lucero.json"
 ],
 "Taberna El Garete": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Taberna El Lingote": [
@@ -182577,6 +183392,10 @@
 "data/datos/mapas/monteferro.json",
 "data/datos/mapas/monteferro.json",
 "data/datos/mapas/monteferro.json"
+],
+"Tabernero": [
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json"
 ],
 "Tabla de las clasificaciones": [
 "editor/esquema_clasificaciones.py"
@@ -182758,6 +183577,8 @@
 "data/mods/costa_dorada.json"
 ],
 "Taller Nogueira": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Taller agrícola Hermanos Lindero": [
@@ -183405,6 +184226,8 @@
 "editor/esquema_vida_protagonista.py"
 ],
 "Tatuajes El Ancla": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Tatuajes en la trastienda del bazar. Buena mano y buen precio.": [
@@ -188031,6 +188854,7 @@
 "data/mods/costa_dorada.json"
 ],
 "Te vas a arrepentir de haber mirado.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Te vas a buscarlos y dejas al grupo solo": [
@@ -188880,6 +189704,8 @@
 "data/datos/foro_183.json"
 ],
 "Terminal de ferry de San Damián": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Terminal de llegada": [
@@ -188887,7 +189713,12 @@
 ],
 "Terminal de mercancías del puerto de Puerto Bravo": [
 "data/datos/ferrocarril.json",
+"data/datos/ferrocarril.json",
+"data/datos/ferrocarril.json",
+"data/datos/ferrocarril.json",
 "data/mods/rocaviva.json",
+"data/mods/rocaviva.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Terminal de salida": [
@@ -188962,6 +189793,8 @@
 "data/datos/evolucion.json"
 ],
 "Terreno de las Salinas": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Terreno municipal en el polígono, junto a talleres y naves. Para industria o comercio grande.": [
@@ -189197,6 +190030,8 @@
 "editor/esquema.py"
 ],
 "Tienda de Ropa La Percha": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Tienda de barrio": [
@@ -189225,6 +190060,8 @@
 "editor/esquema.py"
 ],
 "Tienda de ropa Marea": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Tienda discreta del club. Tienes {dinero} euros": [
@@ -189967,6 +190804,7 @@
 "data/mods/tierra_mansa.json"
 ],
 "Tierra de labor en las afueras, al lado de la cooperativa: ocho por seis casillas, con un pozo viejo, una alberca de riego y sitio de sobra para una granja con establo.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Tierra: terracería, más despacio y con baches": [
@@ -190014,6 +190852,7 @@
 "data/datos/vida_protagonista.json"
 ],
 "Tinto de verano": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Tipo": [
@@ -191665,9 +192504,28 @@
 "data/datos/gente.json",
 "data/datos/golpes_oficios.json",
 "data/datos/vida_protagonista.json",
-"data/datos/vida_protagonista.json"
+"data/datos/vida_protagonista.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json"
 ],
 "Tomás Barreiro": [
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "Tomás Barreiro, tu compañero de celda, te espera en su oficina del muelle. Su hermana Nuria lleva once días sin dar señales.": [
@@ -193457,7 +194315,10 @@
 "data/datos/evolucion.json",
 "data/datos/evolucion.json",
 "data/datos/vida.json",
-"data/datos/vida.json"
+"data/datos/vida.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json"
 ],
 "Trueno Negro": [
 "data/datos/ocio.json",
@@ -196502,6 +197363,7 @@
 "data/datos/evolucion.json"
 ],
 "Túneles de lavado, mangueras a presión y un cartel de precios con la letra corrida. Un negocio que lava coches y, si hace falta, algo más.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "UD Alcantarilla": [
@@ -196535,6 +197397,8 @@
 "data/mods/costa_dorada.json"
 ],
 "Ultramarinos La Chumbera": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Ultramarinos La Red": [
@@ -196938,6 +197802,7 @@
 "juego/vuelo_pantalla.py"
 ],
 "Un aparcamiento de dos plantas con barrera, cámaras y plazas pintadas de colores. Da dinero todos los días, aunque no protege los coches de nadie.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un aparcamiento vigilado": [
@@ -196978,6 +197843,12 @@
 ],
 "Un archivo de la carpeta data, {c}.": [
 "juego/asistente.py"
+],
+"Un archivo de la versión nueva ha desaparecido nada más sacarlo: casi siempre es el antivirus, que lo ha puesto en cuarentena. Añade la carpeta del juego a las excepciones del antivirus y vuelve a intentarlo. ": [
+"juego/actualizacion_cambios.py"
+],
+"Un archivo de la versión nueva no se ha guardado bien en el disco. Vuelve a intentarlo; si se repite, revisa el disco.": [
+"juego/actualizacion_cambios.py"
 ],
 "Un archivo del componente está en uso, seguramente una voz que está sonando: {archivo}. No se ha cambiado nada. Espera un momento y vuelve a intentarlo, o reinicia el juego.": [
 "juego/componentes.py"
@@ -197160,6 +198031,7 @@
 "juego/menus_adultos.py"
 ],
 "Un bajo con un cuadrilátero de lona, sacos de boxeo remendados y pesas oxidadas. El entrenador fue boxeador y todavía se le nota en la nariz.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un bajo de roca donde se esconden los meros más grandes de la costa. Pulsa P para pescar.": [
@@ -197191,27 +198063,34 @@
 "data/datos/evolucion.json"
 ],
 "Un bar con terraza de plástico frente a la playa, cañas de cerveza y raciones de boquerones. Por la mañana van los pescadores y por la tarde, los turistas con chanclas.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un bar de barra de zinc y televisión muda, con la máquina del café siempre caliente. Aquí desayunan los que vuelven de la lonja y aquí se juegan la partida de dados de las once.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un bar de barrio con la puerta abierta todo el día, la televisión puesta y una mesa de dominó que nunca está libre. Aquí se sabe quién ha entrado y quién ha salido antes que en la comisaría.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un bar de mantel de papel, raciones grandes y un tren de juguete que da vueltas por el techo. Los trabajadores del ferial desayunan aquí a las seis.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un bar de nave industrial con el suelo de cemento, café solo y bocadillos de tortilla a cualquier hora. Aquí desayunan los camioneros antes de salir a la carretera.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un bar de suelo de baldosa, mesa de mármol y un cartel de hojalata de una marca que ya no existe. Aquí se sabe todo lo que pasa en el puerto antes de que pase.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un bar entero que aplaude: has cantado bien en el karaoke o has ganado un torneo.": [
 "juego/catalogo_sonidos.py"
 ],
 "Un bar oscuro con televisión sin sonido, dominó en una mesa y un cartel de «no se fía». Aquí se arreglan las cosas del barrio sin que salgan del barrio.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un bar quiere ampliar su terraza hasta media acera.": [
@@ -197303,6 +198182,7 @@
 "data/datos/vida_protagonista.json"
 ],
 "Un bazar de todo a todo: cubos, pilas, cuchillos de cocina, ropa interior y lo que haga falta. Al fondo, una cortina y una máquina de tatuar.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un bazar donde hay absolutamente de todo.": [
@@ -197310,6 +198190,7 @@
 "data/datos/ciudad.json"
 ],
 "Un bazar grande dentro del centro comercial: menaje, juguetes, disfraces y regalos de última hora. Tiene de todo menos lo que vienes buscando.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un baño en el balneario": [
@@ -197597,6 +198478,7 @@
 "data/datos/golpes_oficios.json"
 ],
 "Un casino pequeño y caro, con ruleta, blackjack y una caja que no cierra nunca. Es un negocio: se puede comprar y sacar dinero de él.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un castigo así no enseña nada, solo humilla. Te llega una queja a dirección.": [
@@ -197637,6 +198519,7 @@
 "data/mods/rocaviva.json"
 ],
 "Un chalé con verja, jardín pequeño y garaje para dos coches. La casa más tranquila que puedes comprar en San Damián, si te llega el dinero.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un chalé de montaña con chimenea y garaje para cuatro vehículos.": [
@@ -197714,6 +198597,7 @@
 "editor/esquema_aspecto_gente.py"
 ],
 "Un chiringuito de madera a pie de playa, con la barra mirando al agua y mesas de plástico sobre la arena. Sirve pescado frito, cerveza fría y café hasta que se pone el sol.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un chirrido al arrancar": [
@@ -197770,6 +198654,7 @@
 "data/datos/mapas/monteferro.json"
 ],
 "Un cine de dos salas con el suelo pegajoso, cartelera pintada a mano y palomitas en una máquina que suena como una locomotora.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un cine de los de antes, con palco y cortinas rojas.": [
@@ -197885,6 +198770,7 @@
 "juego/catalogo_sonidos.py"
 ],
 "Un club con luces rojas, música alta y una barra donde se sirve hasta que amanece. Hay mesa de billar, reservados al fondo y un portero que decide quién entra.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un club de tiro deportivo, con instructores titulados.": [
@@ -198039,6 +198925,7 @@
 "data/datos/vida.json"
 ],
 "Un comedor con manteles de cuadros, menú del día en un pizarrón y una cocina que huele desde la calle. Aquí come la gente del Ensanche a la una en punto.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un comerciante de {barrio} ha contado en el periódico lo que le cobras. Con tanto miedo en la calle, los negocios del barrio venden menos unos días, y tu nombre queda feo.": [
@@ -198267,6 +199154,7 @@
 "juego/llamar_encargado.py"
 ],
 "Un cuarto con una mesa, dos sillas y una ventana que da al muelle. Huele a café recalentado y a papel viejo.": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "Un cuarto de hora de gato y llave: rueda cambiada. {nombre} vuelve a rodar bien.": [
@@ -198525,6 +199413,7 @@
 "data/mods/rocaviva.json"
 ],
 "Un edificio de dos plantas con supermercado, tiendas, una cafetería y un aparcamiento de dos alturas. Aquí viene toda la ciudad a comprar el sábado por la mañana.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un edificio de piedra blanca con cúpula y escalinata. En el segundo piso está el despacho del concejal Thaddeus Pell.": [
@@ -198532,9 +199421,11 @@
 "data/mods/new_calder.json"
 ],
 "Un edificio de piedra con dos salas de vistas, un mostrador de registro y un pasillo con bancos donde esperan los abogados. Aquí se celebran los juicios por lo que pase en la ciudad.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un edificio de piedra con reloj, bandera y un mostrador de mármol donde se pide todo y se concede poco. Aquí se presenta uno a alcalde y aquí despacha el que manda.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un edificio de piedra con un ancla de bronce en la puerta. Desde aquí los Ortigosa llevan el río, la presa y media ciudad.": [
@@ -198679,6 +199570,7 @@
 "data/datos/ciudad.json"
 ],
 "Un estudio de una sola habitación frente a la oficina de empleo y a dos calles del ayuntamiento. Reformado, con cocina americana y una ventana que da a la avenida.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un estudio moderno en pleno Centro, con plaza de garaje para dos vehículos.": [
@@ -199172,9 +200064,11 @@
 "data/mods/tierra_mansa.json"
 ],
 "Un horno de leña, dos mesas de mármol y una moto con la caja de reparto en la puerta. Hacen pizzas para llevar y reparten a domicilio por todo el barrio.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un hospital de cuatro plantas con urgencias siempre llenas, un aparcamiento pequeño y un helipuerto en la azotea. Aquí curan lo que se puede curar.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un hospital de monjas y médicos jóvenes, con salas largas de camas de hierro. No preguntan de dónde viene una bala si se paga la cama.": [
@@ -199194,6 +200088,7 @@
 "data/mods/new_calder.json"
 ],
 "Un hotel de tres plantas con vistas al agua, toldos azules y un recepcionista que lleva la cuenta de quién entra con quién. Se puede dormir por noches.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un hotel que crece planta a planta. De día, ruido; de noche, silencio y material.": [
@@ -199448,6 +200343,7 @@
 "juego/menus_movil.py"
 ],
 "Un local sin cartel en la fachada, con la puerta de chapa y dos tipos en la acera. Dentro se baila, se bebe y se cierran tratos que no se cuentan al día siguiente.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un logro se consigue solo, en cuanto haces lo que dice, y el juego te lo anuncia con un sonido.": [
@@ -199699,6 +200595,7 @@
 "data/datos/evolucion.json"
 ],
 "Un mirador de piedra sobre la bahía, con barandilla y un cartel que explica lo que se ve. De noche es el sitio donde la gente va a hablar de lo que no se habla en casa.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un mitin": [
@@ -199749,6 +200646,7 @@
 "juego/sistemas.py"
 ],
 "Un mostrador de cristal, décimos colgados con pinzas y una lista de números premiados que ya amarillea. Aquí se sueña barato y se cuenta la vida.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un mostrador frío con bandejas. De fondo, la cortadora de fiambre.": [
@@ -200073,6 +200971,7 @@
 "data/mods/new_calder.json"
 ],
 "Un parque con árboles grandes, un estanque con patos y bancos de piedra. Por la mañana pasean los mayores y por la tarde entrenan los que corren.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un partido cada sábado por la mañana, aquí. Se lleva la cuenta de los puntos.": [
@@ -200166,6 +201065,7 @@
 "data/datos/evolucion.json"
 ],
 "Un patio de maniobras con báscula, surtidor de gasóleo y una oficina con el mapa de las carreteras en la pared. Aquí se compra un tráiler y se cogen los encargos de transporte.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un patio enorme con montañas de arena y grava. En la caseta, el encargado apunta pedidos en una libreta grasienta.": [
@@ -200358,6 +201258,7 @@
 "data/datos/carreteras.json"
 ],
 "Un piso barato pegado a la comisaría: dos habitaciones, cocina pequeña y las ventanas al patio de los calabozos. La policía pasa por delante cada hora, para lo bueno y para lo malo.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un piso compartido que ahora puede ser solo tuyo. Garaje para tres vehículos.": [
@@ -200365,6 +201266,7 @@
 "data/datos/mapas/san_lucero.json"
 ],
 "Un piso con terraza frente a los amarres de la marina, con los mástiles de los veleros a la vista y el ruido de las jarcias por la noche. Garaje pequeño y trastero para los aparejos.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un piso de alquiler en {barrio}, pequeño y luminoso, con un balcón que da a la calle y el sofá más cómodo del mundo.": [
@@ -200394,9 +201296,11 @@
 "data/datos/adultos.json"
 ],
 "Un piso pequeño sobre un bar, con dos habitaciones y una cocina que da a la vía. Barato, ruidoso y cerca de todo.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un piso reformado en la plaza del ayuntamiento, con balcón al reloj y ascensor. Se oye el pleno de los martes y los coches de la avenida, y se está a un paso de todo.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un pitido agudo y rápido: hay grisú en el aire. Ni una chispa: retírate a la galería ventilada.": [
@@ -200907,6 +201811,7 @@
 "juego/constructor.py"
 ],
 "Un salón con máquinas, futbolín y un mostrador de chucherías. Se puede comprar: da dinero todas las noches y nunca falta gente.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un salón de exposición con suelo de mármol y coches relucientes del año. Se paga al contado o a plazos, como todo en 1929.": [
@@ -201135,6 +202040,7 @@
 "data/mods/tierra_mansa.json"
 ],
 "Un solar entre dos bloques, con la pared del vecino de medianera y un portón de chapa al fondo.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un solar entre dos edificios viejos, a dos calles de los muelles.": [
@@ -201145,6 +202051,7 @@
 "data/datos/constructor.json"
 ],
 "Un solar grande en el centro, con salida a dos calles y los cimientos ya empezados de otra obra que se quedó a medias.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un solar lleno de hierro. Está en venta para quien se lleve bien con la Peña. Da dinero cada medianoche.": [
@@ -201240,6 +202147,7 @@
 "data/mods/new_calder.json"
 ],
 "Un sótano de música electrónica al que se baja por una escalera de caracol. Entra poca luz y sale mucha gente a las cinco de la mañana.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un tajo": [
@@ -201263,6 +202171,7 @@
 "juego/menus_taller.py"
 ],
 "Un taller de barrio con elevador, foso y un cartel de precios escrito a mano. Aquí te arreglan el coche y, si te fías, te lo arreglan sin preguntar de dónde viene.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un taller de chapa y pintura: golpes, rayones y pintura en la cabina.": [
@@ -201364,6 +202273,7 @@
 "data/datos/mudanza.json"
 ],
 "Un tercero sin ascensor, con dos habitaciones, cocina de gas y una ventana que da a los tendederos. Barato y con vistas a todo el barrio.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un tercero sin ascensor, pequeño y luminoso, con una plaza de garaje.": [
@@ -201377,9 +202287,11 @@
 "editor/esquema_ganaderia.py"
 ],
 "Un terreno de arena apisonada a dos calles de la playa, con una palmera y una caseta vieja que habría que tirar.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un terreno llano de tierra apisonada junto a la carretera, con valla de alambre y sitio de sobra para una nave y un patio de maniobras.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un testigo rojo en el cuadro significa parar en cuanto sea seguro; uno naranja, ir al taller pronto. Y antes de dejar el coche, pide siempre el presupuesto por escrito: quien sabe lo que pide, paga lo justo.": [
@@ -201958,6 +202870,7 @@
 "data/mods/bahia_del_ocaso.json"
 ],
 "Un ático con terraza, vistas al agua y ascensor con reja. Se oye el mar por la noche y no se oye nada más.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Un ático de alquiler sobre el puerto, casi vacío: una mesa de trabajo con lupas y pinzas, un tablero de ajedrez a medias, un baúl cerrado con llave y una ventana enorme a la bahía. Huele a café solo y a metal limpio.": [
@@ -202548,6 +203461,7 @@
 "data/datos/evolucion.json"
 ],
 "Una casa baja con jardín, dos habitaciones y un garaje con puerta automática. Se oye el mar y, de vez en cuando, un avión.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una casa baja de piedra, encalada, con un aljibe y vistas a todo el mar.": [
@@ -202577,6 +203491,7 @@
 "data/mods/new_calder.json"
 ],
 "Una casa de dos plantas con el balcón sobre la dársena: desde la cocina se ven los pantalanes y las lanchas de alquiler. Tiene garaje para el coche y sitio para dejar la lancha al lado.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una casa de dos plantas con porche, chimenea y cochera para dos coches. Una casa de gente respetable.": [
@@ -202584,6 +203499,7 @@
 "data/mods/new_calder.json"
 ],
 "Una casa de dos plantas con sala de velatorio, oficina que huele a flores y un garaje con el coche fúnebre. Un negocio serio y muy rentable.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una casa de dos plantas frente a los cipreses de la Alameda: la sala de velatorio, una oficina que huele a flores y, en la trastienda, el taller donde se hacen los ataúdes.": [
@@ -202834,6 +203750,7 @@
 "editor/esquema_carretera.py"
 ],
 "Una comisaría de dos plantas con las ventanas enrejadas y un banco de piedra en la puerta donde esperan los que vienen a denunciar y los que vienen a que no les denuncien.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una comisaría de ladrillo con farolas verdes en la puerta. El capitán Harlan Briggs tiene el despacho del fondo y un cajón que nunca se cierra.": [
@@ -202948,6 +203865,7 @@
 "juego/historia_mas.py"
 ],
 "Una curva con barandilla desde la que se ven San Damián, el puerto y las salinas blancas.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una custom de horquilla larga y manillar alto. Va sin prisa, retumbando: su motor de dos cilindros se oye llegar desde lejos.": [
@@ -203163,6 +204081,7 @@
 "data/datos/talleres.json"
 ],
 "Una estación de ladrillo con reloj, dos andenes y el panel de salidas. De aquí salen los trenes a las demás localidades a las que se llega por tierra.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una estación de piedra con reloj y un andén largo, de cuando bajaba el mineral en tren. De aquí salen los trenes a las demás localidades a las que se llega por tierra.": [
@@ -203199,6 +204118,7 @@
 "data/datos/carreteras.json"
 ],
 "Una explanada con casetas, una noria desmontada y el cartel de las fiestas de agosto. Fuera de feria sirve para todo lo que no se puede hacer en el centro.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una explanada con una manga de viento.": [
@@ -203280,6 +204200,7 @@
 "juego/catalogo_sonidos.py"
 ],
 "Una farmacia de barrio con el escaparate lleno de cremas y un letrero de guardia. Despachan recetas, consejos y alguna cosa que no es ni una cosa ni otra.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una farola parpadea y, de pronto, se apaga la ciudad entera.": [
@@ -203312,6 +204233,7 @@
 "data/datos/evolucion.json"
 ],
 "Una finca con pinos y vistas al mar, con el camino de acceso sin asfaltar y una era de piedra al lado.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una flota de taxis de Tánger busca sedanes sin preguntar de dónde vienen.": [
@@ -203676,6 +204598,7 @@
 "data/datos/mente_vida.json"
 ],
 "Una iglesia de piedra con una torre corta y un santo en la fachada al que le falta un brazo desde una riada vieja. Abre para misa y para los que necesitan hablar con alguien.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una iglesia pequeña de ladrillo con un San Rocco de madera que sacan en procesión en agosto. Las velas las pagan los Varrone.": [
@@ -203769,6 +204692,7 @@
 "juego/menus_joyeria.py"
 ],
 "Una joyería con las vitrinas blindadas, un timbre en la puerta y un joyero que atiende de traje. Compran oro, tasan relojes y tienen la caja fuerte detrás del mostrador.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una jueza abre diligencias contra ti por {delitos}. Juicio el {dia} en los juzgados. Mientras, sigues en el cargo, con todo el mundo mirando.": [
@@ -203799,6 +204723,7 @@
 "data/datos/vehiculos.json"
 ],
 "Una lavandería con dos filas de lavadoras industriales, un mostrador con perchas y un cartel de precios. Lavan la ropa por 8 euros y la devuelven limpia en una hora.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una lavandería de autoservicio. Negocio aburrido y seguro.": [
@@ -204014,9 +204939,11 @@
 "juego/catalogo_sonidos.py"
 ],
 "Una marquesina con el cristal rayado y arena en el suelo: aquí se espera de cara al mar, con el hotel a la espalda.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una marquesina con el hierro picado por la sal. Aquí bajan los que van a la gasolinera de camiones y a las naves.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una marquesina con un banco y el cartel de la línea. El tranvía recorre Bahía del Ocaso parando en todos los barrios.": [
@@ -204157,6 +205084,7 @@
 "data/mods/tierra_mansa.json"
 ],
 "Una marquesina de hierro con un banco de madera, entre las naves del muelle y las grúas. El tranvía para aquí tocando la campana y sigue hacia el centro.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una marquesina de pizarra frente a la fragua.": [
@@ -204164,6 +205092,7 @@
 "data/mods/penas_altas.json"
 ],
 "Una marquesina entre las huertas, con olor a tierra regada. Aquí se bajan los que van al mirador y los que vienen de dejar el coche fuera.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una marquesina junto al mercado.": [
@@ -204421,9 +205350,11 @@
 "juego/vida.py"
 ],
 "Una nave con dos grúas en la puerta y una explanada llena de coches retirados que esperan a su dueño. El depósito municipal está detrás.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una nave con el suelo inclinado, hielo picado y una báscula que todo el mundo mira dos veces. A las cinco de la mañana se subasta el pescado a voces.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una nave con grúas en la puerta y una explanada llena de coches retirados que esperan a su dueño.": [
@@ -204431,9 +205362,11 @@
 "data/datos/ciudad.json"
 ],
 "Una nave con los coches alineados y banderines de colores. Venden de todo, desde un utilitario hasta una furgoneta de carga, y financian a quien no pregunta mucho.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una nave con taquilla, una sala de espera con sillas de plástico y una rampa por la que entra el ferry. De aquí sale el barco a Puerto Bravo y aquí vuelve.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una nave de chapa junto a los contenedores, con un portón por el que cabe un camión. Desde aquí salen coches hacia puertos de fuera, en contenedores que nadie abre si todo va bien.": [
@@ -204441,6 +205374,7 @@
 "data/datos/ciudad.json"
 ],
 "Una nave de dos alturas con oficina arriba y taller abajo, portón grande y patio de maniobras. Sirve de casa y de almacén a la vez.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una nave de grano, básculas, tractores y una pizarra con los jornales del día.": [
@@ -204448,9 +205382,11 @@
 "data/mods/tierra_mansa.json"
 ],
 "Una nave de hierro con puestos de pescado, verdura y embutido, y un patio donde los mayoristas cargan a las seis. Los sábados se pone tan lleno que no se puede ni andar.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una nave de ladrillo con el tejado de uralita, una báscula de pesada y un porche con sacos apilados. Aquí se lleva la cosecha, se ficha el jornal y se alquila una parcela para trabajarla.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una nave de ladrillo junto a la ermita, con el rótulo borrado y el portón oxidado. Lleva cerrada desde hace años, dicen.": [
@@ -204624,12 +205560,15 @@
 "data/datos/vida_honrada.json"
 ],
 "Una oficina con columnas, cajeros y un director con despacho propio. Aquí están las cuentas de media ciudad y las deudas de la otra media.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una oficina con dos cajeros, una cola de gente con papeles y un vigilante que mira el móvil. La sucursal que más atracos ha tenido de la ciudad.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una oficina con el plano de la ciudad en la pared, mostrador de formica y una funcionaria que revisa licencias. Aquí se compran solares y se piden permisos de obra.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una oficina con plantas y carteles de colores. Os atiende una trabajadora social muy amable.": [
@@ -204970,6 +205909,7 @@
 "data/mods/costa_dorada.json"
 ],
 "Una persiana a medio bajar, escopetas en la pared y un mostrador con cristal rayado. El dueño vende con licencia y, si no la tienes, te dice a quién preguntar.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una persiana metálica que baja traqueteando: un comercio de tu barrio cierra porque no le salen las cuentas con lo que le cobras.": [
@@ -205050,6 +205990,7 @@
 "editor/esquema_relaciones.py"
 ],
 "Una pista corta de tierra entre las huertas, una manga de viento y una caseta con un banco a la sombra. Llegan y salen avionetas de línea, y se alquilan avionetas y helicópteros para trayectos cortos.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una pista de lo que trama una banda": [
@@ -205093,6 +206034,7 @@
 "data/datos/constructor.json"
 ],
 "Una plataforma de pesaje junto a la caseta de tráfico, con la luz encendida casi siempre.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una plataforma de pesaje junto a la caseta de tráfico.": [
@@ -206381,12 +207323,14 @@
 "data/datos/museos.json"
 ],
 "Una sala blanca con una camilla y una máquina de láser. Quitan tatuajes y hacen tratamientos de estética con cita.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una sala con bancos de madera y una tarima. {n} ya está en su sitio, con su abogado; a tu lado, {abogado}.": [
 "juego/menus_contrato.py"
 ],
 "Una sala con sillas de plástico, un tablón de ofertas y una funcionaria que llama a los números por megafonía. Aquí se buscan los trabajos honrados de la ciudad.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una sala en penumbra, con olor a madera vieja: la historia del pirata más famoso del Mar de Poniente.": [
@@ -206646,6 +207590,7 @@
 "data/mods/valdeolmos.json"
 ],
 "Una tienda pequeña con la fruta en cajas fuera, el pan en una cesta y un teléfono fijo que suena cuando alguien del barrio necesita algo.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una tirada que paga: unas campanitas que suben y las monedas que caen en la bandeja.": [
@@ -206669,6 +207614,7 @@
 "juego/sistemas.py"
 ],
 "Una trastienda con relojes, cadenas y una caja fuerte pequeña. El dueño no pregunta de dónde sale nada, pero apunta la cara de quien lo trae.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una travesía en barco al atardecer": [
@@ -206786,6 +207732,7 @@
 "data/datos/noches.json"
 ],
 "Una venta con porche, mesas corridas y huevos fritos a cualquier hora.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Una venta con porche, mesas corridas y huevos fritos con chorizo a cualquier hora.": [
@@ -207138,9 +208085,9 @@
 "editor/esquema.py"
 ],
 "Unidad canina en camino: {perro} va tras el sospechoso por {calle}.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "Unidad canina: el perro ha perdido el rastro.": [
 "juego/persecucion.py",
@@ -207172,29 +208119,29 @@
 "data/datos/vida.json"
 ],
 "Unidad {unidad}: el sospechoso está parado en {calle}. Nos acercamos con precaución.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "Unidad {unidad}: el sospechoso va a pie, hacia el {dir} por {calle}. Lleva {ropa}.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "Unidad {unidad}: hemos perdido el contacto visual. Último avistamiento en {calle}.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "Unidad {unidad}: se ha estrellado contra el control de {calle}. Salimos a por él.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "Unidad {unidad}: tiro la banda de pinchos en {calle}.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "Unidad, en singular y plural separados por una barra": [
 "editor/esquema_trucos.py"
@@ -209401,9 +210348,12 @@
 "data/datos/trabajos_mundo.json"
 ],
 "Varear los olivos con la vara larga y recoger la aceituna en el tendal. Hay que ir con cuidado de no partir las ramas nuevas.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Varear los olivos de la era": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Varela guarda en su coche patrulla una grabadora con todas sus conversaciones con Belmonte. Se cubre las espaldas, el muy zorro.": [
@@ -209968,6 +210918,9 @@
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "Ve a la Redacción de El Faro con el sobre de los jueces.": [
+"data/mods/nadie_salio_del_muelle.json"
+],
+"Ve a la Redacción de El Faro y pregunta por Marta Salgado.": [
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "Ve a la Taberna El Ancla Oxidada y quítate de encima a los matones de Vidal.": [
@@ -210581,6 +211534,7 @@
 "data/datos/noches.json"
 ],
 "Velas, cabos, motores fueraborda y un mostrador con olor a grasa. Venden barcos y, si preguntas bien, te dicen cuál conviene para salir de noche.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Velas, rezos y donativos": [
@@ -212275,6 +213229,10 @@
 "Vigilar {b}": [
 "juego/menus_banda.py"
 ],
+"Vilar": [
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json"
+],
 "Vilar cae de rodillas en la arena con el maletín todavía en la mano. Dentro, lo que queda del dinero y la lista de los barcos.": [
 "data/mods/nadie_salio_del_muelle.json"
 ],
@@ -213007,6 +213965,8 @@
 "juego/ganaderia.py",
 "juego/ganaderia.py",
 "juego/ganado_aprovecha.py",
+"juego/gestor_mods.py",
+"juego/gestor_mods.py",
 "juego/gestor_mods.py",
 "juego/golpes.py",
 "juego/golpes.py",
@@ -217171,6 +218131,8 @@
 "data/datos/vehiculos.json"
 ],
 "Zaira": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Zalea curtida": [
@@ -217178,7 +218140,8 @@
 "data/datos/trabajos_mundo.json"
 ],
 "Zamora": [
-"data/datos/gente.json"
+"data/datos/gente.json",
+"data/mods/san_damian.json"
 ],
 "Zanahorias dulces y crujientes, recién arrancadas.": [
 "juego/compra.py",
@@ -219022,9 +219985,11 @@
 "data/datos/vida.json"
 ],
 "azul marino": [
+"juego/tactica.py",
+"data/datos/tactica.json",
 "data/datos/tactica.json",
 "data/mods/san_damian.json",
-"juego/tactica.py"
+"data/mods/san_damian.json"
 ],
 "aún no sabes cómo trabaja": [
 "juego/plantilla_oficina.py"
@@ -219343,7 +220308,8 @@
 "blanco": [
 "juego/mesa_ajedrez.py",
 "juego/tactica.py",
-"data/datos/tactica.json"
+"data/datos/tactica.json",
+"data/mods/san_damian.json"
 ],
 "blanco sobre azul": [
 "juego/opciones_pantalla.py"
@@ -219882,7 +220848,8 @@
 ],
 "camarera": [
 "data/datos/gente.json",
-"data/datos/gente.json"
+"data/datos/gente.json",
+"data/mods/san_damian.json"
 ],
 "camarera en el chiringuito": [
 "data/mods/san_damian.json"
@@ -219890,7 +220857,8 @@
 "camarero": [
 "data/datos/gente.json",
 "data/datos/gente.json",
-"data/datos/vida_protagonista.json"
+"data/datos/vida_protagonista.json",
+"data/mods/san_damian.json"
 ],
 "camarero en tu bar": [
 "data/datos/vida.json",
@@ -220705,14 +221673,16 @@
 "data/datos/evolucion.json",
 "data/datos/evolucion.json",
 "data/datos/gente.json",
-"data/datos/gente.json"
+"data/datos/gente.json",
+"data/mods/san_damian.json"
 ],
 "cocinero": [
 "data/datos/evolucion.json",
 "data/datos/evolucion.json",
 "data/datos/gente.json",
 "data/datos/gente.json",
-"data/datos/vida_protagonista.json"
+"data/datos/vida_protagonista.json",
+"data/mods/san_damian.json"
 ],
 "codornices": [
 "data/datos/evolucion.json",
@@ -223320,6 +224290,7 @@
 "data/datos/crimen_memoria.json"
 ],
 "el Juzgado de San Damián": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "el Lago Negro": [
@@ -223355,6 +224326,8 @@
 "data/datos/carreteras.json"
 ],
 "el Mirador de la Bahía": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "el Mirador de la Peña Alta": [
@@ -223526,7 +224499,8 @@
 "el Tuerto": [
 "juego/recompensas.py",
 "data/datos/crimen_memoria.json",
-"data/datos/vida.json"
+"data/datos/vida.json",
+"data/mods/san_damian.json"
 ],
 "el Viejo": [
 "juego/policia_bandas.py"
@@ -223903,6 +224877,7 @@
 "data/mods/bahia_del_ocaso.json"
 ],
 "el camión de las cajas": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "el camión de las garrafas": [
@@ -224066,9 +225041,11 @@
 "juego/ceder.py"
 ],
 "el coche de Cifuentes": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "el coche de Ledesma": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "el coche de Rufino": [
@@ -224076,21 +225053,27 @@
 "data/mods/rocaviva.json"
 ],
 "el coche de Tomás": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "el coche de Vilar": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "el coche de escolta": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "el coche de la carpeta": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "el coche de pruebas de Autos San Lucero": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "el coche de pruebas de Motor Sierra": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "el coche de prácticas": [
@@ -224106,9 +225089,11 @@
 "data/mods/rocaviva.json"
 ],
 "el coche del puerto": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "el coche del que se escapa": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "el coche es amarillo": [
@@ -224123,6 +225108,7 @@
 "data/datos/gente.json"
 ],
 "el coche oscuro": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "el coche remolcado que espera: lo arregla su gente": [
@@ -224263,6 +225249,7 @@
 "data/datos/carreteras.json"
 ],
 "el cruce de las Salinas": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "el cruce de las rutas": [
@@ -225436,6 +226423,7 @@
 "data/datos/carreteras.json"
 ],
 "el puente del Barranco": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "el puente del Barranco Hondo": [
@@ -225465,6 +226453,7 @@
 "juego/mundo_vida.py"
 ],
 "el puerto de la sierra": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "el puerto|los barcos|la pesca|los pescadores|pescar|la lonja|los muelles|un barco|sales a pescar|el pescado fresco": [
@@ -225621,9 +226610,11 @@
 "data/mods/el_diablo.json"
 ],
 "el sedán de los que huyen": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "el sedán del tercero": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "el sedán negro": [
@@ -225798,6 +226789,7 @@
 "data/mods/bahia_del_ocaso.json"
 ],
 "el todoterreno de la bodega": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "el todoterreno del Bodeguero": [
@@ -225893,6 +226885,7 @@
 "data/datos/carreteras.json"
 ],
 "el túnel del Pinar": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "el túnel del cerro": [
@@ -225915,12 +226908,15 @@
 "data/datos/golpes_oficios.json"
 ],
 "el utilitario de Nuria": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "el utilitario de la lonja": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "el utilitario del desguace": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "el vehículo que llevabas, {vehiculo}": [
@@ -226027,6 +227023,8 @@
 "data/datos/carreteras.json"
 ],
 "el Área de descanso Las Salinas": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "el Área de descanso Los Almendros": [
@@ -226709,14 +227707,16 @@
 "data/datos/evolucion.json",
 "data/datos/gente.json",
 "data/datos/gente.json",
-"data/datos/vida_protagonista.json"
+"data/datos/vida_protagonista.json",
+"data/mods/san_damian.json"
 ],
 "enfermero": [
 "data/datos/evolucion.json",
 "data/datos/evolucion.json",
 "data/datos/gente.json",
 "data/datos/gente.json",
-"data/datos/vida_protagonista.json"
+"data/datos/vida_protagonista.json",
+"data/mods/san_damian.json"
 ],
 "enfermo": [
 "juego/perros_guardia.py"
@@ -227145,14 +228145,16 @@
 ],
 "estibador": [
 "data/datos/gente.json",
-"data/datos/gente.json"
+"data/datos/gente.json",
+"data/mods/san_damian.json"
 ],
 "estibador del puerto": [
 "data/mods/san_damian.json"
 ],
 "estibadora": [
 "data/datos/gente.json",
-"data/datos/gente.json"
+"data/datos/gente.json",
+"data/mods/san_damian.json"
 ],
 "estiércol": [
 "juego/ganaderia.py"
@@ -227797,11 +228799,13 @@
 ],
 "funcionaria": [
 "data/datos/gente.json",
-"data/datos/gente.json"
+"data/datos/gente.json",
+"data/mods/san_damian.json"
 ],
 "funcionario": [
 "data/datos/gente.json",
-"data/datos/gente.json"
+"data/datos/gente.json",
+"data/mods/san_damian.json"
 ],
 "fundar la banda": [
 "servidor/nucleo.py"
@@ -228096,7 +229100,8 @@
 ],
 "gris": [
 "juego/persecucion.py",
-"data/datos/vida.json"
+"data/datos/vida.json",
+"data/mods/san_damian.json"
 ],
 "gris oscuro": [
 "juego/tactica.py",
@@ -228126,6 +229131,7 @@
 "juego/voluntad.py"
 ],
 "gruista": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "grúa": [
@@ -229008,11 +230014,13 @@
 ],
 "jubilada": [
 "data/datos/gente.json",
-"data/datos/gente.json"
+"data/datos/gente.json",
+"data/mods/san_damian.json"
 ],
 "jubilado": [
 "data/datos/gente.json",
-"data/datos/gente.json"
+"data/datos/gente.json",
+"data/mods/san_damian.json"
 ],
 "judías verdes": [
 "data/datos/trabajos_mundo.json",
@@ -229165,7 +230173,10 @@
 "la Báscula de la Costa": [
 "data/datos/carreteras.json",
 "data/datos/carreteras.json",
-"data/datos/carreteras.json"
+"data/datos/carreteras.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json"
 ],
 "la Báscula del Norte": [
 "data/datos/carreteras.json",
@@ -229243,6 +230254,8 @@
 "data/datos/carreteras.json"
 ],
 "la Estación de servicio El Garete": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "la Estación de servicio El Llano": [
@@ -229474,6 +230487,8 @@
 "data/mods/tierra_mansa.json"
 ],
 "la Venta del Kilómetro 90": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "la Venta del Llano": [
@@ -229682,6 +230697,7 @@
 "data/datos/carreteras.json"
 ],
 "la bajada de las Salinas": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "la bajada de los Trigales": [
@@ -229988,6 +231004,7 @@
 "data/datos/carreteras.json"
 ],
 "la carretera de la costa": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "la carretera de la sierra": [
@@ -229995,6 +231012,7 @@
 "data/datos/carreteras.json"
 ],
 "la carretera de la sierra a San Damián": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "la carretera nacional": [
@@ -230005,6 +231023,7 @@
 "data/datos/ferrocarril.json"
 ],
 "la carta del chiringuito": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "la cartela": [
@@ -230541,18 +231560,23 @@
 "data/mods/rocaviva.json"
 ],
 "la furgoneta de la gabardina": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "la furgoneta de la nave": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "la furgoneta del Garete": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "la furgoneta del capitán": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "la furgoneta del muelle": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "la furgoneta del pescado": [
@@ -230749,24 +231773,32 @@
 "data/datos/museos.json"
 ],
 "la lancha ajena": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "la lancha de Cifuentes": [
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "la lancha de Vilar": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "la lancha de la Local": [
 "data/mods/san_damian.json"
 ],
 "la lancha de la carga": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "la lancha del armador": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "la lancha que cubre a Vilar": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "la lechuza": [
@@ -230874,6 +231906,7 @@
 "data/datos/alcaldia.json"
 ],
 "la línea del ferry de San Damián": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "la madrina": [
@@ -231286,6 +232319,7 @@
 "data/datos/vida.json"
 ],
 "la primera lancha de escolta": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "la primera parte, minuto {m}": [
@@ -231558,6 +232592,7 @@
 "data/datos/vida_civica.json"
 ],
 "la segunda lancha de escolta": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "la segunda parte": [
@@ -231787,6 +232822,9 @@
 "la verja del fondo": [
 "data/datos/evolucion.json",
 "data/datos/evolucion.json"
+],
+"la versión completa siempre": [
+"juego/menus_actualizar.py"
 ],
 "la vertical de la Playa Dorada": [
 "data/datos/vida.json",
@@ -233869,11 +234907,13 @@
 "data/datos/vida.json"
 ],
 "mecánica": [
+"juego/biblioteca.py",
 "data/datos/gente.json",
-"data/mods/san_damian.json",
-"juego/biblioteca.py"
+"data/datos/gente.json",
+"data/mods/san_damian.json"
 ],
 "mecánico": [
+"data/datos/gente.json",
 "data/datos/gente.json",
 "data/datos/vida_protagonista.json",
 "data/mods/san_damian.json"
@@ -234697,7 +235737,8 @@
 "negro": [
 "juego/mesa_ajedrez.py",
 "juego/tactica.py",
-"data/datos/tactica.json"
+"data/datos/tactica.json",
+"data/mods/san_damian.json"
 ],
 "negro azabache": [
 "juego/aspecto_gente.py",
@@ -235876,9 +236917,8 @@
 "data/datos/evolucion.json"
 ],
 "otoño": [
-"data/datos/mundo_cuenta.json",
-"data/mods/san_damian.json",
-"juego/clima.py"
+"juego/clima.py",
+"data/datos/mundo_cuenta.json"
 ],
 "otra banda": [
 "juego/ascensos.py"
@@ -236413,7 +237453,9 @@
 "data/datos/evolucion.json",
 "data/datos/evolucion.json",
 "data/datos/evolucion.json",
-"data/datos/evolucion.json"
+"data/datos/evolucion.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json"
 ],
 "periodista en El Asfalto": [
 "data/mods/san_damian.json"
@@ -237113,6 +238155,10 @@
 "juego/menus_actualizar.py"
 ],
 "preparar la versión nueva": [
+"juego/actualizacion_cambios.py",
+"juego/actualizacion_cambios.py",
+"juego/actualizacion_cambios.py",
+"juego/actualizacion_cambios.py",
 "juego/actualizador.py",
 "juego/actualizador.py"
 ],
@@ -238190,7 +239236,8 @@
 "juego/parchis.py",
 "juego/tactica.py",
 "juego/tactica.py",
-"data/datos/tactica.json"
+"data/datos/tactica.json",
+"data/mods/san_damian.json"
 ],
 "rol completo": [
 "juego/paridad.py",
@@ -239420,6 +240467,9 @@
 "solo las valoradas como útiles": [
 "juego/menus_opciones.py"
 ],
+"solo lo que cambia": [
+"juego/menus_actualizar.py"
+],
 "solo lo que entra": [
 "juego/dinero_movimientos.py"
 ],
@@ -240196,7 +241246,9 @@
 "juego/trabajos.py",
 "data/datos/gente.json",
 "data/datos/gente.json",
-"data/datos/vida_protagonista.json"
+"data/datos/vida_protagonista.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json"
 ],
 "te acercas a hablar": [
 "juego/compra.py",
@@ -243117,6 +244169,7 @@
 "data/datos/carreteras.json"
 ],
 "un todoterreno de la guarida": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "un toque desde el borde": [
@@ -243169,6 +244222,7 @@
 "data/datos/marli.json"
 ],
 "un utilitario del puerto deportivo": [
+"data/mods/nadie_salio_del_muelle.json",
 "data/mods/nadie_salio_del_muelle.json"
 ],
 "un vecino": [
@@ -244884,9 +245938,9 @@
 "juego/familia_peligro.py"
 ],
 "varear la rama": [
+"juego/faenas.py",
 "data/datos/trabajos_mundo.json",
-"data/mods/san_damian.json",
-"juego/faenas.py"
+"data/mods/san_damian.json"
 ],
 "variaciones de {n} sonidos": [
 "juego/packs.py"
@@ -244973,9 +246027,11 @@
 "data/datos/evolucion.json"
 ],
 "vendedor del mercado": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "vendedora del mercado": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "vender objetos robados en el mercadillo": [
@@ -245040,7 +246096,8 @@
 "juego/parchis.py",
 "juego/persecucion.py",
 "juego/tactica.py",
-"data/datos/vida.json"
+"data/datos/vida.json",
+"data/mods/san_damian.json"
 ],
 "verde botella": [
 "juego/tactica.py",
@@ -245123,7 +246180,9 @@
 "juego/trabajos.py",
 "data/datos/evolucion.json",
 "data/datos/gente.json",
-"data/datos/gente.json"
+"data/datos/gente.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json"
 ],
 "vigilantes": [
 "juego/negocios_mas.py",
@@ -257502,9 +258561,9 @@
 "juego/extras3.py"
 ],
 "{perro} ha perdido tu rastro. Ya no le oyes.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "{perro} hace presa en {n}, que grita y se revuelve.": [
 "juego/perros.py",
@@ -257518,9 +258577,9 @@
 "juego/extras3.py"
 ],
 "{perro} jadea: se está cansando y ya no corre tanto.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "{perro} levanta el hocico y tira hacia un lado: huele a {nombre} cerca.": [
 "juego/mascotas.py",
@@ -257585,9 +258644,9 @@
 "juego/extras3.py"
 ],
 "{perro} se queda ladrando en la puerta: te ha perdido.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "{perro} se sienta a tu lado y carraspea.": [
 "data/datos/suenos_noche.json"
@@ -259983,6 +261042,7 @@
 ],
 "{v} por ciento.": [
 "juego/menus_actualizar.py",
+"juego/menus_actualizar.py",
 "juego/menus_charla.py"
 ],
 "{v} prepara un asalto para {cuando}": [
@@ -260250,15 +261310,23 @@
 "data/datos/gente.json"
 ],
 "¡Aquí no entra ni el aire sin permiso!": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "¡Aquí no se descarga sin pagar!": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "¡Aquí no se pasa sin pagar!": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "¡Aquí se cobra hasta el saludo!": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "¡Aquí se paga peaje!": [
@@ -260315,6 +261383,7 @@
 "data/datos/vida.json"
 ],
 "¡Avisa a los tuyos, que esto es del Garete!": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "¡Avisad a los demás!": [
@@ -260469,9 +261538,9 @@
 "data/datos/vida.json"
 ],
 "¡Control de {jurisdiccion} en la entrada de {destino}! Te estaban esperando. Nivel de búsqueda {nivel} de 5.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "¡Corre al Bar La Gaviota y acaba con los cinco sicarios antes de que sea tarde!": [
 "data/datos/misiones.json"
@@ -260541,9 +261610,13 @@
 "data/datos/gente.json"
 ],
 "¡Del Ferial al Mirador, todo es nuestro!": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "¡Del mercado al Ensanche, esto es nuestro!": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "¡Demasiado cerca! Se ha dado la vuelta y te ha visto. Hoy ya no vas a sacar nada más.": [
@@ -260660,6 +261733,9 @@
 "juego/calle.py"
 ],
 "¡El muelle y La Caleta son nuestros!": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "¡El parto! Entrar en la sala de partos": [
@@ -260703,9 +261779,11 @@
 "data/datos/carreteras.json"
 ],
 "¡En el muelle no se pregunta qué hay en la caja!": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "¡En este barrio se paga hasta el aire!": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "¡En marcha! Cuatro entregas en {destino} en seis minutos. Repartíos: cada uno a la que tenga más cerca.": [
@@ -260788,15 +261866,19 @@
 "data/mods/rocaviva.json"
 ],
 "¡Este barrio es de los Culebras!": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "¡Este barrio es de los Escorpiones!": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "¡Este barrio es de los del Garete y lo sabes!": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "¡Este barrio es del Garete, y no eres de aquí!": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "¡Este barrio tiene dueño!": [
@@ -260804,12 +261886,21 @@
 "data/datos/gente.json"
 ],
 "¡Este es el barrio de los Culebras!": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "¡Este es el barrio de los Escorpiones!": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "¡Este es el barrio de los del Garete!": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "¡Este no se deja! Saca una navaja.": [
@@ -260838,6 +261929,9 @@
 "juego/familia.py"
 ],
 "¡Estás en la Ría, y no eres de aquí!": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "¡Fiesta en tu casa! Música, risas, y la casa patas arriba.": [
@@ -261030,6 +262124,9 @@
 "data/datos/misiones_extra.json"
 ],
 "¡La Chumbera y el Ferial son nuestros!": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "¡La caja, rápido!": [
@@ -261163,12 +262260,19 @@
 "data/datos/evolucion.json"
 ],
 "¡Los Culebras no comparten barrio!": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "¡Los Escorpiones no piden permiso: lo dan!": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "¡Los del Garete no comparten ni la acera!": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "¡Los frenos ya casi no frenan! Freno motor con la B y aparta el pie del pedal.": [
@@ -261249,6 +262353,9 @@
 "data/datos/vida.json"
 ],
 "¡Ni el aire de esta calle es tuyo!": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "¡Ni un arañazo! Bueno, casi. Tienes futuro. Cuando quieras ganarte un dinero, tráeme coches al desguace de aquí al lado: pagan según el modelo y el estado.": [
@@ -261351,9 +262458,9 @@
 "data/datos/ferrocarril.json"
 ],
 "¡Pinchos en tu carril, a {metros}! Pásate al otro carril o gira antes de llegar.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "¡Pisas los pinchos y revienta una rueda! El coche tira hacia un lado, frena peor y no pasa de media velocidad. Cámbiala en el taller o aguanta así.": [
 "data/mods/san_damian.json"
@@ -261402,6 +262509,9 @@
 "data/datos/ferrocarril.json"
 ],
 "¡Pregunta por ahí quién manda en esta calle!": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "¡Premio! Tres de {s}: {euros}.": [
@@ -261859,9 +262969,9 @@
 "data/datos/vida.json"
 ],
 "¡Una patrulla tira una banda de pinchos en tu carril, a {metros}! Cámbiate de carril manteniendo la A, o gira.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "¡Una pelota de goma te da en el cuerpo! Duele y te frena.": [
 "juego/policia_golpes.py",
@@ -261876,14 +262986,14 @@
 "data/datos/gente.json"
 ],
 "¡Unidad {unidad}: ha roto el control de {calle}! ¡Sigue huyendo!": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "¡Unidad {unidad}: le hemos reventado una rueda! No llegará lejos.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "¡Uno de los que estaban en el suelo se levanta y va a por ti!": [
 "juego/golpes.py",
@@ -261913,6 +263023,7 @@
 "data/datos/misiones.json"
 ],
 "¡Voy a por ti, que me lo han dicho!": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "¡Vuelven los dueños!": [
@@ -262048,14 +263159,14 @@
 "data/datos/vida.json"
 ],
 "¡{perro} se te echa encima y te tira al suelo!": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "¡{perro} te alcanza y te muerde la pierna! Vas más despacio un momento.": [
+"juego/persecucion.py",
 "data/datos/vida.json",
-"data/mods/san_damian.json",
-"juego/persecucion.py"
+"data/mods/san_damian.json"
 ],
 "¡{perro} te hinca los dientes! Cojeas un poco.": [
 "juego/persecucion.py",
@@ -264779,6 +265890,7 @@
 "data/datos/misiones_extra2.json"
 ],
 "¿Has visto el casino? Yo entré una vez y salí sin reloj.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "¿Hasta dónde se veía su luz?": [
@@ -265492,6 +266604,7 @@
 "data/datos/misiones_extra.json"
 ],
 "¿Tú eres de los que vienen de Puerto Bravo? Se te nota en el acento.": [
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "¿Tú eres quien pregunta por mi barco? Mi barco lleva pescado. Pregúntale a la Cofradía.": [
@@ -266272,6 +267385,8 @@
 "data/mods/bahia_del_ocaso.json"
 ],
 "Ático del Paseo de la Ría": [
+"data/mods/san_damian.json",
+"data/mods/san_damian.json",
 "data/mods/san_damian.json"
 ],
 "Ático del Paseo del Cárcavo": [

@@ -16,7 +16,7 @@ Todo el juego está en `juego/` (unos 290 módulos). Por capas, de abajo arriba:
 | Reglas de juego | `partida` y sus mixins (`conduccion`, `combate`, `misiones`, `vida`, `honrado`, `golpes`, `justicia`...), y los subsistemas (`loteria`, `presente_pausa`, `ventanillas`, `desarme`, `votar`, `bano`) | lo que pasa en una partida |
 | Menús y pantallas | `menus` (las clases `Menu`, `Dialogo`, `Opcion`), `menus_*`, `pantallas`, `vuelo_pantalla` | lo que se elige y lo que se lee |
 | Aplicación | `app`, `mando`, `teclado` | el bucle, la pila de pantallas, el teclado y el mando |
-| Red | `enlinea`, `menus_enlinea` (servidor dedicado); `red`, `online`, `menus_online` (jugar con amigos); `actualizador`, `componentes`, `comunidad` | conexiones, actualizaciones y lo que se descarga aparte |
+| Red | `enlinea`, `menus_enlinea` (servidor dedicado); `red`, `online`, `menus_online` (jugar con amigos); `actualizador`, `actualizacion_cambios` (descargar solo lo que cambia de una versión a otra), `componentes`, `comunidad` | conexiones, actualizaciones y lo que se descarga aparte |
 
 Fuera de `juego/`: `servidor/` (el servidor dedicado, con su núcleo en `nucleo.py`), `panel_servidor/` (su panel),
 `editor/` (el editor de mods, con wxPython; los esquemas de cada sección en `esquema*.py`), `herramientas/` (compilar,

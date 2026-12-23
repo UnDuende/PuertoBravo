@@ -367,7 +367,7 @@ NOMBRES_SUELTOS = {
     "entrada_compatible": tr("Modo compatible del teclado y el mando"),
     "red_upnp": tr("Abrir el puerto del router al abrir tu partida"), "radio_pausa": tr("La canción de la radio se queda en pausa"),
     "motor_sonido": tr("Motor de sonido"), "sonido_marchas": tr("Cómo suena el motor al acelerar"), "sonido_holgado": tr("Búfer de sonido más grande"),
-    "horarios": tr("Horarios"), "act_al_reabrir": tr("Al reabrirse tras actualizar, el juego"),
+    "horarios": tr("Horarios"), "act_al_reabrir": tr("Al reabrirse tras actualizar, el juego"), "act_descarga": tr("Al actualizar, descargar"),
 }
 # Las de «Lo que juegas en línea, a tu medida» abren su propio menú: el recorrido de Opciones no las ve (issue 154).
 from . import contenido as _contenido

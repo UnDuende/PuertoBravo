@@ -9,6 +9,7 @@ Cómo funciona:
    la fuente solo decide de dónde se descarga, no en quién se confía. Sin firma válida no se actualiza.
 3. Si la versión es más nueva que la instalada, se descarga el ZIP, se comprueban su tamaño y su SHA-256
    (que también van firmados), y se extrae en una carpeta aparte, rechazando rutas peligrosas.
+   Desde la 1.8.9, si hay un paquete con solo lo que cambia desde tu versión, se descarga ese (actualizacion_cambios.py).
 4. Antes de cerrar, el juego comprueba lo que suele estropear una instalación: que hay sitio en el disco (lo que
    hace falta de verdad, calculado), que se puede escribir en su carpeta y que no está abierto el editor de mods.
    Si algo no está bien, lo dice y no se cierra.
@@ -185,6 +186,7 @@ class Info:
         self.urls = urls
         self.novedades = novedades
         self.fuente = fuente
+        self.parche = None                                # el paquete con solo lo que cambia desde tu versión, si lo hay (actualizacion_cambios.py)
 
 
 # ------------------------------------------------------------------ versiones
@@ -252,14 +254,14 @@ class _SoloHttps(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def abrir_red(url, tiempo=TIEMPO, desde=0):
+def abrir_red(url, tiempo=TIEMPO, desde=0, hasta=None):
     """Abre una dirección https y devuelve el objeto de lectura. Es lo único que toca la red.
-    Con `desde`, pide el archivo a partir de ese byte, para seguir una descarga que se cortó."""
+    Con `desde`, pide el archivo a partir de ese byte, para seguir una descarga que se cortó; con `hasta`, solo ese trozo."""
     comprobar_url(url)
     abridor = urllib.request.build_opener(_SoloHttps)
     cabeceras = {"User-Agent": "PuertoBravo-Actualizador", "Accept": "*/*"}
-    if desde:
-        cabeceras["Range"] = f"bytes={int(desde)}-"
+    if desde or hasta is not None:
+        cabeceras["Range"] = f"bytes={int(desde)}-" + ("" if hasta is None else str(int(hasta)))
     pet = urllib.request.Request(url, headers=cabeceras)
     return abridor.open(pet, timeout=tiempo)
 
@@ -336,19 +338,8 @@ def fuentes_a_consultar(fuente, url_personalizada=""):
     return [("servidor", URL_SERVIDOR)]
 
 
-def _info(m, url_manifiesto, fuente, ambas):
-    version = str(m.get("version", ""))
-    archivo = str(m.get("file", ""))
-    sha = str(m.get("sha256", "")).lower()
-    tamano = m.get("size")
-    if not version_valida(version):                      # solo cifras y puntos: va escrita en el .bat del instalador
-        raise ErrorFirma(tr("El número de la versión anunciada no es válido."))
-    if not archivo or os.path.basename(archivo) != archivo or not archivo.lower().endswith(".zip"):
-        raise ErrorFirma(tr("El nombre del archivo de la versión no es válido."))
-    if len(sha) != 64 or any(c not in "0123456789abcdef" for c in sha):
-        raise ErrorFirma(tr("La huella del archivo de la versión no es válida."))
-    if not isinstance(tamano, int) or isinstance(tamano, bool) or not 0 < tamano <= MAX_DESCARGA:
-        raise ErrorFirma(tr("El tamaño del archivo de la versión no es válido."))
+def _urls(m, archivo, url_manifiesto, fuente, ambas):
+    """De dónde se descarga un archivo de la versión, en el orden de la fuente elegida: solo direcciones https."""
     junto = urllib.parse.urljoin(url_manifiesto, urllib.parse.quote(archivo))
     principal = str(m.get("url") or "")
     espejos = m.get("espejos") if isinstance(m.get("espejos"), dict) else {}
@@ -367,9 +358,29 @@ def _info(m, url_manifiesto, fuente, ambas):
                 urls.append(u)
             except ErrorActualizacion:
                 pass
+    return urls
+
+
+def _info(m, url_manifiesto, fuente, ambas, actual=VERSION):
+    version = str(m.get("version", ""))
+    archivo = str(m.get("file", ""))
+    sha = str(m.get("sha256", "")).lower()
+    tamano = m.get("size")
+    if not version_valida(version):                      # solo cifras y puntos: va escrita en el .bat del instalador
+        raise ErrorFirma(tr("El número de la versión anunciada no es válido."))
+    if not archivo or os.path.basename(archivo) != archivo or not archivo.lower().endswith(".zip"):
+        raise ErrorFirma(tr("El nombre del archivo de la versión no es válido."))
+    if len(sha) != 64 or any(c not in "0123456789abcdef" for c in sha):
+        raise ErrorFirma(tr("La huella del archivo de la versión no es válida."))
+    if not isinstance(tamano, int) or isinstance(tamano, bool) or not 0 < tamano <= MAX_DESCARGA:
+        raise ErrorFirma(tr("El tamaño del archivo de la versión no es válido."))
+    urls = _urls(m, archivo, url_manifiesto, fuente, ambas)
     if not urls:
         raise ErrorFirma(tr("La versión no indica de dónde descargarla."))
-    return Info(version, archivo, sha, tamano, urls, notas_en_mi_idioma(m), fuente)
+    from . import actualizacion_cambios
+    info = Info(version, archivo, sha, tamano, urls, notas_en_mi_idioma(m), fuente)
+    info.parche = actualizacion_cambios.de_manifiesto(m, version, actual, lambda p, n: _urls(p, n, url_manifiesto, fuente, ambas))
+    return info
 
 
 def notas_en_mi_idioma(m):
@@ -397,7 +408,7 @@ def comprobar(fuente="servidor", url_personalizada="", abrir=None, claves=None, 
         try:
             m = _leer_manifiesto(url, donde, abrir)
             verificar_firma(m, claves)                 # antes de mirar ningún otro campo
-            encontradas.append(_info(m, url, nombre, ambas))
+            encontradas.append(_info(m, url, nombre, ambas, actual))
         except ErrorActualizacion as e:
             errores.append(e)
         except ValueError as e:
@@ -693,10 +704,13 @@ def plan_mods(nueva, programa):
             nuevo[n] = _huella(os.path.join(origen, n))
         except OSError:
             pass
+    for n in antes:                                       # con solo los cambios, un mod tuyo que no viaja conserva lo apuntado
+        if n not in nombres and any(os.path.isfile(os.path.join(mios, n + s)) for s in ("", gestor_mods.DESACTIVADO)):
+            nuevo.setdefault(n, antes[n])
     ruta = os.path.join(os.path.dirname(nueva), REGISTRO_MODS)
     try:
         with open(ruta, "w", encoding="utf-8") as f:
-            json.dump(nuevo, f, ensure_ascii=False, indent=1)
+            json.dump(nuevo, f, ensure_ascii=False, indent=1, sort_keys=True)
     except OSError:
         registro.excepcion("actualizar", "No se pudo escribir el registro de los mods de serie")
     return respetar, ruta
@@ -1169,11 +1183,15 @@ def copias_del_juego(tareas=None):
     return max(1, sum(1 for t in tareas if str(t).lower() == EJECUTABLE.lower()))
 
 
-def problema_para_descargar(info, programa=None, libre=None, escribible=None):
-    """Antes de descargar: si no se va a poder escribir o no va a caber, se dice ya. Cadena vacía si todo está bien."""
+def problema_para_descargar(info, programa=None, libre=None, escribible=None, completa=True):
+    """Antes de descargar: si no se va a poder escribir o no va a caber, se dice ya. Cadena vacía si todo está bien.
+    Con `completa` False, el sitio que se mira es el que pide el paquete con solo lo que cambia."""
     programa = programa or carpeta_programa()
     if not (carpeta_escribible(programa) if escribible is None else escribible):
         return SIN_PERMISO + " " + A_MANO
+    if not completa:
+        from . import actualizacion_cambios
+        return _falta_sitio(actualizacion_cambios.espacio(info, programa), programa, libre)
     return _falta_sitio(espacio_para_descargar(info, programa), programa, libre)
 
 

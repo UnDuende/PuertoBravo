@@ -10,6 +10,8 @@
         lo verifica y copia los dos archivos a la carpeta de destino (la carpeta web de tu servidor).
         Sin destino en la orden, se lee de publicar_destino.txt, en la raíz del proyecto (no va al repositorio).
         Los mismos dos archivos son los que se suben a la release de GitHub, con la etiqueta v<versión>.
+        Además crea, desde cada una de las últimas versiones cuyo ZIP siga en el destino, un paquete con solo lo que
+        cambia (paquete_cambios.py), que también va al servidor y a la release. No borres del servidor los ZIP recientes.
 
     .venv\\Scripts\\python.exe herramientas\\publicar.py verificar ruta\\version.json
 
@@ -177,10 +179,14 @@ def publicar(destino=None, dist=DIST, prueba=False):
     print(f"Comprimiendo {dist} ...")
     comprimir(dist, ruta_zip)
     base_servidor = A.URL_SERVIDOR.rsplit("/", 1)[0] + "/" + (SUB_PRUEBAS + "/" if prueba else "")
+    from herramientas import paquete_cambios              # y, desde cada versión reciente, un paquete con solo lo que cambia (1.8.9)
+    parches = paquete_cambios.crear_todos(ruta_zip, VERSION, [destino, SALIDA], SALIDA, base_servidor,
+                                          "" if prueba else f"https://github.com/{A.REPOSITORIO_GITHUB}/releases/download/v{VERSION}/")
     manifiesto = firmar({
         "version": VERSION, "file": nombre, "sha256": A.sha256_de(ruta_zip), "size": os.path.getsize(ruta_zip),
         "url": base_servidor + nombre,
         "espejos": {} if prueba else {"github": f"https://github.com/{A.REPOSITORIO_GITHUB}/releases/download/v{VERSION}/{nombre}"},
+        "parches": parches,
         "fecha": datetime.date.today().isoformat(), "novedades": novedades(),
         # Desde la 1.7.3 cada juego lee las de su idioma; los anteriores solo conocen "novedades", en español.
         "novedades_por_idioma": {cod: novedades(cod) for cod in idiomas_con_novedades()},
@@ -199,8 +205,13 @@ def publicar(destino=None, dist=DIST, prueba=False):
     if destino:
         if not os.path.isdir(destino):
             raise SystemExit(f"No existe la carpeta de destino: {destino}")
+        for p in parches:
+            shutil.copy2(os.path.join(SALIDA, p["file"]), os.path.join(destino, p["file"]))
         shutil.copy2(ruta_zip, os.path.join(destino, nombre))             # primero el ZIP: version.json nunca apunta a algo que falta
         shutil.copy2(ruta_json, os.path.join(destino, "version.json"))
+        for n in os.listdir(destino):                                     # los paquetes de cambios de la publicación anterior ya no valen
+            if n.startswith(paquete_cambios.PREFIJO) and n not in {p["file"] for p in parches}:
+                os.remove(os.path.join(destino, n))
         print(f"Publicado en {destino}")
     else:
         print("No hay carpeta de destino: copia tú los dos archivos al servidor.")
@@ -212,7 +223,8 @@ def publicar(destino=None, dist=DIST, prueba=False):
             f.write(notas_github())
         print(f"Para GitHub: crea la release v{VERSION} con esos mismos dos archivos y, como notas, notas_github.md, que trae")
         print("lo nuevo en cada idioma:")
-        print(f'  gh release create v{VERSION} "{ruta_zip}" "{ruta_json}" --title "Puerto Bravo {VERSION}" --notes-file "{notas}"')
+        de_cambios = "".join(f' "{os.path.join(SALIDA, p["file"])}"' for p in parches)
+        print(f'  gh release create v{VERSION} "{ruta_zip}" "{ruta_json}"{de_cambios} --title "Puerto Bravo {VERSION}" --notes-file "{notas}"')
     return ruta_zip, ruta_json
 
 
@@ -232,6 +244,10 @@ def verificar(ruta_json):
             problemas.append("El SHA-256 del ZIP no coincide.")
     else:
         problemas.append("No está el ZIP junto a version.json.")
+    for p in m.get("parches") or []:
+        ruta = os.path.join(os.path.dirname(os.path.abspath(ruta_json)), str(p.get("file", "")))
+        if not os.path.isfile(ruta) or os.path.getsize(ruta) != p.get("size") or A.sha256_de(ruta) != p.get("sha256"):
+            problemas.append(f"El paquete de cambios {p.get('file')} falta o no coincide.")
     return problemas
 
 

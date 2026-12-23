@@ -19,6 +19,8 @@ Opciones:
   --url DIRECCION       dirección del version.json. De serie, la de la subcarpeta de pruebas del servidor.
   --codigo ETIQUETA     usa el actualizador de esa etiqueta de git (por ejemplo v1.6.3) en lugar del actual.
   --desde VERSION       la versión que se supone instalada. De serie, la que diga el LEEME del duplicado.
+  --completa            descarga la versión completa aunque haya un paquete con solo lo que cambia desde la instalada.
+  --por-partes          es un fallo si no se ha usado ese paquete (desde la 1.8.9).
   --conservar           no borra el duplicado al terminar, para mirarlo a mano.
 
 Termina con un resumen y con código de salida 0 solo si todo fue bien. Abre el juego unos segundos: se oirá.
@@ -54,19 +56,25 @@ def progreso(hecho, total):
     c = int(10 * hecho / max(1, total))
     if c not in marcas:
         marcas.append(c)
-ruta = A.descargar(info, progreso=progreso)
-t_descarga = time.time() - t0
-nueva = A.extraer(ruta, os.path.join(A.carpeta_trabajo(), "nueva"))
-try:
-    os.remove(ruta)
-except OSError:
-    pass
+parche = getattr(info, "parche", None) if "--completa" not in sys.argv else None      # desde la 1.8.9, solo lo que cambia
+if parche is not None:
+    from juego import actualizacion_cambios
+    nueva = actualizacion_cambios.preparar(info, A.carpeta_trabajo(), programa=copia, progreso=progreso)
+    t_descarga = time.time() - t0
+else:
+    ruta = A.descargar(info, progreso=progreso)
+    t_descarga = time.time() - t0
+    nueva = A.extraer(ruta, os.path.join(A.carpeta_trabajo(), "nueva"))
+    try:
+        os.remove(ruta)
+    except OSError:
+        pass
 # el instalador espera a que se cierre «el juego»: aquí hace ese papel un proceso que dura unos segundos
 falso = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(4)"])
 bat = A.escribir_instalador(nueva, programa=copia, pid=falso.pid, version=info.version)
 texto = open(bat, encoding="utf-8").read()
 A.lanzar_instalador(bat)
-print(json.dumps({"version": info.version, "megas": info.tamano // 2 ** 20, "segundos_descarga": round(t_descarga, 1), "trabajo": A.carpeta_trabajo(),
+print(json.dumps({"version": info.version, "megas": (parche or info).tamano // 2 ** 20, "por_partes": parche is not None, "segundos_descarga": round(t_descarga, 1), "trabajo": A.carpeta_trabajo(),
                   "progreso": len(marcas), "bat_con_timeout": "timeout /t" in texto, "bat_espera_servidor": "PuertoBravoServidor" in texto}))
 '''
 
@@ -168,7 +176,7 @@ def main():
     with open(conductor, "w", encoding="utf-8") as f:
         f.write(CONDUCTOR)
     t0 = time.time()
-    r = subprocess.run([sys.executable, conductor, arbol, copia, opciones["--url"], desde], capture_output=True, text=True, cwd=temporal)
+    r = subprocess.run([sys.executable, conductor, arbol, copia, opciones["--url"], desde] + [a for a in args if a == "--completa"], capture_output=True, text=True, cwd=temporal)
     linea = next((x for x in reversed(r.stdout.splitlines()) if x.startswith("{")), "")
     if r.returncode != 0 or not linea:
         print(r.stdout[-2000:], r.stderr[-3000:])
@@ -178,6 +186,9 @@ def main():
         return 2
     datos = json.loads(linea)
     print("Descargada y comprobada la versión %(version)s: %(megas)s megas en %(segundos_descarga)s segundos. Instalador lanzado." % datos)
+    print("  Se ha descargado", "solo lo que cambia." if datos["por_partes"] else "la versión completa.")
+    if "--por-partes" in args and not datos["por_partes"]:
+        fallos.append("se ha descargado la versión completa, y debía ser solo lo que cambia")
     if datos["progreso"] < 5:
         avisos.append("el progreso de la descarga se avisó pocas veces (%d)" % datos["progreso"])
 

@@ -15,7 +15,7 @@ from .i18n import tr
 # Las opciones de los menús propios que cuelgan de Opciones (contiene): qué hay dentro de cada uno.
 EN_TECLAS_Y_MANDO = ("teclas", "teclas_menus", "mando_vibracion", "vibracion_fuerza", "mando_textos", "mando_nombres")
 EN_IA = ("ia_activa", "ia_acciones", "ia_local_arranque")
-EN_ACTUALIZACIONES = ("act_auto", "act_instalar_solo", "act_al_reabrir", "act_musica_radio", "act_fuente", "comp_auto", "comp_instalar_solo")
+EN_ACTUALIZACIONES = ("act_auto", "act_instalar_solo", "act_al_reabrir", "act_descarga", "act_musica_radio", "act_fuente", "comp_auto", "comp_instalar_solo")
 EN_REGISTRO = ("informe_tras_fallo", "entrada_compatible")
 
 

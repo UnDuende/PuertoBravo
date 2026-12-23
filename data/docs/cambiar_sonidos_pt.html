@@ -38,7 +38,7 @@ li { margin-bottom: .3em; }
 <li>WAV, OGG, FLAC e MP3. Os sons que acompanham o jogo são FLAC. Se houver dois arquivos com o mesmo nome e extensão diferente, será utilizado aquele que não for FLAC, que é o seu. Para voltar ao som do jogo, exclua o seu.</li>
 <li>Por que FLAC: ele comprime sem perdas. A leitura fornece exatamente as mesmas amostras que um WAV, mas ocupa menos da metade do espaço. Até a versão 1.6.1 os sons do jogo eram WAV; ao atualizar, o jogo exclui os arquivos WAV antigos idênticos aos novos e mantém os que você alterou. OGG e MP3 ocupam ainda menos espaço, mas perdem um pouco de qualidade: eles servem para suas gravações se você não se importa, e o jogo só os utiliza onde o original já veio por ali, que é a música, o rádio, as vozes e os ambientes longos do pacote Surround.</li>
 <li>Qualquer taxa de amostragem: o jogo converte para 44.100 hertz.</li>
-<li>Mono ou estéreo. Os ambientes (os que começam com <code>amb_</code>), a chuva, a música e os sons dos menus e dos avisos tocam em estéreo se o seu arquivo for estéreo. Os demais são transformados em mono, pois é o jogo que coloca cada som à sua esquerda, à sua direita, na frente ou atrás.</li>
+<li>Mono ou estéreo. Os ambientes (os que começam com <code>amb_</code>), a chuva, a música e os sons dos menus e dos avisos tocam em estéreo se o seu arquivo for estéreo. Os demais são convertidos para mono, porque é o jogo que coloca cada som à sua esquerda, à sua direita, na frente ou atrás.</li>
 </ul>
 <h3>Recuperando o som original</h3>
 <p>Delete o arquivo. Na próxima vez que for iniciado, o jogo criará o som original novamente. Para recuperá-los todos, exclua toda a pasta <code>data\sonidos\por_defecto</code>.</p>
@@ -448,8 +448,8 @@ li { margin-bottom: .3em; }
 <li><code>espray</code>: Spray de gás de pimenta. Você usa o spray de defesa: o clique do botão e o chiado do gás sob pressão. Dura 0.70 segundos.</li>
 <li><code>disparo_escopeta</code>: Tiro de espingarda. Alguém dispara uma espingarda: um grande estrondo. Dura 0.70 segundos.</li>
 <li><code>disparo_corredera</code>: Tiro de espingarda com ação de bombeamento. Um estrondo profundo e, logo atrás, o deslizamento. Dura 1.10 segundos.</li>
-<li><code>disparo_pistola</code>: Tiro de pistola. Alguém dispara uma pistola. Dura 0.35 segundos.</li>
 <li><code>disparo_rafaga</code>: Tiro de pistola. Um tiro seco, muito curto, com repetição muito rápida. Dura 0.16 segundos.</li>
+<li><code>disparo_pistola</code>: Tiro de pistola. Alguém dispara uma pistola. Dura 0.35 segundos.</li>
 <li><code>disparo_silenciado</code>: Tiro de pistola silenciado. Um tiro abafado: quase ninguém ao redor ouve. Dura 0.12 segundos.</li>
 <li><code>disparo_revolver</code>: Tiro de revólver. Alguém dispara um revólver: mais profundo e mais forte que a pistola. Dura 0.50 segundos.</li>
 <li><code>disparo_rifle</code>: Tiro de rifle. Alguém dispara um rifle de precisão ou uma carabina: seco e com eco. Dura 0.80 segundos.</li>
