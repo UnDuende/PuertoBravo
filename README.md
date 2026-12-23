@@ -63,9 +63,9 @@ Todo lo que ocurre tiene su sonido, colocado a tu alrededor: lo que suena a la d
 
 ### Qué hay en el mundo
 
-- Nueve mapas de serie: las ciudades de Puerto Bravo, San Lucero y Monteferro; los pueblos de Villaseca, Cala Brava y Fuentefría; Isla Tortuga, la Plataforma Neptuno y el Mar de Poniente, navegable. Con los mods que vienen con el juego se suman seis localidades más: las ciudades de Bahía del Ocaso y Rocaviva, los pueblos de Costa Dorada, Valdeolmos y Peñas Altas, y la Isla de los Vientos. Aparte, el pabellón de los combates, la galería del club de tiro y el parque de rampas La Colina son recintos cerrados donde se juega lo suyo.
+- Nueve mapas de serie: las ciudades de Puerto Bravo, San Lucero y Monteferro; los pueblos de Villaseca, Cala Brava y Fuentefría; Isla Tortuga, la Plataforma Neptuno y el Mar de Poniente, navegable. Con los mods que vienen con el juego se suman ocho localidades más: las ciudades de Bahía del Ocaso, Rocaviva y San Damián, la comarca de Tierra Mansa, los pueblos de Costa Dorada, Valdeolmos y Peñas Altas, y la Isla de los Vientos. Aparte, el pabellón de los combates, la galería del club de tiro y el parque de rampas La Colina son recintos cerrados donde se juega lo suyo.
 - 348 lugares de serie, y 697 con los mods incluidos: casas, comercios, bancos, talleres, casinos, gimnasios, cines, hospitales, iglesias, el estadio, la universidad, la biblioteca, museos, el cementerio, la mina, embarcaderos, helipuertos, paradas de tranvía, estaciones de tren, aeropuertos y monumentos, cada uno con su sonido y su descripción. Casi todos los locales y las casas se recorren por dentro, sala por sala.
-- 116 misiones de serie entre la historia principal, las secundarias, la historia del buen camino, La urna, las Historias de la ciudad y cinco tutoriales jugables, y encargos que se repiten sin fin. Los mods incluidos añaden 148 más. Hay misiones que se juegan de oído (seguir a alguien por sus pasos, vigilar, entrar sin hacer ruido, carreras con rivales) y decisiones que cambian lo que viene después: hay ramas que se cruzan entre sí, cada una con su final, la historia del buen camino tiene cuatro, Rocaviva cinco y New Calder seis.
+- 116 misiones de serie entre la historia principal, las secundarias, la historia del buen camino, La urna, las Historias de la ciudad y cinco tutoriales jugables, y encargos que se repiten sin fin. Los mods incluidos añaden 214 más. Hay misiones que se juegan de oído (seguir a alguien por sus pasos, vigilar, entrar sin hacer ruido, carreras con rivales) y decisiones que cambian lo que viene después: hay ramas que se cruzan entre sí, cada una con su final, la historia del buen camino tiene cuatro, Rocaviva cinco y New Calder seis.
 - 49 vehículos de serie (83 con los mods): coches, superdeportivos, motos, bicicleta, camiones, un tráiler con caja, vehículos de emergencias, grúa, barcos, un helicóptero y una avioneta; y el tren y el tranvía, que también se conducen. 30 armas de serie (53 con los mods), de los puños al lanzagranadas, con silenciador, cargador ampliado, un espray de gas pimienta, legal, para defenderte, y una pistola aturdidora opcional.
 - Transporte público: tranvía con paradas en todos los barrios de las ciudades y vías que se cruzan a pie, tren entre localidades, autobús, taxi, aviones de pasajeros y el ferry a Isla Tortuga, todos con trayecto.
 - El mar se navega, y también se nada y se bucea, con pecios en el fondo.
@@ -166,7 +166,7 @@ Para colaborar, lee también `CONTRIBUTING.md` (en portugués, `CONTRIBUTING_pt.
 - `servidor/` y `panel_servidor/`: el servidor en línea y su panel.
 - `herramientas/`: generación de sonidos y guías, protección y comprobación de la compilación, montaje de packs, mods de serie, traducción (`herramientas/i18n`) y publicación.
 - `traduccion/`: el trabajo de traducción de cada idioma (lotes, correcciones y glosarios).
-- `componentes_extra/`: los componentes que no salen de la compilación tal cual: los packs Genny, Modelado físico y Alquimia, y los mods Marisma Negra, El Diablo, Rocaviva y New Calder con sus voces.
+- `componentes_extra/`: los componentes que no salen de la compilación tal cual: los packs Genny, Modelado físico y Alquimia, y los mods Marisma Negra, El Diablo, Rocaviva, New Calder, San Damián y Nadie salió del muelle con sus voces.
 - `pruebas/`: pruebas automáticas con pytest.
 - `data/datos/`: todo el contenido del juego, en JSON (ver el apartado siguiente).
 - `data/idiomas/`: los catálogos de cada idioma (`textos.json` y `palabras.json`).
@@ -553,7 +553,7 @@ Un mod también es un archivo JSON. El formato está explicado, con ejemplos, en
 
 ### Mods de serie
 
-Vienen once, ya activados, que además sirven de modelo. Ocho se generan con `herramientas/crear_mods_ejemplo.py`, donde se puede leer cómo está hecho cada uno; Rocaviva se escribe con `componentes_extra/mod_rocaviva/crear.py`, New Calder con `componentes_extra/mod_new_calder/crear.py`, y El Diablo llegó aportado en GitHub:
+Vienen catorce, ya activados, que además sirven de modelo. Ocho se generan con `herramientas/crear_mods_ejemplo.py`, donde se puede leer cómo está hecho cada uno; Rocaviva se escribe con `componentes_extra/mod_rocaviva/crear.py`, New Calder con `componentes_extra/mod_new_calder/crear.py`, y El Diablo, San Damián y Nadie salió del muelle llegaron aportados en GitHub:
 
 - Bahía del Ocaso: una ciudad grande de costa, con seis barrios, tres bandas y una historia de treinta y cuatro misiones (`herramientas/mod_bahia_ocaso.py`).
 - Costa Dorada: un pueblo pesquero con su historia y un ejemplo de todo lo que admite un mod.
@@ -565,6 +565,9 @@ Vienen once, ya activados, que además sirven de modelo. Ocho se generan con `he
 - Peñas Altas: un pueblo minero de montaña, con una mina que alguien explota de noche.
 - Rocaviva: Deudas de Sangre: la expansión de serie desde la 1.8.1, una ciudad minera de la sierra con ocho barrios, tres bandas, una historia ramificada de treinta y cinco misiones con voces y cinco finales. Solo se juega sin conexión.
 - New Calder, 1929: la expansión de serie desde la 1.8.3. Una herencia lleva a vivir, en el diario de un bisabuelo o una bisabuela, la Ley Seca en una ciudad portuaria de Estados Unidos: ocho barrios, tres familias, coches y armas de época, y una historia de cuarenta misiones con voces y seis finales que cambian la herencia en el presente. Se entra a pie por el baúl de la notaría de Puerto Bravo. Se juega sin conexión y, desde la 1.8.6, también en un servidor que tenga encendidos los viajes a otras épocas, como escena privada.
+- Tierra Mansa: una comarca de campo para vivir sin prisa, sin misiones obligatorias, desde la 1.8.7. Solo se juega sin conexión.
+- San Damián, la ciudad del asfalto: de serie desde la 1.8.9, obra de Josué, con voces de UnDuende. Una ciudad de costa con diez barrios, tres bandas y once misiones. Solo se juega sin conexión.
+- Nadie salió del muelle: de serie desde la 1.8.9, obra de Josué, con voces de UnDuende. Cincuenta y dos misiones enlazadas por todo el mapa. Solo se juega sin conexión.
 - Valdeolmos: un pueblo de viñas, con un fraude de vino y una carrera de tractores.
 
 Además, Marisma Negra, un pueblo de marisma con su propia historia, se descarga como componente (`componentes_extra/mod_marisma_negra`), y los mods de serie se publican también como componentes, con sus voces y sus traducciones, para ponerlos al día sin esperar a una versión.
@@ -643,7 +646,8 @@ Gracias a todas las personas que han ayudado a mejorar Puerto Bravo desde GitHub
 - [amirh123123](https://github.com/amirh123123): la petición de más idiomas, empezando por el inglés.
 - [cmjh](https://github.com/cmjh): un juego que no llegaba a arrancar.
 - [retrochiptuner](https://github.com/retrochiptuner): la misión de la llave del polvorín, que seguía saliendo como disponible; y en la 1.8.4, los componentes que no se instalaban solos, el orden del móvil, el sueño de la pareja narrado desde lejos y la ayuda F1 que repetía de qué opción depende cada una; y en la 1.8.6, el «en blanco» de NVDA en las escenas, el recuerdo del cementerio que no arrancaba solo, la audioguía que se cortaba y los amigos que no podían entrar desde fuera.
-- [UnDuende](https://github.com/UnDuende): el grupo de Telegram de la comunidad en español.
+- [UnDuende](https://github.com/UnDuende): el grupo de Telegram de la comunidad en español; y en la 1.8.9, el aporte de los mods San Damián, la ciudad del asfalto y Nadie salió del muelle, con sus seis traducciones y sus voces en español, inglés y polaco.
+- Josué: los mods San Damián, la ciudad del asfalto y Nadie salió del muelle, de serie desde la 1.8.9.
 - [ebram212131](https://github.com/ebram212131): la petición de que el juego funcione también en Linux y en Mac, y el aviso de que con la 1.8.1 el juego en otros idiomas se oía en español.
 - [matheus-raeski](https://github.com/matheus-raeski): el servidor de jugadores RP Brasil, de rol y en portugués.
 - [SeanTerry01](https://github.com/SeanTerry01): el aviso de que la ficha de Marisma Negra salía en español con el juego en inglés, la propuesta de traducir el nombre del juego y la de saber qué trae cada versión de un componente.
