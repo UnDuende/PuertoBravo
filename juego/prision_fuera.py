@@ -237,8 +237,8 @@ class PrisionFuera(Subsistema):
                 partes.append(tr("De {banda} siguen {n}. Ya no están: {fuera}.").format(banda=nombre, n=siguen, fuera=lista_txt(fuera[:6]))
                               if len(fuera) <= 6 else tr("De {banda} siguen {n} y se han ido {k}.").format(banda=nombre, n=siguen, k=len(fuera)))
         partes += self._resumen_barrios(foto)
-        if len(partes) == 0:
-            partes.append(AJ.frase("frases_todo_igual"))
+        if not partes:                                           # ni pareja, ni banda, ni barrios: una frase, sin escena que parar
+            return [AJ.frase("frases_todo_igual")]
         dias = max(0, p.dia - int(_n(foto.get("dia"), p.dia)))
         return [tr("Has estado dentro {dias}. Esto es lo que ha pasado fuera.").format(dias=dias_txt(dias)) if dias else tr("Has estado dentro menos de un día.")] + partes
 
@@ -262,7 +262,7 @@ class PrisionFuera(Subsistema):
         if not lineas or self.p.app.pila[-1] is not self.p or self.p.jus_preso():
             return
         self.st.resumen = []
-        if self.j.estrellas:                                     # te has fugado y te persiguen: se dice, sin parar el juego
+        if self.j.estrellas or len(lineas) == 1:                 # te has fugado y te persiguen, o no hay nada que contar: se dice, sin parar el juego
             self.p.decir(" ".join(lineas))
         else:
             self.p.app.abrir(Dialogo(self.p.app, [(tr("Lo de fuera"), t) for t in lineas]))
