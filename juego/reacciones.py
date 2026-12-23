@@ -132,7 +132,7 @@ class Reacciones:
             from .charla import ficha
             q.t_comenta = self.t + random.uniform(18, 35)
             self.son("murmullo", xy=(q.x, q.y), vol=0.4)
-            self.decir(AJ.frase("frases_comentario", nombre=ficha(q)["nombre"]))
+            self.decir(AJ.frase("frases_comentario", nombre=ficha(q)["nombre"]), prioridad="secundario")
             self.cambiar_animo(1)
 
     def pegarte(self, q):

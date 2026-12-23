@@ -662,7 +662,7 @@ class VehiculosCalle:
             v.sirena = self.son("sirena_bomberos", bucle=True, xy=(v.x, v.y), ref=12, maxd=260, vol=0.6)
             self.vehiculos.append(v)
             b.update(estado="viene", veh=v, limite=AJ("bomberos_limite"))
-            self.decir(frase("frases_bomberos_vienen"))
+            self.sis.avisos_voz.entorno(frase("frases_bomberos_vienen"), f["x"], f["y"], breve=tr("Vienen los bomberos."))
         elif b["estado"] == "apaga":
             b["t"] -= dt
             if b["t"] <= 0 or f not in self.vc_fuegos:
@@ -675,7 +675,7 @@ class VehiculosCalle:
                 v.lat_obj = 0.0
                 b.update(estado="se_va", limite=45.0)
                 if v.dist(*self.pos()) < 90:
-                    self.decir(frase("frases_bomberos_se_van"))
+                    self.sis.avisos_voz.entorno(frase("frases_bomberos_se_van"), v.x, v.y, breve=tr("Los bomberos se van."))
         elif b["estado"] == "se_va":
             b["limite"] -= dt
             if b["limite"] <= 0 or v.dist(*self.pos()) > 220:
@@ -710,7 +710,7 @@ class VehiculosCalle:
                     b["canal"] = self.son("manguera", bucle=True, xy=(f["x"], f["y"]), ref=8, maxd=120, vol=0.8)
                     self.son("puerta_coche", xy=(v.x, v.y), tono=0.75)
                     if d < 140:
-                        self.decir(frase("frases_bomberos_apagan", situar=self.situar(v.x, v.y, tr("Está"))))
+                        self.sis.avisos_voz.entorno(frase("frases_bomberos_apagan", situar=self.situar(v.x, v.y, tr("Está"))), v.x, v.y, breve=tr("Llegan los bomberos."))
                 return 0.0, self._decidir_destino
             if self._obstaculo(v, 11):
                 return 0.0, self._decidir_destino

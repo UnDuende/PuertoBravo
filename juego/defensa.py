@@ -501,7 +501,7 @@ class Defensa:
             if ev["t_fase"] <= 0:
                 ev["fase"] = "acerca"
                 self.son("acecho", xy=(q.x, q.y), ref=5, maxd=60, vol=0.6)
-                self.decir(AJ.frase("frases_acerca", situar=self.situar(q.x, q.y, tr("Está"))))
+                self.decir(AJ.frase("frases_acerca", situar=self.situar(q.x, q.y, tr("Está"))), prioridad="urgente")
             return
         if fase == "acerca":
             self._andar_hacia(q, x, y, AJ("vel_acerca"), dt)

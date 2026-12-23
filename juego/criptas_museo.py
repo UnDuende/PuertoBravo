@@ -121,7 +121,7 @@ def al_dia(c, dia):
     if int(st.permiso_hasta) >= 0 and int(dia) > int(st.permiso_hasta):
         st.permiso_hasta = -1
         if c.si() and c.p.cfg["criptas_permiso"]:
-            c.p.sis.movil.notificar(AJ.frase("frases_permiso_fin"))
+            c.p.sis.avisador.avisar(AJ.frase("frases_permiso_fin"))
 
 
 # ====================================================================== restaurar

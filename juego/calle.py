@@ -269,7 +269,7 @@ class Calle:
         e.muerto = True
         e.t_estado = self.t
         self.son("muerte_npc", xy=(e.x, e.y), ref=6, tono=e.tono)
-        self.decir(tr('{nombre} abate a {nombre2}.').format(nombre=(autor.nombre), nombre2=(e.nombre)))
+        self.decir(tr('{nombre} abate a {nombre2}.').format(nombre=(autor.nombre), nombre2=(e.nombre)), canal="combate", prioridad="secundario")
         if self.objetivo is e:
             self.objetivo = None
             if self.cfg["punteria"] == "completa":
@@ -366,7 +366,7 @@ class Calle:
             v.sirena = None
         self.son("puerta_coche", xy=(v.x, v.y))
         if v.dist(*self.pos()) < 60:
-            self.decir(tr("Los agentes vuelven al coche patrulla y siguen su ronda."))
+            self.decir(tr("Los agentes vuelven al coche patrulla y siguen su ronda."), prioridad="secundario")
 
     # ------------------------------------------------------------------ 2. la gente reacciona
     def voz_persona(self, p, cual, vol=0.6):
@@ -423,7 +423,7 @@ class Calle:
             frase = random.choice(LISTAS["frases_aparta" if que == "aparta" else "frases_huye"]).format(quien=quien(p))
         else:
             frase = random.choice(LISTAS["frases_huyen"]).format(n=len(cerca))
-        self.decir(f"{frase.rstrip('.')}, {self.direccion_txt(p.x, p.y)}.")
+        self.decir(f"{frase.rstrip('.')}, {self.direccion_txt(p.x, p.y)}.", prioridad="secundario")
 
     # ------------------------------------------------------------------ 3. peatones que hablan entre ellos
     def pareja_de_paseo(self, p):
@@ -460,7 +460,7 @@ class Calle:
             a, b = b, a
         a.t_charla = b.t_charla = self.t
         self.t_charla = aj(cada) * random.uniform(0.7, 1.4)
-        self.decir(self.frase_de_paso(a, b))
+        self.decir(self.frase_de_paso(a, b), prioridad="secundario")
 
     def frase_de_paso(self, a, b):
         """Lo que se oye al pasar junto a dos personas que hablan: una frase de la base de conversación, y a veces la respuesta."""
@@ -586,7 +586,7 @@ class Calle:
             v.sirena = self.son("sirena_ambulancia", bucle=True, xy=(v.x, v.y), ref=12, maxd=240, vol=0.6)
             self.vehiculos.append(v)
             a.update(estado="viene", veh=v, limite=55.0)
-            self.decir(tr("Se oye una ambulancia: viene a atender a los heridos."))
+            self.sis.avisos_voz.entorno(tr("Se oye una ambulancia: viene a atender a los heridos."), a["x"], a["y"], breve=tr("Viene una ambulancia."))
         elif a["estado"] == "atiende":
             a["t"] -= dt
             if a["t"] <= 0:
@@ -597,7 +597,7 @@ class Calle:
                 v.lat_obj = 0.0
                 a.update(estado="se_va", limite=45.0)
                 if v.dist(*self.pos()) < 70:
-                    self.decir(tr("Los sanitarios terminan y la ambulancia se va."))
+                    self.sis.avisos_voz.entorno(tr("Los sanitarios terminan y la ambulancia se va."), v.x, v.y, breve=tr("La ambulancia se va."))
         elif a["estado"] == "se_va":
             a["limite"] -= dt
             if a["limite"] <= 0 or v.dist(*self.pos()) > 220:
@@ -630,8 +630,9 @@ class Calle:
                     a.update(estado="atiende", t=aj("ambulancia_atiende") + (8.0 if dd >= 20 else 0.0))      # los heridos siguen donde cayeron
                     self.son("puerta_coche", xy=(v.x, v.y), tono=0.82)
                     if d < 120:
-                        self.decir((tr('Llega la ambulancia y los sanitarios atienden a los heridos. {situar}.') if dd < 20 else
-                                    tr('La ambulancia no puede acercarse más: los sanitarios bajan y van a pie hasta los heridos. {situar}.')).format(situar=(self.situar(v.x, v.y, tr('Está')))))
+                        self.sis.avisos_voz.entorno((tr('Llega la ambulancia y los sanitarios atienden a los heridos. {situar}.') if dd < 20 else
+                                    tr('La ambulancia no puede acercarse más: los sanitarios bajan y van a pie hasta los heridos. {situar}.')).format(situar=(self.situar(v.x, v.y, tr('Está')))),
+                                                    v.x, v.y, breve=tr("Llega la ambulancia."))
                 return 0.0, self._decidir_destino
             if self._obstaculo(v, 11):
                 return 0.0, self._decidir_destino
@@ -795,7 +796,7 @@ class Calle:
                      "t_megafono": 0.0, "centro": (x, y), "vistos": set(), "pista": False}
         self.son("notificacion", cat="interfaz")
         self.pol_radio("radio_helicoptero", prioridad=True, calle=self._pol_calle_de(x, y))
-        self.decir(tr('Se oye un helicóptero: la policía te busca también desde el aire. {situar}. Mientras te tenga localizado no podrás despistar a nadie: pégate a una fachada, entra en un edificio o cambia de vehículo sin que te vea.').format(situar=(self.situar(v.x, v.y, tr('Viene')))))
+        self.sis.avisos_voz.corto(tr('Se oye un helicóptero: la policía te busca también desde el aire. {situar}. Mientras te tenga localizado no podrás despistar a nadie: pégate a una fachada, entra en un edificio o cambia de vehículo sin que te vea.').format(situar=(self.situar(v.x, v.y, tr('Viene')))))
 
     def _heli_fuera(self, texto=None, volver=None):
         h = self.heli
@@ -811,7 +812,7 @@ class Calle:
         x, y = self.pos()
         h.update(estado="busca", centro=(x, y), t_busca=float(aj("helicoptero_busca")), t_visto=0.0, t_oculto=0.0)
         self.son("policia_perdida", cat="interfaz", vol=0.5)
-        self.decir(texto + tr(" Da vueltas buscándote: ya puedes despistar a la policía. Si sales al descubierto tal como te vio, te encuentra; con otro vehículo no te reconoce."))
+        self.sis.avisos_voz.corto(texto + tr(" Da vueltas buscándote: ya puedes despistar a la policía. Si sales al descubierto tal como te vio, te encuentra; con otro vehículo no te reconoce."), texto)
 
     def _helicoptero(self, dt):
         j = self.j
@@ -915,7 +916,7 @@ class Calle:
         v.salud -= dano
         self.son("bala_impacto", xy=(v.x, v.y), ref=30, maxd=300)
         if antes > 0.5 >= v.salud / v.salud_max > 0:
-            self.decir(tr("El helicóptero echa humo."))
+            self.decir(tr("El helicóptero echa humo."), prioridad="secundario")
         if v.salud > 0:
             return
         j = self.j

@@ -32,6 +32,7 @@ import random
 from . import gente as G
 from . import mundo as M
 from . import policia_mapa as PM
+from . import vestuario
 from .ajustes import Ajustes
 from .entidades import Persona, Vehiculo
 
@@ -236,7 +237,7 @@ class Persecucion:
         if self.sv_policia_comun():                              # en un servidor con policía común: solo la radio
             if not self.pol_aviso_sv and any(self.cfg[k] for k in ("controles_pinchos", "perros_policia", "unidades_especiales")):
                 self.pol_aviso_sv = True
-                self.decir(AJ.frase("frases_servidor"))
+                self.decir(AJ.frase("frases_servidor"), prioridad="secundario")
             self._pol_radio(dt)
             return
         if not self.pol_local():
@@ -432,7 +433,7 @@ class Persecucion:
             self.pol_control = c
             self.j.stats["controles"] = self.j.stats.get("controles", 0) + 1
             self.app.vibrar(0.4, 0.4, 200)
-            self.decir(AJ.frase("frases_control", metros=M.metros(dist), calle=r["calle"], tramo=tramo))
+            self.decir(AJ.frase("frases_control", metros=M.metros(dist), calle=r["calle"], tramo=tramo), prioridad="urgente")
             self.pol_radio("radio_control", prioridad=True, calle=r["calle"], tramo=tramo)
             return c
         return None
@@ -460,7 +461,7 @@ class Persecucion:
         if c["salida"] is not None:
             if not c.get("avisado") and d < 150:
                 c["avisado"] = True
-                self.decir(AJ.frase("frases_salida_cerca", destino=c["destino"], metros=M.metros(d)))
+                self.decir(AJ.frase("frases_salida_cerca", destino=c["destino"], metros=M.metros(d)), prioridad="urgente")
             return
         r = self._pol_ruta(v)
         if r is None or r["tipo"] != c["tipo"] or r["idx"] != c["idx"]:
@@ -470,7 +471,7 @@ class Persecucion:
             return
         while c["avisos"] and falta <= c["avisos"][0]:
             c["avisos"].pop(0)
-            self.decir(AJ.frase("frases_control_cerca", metros=M.metros(falta), calle=c["calle"]))
+            self.decir(AJ.frase("frases_control_cerca", metros=M.metros(falta), calle=c["calle"]), prioridad="urgente")
 
     def _pol_romper(self, c, v):
         from . import sistemas
@@ -610,7 +611,7 @@ class Persecucion:
              "t_fin": self.t + AJ("pinchos_vida"), "antes": r["along"], "t_son": self.t + 2.0}
         self.pol_pinchos = b
         self.son("pinchos", xy=(x, y), ref=8, maxd=220)
-        self.decir(AJ.frase("frases_pinchos", metros=M.metros(dist), calle=r["calle"]))
+        self.decir(AJ.frase("frases_pinchos", metros=M.metros(dist), calle=r["calle"]), prioridad="urgente")
         self.pol_radio("radio_pinchos", calle=r["calle"])
         return b
 
@@ -642,7 +643,7 @@ class Persecucion:
             self.son("pinchazo", xy=(v.x, v.y))
             self.app.vibrar(1.0, 0.6, 400)
             self.j.stats["pinchazos_policia"] = self.j.stats.get("pinchazos_policia", 0) + 1
-            self.decir(AJ.frase("frases_pinchos_revienta"))
+            self.decir(AJ.frase("frases_pinchos_revienta"), prioridad="urgente")
             self.pol_radio("radio_pinchos_ok", prioridad=True, calle=b["calle"])
         else:
             self.son("pinchos", xy=(v.x, v.y), vol=0.6)
@@ -704,7 +705,7 @@ class Persecucion:
         self.pol_perro = d
         self.son("ladrido", xy=(ox, oy), ref=6, maxd=160, tono=0.72)
         self.app.vibrar(0.4, 0.4, 200)
-        self.decir(AJ.frase("frases_perro", perro=nombre, situar=self.situar(ox, oy, tr("Viene"))))
+        self.decir(AJ.frase("frases_perro", perro=nombre, situar=self.situar(ox, oy, tr("Viene"))), prioridad="urgente")
         self.pol_radio("radio_perro", prioridad=True, perro=nombre, calle=self._pol_calle_de(x, y))
         return d
 
@@ -741,7 +742,7 @@ class Persecucion:
         d.t_caza += dt
         if not d.cansado and d.t_caza >= AJ("perro_aguante"):
             d.cansado = True
-            self.decir(AJ.frase("frases_perro_cansado", perro=nombre))
+            self.decir(AJ.frase("frases_perro_cansado", perro=nombre), prioridad="secundario")
         vel = AJ("perro_vel_cansado") if d.cansado else AJ("perro_vel")
         if self.rendido:                                         # con las manos arriba, se sienta y espera a los agentes
             vel = 0.0
@@ -771,7 +772,7 @@ class Persecucion:
         self.pol_t_frenado = self.t + AJ("perro_frena_seg")
         if random.random() * 100 < AJ("perro_derriba"):
             self.pol_t_derribado = self.t + AJ("perro_derribo_seg")
-            self.decir(AJ.frase("frases_perro_derriba", perro=nombre))
+            self.decir(AJ.frase("frases_perro_derriba", perro=nombre), prioridad="urgente")
         else:
             self.decir(AJ.frase("frases_perro_muerde", perro=nombre))
         if AJ("perro_dano") > 0:
@@ -877,7 +878,7 @@ class Persecucion:
         self.vehiculos.append(v)
         self.pol_lanchas.append(v)
         self.son("notificacion", cat="interfaz")
-        self.decir(AJ.frase("frases_lancha", nombre=v.nombre, situar=self.situar(lx, ly, tr("Viene"))))
+        self.decir(AJ.frase("frases_lancha", nombre=v.nombre, situar=self.situar(lx, ly, tr("Viene"))), prioridad="urgente")
         self.pol_radio("radio_lancha", prioridad=True, donde=self.mundo.describir(x, y))
         return v
 
@@ -996,7 +997,7 @@ class Persecucion:
             rumbo = M.NOMBRE_DIR[v.dir] if self.modo_asistido() else M.cardinal(v.rumbo)
             return self.pol_radio("radio_vehiculo", prioridad, vehiculo=v.modelo["nombre"], color=self.color_vehiculo(v), dir=rumbo, calle=calle)
         if v is None and antes is not None and math.hypot(x - antes[0], y - antes[1]) > 4:
-            return self.pol_radio("radio_pie", prioridad, ropa=j.ropa, dir=M.cardinal(M.rumbo_a(x - antes[0], y - antes[1])), calle=calle)
+            return self.pol_radio("radio_pie", prioridad, ropa=vestuario.ropa_txt(self), dir=M.cardinal(M.rumbo_a(x - antes[0], y - antes[1])), calle=calle)
         return self.pol_radio("radio_quieto", prioridad, calle=calle)
 
     def pol_nivel_sube(self, n):

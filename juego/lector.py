@@ -17,6 +17,8 @@ import shutil
 import sys
 import tempfile
 
+from . import sapi
+
 _ruta = None
 
 
@@ -108,7 +110,9 @@ def com_seguro(nombre):
 
 def _clases():
     import accessible_output2
-    return accessible_output2.get_output_classes()
+    from accessible_output2.outputs.sapi5 import SAPI5
+    # la voz de Windows, la del juego: con la de la biblioteca, algunas voces leen en alto la marca del tono (sapi.py)
+    return [sapi.clase() if c is SAPI5 else c for c in accessible_output2.get_output_classes()]
 
 
 def crear_salida(avisar=None, clases=None):

@@ -92,12 +92,12 @@ class Heridos(Subsistema):
             a.t_disparo = max(float(getattr(a, "t_disparo", 0.0)), 1.0)
             p.son("dolor_npc", xy=(a.x, a.y), ref=6, tono=getattr(a, "tono", 1.0))
             p.app.vibrar(0.4, 0.4, 200)
-            p.decir(AJ.frase("frases_noqueado", n=a.nombre), True)
+            p.sis.avisos_voz.corto(AJ.frase("frases_noqueado", n=a.nombre), interrumpir=True, prioridad="secundario")
             return
         p.son("dolor_npc", xy=(a.x, a.y), ref=6, tono=getattr(a, "tono", 1.0))
         umbral = a.salud_max * AJ("herido_pct") / 100.0
         if antes > umbral >= a.salud:
-            p.decir(AJ.frase("frases_herido", n=a.nombre))
+            p.sis.avisos_voz.entorno(AJ.frase("frases_herido", n=a.nombre), a.x, a.y)
 
     def _muere(self, a):
         p, j = self.p, self.j
@@ -109,7 +109,7 @@ class Heridos(Subsistema):
             j.banda = max(0, j.banda - 1)
             p.fun_caido(p.banda_ficha(getattr(a, "bid", None)), avisar=False)      # para despedirle en el cementerio (funeraria.py)
             p.banda_quitar_ficha(getattr(a, "bid", None))
-        p.decir(AJ.frase("frases_muere", n=a.nombre), True)
+        p.sis.avisos_voz.corto(AJ.frase("frases_muere", n=a.nombre), interrumpir=True, prioridad="secundario")
 
     # ------------------------------------------------------------------ en el suelo
     def paso(self, a, dt):
@@ -121,7 +121,7 @@ class Heridos(Subsistema):
         if a.salud >= levanta:                                   # le han curado con un botiquín
             a.noqueado = 0.0
             p.son("levantarse", xy=(a.x, a.y), ref=5, vol=0.7)
-            p.decir(AJ.frase("frases_levanta_botiquin", n=a.nombre))
+            p.sis.avisos_voz.entorno(AJ.frase("frases_levanta_botiquin", n=a.nombre), a.x, a.y)
             return False
         a.noqueado = float(a.noqueado) - dt
         if a.noqueado > 0:
@@ -129,7 +129,7 @@ class Heridos(Subsistema):
         a.noqueado = 0.0
         a.salud = max(float(a.salud), levanta)
         p.son("levantarse", xy=(a.x, a.y), ref=5, vol=0.7)
-        p.decir(AJ.frase("frases_levanta", n=a.nombre))
+        p.sis.avisos_voz.entorno(AJ.frase("frases_levanta", n=a.nombre), a.x, a.y)
         return False
 
 

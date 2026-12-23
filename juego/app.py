@@ -215,8 +215,9 @@ class App:
         kw.setdefault("cat", "interfaz")
         return self.mez.sonar(nombre, **kw)
 
-    def decir(self, texto, interrumpir=False, guardar=True, entero=None):
-        """Con `entero`, lo que se dice siempre entero aunque la voz vaya con poco detalle (voz.resumir)."""
+    def decir(self, texto, interrumpir=False, guardar=True, entero=None, prioridad="normal"):
+        """Con `entero`, lo que se dice siempre entero aunque la voz vaya con poco detalle (voz.resumir). `prioridad` («urgente»,
+        «normal» o «secundario») dice qué va antes cuando hay prisa, si se ha elegido (voz_turnos.py)."""
         self.voz.detalle = self.cfg["detalle_voz"]
         # En segundo plano, con la opción de serie, no habla: no interrumpe a tu lector en otra ventana. Lo dicho va igual
         # al historial, así que al volver lo repasas con Re Pág.
@@ -226,7 +227,7 @@ class App:
             texto = md.textos_fuera(texto)                       # en una pantalla aparte, con mando: sus botones en vez de las teclas (1.8.4)
             if isinstance(entero, str):
                 entero = md.textos_fuera(entero)
-        self.voz.decir(texto, interrumpir, guardar, hablar=hablar, entero=entero)
+        self.voz.decir(texto, interrumpir, guardar, hablar=hablar, entero=entero, prioridad=prioridad)
 
     def decir_menu(self, texto, entero=None):
         """Lo que se lee al abrir un menú o al moverse por él: se vuelve a oír volviendo, así que no llena el historial.

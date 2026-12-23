@@ -101,6 +101,17 @@ POR_DEFECTO = {
     "voz_canal_gps": "lector",     # el GPS (indicaciones, cruces, llegada y piloto): lector o windows, como la radio
     "voz_canal_gps_velocidad": 0,
     "voz_canal_gps_volumen": 100,
+    "voz_canal_policia_voz": "",   # qué voz de Windows habla en cada canal, por su nombre; vacío, la que tenga puesta Windows
+    "voz_canal_gps_voz": "",
+    "voz_canal_cruces": "lector",  # los cruces y las calles, los avisos de lo que pasa y el combate: lector o windows. Los tres comparten
+    "voz_canal_avisos": "lector",  # una sola voz de Windows, la de los avisos, con su cola (voz.py)
+    "voz_canal_combate": "lector",
+    "voz_canal_avisos_voz": "",
+    "voz_canal_avisos_velocidad": 0,
+    "voz_canal_avisos_volumen": 100,
+    "avisos_detalle": "completos", # los avisos de lo que pasa: completos | cortos (solo lo que ha pasado; el resto, al historial), avisos_voz.py
+    "voz_prioridad": "no",         # con prisa, lo urgente primero: no | persecuciones (y peleas) | conducir (también siempre al volante), voz_turnos.py
+    "distancias": "metros",        # cómo se dicen las distancias: metros | pies (y millas), distancias.py
     "detalle_voz": "normal",       # cuánto explica el juego al hablar: mucho, normal o poco
     "opciones_todas": False,       # en Opciones, ver también las opciones que ahora no tienen efecto (1.8.3, opciones_dep.py)
     "opciones_partida": "avisar",  # al cargar una partida, sus opciones de juego: avisar | recuperar (ponerlas) | no (1.8.3, opciones_dep.py)
@@ -822,6 +833,12 @@ OPCIONES = {
     "sanidad_cultivos": ["no", "suave", "normal", "exigente"],
     "voz_canal_policia": ["lector", "windows"],
     "voz_canal_gps": ["lector", "windows"],
+    "voz_canal_cruces": ["lector", "windows"],
+    "voz_canal_avisos": ["lector", "windows"],
+    "voz_canal_combate": ["lector", "windows"],
+    "avisos_detalle": ["completos", "cortos"],
+    "voz_prioridad": ["no", "persecuciones", "conducir"],
+    "distancias": ["metros", "pies"],
     "movimiento": ["brujula", "giro"],
     "conduccion": ["asistida", "libre"],
     "piloto_estilo": ["normal", "prisa", "mucha_prisa", "temerario"],

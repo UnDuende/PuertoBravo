@@ -53,6 +53,7 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "encargos_red",      # los encargos con depósito entre jugadores de un servidor
            "cesta_ropa", "casa_limpia", "puerta_sucio", "ventanilla_comida",      # la cesta de la ropa, limpiar la casa, ir con mala pinta y la comida desde el coche
            "fin_cita", "vida_en_casa", "prision_fuera",      # cómo acaba una cita, la vida en casa con los hijos y lo tuyo mientras estás en la cárcel
+           "avisos_voz",      # hablar menos y decir antes lo que importa
            )
 
 _CLASES = []

@@ -277,11 +277,11 @@ class Conduccion:
                 self.son("frenazo", vol=0.6)
                 if abs(v.vel) > 30:
                     self.danar_vehiculo(v, 4)
-                    self.decir(tr("¡Derrapas!"))
+                    self.decir(tr("¡Derrapas!"), prioridad="urgente")
                 v.vel *= 0.6
             via = m.avenidas[i] if cand in (0, 2) else m.calles[j]
             if forzado or not self.piloto_calla("cruces"):           # con el piloto, la calle a la que gira, según Opciones
-                self.decir((tr("Fin de la vía. ") if forzado else "") + tr('{via}, hacia el {v}.').format(via=(via), v=(M.NOMBRE_DIR[cand])), canal="gps")
+                self.decir((tr("Fin de la vía. ") if forzado else "") + tr('{via}, hacia el {v}.').format(via=(via), v=(M.NOMBRE_DIR[cand])), canal="cruces_gps")
         return cand
 
     def _parar_intermitente(self):
@@ -1207,7 +1207,7 @@ class Conduccion:
                 elif not m.dir_valida(i, jj, v.dir):
                     txt += tr(", fin de la vía")
                 self.son("cruce", cat="interfaz", vol=0.5)
-                self.decir(txt + ".", canal="gps")
+                self.decir(txt + ".", canal="cruces_gps")
 
     def _conducir_libre(self, v, dt, t):
         giro = (1 if pygame.K_RIGHT in t else 0) - (1 if pygame.K_LEFT in t else 0)
@@ -1255,7 +1255,7 @@ class Conduccion:
                 if imp > 12:
                     self.danar_jugador(imp * 0.6 * fg, None)
                 self.app.vibrar(min(1.0, imp / 12.0), 0.6, 350)
-                self.decir(tr("¡Te estrellas contra una pared!") if s == "pared" else tr("Fin de la ciudad."))
+                self.decir(tr("¡Te estrellas contra una pared!") if s == "pared" else tr("Fin de la ciudad."), prioridad="urgente")
             v.vel = -v.vel * 0.25
             return
         v.x, v.y = nx, ny
@@ -1439,11 +1439,11 @@ class Conduccion:
                 return
             v.aviso_semaforo = (clave, verde)
             self.son("semaforo_verde" if verde else "semaforo_rojo", cat="interfaz", vol=0.6)
-            self.decir(tr("Semáforo en verde.") if verde else tr("Semáforo en rojo."))
+            self.decir(tr("Semáforo en verde.") if verde else tr("Semáforo en rojo."), prioridad="urgente")
         elif previo[1] != verde:                                 # ha cambiado mientras te acercabas o esperabas
             v.aviso_semaforo = (clave, verde)
             self.son("semaforo_verde" if verde else "semaforo_rojo", cat="interfaz", vol=0.6)
-            self.decir(tr("Se pone en verde.") if verde else tr("Se pone en rojo."))
+            self.decir(tr("Se pone en verde.") if verde else tr("Se pone en rojo."), prioridad="urgente")
 
     def _piloto_semaforo(self, v, freno):
         """El piloto ante el próximo cruce: los metros hasta la línea de parada si tiene que parar, o None si puede pasar.

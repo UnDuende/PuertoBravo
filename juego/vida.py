@@ -8,7 +8,7 @@ import math
 import random
 import re
 
-from . import genero, prestigio_vivo, registro, reparto
+from . import genero, prestigio_vivo, registro, reparto, vestuario
 
 PROPIO = "propio"            # el id del personaje que se hace el jugador
 MAX_NOMBRE = 20
@@ -233,7 +233,7 @@ class Vida:
     def aspecto_txt(self):
         """Lo que llevas puesto: la ropa y los complementos."""
         j = self.j
-        t = tr('Llevas puesto: {ropa}').format(ropa=(j.ropa))
+        t = tr('Llevas puesto: {ropa}').format(ropa=(vestuario.ropa_txt(self)))
         if getattr(j, "calzado", "") and j.calzado != "zapatillas de calle":      # las de serie no se dicen
             t += f", {j.calzado}"
         if j.accesorios:

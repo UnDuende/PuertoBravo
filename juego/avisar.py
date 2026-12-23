@@ -65,7 +65,7 @@ class Avisador(Subsistema):
             self.p.son(sonido, cat="interfaz", vol=vol)
         finally:
             self._nivel = None
-        self.p.decir(texto, interrumpir)
+        self.p.decir(texto, interrumpir, prioridad="urgente" if nivel == "urgente" else "normal")      # con prisa, lo urgente antes (voz_turnos.py)
 
     def nivel_de(self, nombre):
         """El nivel de un sonido que se va a oír: el que se pide, el del propio sonido o el de quien avisa."""

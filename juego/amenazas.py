@@ -64,7 +64,7 @@ class Amenazas:
         self.son("tono_te_apuntan", xy=(p.x, p.y), ref=8, maxd=120, vol=AJ("apuntan_vol"), cat="interfaz")
         if grado == "todo_voz" and self.t - getattr(self, "_amen_voz_t", -99.0) >= AJ("voz_cada"):
             self._amen_voz_t = self.t
-            self.decir(AJ.frase("frases_apuntan", direccion=self.direccion_txt(p.x, p.y)))
+            self.decir(AJ.frase("frases_apuntan", direccion=self.direccion_txt(p.x, p.y)), canal="combate", prioridad="urgente")
 
     def amen_agacharse(self):
         """Te agachas (la X): si un golpe viene, cuenta como esquivarlo."""
@@ -81,7 +81,7 @@ class Amenazas:
         self._amen_esquiva_t = -99.0
         self.son("esquiva", vol=0.8)
         self.j.stats["esquivados"] = self.j.stats.get("esquivados", 0) + 1
-        self.decir(AJ.frase("frases_esquiva"))
+        self.decir(AJ.frase("frases_esquiva"), canal="combate")
         return True
 
     # ------------------------------------------------------------------ apuntar a mano

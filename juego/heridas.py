@@ -110,13 +110,13 @@ class Heridas(Subsistema):
                 extra = dano * (AJ("cabeza_dano") - 1)
             if zona in ("brazo", "pierna"):
                 st.zonas[zona] = self._ahora()
-            p.decir(AJ.frase("frases_zona", rng=azar, zona=ZONAS[zona]))
+            p.decir(AJ.frase("frases_zona", rng=azar, zona=ZONAS[zona]), canal="combate", prioridad="urgente")
         modo = _cfg(p, "hemorragia", "normal")
         if modo != "no" and contenido.permite(p, "heridas") and st.sangra <= 0:
             pct = AJ("sangra_suave_pct") if modo == "suave" else AJ("sangra_pct")
             if (azar.random() * 100 if tirada is None else tirada) < pct:
                 st.sangra = AJ("sangra_segundos")
-                p.decir(AJ.frase("frases_sangra", rng=azar))
+                p.decir(AJ.frase("frases_sangra", rng=azar), canal="combate", prioridad="urgente")
         return extra
 
     def dada(self, m):
@@ -247,7 +247,7 @@ class Heridas(Subsistema):
         if self.si("rebotes") and azar.random() * 100 < AJ("rebote_pct"):
             cerca = [e for e in p.personas if e is not o and not e.muerto and e.tipo not in ("aliado", "perro", "jugador") and e.dist(o.x, o.y) < 4]
             if cerca:
-                p.decir(AJ.frase("frases_rebote", rng=azar))
+                p.decir(AJ.frase("frases_rebote", rng=azar), canal="combate")
                 p.danar_persona(azar.choice(cerca), AJ("rebote_dano"))
 
     def supresion(self, e):

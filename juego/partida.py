@@ -6,7 +6,7 @@ import time
 
 import pygame
 
-from . import genero, gente, inicio_personaje, registro
+from . import genero, gente, inicio_personaje, registro, teclado
 from . import mundo as M
 from .combate import Combate
 from .conduccion import Conduccion
@@ -451,10 +451,9 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         return sum(len(m.casetes) for m in self.mapas.values())
 
     # ----------------------------------------------------------------- básicos
-    def decir(self, texto, interrumpir=False, canal=None):
-        self.voz.detalle = self.cfg["detalle_voz"]                # canal: «policia» o «gps», que pueden ir con su propia voz (voz.py)
-        from . import teclado
-        self.voz.decir(teclado.textos(self.cfg, self.app.mando.textos(texto)), interrumpir, canal=canal)      # con tus botones y tus teclas
+    def decir(self, texto, interrumpir=False, canal=None, prioridad="normal", completo=None):
+        self.voz.detalle = self.cfg["detalle_voz"]      # canal: el que puede ir con su propia voz (voz.py); prioridad: «urgente», «normal» o «secundario» (voz_turnos.py)
+        self.voz.decir(teclado.textos(self.cfg, self.app.mando.textos(texto)), interrumpir, canal=canal or (None if interrumpir else "avisos"), prioridad=prioridad, completo=completo)      # con tus botones y tus teclas
 
     def son(self, nombre, xy=None, **kw):
         nombre = self.mv_al_sonar(nombre, xy, kw) or nombre      # estresa o calma, mancha la ropa, habla una voz o es tu móvil (mente.py)
@@ -2024,7 +2023,8 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
             self.paseo_auto = True
             self.t_paseo_atasco = 0.0
             self.app.son("menu_ok")
-            self.decir(tr('Caminas solo hacia {nombre}. Mantén Mayúsculas para correr. Cualquier flecha te detiene.').format(nombre=(self.gps['nombre'])), True)
+            self.decir((tr('Caminas solo hacia {nombre}. Pulsa Mayúsculas para correr. Cualquier flecha te detiene.') if self.cfg["correr_alternar"] else
+                        tr('Caminas solo hacia {nombre}. Mantén Mayúsculas para correr. Cualquier flecha te detiene.')).format(nombre=(self.gps['nombre'])), True)
 
     def parar_paseo(self, mensaje=None):
         if getattr(self, "paseo_auto", False):
@@ -2591,19 +2591,19 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
             if self.lluvia and r < 0.4:
                 self.lluvia = False
                 self.son("pajaro", cat="ambiente")
-                self.decir(tr("Deja de llover."))
+                self.decir(tr("Deja de llover."), prioridad="secundario")
             elif not self.lluvia and r < 0.08 and not self.sis.fases.seco():
                 self.lluvia = True
                 self.son("trueno", cat="ambiente")
-                self.decir(tr("Empieza a llover. El asfalto mojado alarga las frenadas."))
+                self.sis.avisos_voz.corto(tr("Empieza a llover. El asfalto mojado alarga las frenadas."), prioridad="secundario")
             # las horas del día también se oyen
             h = hora % 24
             if h == 7:
                 self.son("gallo" if self.mundo.tipo != "mar" else "gaviota", cat="ambiente", vol=0.6)
-                self.decir(tr("Amanece."))
+                self.decir(tr("Amanece."), prioridad="secundario")
             elif h == 21:
                 self.son("buho" if self.mundo.tipo != "mar" else "sirena_barco", cat="ambiente", vol=0.5)
-                self.decir(tr("Anochece."))
+                self.decir(tr("Anochece."), prioridad="secundario")
             elif h == 0 and self.mundo.tipo != "mar":
                 self.son("campanadas", cat="ambiente", vol=0.5)
 
@@ -2680,7 +2680,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
             coste = self.precio("guardaespaldas_sueldo", 200) * n
             if self.j.dinero >= coste:
                 self.j.dinero -= coste
-                self.decir(tr('Pagas {coste} euros de sueldo a tus guardaespaldas.').format(coste=(coste)))
+                self.decir(tr('Pagas {coste} euros de sueldo a tus guardaespaldas.').format(coste=(coste)), prioridad="secundario")
             else:
                 self.personas = [p for p in self.personas if p.tipo != "aliado" or getattr(p, "de_banda", False)]
                 self.decir(tr("No puedes pagar a tus guardaespaldas y se marchan."))
@@ -2720,7 +2720,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
                 self.cruce_act = c
                 if c and self.cfg["anunciar_cruces"]:
                     self.son("cruce", cat="interfaz", vol=0.6)
-                    self.decir(self.mundo.describir(x, y) + ".")
+                    self.decir(self.mundo.describir(x, y) + ".", canal="cruces")
         s = self.mundo.superficie(x, y)
         if not j.veh and self.mundo.tipo != "mar":
             s = self.mundo.sobre_vias(x, y) or s                # a pie se avisa al pisar las vías, del tranvía o del tren, como con la acera o la calzada
