@@ -38,7 +38,7 @@ li { margin-bottom: .3em; }
 <li>WAV, OGG, FLAC i MP3. Dźwięki dołączone do gry są w formacie FLAC. Jeśli są dwa pliki o tej samej nazwie i innym rozszerzeniu, używany jest ten, który nie jest FLAC-iem, czyli twój. Żeby wrócić do dźwięku z gry, usuń swój.</li>
 <li>Dlaczego FLAC: kompresuje bezstratnie. Po odczytaniu daje dokładnie te same próbki co WAV, ale zajmuje mniej niż połowę. Do wersji 1.6.1 dźwięki gry były w WAV; przy aktualizacji gra usuwa stare pliki WAV identyczne z nowymi i zostawia te, które zmieniłeś. OGG i MP3 zajmują jeszcze mniej, ale tracą trochę jakości: nadają się do twoich nagrań, jeśli ci to nie przeszkadza, a gra używa ich tylko tam, gdzie oryginał już taki był, czyli w muzyce, radiu, głosach i długich dźwiękach otoczenia z paczki Envolvente.</li>
 <li>Dowolna częstotliwość próbkowania: gra zamienia ją na 44100 herców.</li>
-<li>Mono albo stereo. Efekty zawsze są zamieniane na mono, bo to gra umieszcza każdy dźwięk po twojej lewej, po prawej, z przodu albo z tyłu.</li>
+<li>Mono albo stereo. Odgłosy otoczenia (te zaczynające się od <code>amb_</code>), deszcz, muzyka oraz dźwięki menu i powiadomień brzmią w stereo, jeśli twój plik jest stereo. Pozostałe są zamieniane na mono, bo to gra umieszcza każdy dźwięk po twojej lewej, po prawej, z przodu albo z tyłu.</li>
 </ul>
 <h3>Przywracanie oryginalnego dźwięku</h3>
 <p>Usuń plik. Przy następnym uruchomieniu gra znów utworzy oryginalny dźwięk. Żeby przywrócić wszystkie, usuń cały folder <code>data\sonidos\por_defecto</code>.</p>

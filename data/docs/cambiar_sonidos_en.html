@@ -38,7 +38,7 @@ li { margin-bottom: .3em; }
 <li>WAV, OGG, FLAC and MP3. The sounds that come with the game are FLAC. If there are two files with the same name and a different extension, the one that is not FLAC is used, which is yours. To go back to the game's sound, delete yours.</li>
 <li>Why FLAC: it compresses without loss. Reading it gives exactly the same samples as a WAV, but it takes less than half the space. Up to version 1.6.1 the game's sounds were WAV; when updating, the game deletes the old WAV files that are identical to the new ones and keeps the ones you have changed. OGG and MP3 take even less space, but lose some quality: they are fine for your recordings if you don't mind, and the game only uses them where the original already came that way, which is the music, the radio, the voices and the long ambiences of the Surround pack.</li>
 <li>Any sample rate: the game converts it to 44100 hertz.</li>
-<li>Mono or stereo. Effects are always turned into mono, because it is the game that places each sound to your left, to your right, in front or behind.</li>
+<li>Mono or stereo. Ambiences (the ones starting with <code>amb_</code>), the rain, the music and the menu and alert sounds play in stereo if your file is stereo. The rest are turned into mono, because it is the game that places each sound to your left, to your right, in front or behind.</li>
 </ul>
 <h3>Getting an original sound back</h3>
 <p>Delete the file. The next time it starts, the game will create the original sound again. To get them all back, delete the whole <code>data\sonidos\por_defecto</code> folder.</p>
