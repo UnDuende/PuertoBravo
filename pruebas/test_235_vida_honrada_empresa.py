@@ -224,7 +224,7 @@ def test_un_turno_suelto_cubre_la_falta_y_se_nota_en_la_caja(robot, datos_de_ser
     po = p.sis.plantilla_oficina
     po.alta(l)
     c = po.candidatos(l)[0]
-    c["rasgo"] = "trabajador"
+    c["rasgo"] = "normal"                                        # sin incidencias al azar
     p.j.negocios_vida.faltan[l.id] = 1
     _entrar(robot, p, "empleo_pb")
     elegir(robot, "La bolsa de empleo")
