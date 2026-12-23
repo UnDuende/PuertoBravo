@@ -17,12 +17,12 @@ import datetime
 import json
 import os
 
-from . import accesibilidad, opciones_serie, rutas
+from . import accesibilidad, opciones_serie, perfil_juego, rutas
 from .config import PRIVADAS      # lo que no es una preferencia: no sale en «Lo que has cambiado», ni se exporta ni se importa
 from .menus import Menu, Opcion
 from . import registro
 
-PASOS = 5
+PASOS = 6
 CARPETA = "mis_opciones"
 
 
@@ -280,14 +280,29 @@ class Asistente:
                            ayuda=tr("El de todo el juego. Las flechas izquierda y derecha lo bajan y lo suben; suena una muestra.")),
                     Opcion(lambda: tr("Volumen de las señales de orientación: {n} por ciento").format(n=int(cfg["vol_senales"] * 100)), ajuste=aj("vol_senales", "baliza"),
                            ayuda=tr("La baliza del GPS, el radar, los tonos de puntería y los sonidos de los lugares.")),
-                    self._seguir(self.paso_perfil), self._salir_op()]
+                    self._seguir(self.paso_juego), self._salir_op()]
         self._abrir(MenuPaso(self, self._titulo(4, tr("el volumen")), ops, intro=tr("Cambia cada volumen con las flechas izquierda y derecha")))
 
-    # ------------------------------------------------------------------ 5: el perfil de ayudas
+    # ------------------------------------------------------------------ 5: cómo quieres jugar
+    def paso_juego(self):
+        def poner(ident):
+            def f():
+                self.cfg["perfil_juego"] = ident
+                self.cfg.guardar()
+                self.app.son("menu_ok")
+                self.paso_perfil()
+            return f
+        puesto = self.cfg["perfil_juego"]
+        ops = [Opcion(pf["nombre"][:1].upper() + pf["nombre"][1:] + (tr(", es lo que tienes ahora") if ident == puesto else ""), poner(ident), ayuda=pf["desc"])
+               for ident, pf in perfil_juego.PERFILES.items()] + [self._salir_op()]
+        self._abrir(MenuPaso(self, self._titulo(5, tr("cómo quieres jugar")), ops,
+                             intro=tr("Elige qué quieres en tu partida. F1 dice qué enciende y qué apaga cada uno. Se cambia cuando quieras en Opciones")))
+
+    # ------------------------------------------------------------------ 6: el perfil de ayudas
     def paso_perfil(self):
         ops = [Opcion(pf["nombre"], self._poner(pf), ayuda=str(pf.get("descripcion", ""))) for pf in accesibilidad.PERFILES]
         ops += [Opcion(tr("Dejar las ayudas como están"), self.fin, ayuda=tr("No toca ninguna opción de ayudas.")), self._salir_op()]
-        self._abrir(MenuPaso(self, self._titulo(5, tr("las ayudas")), ops,
+        self._abrir(MenuPaso(self, self._titulo(6, tr("las ayudas")), ops,
                              intro=tr("Elige cuántas ayudas quieres para empezar. F1 dice qué pone cada perfil. Luego todo se retoca a mano en Opciones")))
 
     def _poner(self, pf):

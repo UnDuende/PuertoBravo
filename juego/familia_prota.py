@@ -269,9 +269,8 @@ class FamiliaProta(Subsistema):
         if not st.favor and azar.random() * 100 < AJ("favor_pct"):
             x = azar.choice(gente)
             st.favor = {"id": x["id"], "euros": azar.randint(*sorted((AJ.entero("favor_min"), AJ.entero("favor_max")))), "uid": "{d}.{i}".format(d=dia, i=x["id"])}
-            p.son("movil", cat="interfaz", vol=0.5)
             texto = AJ.frase("frases_favor", n=x["nombre"], euros=euros(st.favor["euros"]))
-            p.decir(texto)
+            p.sis.avisador.avisar(texto, "contestar", vol=0.5)
             p.sis.movil.peticion(texto, self.nombre, st.favor["uid"])      # Intro en Notificaciones abre Tu familia
             return
         for x in gente:

@@ -391,8 +391,7 @@ def dia(p, rng=random):
         if (int(f.get("cumple", 0)) - p.dia) % anio == 1 and float(f["confianza"]) >= AJ("invita_min"):
             f["invita"] = p.dia + 1
             f.pop("fue", None)
-            p.son("cumple_aviso", cat="interfaz", vol=0.5)
-            p.decir(frase("frases_invita", f, rng, n=f["nombre"], casa=casa))
+            p.sis.avisador.avisar(frase("frases_invita", f, rng, n=f["nombre"], casa=casa), "contestar")
     # amistades y quejas entre vecinos
     if len(lista) >= 2:
         (la, aa, fa), (lb, ab, fb) = rng.sample(lista, 2)

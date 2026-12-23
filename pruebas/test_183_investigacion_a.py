@@ -95,9 +95,9 @@ def test_el_asistente_entero_con_la_prueba_de_auriculares(robot):
     app = robot.app
     asistente.abrir(app, primera=True)
     assert app.cfg["asistente_visto"] is True
-    assert "paso 1 de 5" in _cima(robot).titulo and "Unos pocos pasos" in robot.dicho()
+    assert "paso 1 de 6" in _cima(robot).titulo and "Unos pocos pasos" in robot.dicho()
     _elegir(robot, "Empezar")
-    assert "paso 2 de 5" in _cima(robot).titulo
+    assert "paso 2 de 6" in _cima(robot).titulo
     _elegir(robot, "Cuánto explica")
     assert app.cfg["detalle_voz"] == "mucho"
     _elegir(robot, "Siguiente paso")
@@ -120,13 +120,15 @@ def test_el_asistente_entero_con_la_prueba_de_auriculares(robot):
     _elegir(robot, "Delante y detrás")
     assert "envolvente" in robot.dicho()
     _elegir(robot, "Lo oigo todo bien")
-    assert "paso 4 de 5" in _cima(robot).titulo
+    assert "paso 4 de 6" in _cima(robot).titulo
     m = _cima(robot)
     m.i = 0
     robot.tecla(pygame.K_LEFT)
     assert app.cfg["vol_maestro"] == pytest.approx(0.7)
     _elegir(robot, "Siguiente paso")
-    assert "paso 5 de 5" in _cima(robot).titulo
+    assert "paso 5 de 6" in _cima(robot).titulo
+    _elegir(robot, "A mi gusto")
+    assert "paso 6 de 6" in _cima(robot).titulo and app.cfg["perfil_juego"] == "gusto"
     _elegir(robot, "Todas las ayudas")
     assert app.cfg["dificultad"] == "facil" and app.cfg["tiempo_extra"] == 150 and "Perfil Todas las ayudas puesto" in robot.dicho()
     assert "Control F1" in robot.dicho()

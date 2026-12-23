@@ -12,6 +12,7 @@ Los eventos que emite la partida (añade aquí los nuevos, con lo que llevan):
                  sin conexión, porque en un servidor el reloj es de todos (Partida.pasar_horas).
     epoca_cambia al cruzar de una época a otra (epocas.al_cambiar_mapa), con antes= y despues= (el año, o None para hoy) y
                  textos= (la lista de lo que dirá la voz al llegar, a la que se puede añadir una frase).
+    dicho        cada frase que dice la voz, también en los menús, con texto= (tal como se dice). Lo emite movil_vivo.py.
     claxon       al tocar el claxon al volante (la H), con veh= (el vehículo).
     evento       cada evento público del vigía (vigia.py, 1.8.6), con cual= (su nombre: hora, llueve, entra_lugar, detenido...,
                  la lista entera en vigia.EVENTOS) y datos= (lo que lleva). Lo escuchan las reglas del mundo (reglas.py), que

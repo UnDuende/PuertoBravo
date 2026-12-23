@@ -232,7 +232,7 @@ def _pendiente_txt(s, x):
     return tr("Por decidir: un sobre antes del juicio")
 
 
-def decidir(s, x, intro=None):
+def decidir(s, x, intro=None, al_resolver=None):
     """Lo que te pide decidir tu estilo, con sus dos salidas."""
     p, app = s.p, s.p.app
     tipo = x.get("tipo")
@@ -243,6 +243,8 @@ def decidir(s, x, intro=None):
             t = s.resolver(x, si)
             if t:
                 app.decir(E._may(t), True)
+            if al_resolver:
+                al_resolver()
         return f
     if tipo == "peticion":
         ops = [Opcion(tr("Ayudar a {quien}").format(quien=x.get("a", "")), hacer("si"), ayuda=tr("Unas horas. A la otra persona no llegas.")),

@@ -59,6 +59,7 @@ TONOS = (("movil", tr("el de siempre")), ("telefono_taller", tr("teléfono antig
          ("notificacion", tr("aviso corto")), ("red_notificacion", tr("burbuja")))
 MODOS = (("sonido", tr("con sonido")), ("vibracion", tr("en vibración")), ("no_molestar", tr("no molestar")))
 TIPOS_DESCONOCIDO = ("equivocado", "anuncio", "estafa", "banco", "salud", "trabajo")
+NIVELES = ("normal", "contestar", "urgente")                    # de menos a más importante (avisar.py)
 _AZAR = random.Random()                                         # sus tiradas no tocan el azar del resto del juego
 
 
@@ -141,12 +142,15 @@ class Movil(Subsistema):
         return tr("Batería: {n} por ciento.").format(n=int(self.st().bateria))
 
     # ------------------------------------------------------------------ el sonido del móvil y lo que llega
-    def al_sonar(self, kw):
-        """Partida.son, cuando suena el móvil: tu tono y tu modo. Empieza a apuntar lo que se diga como notificación."""
+    def al_sonar(self, kw, nivel="normal"):
+        """Cuando suena el móvil: tu tono y tu modo. Empieza a apuntar lo que se diga como notificación de ese nivel (avisar.py)."""
         if not self.activo():
             return None
         st = self.st()
-        self._oyendo = {"textos": [], "t": self.p.t}
+        o = self._oyendo
+        if o is not None and o["t"] == self.p.t and NIVELES.index(o["nivel"]) > NIVELES.index(nivel):
+            nivel = o["nivel"]                                   # varios avisos a la vez: cuentan como el más importante
+        self._oyendo = {"textos": [], "t": self.p.t, "nivel": nivel}
         if st.modo == "no_molestar":
             kw["vol"] = 0.0
             return None
@@ -157,17 +161,20 @@ class Movil(Subsistema):
         return tono if tono != "movil" else None
 
     def _oido(self, texto):
+        self.p.eventos.emitir("dicho", texto=str(texto))
         o = self._oyendo
         if o is not None and len(o["textos"]) < 3:
             o["textos"].append(str(texto))
 
-    def notificar(self, texto, tipo="aviso", accion=None):
+    def notificar(self, texto, tipo="aviso", accion=None, nivel="normal"):
         """Guarda lo que te llega. Con accion ({"sis": subsistema, "ref": identificador}), pide respuesta: Intro en
         Notificaciones llama a p.sis.<sis>.abrir_peticion(ref)."""
         st = self.st()
         if not texto:
             return
         n = {"t": str(texto), "tipo": tipo, "dia": self.p.dia, "hora": self.p.hora_txt(), "leida": False}
+        if nivel != "normal":
+            n["nivel"] = nivel
         if accion:
             n["accion"] = {"sis": str(accion.get("sis", "")), "ref": str(accion.get("ref", ""))}
         st.notifs.append(n)
@@ -176,7 +183,7 @@ class Movil(Subsistema):
     def peticion(self, texto, sis, ref):
         """Lo que te piden y espera respuesta: se guarda con su acción, una sola vez (no también como lo oído al sonar)."""
         self._oyendo = None
-        self.notificar(texto, "peticion", {"sis": sis, "ref": ref})
+        self.notificar(texto, "peticion", {"sis": sis, "ref": ref}, "contestar")
 
     def resuelta(self, sis, ref, estado):
         """Lo que te pedían ya no espera respuesta: la notificación deja de pedirla y dice cómo acabó."""
@@ -192,6 +199,20 @@ class Movil(Subsistema):
     def pendientes(self):
         return [n for n in self.st().notifs if n.get("accion")]
 
+    def urgentes(self):
+        """Los avisos urgentes que no has leído, el último primero."""
+        return [n for n in reversed(self.st().notifs) if n.get("nivel") == "urgente" and not n.get("leida")]
+
+    def abrir_notificacion(self, n, al_resolver=None):
+        """Abre lo que se puede contestar de una notificación. Si ya no espera respuesta, lo apunta y devuelve False."""
+        n["leida"] = True
+        a = n.get("accion") or {}
+        abrir = getattr(getattr(self.p.sis, a.get("sis", ""), None), "abrir_peticion", None)
+        if abrir is not None and abrir(a.get("ref"), al_resolver):
+            return True
+        self.resuelta(a.get("sis"), a.get("ref"), tr("Ya no espera respuesta."))
+        return False
+
     def sin_leer(self):
         return sum(1 for n in self.st().notifs if not n.get("leida"))
 
@@ -205,7 +226,7 @@ class Movil(Subsistema):
         n = st.notifs[-1]
         n["leida"] = True
         resto = self.sin_leer()
-        p.decir(tr("{hora}: {t}").format(hora=n["hora"], t=n["t"]) + (" " + tr("Espera tu respuesta: en el móvil, Notificaciones, Intro sobre ella.") if n.get("accion") else "")
+        p.decir(tr("{hora}: {t}").format(hora=n["hora"], t=n["t"]) + (" " + tr("Espera tu respuesta: en el móvil, Por contestar.") if n.get("accion") else "")
                 + (tr(" Te quedan {n} sin leer.").format(n=resto) if resto else ""), True)
 
     # ------------------------------------------------------------------ cada rato
@@ -217,7 +238,7 @@ class Movil(Subsistema):
         if o is not None and (o["textos"] and p.t - o["t"] > 0.3 or p.t - o["t"] > 3.0):
             self._oyendo = None
             if o["textos"]:
-                self.notificar(" ".join(o["textos"]))
+                self.notificar(" ".join(o["textos"]), nivel=o["nivel"])
         if minutos:
             if minutos >= 60 or p.j.veh is not None:
                 self.cargar(minutos / 60.0)                      # durmiendo o descansando unas horas, o enchufado en el coche
@@ -314,6 +335,10 @@ class Movil(Subsistema):
                 p.app.decir(t, True)
                 refrescar()
             ops.append(Opcion_(tr("Contestar al número que no conoces"), contestar, ayuda=tr("Puede ser cualquiera: alguien que se ha equivocado, un anuncio, tu banco... o una estafa.")))
+        ops += p.sis.por_contestar.opciones_movil(Opcion_, refrescar)
+        if self.urgentes():
+            ops.append(Opcion_(tr("Avisos urgentes: {n} sin leer").format(n=len(self.urgentes())), lambda: self.menu_urgentes(refrescar),
+                               ayuda=tr("Lo que no puede esperar: robos, ataques a lo tuyo, tu familia en peligro. Al leerlos salen de aquí y quedan en Notificaciones.")))
         ops.append(Opcion_(lambda: tr("Notificaciones: {n} sin leer").format(n=self.sin_leer()) if self.sin_leer() else tr("Notificaciones"),
                            self.menu_notificaciones, ayuda=tr("Todo lo que te ha llegado al móvil, con su hora: primero lo que no has leído. Fuera del móvil, Control M lee la última.")))
         if st.buzon or int(st.perdidas):
@@ -323,19 +348,27 @@ class Movil(Subsistema):
                            self.menu_ajustes, ayuda=tr("El modo (con sonido, en vibración o no molestar), el tono y cuánta batería le queda.")))
         return ops
 
+    def menu_urgentes(self, al_cerrar=None):
+        app = self.p.app
+
+        def leer(n):
+            def f():
+                n["leida"] = True
+                app.decir(n["t"], True)
+            return f
+        lista = self.urgentes()
+        m = Menu(app, tr("Avisos urgentes"), [Opcion(tr("{hora}, día {dia}: {t}").format(hora=n["hora"], dia=n["dia"], t=n["t"]), leer(n), callado=True,
+                                                     ayuda=tr("Intro lo repite y lo marca como leído.")) for n in lista], al_cerrar=al_cerrar)
+        app.abrir(m)
+
     def menu_notificaciones(self):
         p, st = self.p, self.st()
 
         def leer(n):
             def f():
                 n["leida"] = True
-                a = n.get("accion")
-                if a:
-                    sis = getattr(p.sis, a.get("sis", ""), None)
-                    abrir = getattr(sis, "abrir_peticion", None)
-                    if abrir is not None and abrir(a.get("ref"), lambda: m.refrescar(False)):
-                        return
-                    self.resuelta(a.get("sis"), a.get("ref"), tr("Ya no espera respuesta."))
+                if n.get("accion") and self.abrir_notificacion(n, lambda: m.refrescar(False)):
+                    return
                 p.app.decir(n["t"] + ((" " + n["estado"]) if n.get("estado") else ""), True)
                 m.refrescar(False)
             return f
@@ -346,8 +379,8 @@ class Movil(Subsistema):
             m.refrescar(False)
 
         def ops():
-            orden = sorted(reversed(st.notifs), key=lambda n: (not n.get("accion"), bool(n.get("leida"))))
-            lista = [Opcion(tr("{nueva}{hora}, día {dia}: {t}").format(nueva=(tr("Espera tu respuesta. ") if n.get("accion") else "") + ("" if n.get("leida") else tr("Sin leer. ")),
+            orden = sorted(reversed(st.notifs), key=lambda n: (bool(n.get("leida")) or n.get("nivel") != "urgente", not n.get("accion"), bool(n.get("leida"))))
+            lista = [Opcion(tr("{nueva}{hora}, día {dia}: {t}").format(nueva=(tr("Urgente. ") if n.get("nivel") == "urgente" else "") + (tr("Espera tu respuesta. ") if n.get("accion") else "") + ("" if n.get("leida") else tr("Sin leer. ")),
                                                                      hora=n["hora"], dia=n["dia"], t=n["t"]) + ((" " + n["estado"]) if n.get("estado") else ""),
                             leer(n), ayuda=tr("Intro abre lo que puedes contestar: pagar, decir que no o pedir tiempo, según lo que te pidan.") if n.get("accion")
                             else tr("Intro la lee y la marca como leída.")) for n in orden]
@@ -395,10 +428,11 @@ class Movil(Subsistema):
             st.tono = ids[(ids.index(st.tono) + 1) % len(ids)] if st.tono in ids else ids[0]
             p.app.son(st.tono, cat="interfaz")
             p.app.decir(tr("Tono: {t}.").format(t=dict(TONOS)[st.tono]), True)
-        m = Menu(p.app, tr("Ajustes del móvil"), [
+        m = Menu(p.app, tr("Ajustes del móvil"), lambda: [
             Opcion(lambda: tr("Modo: {m}").format(m=dict(MODOS).get(st.modo, "")), cambiar_modo, callado=True,
                    ayuda=tr("Con sonido, suena tu tono; en vibración, un zumbido bajo; con no molestar no suena nada, y lo que llega se guarda igual en las notificaciones.")),
             Opcion(lambda: tr("Tono: {t}").format(t=dict(TONOS).get(st.tono, "")), cambiar_tono, callado=True, ayuda=tr("Cada pulsación pasa al siguiente y lo oyes.")),
+            *p.sis.avisador.opciones_tonos(),
             Opcion(lambda: self.bateria_txt() or tr("Batería: sin contar, según tus opciones."), ayuda=tr("Se gasta con el uso y se carga durmiendo o en un vehículo.")),
             Opcion(tr("Volver"), lambda: p.app.cerrar(m))])
         p.app.abrir(m)
