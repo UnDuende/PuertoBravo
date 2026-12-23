@@ -613,9 +613,12 @@ POR_DEFECTO = {
     "prestar_coche_plazo": "normal",  # cuánto tiempo te lo deja: normal, corto o largo (coche_pareja.py)
     "prestar_coche_enfado": "normal",  # cuánto se enfada si se lo devuelves mal: normal, suave o fuerte (coche_pareja.py)
     "prestar_coche_pide": "normal",  # cada cuánto te pide el tuyo: normal, pocas, a_menudo o nunca (coche_pareja.py)
+    "prestar_coche_cuales": "todos",  # qué coches tuyos te puede pedir: todos (garaje y calle) o garaje (coche_pareja.py)
+    "prestar_coche_reclamar": True,  # si te lo devuelve mal: reclamarle, que pague el arreglo o dejarlo pasar (coche_pareja.py)
     "suenos_gente": True,          # los sueños de la gente de tu vida social, y ayudarles a cumplirlos (suenos.py)
     "suenos_orgullo": "normal",    # lo que les cuesta aceptar tu ayuda: normal, facil o dificil (suenos.py)
     "suenos_plazo": "unos_dias",   # cuánto tarda en cumplirse un sueño pagado del todo: unos_dias, al_momento o una_semana (suenos.py, 1.8.4, issue 85)
+    "regalo_recuperar": "normal",  # comprar o negociar el negocio que regalaste para un sueño: normal, facil, dificil o no (recuperar_regalo.py)
     "suenos_nuevos": "normal",     # cada cuánto tienen un sueño nuevo tras cumplir uno: normal, rapido, lento o nunca (suenos.py)
     "dormir_calle": True,          # dormir en la calle o en tu coche, con sus riesgos (dormir_calle.py)
     "dormir_calle_riesgo": "normal",  # el riesgo de dormir en la calle: normal, bajo o alto (dormir_calle.py)
@@ -925,6 +928,8 @@ OPCIONES = {
     "prestar_coche_plazo": ["normal", "corto", "largo"],
     "prestar_coche_enfado": ["normal", "suave", "fuerte"],
     "prestar_coche_pide": ["normal", "pocas", "a_menudo", "nunca"],
+    "prestar_coche_cuales": ["todos", "garaje"],
+    "regalo_recuperar": ["normal", "facil", "dificil", "no"],
     "suenos_orgullo": ["normal", "facil", "dificil"],
     "suenos_nuevos": ["normal", "rapido", "lento", "nunca"],
     "suenos_plazo": ["unos_dias", "al_momento", "una_semana"],

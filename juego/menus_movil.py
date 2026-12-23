@@ -5,7 +5,7 @@ from .i18n import tr
 import math
 from .combate import ayuda_arma, ficha_corta
 from .menus import Menu, Opcion
-from . import decisiones_pendientes, menus_campo, menus_clasificaciones, menus_gestion_locales, vida_honrada
+from . import antiguo_dueno, decisiones_pendientes, menus_campo, menus_clasificaciones, menus_gestion_locales, vida_honrada
 
 
 GRUPOS_MOVIL = ("ahora", "moverse", "tu", "gente", "calle", "ciudad", "final")
@@ -224,12 +224,14 @@ def movil(p, aparato="movil", enchufe=None):
                 continue
             if l.tipo == "negocio":
                 ops.append(Opcion(tr('{nombre_lugar}: negocio, {get} euros al día').format(nombre_lugar=(p.nombre_lugar(l)), get=(l.get('ingresos', 0))),
-                                  ayuda=tr("Lo que te da este negocio cada medianoche, según cómo lo cobres. Para gestionarlo, ve al negocio.")))
+                                  lambda l=l: antiguo_dueno.ir_con_gps(p, l),
+                                  ayuda=tr("Lo que te da este negocio cada medianoche, según cómo lo cobres. Para gestionarlo, ve al negocio: Intro lo marca en el GPS.")))
             else:
                 g = j.garajes.get(pid, [])
                 ops.append(Opcion(tr('{nombre_lugar}: casa, {len} de {get} vehículos en el garaje').format(nombre_lugar=(p.nombre_lugar(l)), len=(len(g)), get=(l.get('garaje', 0))),
-                                  ayuda=tr("Una casa tuya y cuántos vehículos tienes en su garaje. Allí puedes guardar la partida, descansar y meter o sacar vehículos.")))
-        ops += __import__("juego.antiguo_dueno", fromlist=["x"]).opciones_movil(p, tr("Un local que has tomado sin comprarlo. Para llevarlo, ve a él."))      # los locales que has tomado (issue 55) y su antiguo dueño (1.8.3)
+                                  lambda l=l: antiguo_dueno.ir_con_gps(p, l),
+                                  ayuda=tr("Una casa tuya y cuántos vehículos tienes en su garaje. Allí puedes guardar la partida, descansar y meter o sacar vehículos. Intro la marca en el GPS.")))
+        ops += antiguo_dueno.opciones_movil(p, tr("Un local que has tomado sin comprarlo. Para llevarlo, ve a él."))      # los locales que has tomado (issue 55) y su antiguo dueño (1.8.3)
         for b in j.barcos:
             e = p.lug(b.get("en"))
             ops.append(Opcion(tr('Barco {get}, amarrado en {v}').format(get=(b.get('nombre', b['modelo'])), v=(p.nombre_lugar(e) if e else tr('puerto'))), ayuda=tr("Uno de tus barcos y el sitio donde está amarrado.")))

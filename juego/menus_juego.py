@@ -15,7 +15,7 @@ from . import mundo as M
 from .config import OPCIONES
 from .combate import ayuda_arma, ficha_corta
 from .menus import Dialogo, Menu, Opcion
-from . import menus_clasificaciones
+from . import menus_clasificaciones, venta_lugares
 
 # Lo que vive en otros módulos (issue 102, 1.8.5): se importa aquí para que todo se siga llamando como antes.
 from .menus_partidas import NUMERADAS, RANURAS, NOMBRE_RANURA, ANTERIORES, _archivo, _archivos_validos, leer_ranura, estado_ranura, ranura_libre, VACIA, DANADA, BUENA, _apartar_anterior, id_partida, escribir_ranura, por_ranura, _libre_o_nuestra, ranura_para, guardar_por_si_acaso, texto_ranura, mas_reciente, cargar, autoguardar, guardado_rapido, menu_guardar, menu_cargar, CONSERVA, partida_mas  # noqa: E402,F401
@@ -266,7 +266,7 @@ def lista_lugares(p, al_elegir=None, titulo=None, mapa=None, otras=True):
         def ops():
             lista = []
             for l in categorias_lugar.lugares(p, cat, ordenados(), cats):
-                marca = "" if l.id in p.j.visitados else tr(", sin visitar")
+                marca = ("" if l.id in p.j.visitados else tr(", sin visitar")) + (tr(", lo controlas, sin ser tuyo") if venta_lugares.controlado(p, l) else "")
 
                 def ir(l=l):
                     while len(app.pila) > 1 and app.pila[-1] is not p:

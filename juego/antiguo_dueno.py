@@ -300,6 +300,8 @@ def menu(p, l):
         if not e or e.get("modo") not in locales.MODOS:
             return [Opcion(tr("Ese local ya no es tuyo"), ayuda=tr("Lo has perdido o lo has cedido: ya no hay antiguo dueño al que tener a raya."))]
         lista = [Opcion(estado_txt, ayuda=tr("Cuánto rencor te guarda, de qué pasta es y lo que trama."))]
+        if p.lugar_al_alcance() is not l:
+            lista.append(Opcion(tr("Marcar {local} en el GPS").format(local=l.nombre), lambda: ir_con_gps(p, l), ayuda=tr("Cierra el móvil y te guía hasta allí.")))
         if float(e.get("rencor", 0)) <= 0 and not e.get("amenaza"):
             lista.append(Opcion(tr("No te guarda rencor: no hace falta hacer nada"), ayuda=tr("Con el tiempo, el rencor se le pasa solo; antes si te paga tributo.")))
             return lista
@@ -334,6 +336,14 @@ def opcion_local(p, l):
                    lambda: menu(p, l), ayuda=tr("Tenerle a raya: una visita, pagarle por su silencio, un susto, ofrecerle trabajo o una parte, o ir a por los matones que ha contratado."))]
 
 
+def ir_con_gps(p, l):
+    """Cierra los menús, vuelve a la calle y marca el sitio en el GPS."""
+    while p.app.pila and p.app.pila[-1] is not p and p in p.app.pila:
+        p.app.cerrar(p.app.pila[-1])
+    p.app.teclas.clear()
+    p.gps_a_lugar(l)
+
+
 def opciones_movil(p, ayuda):
     """Una línea por local tomado, para el móvil: Intro abre lo del antiguo dueño (si está activo)."""
     from .menus import Opcion
@@ -342,7 +352,7 @@ def opciones_movil(p, ayuda):
     for (l, e), t in zip(locales.tomados(p), locales.propiedades_txt(p)):
         if activo(p):
             ops.append(Opcion(t + ". " + locales.rencor_txt(e), (lambda l=l: menu(p, l)),
-                              ayuda=ayuda + " " + tr("Intro para tener a raya a su antiguo dueño.")))
+                              ayuda=ayuda + " " + tr("Intro para marcarlo en el GPS o tener a raya a su antiguo dueño.")))
         else:
-            ops.append(Opcion(t, ayuda=ayuda))
+            ops.append(Opcion(t, lambda l=l: ir_con_gps(p, l), ayuda=ayuda + " " + tr("Intro lo marca en el GPS.")))
     return ops

@@ -9,7 +9,7 @@ Están en los datos, en la sección «categorias_lugar» (vida.json, o un mod), 
 - «orden»: dónde va; los de menos, antes. A igualdad, el orden en que vienen.
 - «tipos»: los tipos de lugar que lleva. Un lugar entra si su tipo, el tipo que declara un mod (tipo_mod, de
   tipos_lugar.py) o su servicio (biblioteca, universidad, estadio) está en la lista. Un tipo puede ir en varios grupos.
-- «filtro»: los grupos que no son de tipos: «todos», «propio» (tus casas y negocios, y la casa de tu pareja), «nuevo»
+- «filtro»: los grupos que no son de tipos: «todos», «propio» (tus casas y negocios, los locales que controlas y la casa de tu pareja), «nuevo»
   (sin visitar), «venta» (casas y negocios que no son tuyos) y «otros» (los lugares que no entran en ningún grupo de
   tipos, para que ninguno se quede solo en Todos los lugares). Con filtro y tipos, tienen que cumplirse los dos.
 - «ocultar_vacia»: el grupo no sale si no tiene ningún lugar (el de Otros lugares). Sin ella, sale siempre, como todos.
@@ -20,7 +20,7 @@ Están en los datos, en la sección «categorias_lugar» (vida.json, o un mod), 
 Un lugar puede decir su grupo («categoria» en el lugar) y un tipo de un mod también («categoria» en tipos_lugar): entonces
 va en ese grupo de tipos y en ningún otro (los de filtro, como Sin visitar, siguen valiendo).
 """
-from . import ambito, tipos_lugar
+from . import ambito, tipos_lugar, venta_lugares
 from .i18n import tr
 
 SECCION = "categorias_lugar"
@@ -81,7 +81,8 @@ def clasificado(l, cats):
 def _pasa(p, f, l, cats):
     j = p.j
     if f == "propio":
-        return l.id in j.propiedades or l.tipo == "casa_pareja"          # y la casa de tu pareja que conoces (mudanza.py)
+        # lo comprado, lo que controlas sin ser tuyo, lo de tu imperio y la casa de tu pareja que conoces (mudanza.py)
+        return venta_lugares.es_tuyo(p, l) or l.tipo == "casa_pareja"
     if f == "nuevo":
         return l.id not in j.visitados
     if f == "venta":

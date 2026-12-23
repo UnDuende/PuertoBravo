@@ -4,7 +4,7 @@ pareja, los sueños de la gente y su catálogo, dormir en la calle y sus sitios,
 a la ficha de las personas y de los perfiles de Brava Cita sus sueños, su orgullo y su coche, y a la de los presos lo que
 cuentan de su vida fuera."""
 from juego.i18n import tr
-from juego import agresion_social, coche_pareja, contactos_carcel, dormir_calle, llevar_conocido, suenos
+from juego import agresion_social, coche_pareja, contactos_carcel, dormir_calle, llevar_conocido, recuperar_regalo, suenos
 
 
 def c(k, e, t="texto", ayuda="", **kw):
@@ -19,6 +19,9 @@ _G_VIAJE = tr("El viaje")
 _G_PRESTA = tr("El préstamo")
 _G_DEV = tr("Al devolverlo")
 _G_PIDE = tr("Te pide el tuyo")
+_G_RECLAMO = tr("Si te lo devuelve mal")
+_G_PRECIO = tr("Lo que te pide por él")
+_G_NEGOCIAR = tr("Negociar")
 _G_ACEPTA = tr("Si acepta tu ayuda")
 _G_CUMPLE = tr("Al cumplirse")
 _G_RIESGO = tr("Los riesgos")
@@ -100,6 +103,16 @@ _NUM_COCHE = {
     "pide_afinidad_no": (tr("Relación que baja si no se lo dejas"), _G_PIDE, "", 0, 100),
     "vuelve_dano_pct": (tr("Probabilidad de que te lo devuelva con un golpe, por ciento"), _G_PIDE, "", 0, 100),
     "vuelve_dano": (tr("Daño de ese golpe"), _G_PIDE, "", 0, 1000),
+    "vuelve_gasolina_pct": (tr("Probabilidad de que te lo devuelva sin gasolina, por ciento"), _G_PIDE, "", 0, 100),
+    "vuelve_gasolina": (tr("Gasolina que le deja entonces, por ciento del depósito"), _G_PIDE, "", 0, 100),
+    "reclamo_dias": (tr("Días que tienes para reclamarle"), _G_RECLAMO, tr("Opciones, Reclamar si te devuelve mal el coche."), 1, 365),
+    "reclamo_enfado": (tr("Relación que baja si le reclamas"), _G_RECLAMO, "", 0, 100),
+    "reclamo_cuidado": (tr("Multiplica la probabilidad de que vuelva mal la siguiente vez"), _G_RECLAMO, tr("Después de reclamarle: con 0,4, menos de la mitad."), 0, 1),
+    "pasar_afinidad": (tr("Relación que sube si lo dejas pasar"), _G_RECLAMO, "", 0, 100),
+    "arreglo_base": (tr("Probabilidad de que pague el arreglo, por ciento"), _G_RECLAMO, "", 0, 100),
+    "arreglo_afinidad": (tr("Lo que le suma la relación"), _G_RECLAMO, tr("Con relación 100 suma esto entero."), 0, 100),
+    "arreglo_si": (tr("Relación que baja si lo paga"), _G_RECLAMO, "", 0, 100),
+    "arreglo_no": (tr("Relación que baja si no lo paga"), _G_RECLAMO, "", 0, 100),
 }
 _FRASES_COCHE = {
     "frases_si": (tr("Te lo deja"), "{n} y {plazo}"), "frases_no": tr("No te lo deja"), "frases_no_incidente": tr("No, por lo de la última vez"),
@@ -109,8 +122,40 @@ _FRASES_COCHE = {
     "frases_perdido": tr("Lo has perdido"), "frases_pagar": (tr("Le pagas"), "{euros}"), "frases_pide": (tr("Te pide el tuyo"), "{n} y {coche}"),
     "frases_prestas": (tr("Se lo dejas"), "{n} y {coche}"), "frases_no_prestas": (tr("No se lo dejas"), "{n} y {coche}"),
     "frases_vuelve": (tr("Te lo devuelve"), "{n}, {coche} y {casa}"), "frases_vuelve_dano": (tr("Te lo devuelve con un golpe"), "{n}, {coche} y {casa}"),
+    "frases_vuelve_gasolina": (tr("Te lo devuelve sin gasolina"), "{n}, {coche} y {casa}"),
+    "frases_vuelve_calle": (tr("Te lo devuelve, si estaba en la calle"), "{n} y {coche}"),
+    "frases_vuelve_dano_calle": (tr("Te lo devuelve con un golpe, si estaba en la calle"), "{n} y {coche}"),
+    "frases_vuelve_gasolina_calle": (tr("Te lo devuelve sin gasolina, si estaba en la calle"), "{n} y {coche}"),
+    "frases_vuelve_y_gasolina": tr("Además del golpe, sin gasolina"),
+    "frases_reclamas": tr("Le reclamas"), "frases_dejas_pasar": tr("Lo dejas pasar"),
+    "frases_paga": (tr("Paga el arreglo"), "{n} y {coche}"), "frases_no_paga": (tr("No paga el arreglo"), "{n} y {coche}"),
 }
 _LISTAS_COCHE = {"modelos": (tr("Coches que puede tener una persona"), tr("Identificadores de vehículos, uno por línea. A cada persona le toca uno, siempre el mismo, salvo que sus datos digan el suyo."))}
+
+_NUM_REGALO = {
+    "precio_pareja": (tr("Precio si es tu pareja, por ciento de lo que vale"), _G_PRECIO, "", 1, 1000),
+    "precio_amistad": (tr("Precio con buena relación, por ciento"), _G_PRECIO, "", 1, 1000),
+    "precio_normal": (tr("Precio con una relación normal, por ciento"), _G_PRECIO, "", 1, 1000),
+    "precio_mal": (tr("Precio si os lleváis mal, por ciento"), _G_PRECIO, "", 1, 1000),
+    "afinidad_amistad": (tr("Relación desde la que es buena"), _G_PRECIO, tr("De 0 a 100."), 0, 100),
+    "afinidad_mal": (tr("Relación por debajo de la que os lleváis mal"), _G_PRECIO, tr("De 0 a 100."), 0, 100),
+    "tomado_pct": (tr("Lo que cuenta un local que habías tomado, por ciento"), _G_PRECIO, tr("De lo que vale el local: no te llevas los papeles, solo vuelve a pagarte."), 1, 1000),
+    "facil": (tr("Multiplica el precio con fácil"), _G_PRECIO, tr("Opciones, Recuperar lo que regalaste. Lo que acepta se divide por esto."), 0.05, 10),
+    "dificil": (tr("Multiplica el precio con difícil"), _G_PRECIO, "", 0.05, 10),
+    "regateo_pct": (tr("Lo que ofreces al regatear, por ciento de lo que pide"), _G_NEGOCIAR, "", 1, 100),
+    "regateo_base": (tr("Probabilidad de que acepte el regateo, por ciento"), _G_NEGOCIAR, "", 0, 100),
+    "regateo_afinidad": (tr("Lo que le suma la relación"), _G_NEGOCIAR, tr("Con relación 100 suma esto entero."), 0, 100),
+    "gratis_afinidad": (tr("Probabilidad de que te lo devuelva sin pagar con relación 100, por ciento"), _G_NEGOCIAR, "", 0, 100),
+    "no_regateo": (tr("Relación que baja si no acepta el regateo"), _G_NEGOCIAR, "", 0, 100),
+    "no_gratis": (tr("Relación que baja si no te lo devuelve"), _G_NEGOCIAR, "", 0, 100),
+    "si_gratis": (tr("Relación que baja aunque te lo devuelva sin pagar"), _G_NEGOCIAR, "", 0, 100),
+    "espera_dias": (tr("Días hasta poder volver a negociar si dice que no"), _G_NEGOCIAR, "", 0, 365),
+}
+_FRASES_REGALO = {
+    "frases_vendido": (tr("Se lo compras"), "{n}, {local} y {euros}"), "frases_regateo_si": (tr("Acepta el regateo"), "{n}, {local} y {euros}"),
+    "frases_regateo_no": (tr("No acepta el regateo"), "{n}, {local} y {euros}"), "frases_gratis_si": (tr("Te lo devuelve sin pagar"), "{n} y {local}"),
+    "frases_gratis_no": (tr("No te lo devuelve"), "{n} y {local}"), "frases_espera": (tr("Aún no quiere volver a hablarlo"), "{n} y {dias}"),
+}
 
 _NUM_SUENOS = {
     "afinidad_minima": (tr("Relación con la que te cuenta su sueño"), _G_ACEPTA, tr("De 0 a 100. Tu pareja siempre."), 0, 100),
@@ -241,7 +286,8 @@ _FRASES_AGRESION = {
     "frases_denuncia": tr("Te denuncia"), "frases_no_denuncia": tr("No te denuncia"), "frases_rechazo": tr("En su ficha y al pedirle algo: te tiene miedo"),
 }
 
-_ENTEROS = {"culpa_segundos", "miedo_dias", "denuncia_pct", "afinidad_herida", "animo_muerte", "animo_herida", "busqueda_max", "citas_minimas", "espera_dias", "pide_dias_min", "pide_dias_max", "rechazo_dias", "nuevo_rapido", "nuevo_normal", "nuevo_lento",
+_ENTEROS = {"reclamo_dias", "reclamo_enfado", "pasar_afinidad", "arreglo_si", "arreglo_no", "no_regateo", "no_gratis", "si_gratis",
+            "culpa_segundos", "miedo_dias", "denuncia_pct", "afinidad_herida", "animo_muerte", "animo_herida", "busqueda_max", "citas_minimas", "espera_dias", "pide_dias_min", "pide_dias_max", "rechazo_dias", "nuevo_rapido", "nuevo_normal", "nuevo_lento",
             "favor_min", "favor_max", "soplo_min", "soplo_max", "favor_dias", "olvido_dias", "multa"}
 
 
@@ -278,6 +324,9 @@ ESQUEMAS = {
     "ajuste_coche_pareja": {"titulo": tr("El coche de tu pareja: números y frases"),
                             "resumen": lambda d: tr("Con relación {a}, {b} horas de plazo").format(a=d.get("afinidad_minima", 65), b=d.get("plazo_normal", 10)),
                             "campos": _campos(coche_pareja.AJ, _NUM_COCHE, _FRASES_COCHE, _LISTAS_COCHE)},
+    "ajuste_recuperar_regalo": {"titulo": tr("Recuperar lo que regalaste: números y frases"),
+                                "ayuda": tr("El negocio que regalas a alguien para su sueño: cuánto te pide por vendértelo, cuándo acepta un regateo o devolvértelo, y lo que dice."),
+                                "campos": _campos(recuperar_regalo.AJ, _NUM_REGALO, _FRASES_REGALO)},
     "ajuste_suenos_gente": {"titulo": tr("Los sueños de la gente: números y frases"),
                             "resumen": lambda d: tr("Ahorran el {a} por ciento al día").format(a=d.get("ahorro_dia_pct", 1)),
                             "campos": _campos(suenos.AJ, _NUM_SUENOS, _FRASES_SUENOS)},
@@ -320,6 +369,7 @@ ESQUEMAS = {
 SECCIONES = [("llevar_conocido", tr("Que te lleve alguien que conoces: números y frases"), "ajuste_llevar_conocido"),
              ("coche_pareja", tr("El coche de tu pareja: números y frases"), "ajuste_coche_pareja"),
              ("suenos_gente", tr("Los sueños de la gente: números y frases"), "ajuste_suenos_gente"),
+             ("recuperar_regalo", tr("Recuperar lo que regalaste: números y frases"), "ajuste_recuperar_regalo"),
              ("suenos", tr("Los sueños de la gente: sueños"), "sueno"),
              ("dormir_calle", tr("Dormir en la calle: números y frases"), "ajuste_dormir_calle"),
              ("sitios_dormir", tr("Dormir en la calle: sitios"), "sitio_dormir"),

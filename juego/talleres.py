@@ -52,7 +52,7 @@ AJ = Ajustes("talleres", {
     # la grúa
     "grua_averia_pct": 50, "paga_auxilio": 90, "prima_auxilio": 40, "paga_remolque": 120, "remolque_tuyo": 150,
     # restaurar
-    "chatarra_pct": 12, "restaurar_piezas_pct": 10, "restaurado_pct": 115, "concesionario_pct": 100,
+    "chatarra_pct": 38, "restaurar_piezas_pct": 12, "restaurado_pct": 115, "concesionario_pct": 100,
     # el lado oscuro
     "noche_desde": 22, "noche_hasta": 6, "repintar_precio": 400, "repintar_sin_cabina": 700, "calor_repintar": 6, "calor_sin_cabina": 9,
     "despiece_pct": 35, "calor_despiece": 8, "calor_exportar": 5, "exportar_quita": 3, "exportar_precio": 250, "calor_baja": 2,

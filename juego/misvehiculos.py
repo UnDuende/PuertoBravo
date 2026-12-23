@@ -19,7 +19,7 @@ import math
 import random
 
 from . import mundo as M
-from . import astillero, registro, vehiculo_ajustado
+from . import astillero, furgon_blindado, registro, vehiculo_ajustado
 from .menus import EntradaTexto, Menu, Opcion
 
 AJUSTES = {"tope_calle": 6, "chofer_espera_min": 25, "chofer_espera_max": 75, "chofer_busqueda_max": 2,
@@ -39,6 +39,9 @@ _LISTAS = {
 }
 LISTAS = {k: list(v) for k, v in _LISTAS.items()}
 NOMBRE_MAX = 30
+# Lo que se queda en la ficha de un vehículo de otra localidad al llevarlo a un garaje: todo menos dónde estaba.
+FICHA = ("modelo", "salud", "nombre", "mejoras", "litros", "km", "pinchada", "pinchos", "revision", "motor_aviso", "motor_roto", "palmares", "ajuste",
+         "robado", "alquilado", "ventanillas", "fb_sacas", "fb_baliza")
 
 
 def configurar(datos):
@@ -186,7 +189,7 @@ class MisVehiculos:
         viejo = viejos[0][1]
         if isinstance(viejo, dict):
             self.mis_lejos.remove(viejo)
-            ficha = {k: viejo[k] for k in ("modelo", "salud", "nombre", "mejoras", "litros", "km", "pinchada", "pinchos", "revision", "palmares", "ajuste") if k in viejo}
+            ficha = {k: viejo[k] for k in FICHA if k in viejo}
             nombre = viejo.get("nombre") or _modelo_nombre(self, viejo["modelo"])
         else:
             ficha, nombre = self._ficha_garaje(viejo), viejo.nombre
@@ -249,6 +252,7 @@ class MisVehiculos:
         ficha["salud"] = float(v.salud_max)
         ficha.pop("pinchada", None)
         ficha.pop("pinchos", None)
+        furgon_blindado.vaciar_ficha(ficha)                      # sus sacas se han quedado en el suelo
         mejoras = any((ficha.get("mejoras") or {}).values())
         if mejoras and not AJUSTES["seguro_mejoras"]:
             ficha["mejoras"] = {}                                # la póliza no cubre lo del taller: vuelve de serie
@@ -752,7 +756,7 @@ class MisVehiculos:
             return False
         if es_ficha:
             self.mis_lejos.remove(cosa)
-            g.append({k: cosa[k] for k in ("modelo", "salud", "nombre", "mejoras", "litros", "km", "pinchada", "pinchos", "revision", "palmares", "ajuste") if k in cosa})
+            g.append({k: cosa[k] for k in FICHA if k in cosa})
             nombre = cosa.get("nombre") or _modelo_nombre(self, cosa["modelo"])
         else:
             g.append(self._ficha_garaje(cosa))

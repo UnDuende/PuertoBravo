@@ -1899,6 +1899,7 @@
       "apartado_segundos": 40,
       "cerca": 8,
       "radio_garaje": 30,
+      "atras_metros": 4,
       "apartado_civiles": 40,
       "apartado_policia": 120,
       "ruido_metros": 60,
@@ -1914,10 +1915,10 @@
         "radial"
       ],
       "frases_robo": [
-        "Te llevas un furgón blindado. Atrás, en la caja fuerte, van {sacas} sacas de dinero. Ningún desguace lo quiere: lo que vale es lo de dentro. Puedes reventarlo, con granadas o a golpes, y coger las sacas del suelo, o abrir la caja con calma: en el garaje de una casa tuya o en un sitio apartado, donde no te vea nadie, con una radial de la ferretería. {baliza}Todo, en el móvil: El furgón blindado."
+        "Te llevas un furgón blindado con {sacas} sacas de dinero en la caja fuerte. Ahora, despista a la policía. {baliza}Después llévalo al garaje de una casa tuya, o a un sitio apartado con una radial de la ferretería, bájate y pulsa Intro junto a la parte de atrás para abrir la caja. También está en el móvil: El furgón blindado."
       ],
       "frases_robo_baliza": [
-        "Lleva una baliza que chiva a la central dónde está: parad[o|a], se puede arrancar. "
+        "Lleva una baliza que chiva dónde estás: para y arráncala, con Intro. "
       ],
       "frases_baliza": [
         "Por la radio de la policía: «La baliza del furgón robado lo sitúa cerca de {calle}.»"

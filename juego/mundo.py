@@ -201,7 +201,7 @@ SECCIONES_FAMILIA_VIDA = ("familia_vida", "planes_hijos", "sucesos_salida", "cri
                           "consejos_hijo", "contactos_hijo")
 # La vida social del foro (social_foro.json, 1.8.3): que te lleve alguien que conoces, el coche de tu pareja, los sueños de
 # la gente (y su catálogo), dormir en la calle (y los sitios) y tus contactos de la cárcel (social_foro.py y sus módulos)
-SECCIONES_SOCIAL_FORO = ("llevar_conocido", "coche_pareja", "suenos_gente", "suenos", "dormir_calle", "sitios_dormir", "contactos_carcel", "agresion_social")
+SECCIONES_SOCIAL_FORO = ("llevar_conocido", "coche_pareja", "suenos_gente", "suenos", "dormir_calle", "sitios_dormir", "contactos_carcel", "agresion_social", "recuperar_regalo")
 # Tu banda y tu placa, lo del foro (foro_banda.json, 1.8.3): el precio de la protección, prestar vehículos, tareas a varios,
 # el antiguo dueño de los locales, la reserva de la policía, los avisos que suben y la duración del día (foro_banda.py)
 SECCIONES_FORO_BANDA = ("proteccion_barrios", "niveles_proteccion", "prestamo_vehiculos", "clases_prestamo", "localidades_prestamo", "tareas_grupo",

@@ -84,7 +84,7 @@ _FRASES = {
     "frases_devolver": (tr("Devuelves una herramienta"), "{herramienta}, {sitio}"), "frases_devolver_caja": (tr("La guardas en tu caja"), "{herramienta}"),
     "frases_banco_dejar": (tr("La dejas en el banco"), "{herramienta}, {banco}"), "frases_banco_coger": (tr("La coges del banco"), "{herramienta}, {banco}"),
     "frases_llamada": (tr("Te llaman para ir a domicilio"), "{cliente}, {pide}"), "frases_domicilio_aceptar": (tr("Aceptas ir"), "{cliente}"),
-    "frases_domicilio_llegas": (tr("Llegas a domicilio"), "{cliente}"), "frases_sin_furgoneta": (tr("Llegas sin furgoneta"), ""),
+    "frases_domicilio_llegas": (tr("Llegas a domicilio"), "{cliente}"), "frases_sin_furgoneta": (tr("Llegas sin furgoneta"), "{vehiculos} y {metros}"),
     "frases_bajate": (tr("Llegas aún montad[o|a]"), ""), "frases_domicilio_caduca": (tr("Se cansan de esperarte"), "{cliente}"),
     "frases_domicilio_fin": (tr("Cobras a domicilio"), "{cliente}, {euros}, {hora}"), "frases_domicilio_mal": (tr("Cobras, pero no queda contento"), "{cliente}, {euros}, {hora}"),
     "frases_domicilio_nada": (tr("Te vas sin arreglarlo"), "{hora}"),

@@ -286,6 +286,7 @@ _NUM_FB = {
     "apartado_segundos": (tr("Segundos para abrirla en un sitio apartado, con la radial"), _G_NUM, "", 1, 600),
     "cerca": (tr("Metros del furgón a los que se puede trabajar en él"), _G_NUM, "", 1, 50),
     "radio_garaje": (tr("Metros de la casa a los que cuenta como tu garaje"), _G_NUM, "", 1, 200),
+    "atras_metros": (tr("Metros de la parte de atrás del furgón a los que Intro abre su menú"), _G_NUM, tr("Más lejos, solo si no hay otra cosa a mano."), 0, 20),
     "apartado_civiles": (tr("Metros sin nadie alrededor para que el sitio sea apartado"), _G_NUM, "", 0, 500),
     "apartado_policia": (tr("Metros sin policía alrededor para poder abrirlo"), _G_NUM, "", 0, 1000),
     "ruido_metros": (tr("Metros a los que se oye la radial"), _G_NUM, tr("Si alguien está así de cerca, te denuncian."), 0, 500),

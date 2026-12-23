@@ -8,6 +8,7 @@ from . import mundo as M
 from .combate import ayuda_arma, ficha_corta
 from .menus import Menu, Opcion
 from .suenos import regalado_a
+from . import recuperar_regalo
 from . import oficios_jugados
 from . import bingo, tragaperras
 from . import menus_carretera, menus_contrabando
@@ -585,6 +586,7 @@ def _casa(p, l):
             if 0 < j.estrellas <= 2 and not ajena:                # en casa de tu pareja no te escondes (mudanza.py)
                 lista.append(Opcion(tr("Esconderte hasta que la policía deje de buscarte"), esconderse,
                                     ayuda=tr("Pasan tres horas con las persianas bajadas y la policía deja de buscarte. Solo sale con uno o dos niveles de búsqueda.")))
+        lista += p.sis.furgon.opciones_garaje(l)                 # abrir dentro un furgón blindado guardado (furgon_blindado.py)
         for k, d in enumerate(garaje):
             lista.append(Opcion(tr('Sacar del garaje: {get}').format(get=(d.get('nombre', d['modelo']))), sacar(k),
                                 ayuda=tr("El vehículo sale a la calle, aparcado junto a la casa. Sigue siendo tuyo: no se pierde aunque te alejes.")))
@@ -1205,6 +1207,7 @@ def _negocio(p, l):
     if suyo:                                                 # se lo regalaste para su sueño: es suyo, no está en venta (foro 1047)
         _menu_lugar(p, l, [Opcion(tr("Este negocio es de {n}: se lo regalaste para su sueño. No está en venta").format(n=suyo),
                                   ayuda=tr("Lo lleva a su manera y lo que da es suyo, no tuyo. Puedes entrar como cliente.")),
+                           *recuperar_regalo.opciones_local(p, l),      # comprárselo o negociarlo (recuperar_regalo.py)
                            Opcion(tr("Descripción"), lambda: app.decir(l.desc, True), ayuda=tr("Dice cómo es este sitio."))])
         return
 

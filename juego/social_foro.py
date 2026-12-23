@@ -10,6 +10,7 @@ from .coche_pareja import CochePareja
 from .contactos_carcel import ContactosCarcel
 from .dormir_calle import DormirCalle
 from .i18n import tr
+from .recuperar_regalo import aviso_negocio, confirmar_regalo
 from .suenos import Suenos
 from .menus import Menu, Opcion
 
@@ -89,8 +90,9 @@ def opciones_ficha(p, pid, pers, refrescar):
         if p.cp_peticion():
             pe, f = p.cp_peticion()
             ops.append(Opcion(tr("Te pide tu {coche}: dejárselo").format(coche=p.cp_nombre_ficha(f)), lambda: decir(p.cp_responder(pers, True)),
-                              ayuda=tr("Sale de tu garaje y te lo devuelve en unos días. Os acerca.")))
+                              ayuda=tr("Se lo lleva de donde está y te lo devuelve en unos días en el mismo sitio. Os acerca.")))
             ops.append(Opcion(tr("Decirle que no te deja el coche"), lambda: decir(p.cp_responder(pers, False)), ayuda=tr("Le sienta algo mal.")))
+        ops += coche_pareja.opciones_reclamo(p, pers, decir)
     if suenos.activo(p):
         ops += _opciones_sueno(p, pers, decir)
     return ops
@@ -167,11 +169,14 @@ def _opciones_sueno(p, pers, decir):
     if s["tipo"] == "negocio":
         negocios = p.sn_negocios_tuyos(s)
         for l, _ in negocios:
-            ops.append(Opcion(tr("Regalarle tu negocio {local}").format(local=l.nombre), (lambda l=l: _en_persona(p, pers, lambda: decir(*_inv(p.sn_dar_negocio(pers, l))))),
-                              ayuda=tr("Se lo cedes, como al cederlo a su gente: sigue igual, pero es suyo y tú entras como cliente. Su sueño se cumple, si lo acepta. No se puede deshacer.")))
+            ops.append(Opcion(tr("Regalarle tu negocio {local}").format(local=l.nombre), (lambda l=l: _en_persona(p, pers, lambda: confirmar_regalo(
+                p, tr("¿Regalarle {local} a {n}?").format(local=l.nombre, n=pers["nombre"]), aviso_negocio(p), lambda: decir(*_inv(p.sn_dar_negocio(pers, l)))))),
+                              ayuda=tr("Se lo cedes, como al cederlo a su gente: sigue igual, pero es suyo y tú entras como cliente. Su sueño se cumple, si lo acepta. Antes de dárselo se te pregunta: no se puede deshacer.")))
     if s["tipo"] == "vehiculo":
         for g, f in p.sn_vehiculos_tuyos(s)[:6]:
-            ops.append(Opcion(tr("Regalarle tu {coche}").format(coche=p.cp_nombre_ficha(f)), (lambda g=g, f=f: _en_persona(p, pers, lambda: decir(*_inv(p.sn_dar_vehiculo(pers, g, f))))),
+            ops.append(Opcion(tr("Regalarle tu {coche}").format(coche=p.cp_nombre_ficha(f)), (lambda g=g, f=f: _en_persona(p, pers, lambda: confirmar_regalo(
+                p, tr("¿Regalarle tu {coche} a {n}?").format(coche=p.cp_nombre_ficha(f), n=pers["nombre"]), tr("Será suyo para siempre: no se puede recuperar."),
+                lambda: decir(*_inv(p.sn_dar_vehiculo(pers, g, f)))))),
                               ayuda=tr("Sale de tu garaje y es suyo para siempre. Su sueño se cumple, si lo acepta.")))
     return ops
 
