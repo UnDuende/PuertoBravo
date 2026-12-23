@@ -197,7 +197,12 @@ def main():
     if abierto is None:
         fallos.append("el juego actualizado no se abrió solo en siete minutos")
     else:
-        print("El juego actualizado se ha abierto solo a los %d segundos. Se deja doce segundos en marcha." % t_total)
+        print("El juego actualizado se ha abierto solo a los %d segundos. Se espera a que coloque las voces y se deja doce segundos más." % t_total)
+        puente = os.path.join(copia, "data", "datos", "voces_puente")
+        limite = time.time() + 120                               # colocar las voces, lo primero que hace, tarda más con el disco ocupado
+        while os.path.isdir(puente) and time.time() < limite:
+            time.sleep(0.5)
+        print("Las voces quedaron colocadas a los %d segundos de abrirse." % (time.time() - t0 - t_total))
         time.sleep(12)
         vivo = any(p[0] == abierto for p in procesos_de(copia))
         if not vivo:

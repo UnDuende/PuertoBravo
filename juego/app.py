@@ -109,6 +109,8 @@ class App:
         _voces.usar_config(self.cfg)                        # el idioma de las voces grabadas sale de las opciones
         if not pruebas:
             from . import voces
+            if os.path.isdir(voces.carpeta_puente()):         # son miles de archivos y tarda: que no parezca colgado (1.8.9)
+                self.voz.decir(tr('{NOMBRE}. Cargando, espera un momento.').format(NOMBRE=(NOMBRE)), True)
             voces.recoger_puente()                            # las voces que llegan tras actualizar desde una versión anterior
             voces.limpiar_antigua()                           # la carpeta de voces de las versiones anteriores ya no se usa
             voces.quitar_sin_idioma()                         # y las carpetas de historia sin idioma, de antes de la 1.7.2
