@@ -359,7 +359,7 @@ def menu_perfiles(app):
 NOMBRES_SUELTOS = {
     "teclas": tr("Teclas cambiadas"), "vol_sonidos": tr("Volumen de cada sonido"), "piloto_estilo": tr("Cómo conduce el piloto del GPS"),
     "voces_idioma": tr("Idioma de las voces grabadas"), "pack_sonidos": tr("Pack de sonidos"), "adultos": tr("Contenido para mayores de 18 años"),
-    "sucesos_apagados": tr("Sucesos callejeros que no salen"), "ia_activa": tr("Modo IA al hablar con la gente"), "ia_acciones": tr("Acciones del modo IA"), "ia_local_arranque": tr("El modelo local al abrir el juego"),
+    "sucesos_apagados": tr("Sucesos callejeros que no salen"), "nombres_lista": tr("Tus nombres para los peatones"), "ia_activa": tr("Modo IA al hablar con la gente"), "ia_acciones": tr("Acciones del modo IA"), "ia_local_arranque": tr("El modelo local al abrir el juego"),
     "mando_vibracion": tr("Vibración del mando"), "mando_textos": tr("Decir los botones del mando"), "mando_nombres": tr("Nombres de los botones del mando"), "vibracion_fuerza": tr("Fuerza de la vibración del mando"),
     "teclas_menus": tr("Las teclas cambiadas valen también en los menús"), "act_auto": tr("Buscar una versión nueva al arrancar"),
     "comp_auto": tr("Buscar componentes nuevos al arrancar"), "act_fuente": tr("De dónde se actualiza"), "act_instalar_solo": tr("Instalar las versiones nuevas sin preguntar"), "act_musica_radio": tr("Al actualizar, la música y la radio"),

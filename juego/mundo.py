@@ -146,6 +146,9 @@ SECCIONES_FORO_183 = ("detenidos_banda", "astillero", "mejoras_barco", "espectac
 # Cansarse al correr, caerse de la moto, las puertas de los pasajeros y los eléctricos (aliento_motos.json): aliento.py, motos.py,
 # pasajeros.py y vehiculos_electricos.py
 SECCIONES_ALIENTO_MOTOS = ("aliento", "caidas_moto", "puertas_pasajeros", "vehiculos_electricos")
+# La calle, la policía y el cielo (calle_cielo.json, 1.8.9): los avisos de policía que se quedan a medias, el helicóptero que dispara, los
+# aparatos que cruzan el cielo, los nombres de los peatones y cruzarte con quien conoces
+SECCIONES_CALLE_CIELO = ("aviso_pendientes", "helicoptero_ataque", "cielo_ambiente", "aparatos_cielo", "nombres_gente", "gente_conocida")
 # Las ayudas de accesibilidad de la 1.8.3 (accesibilidad.json, accesibilidad.py): los números y las frases de la velocidad del
 # juego, el tiempo de más y los minijuegos de reflejos, y los perfiles de ayudas del asistente del primer arranque
 SECCIONES_ACCESIBILIDAD = ("accesibilidad", "perfiles_ayudas", "orientacion", "exploracion", "bordes", "volante", "copiloto", "amenazas", "mira", "voz_avisos")
@@ -451,6 +454,17 @@ def solo_sin_conexion(datos, clave):
     return set((datos.get("solo_sin_conexion") or {}).get(clave) or ())
 
 
+def _secciones(d, archivo, claves):
+    """Pone en los datos las secciones de un archivo de data/datos. Si falta el archivo o una sección, quedan vacías."""
+    try:
+        leido = _leer_json(os.path.join(rutas.DATOS, archivo))
+    except (OSError, ValueError):
+        leido = {}
+    for clave in claves:
+        v = leido.get(clave, [])
+        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
+
+
 def cargar_datos(con_mods=True, traducir=True):
     """Lee datos/*.json y fusiona encima cualquier JSON de la carpeta mods. Con traducir, los textos quedan en el idioma
     del juego (los datos se escriben en español); el editor y lo que se manda al servidor los quieren tal cual."""
@@ -495,394 +509,71 @@ def cargar_datos(con_mods=True, traducir=True):
         vida = {}
     for clave in SECCIONES_VIDA:                               # ropa, complementos, protecciones, jornadas, combates, combustible, muebles, mejoras y tarifas
         d[clave] = list(vida.get(clave, []))
-    try:
-        ferro = _leer_json(os.path.join(rutas.DATOS, "ferrocarril.json"))
-    except (OSError, ValueError):
-        ferro = {}                                             # unos datos antiguos, sin ese archivo: vale lo de serie
-    for clave in SECCIONES_FERROCARRIL:
-        v = ferro.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        ocio = _leer_json(os.path.join(rutas.DATOS, "ocio.json"))
-    except (OSError, ValueError):
-        ocio = {}                                              # unos datos antiguos, sin el archivo: el tiempo libre vale lo de serie
-    for clave in SECCIONES_OCIO:
-        v = ocio.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        acus = _leer_json(os.path.join(rutas.DATOS, "acustica.json"))
-    except (OSError, ValueError):
-        acus = {}                                              # unos datos antiguos, sin el archivo: el sonido del mundo vale lo de serie
-    for clave in SECCIONES_ACUSTICA:
-        v = acus.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        lim = _leer_json(os.path.join(rutas.DATOS, "limpieza.json"))
-    except (OSError, ValueError):
-        lim = {}                                               # unos datos antiguos, sin el archivo: el agua limpia vale lo de serie
-    for clave in SECCIONES_LIMPIEZA:
-        v = lim.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        vca = _leer_json(os.path.join(rutas.DATOS, "vehiculos_calle.json"))
-    except (OSError, ValueError):
-        vca = {}                                               # unos datos antiguos, sin el archivo: los atropellos y la grúa valen lo de serie
-    for clave in SECCIONES_VEHICULOS_CALLE:
-        v = vca.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        igl = _leer_json(os.path.join(rutas.DATOS, "iglesias.json"))
-    except (OSError, ValueError):
-        igl = {}                                               # unos datos antiguos, sin el archivo: las iglesias valen lo de serie
-    for clave in SECCIONES_IGLESIAS:
-        v = igl.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        eu = _leer_json(os.path.join(rutas.DATOS, "estadio_universidad.json"))
-    except (OSError, ValueError):
-        eu = {}                                                # unos datos antiguos, sin el archivo: el estadio, la universidad y la biblioteca, vacíos
-    for clave in SECCIONES_ESTADIO:
-        v = eu.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        tmu = _leer_json(os.path.join(rutas.DATOS, "trabajos_mundo.json"))
-    except (OSError, ValueError):
-        tmu = {}                                               # unos datos antiguos, sin el archivo: la mina, el campo y el ferry valen lo de serie
-    for clave in SECCIONES_TRABAJOS_MUNDO:
-        v = tmu.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        mus = _leer_json(os.path.join(rutas.DATOS, "museos.json"))
-    except (OSError, ValueError):
-        mus = {}                                               # unos datos antiguos, sin el archivo: los museos valen lo de serie
-    for clave in SECCIONES_MUSEOS:
-        v = mus.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        jus = _leer_json(os.path.join(rutas.DATOS, "justicia.json"))
-    except (OSError, ValueError):
-        jus = {}                                               # unos datos antiguos, sin el archivo: el juicio y la cárcel valen lo de serie
-    for clave in SECCIONES_JUSTICIA:
-        v = jus.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        tal = _leer_json(os.path.join(rutas.DATOS, "talleres.json"))
-    except (OSError, ValueError):
-        tal = {}                                               # unos datos antiguos, sin el archivo: el oficio de mecánico vale lo de serie
-    for clave in SECCIONES_TALLERES:
-        v = tal.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        tac = _leer_json(os.path.join(rutas.DATOS, "tactica.json"))
-    except (OSError, ValueError):
-        tac = {}                                               # unos datos antiguos, sin el archivo: el mercado negro vale lo de serie
-    for clave in SECCIONES_TACTICA:
-        v = tac.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        bpr = _leer_json(os.path.join(rutas.DATOS, "banda_propia.json"))
-    except (OSError, ValueError):
-        bpr = {}                                               # unos datos antiguos, sin el archivo: la banda vale lo de serie
-    for clave in SECCIONES_BANDA_PROPIA:
-        v = bpr.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
+    _secciones(d, "ferrocarril.json", SECCIONES_FERROCARRIL)      # unos datos antiguos, sin ese archivo: vale lo de serie
+    _secciones(d, "ocio.json", SECCIONES_OCIO)      # unos datos antiguos, sin el archivo: el tiempo libre vale lo de serie
+    _secciones(d, "acustica.json", SECCIONES_ACUSTICA)      # unos datos antiguos, sin el archivo: el sonido del mundo vale lo de serie
+    _secciones(d, "limpieza.json", SECCIONES_LIMPIEZA)      # unos datos antiguos, sin el archivo: el agua limpia vale lo de serie
+    _secciones(d, "vehiculos_calle.json", SECCIONES_VEHICULOS_CALLE)      # unos datos antiguos, sin el archivo: los atropellos y la grúa valen lo de serie
+    _secciones(d, "iglesias.json", SECCIONES_IGLESIAS)      # unos datos antiguos, sin el archivo: las iglesias valen lo de serie
+    _secciones(d, "estadio_universidad.json", SECCIONES_ESTADIO)      # unos datos antiguos, sin el archivo: el estadio, la universidad y la biblioteca, vacíos
+    _secciones(d, "trabajos_mundo.json", SECCIONES_TRABAJOS_MUNDO)      # unos datos antiguos, sin el archivo: la mina, el campo y el ferry valen lo de serie
+    _secciones(d, "museos.json", SECCIONES_MUSEOS)      # unos datos antiguos, sin el archivo: los museos valen lo de serie
+    _secciones(d, "justicia.json", SECCIONES_JUSTICIA)      # unos datos antiguos, sin el archivo: el juicio y la cárcel valen lo de serie
+    _secciones(d, "talleres.json", SECCIONES_TALLERES)      # unos datos antiguos, sin el archivo: el oficio de mecánico vale lo de serie
+    _secciones(d, "tactica.json", SECCIONES_TACTICA)      # unos datos antiguos, sin el archivo: el mercado negro vale lo de serie
+    _secciones(d, "banda_propia.json", SECCIONES_BANDA_PROPIA)      # unos datos antiguos, sin el archivo: la banda vale lo de serie
     try:
         vpr = _leer_json(os.path.join(rutas.DATOS, "vida_protagonista.json"))
     except (OSError, ValueError):
         vpr = {}                                               # unos datos antiguos, sin el archivo: la vida del protagonista vale lo de serie
-    try:
-        tru = _leer_json(os.path.join(rutas.DATOS, "trucos.json"))
-    except (OSError, ValueError):
-        tru = {}                                               # unos datos antiguos, sin el archivo: no hay trucos
-    for clave in SECCIONES_TRUCOS:
-        v = tru.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
+    _secciones(d, "trucos.json", SECCIONES_TRUCOS)      # unos datos antiguos, sin el archivo: no hay trucos
     # las armas de los trucos (la mina, el lanzallamas, el extintor) son de la partida sin conexión, como las de Rocaviva:
     # el servidor no las conoce y no entran en la huella del mundo
     apuntar_sin_conexion(d, {"armas": d["armas_trucos"]})
     for clave in SECCIONES_VIDA_PROT:
         v = vpr.get(clave, [])
         d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        f183 = _leer_json(os.path.join(rutas.DATOS, "foro_183.json"))
-    except (OSError, ValueError):
-        f183 = {}                                              # unos datos antiguos, sin el archivo: valen lo de serie, sin funciones
-    for clave in SECCIONES_FORO_183:
-        v = f183.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        aga = _leer_json(os.path.join(rutas.DATOS, "agenda_ayudas.json"))
-    except (OSError, ValueError):
-        aga = {}                                               # unos datos antiguos, sin el archivo: la agenda y las ayudas valen lo de serie
-    for clave in SECCIONES_AGENDA_AYUDAS:
-        v = aga.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        sso = _leer_json(os.path.join(rutas.DATOS, "servidor_social.json"))
-    except (OSError, ValueError):
-        sso = {}                                               # unos datos antiguos, sin el archivo: la calle entre jugadores vale lo de serie
-    for clave in SECCIONES_SERVIDOR_SOCIAL:
-        v = sso.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        alm = _leer_json(os.path.join(rutas.DATOS, "aliento_motos.json"))
-    except (OSError, ValueError):
-        alm = {}                                               # unos datos antiguos, sin el archivo: el aliento, las caídas y las puertas valen lo de serie
-    for clave in SECCIONES_ALIENTO_MOTOS:
-        v = alm.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        mvd = _leer_json(os.path.join(rutas.DATOS, "mente_vida.json"))
-    except (OSError, ValueError):
-        mvd = {}                                               # unos datos antiguos, sin el archivo: la mente y la vida que sigue valen lo de serie
-    for clave in SECCIONES_MENTE_VIDA:
-        v = mvd.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        acc = _leer_json(os.path.join(rutas.DATOS, "accesibilidad.json"))
-    except (OSError, ValueError):
-        acc = {}                                               # unos datos antiguos, sin el archivo: las ayudas valen lo de serie
-    for clave in SECCIONES_ACCESIBILIDAD:
-        v = acc.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        f183c = _leer_json(os.path.join(rutas.DATOS, "foro_183c.json"))
-    except (OSError, ValueError):
-        f183c = {}                                             # unos datos antiguos, sin el archivo: valen lo de serie
-    for clave in SECCIONES_FORO_183C:
-        v = f183c.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        fam = _leer_json(os.path.join(rutas.DATOS, "familia.json"))
-    except (OSError, ValueError):
-        fam = {}                                               # unos datos antiguos, sin el archivo: los hijos valen lo de serie
-    for clave in SECCIONES_FAMILIA:
-        v = fam.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        crm = _leer_json(os.path.join(rutas.DATOS, "crimen_memoria.json"))
-    except (OSError, ValueError):
-        crm = {}                                               # unos datos antiguos, sin el archivo: el crimen con memoria vale lo de serie
-    for clave in SECCIONES_CRIMEN_MEMORIA:
-        v = crm.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        mcu = _leer_json(os.path.join(rutas.DATOS, "mundo_cuenta.json"))
-    except (OSError, ValueError):
-        mcu = {}                                               # unos datos antiguos, sin el archivo: el tiempo, el periódico y las fiestas valen lo de serie
-    for clave in SECCIONES_MUNDO_CUENTA:
-        v = mcu.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        pod = _leer_json(os.path.join(rutas.DATOS, "poder.json"))
-    except (OSError, ValueError):
-        pod = {}                                               # unos datos antiguos, sin el archivo: los secretos y la política valen lo de serie
-    for clave in SECCIONES_PODER:
-        v = pod.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        gof = _leer_json(os.path.join(rutas.DATOS, "golpes_oficios.json"))
-    except (OSError, ValueError):
-        gof = {}                                               # unos datos antiguos, sin el archivo: los golpes, oficios y encargos valen lo de serie
-    for clave in SECCIONES_GOLPES_OFICIOS:
-        v = gof.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        mud = _leer_json(os.path.join(rutas.DATOS, "mudanza.json"))
-    except (OSError, ValueError):
-        mud = {}                                               # unos datos antiguos, sin el archivo: mudarte a casa de tu pareja vale lo de serie
-    for clave in SECCIONES_MUDANZA:
-        v = mud.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        fpe = _leer_json(os.path.join(rutas.DATOS, "familia_peligro.json"))
-    except (OSError, ValueError):
-        fpe = {}                                               # unos datos antiguos, sin el archivo: tu familia en peligro vale lo de serie
-    for clave in SECCIONES_FAMILIA_PELIGRO:
-        v = fpe.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        fvi = _leer_json(os.path.join(rutas.DATOS, "familia_vida.json"))
-    except (OSError, ValueError):
-        fvi = {}                                               # unos datos antiguos, sin el archivo: las salidas y los hijos adultos valen lo de serie
-    for clave in SECCIONES_FAMILIA_VIDA:
-        v = fvi.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        sfo = _leer_json(os.path.join(rutas.DATOS, "social_foro.json"))
-    except (OSError, ValueError):
-        sfo = {}                                               # unos datos antiguos, sin el archivo: la vida social del foro vale lo de serie
-    for clave in SECCIONES_SOCIAL_FORO:
-        v = sfo.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        fba = _leer_json(os.path.join(rutas.DATOS, "foro_banda.json"))
-    except (OSError, ValueError):
-        fba = {}                                               # unos datos antiguos, sin el archivo: tu banda y tu placa valen lo de serie
-    for clave in SECCIONES_FORO_BANDA:
-        v = fba.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        joy = _leer_json(os.path.join(rutas.DATOS, "joyeria.json"))
-    except (OSError, ValueError):
-        joy = {}                                               # unos datos antiguos, sin el archivo: la joyería vale lo de serie
-    for clave in SECCIONES_JOYERIA:
-        v = joy.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        cons = _leer_json(os.path.join(rutas.DATOS, "constructor.json"))
-    except (OSError, ValueError):
-        cons = {}                                              # unos datos antiguos, sin el archivo: el modo constructor vale lo de serie
-    for clave in SECCIONES_CONSTRUCTOR:
-        v = cons.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        alc = _leer_json(os.path.join(rutas.DATOS, "alcaldia.json"))
-    except (OSError, ValueError):
-        alc = {}                                               # unos datos antiguos, sin el archivo: la alcaldía vale lo de serie
-    for clave in SECCIONES_ALCALDIA:
-        v = alc.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        pgo = _leer_json(os.path.join(rutas.DATOS, "policia_golpes.json"))
-    except (OSError, ValueError):
-        pgo = {}                                               # unos datos antiguos, sin el archivo: la policía en los golpes vale lo de serie
-    for clave in SECCIONES_POLICIA_GOLPES:
-        v = pgo.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        cao = _leer_json(os.path.join(rutas.DATOS, "caos.json"))
-    except (OSError, ValueError):
-        cao = {}                                               # unos datos antiguos, sin el archivo: el caos vale lo de serie
-    for clave in SECCIONES_CAOS:
-        v = cao.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        pta = _leer_json(os.path.join(rutas.DATOS, "portatil.json"))
-    except (OSError, ValueError):
-        pta = {}                                               # unos datos antiguos, sin el archivo: el portátil vale lo de serie
-    for clave in SECCIONES_PORTATIL:
-        v = pta.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        vco = _leer_json(os.path.join(rutas.DATOS, "vida_cotidiana.json"))
-    except (OSError, ValueError):
-        vco = {}                                               # unos datos antiguos, sin el archivo: la pareja, el café y la venta de casas valen lo de serie
-    for clave in SECCIONES_VIDA_COTIDIANA:
-        v = vco.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        evo = _leer_json(os.path.join(rutas.DATOS, "evolucion.json"))
-    except (OSError, ValueError):
-        evo = {}                                               # unos datos antiguos, sin el archivo: todo esto vale lo de serie
-    for clave in SECCIONES_EVOLUCION:
-        v = evo.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        inq = _leer_json(os.path.join(rutas.DATOS, "inquilinos.json"))
-    except (OSError, ValueError):
-        inq = {}                                               # unos datos antiguos, sin el archivo: el trato con los inquilinos vale lo de serie
-    for clave in SECCIONES_INQUILINOS:
-        v = inq.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        cel = _leer_json(os.path.join(rutas.DATOS, "contenido_en_linea.json"))
-    except (OSError, ValueError):
-        cel = {}                                               # unos datos antiguos, sin el archivo: nada más se juega en línea
-    for clave in SECCIONES_CONTENIDO_EN_LINEA:
-        v = cel.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        tic = _leer_json(os.path.join(rutas.DATOS, "tiendas_casa.json"))
-    except (OSError, ValueError):
-        tic = {}                                               # unos datos antiguos, sin el archivo: vale lo de serie
-    for clave in SECCIONES_TIENDAS_CASA:
-        v = tic.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        cla = _leer_json(os.path.join(rutas.DATOS, "clasificaciones.json"))
-    except (OSError, ValueError):
-        cla = {}                                               # unos datos antiguos, sin el archivo: no hay tablas ni salones
-    for clave in SECCIONES_CLASIFICACIONES:
-        v = cla.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        car = _leer_json(os.path.join(rutas.DATOS, "carreteras.json"))
-    except (OSError, ValueError):
-        car = {}                                               # unos datos antiguos, sin el archivo: las carreteras valen lo de serie
-    for clave in SECCIONES_CARRETERA:
-        v = car.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        sno = _leer_json(os.path.join(rutas.DATOS, "suenos_noche.json"))
-    except (OSError, ValueError):
-        sno = {}                                               # unos datos antiguos, sin el archivo: sin sueños, y la voluntad y el tiempo real de serie
-    for clave in SECCIONES_SUENOS_NOCHE:
-        v = sno.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        mrl = _leer_json(os.path.join(rutas.DATOS, "marli.json"))
-    except (OSError, ValueError):
-        mrl = {}                                               # unos datos antiguos, sin el archivo: Marli con lo de serie y sin protecciones
-    for clave in SECCIONES_MARLI:
-        v = mrl.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        vho = _leer_json(os.path.join(rutas.DATOS, "vida_honrada.json"))
-    except (OSError, ValueError):
-        vho = {}                                               # unos datos antiguos, sin el archivo: los números de serie, sin rasgos ni concursos
-    for clave in SECCIONES_VIDA_HONRADA:
-        v = vho.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        civ = _leer_json(os.path.join(rutas.DATOS, "vida_civica.json"))
-    except (OSError, ValueError):
-        civ = {}                                               # unos datos antiguos, sin el archivo: sin rescates graves, juicios orales ni informante
-    for clave in SECCIONES_VIDA_CIVICA:
-        v = civ.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        est = _leer_json(os.path.join(rutas.DATOS, "estilos.json"))
-    except (OSError, ValueError):
-        est = {}                                               # unos datos antiguos, sin el archivo: sin estilos que elegir
-    for clave in SECCIONES_ESTILOS:
-        v = est.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        avm = _leer_json(os.path.join(rutas.DATOS, "avisos_movil.json"))
-    except (OSError, ValueError):
-        avm = {}                                               # unos datos antiguos, sin el archivo: los números y las frases de serie
-    for clave in SECCIONES_AVISOS_MOVIL:
-        v = avm.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        nat = _leer_json(os.path.join(rutas.DATOS, "naturaleza.json"))
-    except (OSError, ValueError):
-        nat = {}                                               # unos datos antiguos, sin el archivo: sin entornos ni animales que ver
-    for clave in SECCIONES_NATURALEZA:
-        v = nat.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        rgm = _leer_json(os.path.join(rutas.DATOS, "reglas_mundo.json"))
-    except (OSError, ValueError):
-        rgm = {}                                               # unos datos antiguos, sin el archivo: ni sucesos por fases ni acciones de los sitios
-    for clave in SECCIONES_REGLAS_MUNDO:
-        v = rgm.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        stk = _leer_json(os.path.join(rutas.DATOS, "almacenes.json"))
-    except (OSError, ValueError):
-        stk = {}                                               # unos datos antiguos, sin el archivo: los números de serie y ninguna planta produce
-    for clave in SECCIONES_ALMACENES:
-        v = stk.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        rel = _leer_json(os.path.join(rutas.DATOS, "relaciones.json"))
-    except (OSError, ValueError):
-        rel = {}                                               # unos datos antiguos, sin el archivo: nadie tiene adicciones ni hay ceremonias que celebrar
-    for clave in SECCIONES_RELACIONES:
-        v = rel.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
+    _secciones(d, "foro_183.json", SECCIONES_FORO_183)      # unos datos antiguos, sin el archivo: valen lo de serie, sin funciones
+    _secciones(d, "agenda_ayudas.json", SECCIONES_AGENDA_AYUDAS)      # unos datos antiguos, sin el archivo: la agenda y las ayudas valen lo de serie
+    _secciones(d, "servidor_social.json", SECCIONES_SERVIDOR_SOCIAL)      # unos datos antiguos, sin el archivo: la calle entre jugadores vale lo de serie
+    _secciones(d, "aliento_motos.json", SECCIONES_ALIENTO_MOTOS)      # unos datos antiguos, sin el archivo: el aliento, las caídas y las puertas valen lo de serie
+    _secciones(d, "calle_cielo.json", SECCIONES_CALLE_CIELO)      # unos datos antiguos, sin el archivo: la calle y el cielo valen lo de serie
+    _secciones(d, "mente_vida.json", SECCIONES_MENTE_VIDA)      # unos datos antiguos, sin el archivo: la mente y la vida que sigue valen lo de serie
+    _secciones(d, "accesibilidad.json", SECCIONES_ACCESIBILIDAD)      # unos datos antiguos, sin el archivo: las ayudas valen lo de serie
+    _secciones(d, "foro_183c.json", SECCIONES_FORO_183C)      # unos datos antiguos, sin el archivo: valen lo de serie
+    _secciones(d, "familia.json", SECCIONES_FAMILIA)      # unos datos antiguos, sin el archivo: los hijos valen lo de serie
+    _secciones(d, "crimen_memoria.json", SECCIONES_CRIMEN_MEMORIA)      # unos datos antiguos, sin el archivo: el crimen con memoria vale lo de serie
+    _secciones(d, "mundo_cuenta.json", SECCIONES_MUNDO_CUENTA)      # unos datos antiguos, sin el archivo: el tiempo, el periódico y las fiestas valen lo de serie
+    _secciones(d, "poder.json", SECCIONES_PODER)      # unos datos antiguos, sin el archivo: los secretos y la política valen lo de serie
+    _secciones(d, "golpes_oficios.json", SECCIONES_GOLPES_OFICIOS)      # unos datos antiguos, sin el archivo: los golpes, oficios y encargos valen lo de serie
+    _secciones(d, "mudanza.json", SECCIONES_MUDANZA)      # unos datos antiguos, sin el archivo: mudarte a casa de tu pareja vale lo de serie
+    _secciones(d, "familia_peligro.json", SECCIONES_FAMILIA_PELIGRO)      # unos datos antiguos, sin el archivo: tu familia en peligro vale lo de serie
+    _secciones(d, "familia_vida.json", SECCIONES_FAMILIA_VIDA)      # unos datos antiguos, sin el archivo: las salidas y los hijos adultos valen lo de serie
+    _secciones(d, "social_foro.json", SECCIONES_SOCIAL_FORO)      # unos datos antiguos, sin el archivo: la vida social del foro vale lo de serie
+    _secciones(d, "foro_banda.json", SECCIONES_FORO_BANDA)      # unos datos antiguos, sin el archivo: tu banda y tu placa valen lo de serie
+    _secciones(d, "joyeria.json", SECCIONES_JOYERIA)      # unos datos antiguos, sin el archivo: la joyería vale lo de serie
+    _secciones(d, "constructor.json", SECCIONES_CONSTRUCTOR)      # unos datos antiguos, sin el archivo: el modo constructor vale lo de serie
+    _secciones(d, "alcaldia.json", SECCIONES_ALCALDIA)      # unos datos antiguos, sin el archivo: la alcaldía vale lo de serie
+    _secciones(d, "policia_golpes.json", SECCIONES_POLICIA_GOLPES)      # unos datos antiguos, sin el archivo: la policía en los golpes vale lo de serie
+    _secciones(d, "caos.json", SECCIONES_CAOS)      # unos datos antiguos, sin el archivo: el caos vale lo de serie
+    _secciones(d, "portatil.json", SECCIONES_PORTATIL)      # unos datos antiguos, sin el archivo: el portátil vale lo de serie
+    _secciones(d, "vida_cotidiana.json", SECCIONES_VIDA_COTIDIANA)      # unos datos antiguos, sin el archivo: la pareja, el café y la venta de casas valen lo de serie
+    _secciones(d, "evolucion.json", SECCIONES_EVOLUCION)      # unos datos antiguos, sin el archivo: todo esto vale lo de serie
+    _secciones(d, "inquilinos.json", SECCIONES_INQUILINOS)      # unos datos antiguos, sin el archivo: el trato con los inquilinos vale lo de serie
+    _secciones(d, "contenido_en_linea.json", SECCIONES_CONTENIDO_EN_LINEA)      # unos datos antiguos, sin el archivo: nada más se juega en línea
+    _secciones(d, "tiendas_casa.json", SECCIONES_TIENDAS_CASA)      # unos datos antiguos, sin el archivo: vale lo de serie
+    _secciones(d, "clasificaciones.json", SECCIONES_CLASIFICACIONES)      # unos datos antiguos, sin el archivo: no hay tablas ni salones
+    _secciones(d, "carreteras.json", SECCIONES_CARRETERA)      # unos datos antiguos, sin el archivo: las carreteras valen lo de serie
+    _secciones(d, "suenos_noche.json", SECCIONES_SUENOS_NOCHE)      # unos datos antiguos, sin el archivo: sin sueños, y la voluntad y el tiempo real de serie
+    _secciones(d, "marli.json", SECCIONES_MARLI)      # unos datos antiguos, sin el archivo: Marli con lo de serie y sin protecciones
+    _secciones(d, "vida_honrada.json", SECCIONES_VIDA_HONRADA)      # unos datos antiguos, sin el archivo: los números de serie, sin rasgos ni concursos
+    _secciones(d, "vida_civica.json", SECCIONES_VIDA_CIVICA)      # unos datos antiguos, sin el archivo: sin rescates graves, juicios orales ni informante
+    _secciones(d, "estilos.json", SECCIONES_ESTILOS)      # unos datos antiguos, sin el archivo: sin estilos que elegir
+    _secciones(d, "avisos_movil.json", SECCIONES_AVISOS_MOVIL)      # unos datos antiguos, sin el archivo: los números y las frases de serie
+    _secciones(d, "naturaleza.json", SECCIONES_NATURALEZA)      # unos datos antiguos, sin el archivo: sin entornos ni animales que ver
+    _secciones(d, "reglas_mundo.json", SECCIONES_REGLAS_MUNDO)      # unos datos antiguos, sin el archivo: ni sucesos por fases ni acciones de los sitios
+    _secciones(d, "almacenes.json", SECCIONES_ALMACENES)      # unos datos antiguos, sin el archivo: los números de serie y ninguna planta produce
+    _secciones(d, "relaciones.json", SECCIONES_RELACIONES)      # unos datos antiguos, sin el archivo: nadie tiene adicciones ni hay ceremonias que celebrar
     try:
         vco = _leer_json(os.path.join(rutas.DATOS, "vida_comun.json"))
     except (OSError, ValueError):
@@ -893,20 +584,8 @@ def cargar_datos(con_mods=True, traducir=True):
     # para los jugadores de la 1.8.3, y de lo que se manda al servidor (1.8.4)
     _fuera = d["solo_sin_conexion"].setdefault("lugares", [])
     _fuera += [str(l["id"]) for l in d["ciudad"].get("lugares", []) if isinstance(l, dict) and l.get("tipo") == "joyeria" and l.get("id") and str(l["id"]) not in _fuera]
-    try:
-        mesa =_leer_json(os.path.join(rutas.DATOS, "ocio_mesa.json"))
-    except (OSError, ValueError):
-        mesa = {}                                              # unos datos antiguos, sin el archivo: los juegos de mesa y lo demás valen lo de serie
-    for clave in SECCIONES_OCIO_MESA:
-        v = mesa.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
-    try:
-        mej = _leer_json(os.path.join(rutas.DATOS, "mejoras_foro.json"))
-    except (OSError, ValueError):
-        mej = {}                                               # unos datos antiguos, sin el archivo: ceder, los guardias y el divorcio valen lo de serie
-    for clave in SECCIONES_MEJORAS:
-        v = mej.get(clave, [])
-        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
+    _secciones(d, "ocio_mesa.json", SECCIONES_OCIO_MESA)      # unos datos antiguos, sin el archivo: los juegos de mesa y lo demás valen lo de serie
+    _secciones(d, "mejoras_foro.json", SECCIONES_MEJORAS)      # unos datos antiguos, sin el archivo: ceder, los guardias y el divorcio valen lo de serie
     from . import gente
     try:
         gen = _leer_json(os.path.join(rutas.DATOS, "gente.json"))
@@ -948,6 +627,8 @@ def cargar_datos(con_mods=True, traducir=True):
         secciones_mod += SECCIONES_TIENDAS_CASA
         secciones_mod += SECCIONES_CLASIFICACIONES
         secciones_mod += SECCIONES_SUENOS_NOCHE + SECCIONES_MARLI + SECCIONES_VIDA_HONRADA + SECCIONES_VIDA_CIVICA + SECCIONES_ESTILOS + SECCIONES_ALMACENES + SECCIONES_RELACIONES + SECCIONES_NATURALEZA + SECCIONES_REGLAS_MUNDO + SECCIONES_AVISOS_MOVIL + SECCIONES_VIDA_COMUN
+        secciones_mod += SECCIONES_CLASIFICACIONES + SECCIONES_CALLE_CIELO
+        secciones_mod += SECCIONES_SUENOS_NOCHE + SECCIONES_MARLI + SECCIONES_VIDA_HONRADA + SECCIONES_VIDA_CIVICA + SECCIONES_ESTILOS + SECCIONES_ALMACENES + SECCIONES_RELACIONES + SECCIONES_NATURALEZA
         nombres = sorted(os.listdir(rutas.MODS))
         choques = choques_mods.Choques()                         # de dónde viene cada entrada, para avisar de lo que se pisa (issues 180 y 182)
         choques.juego(d)
@@ -1214,6 +895,7 @@ def configurar_modulos(d):
     from . import foro_banda, proteccion_barrios, prestamo_vehiculos, tareas_grupo, antiguo_dueno, reserva_policia, duracion_dia, policia_equipo, academia_policia, policia_dureza      # noqa: F401  (tu banda y tu placa, 1.8.3: apuntan sus ajustes al cargarse)
     from . import contrabando_pesado                           # noqa: F401  (el contrabando en los tráileres: apunta sus ajustes al cargarse)
     from . import agronomia, sanidad_cultivos, registro_productos, certificacion_campo, agua_campo     # noqa: F401  (el campo: apuntan sus ajustes al cargarse)
+    from . import aviso_pendientes, cielo_ambiente, gente_conocida, helicoptero_ataque, nombres_gente      # noqa: F401  (la calle y el cielo: apuntan sus ajustes al cargarse)
     ajustes.configurar_todos(d)
     from . import acustica                                       # cómo suena el mundo: grupos, ecos, suelas, lluvia y locales
     acustica.configurar(d)

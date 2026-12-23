@@ -271,12 +271,13 @@ class Combate:
         if self.truco_fijar_objeto():                           # la Q con la categoría de objetos: al GPS (trucos.py)
             return None
         lista = self.truco_objetivos(any_)                      # la Q recorre la categoría elegida (trucos.py)
-        if lista is None:
-            lista = self._objetivos(any_)
+        filtro = self.sis.fijar_filtro
+        if lista is None:                                       # todos, las bandas, la policía o los peatones, con Alt Q (fijar_filtro.py)
+            lista = self._objetivos(True) if any_ else filtro.sola() if callar else filtro.lista()
         if not lista:
             self.objetivo = None
             if not callar:
-                self.decir(tr("No hay enemigos cerca.") if not any_ else tr("No hay nadie cerca."), True)
+                self.decir(filtro.nadie() if not any_ else tr("No hay nadie cerca."), True)
             return None
         if self.objetivo in lista:
             self.objetivo = lista[(lista.index(self.objetivo) + 1) % len(lista)]
@@ -344,7 +345,7 @@ class Combate:
         if o is not None and (o.muerto or o.dist(x, y) > max(a["alcance"], 60) * 1.5):
             o = None
         if o is None or (not fuego and o.dist(x, y) > a["alcance"]):
-            cand = [e for e in self._objetivos(False) if e.dist(x, y) <= a["alcance"]]
+            cand = [e for e in self.sis.fijar_filtro.sola() if e.dist(x, y) <= a["alcance"]]
             if not cand and not fuego:
                 cand = [p for p in self.personas if not p.muerto and p.tipo not in ("aliado", "perro") and p.dist(x, y) <= a["alcance"] and not caos.excluir_peaton(self, p)]
             if cand and (self.cfg["punteria"] == "completa" or not fuego):
@@ -584,6 +585,7 @@ class Combate:
         dano = self.truco_golpe(p, dano, atropello)              # crecer, el Espíritu y los atropellos de los trucos (trucos.py)
         if self.se_rinde_con(p, dano):                           # uno al que hay que asustar o detener: se rinde en vez de caer
             return
+        self.sis.gente_conocida.al_golpe(p, atropello)           # alguien que conoces y te has cruzado por la calle (gente_conocida.py)
         if self.sis.noqueo.al_golpe(p, dano, atropello):         # queda KO en vez de caer, o ya lo estaba (noqueo.py)
             return
         p.activo = True                                         # quien recibe un disparo deja de esperar: va a por ti
@@ -592,6 +594,7 @@ class Combate:
             p.muerto = True
             p.t_estado = self.t
             self.son("muerte_npc", xy=(p.x, p.y), ref=6, tono=p.tono)
+            self.sis.gente_conocida.al_caer(p)
             if getattr(p, "caza", False):                        # quien buscabas por una recompensa: se cobra lo de como sea (recompensas.py)
                 self.caza_muerto(p)
             if not getattr(p, "inofensivo", False) and not getattr(p, "deportivo", False):

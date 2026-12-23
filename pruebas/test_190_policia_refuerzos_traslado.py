@@ -4,6 +4,8 @@ uniforme y la dotación del turno (agente_servicio.py).
 Se juega como una persona: el aviso de robo con atracadores que huyen, Mayúsculas J y la emisora, Intro para esposar y
 para meter al detenido en el coche patrulla, y el menú de la comisaría.
 """
+import math
+
 import pygame
 import pytest
 
@@ -32,6 +34,11 @@ def _robo(robot, p, n=2, plan="huye"):
     _solo_avisos(p, "robo")
     p.datos["avisos_policia"] = [dict(p.datos["avisos_policia"][0], n_min=n, n_max=n)]
     a = _aviso(robot, p)
+    coms = [c for c in p.mundo.lugares.values() if c.tipo == "comisaria"]
+    lejos = lambda q: min(math.hypot(q.x - c.x, q.y - c.y) for c in coms) > 200        # al lado de una comisaría, al detenido se le entrega allí mismo
+    if not lejos(a["lugar"]):
+        l = next(q for q in p.mundo.lugares.values() if q.tipo == a["lugar"].tipo and lejos(q))
+        a["lugar"], a["lugar_xy"] = l, (l.x, l.y)
     l = a["lugar"]
     p.j.x, p.j.y = p.mundo.punto_libre(l.x, l.y)
     robot.frames(2)

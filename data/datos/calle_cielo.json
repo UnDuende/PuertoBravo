@@ -1,0 +1,201 @@
+{
+  "aviso_pendientes": [
+    {
+      "id": "general",
+      "plazo_largo": 480,
+      "plazo_normal": 240,
+      "plazo_corto": 120,
+      "plazo_aviso": 30,
+      "paga_cierre": 60,
+      "gps_metros": 14,
+      "frases_cierre_aviso": [
+        "Central: el aviso lleva un rato sin novedades. Si en {s} segundos no hay cambios, se cierra."
+      ],
+      "frases_cierre": [
+        "Central: el aviso se cierra, que hacen falta patrullas en otro sitio."
+      ],
+      "frases_cierre_rendidos": [
+        "Una unidad se lleva a {nombres}."
+      ],
+      "frases_cierre_escapan": [
+        "Sin detener: {nombres}."
+      ]
+    }
+  ],
+  "helicoptero_ataque": [
+    {
+      "id": "general",
+      "nivel": 5,
+      "tiros": 6,
+      "tiro_cada": 0.16,
+      "primera_espera": 10,
+      "espera_normal": 28,
+      "espera_dura": 18,
+      "espera_implacable": 11,
+      "aviso_normal": 6,
+      "aviso_dura": 5,
+      "aviso_implacable": 4,
+      "acierto_normal": 25,
+      "acierto_dura": 35,
+      "acierto_implacable": 50,
+      "dano_normal": 6,
+      "dano_dura": 8,
+      "dano_implacable": 11,
+      "agachado": 60,
+      "vehiculo_dano": 150,
+      "vehiculo_pasa": 25,
+      "frases_aviso": [
+        "¡Última advertencia! ¡Alto o abrimos fuego!",
+        "¡Deténgase ahora mismo o disparamos!",
+        "¡Tenemos orden de disparar! ¡Al suelo!"
+      ],
+      "frases_consejo": [
+        "Tienes {s} segundos: pégate a una fachada, ponte a cubierto con Mayúsculas X o entra en un edificio."
+      ],
+      "frases_consejo_coche": [
+        "Tienes {s} segundos: métete en un garaje, o bájate y pégate a una fachada."
+      ],
+      "frases_sin_tiro": [
+        "El helicóptero no tiene tiro: estás a cubierto."
+      ],
+      "frases_dispara": [
+        "¡El helicóptero te dispara!"
+      ],
+      "frases_falla": [
+        "La ráfaga pasa a tu lado."
+      ]
+    }
+  ],
+  "cielo_ambiente": [
+    {
+      "id": "general",
+      "pocos_min": 600,
+      "pocos_max": 1200,
+      "normal_min": 240,
+      "normal_max": 540,
+      "muchos_min": 80,
+      "muchos_max": 200,
+      "recorrido": 650,
+      "desvio_max": 160,
+      "dentro_espera": 20
+    }
+  ],
+  "aparatos_cielo": [
+    {
+      "id": "avion_pasajeros",
+      "nombre": "Avión de pasajeros",
+      "sonido": "avion",
+      "velocidad": 75,
+      "altura": 90,
+      "volumen": 80,
+      "tono": 0.75,
+      "peso": 5,
+      "frase": "Un avión de pasajeros cruza el cielo, muy alto, hacia el {hacia}."
+    },
+    {
+      "id": "avion_carga",
+      "nombre": "Avión de carga",
+      "sonido": "avion",
+      "velocidad": 60,
+      "altura": 70,
+      "volumen": 95,
+      "tono": 0.6,
+      "peso": 2,
+      "frase": "Un avión de carga pasa pesado y ronco hacia el {hacia}."
+    },
+    {
+      "id": "avioneta",
+      "nombre": "Avioneta",
+      "sonido": "motor_avioneta",
+      "velocidad": 45,
+      "altura": 45,
+      "volumen": 80,
+      "tono": 1.0,
+      "peso": 4,
+      "frase": "Una avioneta pasa zumbando hacia el {hacia}."
+    },
+    {
+      "id": "helicoptero_paseo",
+      "nombre": "Helicóptero de paseo",
+      "sonido": "motor_helicoptero",
+      "velocidad": 40,
+      "altura": 40,
+      "volumen": 75,
+      "tono": 1.05,
+      "peso": 3,
+      "frase": "Un helicóptero de paseo pasa por encima hacia el {hacia}. No es de la policía."
+    }
+  ],
+  "nombres_gente": [
+    {
+      "id": "general",
+      "pocos": 20,
+      "mitad": 50,
+      "todos": 100,
+      "repaso": 1
+    }
+  ],
+  "gente_conocida": [
+    {
+      "id": "general",
+      "espera_pocas": 1200,
+      "espera_normal": 600,
+      "espera_muchas": 240,
+      "prob": 40,
+      "avisa_metros": 28,
+      "al_lado_metros": 9,
+      "desde": 8,
+      "hasta": 23,
+      "afinidad": 2,
+      "amistad": 3,
+      "culpa_segundos": 3,
+      "susto_segundos": 1.5,
+      "frases_cruce": [
+        "Alguien que conoces: {quien}. {donde}. Con la J, a su lado, le saludas."
+      ],
+      "frases_saludo_amable": [
+        "{n}: ¡Qué alegría verte! ¿Cómo te va todo?",
+        "{n}: ¡Hombre, tú por aquí! Dame un abrazo."
+      ],
+      "frases_saludo_hablador": [
+        "{n}: ¡Anda, qué casualidad! Justo me estaba acordando de ti. No veas la semana que llevo.",
+        "{n}: ¡Pero bueno! Ven, que tengo que contarte una cosa."
+      ],
+      "frases_saludo_seco": [
+        "{n}: Hola.",
+        "{n}: Ah, eres tú. Buenas."
+      ],
+      "frases_saludo_timido": [
+        "{n}: Hola... No te había visto. ¿Qué tal?",
+        "{n}: Ay, hola. Qué vergüenza, voy hech{o} un desastre."
+      ],
+      "frases_saludo_chulo": [
+        "{n}: Mira quién anda suelt[o|a] por mi barrio.",
+        "{n}: ¿Qué pasa? Hoy es tu día de suerte: me has encontrado."
+      ],
+      "frases_saludo_pareja": [
+        "{n} te ve, se le ilumina la cara y te da un beso: «Qué bien encontrarte».",
+        "{n} te coge de la mano: «¿Me echabas de menos?»."
+      ],
+      "frases_saludo_otra_vez": [
+        "{n}: Otra vez tú. Anda, que se nos va el día."
+      ],
+      "frases_despedida": [
+        "{n}: Me alegro de verte. Hablamos.",
+        "{n}: Venga, cuídate. Nos vemos."
+      ],
+      "frases_ataque": [
+        "{n} no se lo puede creer: le has hecho daño tú. No quiere volver a saber de ti."
+      ],
+      "frases_ataque_conocido": [
+        "{n} no se lo puede creer: le has hecho daño tú. Borra tu número y ya no está entre tus conocidos."
+      ],
+      "frases_grave": [
+        "{n} queda malherid{o} y se recupera en el hospital. No quiere volver a saber de ti."
+      ],
+      "frases_muere": [
+        "Has matado a {n}, que se había parado a saludarte."
+      ]
+    }
+  ]
+}

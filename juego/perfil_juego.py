@@ -15,7 +15,7 @@ from .menus import Opcion
 _APAGAR = {
     # la gente
     "pareja_familiar": False, "red_social_movil": False, "muelle_gente": False, "persona_esquiva": "no", "citas_vuelven": "nunca", "llevar_conocidos": "no",
-    "planes_amigos": False, "conocidos_mas": False, "padrinos": False, "gustos_cumples": False, "suenos_gente": False, "prestar_coche": False,
+    "planes_amigos": False, "conocidos_mas": False, "conocidos_calle": "no", "padrinos": False, "gustos_cumples": False, "suenos_gente": False, "prestar_coche": False,
     "prestar_coche_pide": "nunca", "celos_pareja": "nunca", "pareja_altibajos": "no", "pareja_infiel": "no", "pareja_complice": "no", "pareja_banda": "no",
     "pareja_oficio": "no", "fin_cita": "no", "pareja_invita": "no", "adicciones_pareja": "no", "mudanza_pareja": "no", "relaciones": False, "tu_casa": False, "salidas": False, "aficiones": False,
     "directo": False, "fans_prensa": False, "inquilinos_trato": "apagado", "marli_llamadas": False,

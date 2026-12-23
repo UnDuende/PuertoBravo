@@ -315,6 +315,7 @@ Buscar un sonido sirve para no tener que adivinar el grupo: escribe una palabra 
 <p>Atacar, fijar al enemigo, recargar, cambiar de arma, guardarla, curarte, gritar y atracar.</p>
 <ul>
 <li>En cualquier momento. <kbd>Q</kbd>: fija al enemigo más cercano; púlsala otra vez para pasar al siguiente. Mayúsculas Q fija a cualquiera.</li>
+<li>En cualquier momento. <kbd>Alt Q</kbd>: cambia a quién fija la Q: a todos los enemigos, solo a las bandas, solo a la policía o solo a los peatones. Mayúsculas Q sigue fijando a cualquiera.</li>
 <li>En cualquier momento. <kbd>Inicio</kbd>: cómo va el enemigo fijado: entero, tocado, malherido, a punto de caer o huyendo, y a cuántos metros está.</li>
 <li>En cualquier momento. <kbd>Números del 1 al 9</kbd>: eligen arma. La coma pasa a la siguiente y Mayúsculas coma a la anterior.</li>
 <li>En cualquier momento. <kbd>0</kbd>: guarda el arma que llevas en la mano y te quedas con los puños, sin perderla: así nadie te pregunta por ella al hablar. Otra pulsación la vuelve a sacar.</li>
@@ -1295,6 +1296,7 @@ Buscar un sonido sirve para no tener que adivinar el grupo: escribe una palabra 
 <li>Con nivel 5 pierdes además todas las demás armas y el chaleco.</li>
 </ul>
 <p>Quien no es policía, como un pandillero, no entiende de manos arriba y sigue a lo suyo. Desde la 1.8.4, en un servidor también te puedes rendir con <kbd>Mayúsculas H</kbd>: lo decide el servidor, y sus agentes vienen a esposarte sin disparar mientras no te muevas ni ataques.</p>
+<p>A quién fija la <kbd>Q</kbd>. Desde la 1.8.9, <kbd>Alt Q</kbd> cambia a quién recorre: a todos los enemigos, como siempre; solo a las bandas; solo a la policía; o solo a los peatones. Lo dice, con cuántos hay cerca, y se queda así hasta que lo cambies. Con las bandas y la policía entran también quienes no te han atacado; con los peatones, solo si se puede atacar a la gente de la calle. Lo que el juego fija por su cuenta siguen siendo quienes van a por ti. <kbd>Mayúsculas Q</kbd> fija a cualquiera, elijas lo que elijas. Está también en Opciones, Combate y dificultad, A quién fija la Q, y, con el mando, en el menú de acciones.</p>
 <h3>La policía en los golpes</h3>
 <p>Desde la 1.8.4, en un atraco a un banco, a un local o a un proveedor, con tu banda o sin ella, la policía intenta cogerte con vida. Si te quedas en el sitio, lo rodea sin disparar y te pide por el megáfono que salgas con las manos en alto. A veces te llama un negociador al móvil, y mientras dura el cerco también puedes llamarlo tú, desde el móvil, con Llamar al negociador de la policía. Con él puedes salir, soltar a los rehenes a cambio de menos condena, amenazarlos o negarte y colgar.</p>
 <p>Si huyes o te niegas hasta el final, van a por ti con espray de pimienta, táser, pelotas de goma, el perro y los pinchos. Con la salud a cero no mueres: caes herido o herida, te esposan, pasas por el hospital vigilado y después por la comisaría.</p>
@@ -1339,6 +1341,7 @@ Buscar un sonido sirve para no tener que adivinar el grupo: escribe una palabra 
 <li>Derribarlo tiene consecuencias: cae ardiendo y revienta lo que pille debajo, así que apártate; durante dos minutos la policía tarda el doble en olvidarte; ganas fama en la calle y la pierdes entre los vecinos; y la próxima vez que te detengan, o te rindas, pagarás 2000 euros más por cada helicóptero.</li>
 </ul>
 <p>En un servidor con policía común no sale. Sus números y lo que dice por el altavoz están en los datos del juego.</p>
+<p>Desde la 1.8.9, ese helicóptero también dispara, según lo dura que sea la policía. Con más suave no lo hace nunca. Siempre avisa antes: por el altavoz te da el alto y el juego te dice cuántos segundos tienes, seis con la policía normal, cinco con dura y cuatro con implacable. Si para entonces estás pegado a una fachada, a cubierto con <kbd>Mayúsculas X</kbd>, dentro de un edificio o con las manos arriba, no dispara. Si no, suelta una ráfaga: agacharte ayuda, y en un vehículo se lleva casi todo el golpe la chapa. Cuanto más dura es la policía, más acierta y menos tarda en volver a disparar. Se quita en Opciones, La calle, con «El helicóptero de la policía dispara», que solo se ve con el helicóptero encendido.</p>
 <h3>Controles de carretera y bandas de pinchos</h3>
 <p>Con nivel 3 o más y yendo en un vehículo por la calle, la policía se adelanta: mira hacia dónde vas y corta la calle por delante, a unos doscientos metros, con patrullas cruzadas. El juego lo dice con los metros, el nombre de la calle y entre qué cruces está, por ejemplo «¡Control de la policía a 200 metros, en Avenida del Sol, entre Calle Mayor y Calle del Olvido!», y vuelve a avisar a los 100 y a los 50 metros. El control suena desde donde está: motores al ralentí, el pitido de las luces de emergencia y la emisora de las patrullas.</p>
 <ul>
@@ -2005,6 +2008,7 @@ Al cambiar de forma, lo que quedara en las cajas te llega igual.</li>
 <li>Tu taquilla. Al ingresar te dan el uniforme, y en cualquier comisaría tienes Tu taquilla: ponerte o quitarte el uniforme y, de servicio, recoger la dotación del turno en el armero, una pistola aturdidora y un espray de defensa, cargados y gratis. Casi todos los sospechosos rociados o aturdidos se rinden. Lo que te dan se devuelve al acabar el turno; si ya tenías uno tuyo, el armero te lo recarga y sigue siendo tuyo. No hace falta llevar el uniforme, pero con él puesto, de servicio, la gente obedece algo más al darle el alto y cada aviso se paga un cinco por ciento más. Opción De agente, tu taquilla: uniforme y dotación: sí, que es lo de serie, o no, y no hay taquilla ni dotación.</li>
 <li>El arma de servicio. Desde la 1.8.8 (lo propuso la comunidad en el foro), al entrar de servicio, en la comisaría o desde tu coche patrulla, el armero te entrega el arma reglamentaria, como la llevan los demás agentes: de serie, una pistola con el cargador lleno y veinticuatro balas de reserva; se dice qué número de arma es. Al acabar el turno se devuelve con lo que quede. Si ya tienes una tuya, te llena el cargador y te presta la reserva, y al acabar el turno devuelves lo que quede de esa reserva prestada; el arma sigue siendo tuya. Opción De agente, el arma de servicio: con su munición de reserva, que es lo de serie; con el cargador lleno, sin reserva; o no, como antes, y solo llevas la que compres. Qué armas da y cuántas balas, en el editor de mods.</li>
 </ul>
+<p>Cuando en un aviso hay varios sospechosos y a uno se lo lleva otra unidad, quien patrulla contigo o tú, el juego dice cuántos quedan, dónde está el más cercano y qué hacer con él: esposarle si se ha rendido, fijarle si se te resiste o alcanzarle si huye. La <kbd>O</kbd> lo repite y el GPS pasa a él, salvo que hayas marcado tú otro destino. Desde la 1.8.9, además, un aviso que se queda parado se cierra solo: si en cuatro minutos no hay ningún avance, la central avisa treinta segundos antes y lo cierra; una unidad se lleva a los que se habían rendido, los demás se dan por escapados y se cobra una parte. Se elige en Opciones, La calle, De agente, cerrar solo un aviso que no avanza: no, con mucha paciencia, sí o enseguida.</p>
 <p>Las cifras y las frases de los refuerzos, el traslado y la taquilla están en los datos, en el oficio de policía, y se cambian en el editor de mods. Solo jugando en solitario.</p>
 <h4>Agente especial de reserva</h4>
 <p>Desde la 1.8.3, sin dejar tu vida ni tu oficio, puedes pasar a la reserva de la policía. Hace falta ser al menos oficial de policía, o vivir honradamente con muy buena fama entre los vecinos (prestigio 55 o más) y sin antecedentes; vale también sin haber sido nunca policía. En cualquier comisaría, Pedir el pase a agente especial de la reserva; si te falta algo, la opción te dice qué.</p>
@@ -2726,6 +2730,8 @@ Al cambiar de forma, lo que quedara en las cajas te llega igual.</li>
 <li>Radio de la policía (sí).</li>
 <li>Helicóptero de la policía con el nivel de búsqueda más alto (no).</li>
 <li>Lo dura que es la policía cuando te dispara (normal). Se elige entre más suave, normal, dura e implacable. En un servidor en línea no cuenta.</li>
+<li>De la 1.8.9: El helicóptero de la policía dispara (sí), solo con el helicóptero encendido y la policía que no sea más suave. De agente, cerrar solo un aviso que no avanza (sí; no; con mucha paciencia; o enseguida), solo con el oficio de policía.</li>
+<li>También de la 1.8.9: Peatones con los nombres de tu lista (no; unos pocos; la mitad; o todos los que se pueda) y Tus nombres para los peatones. Cruzarte con gente que conoces (normal; no; pocas veces; o a menudo). Aviones y helicópteros que pasan (normal; no; pocos; o muchos) y Decir qué aparato pasa (la primera vez; siempre; o nunca).</li>
 <li>Modo: poder trabajar de policía (no).</li>
 <li>Modo: guerra de barrios en la calle (no).</li>
 <li>Las bandas intentan reconquistar tus barrios (normal). Se elige entre apagado, tranquilo, normal y duro. Solo jugando sin conexión, y solo se nota cuando tienes una ciudad entera o muchos barrios.</li>
@@ -4649,6 +4655,24 @@ Todo esto cuenta con las consecuencias y los impuestos activados; sin ellos, el 
 <h3>Gente que habla al pasar</h3>
 <p>Hay gente que pasea de dos en dos. Al pasar a pie, o despacio, junto a dos personas, a veces se oye lo que van diciendo: un murmullo y una frase suelta, sobre el tiempo, el fútbol, el trabajo, los precios o el barrio, y a veces lo que contesta la otra. Salen de las mismas frases con las que la gente te contesta a ti, así que rara vez se repiten. No se oye en mitad de una persecución, de una pelea ni de una escena.</p>
 <p>Cuánto se oye se elige en Opciones, La calle, Gente que habla al pasar: nunca; pocas veces, que es como viene, una cada dos o tres minutos como mucho; de vez en cuando; o a menudo.</p>
+<h3>Tus nombres para los peatones</h3>
+<p>Desde la 1.8.9 puedes poner nombre a la gente de la calle. En Opciones, La calle, Tus nombres para los peatones abre tu lista:</p>
+<ul>
+<li>Añadir nombres: escribes uno, o varios separados por comas, y dices si son de hombre, de mujer o de cualquiera. Caben doscientos.</li>
+<li>Intro en un nombre lo abre: Cambiar el nombre, De quién es, que se cambia con las flechas izquierda y derecha, y Borrarlo de la lista.</li>
+<li>Borrar todos los nombres vacía la lista, y pregunta antes.</li>
+</ul>
+<p>Con la lista hecha, Peatones con los nombres de tu lista decide cuántos los llevan: nadie, que es como viene; unos pocos; la mitad; o todos los que se pueda. El radar dice entonces, por ejemplo, Kevin, 50 metros, al norte, y si le hablas se presenta con ese nombre y con la voz que le toca. No salen dos a la vez con el mismo. La lista se guarda con tus opciones y vale para todas tus partidas. Solo jugando en solitario.</p>
+<h3>Cruzarte con gente que conoces</h3>
+<p>Desde la 1.8.9, de vez en cuando uno de los que pasean es alguien que ya conoces, de tu Vida social o de Tus conocidos, que vive en esa localidad y no está en su sitio ni en una cita contigo. Al acercarte a pie, el juego dice quién es y dónde está. Con la <kbd>J</kbd> a su lado:</p>
+<ul>
+<li>Saludar: te contesta según su carácter y cómo estéis. Tu pareja, con cariño; quien es tu ex y sigue dolido, con frialdad. La primera vez del día os acerca un poco.</li>
+<li>Hablar con tus palabras y Preguntar qué se cuenta, como con cualquiera.</li>
+<li>Abrir su ficha de Vida social, con todo lo que se hace en persona, porque estáis juntos; o, con tus conocidos, quedar para tomar algo.</li>
+</ul>
+<p>Con cada persona te cruzas una vez al día como mucho. Si le haces daño tú, se acaba lo vuestro, según la opción de atacar a alguien de tu vida social; si es otro quien le da, no te culpa. Se elige en Opciones, La calle, Cruzarte con gente que conoces: no, pocas veces, normal o a menudo.</p>
+<h3>Aviones y helicópteros que pasan</h3>
+<p>Desde la 1.8.9, cada varios minutos cruza el cielo un avión de pasajeros, uno de carga, una avioneta o un helicóptero de paseo: viene por un lado, pasa por encima y se aleja. Es ambiente: no salen en el radar, la <kbd>Q</kbd> no los fija y no se les puede disparar. No pasan mientras te busca la policía, para que no los confundas con su helicóptero. En Opciones, La calle, Aviones y helicópteros que pasan elige cuántos, o ninguno, y Decir qué aparato pasa, si el juego lo dice la primera vez de cada clase, siempre o nunca.</p>
 <h3>Hablar de lo que quieras, sin inteligencia artificial</h3>
 <p>Para escribir lo que quieras no hace falta activar nada ni tener internet. El juego trae una base de más de mil cien frases repartidas en casi setenta temas, y reconoce de qué le hablas: el tiempo, el trabajo, la familia, el fútbol, la comida, la música, el barrio, el puerto, la policía, las bandas, el dinero, la salud, las fiestas, los animales, el amor, tus penas y tus alegrías, y muchos más.</p>
 <ul>
