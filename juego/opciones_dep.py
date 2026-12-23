@@ -305,7 +305,7 @@ FOTO = ("dificultad", "velocidad_juego", "tiempo_extra", "reflejos_solos", "punt
         "conservera", "bosque", "maquinaria_campo", "criptas", "ring_calle", "silvicultura", "litoral", "acuicultura_cuidados",
         "criptas_salas", "criptas_trampas", "criptas_restaurar", "criptas_permiso", "criptas_compania",
         "atropello_escena", "policia_ordenes", "policia_conductor_marcha", "policia_companero_ayuda", "policia_arma_servicio", "policia_pruebas", "policia_patrulla_operacion",      # 1.8.8: la escena del atropello (PR 226) y de agente (foro)
-        "policia_aviso_plazo", "helicoptero_dispara", "cielo_ambiente", "nombres_peatones", "conocidos_calle",      # 1.8.9: la calle, la policía y el cielo (issue 304 y foro)
+        "perfil_esconde", "policia_aviso_plazo", "helicoptero_dispara", "cielo_ambiente", "nombres_peatones", "conocidos_calle",      # 1.8.9: la calle, la policía y el cielo (issue 304 y foro)
         "caza_calidad", "encargos_caza", "rastreo_caza", "caza_mayor", "caza_embestidas", "caza_trofeos", "caza_guisos", "caza_furtiva",
         "naturaleza", "naturaleza_sonidos", "naturaleza_avistamientos", "casas_encargo", "sucesos_entorno", "sucesos_campo", "sucesos_mar",
         "prestigio_tope", "prestigio_olvido", "cronicas_origen",
