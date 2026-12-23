@@ -728,7 +728,7 @@ def test_la_parte_que_cabe_empieza_por_la_fase_de_ahora(robot):
     assert C.parte_que_cabe(ya, todo, 10 ** 6) == todo and C.parte_que_cabe({}, todo, 0) == {}
 
 
-# ====================================================================== descargar con la X, desde la cabina (1.8.9, foro)
+# ====================================================================== descargar con la X, desde la cabina (1.8.9, foro): descarga_obra
 def _al_volante_con_carga(robot, modelo="camion", carga=None, **opciones):
     """En tu obra, al volante de un vehículo de carga parado y con material dentro."""
     from juego.entidades import Vehiculo
