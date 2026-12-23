@@ -27,12 +27,20 @@ class SinBanco(Exception):
     """No se ha podido sacar el código de la 1.7.0: la prueba se salta, diciendo por qué."""
 
 
+def _cuantos(carpeta):
+    return sum(len(archivos) for _, _, archivos in os.walk(os.path.join(carpeta, "juego"))) if os.path.isdir(carpeta) else 0
+
+
 def carpeta_170():
     """La carpeta con el código publicado de la 1.7.0. La saca del repositorio si aún no está."""
     destino = os.path.join(tempfile.gettempdir(), "puertobravo_banco_versiones", "1.7.0_" + COMMIT_170)
     marca = os.path.join(destino, "_completo.txt")
-    if os.path.exists(marca):
-        return destino
+    try:                                         # la limpieza de temporales de Windows puede llevarse el código y dejar la marca
+        with open(marca, encoding="utf-8") as f:
+            if _cuantos(destino) >= int(f.read()) > 0:
+                return destino
+    except (OSError, ValueError):
+        pass
     try:
         r = subprocess.run(["git", "archive", "--format=tar", COMMIT_170] + list(RUTAS_170), cwd=RAIZ, capture_output=True, timeout=180)
     except (OSError, subprocess.SubprocessError) as e:
@@ -51,7 +59,7 @@ def carpeta_170():
     except (tarfile.TarError, OSError) as e:
         raise SinBanco("no se puede desempaquetar el código de la 1.7.0: %s" % e)
     with open(marca, "w", encoding="utf-8") as f:
-        f.write(COMMIT_170)
+        f.write(str(_cuantos(destino)))
     return destino
 
 

@@ -92,7 +92,7 @@ def entrar(g, s, nombre):
     return r
 
 
-def ambos(a, b, cond_a="True", cond_b="True", seg=10.0):
+def ambos(a, b, cond_a="True", cond_b="True", seg=45.0):
     """Hace avanzar los dos juegos hasta que cada uno cumple su condición."""
     fin = time.time() + seg
     while time.time() < fin:
