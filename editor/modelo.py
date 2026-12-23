@@ -14,7 +14,7 @@ from juego import vigia
 from juego import venta_lugares
 from juego.mundo_abierto import FORMATO_MODS
 
-from . import comprobar_ambito
+from . import comprobar_ambito, comprobar_misiones
 from .esquema import ESQUEMAS, SECCIONES
 from .esquema_ambito import todos_los_campos
 
@@ -714,6 +714,7 @@ def comprobar(mod, cat):
     for pe in mod.secciones.get("personas", []):
         if isinstance(pe.get("edad"), (int, float)) and pe["edad"] < 18:
             errores.append(tr('Personas, «{get}»: tiene que ser una persona adulta, de 18 años o más.').format(get=(pe.get('id', ''))))
+    comprobar_misiones.comprobar(mod, cat, avisos)              # las que se exigen en círculo y los requisitos que no existen (PR 292)
     _comprobar_reglas(mod, cat, errores, avisos)
     comprobar_ambito.campos_sin_uso(mod, SECCIONES, avisos)     # lo que el juego no lee (issue 176)
     comprobar_ambito.choques(mod, SECCIONES, avisos, mod.ruta)  # lo que otro mod también cambia para todo el juego (issue 173)
