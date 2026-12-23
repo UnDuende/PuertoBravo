@@ -346,6 +346,7 @@ def menu_familia(p, l=None):
                                 ayuda=tr("Hace falta vivir juntos y que los dos queráis.")))
         if F.activo(p):
             lista += __import__("juego.familia_vida", fromlist=["x"]).opciones_familia(p, l, lambda: m.refrescar(False))     # salir en familia (issue 96)
+        lista += p.sis.vida_en_casa.opciones_familia(lambda: m.refrescar(False))      # lo de casa, los hermanos y el embarazo (vida_en_casa.py)
         lista.append(Opcion(tr("Volver"), lambda: app.cerrar(m)))
         return lista
     m = Menu(app, tr("Tu familia"), ops)

@@ -216,7 +216,9 @@ def test_el_sitio_de_verdad_y_su_ambiente(robot, monkeypatch):
         assert p.encuentro("Lucía", "romantico", casa.nombre, pid="lucia", sitio="casa")
         texto = robot.dicho()
         assert any(f in texto for f in next(a for a in noches.ambientes(p) if a["id"] == "antes_trabajo")["frases"]), texto
-        assert "son las 8" in texto.replace(":00", "").lower() or "8" in p.hora_txt()
+        assert "7" in p.hora_txt()                               # primero se cuenta; las horas pasan al acabar (1.8.9, issue 157)
+        robot.saltar_dialogos()
+        assert "8" in p.hora_txt() and "son las 8" in robot.dicho().lower()
         # en un servidor en línea, ni sitios especiales ni ambientes
         monkeypatch.undo()
         p.en_servidor = True

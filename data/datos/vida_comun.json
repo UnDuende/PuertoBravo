@@ -1,0 +1,733 @@
+{
+ "prision_fuera": [
+  {
+   "id": "general",
+   "baja_pct": 40,
+   "suelo_pareja": 35,
+   "suelo_lealtad": 30,
+   "suelo_hijos": 35,
+   "barrio_aguanta_pct": 65,
+   "gracia_dias": 5,
+   "aviso_ruptura": 40,
+   "aviso_olvida": 48,
+   "frases_barrio_aguanta": [
+    "{banda} fue a por {barrio} sabiendo que estás dentro. Los tuyos lo han aguantado sin ti."
+   ],
+   "frases_banda_espera": [
+    "No te queda ningún barrio, pero tu banda no se deshace: te esperan hasta que salgas."
+   ],
+   "frases_fiado": [
+    "No llega para pagar a tu gente. Saben que estás dentro: esta vez te lo fían y no se marcha nadie."
+   ],
+   "frases_aviso": [
+    "{n} te lo dice claro: «Así no podemos seguir. O cambia algo, o lo dejamos.» Llámale, queda o ten un detalle antes de que sea tarde."
+   ],
+   "frases_motivo_sin_noticias": [
+    "Llevaba {dias} sin saber de ti."
+   ],
+   "frases_motivo_desgaste": [
+    "Lo vuestro llevaba tiempo yendo a peor."
+   ],
+   "frases_pareja_sigue": [
+    "{n} te ha esperado."
+   ],
+   "frases_pareja_enfriada": [
+    "{n} te ha esperado, pero la distancia ha pesado: queda pronto con {el}."
+   ],
+   "frases_pareja_rota": [
+    "{n} y tú ya no estáis juntos."
+   ],
+   "frases_todo_igual": [
+    "Fuera, todo sigue como lo dejaste."
+   ]
+  }
+ ],
+ "fin_cita": [
+  {
+   "id": "general",
+   "seguir_minutos": 150,
+   "seguir_afinidad": 30,
+   "acompanar_afinidad": 50,
+   "acompanar_suma": 3,
+   "acompanar_minutos": 180,
+   "frases_bien": [
+    "{n} no tiene ninguna prisa por irse.",
+    "Ninguno de los dos mira la hora."
+   ],
+   "frases_regular": [
+    "El plan ya no da más de sí, y {n} espera a ver qué propones."
+   ],
+   "frases_mal": [
+    "{n} mira la hora por tercera vez."
+   ],
+   "frases_no_sigue": [
+    "«Hoy no, de verdad», dice {n}. «Mejor me voy.»"
+   ],
+   "frases_no_acompanas": [
+    "«Gracias, prefiero ir a mi aire», te dice {n}."
+   ],
+   "frases_seguir": [
+    "«Un rato más», dice {n}, y se viene contigo."
+   ],
+   "frases_adios_bien": [
+    "{n} te da un beso y se va {medio}. Se vuelve dos veces a mirarte."
+   ],
+   "frases_adios_regular": [
+    "{n} se despide con un abrazo y se va {medio}."
+   ],
+   "frases_adios_mal": [
+    "{n} se despide deprisa y se va {medio}."
+   ],
+   "frases_se_queda": [
+    "Os despedís, y {n} se queda en {lugar}."
+   ],
+   "frases_a_casa": [
+    "Os despedís hasta luego: {n} se vuelve a vuestra casa {medio}."
+   ],
+   "frases_llegais": [
+    "Dejas a {n} en {lugar}. «Gracias por acompañarme», te dice, y espera en la puerta a que te vayas."
+   ],
+   "medios_dia": [
+    "andando",
+    "en autobús",
+    "en taxi"
+   ],
+   "medios_noche": [
+    "en taxi",
+    "en el último autobús"
+   ]
+  }
+ ],
+ "vida_en_casa": [
+  {
+   "id": "general",
+   "hora_desde": 8,
+   "hora_hasta": 22,
+   "escena_pct": 18,
+   "poca": 0.4,
+   "mucha": 2,
+   "max_dia": 4,
+   "max_guardadas": 12,
+   "tope_cuidado": 15,
+   "tope_carino": 6,
+   "hermanos_inicial": 60,
+   "edad_cuidar": 10,
+   "encargo_cuidado": 20,
+   "encargo_carino": 2,
+   "encargo_seguido": 2,
+   "encargo_afinidad": 2,
+   "encargo_hermano_carino": 40,
+   "pelea_sin_paz": 6,
+   "paz_escuchar": 6,
+   "paz_castigo": 2,
+   "paz_carino": 3,
+   "paz_castigo_carino": 4,
+   "paz_solos_pct": 50,
+   "antojo_pct": 45,
+   "antojo_afinidad": 5,
+   "antojo_animo": 4,
+   "antojo_olvido": 2,
+   "antojo_trae_pct": 70,
+   "cuidado_afinidad": 3,
+   "mimo_carino": 2,
+   "mimo_tope": 20,
+   "invita_pct": 14,
+   "invita_menudo": 2.2,
+   "invita_cada_dias": 3,
+   "invita_afinidad": 40,
+   "frases_encargo_pareja": [
+    "«Tranquil[o|a], hoy me ocupo yo», te dice {n}."
+   ],
+   "frases_encargo_seguido": [
+    "{n} dice que sí, pero suspira: «Otra vez yo, ¿no?»"
+   ],
+   "frases_encargo_hermano": [
+    "{n} se encoge de hombros: «Vale, ya me quedo yo». En el fondo le gusta que confíes en {el}."
+   ],
+   "frases_encargo_no": [
+    "{n} pone los ojos en blanco: «Hoy no, que tengo cosas»."
+   ],
+   "frases_paz_escuchar": [
+    "Te sientas entre {n} y {m} y los escuchas por turnos. Al final, uno de los dos se ríe y se acabó la pelea."
+   ],
+   "frases_paz_castigo": [
+    "Un rato sin pantallas, y los dos por igual. {n} y {m} se callan, y no les hace ninguna gracia."
+   ],
+   "frases_paz_solos_bien": [
+    "Los dejas a su aire. Al rato, {n} y {m} vuelven a jugar como si nada."
+   ],
+   "frases_paz_solos_mal": [
+    "Los dejas a su aire, y {n} y {m} pasan el día sin hablarse."
+   ],
+   "frases_sin_paz": [
+    "{n} y {m} se han acostado sin hacer las paces."
+   ],
+   "frases_antojo_pareja": [
+    "A {n} se le ha antojado {que}. Se vende en {sitios}. Si puedes, llévaselo hoy."
+   ],
+   "frases_antojo_tu": [
+    "Se te ha antojado {que}, y no puedes pensar en otra cosa. Se vende en {sitios}."
+   ],
+   "frases_antojo_dado": [
+    "{n} abre la bolsa y se le ilumina la cara: «¡{que}! Te has acordado.»"
+   ],
+   "frases_antojo_comido": [
+    "Por fin: {que}. El primer bocado te sabe a gloria."
+   ],
+   "frases_antojo_trae": [
+    "Al rato, {n} aparece con {que}: «Para ti. Y para quien viene de camino.»"
+   ],
+   "frases_antojo_no_trae": [
+    "{n} vuelve con las manos vacías: «No quedaba en ningún sitio. Mañana lo intento otra vez.»"
+   ],
+   "frases_antojo_olvido": [
+    "{n} se quedó sin su antojo. No dice nada, pero se le nota."
+   ],
+   "frases_invita": [
+    "Invita {n}, y pasa a buscarte en su coche."
+   ],
+   "frases_invita_sin_coche": [
+    "Invita {n}."
+   ]
+  }
+ ],
+ "escenas_casa": [
+  {
+   "id": "bano",
+   "nombre": "El baño",
+   "tipo": "cuida",
+   "etapas": [
+    "bebe",
+    "nino"
+   ],
+   "desde": 19,
+   "hasta": 21,
+   "cuidado": 6,
+   "carino": 0,
+   "sonido": "sonajero",
+   "frases": [
+    "{quien} baña a {n}. Hay más agua en el suelo que en la bañera.",
+    "{quien} mete a {n} en la bañera con un barquito de goma. No hay quien l{lo} saque."
+   ]
+  },
+  {
+   "id": "comida",
+   "nombre": "La comida",
+   "tipo": "cuida",
+   "etapas": [
+    "bebe",
+    "nino"
+   ],
+   "desde": 13,
+   "hasta": 15,
+   "cuidado": 6,
+   "carino": 0,
+   "sonido": "cocina_hervir",
+   "frases": [
+    "{quien} le da de comer a {n}, cucharada a cucharada, y con el avión de siempre.",
+    "{quien} ha hecho sopa de estrellas para {n}. Se la termina entera."
+   ]
+  },
+  {
+   "id": "cena",
+   "nombre": "La cena",
+   "tipo": "cuida",
+   "etapas": [
+    "bebe",
+    "nino"
+   ],
+   "desde": 20,
+   "hasta": 22,
+   "cuidado": 5,
+   "carino": 0,
+   "sonido": "comer",
+   "frases": [
+    "{quien} le pone la cena a {n} y negocian, muy en serio, cuántos guisantes son bastantes."
+   ]
+  },
+  {
+   "id": "panal",
+   "nombre": "Cambiarle",
+   "tipo": "cuida",
+   "etapas": [
+    "bebe"
+   ],
+   "desde": 9,
+   "hasta": 20,
+   "cuidado": 6,
+   "carino": 0,
+   "sonido": "bebe_balbuceo",
+   "frases": [
+    "{quien} cambia a {n}, que patalea muert{o} de risa.",
+    "{quien} le pone ropa limpia a {n}. Le dura limpia diez minutos."
+   ]
+  },
+  {
+   "id": "nana",
+   "nombre": "Dormirle",
+   "tipo": "cuida",
+   "etapas": [
+    "bebe"
+   ],
+   "desde": 20,
+   "hasta": 22,
+   "cuidado": 5,
+   "carino": 1,
+   "sonido": "nana_cajita",
+   "frases": [
+    "{quien} mece a {n} con la cajita de música hasta que se duerme."
+   ]
+  },
+  {
+   "id": "cuento",
+   "nombre": "Un cuento",
+   "tipo": "cuida",
+   "etapas": [
+    "nino"
+   ],
+   "desde": 20,
+   "hasta": 22,
+   "cuidado": 3,
+   "carino": 1,
+   "sonido": "cuento_pagina",
+   "frases": [
+    "{quien} le lee un cuento a {n}. Y otro. Y el primero otra vez."
+   ]
+  },
+  {
+   "id": "deberes_mayor",
+   "nombre": "Los deberes, con calma",
+   "tipo": "cuida",
+   "etapas": [
+    "nino"
+   ],
+   "desde": 17,
+   "hasta": 20,
+   "cuidado": 3,
+   "carino": 0,
+   "estudios": 1,
+   "sonido": "pasar_pagina",
+   "frases": [
+    "{quien} se sienta con {n} a hacer los deberes en la mesa de la cocina."
+   ]
+  },
+  {
+   "id": "peinar",
+   "nombre": "Peinarse",
+   "tipo": "cuida",
+   "etapas": [
+    "nino"
+   ],
+   "desde": 8,
+   "hasta": 10,
+   "cuidado": 3,
+   "carino": 0,
+   "sonido": "calma_respiro",
+   "frases": [
+    "{quien} peina a {n} antes de salir. Se quejan los dos."
+   ]
+  },
+  {
+   "id": "cabana",
+   "nombre": "La cabaña",
+   "tipo": "juegan",
+   "etapas": [
+    "nino"
+   ],
+   "desde": 16,
+   "hasta": 21,
+   "cuidado": 2,
+   "carino": 1,
+   "hermanos": 4,
+   "sonido": "nino_risa",
+   "frases": [
+    "{n} y {m} montan una cabaña con las mantas del salón. Para entrar hay contraseña."
+   ]
+  },
+  {
+   "id": "escondite",
+   "nombre": "El escondite",
+   "tipo": "juegan",
+   "etapas": [
+    "nino"
+   ],
+   "desde": 10,
+   "hasta": 20,
+   "cuidado": 2,
+   "carino": 1,
+   "hermanos": 4,
+   "salud": 1,
+   "sonido": "nino_risa",
+   "frases": [
+    "{n} y {m} juegan al escondite por toda la casa. {n} se ríe siempre antes de que le encuentren."
+   ]
+  },
+  {
+   "id": "cartas",
+   "nombre": "A las cartas",
+   "tipo": "juegan",
+   "etapas": [
+    "nino",
+    "adolescente"
+   ],
+   "desde": 16,
+   "hasta": 22,
+   "cuidado": 0,
+   "carino": 1,
+   "hermanos": 3,
+   "sonido": "cartas",
+   "frases": [
+    "{n} y {m} echan una partida de cartas. Alguien hace trampas, y los dos dicen que el otro."
+   ]
+  },
+  {
+   "id": "bebe_juego",
+   "nombre": "Juegos con el bebé",
+   "tipo": "juegan",
+   "etapas": [
+    "bebe"
+   ],
+   "desde": 10,
+   "hasta": 19,
+   "cuidado": 2,
+   "carino": 2,
+   "hermanos": 4,
+   "sonido": "bebe_balbuceo",
+   "frases": [
+    "{m} le hace muecas a {n}, que se ríe a carcajadas.",
+    "{m} le enseña a {n} todos sus juguetes, uno por uno."
+   ]
+  },
+  {
+   "id": "musica",
+   "nombre": "Música a todo volumen",
+   "tipo": "juegan",
+   "etapas": [
+    "adolescente"
+   ],
+   "desde": 16,
+   "hasta": 21,
+   "cuidado": 0,
+   "carino": 1,
+   "hermanos": 4,
+   "sonido": "nino_risa",
+   "frases": [
+    "{n} y {m} ensayan un baile en el pasillo. Va para largo."
+   ]
+  },
+  {
+   "id": "mando",
+   "nombre": "El mando de la tele",
+   "tipo": "pelea",
+   "etapas": [
+    "nino",
+    "adolescente"
+   ],
+   "desde": 16,
+   "hasta": 22,
+   "cuidado": 0,
+   "carino": 0,
+   "hermanos": -6,
+   "sonido": "casa_pareja_enfado",
+   "frases": [
+    "{n} y {m} se pelean a gritos por el mando de la tele."
+   ]
+  },
+  {
+   "id": "juguete_roto",
+   "nombre": "El juguete roto",
+   "tipo": "pelea",
+   "etapas": [
+    "nino"
+   ],
+   "desde": 10,
+   "hasta": 20,
+   "cuidado": 0,
+   "carino": 0,
+   "hermanos": -6,
+   "sonido": "casa_pareja_enfado",
+   "frases": [
+    "Se ha roto un juguete. {n} dice que ha sido {m}, y {m}, que ha sido {n}."
+   ]
+  },
+  {
+   "id": "cuarto",
+   "nombre": "El cuarto",
+   "tipo": "pelea",
+   "etapas": [
+    "adolescente"
+   ],
+   "desde": 15,
+   "hasta": 22,
+   "cuidado": 0,
+   "carino": 0,
+   "hermanos": -7,
+   "sonido": "casa_pareja_enfado",
+   "frases": [
+    "{m} ha entrado en el cuarto de {n} sin llamar. Se oye el portazo desde la calle."
+   ]
+  },
+  {
+   "id": "ultimo_trozo",
+   "nombre": "El último trozo",
+   "tipo": "pelea",
+   "etapas": [
+    "nino",
+    "adolescente"
+   ],
+   "desde": 14,
+   "hasta": 21,
+   "cuidado": 0,
+   "carino": 0,
+   "hermanos": -5,
+   "sonido": "casa_pareja_enfado",
+   "frases": [
+    "Quedaba un trozo de tarta. {n} y {m} lo querían los dos, y ahora no se hablan."
+   ]
+  },
+  {
+   "id": "deberes",
+   "nombre": "Los deberes, entre hermanos",
+   "tipo": "ayuda",
+   "etapas": [
+    "nino"
+   ],
+   "desde": 17,
+   "hasta": 21,
+   "cuidado": 3,
+   "carino": 0,
+   "hermanos": 4,
+   "estudios": 2,
+   "sonido": "pasar_pagina",
+   "frases": [
+    "{m} le explica los deberes a {n}, con más paciencia de la que dice tener."
+   ]
+  },
+  {
+   "id": "bici",
+   "nombre": "La bicicleta",
+   "tipo": "ayuda",
+   "etapas": [
+    "nino"
+   ],
+   "desde": 10,
+   "hasta": 20,
+   "cuidado": 2,
+   "carino": 1,
+   "hermanos": 5,
+   "salud": 1,
+   "sonido": "nino_risa",
+   "frases": [
+    "{m} sujeta la bici de {n} calle abajo, y la suelta sin decírselo. Va sol{o}."
+   ]
+  },
+  {
+   "id": "defiende",
+   "nombre": "Dar la cara",
+   "tipo": "ayuda",
+   "etapas": [
+    "nino",
+    "adolescente"
+   ],
+   "desde": 17,
+   "hasta": 21,
+   "cuidado": 0,
+   "carino": 1,
+   "hermanos": 6,
+   "confianza": 2,
+   "sonido": "charla",
+   "frases": [
+    "Alguien se metió hoy con {n} a la salida de clase. {m} se puso delante, y nadie más dijo nada."
+   ]
+  },
+  {
+   "id": "consejo",
+   "nombre": "Un consejo",
+   "tipo": "ayuda",
+   "etapas": [
+    "adolescente"
+   ],
+   "desde": 18,
+   "hasta": 22,
+   "cuidado": 0,
+   "carino": 1,
+   "hermanos": 4,
+   "confianza": 1,
+   "sonido": "charla",
+   "frases": [
+    "{n} y {m} hablan en voz baja en la escalera. Cuando apareces, cambian de tema."
+   ]
+  },
+  {
+   "id": "consuelo",
+   "nombre": "Un mal sueño",
+   "tipo": "ayuda",
+   "etapas": [
+    "nino"
+   ],
+   "desde": 20,
+   "hasta": 22,
+   "cuidado": 2,
+   "carino": 1,
+   "hermanos": 5,
+   "sonido": "calma_respiro",
+   "frases": [
+    "{n} no quería dormir sin luz. {m} le deja la suya."
+   ]
+  }
+ ],
+ "antojos_embarazo": [
+  {
+   "id": "helado",
+   "nombre": "helado de turrón",
+   "tipos": [
+    "comida",
+    "tienda"
+   ],
+   "precio": 6
+  },
+  {
+   "id": "aceitunas",
+   "nombre": "aceitunas con chocolate",
+   "tipos": [
+    "tienda",
+    "taberna"
+   ],
+   "precio": 5
+  },
+  {
+   "id": "pizza",
+   "nombre": "pizza con piña y anchoas",
+   "tipos": [
+    "pizzeria"
+   ],
+   "precio": 12
+  },
+  {
+   "id": "sardinas",
+   "nombre": "sardinas recién asadas",
+   "tipos": [
+    "pescaderia",
+    "taberna"
+   ],
+   "precio": 9
+  },
+  {
+   "id": "palomitas",
+   "nombre": "palomitas saladas",
+   "tipos": [
+    "cine",
+    "feria"
+   ],
+   "precio": 4
+  },
+  {
+   "id": "pepinillos",
+   "nombre": "un tarro de pepinillos",
+   "tipos": [
+    "tienda"
+   ],
+   "precio": 3
+  },
+  {
+   "id": "churros",
+   "nombre": "churros, a la hora que sea",
+   "tipos": [
+    "comida",
+    "feria",
+    "bar"
+   ],
+   "precio": 5
+  },
+  {
+   "id": "sandia",
+   "nombre": "media sandía muy fría",
+   "tipos": [
+    "tienda",
+    "comida"
+   ],
+   "precio": 4
+  },
+  {
+   "id": "regaliz",
+   "nombre": "regaliz negro",
+   "tipos": [
+    "farmacia",
+    "tienda"
+   ],
+   "precio": 2
+  }
+ ],
+ "cuidados_embarazo": [
+  {
+   "id": "masaje",
+   "nombre": "Un masaje en los pies",
+   "minutos": 20,
+   "animo": 3,
+   "sonido": "calma_respiro",
+   "ayuda": "Veinte minutos sin prisa.",
+   "frases_pareja": [
+    "Le das a {n} un masaje en los pies. Se va quedando dormid{o} a mitad de una frase."
+   ],
+   "frases_tu": [
+    "{n} te da un masaje en los pies, y por fin dejan de quejarse."
+   ]
+  },
+  {
+   "id": "infusion",
+   "nombre": "Una infusión y los pies en alto",
+   "minutos": 30,
+   "animo": 2,
+   "sonido": "beber",
+   "ayuda": "Media hora de descanso.",
+   "frases_pareja": [
+    "Le preparas a {n} una infusión de jengibre y le pones un cojín bajo los pies."
+   ],
+   "frases_tu": [
+    "{n} te trae una infusión de jengibre y un cojín para los pies. No te deja levantarte."
+   ]
+  },
+  {
+   "id": "barriga",
+   "nombre": "Hablarle al bebé",
+   "minutos": 15,
+   "animo": 4,
+   "sonido": "ecografia_latido",
+   "ayuda": "Un cuarto de hora.",
+   "frases_pareja": [
+    "Le cuentas a la barriga de {n} cómo ha ido el día. Te contesta una patada."
+   ],
+   "frases_tu": [
+    "{n} le cuenta a tu barriga cómo ha ido el día. Le contesta una patada, y te ríes tú."
+   ]
+  },
+  {
+   "id": "paseo",
+   "nombre": "Un paseo corto del brazo",
+   "minutos": 30,
+   "animo": 3,
+   "sonido": "calma_respiro",
+   "ayuda": "Media hora, despacio.",
+   "frases_pareja": [
+    "Dais una vuelta a la manzana del brazo, despacio, y {n} respira mejor."
+   ],
+   "frases_tu": [
+    "{n} te lleva del brazo a dar una vuelta a la manzana, a tu paso y sin prisa."
+   ]
+  },
+  {
+   "id": "cuna",
+   "nombre": "Preparar su rincón",
+   "minutos": 45,
+   "animo": 4,
+   "sonido": "nana_cajita",
+   "ayuda": "Tres cuartos de hora.",
+   "frases_pareja": [
+    "{n} y tú montáis la cuna. Sobran dos tornillos, y decidís no pensarlo."
+   ],
+   "frases_tu": [
+    "{n} monta la cuna siguiendo tus indicaciones. Sobran dos tornillos, y decidís no pensarlo."
+   ]
+  }
+ ]
+}

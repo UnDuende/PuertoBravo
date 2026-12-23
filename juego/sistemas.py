@@ -7,7 +7,7 @@
 - Interior de las casas: en una casa tuya puedes recorrer las habitaciones y hacer en cada una lo suyo.
 """
 from .i18n import tr
-from . import botin_companeros
+from . import botin_companeros, suenos
 from .formato import euros
 from . import coaliciones, robo_vehiculos
 from . import vehiculos_electricos
@@ -378,16 +378,23 @@ def paga(p):
     if not j.banda:
         return
     if not j.territorios:
+        if p.sis.prision_fuera.aguanta_banda():                  # en la cárcel, y unos días después, te esperan (prision_fuera.py)
+            return
         despedir(p)
         p.decir(tr("Te has quedado sin territorios y tu banda se ha disuelto.") + " " + p.bp_disolver(voluntaria=False))
         return
-    j.banda = min(j.banda, cupo(j))
+    sobran = j.banda - cupo(j)
+    if sobran > 0 and not p.sis.prision_fuera.sin_recorte():     # con menos barrios caben menos: se dice quién se va
+        fuera = [f["n"] for f in p.banda_fichas()[-sobran:]]
+        j.banda -= sobran
+        p.banda_fichas()
+        p.decir(tr("Con los barrios que te quedan no puedes mantener a todos. Se van de la banda: {quienes}.").format(quienes=", ".join(fuera)))
     total = p.bp_nomina()                                        # la paga que hayas elegido (capo.py), según el rango de cada uno (banda_propia.py)
     pagado = p.bp_pagar_nomina(total)
     if pagado is not None:
         p.decir(tr('Pagas {total} euros a {banda_nombre}.').format(total=(total), banda_nombre=(j.banda_nombre))
                 + (tr(' {n} salen de la caja de la banda.').format(n=pagado[1]) if pagado[1] else ""))
-    else:
+    elif not p.sis.prision_fuera.fiado():
         p.decir(p.banda_impago() + tr(' Quedan {banda}.').format(banda=(j.banda)))         # se va el menos leal, y los demás se enfadan (capo.py)
         p.rec_impago()
 
@@ -844,7 +851,7 @@ class Local(Interior):
         self.habitaciones = list(salas_de(lugar) or [_PUERTA])
         for pers in personas_aqui(p, lugar):                  # la gente de tu vida social está en su sitio, no solo en el móvil
             if not (p.acompanante and p.acompanante["pid"] == pers["id"]):
-                self.habitaciones.insert(2, (tr('donde está {nombre}').format(nombre=(pers['nombre'])), pers["desc"], ("persona", pers["id"])))
+                self.habitaciones.insert(2, (tr('donde está {nombre}').format(nombre=(pers['nombre'])), suenos.desc_de(p, pers), ("persona", pers["id"])))
         self.i = 0
         self.oidas = 0
         self.pared = random.choice((tr("Pared. El local no sigue por ahí."), tr("Pared. No hay más local por ese lado."), tr("Pared. Por ahí no hay nada más.")))
@@ -959,7 +966,7 @@ def sucesos_territorio(p, azar=None):
     a = j.amenaza
     if a and p.dia > a["dia"]:
         j.amenaza = None
-        if a["territorio"] in j.territorios and p.truco_proteger_barrio():      # con el truco, el barrio aguanta (trucos.py)
+        if a["territorio"] in j.territorios and (p.truco_proteger_barrio() or p.sis.prision_fuera.aguanta_barrio(a["territorio"], a["banda"])):      # con el truco, o los tuyos si estás en la cárcel
             pass
         elif a["territorio"] in j.territorios:
             from .banda_propia import AJ as AJ_BANDA
@@ -1196,7 +1203,8 @@ def empezar_paseo(p, pers, plan=None, noche=False):
     return True
 
 
-def terminar_paseo(p, motivo=""):
+def terminar_paseo(p, motivo="", calle=False, callar=False):
+    """Acaba el paseo. calle: os despedís en la calle, y se dice en qué se va; callar: la despedida ya va en el motivo."""
     a = p.acompanante
     if not a:
         return
@@ -1206,7 +1214,9 @@ def terminar_paseo(p, motivo=""):
         p.cambiar_animo(3)
     r = p.relacion(a["pid"])
     r["citas"] = r.get("citas", 0) + (1 if a["puntos"] >= 4 else 0)
-    p.decir((motivo + " " if motivo else "") + (tr('{nombre} se despide. Lo ha pasado bien contigo.').format(nombre=(a['nombre'])) if a["puntos"] >= 4 else tr('{nombre} se despide.').format(nombre=(a['nombre']))))
+    if callar:
+        return p.decir(motivo)
+    p.decir((motivo + " " if motivo else "") + (tr('{nombre} se despide. Lo ha pasado bien contigo.').format(nombre=(a['nombre'])) if a["puntos"] >= 4 else tr('{nombre} se despide.').format(nombre=(a['nombre']))) + (p.sis.fin_cita.se_va_txt() if calle else ""))
 
 
 def _lado_acompanante(v):
@@ -1286,7 +1296,7 @@ def paso_acompanante(p, dt):
                 a["aviso_tarde"] = True
                 p.decir(tr('{nombre}: Se me está haciendo tarde. En cuanto pares, me bajo.').format(nombre=(a['nombre'])))
             return
-        terminar_paseo(p, tr("Se ha hecho tarde."))
+        terminar_paseo(p, tr("Se ha hecho tarde."), calle=True)
 
 
 def con_acompanante_en_local(p, lugar, menu, Opcion):
@@ -1350,6 +1360,8 @@ def visita_con_acompanante(p, lugar):
             a["llegada_noche"] = True
             from . import noches
             p.decir(noches.AJ.frase("frases_llegais_noche", n=a["nombre"], donde=lugar.nombre))
+        return
+    if p.sis.fin_cita.llegais(lugar):                            # la acompañabas a su sitio al acabar la cita (fin_cita.py)
         return
     if a.get("plan"):                                            # una cita en persona: el plan pasa al llegar a un sitio que sirve (encuentros.py)
         from . import encuentros

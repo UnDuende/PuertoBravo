@@ -52,7 +52,7 @@ def puede(p, pid):
 
 def ofrecer_txt(p, q):
     """La frase que se añade al quedar, si puede pasar a buscarte."""
-    return AJ.frase("frases_ofrece", n=q["nombre"]) if puede(p, q["con"]) else ""
+    return AJ.frase("frases_si" if q.get("recoger") else "frases_ofrece", n=q["nombre"]) if puede(p, q["con"]) else ""
 
 
 def opcion(p, q, m):

@@ -22,6 +22,8 @@ _NUMEROS = {
     "ambiente_pct": (tr("Por ciento de noches con ambiente, si alguno encaja"), tr("Noches"), tr("Con cero, nunca hay ambiente."), 0, 100, 85),
     "minutos_ir_juntos": (tr("Minutos de juego que te acompaña de camino al sitio de la noche"), tr("Noches"),
                           tr("Si no estáis en la puerta, vais juntos: pasado este rato, se despide."), 30, 1440, 240),
+    "hora_manana": (tr("Hora hasta la que dura una noche, como poco"), tr("Noches"), tr("De 1 a 23. De serie, las 8: aunque el tipo de noche dure menos."), 1, 23, 8),
+    "hora_tarde": (tr("Desde qué hora del día se duerme hasta la mañana"), tr("Noches"), tr("De 1 a 23. Antes de esta hora pasan solo las horas de su tipo de noche."), 1, 23, 16),
     "afinidad_encanta": (tr("Afinidad si la fantasía le encanta"), tr("Fantasías"), "", 0, 50, 8),
     "animo_encanta": (tr("Y ánimo de más"), tr("Fantasías"), "", 0, 50, 8),
     "afinidad_curiosidad": (tr("Afinidad si le daba curiosidad y le ha gustado"), tr("Fantasías"), tr("Desde entonces, le encanta."), 0, 50, 4),

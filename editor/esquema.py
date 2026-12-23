@@ -1924,6 +1924,8 @@ from . import esquema_relaciones  # noqa: E402  (las adicciones, el lado malo co
 esquema_relaciones.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_avisos_movil  # noqa: E402
 esquema_avisos_movil.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_vida_comun  # noqa: E402  (lo tuyo en la cárcel, el final de una cita y la vida en casa)
+esquema_vida_comun.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_naturaleza  # noqa: E402  (issue 203: la naturaleza, sus entornos y animales, y el entorno de los lugares y los barrios)
 esquema_naturaleza.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_sucesos_entorno  # noqa: E402  (dónde sale cada suceso callejero y las situaciones de la calle, y los sucesos del campo y del mar)

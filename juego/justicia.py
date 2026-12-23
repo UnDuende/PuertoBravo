@@ -725,6 +725,7 @@ class Justicia:
         d["preso"] = {"desde": self.dia, "dias": int(dias), "preventiva": bool(preventiva), "conducta": AJ("conducta_inicial"), "redimidos": 0.0,
                       "taller_dia": -1, "taller_dias": 0, "celda": celda, "banda": "", "aislado": -1, "peculio": 0, "hoy": {}, "visita": -1, "incidente": -1}
         self._jus_a_la_carcel()
+        self.sis.prision_fuera.entras()
         MJ.ingreso(self)
 
     def _jus_a_la_carcel(self):
@@ -871,6 +872,7 @@ class Justicia:
                 d["contactos"].append(x["id"])
         if int(preso.get("taller_dias", 0)) >= AJ("taller_certificado"):
             d["certificado"] = True
+        self.sis.prision_fuera.sales(fuga)                       # lo que ha pasado fuera, para contarlo (prision_fuera.py)
         d["preso"] = None
         if not fuga:
             d["salida"] = self.dia

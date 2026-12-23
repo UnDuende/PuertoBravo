@@ -481,7 +481,7 @@ class Familia:
         sexo = sexo or (e or {}).get("sexo") or random.choice("hm")
         h = {"id": max([int(_n(x.get("id"), 0)) for x in f["hijos"]] + [0]) + 1, "nombre": str(nombre or "").strip()[:30], "genero": sexo,
              "nacio": self.dia if nacio is None else int(nacio), "pareja": pid or "", "via": via, "cuidado": AJ("cuidado_inicial"),
-             "carino": AJ("carino_inicial"), "hoy": {}, "medico": self.dia, "custodia": "comun", "etapa": ""}
+             "carino": min(100, AJ("carino_inicial") + self.sis.vida_en_casa.al_nacer(e)), "hoy": {}, "medico": self.dia, "custodia": "comun", "etapa": ""}
         if edad is not None:
             h["edad"], h["edad_dia"] = max(0.0, float(edad)), self.dia
         h["cumple"] = self.fam_anios(h)

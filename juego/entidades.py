@@ -19,6 +19,7 @@ from .estado_funeraria import EstadoFuneraria
 from .estado_marli import EstadoMarli
 from .estado_vida_civica import EstadoEmergencias, EstadoInformante, EstadoJuicios, EstadoPeriodismo
 from .estado_estilos import EstadoEstilos
+from .estado_vida_comun import EstadoPrisionFuera, EstadoVidaEnCasa
 from .estado_relaciones import EstadoAdicciones, EstadoComplices, EstadoPadrinos, EstadoParejaViva
 from .estado_naturaleza import EstadoNaturaleza
 from .estado_ganaderia import EstadoApicultura, EstadoGanaderia, EstadoRiesgosCampo
@@ -179,6 +180,8 @@ class Jugador:
         self.complices = EstadoComplices()  # lo que has hecho con tu gente al margen de la ley (pareja_complice.py)
         self.padrinos = EstadoPadrinos()  # los padrinos y madrinas de tus ceremonias (padrinos.py)
         self.pareja_viva = EstadoParejaViva()  # los altibajos de tu pareja, si te es infiel, tu banda y tu oficio (pareja_altibajos.py, pareja_banda.py)
+        self.prision_fuera = EstadoPrisionFuera()  # cómo estaba lo tuyo al entrar en la cárcel (prision_fuera.py)
+        self.vida_en_casa = EstadoVidaEnCasa()    # lo que pasa en casa con tus hijos, los antojos y las invitaciones de tu pareja (vida_en_casa.py)
         self.naturaleza = EstadoNaturaleza()  # tu cuaderno de campo y tus paseos por la naturaleza (naturaleza.py)
         self.encargos_caza = EstadoEncargosCaza()  # el encargo del coto, su avance y la patrulla contra furtivos (encargos_caza.py)
         self.rastreo_caza = EstadoRastreoCaza()  # la pieza localizada para hoy y los rastros de sangre (rastreo_caza.py)

@@ -383,6 +383,8 @@
   "ajustes_noches": [
     {
       "id": "general",
+      "hora_manana": 8,
+      "hora_tarde": 16,
       "afinidad_noche": 5,
       "afinidad_preferida": 9,
       "articulo_animo": 6,
