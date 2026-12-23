@@ -175,7 +175,8 @@ def test_la_j_con_los_tuyos_al_lado_y_con_quien_no_quiere_hablar(robot):
     robot.tecla(pygame.K_j)
     assert "Circule" in robot.dicho()
     _limpiar_calle(p)
-    p.crear_aliado()
+    amigo = p.crear_aliado()
+    amigo.x, amigo.y = p.pos()                 # a tu lado ya: si el sitio al azar no se pisa, aparece a unos pasos y tarda en llegar
     m = _abrir(robot, pygame.K_j)
     assert isinstance(m, Menu) and m.titulo == "Quién va contigo" and "Cubridme" in _textos(m)
 
