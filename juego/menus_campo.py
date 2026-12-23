@@ -32,3 +32,14 @@ def opcion_movil(p):
                         "Cada cosa sale aquí si tienes su opción encendida en Opciones, El campo, la caza y la pesca."))
     o.grupo_movil = "tu"
     return [o]
+
+
+def aplicaciones(p):
+    """Las aplicaciones del móvil que dan los subsistemas con aplicacion_movil(Opcion): una lista de opciones, vacía si
+    ahora no hay nada. Cada una dice su categoría en grupo_movil (menus_movil.GRUPOS_MOVIL)."""
+    ops = []
+    for s in p.sis:
+        f = getattr(s, "aplicacion_movil", None)
+        if f is not None:
+            ops += list(f(Opcion) or [])
+    return ops

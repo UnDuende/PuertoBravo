@@ -443,6 +443,7 @@ def movil(p, aparato="movil", enchufe=None):
                        if p.vida_sentimental() and not p.en_servidor else []) + [
                   Opcion(tr("Inventario"), inventario, ayuda=tr("Tus armas con su munición, los botiquines, las ganzúas, el blindaje y la mochila.")),
                   *menus_campo.opcion_movil(p),      # el campo: granja, cultivos, ganado, caza y pesca, en una sola entrada
+                  *menus_campo.aplicaciones(p),      # la aplicación propia de cada subsistema que la tenga, en su categoría
                   Opcion(tr("Propiedades"), propiedades, ayuda=tr("Tus casas, tus negocios con lo que dan al día, tus barcos y lo que tienes en el banco.")),
                   Opcion(tr("Barrios"), barrios, ayuda=tr("Todos los barrios y localidades del juego, con cómo es cada uno y cuáles te faltan por visitar.")),
                   Opcion(tr("Acrobacias, medallas y buceo"), lambda: menu_acrobacias(p),
