@@ -118,7 +118,7 @@
      "precio": 25, "minutos": 15},
     {"id": "intermitente", "nombre": "Un intermitente que va el doble de rápido", "trabajo": "Cambio de bombilla del intermitente", "clase": "pequena",
      "sintomas": ["El intermitente de la izquierda va como loco, el doble de rápido que el otro.", "Cuando pongo el intermitente, el tic-tac se acelera. Mi cuñado dice que es el relé."],
-     "pruebas": ["diagnosis", "vista"], "codigo": "B2490", "codigo_txt": "Fallo de lámpara de un intermitente.", "vista": "Pones el intermitente: dentro, el tic-tac va el doble de rápido, y fuera, en una esquina, la luz no se enciende.",
+     "pruebas": ["diagnosis", "vista"], "codigo": "B2490", "sonido_vista": "intermitente_rapido", "codigo_txt": "Fallo de lámpara de un intermitente.", "vista": "Pones el intermitente: dentro, el tic-tac va el doble de rápido, y fuera, en una esquina, la luz no se enciende.",
      "herramienta": "destornillador", "pieza": "bombilla",
      "desmontar": [{"texto": "Quitar el embellecedor del faro"}, {"texto": "Sacar el piloto del intermitente"}, {"texto": "Sacar la bombilla fundida"}], "montar": [{"texto": "Poner la bombilla nueva"}, {"texto": "Meter el piloto del intermitente"}, {"texto": "Poner el embellecedor del faro"}],
      "precio": 20, "minutos": 15},

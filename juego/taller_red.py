@@ -687,7 +687,7 @@ class TallerRed:
                 self.son(av["sonido"], cat="interfaz", vol=0.8)
                 app.decir(T.AJ.frase("frases_motor_mal") + (" " + av["vista"] if av.get("vista") else ""), True)
             else:
-                self.son("ralenti_sano", cat="interfaz", vol=0.7)
+                self.son(av and av["sonido_vista"] or "ralenti_sano", cat="interfaz", vol=0.7)
                 app.decir(T.AJ.frase("frases_motor_bien") + (" " + av["vista"] if av and av.get("vista") else ""), True)
 
         def arreglar(aid):

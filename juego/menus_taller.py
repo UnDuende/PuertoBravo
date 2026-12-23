@@ -273,6 +273,7 @@ class Turno:
                 t = AJ.frase("frases_diagnosis_nada", self.rng)
         else:
             if revela and a["vista"]:
+                self.son(a["sonido_vista"], vol=0.8)
                 t = a["vista"]
             else:
                 t = AJ.frase("frases_vista_bien", self.rng)
@@ -1807,7 +1808,7 @@ def menu_auxilio(p, t):
             p.son(a["sonido"], cat="interfaz", vol=0.8)
             app.decir(AJ.frase("frases_motor_mal"), True)
         else:
-            p.son("ralenti_sano", cat="interfaz", vol=0.7)
+            p.son(a["sonido_vista"] or "ralenti_sano", cat="interfaz", vol=0.7)
             app.decir(AJ.frase("frases_motor_bien") + (" " + a["vista"] if a["vista"] else ""), True)
 
     def arreglar(aid):

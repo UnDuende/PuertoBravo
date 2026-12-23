@@ -172,6 +172,7 @@ ESQUEMAS = {
         c("sonido", tr("Lo que suena al probarlo"), "ref", tr("Al arrancar o en la prueba por la calle."), ref="sonido", grupo=_G_PRUEBAS),
         c("codigo", tr("Código de la máquina de diagnosis"), grupo=_G_PRUEBAS, ayuda=tr("Sin valor, la máquina no da código.")),
         c("codigo_txt", tr("Lo que significa el código"), grupo=_G_PRUEBAS), c("vista", tr("Lo que se ve al mirar y tocar"), "largo", grupo=_G_PRUEBAS),
+        c("sonido_vista", tr("Lo que suena al mirar y tocar"), "ref", tr("Sin valor, mirar no suena. El tic-tac de un intermitente, por ejemplo."), ref="sonido", grupo=_G_PRUEBAS),
         c("herramienta", tr("Herramienta buena"), "ref", ref="herramienta_taller", req=True, grupo=_G_REPARAR),
         c("pieza", tr("Pieza nueva"), "ref", tr("Sin valor, no lleva pieza nueva: un arranque con pinzas, cambiar la rueda."), ref="pieza_taller", grupo=_G_REPARAR),
         c("desmontar", tr("Pasos para desmontar, en orden"), "lista", sub="paso_taller", req=True, grupo=_G_REPARAR),

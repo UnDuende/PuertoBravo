@@ -208,6 +208,7 @@ def configurar(datos):
              "clase": d.get("clase") if d.get("clase") in CLASES_AVERIA else "pequena", "sintomas": _textos(d.get("sintomas")) or [str(d["nombre"])],
              "pruebas": [x for x in _textos(d.get("pruebas")) if x in PRUEBAS], "sonido": str(d.get("sonido") or ""),
              "codigo": str(d.get("codigo") or ""), "codigo_txt": str(d.get("codigo_txt") or ""), "vista": str(d.get("vista") or ""),
+             "sonido_vista": str(d.get("sonido_vista") or ""),
              "herramienta": str(d.get("herramienta") or ""), "pieza": str(d.get("pieza") or ""), "desmontar": desm, "montar": mont,
              "precio": max(0, int(_num(d.get("precio"), 50))), "minutos": max(5, int(_num(d.get("minutos"), 30))),
              "requiere": str(d.get("requiere") or ""), "mejora": str(d.get("mejora") or "")}

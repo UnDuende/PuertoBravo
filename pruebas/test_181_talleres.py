@@ -158,7 +158,12 @@ def test_el_intermitente_que_va_rapido_se_encuentra_y_se_arregla_con_las_teclas(
     t.coche = t._coche(a, T.CLIENTES[0], "sedán", False)
     assert t.probar("motor") in T.AJ.lista("frases_motor_bien")
     assert t.probar("carretera") in T.AJ.lista("frases_carretera_bien")
+    sonados = []
+    sonar = p.son
+    p.son = lambda nombre, *a_, **k: (sonados.append(nombre), sonar(nombre, *a_, **k))[1]
     assert "tic-tac va el doble de rápido" in t.probar("vista")
+    p.son = sonar
+    assert "intermitente_rapido" in sonados
     assert "B 2 4 9 0" in t.probar("diagnosis")
     assert _reparar_entero(robot, t, pant)
     assert t.coche is None and t.hechos == 1
