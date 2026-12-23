@@ -22598,6 +22598,9 @@
 "Cambio de bombilla": [
 "data/datos/talleres.json"
 ],
+"Cambio de bombilla del intermitente": [
+"data/datos/talleres.json"
+],
 "Cambio de bujías": [
 "data/datos/talleres.json",
 "data/datos/vida.json",
@@ -37535,6 +37538,9 @@
 "Cuando pite la cafetera, Intro: quien llegue el último paga la ronda.": [
 "juego/rituales.py",
 "data/datos/golpes_oficios.json"
+],
+"Cuando pongo el intermitente, el tic-tac se acelera. Mi cuñado dice que es el relé.": [
+"data/datos/talleres.json"
 ],
 "Cuando queda poco": [
 "editor/esquema_vida_civica.py",
@@ -56901,6 +56907,9 @@
 "El intermedio": [
 "editor/esquema_foro_183.py"
 ],
+"El intermitente de la izquierda va como loco, el doble de rápido que el otro.": [
+"data/datos/talleres.json"
+],
 "El invierno: notas cortas como dientes que castañetean y, luego, la lluvia contra la ventana mientras dentro arde el fuego.": [
 "data/datos/foro_183.json"
 ],
@@ -75600,6 +75609,9 @@
 "juego/catalogo_sonidos.py"
 ],
 "Fallo de encendido en varios cilindros.": [
+"data/datos/talleres.json"
+],
+"Fallo de lámpara de un intermitente.": [
 "data/datos/talleres.json"
 ],
 "Fallo de lámpara del piloto trasero.": [
@@ -121465,6 +121477,9 @@
 "Meter dinero desde el banco": [
 "juego/menus_gestion_locales.py"
 ],
+"Meter el piloto del intermitente": [
+"data/datos/talleres.json"
+],
 "Meter el rodamiento nuevo": [
 "data/datos/talleres.json"
 ],
@@ -144029,6 +144044,9 @@
 "Poner el botón en el volante": [
 "data/datos/talleres.json"
 ],
+"Poner el embellecedor del faro": [
+"data/datos/talleres.json"
+],
 "Poner el filtro nuevo": [
 "data/datos/talleres.json"
 ],
@@ -144302,6 +144320,9 @@
 ],
 "Pones el flash a tope, que la foto lo vale": [
 "data/datos/evolucion.json"
+],
+"Pones el intermitente: dentro, el tic-tac va el doble de rápido, y fuera, en una esquina, la luz no se enciende.": [
+"data/datos/talleres.json"
 ],
 "Pones el oído. ": [
 "juego/sistemas.py"
@@ -153366,6 +153387,9 @@
 "Quitar el cárter": [
 "data/datos/talleres.json"
 ],
+"Quitar el embellecedor del faro": [
+"data/datos/talleres.json"
+],
 "Quitar el embellecedor del volante": [
 "data/datos/talleres.json"
 ],
@@ -159659,6 +159683,9 @@
 ],
 "Sacar el permiso de marisqueo: {euros}, para {d} días": [
 "juego/litoral.py"
+],
+"Sacar el piloto del intermitente": [
+"data/datos/talleres.json"
 ],
 "Sacar el pincho": [
 "juego/menus_justicia.py"
@@ -190597,6 +190624,9 @@
 ],
 "Un intento al día. No siempre sale a la primera; si sale, empieza el embarazo.": [
 "juego/menus_familia.py"
+],
+"Un intermitente que va el doble de rápido": [
+"data/datos/talleres.json"
 ],
 "Un interruptor grueso y el zumbido de la lámpara que se calienta: las luces de navegación de tu barco.": [
 "juego/catalogo_sonidos.py"

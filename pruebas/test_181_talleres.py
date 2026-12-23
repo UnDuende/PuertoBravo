@@ -144,6 +144,26 @@ def test_un_turno_entero_con_las_teclas_cobra_y_da_practica(robot):
     assert p.j.dinero > dinero and p.tal()["practica"] > practica and p.j.stats["turnos_taller"] == 1
 
 
+def test_el_intermitente_que_va_rapido_se_encuentra_y_se_arregla_con_las_teclas(robot):
+    a = T.averia("intermitente")
+    assert a in T.averias_de(["pequena"]) and a["pieza"] == "bombilla" and a["herramienta"] == "destornillador"
+    p = _partida(robot)
+    l = _ir(robot, p, "taller_chispas")
+    _entrar(robot, p, l)
+    random.seed(7)
+    _elegir(robot, "Trabajar aquí de mecánico")
+    pant = robot.app.pila[-1]
+    t = pant.turno
+    t.n, t.tarea = 1, None
+    t.coche = t._coche(a, T.CLIENTES[0], "sedán", False)
+    assert t.probar("motor") in T.AJ.lista("frases_motor_bien")
+    assert t.probar("carretera") in T.AJ.lista("frases_carretera_bien")
+    assert "tic-tac va el doble de rápido" in t.probar("vista")
+    assert "B 2 4 9 0" in t.probar("diagnosis")
+    assert _reparar_entero(robot, t, pant)
+    assert t.coche is None and t.hechos == 1
+
+
 def test_las_pruebas_suenan_y_dicen_lo_que_toca(robot):
     p = _partida(robot)
     l = _ir(robot, p, "taller_chispas")
