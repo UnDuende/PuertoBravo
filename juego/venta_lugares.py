@@ -60,6 +60,12 @@ def entero(l, clave):
 LLEVADOS = ("tributo", "propio")          # los modos de un local tomado (locales.MODOS): es tuyo aunque no lo compraras
 
 
+def controlado(p, l):
+    """¿Es un local que has tomado, sin comprarlo: lo controlas, sin ser tuyo con papeles?"""
+    e = (p.j.locales or {}).get(l.id)
+    return isinstance(e, dict) and e.get("modo") in LLEVADOS and l.id not in (p.j.propiedades or ())
+
+
 def es_tuyo(p, l):
     """¿Es tuyo este lugar: comprado, heredado, tomado a la fuerza, de tu imperio o, en un servidor, a tu nombre?
     Nadie atraca, sabotea ni destroza su propio negocio, aunque antes fuera de un rival."""
@@ -68,8 +74,7 @@ def es_tuyo(p, l):
     j = p.j
     if l.id in (j.propiedades or ()):
         return True
-    e = (j.locales or {}).get(l.id)
-    if isinstance(e, dict) and e.get("modo") in LLEVADOS:
+    if controlado(p, l):
         return True
     if p.en_servidor:
         d = (p.sv.get("props") or {}).get(l.id)          # aún sin la lista del servidor: no hay nada a tu nombre

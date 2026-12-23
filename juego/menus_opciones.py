@@ -1444,7 +1444,7 @@ def opciones(app, abrir=True, construir=False):
                      "coche. Puede decir que sí o que no: según lo que os queréis, la hora y si la última vez se lo devolviste mal. Si dice que sí, te da las llaves y su coche "
                      "está aparcado al lado. No es tuyo: se lo devuelves en su ficha, con el coche cerca, antes del plazo. Si tiene golpes, está sin gasolina, llegas tarde o "
                      "con la policía detrás, se enfada y la relación baja; si está como lo dejó, os acerca. Si te lo roban o lo destrozas, se enfada mucho y le pagas buena "
-                     "parte de lo que vale. Al revés, a veces te pide uno de los coches de tus garajes unos días. Hace falta la vida sentimental. En un servidor en línea no existe."),
+                     "parte de lo que vale. Al revés, a veces te pide unos días uno de tus coches, del garaje o de la calle. Hace falta la vida sentimental. En un servidor en línea no existe."),
                   depende=SENTIMENTAL),
             lista_p("prestar_coche_plazo", tr("Cuánto tiempo te deja su coche"),
                     {"normal": tr("medio día"), "corto": tr("unas horas"), "largo": tr("un día entero")},
@@ -1458,9 +1458,9 @@ def opciones(app, abrir=True, construir=False):
                     depende=D("prestar_coche", cuando=lambda c: c["prestar_coche"])),
             lista_p("prestar_coche_pide", tr("Tu pareja te pide tu coche"),
                     {"normal": tr("de vez en cuando"), "pocas": tr("pocas veces"), "a_menudo": tr("a menudo"), "nunca": tr("nunca")},
-                    tr("A veces, a medianoche, tu pareja te escribe para pedirte uno de los coches de tus garajes unos días. Se lo dejas o no en su ficha, ese mismo día. "
-                       "Dejárselo os acerca y te lo devuelve al garaje, casi siempre bien; decirle que no le sienta algo mal. Con de vez en cuando, que es lo de serie, alguna "
-                       "vez al mes del juego; con pocas veces, menos; con a menudo, el doble; con nunca, no te lo pide."),
+                    tr("A veces, a medianoche, tu pareja te escribe para pedirte unos días uno de tus coches, del garaje o de la calle. Se lo dejas o no en su ficha, ese mismo día. "
+                       "Dejárselo os acerca y te lo devuelve donde estaba, casi siempre bien; decirle que no le sienta algo mal. Con de vez en cuando, que es lo de serie, alguna "
+                       "vez al mes del juego; con pocas veces, menos; con a menudo, cinco veces más; con nunca, no te lo pide."),
                     depende=D("prestar_coche", cuando=lambda c: c["prestar_coche"])),
             si_no("suenos_gente", tr("Los sueños de la gente"),
                   tr("Con sí, que es lo de serie, cada persona de tu vida social tiene sus sueños (tener su propio bar, una moto para ir a trabajar, estudiar, un viaje, quitarse "
@@ -1528,10 +1528,10 @@ def opciones(app, abrir=True, construir=False):
                      "En su ficha, Hablarle de algo: una chispa si le encanta, un frenazo si no. Con no, nada de esto. En un servidor en línea no hay gustos ni cumpleaños.")),
             lista_p("ropa_olor", tr("Ropa sucia y olor"),
                     {"suave": tr("suave"), "realista": tr("realista"), "no": tr("no")},
-                    tr("La ropa que llevas se mancha (barro al andar por el campo con lluvia, grasa en el taller, sangre de cerca, comida) y se gasta con los días. La gente "
+                    tr("La ropa que llevas se mancha (barro al andar por el campo con lluvia, grasa en el taller, sangre de cerca, comida) y se gasta con los días, y el calzado, al andar. La gente "
                        "lo comenta y te coge menos confianza, y, en realista, una mancha de sangre puede delatarte ante un policía cercano. Se lava en casa, con Poner la lavadora, o en la "
                        "Lavandería Burbuja, pagando. Con la vida realista y oliendo mal, en un paso de sigilo los vigilantes te huelen antes de descubrirte, salvo con perfume, "
-                       "que venden en la droguería del súper y sube el trato unas horas. Con suave, que es lo de serie, se mancha y se gasta la mitad; con realista, del todo; "
+                       "que venden en la droguería del súper y sube el trato unas horas. Con suave, que es lo de serie, se mancha y se gasta la mitad; con realista, del todo, y lo que llega al cien por cien queda inservible; "
                        "con no, la ropa no se mancha. En un servidor en línea no cuenta.")),
             *VSG.opciones(lista_p, D), *ropa_usada.opciones(si_no, D),      # la sangre de tu ropa ante la policía (foro); arreglar la ropa gastada
             *joyas_puestas.opciones(lista_p),      # las joyas que llevas y tu elegancia (1.8.5, foro 1012)

@@ -8,17 +8,22 @@ en Mis vehículos ni se guarda en tus garajes). Se lo devuelves en su ficha, con
 tiene golpes, si está sin gasolina, si llegas tarde o con la policía detrás: cada cosa la enfada, y la relación baja;
 si está como lo dejó, os acerca. Si te lo roban o lo destrozas, se enfada mucho y le pagas buena parte de lo que vale.
 
-Y al revés: a veces te pide uno de los coches de tus garajes unos días. Si se lo dejas, os acerca; si no, le sienta
-algo mal. Te lo devuelve al garaje, casi siempre bien.
+Y al revés: a veces te pide unos días uno de tus coches, de un garaje o de los que tienes aparcados en la calle
+(«Qué coches te puede pedir»). Si se lo dejas, os acerca; si no, le sienta algo mal. Te lo devuelve donde estaba, casi
+siempre bien. Si vuelve con un golpe o sin gasolina, durante unos días le puedes reclamar, dejarlo pasar o pedir que pague
+el arreglo («Reclamar si te devuelve mal el coche»): pagarlo deja el coche como se lo diste, no te da dinero.
 
 Los números y las frases están en data/datos/social_foro.json, sección coche_pareja. En un servidor en línea no hay
 vida social, así que tampoco esto; en una localidad de otra época, tampoco.
 """
 import random
 
-from . import contenido
+from types import SimpleNamespace
+
+from . import combustible, contenido
 from .ajustes import Ajustes
 from .i18n import tr
+from .menus import Opcion
 
 AJ = Ajustes("coche_pareja", {
     "afinidad_minima": 65, "citas_minimas": 4, "si_base": 50, "si_afinidad": 40, "noche_resta": 25, "incidente_resta": 20, "espera_dias": 1,
@@ -26,8 +31,10 @@ AJ = Ajustes("coche_pareja", {
     "dano_pct": 15, "gasolina_pct": 25, "tarde_minutos": 60,
     "enfado_dano": 8, "enfado_gasolina": 4, "enfado_tarde": 5, "enfado_policia": 12, "enfado_perdido": 40, "suave": 0.5, "fuerte": 1.7,
     "afinidad_bien": 3, "pagar_pct": 60,
-    "pide_prob": 6, "pide_pocas": 0.4, "pide_a_menudo": 2.0, "pide_dias_min": 1, "pide_dias_max": 3, "pide_afinidad_si": 4, "pide_afinidad_no": 3,
+    "pide_prob": 6, "pide_pocas": 0.4, "pide_a_menudo": 5.0, "pide_dias_min": 1, "pide_dias_max": 3, "pide_afinidad_si": 4, "pide_afinidad_no": 3,
     "vuelve_dano_pct": 25, "vuelve_dano": 15, "incidentes_dias": 20,
+    "vuelve_gasolina_pct": 20, "vuelve_gasolina": 8, "reclamo_dias": 3, "reclamo_enfado": 3, "reclamo_cuidado": 0.4, "pasar_afinidad": 2,
+    "arreglo_base": 45, "arreglo_afinidad": 40, "arreglo_si": 2, "arreglo_no": 6,
 }, {
     "modelos": ["utilitario", "sedan", "todoterreno"],
     "frases_si": [tr("{n} te mira un momento y saca las llaves del bolso: «Toma. Pero me lo devuelves entero, ¿eh?» Lo tienes que devolver {plazo}.")],
@@ -49,7 +56,17 @@ AJ = Ajustes("coche_pareja", {
     "frases_no_prestas": [tr("Le dices a {n} que no. «Vale, vale. Ya me apaño», contesta, un poco seca.")],
     "frases_vuelve": [tr("{n} te devuelve tu {coche}, limpio y con el depósito lleno. Está en el garaje de {casa}.")],
     "frases_vuelve_dano": [tr("{n} te devuelve tu {coche} con un arañazo en la puerta: «Lo siento muchísimo, de verdad.» Está en el garaje de {casa}.")],
-}, cero=("noche_resta", "incidente_resta", "espera_dias", "citas_minimas", "afinidad_bien", "pagar_pct", "pide_prob", "pide_afinidad_si", "pide_afinidad_no",
+    "frases_vuelve_gasolina": [tr("{n} te devuelve tu {coche} con el depósito casi vacío: «Se me ha pasado llenarlo.» Está en el garaje de {casa}.")],
+    "frases_vuelve_calle": [tr("{n} te devuelve tu {coche}, limpio y con el depósito lleno. Está aparcado donde lo tenías.")],
+    "frases_vuelve_dano_calle": [tr("{n} te devuelve tu {coche} con un arañazo en la puerta: «Lo siento muchísimo, de verdad.» Está aparcado donde lo tenías.")],
+    "frases_vuelve_gasolina_calle": [tr("{n} te devuelve tu {coche} con el depósito casi vacío: «Se me ha pasado llenarlo.» Está aparcado donde lo tenías.")],
+    "frases_vuelve_y_gasolina": [tr("Y el depósito está casi vacío.")],
+    "frases_reclamas": [tr("Le dices a {n} que así no se devuelve un coche. Agacha la cabeza: «Tienes razón. La próxima vez tendré más cuidado.»")],
+    "frases_dejas_pasar": [tr("Le dices a {n} que no pasa nada, que es solo un coche. Te da un beso: «Eres un cielo.»")],
+    "frases_paga": [tr("«Claro, lo rompí yo», te dice {n}, y llama a su taller. Tu {coche} vuelve a estar como se lo dejaste.")],
+    "frases_no_paga": [tr("«¿Me vas a cobrar por eso? ¿En serio?», te suelta {n}, y no paga nada.")],
+}, cero=("vuelve_gasolina_pct", "vuelve_gasolina", "reclamo_enfado", "reclamo_cuidado", "pasar_afinidad", "arreglo_base", "arreglo_afinidad", "arreglo_si", "arreglo_no",
+         "noche_resta", "incidente_resta", "espera_dias", "citas_minimas", "afinidad_bien", "pagar_pct", "pide_prob", "pide_afinidad_si", "pide_afinidad_no",
          "vuelve_dano_pct", "vuelve_dano", "enfado_dano", "enfado_gasolina", "enfado_tarde", "enfado_policia", "enfado_perdido", "tarde_minutos", "si_afinidad"))
 
 
@@ -93,7 +110,9 @@ class CochePareja:
         d.setdefault("incidentes", {})       # {pid: día del último lío con su coche}
         d.setdefault("pedido", {})           # {pid: día en que se lo pediste por última vez}
         d.setdefault("peticion", None)       # {"pid", "garaje", "i", "dia"}: te ha pedido uno de los tuyos
-        d.setdefault("suyo", None)           # {"pid", "nombre", "garaje", "ficha", "vuelve"}: uno de los tuyos, prestado
+        d.setdefault("suyo", None)           # {"pid", "nombre", "garaje" (None: estaba en la calle), "ficha", "vuelve"}: uno de los tuyos, prestado
+        d.setdefault("reclamo", None)        # {"pid", "garaje", "modelo", "coche", "dano", "litros", "hasta"}: te lo ha devuelto mal
+        d.setdefault("cuidado", {})          # {pid: True}: le reclamaste, y la próxima vez lo cuida más
         return d
 
     # ------------------------------------------------------------------ pedírselo
@@ -287,19 +306,36 @@ class CochePareja:
         prob = AJ("pide_prob") * {"pocas": AJ("pide_pocas"), "a_menudo": AJ("pide_a_menudo")}.get(self.cfg["prestar_coche_pide"], 1.0)
         if random.random() * 100 >= prob:
             return
-        garaje, i, f = random.choice(mios)
+        garaje, i, f = random.choice(mios)                       # de la calle: sin garaje, y con su número
         d["peticion"] = {"pid": pers["id"], "garaje": garaje, "i": i, "dia": self.dia}
         self.son("movil", cat="interfaz", vol=0.5)
         self.decir(frase("frases_pide", pers, coche=self.cp_nombre_ficha(f)) + " " + tr("Contéstale en su ficha, en Vida social."))
 
     def cp_tus_coches(self):
-        """[(garaje, índice, ficha)] de los coches de tus garajes que se pueden prestar (ni barcos ni lo que vuela)."""
+        """[(garaje, índice, ficha)] de tus coches que se pueden prestar: ni barcos ni lo que vuela. Los de la calle van con
+        garaje None y su número de vehículo tuyo en vez del índice."""
         out = []
         for g, fichas in self.j.garajes.items():
             for i, f in enumerate(fichas):
                 m = self.modelos.get(f.get("modelo"))
                 if m and not m.get("barco") and not m.get("vuela"):
                     out.append((g, i, f))
+        if self.cfg["prestar_coche_cuales"] == "todos":
+            out += [(None, n, f) for n, _cosa, f in self._cp_de_la_calle()]
+        return out
+
+    def _cp_de_la_calle(self):
+        """[(número, vehículo vivo o su ficha de otra localidad, ficha)] de los coches que tienes aparcados en la calle y le
+        podrías dejar: no el que conduces, ni uno con chófer, de alquiler, de una misión o que no puede circular."""
+        chofer = (self.chofer or {}).get("veh")
+        cosas = [(int(getattr(v, "mio_n", 0) or 0), v, self._veh_fuera_dict(v)) for v in self.mis_vivos()
+                 if v is not self.j.veh and v is not chofer and not v.tag and v.ardiendo < 0]
+        cosas += [(int(f.get("n", 0) or 0), f, f) for f in self.mis_lejos if not f.get("ardiendo")]
+        out = []
+        for n, cosa, f in cosas:
+            m = self.modelos.get(f.get("modelo")) or {}
+            if n and m and not (m.get("barco") or m.get("vuela") or m.get("trabajo") or m["id"] == "blindado" or f.get("alquilado") or f.get("motor_roto")):
+                out.append((n, cosa, f))
         return out
 
     def cp_nombre_ficha(self, f):
@@ -311,6 +347,9 @@ class CochePareja:
         pe = d["peticion"]
         if not pe or pe.get("dia") != self.dia or pe["pid"] != self.j.pareja:
             return None
+        if pe["garaje"] is None:                                 # de la calle: que siga ahí y se pueda prestar
+            f = next((f for n, _cosa, f in self._cp_de_la_calle() if n == pe["i"]), None)
+            return (pe, f) if f is not None else None
         fichas = self.j.garajes.get(pe["garaje"], [])
         if pe["i"] >= len(fichas):
             return None
@@ -329,7 +368,18 @@ class CochePareja:
             if AJ("pide_afinidad_no"):
                 self.sumar_afinidad(pers["id"], -AJ.entero("pide_afinidad_no"))
             return frase("frases_no_prestas", pers, coche=nombre)
-        self.j.garajes[pe["garaje"]].remove(f)
+        if pe["garaje"] is None:
+            cosa = next(c for n, c, _f in self._cp_de_la_calle() if n == pe["i"])
+            f = dict(f, n=pe["i"])
+            f.pop("ultimo", None)
+            if isinstance(cosa, dict):
+                self.mis_lejos.remove(cosa)
+            else:
+                if self.ultimo_veh is cosa:
+                    self.ultimo_veh = None
+                self.quitar_vehiculo(cosa)
+        else:
+            self.j.garajes[pe["garaje"]].remove(f)
         a, b = sorted((AJ.entero("pide_dias_min"), AJ.entero("pide_dias_max")))
         d["suyo"] = {"pid": pers["id"], "nombre": pers["nombre"], "garaje": pe["garaje"], "ficha": f, "vuelve": self.dia + random.randint(max(1, a), max(1, b))}
         if AJ("pide_afinidad_si"):
@@ -340,16 +390,89 @@ class CochePareja:
     def _cp_vuelve_tuyo(self, s):
         d = self.cp()
         d["suyo"] = None
-        f = s["ficha"]
-        dano = random.random() * 100 < AJ("vuelve_dano_pct")
+        f, garaje = s["ficha"], s["garaje"]
+        m = self.modelos.get(f.get("modelo"), {})
+        cuida = AJ("reclamo_cuidado") if d["cuidado"].pop(s["pid"], False) else 1.0
+        dano = random.random() * 100 < AJ("vuelve_dano_pct") * cuida
+        antes = float(f.get("salud", m.get("salud", 100)))
         if dano:
-            m = self.modelos.get(f.get("modelo"), {})
-            f["salud"] = max(1.0, float(f.get("salud", m.get("salud", 100))) - AJ("vuelve_dano"))
-        self.j.garajes.setdefault(s["garaje"], []).append(f)
+            f["salud"] = max(1.0, antes - AJ("vuelve_dano"))
+        lleno = combustible.capacidad(SimpleNamespace(modelo=m, mejoras=dict(f.get("mejoras") or {}))) if m else 0.0
+        habia = float(f.get("litros", lleno))
+        seco = lleno > 0 and random.random() * 100 < AJ("vuelve_gasolina_pct") * cuida
+        if lleno > 0 and (seco or not dano):                     # bien devuelto, con el depósito lleno: es lo que dice
+            f["litros"] = round(min(habia, lleno * AJ("vuelve_gasolina") / 100.0) if seco else lleno, 1)
+        if garaje is None:                                       # vuelve a su sitio de la calle, aquí o en la otra localidad
+            self.mis_lejos.append(f)
+            if self.mundo.id == f.get("mapa"):
+                self._despejar_plaza(float(f.get("x", 0)), float(f.get("y", 0)))
+                self._reponer_mis_vehiculos()
+        else:
+            self.j.garajes.setdefault(garaje, []).append(f)
+        d["reclamo"] = None
+        if (dano or seco) and self.cfg["prestar_coche_reclamar"]:
+            d["reclamo"] = {"pid": s["pid"], "garaje": garaje, "modelo": f["modelo"], "coche": f.get("nombre") or "", "hasta": self.dia + AJ.entero("reclamo_dias"),
+                            "dano": round(antes - float(f["salud"]), 1) if dano else 0, "litros": habia if seco else 0}
         pers = self.persona_social(s["pid"]) or {"nombre": s["nombre"], "genero": "m"}
-        l = self.lug(s["garaje"])
+        l = self.lug(garaje) if garaje is not None else None
         self.son("coche_devuelto", cat="interfaz")
-        self.decir(frase("frases_vuelve_dano" if dano else "frases_vuelve", pers, coche=self.cp_nombre_ficha(f), casa=self.nombre_lugar(l) if l else tr("tu casa")))
+        k = ("frases_vuelve_dano" if dano else "frases_vuelve_gasolina" if seco else "frases_vuelve") + ("_calle" if garaje is None else "")
+        t = frase(k, pers, coche=self.cp_nombre_ficha(f), casa=self.nombre_lugar(l) if l else tr("tu casa"))
+        if dano and seco:
+            t += " " + frase("frases_vuelve_y_gasolina", pers)
+        if d["reclamo"]:
+            t += " " + tr("En su ficha, en Vida social, le puedes reclamar o dejarlo pasar.")
+        self.decir(t)
+
+    # ------------------------------------------------------------------ si te lo devuelve mal
+    def cp_reclamo(self, pid):
+        """Lo que le puedes reclamar todavía a esta persona, o None."""
+        r = self.cp()["reclamo"]
+        return r if r and r["pid"] == pid and self.dia <= int(r["hasta"]) and self.cfg["prestar_coche_reclamar"] else None
+
+    def _cp_arreglar(self, r):
+        """Deja el coche como se lo prestaste: le quita su golpe y le repone su gasolina. False si ya no lo tienes."""
+        def es(modelo, nombre):
+            return modelo == r["modelo"] and (nombre or "") == r["coche"]
+        v = next((v for v in self.mis_vivos() if es(v.modelo["id"], v.nombre) or (not r["coche"] and v.modelo["id"] == r["modelo"])), None)
+        if v is not None and r["garaje"] is None:
+            v.salud = min(v.salud_max, v.salud + r["dano"])
+            v.litros = min(combustible.capacidad(v), max(self.litros(v), r["litros"]))
+            return True
+        for f in list(self.j.garajes.get(r["garaje"], [])) + list(self.mis_lejos):
+            if es(f.get("modelo"), f.get("nombre")):
+                f["salud"] = float(f.get("salud", 0)) + r["dano"]            # al sacarlo no pasa de lo que aguanta
+                if r["litros"]:
+                    f["litros"] = max(float(f.get("litros", 0)), r["litros"])
+                return True
+        return False
+
+    def cp_reclamar(self, pers, que):
+        """que: «reclamar», «pasar» o «pagar». Devuelve la frase."""
+        d = self.cp()
+        r = self.cp_reclamo(pers["id"])
+        d["reclamo"] = None
+        if r is None:
+            return tr("De eso ya no hay nada que hablar.")
+        if que == "pasar":
+            if AJ("pasar_afinidad"):
+                self.sumar_afinidad(pers["id"], AJ.entero("pasar_afinidad"))
+            return frase("frases_dejas_pasar", pers)
+        if que == "reclamar":
+            d["cuidado"][pers["id"]] = True
+            if AJ("reclamo_enfado"):
+                self.sumar_afinidad(pers["id"], -AJ.entero("reclamo_enfado"))
+            return frase("frases_reclamas", pers)
+        prob = AJ("arreglo_base") + AJ("arreglo_afinidad") * int(self.relacion(pers["id"]).get("afinidad", 0)) / 100.0
+        paga = random.random() * 100 < prob
+        if paga and not self._cp_arreglar(r):
+            return tr("Ese coche ya no lo tienes: no hay nada que arreglar.")
+        baja = AJ.entero("arreglo_si" if paga else "arreglo_no")
+        if baja:
+            self.sumar_afinidad(pers["id"], -baja)
+        if paga:
+            self.son("coche_devuelto", cat="interfaz")
+        return frase("frases_paga" if paga else "frases_no_paga", pers, coche=nombre_coche(self, r))
 
     def cp_estado_txt(self):
         """Para la ficha: lo que hay ahora con el coche, o cadena vacía."""
@@ -362,3 +485,40 @@ class CochePareja:
         if s:
             return tr("{n} tiene tu {coche}: te lo devuelve el día {d}.").format(n=s["nombre"], coche=self.cp_nombre_ficha(s["ficha"]), d=s["vuelve"])
         return ""
+
+
+def nombre_coche(p, r):
+    return p.cp_nombre_ficha({"modelo": r["modelo"], "nombre": r["coche"]})
+
+
+def opciones_reclamo(p, pers, decir):
+    """En la ficha de tu pareja, unos días después de que te devuelva mal tu coche."""
+    r = p.cp_reclamo(pers["id"])
+    if r is None:
+        return []
+    coche = nombre_coche(p, r)
+    return [Opcion(tr("Te devolvió mal tu {coche}: reclamarle").format(coche=coche), lambda: decir(p.cp_reclamar(pers, "reclamar")),
+                   ayuda=tr("Le sienta algo mal, pero la próxima vez lo cuidará más.")),
+            Opcion(tr("Pedirle que pague el arreglo de tu {coche}").format(coche=coche), lambda: decir(p.cp_reclamar(pers, "pagar")),
+                   ayuda=tr("Si dice que sí, tu coche vuelve a estar como se lo dejaste. Si dice que no, os enfadáis. Cuanto mejor os llevéis, más fácil es que lo pague.")),
+            Opcion(tr("Dejar pasar lo de tu {coche}").format(coche=coche), lambda: decir(p.cp_reclamar(pers, "pasar")), ayuda=tr("Os acerca un poco. El coche se queda como está."))]
+
+
+def opciones(si_no, lista_p, D):
+    presta = D("prestar_coche", cuando=lambda c: c["prestar_coche"])
+    vez = {k: AJ("pide_prob") * AJ(m) for k, m in (("pocas", "pide_pocas"), ("menudo", "pide_a_menudo"))}
+    return [
+        lista_p("prestar_coche_cuales", tr("Qué coches te puede pedir tu pareja"),
+                {"todos": tr("los del garaje y los de la calle"), "garaje": tr("solo los del garaje")},
+                tr("Tu pareja te pide un coche a medianoche, si la relación llega a {afinidad} de 100, no tenéis ya otro prestado y tienes alguno que dejarle. La probabilidad de cada "
+                   "día la pone Tu pareja te pide tu coche: {normal} de cada 100 con de vez en cuando, {pocas} con pocas veces y {menudo} con a menudo. Le contestas en su ficha, en "
+                   "Vida social, ese mismo día. Con los del garaje y los de la calle, que es lo de serie, vale cualquier coche tuyo, también los aparcados en otra localidad: nunca el "
+                   "que conduces, ni uno con chófer, de alquiler o averiado, ni un furgón blindado. Te lo devuelve en el sitio donde estaba. Con solo los del garaje, los de la "
+                   "calle no te los pide.").format(afinidad=AJ.entero("afinidad_minima"), normal=round(AJ("pide_prob")), pocas=round(vez["pocas"]), menudo=round(vez["menudo"])),
+                depende=presta),
+        si_no("prestar_coche_reclamar", tr("Reclamar si te devuelve mal el coche"),
+              tr("Tu pareja puede devolverte el coche con un golpe o con el depósito casi vacío. Con sí, que es lo de serie, durante {dias} días sale en su ficha, en Vida social: "
+                 "reclamarle, que le sienta algo mal pero la próxima vez lo cuida más; pedirle que pague el arreglo, que deja tu coche como estaba si dice que sí y os enfada "
+                 "si dice que no; o dejarlo pasar, que os acerca. Con no, no se habla de ello.").format(dias=AJ.entero("reclamo_dias")),
+              depende=presta),
+    ]

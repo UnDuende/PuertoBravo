@@ -156,7 +156,7 @@
       "pagar_pct": 60,
       "pide_prob": 6,
       "pide_pocas": 0.4,
-      "pide_a_menudo": 2.0,
+      "pide_a_menudo": 5.0,
       "pide_dias_min": 1,
       "pide_dias_max": 3,
       "pide_afinidad_si": 4,
@@ -164,6 +164,16 @@
       "vuelve_dano_pct": 25,
       "vuelve_dano": 15,
       "incidentes_dias": 20,
+      "vuelve_gasolina_pct": 20,
+      "vuelve_gasolina": 8,
+      "reclamo_dias": 3,
+      "reclamo_enfado": 3,
+      "reclamo_cuidado": 0.4,
+      "pasar_afinidad": 2,
+      "arreglo_base": 45,
+      "arreglo_afinidad": 40,
+      "arreglo_si": 2,
+      "arreglo_no": 6,
       "modelos": ["utilitario", "sedan", "todoterreno"],
       "frases_si": [
         "{n} te mira un momento y saca las llaves del bolso: «Toma. Pero me lo devuelves entero, ¿eh?» Lo tienes que devolver {plazo}.",
@@ -225,6 +235,33 @@
       ],
       "frases_vuelve_dano": [
         "{n} te devuelve tu {coche} con un arañazo en la puerta: «Lo siento muchísimo, de verdad.» Está en el garaje de {casa}."
+      ],
+      "frases_vuelve_gasolina": [
+        "{n} te devuelve tu {coche} con el depósito casi vacío: «Se me ha pasado llenarlo.» Está en el garaje de {casa}."
+      ],
+      "frases_vuelve_calle": [
+        "{n} te devuelve tu {coche}, limpio y con el depósito lleno. Está aparcado donde lo tenías."
+      ],
+      "frases_vuelve_dano_calle": [
+        "{n} te devuelve tu {coche} con un arañazo en la puerta: «Lo siento muchísimo, de verdad.» Está aparcado donde lo tenías."
+      ],
+      "frases_vuelve_gasolina_calle": [
+        "{n} te devuelve tu {coche} con el depósito casi vacío: «Se me ha pasado llenarlo.» Está aparcado donde lo tenías."
+      ],
+      "frases_vuelve_y_gasolina": [
+        "Y el depósito está casi vacío."
+      ],
+      "frases_reclamas": [
+        "Le dices a {n} que así no se devuelve un coche. Agacha la cabeza: «Tienes razón. La próxima vez tendré más cuidado.»"
+      ],
+      "frases_dejas_pasar": [
+        "Le dices a {n} que no pasa nada, que es solo un coche. Te da un beso: «Eres un cielo.»"
+      ],
+      "frases_paga": [
+        "«Claro, lo rompí yo», te dice {n}, y llama a su taller. Tu {coche} vuelve a estar como se lo dejaste."
+      ],
+      "frases_no_paga": [
+        "«¿Me vas a cobrar por eso? ¿En serio?», te suelta {n}, y no paga nada."
       ]
     }
   ],
@@ -515,6 +552,46 @@
       ],
       "frases_rechazo": [
         "{n} te tiene miedo desde que le atacaste: no te coge el teléfono ni quiere verte."
+      ]
+    }
+  ],
+  "recuperar_regalo": [
+    {
+      "id": "general",
+      "precio_pareja": 70,
+      "precio_amistad": 90,
+      "precio_normal": 110,
+      "precio_mal": 140,
+      "afinidad_amistad": 50,
+      "afinidad_mal": 15,
+      "tomado_pct": 50,
+      "regateo_pct": 75,
+      "regateo_base": 25,
+      "regateo_afinidad": 45,
+      "gratis_afinidad": 25,
+      "facil": 0.75,
+      "dificil": 1.35,
+      "no_regateo": 3,
+      "no_gratis": 8,
+      "si_gratis": 15,
+      "espera_dias": 3,
+      "frases_vendido": [
+        "Firmáis los papeles en la barra. {n} te devuelve las llaves de {local}: son {euros}, y vuelve a ser tuyo."
+      ],
+      "frases_regateo_si": [
+        "{n} se lo piensa, mira alrededor y te tiende la mano: «Venga, {euros}, y no se hable más.» {local} vuelve a ser tuyo."
+      ],
+      "frases_regateo_no": [
+        "«¿{euros}? ¿Por esto? Ni hablar», te dice {n}. Le ha sentado mal."
+      ],
+      "frases_gratis_si": [
+        "{n} deja las llaves de {local} encima de la barra sin mirarte: «Toma. Pero esto no se me olvida.»"
+      ],
+      "frases_gratis_no": [
+        "«Me lo regalaste. Lo que se da no se quita», te dice {n}, y te señala la puerta."
+      ],
+      "frases_espera": [
+        "{n} no quiere volver a hablar del tema tan pronto. Prueba dentro de {dias}."
       ]
     }
   ]

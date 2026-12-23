@@ -1865,8 +1865,8 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         v = self.j.veh
         relativo = bool(v) or self.cfg["movimiento"] == "giro"
         d0 = math.hypot(g["dest"][0] - x, g["dest"][1] - y)
-        if v and d0 <= (g["radio"] or 16) and (g.get("final") or not g["auto"]) and g["sigue"] is None:
-            # al volante y ya en el sitio: nada de «queda al este», que con el coche no se puede acercar más
+        if (v and d0 <= (g["radio"] or 16) and (g.get("final") or not g["auto"]) and g["sigue"] is None) or (not v and g.get("en_etapa") and d0 <= (g["radio"] or 5)):
+            # al volante y ya en el sitio: nada de «queda al este», que con el coche no se puede acercar más; a pie en la parada, qué hay que hacer
             return ("fin", tr("Estás en {nombre}. {pista}").format(nombre=g['nombre'], pista=self.pista_de_llegada(self._lugar_del_gps()) or (tr('Pulsa Intro para continuar el viaje.') if g.get('final') else '')).strip())
         if v and self.volando(v) and self.vuelo_real():
             # en un helicóptero o una avioneta no se va por las calles (foro, 1.7.6: en tierra pedía giros que no se pueden
@@ -1959,7 +1959,8 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
             radio = g["radio"] or (16 if self.j.veh else 5)
             # a pie no se da por llegado en mitad de la calzada: el aviso llega al pisar la acera, delante de la puerta
             llegado = d <= radio and (self.j.veh is not None or d < 1.5 or self.mundo.tipo == "mar" or self.mundo.superficie(x, y) != "calzada")
-            if llegado and g.get("final"):
+            g["en_etapa"] = bool(llegado and g.get("final"))      # en la parada de un viaje más largo: el aviso basta, la baliza se calla
+            if g["en_etapa"]:
                 if g.get("avisado") != bool(self.j.veh):          # se repite si llegas de otra manera: lo que hay que hacer cambia
                     g["avisado"] = bool(self.j.veh)
                     self.app.son("llegada")
@@ -1992,7 +1993,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
                         corto = g.get("corto")
                         self.decir(corto[1] if corto and corto[0] == clave else texto, canal="gps")
         # baliza sonora hacia el siguiente punto
-        if not self.cfg["baliza"] or not g["ruta"]:
+        if not self.cfg["baliza"] or not g["ruta"] or g.get("en_etapa"):
             return
         self.t_baliza -= dt
         if self.t_baliza <= 0:
@@ -2250,7 +2251,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
         x, y = self.pos()
         if self.agente_intro() or self.caza_intro():             # de servicio: detener a quien se ha rendido, o tratar con el conductor que ha parado; o esposar a quien buscas por una recompensa (recompensas.py)
             return
-        if self.tm_intro() or self.sis.combate_mas.intro():      # el testigo que has alcanzado (testigos.py); agarrar o soltar a un rehén (combate_mas.py)
+        if self.tm_intro() or self.sis.combate_mas.intro() or self.sis.furgon.intro():      # un testigo (testigos.py), un rehén (combate_mas.py) o la caja de un furgón blindado
             return
         if self.sup_intro():                                     # con la placa de un agente muerto: requisar, pedir paso o sacar información (suplantacion.py)
             return

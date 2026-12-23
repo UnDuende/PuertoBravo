@@ -21,12 +21,22 @@ def chatarras_hoy(p):
     return rng.sample(cand, min(3, len(cand))) if cand else []
 
 
+def precio_nuevo(mo):
+    """Lo que vale nuevo: su precio de venta o, si no se vende (el tráiler), lo que da el desguace por uno entero."""
+    return int(mo.get("precio", 0) or 0) or int(mo.get("valor", 0) or 0)
+
+
 def precio_chatarra(mo):
-    return max(100, int(int(mo.get("valor", 0) or 0) * AJ("chatarra_pct") / 100.0))
+    return max(100, int(precio_nuevo(mo) * AJ("chatarra_pct") / 100.0))
+
+
+def precio_piezas(mo):
+    """Las piezas de cada fase."""
+    return int(precio_nuevo(mo) * AJ("restaurar_piezas_pct") / 100.0)
 
 
 def precio_restaurado(mo):
-    return int(int(mo.get("valor", 0) or 0) * AJ("restaurado_pct") / 100.0)
+    return int(precio_nuevo(mo) * AJ("restaurado_pct") / 100.0)
 
 
 def _al_terminar(p, l, r, mo, refrescar):
@@ -86,7 +96,7 @@ def menu_restaurar(p, l):
                 app.son("error")
                 mq = T.maquina(fase["requiere"])
                 return p.decir(tr("Para {fase} hace falta {m} en tu taller.").format(fase=fase["nombre"].lower(), m=mq["nombre"].lower() if mq else fase["requiere"]), True)
-            coste = int(int(mo.get("valor", 0) or 0) * AJ("restaurar_piezas_pct") / 100.0)
+            coste = precio_piezas(mo)
             if not p.pagar_sin_fiar(coste):
                 return None
 
@@ -115,7 +125,8 @@ def menu_restaurar(p, l):
                 lista += _al_terminar(p, l, r, mo, lambda: m.refrescar(False))
         for mo in chatarras_hoy(p):
             lista.append(Opcion(tr("Comprar en el desguace un {coche} para restaurar: {euros}").format(coche=mo["nombre"], euros=euros(precio_chatarra(mo))), comprar(mo), callado=True,
-                                ayuda=tr("Llega hecho polvo. Restaurado vale {euros}. Hay que hacerle la carrocería, el motor, la pintura (con cabina) y el interior.").format(euros=euros(precio_restaurado(mo)))))
+                                ayuda=tr("Llega hecho polvo. Restaurado, un coleccionista paga {euros}. Hay que hacerle la carrocería, el motor, la pintura (con cabina) y el interior, y las piezas de cada una cuestan {piezas}.").format(
+                                    euros=euros(precio_restaurado(mo)), piezas=euros(precio_piezas(mo)))))
         return lista
     m = Menu(app, tr("Restaurar coches"), ops)
     app.abrir(m)

@@ -13,7 +13,11 @@ sé qué hacer con él; los desguaces no lo quieren»). Lo que se puede hacer co
 
 Opción «Furgones blindados robados» (Opciones, Golpes, oficios y encargos): sí, lo de serie; fácil, sin baliza ni tinta;
 o no, como antes: solo se saca el dinero reventándolo. En un servidor en línea, el furgón es como antes: lo arbitra él.
-Subsistema p.sis.furgon; lo de cada furgón va en el propio vehículo mientras existe. Los números y las frases
+Las sacas que le quedan y la baliza van con el furgón: en la calle, en el propio vehículo; en un garaje, en otra localidad y
+en la partida guardada, en su ficha (a_dict y de_dict, que llama realismo.averias_a_dict). Así uno abierto sigue abierto, y
+uno que no trae el dato en su ficha (una partida anterior a la 1.8.9) está vacío. Su menú sale en el móvil, con Intro junto
+a la parte de atrás y, si está guardado, en el menú de la casa.
+Subsistema p.sis.furgon. Los números y las frases
 (ajuste_furgon_blindado) están en data/datos/golpes_oficios.json y en el editor de mods.
 """
 import math
@@ -33,15 +37,15 @@ MODELO = "blindado"
 AJ = Ajustes("ajuste_furgon_blindado", {
     "sacas_min": 3, "sacas_max": 6, "saca_min": 800, "saca_max": 1600, "busqueda_robo": 2, "delito_robo": 3,
     "baliza_nivel": 2, "baliza_cada": 20, "baliza_segundos": 40, "garaje_segundos": 25, "apartado_segundos": 40, "cerca": 8,
-    "radio_garaje": 30, "apartado_civiles": 40, "apartado_policia": 120, "ruido_metros": 60,
+    "radio_garaje": 30, "atras_metros": 4, "apartado_civiles": 40, "apartado_policia": 120, "ruido_metros": 60,
     "tinta_reventar": 50, "tinta_apartado": 35, "tinta_garaje": 10, "manchado_pct": 25, "busqueda_baliza": 3, "busqueda_reventar": 3,
     "antes_min": 3000, "antes_max": 6000,
 }, {
     "herramienta": ["radial"],
-    "frases_robo": [tr("Te llevas un furgón blindado. Atrás, en la caja fuerte, van {sacas} sacas de dinero. Ningún desguace lo quiere: lo que vale es lo de dentro. "
-                       "Puedes reventarlo, con granadas o a golpes, y coger las sacas del suelo, o abrir la caja con calma: en el garaje de una casa tuya o en un sitio "
-                       "apartado, donde no te vea nadie, con una radial de la ferretería. {baliza}Todo, en el móvil: El furgón blindado.")],
-    "frases_robo_baliza": [tr("Lleva una baliza que chiva a la central dónde está: parad[o|a], se puede arrancar. ")],
+    "frases_robo": [tr("Te llevas un furgón blindado con {sacas} sacas de dinero en la caja fuerte. Ahora, despista a la policía. {baliza}Después llévalo al garaje de una casa "
+                       "tuya, o a un sitio apartado con una radial de la ferretería, bájate y pulsa Intro junto a la parte de atrás para abrir la caja. También está en el "
+                       "móvil: El furgón blindado.")],
+    "frases_robo_baliza": [tr("Lleva una baliza que chiva dónde estás: para y arráncala, con Intro. ")],
     "frases_baliza": [tr("Por la radio de la policía: «La baliza del furgón robado lo sitúa cerca de {calle}.»")],
     "frases_baliza_empieza": [tr("Te pones a arrancar la baliza: cables, tornillos y un plástico que no cede.")],
     "frases_baliza_fuera": [tr("Arrancas la baliza y la tiras por la ventanilla. La central ya no sabe dónde está el furgón.")],
@@ -89,6 +93,67 @@ def activo(p):
 def es_furgon(v):
     """Un furgón blindado de la calle: los de una misión llevan su etiqueta y van por su cuenta."""
     return v is not None and v.modelo.get("id") == MODELO and not v.tag and not v.muerto
+
+
+def a_dict(v, d):
+    """Con la ficha del vehículo que se guarda (realismo.averias_a_dict): las sacas que le quedan (None, si aún no se sabe
+    cuántas lleva porque nadie lo ha robado) y la baliza."""
+    if v.modelo.get("id") == MODELO:
+        d["fb_sacas"] = getattr(v, "fb_sacas", None)
+        d["fb_baliza"] = bool(getattr(v, "fb_baliza", False))
+
+
+def de_dict(v, d):
+    """Al poner en la calle un furgón guardado. Sin el dato en su ficha está vacío: no se sabe si ya lo abriste."""
+    if v.modelo.get("id") != MODELO:
+        return
+    n = d.get("fb_sacas", 0)
+    v.fb_sacas = None if n is None else _sacas_ficha(d)
+    v.fb_baliza = bool(d.get("fb_baliza"))
+
+
+def vaciar_ficha(ficha):
+    """El que devuelve el seguro tras reventar, sin sacas: las que llevaba se quedaron en el suelo."""
+    if ficha.get("modelo") == MODELO:
+        ficha["fb_sacas"], ficha["fb_baliza"] = 0, False
+
+
+def _sacas_ficha(d):
+    try:
+        return max(0, int(d.get("fb_sacas") or 0))
+    except (TypeError, ValueError):
+        return 0
+
+
+class Guardado:
+    """Un furgón metido en el garaje de una casa tuya, con lo que hace falta para trabajar en él: escribe en su ficha."""
+    vel, muerto = 0.0, False
+
+    def __init__(self, p, ficha, casa):
+        self.p, self.ficha, self.casa = p, ficha, casa
+        self.x, self.y = casa.x, casa.y
+
+    def sigue(self):
+        return any(f is self.ficha for f in self.p.j.garajes.get(self.casa.id, []))
+
+    def dist(self, x, y):
+        return math.hypot(self.x - x, self.y - y)
+
+    @property
+    def fb_sacas(self):
+        return _sacas_ficha(self.ficha)
+
+    @fb_sacas.setter
+    def fb_sacas(self, n):
+        self.ficha["fb_sacas"] = n
+
+    @property
+    def fb_baliza(self):
+        return bool(self.ficha.get("fb_baliza"))
+
+    @fb_baliza.setter
+    def fb_baliza(self, si):
+        self.ficha["fb_baliza"] = si
 
 
 def frase_desguace(v):
@@ -196,7 +261,8 @@ class FurgonBlindado(Subsistema):
         v = ta["v"]
         x, y = p.pos()
         motivo = ""
-        if v.muerto or (p.j.veh is not v and v.dist(x, y) > AJ("cerca")):
+        guardado = isinstance(v, Guardado)
+        if v.muerto or (guardado and not v.sigue()) or (p.j.veh is not v and v.dist(x, y) > AJ("radio_garaje" if guardado else "cerca")):
             motivo = _frase("frases_motivo_lejos")
         elif abs(v.vel) > 0.5:
             motivo = _frase("frases_motivo_mueve")
@@ -245,8 +311,8 @@ class FurgonBlindado(Subsistema):
                 return _frase("frases_sin_herramienta")
         return ""
 
-    def abrir(self):
-        p, v = self.p, self.cerca()
+    def abrir(self, v=None):
+        p, v = self.p, v or self.cerca()
         mot = self.motivo(v, "abrir")
         if mot:
             p.son("error", cat="interfaz")
@@ -256,8 +322,8 @@ class FurgonBlindado(Subsistema):
         self.tarea = {"que": "abrir", "v": v, "t": total, "total": total, "sitio": donde, "canal": p.son("fb_radial", bucle=True, xy=(v.x, v.y), vol=0.8)}
         return _frase("frases_abrir_" + donde)
 
-    def arrancar_baliza(self):
-        p, v = self.p, self.cerca()
+    def arrancar_baliza(self, v=None):
+        p, v = self.p, v or self.cerca()
         mot = self.motivo(v, "baliza")
         if mot:
             p.son("error", cat="interfaz")
@@ -309,19 +375,18 @@ class FurgonBlindado(Subsistema):
     def al_reventar(self, v, x, y, azar=_AZAR):
         """combate.explotar: el furgón revienta y deja las sacas en el suelo. Con la opción en no, como siempre."""
         p = self.p
-        if not self.activo():
+        n = getattr(v, "fb_sacas", None)
+        if n is not None and n <= 0:                             # ya estaba abierto: también con la opción en no
+            p.decir(_frase("frases_reventar_vacio"))
+        elif not self.activo():
             o = Objeto("dinero", tr("Sacas de dinero del furgón"), *p.mundo.punto_libre(x, y))
             o.valor = azar.randint(*sorted((AJ.entero("antes_min"), AJ.entero("antes_max"))))
             p.objetos.append(o)
             p.decir(_frase("frases_reventar"))
         else:
-            n = getattr(v, "fb_sacas", None)
             if n is None:
                 a, b = sorted((AJ.entero("sacas_min"), AJ.entero("sacas_max")))
                 n = azar.randint(max(1, a), max(1, b))
-            if n <= 0:
-                p.decir(_frase("frases_reventar_vacio"))
-                return
             limpio, manchado, manchadas = self._sacas(n, AJ("tinta_reventar"), azar)
             o = Objeto("dinero", tr("Sacas de dinero del furgón"), *p.mundo.punto_libre(x, y))
             o.valor = limpio + manchado
@@ -330,7 +395,7 @@ class FurgonBlindado(Subsistema):
             p.decir(_frase("frases_reventar") + (" " + _frase("frases_reventar_tinta", n=manchadas) if manchadas else ""))
         if self.tarea and self.tarea.get("v") is v:
             self._parar()
-        if p.mundo.policia and AJ.entero("busqueda_reventar"):
+        if (n is None or n > 0) and p.mundo.policia and AJ.entero("busqueda_reventar"):
             p.poner_busqueda(AJ.entero("busqueda_reventar"))
 
     # ------------------------------------------------------------------ el móvil
@@ -347,9 +412,42 @@ class FurgonBlindado(Subsistema):
     def opciones_movil(self, Opcion_=Opcion):
         if not self.activo() or self.cerca() is None:
             return []
-        return [Opcion_(tr("El furgón blindado"), self.menu, ayuda=tr("Las sacas que lleva, la baliza, abrir la caja y cómo se saca el dinero."))]
+        o = Opcion_(tr("El furgón blindado"), self.menu, ayuda=tr("Las sacas que lleva, la baliza, abrir la caja y cómo se saca el dinero. "
+                                                                  "También sale con Intro junto a la parte de atrás del furgón."))
+        o.grupo_movil = "ahora"                                  # es lo que tienes entre manos: con el móvil por categorías, arriba
+        return [o]
 
-    def menu(self):
+    def intro(self):
+        """Intro (partida.interactuar): junto a la parte de atrás del furgón, o parad[o|a] en él, su menú. True si se ha abierto.
+        Pegad[o|a] atrás gana a lo de alrededor; más lejos, solo si no hay otra cosa a mano."""
+        p = self.p
+        v = self.cerca() if self.activo() and self.tarea is None else None
+        if v is None or abs(v.vel) > 0.5:
+            return False
+        x, y = p.pos()
+        r = math.radians(v.rumbo)
+        atras = math.hypot(v.x - 3 * math.sin(r) - x, v.y - 3 * math.cos(r) - y)
+        if p.j.veh is v or atras > AJ("atras_metros"):
+            if p.lugar_al_alcance() or any(not q.muerto and q.dist(x, y) < 3.5 for q in p.personas) or any(o.dist(x, y) <= 3 for o in p.objetos):
+                return False
+        self.menu()
+        return True
+
+    def opciones_garaje(self, l):
+        """En el menú de una casa tuya (menus_lugar.py): los furgones de su garaje que aún llevan sacas."""
+        p = self.p
+        if not self.activo() or l.id not in p.j.propiedades:
+            return []
+        out = []
+        for f in p.j.garajes.get(l.id, []):
+            if f.get("modelo") == MODELO and _sacas_ficha(f):
+                g = Guardado(p, f, l)
+                out.append(Opcion(tr("Abrir el furgón blindado del garaje: {n} sacas").format(n=g.fb_sacas), lambda g=g: self.menu(g),
+                                  ayuda=tr("Lo trabajas dentro, con la persiana bajada y tus herramientas: arrancar la baliza y abrir la caja fuerte. Lleva su rato; "
+                                           "no te alejes de la puerta.")))
+        return out
+
+    def menu(self, guardado=None):
         p = self.p
 
         def hacer(fn):
@@ -365,16 +463,16 @@ class FurgonBlindado(Subsistema):
             return f
 
         def ops():
-            v = self.cerca()
+            v = guardado if guardado is not None and guardado.sigue() else self.cerca()
             if v is None:
                 return [Opcion(tr("Volver"), lambda: p.app.cerrar(m))]
             out = [Opcion(lambda: self.estado_txt(v), ayuda=tr("Cómo está el furgón y si aquí se puede abrir."))]
             if v.fb_sacas:
-                out.append(Opcion(tr("Abrir la caja fuerte"), hacer(self.abrir), callado=True,
+                out.append(Opcion(tr("Abrir la caja fuerte"), hacer(lambda: self.abrir(v)), callado=True,
                                   ayuda=tr("En el garaje de una casa tuya, o en un sitio apartado con una radial. Lleva su rato, parad[o|a] y sin la policía "
                                            "cerca: si te mueves o llega, se para.")))
             if getattr(v, "fb_baliza", False):
-                out.append(Opcion(tr("Arrancar la baliza"), hacer(self.arrancar_baliza), callado=True,
+                out.append(Opcion(tr("Arrancar la baliza"), hacer(lambda: self.arrancar_baliza(v)), callado=True,
                                   ayuda=tr("Mientras la lleva, la policía sabe dónde está el furgón y no deja de buscarte.")))
             out.append(Opcion(tr("Cómo se saca el dinero"), lambda: p.app.decir(_frase("frases_como"), True), ayuda=tr("Las formas de sacarlo, con sus riesgos.")))
             out.append(Opcion(tr("Volver"), lambda: p.app.cerrar(m)))
@@ -387,8 +485,8 @@ class FurgonBlindado(Subsistema):
 def opciones(lista_p):
     return [lista_p("furgon_blindado", tr("Furgones blindados robados"),
                     {"si": tr("sí, con baliza y tinta"), "facil": tr("fácil, sin baliza ni tinta"), "no": tr("no, solo reventarlo")},
-                    tr("Con sí, que es lo de serie, al robar un furgón blindado en la calle se te dice lo que puedes hacer con él, y en el móvil tienes El "
-                       "furgón blindado. Reventarlo, con granadas o a golpes, deja las sacas en el suelo; abrir la caja con calma se hace en el garaje de una "
+                    tr("Con sí, que es lo de serie, al robar un furgón blindado en la calle se te dice lo que puedes hacer con él. Su menú sale con Intro junto a la parte de atrás, "
+                       "en el móvil, El furgón blindado, y, si lo guardas en tu garaje, en el menú de esa casa. Reventarlo, con granadas o a golpes, deja las sacas en el suelo; abrir la caja con calma se hace en el garaje de una "
                        "casa tuya o en un sitio apartado con una radial de la ferretería, parad[o|a] y sin la policía cerca. Lleva una baliza que chiva tu "
                        "posición mientras vas en él: arráncala antes de abrirlo. Algunas sacas revientan con tinta antirrobo y esos billetes valen poco, "
                        "más si lo revientas. El dinero es negro. Con fácil, sin baliza ni tinta. Con no, como antes: solo se saca el dinero reventándolo. "

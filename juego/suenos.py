@@ -202,7 +202,7 @@ class Suenos:
         partes = []
         for c in e["cumplidos"][-2:]:
             ficha = SUENOS.get(c["id"])
-            if ficha:
+            if ficha and not c.get("recuperado"):                # el negocio que volvió a ser tuyo ya no es suyo (recuperar_regalo.py)
                 t = ficha["cumplido"]
                 l = self.lug(c.get("local")) if c.get("local") else None
                 if l is not None:
@@ -327,7 +327,7 @@ class Suenos:
             self.j.locales.pop(l.id, None)
             if hasattr(self, "tal"):
                 self.tal()["mios"].pop(l.id, None)
-        self.ced()["cedidos"][l.id] = {"dia": self.dia, "marca": 0.0, "a": pers["nombre"], "tipo": "sueno", "pid": pers["id"]}
+        self.ced()["cedidos"][l.id] = {"dia": self.dia, "marca": 0.0, "a": pers["nombre"], "tipo": "sueno", "pid": pers["id"], "era": tipo}
         self.ced()["adquirido"].pop(l.id, None)
         self.j.stats["negocios_cedidos"] = self.j.stats.get("negocios_cedidos", 0) + 1
         self.son("ceder_llaves", cat="interfaz")

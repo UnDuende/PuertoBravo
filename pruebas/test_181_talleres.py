@@ -479,7 +479,7 @@ def test_restaurar_chatarra_y_venderla(robot):
     p = _partida(robot)
     l = _ir(robot, p, "taller_chispas")
     _mi_taller(p)
-    p.j.dinero = 50000
+    p.j.dinero = 500000                                       # hoy puede tocar un deportivo de los más caros
     p.tal_mio(l)["maquinas"].append("cabina")
     MT.menu_restaurar(p, l)
     _elegir(robot, "Comprar en el desguace un")

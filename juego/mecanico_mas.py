@@ -73,7 +73,7 @@ AJ = Ajustes("mecanico_mas", {
     "frases_llamada": [tr("Suena el móvil. {cliente}: «{pide}»")],
     "frases_domicilio_aceptar": [tr("Le dices a {cliente} que vas para allá.")],
     "frases_domicilio_llegas": [tr("Llegas con tu furgoneta. {cliente} te espera junto a su vehículo.")],
-    "frases_sin_furgoneta": [tr("Sin tu furgoneta no llevas la caja ni las piezas. Vuelve con ella y aparca cerca.")],
+    "frases_sin_furgoneta": [tr("Aquí no tienes tu furgoneta: sin ella no llevas la caja ni las piezas. Vale {vehiculos}; una grúa o un coche, no. Vuelve y aparca a menos de {metros} metros.")],
     "frases_bajate": [tr("Ya estás. Bájate y acércate al coche.")],
     "frases_domicilio_caduca": [tr("{cliente}: «Al final ha venido la grúa. Gracias de todos modos».")],
     "frases_domicilio_fin": [tr("{cliente} te paga {euros}. Son las {hora}.")],
@@ -863,6 +863,14 @@ def opciones_taller(p, l, Opcion):
 
 
 # ====================================================================== a domicilio y chapuzas
+def furgonetas_txt(p):
+    """Los vehículos que valen de furgoneta de trabajo, por su nombre: «Furgoneta Tal o Camioneta Cual»."""
+    nombres = [p.modelos[x]["nombre"] for x in AJ.lista("modelos_furgoneta") if x in p.modelos]
+    if len(nombres) < 2:
+        return "".join(nombres) or tr("una furgoneta")
+    return tr("{a} o {b}").format(a=", ".join(nombres[:-1]), b=nombres[-1])
+
+
 def furgoneta_cerca(p):
     """¿Tienes cerca una furgoneta (la que conduces, o la tuya aparcada al lado)?"""
     modelos = set(AJ.lista("modelos_furgoneta"))
@@ -966,7 +974,7 @@ def aceptar(p, of):
         p.gps_a_lugar(l, auto=True, callar=True)
     q = a["quien"]
     if a["tipo"] == "domicilio":
-        return huecos(AJ.frase("frases_domicilio_aceptar", cliente=q["nombre"]), q) + " " + tr("El GPS te lleva a {l}. Ve con tu furgoneta y tu caja.").format(l=l.nombre if l else "")
+        return huecos(AJ.frase("frases_domicilio_aceptar", cliente=q["nombre"]), q) + " " + tr("El GPS te lleva a {l}. Ve con tu caja en una furgoneta: vale {vehiculos}.").format(l=l.nombre if l else "", vehiculos=furgonetas_txt(p))
     return huecos(AJ.frase("frases_chapuza_aceptar", vecino=q["nombre"]), q) + " " + tr("El GPS te lleva a {l}. Lleva tu caja de herramientas.").format(l=l.nombre if l else "")
 
 
@@ -1006,7 +1014,7 @@ def _llegar(p, e):
         if a["dicho"] != "furgo":
             a["dicho"] = "furgo"
             p.app.son("error")
-            p.decir(AJ.frase("frases_sin_furgoneta"))
+            p.decir(AJ.frase("frases_sin_furgoneta", vehiculos=furgonetas_txt(p), metros=AJ.entero("furgoneta_metros")))
         return
     empezar_fuera(p, a, l)
 
@@ -1065,7 +1073,7 @@ def opciones_movil(p, Opcion):
     return [Opcion(lambda: tr("Mecánico a domicilio y chapuzas") + (tr(": {n} avisos").format(n=n) if n else "") + (tr(", uno en curso") if e.get("actual") else ""),
                    lambda: menu_movil(p),
                    ayuda=tr("Las llamadas de quien tiene el coche parado y las chapuzas que te piden los vecinos: aceptar, ir con el GPS o dejarlo. "
-                            "Hace falta tu caja de herramientas, y a domicilio, una furgoneta."))]
+                            "Hace falta tu caja de herramientas, y a domicilio, una furgoneta: vale {vehiculos}; una grúa, no.").format(vehiculos=furgonetas_txt(p)))]
 
 
 def menu_movil(p):
