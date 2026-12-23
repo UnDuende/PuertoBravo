@@ -766,6 +766,10 @@ li { margin-bottom: .3em; }
 <li><code>banda_mengua</code>: Se va alguien de tu banda, o cae, con banda.</li>
 <li><code>pareja_nueva</code>: Empiezas una relación de pareja, con pareja.</li>
 <li><code>ruptura</code>: Se acaba tu relación de pareja.</li>
+<li><code>suceso_empieza</code>: Empieza un suceso que dura varios días, con suceso.</li>
+<li><code>suceso_fase</code>: Un suceso que dura varios días entra en una fase, con suceso, fase.</li>
+<li><code>suceso_acaba</code>: Acaba un suceso que dura varios días, con suceso.</li>
+<li><code>accion_lugar</code>: Haces una de las acciones de los datos en un sitio, con accion, lugar, tipo.</li>
 <li><code>gran_ingreso</code>: Te entran de golpe mil euros o más, con euros.</li>
 </ul>
 <p>Lo que se puede mirar en una condición, con su forma de comparar (igual, distinto, mayor, menor...) y el valor:</p>
@@ -796,6 +800,10 @@ li { margin-bottom: .3em; }
 <li><code>marca</code>: una marca que puso otra regla.</li>
 <li><code>stat</code>: una estadística de la partida (en «dato» su nombre).</li>
 <li><code>opcion</code>: una opción (en «dato» su nombre).</li>
+<li><code>rep_banda</code>: cómo te llevas con una banda, de -100 a 100 (en «dato» su nombre).</li>
+<li><code>confianza_barrio</code>: lo que confían en ti en el barrio donde estás.</li>
+<li><code>comunidad</code>: lo que cuenta contigo la comunidad, de 0 a 100, con ese estilo de juego.</li>
+<li><code>fase</code>: la fase de un suceso por fases, desde 1; 0 si no está pasando (en «dato» su identificador).</li>
 <li><code>azar</code>: una tirada, por ciento.</li>
 <li><code>dato</code>: un dato del evento (en «dato» su nombre).</li>
 <li><code>dia</code>: el día de la partida.</li>
@@ -817,7 +825,28 @@ li { margin-bottom: .3em; }
 <li><code>gps</code>: marcar un sitio en el GPS.</li>
 <li><code>enfermar</code>: ponerte malo de una enfermedad.</li>
 <li><code>stat</code>: sumar a una estadística.</li>
+<li><code>rep_banda</code>: llevarte mejor o peor con una banda (en «dato» su nombre).</li>
+<li><code>confianza_barrio</code>: que confíen más o menos en ti en el barrio donde estás.</li>
+<li><code>comunidad</code>: que cuente como echar una mano a la comunidad, con ese estilo de juego.</li>
+<li><code>suceso</code>: empezar un suceso por fases.</li>
+<li><code>acaba_suceso</code>: acabar un suceso por fases.</li>
+<li><code>llover</code>: que empiece a llover.</li>
+<li><code>hambre</code>, <code>sed</code> y <code>sueno</code>: subir o bajar el hambre, la sed o el sueño.</li>
 </ul>
+<p>Para que ayudar a un grupo te ponga mal con su rival, pon dos efectos <code>rep_banda</code> en la misma regla o acción: uno que suba con la primera banda y otro que baje con la segunda. Es la misma reputación que ya llevan las bandas del juego.</p>
+<h3>Sucesos que duran varios días (1.8.9)</h3>
+<p>En la sección Sucesos que duran varios días se escribe algo que empieza, empeora y acaba, como una sequía. Cada suceso tiene su nombre, lo que pide para empezar solo, su probabilidad cada día, los días hasta que puede repetirse y sus fases, en orden. También puedes dejar la probabilidad a cero y que lo empiece una regla o una acción con el efecto <code>suceso</code>.</p>
+<p>Cada fase tiene un nombre corto, que se oye al preguntar la hora («Sequía: cortes de agua»), lo que se dice al empezar, su sonido, los días que dura y tres listas:</p>
+<ul>
+<li>Lo que cambia mientras dura, que se quita solo al acabar la fase: la clientela de tus negocios, el precio de la comida o todos los precios de las tiendas, la gente por la calle, el tráfico, lo que tardan en picar los peces, las patrullas de más, el contagio de una enfermedad, que no llueva y la sequía del campo.</li>
+<li>Lo que pasa una vez, al empezar, con los mismos efectos que las reglas.</li>
+<li>Lo que pasa cada día que dura.</li>
+</ul>
+<p>En Pasa ya a la última fase si se cumple todo esto se dice lo que lo acaba antes de tiempo. En el contagio, Salvo si está puesta esta marca deja que una acción de un sitio te proteja: así funciona la vacuna del brote de gripe. Para copiar uno de serie, usa Copiar del juego original.</p>
+<h3>Acciones en los sitios (1.8.9)</h3>
+<p>En la sección Acciones en los sitios se añade una opción al menú de un tipo de sitio (todas las farmacias, todos los hoteles...) o de unos sitios sueltos, sin programar. El formulario tiene tres pestañas: Qué es, con cómo se lee en el menú, lo que dice F1 y dónde sale; Cuándo, con las condiciones, lo que se lee si no se cumplen (vacío, la acción no sale) y cada cuánto se puede hacer; y Qué pasa, con el precio, las horas, el sonido, lo que se dice y los efectos, que son los de las reglas del mundo.</p>
+<p>Una acción se hace una sola vez por partida o cada tantos días, nunca sin límite. El dinero que da también lo tiene: de serie, 200 euros por vez y 300 al día entre todas, contando lo que den al momento las reglas que ponga en marcha. Los dos topes están en Sucesos y acciones: números y frases. Al hacerla se lanza el evento <code>accion_lugar</code>, que una regla puede escuchar.</p>
+<p>El mod de ejemplo Oficios y recados trae tres acciones en su banco de alimentos (una que paga un poco, una de una sola vez y otra que solo se puede hacer durante la campaña de recogida) y esa campaña, que es un suceso de tres fases.</p>
 <h3>Lo nuevo de la 1.8.6 en los datos: oficios turbios, efectos y los números de cada sistema</h3>
 <p>En Los oficios que se juegan, cada oficio puede llevar ahora la marca <strong>Es un trabajo turbio</strong> (sale con la opción Trabajos turbios, cobra en negro y da fama en la calle), <strong>Se hace desde el móvil</strong> (sin sitio fijo, sale en el móvil, en Trabajos turbios), <strong>Solo con el contenido para adultos</strong> (los oficios de la noche), un objeto que hace falta llevar (por ejemplo, portatil) y unas horas en las que se puede trabajar. Cada respuesta de un caso puede traer <strong>Lo que trae</strong>: búsqueda de la policía, fama en la calle, prestigio, ánimo, salud y un antecedente con su gravedad.</p>
 <p>Cada sistema nuevo tiene su sección de números y frases: los bajos fondos, armas y heridas, rehenes y remates, vehículos, negocios vivos, la pesca de verdad, más ciudad, más vida, viajes y sociedad con las catástrofes, más sonido, historia y relaciones (con los orígenes, las plantillas de las historias y lo que cuentan los cuartos), la ciudad para adultos y los cruces entre sistemas. Un mod puede cambiar cualquiera, por ejemplo las vedas de la pesca, los destinos de los viajes o las aficiones. Las armas de defensa pueden traer sus propias frases y la marca de una opción, como la pistola aturdidora. Y una regla puede lanzar un evento propio que otra escucha: así se hacen los sucesos en dominó.</p>
@@ -1025,6 +1054,7 @@ li { margin-bottom: .3em; }
 <p>Si la comprobación dice que algo apunta a una localidad que no existe, dice también por qué: si has puesto el nombre de la localidad en vez de su identificador, o si la localidad está en otro mod. Los lugares que llevan a una localidad tienen que ir en el mismo mod que ella. Al cambiar el identificador de una localidad de tu mod, todo lo que apuntaba a ella, lugares, salidas, carreras y el mapa del aire, se cambia solo, y el editor dice cuántas referencias ha cambiado.</p>
 
 <p>Desde la 1.8.6, el comprobador (F5) mira también las reglas del mundo: que su evento exista o lo lance otra regla, que no se lancen a sí mismas y que los sitios del GPS existan. Y al guardar, el editor apunta en la ficha la versión del formato de los mods; un juego más antiguo que ese formato avisa y no lo carga.</p>
+<p>Desde la 1.8.9, mira también lo que piden las misiones, contando las del juego y las de los mods que el tuyo necesita: avisa de las que se exigen en círculo, y por eso no se podrían empezar nunca, diciendo cuál pide a cuál; de las que dependen de una de ellas; de una misión que no existe en el campo de «una de estas»; y de una decisión que no se toma en ninguna misión. Y de los sucesos que duran varios días y las acciones en los sitios: que existan los sucesos, los sitios y las enfermedades que nombran, que un suceso tenga cómo empezar y que una acción no dé más dinero del que permite el tope.</p>
 <p>Dos herramientas, para la consola, en la carpeta herramientas del código del juego: <code>simular_dias.py</code> juega una partida sola unos días, con tus mods, y dice qué eventos han saltado, qué reglas se han cumplido y cuáles no, y si algo ha fallado; y <code>comparar_mods.py</code> compara dos mods, sección a sección: lo que solo trae uno, lo que traen los dos con cambios y qué campos cambian.</p>
 <h2>8. Activar y desactivar mods</h2>
 <p>Con <kbd>Control M</kbd> se abre una lista de casillas con todos los mods de la carpeta. Los marcados son los que carga el juego. Un mod desactivado no se borra: su archivo cambia de extensión y el juego lo ignora. Desde la versión 1.7.3 se hace también dentro del juego, en Opciones, Mods: activar o desactivar.</p>

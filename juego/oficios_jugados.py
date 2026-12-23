@@ -255,7 +255,8 @@ def extras(p, l):
     (menus_lugar.lugar): por eso la persona que no se deja conquistar va aquí, para que se llegue a ella en todos sus sitios."""
     if l is None or not hasattr(p, "sis"):
         return []
-    return (p.sis.oficios.opciones_lugar(l) + p.sis.deportes.opciones_lugar(l) + p.sis.alquileres.opciones_lugar(l)
+    return (p.sis.acciones_lugar.opciones_lugar(l)               # las acciones escritas en los datos y en los mods (acciones_lugar.py)
+            + p.sis.oficios.opciones_lugar(l) + p.sis.deportes.opciones_lugar(l) + p.sis.alquileres.opciones_lugar(l)
             + p.sis.conservera.opciones_lugar(l)                 # el ahumadero, en la pescadería y en tu local con cocina (conservera.py)
             + p.sis.bosque.opciones_lugar(l)                     # tu parcela forestal, en la cooperativa del campo (bosque.py)
             + p.sis.agua_campo.opciones_lugar(l) + p.sis.certificacion_campo.opciones_lugar(l)   # el agua, el tiempo y los sellos, en la cooperativa del campo

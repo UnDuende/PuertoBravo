@@ -2591,7 +2591,7 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
                 self.lluvia = False
                 self.son("pajaro", cat="ambiente")
                 self.decir(tr("Deja de llover."))
-            elif not self.lluvia and r < 0.08:
+            elif not self.lluvia and r < 0.08 and not self.sis.fases.seco():
                 self.lluvia = True
                 self.son("trueno", cat="ambiente")
                 self.decir(tr("Empieza a llover. El asfalto mojado alarga las frenadas."))

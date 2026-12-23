@@ -241,6 +241,34 @@ def oficios():
                        D(("Narrador", "Una doctora firma el recibo sin levantar la vista. Trabajo hecho."))],
              "recompensa": {"dinero": 220}},
         ],
+        # una acción en el menú de un sitio, sin programar: sale en el banco de alimentos, se puede cada dos días y paga poco
+        "acciones_lugar": [
+            {"id": "of_clasificar", "texto": "Clasificar cajas de fruta", "lugares": ["of_alimentos"], "ayuda": "Una mañana de almacén: la bolsa de comida que te llevas te la ganas.",
+             "horas": 3, "frecuencia": "dias", "espera_dias": 2, "sonido": "donativo",
+             "mensaje": "Separas la fruta buena de la pasada hasta que las manos te huelen a mandarina. Reme te da una bolsa para casa y algo para el autobús.",
+             "hacer": [{"que": "dinero", "valor": 25}, {"que": "prestigio", "valor": 1}, {"que": "hambre", "valor": -30}, {"que": "confianza_barrio", "valor": 2}]},
+            {"id": "of_padrino", "texto": "Apadrinar una estantería", "lugares": ["of_alimentos"], "ayuda": "Una placa con tu nombre, y un almacén más lleno.",
+             "precio": 300, "frecuencia": "una_vez", "sonido": "prestigio",
+             "mensaje": "Reme atornilla una placa pequeña con tu nombre. La estantería ya está llena de legumbres.",
+             "hacer": [{"que": "prestigio", "valor": 5}, {"que": "marca", "texto": "of_padrino", "valor": "si"}]},
+            {"id": "of_campana", "texto": "Llevar cajas a los barrios de la campaña", "lugares": ["of_alimentos"], "motivo": "Solo durante la campaña de recogida",
+             "si": [{"que": "fase", "dato": "of_recogida", "op": ">=", "valor": 2}], "horas": 2, "frecuencia": "dias", "espera_dias": 1, "sonido": "donativo",
+             "mensaje": "Dejas la última caja en un cuarto sin ascensor. Te abren tres generaciones a la vez.",
+             "hacer": [{"que": "prestigio", "valor": 2}, {"que": "animo", "valor": 3}]},
+        ],
+        # un suceso que dura varios días, con sus fases: la campaña de recogida de alimentos
+        "sucesos_fases": [
+            {"id": "of_recogida", "nombre": "Campaña de recogida de alimentos", "probabilidad": 4, "espera_dias": 30,
+             "si": [{"que": "dia", "op": ">=", "valor": 5}],
+             "fases": [
+                 {"nombre": "la preparan", "dias": 1, "sonido": "notificacion", "texto": "El Banco de Alimentos del Barrio Viejo prepara una gran recogida. Empieza mañana."},
+                 {"nombre": "se recoge comida en todas las tiendas", "dias": 3, "sonido": "lugar_ong",
+                  "texto": "Empieza la recogida de alimentos: hay voluntarios en la puerta de cada tienda, y en el banco de alimentos faltan manos.",
+                  "mientras": [{"que": "peatones", "valor": 15}, {"que": "comida", "valor": 5}]},
+                 {"nombre": "último día", "dias": 1, "sonido": "donativo", "texto": "Último día de la recogida: el almacén no puede más.",
+                  "mientras": [{"que": "peatones", "valor": 25}]}],
+             "texto_fin": "Se acabó la campaña: el Banco de Alimentos tiene despensa para todo el invierno."},
+        ],
     }
 
 

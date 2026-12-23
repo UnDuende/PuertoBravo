@@ -1,0 +1,115 @@
+{
+  "ajuste_reglas_mundo": [
+    {
+      "id": "general",
+      "sucesos_a_la_vez": 2,
+      "sucesos_dias_entre": 3,
+      "accion_tope": 200,
+      "acciones_tope_dia": 300,
+      "frases_hecha": ["Eso ya lo has hecho. Podrás otra vez dentro de {dias}."],
+      "frases_tope": ["Hoy ya te han dado bastante dinero por estos trabajos. Vuelve mañana."]
+    }
+  ],
+  "sucesos_fases": [
+    {
+      "id": "sequia",
+      "nombre": "Sequía",
+      "si": [{"que": "llueve", "valor": false}, {"que": "estacion", "op": "!=", "valor": "invierno"}, {"que": "dia", "op": ">=", "valor": 8}],
+      "probabilidad": 3,
+      "espera_dias": 40,
+      "acaba_si": [{"que": "llueve", "valor": true}],
+      "texto_fin": "Los embalses se recuperan y la comarca da la sequía por terminada.",
+      "fases": [
+        {"nombre": "lleva días sin llover", "dias": 2, "dias_max": 3, "sonido": "tiempo_calor",
+         "texto": "Lleva días sin caer una gota y los embalses bajan. En los pueblos de la comarca empiezan a hablar de sequía.",
+         "mientras": [{"que": "seco"}, {"que": "comida", "valor": 5}]},
+        {"nombre": "sequía declarada", "dias": 3, "dias_max": 4, "sonido": "tiempo_calor",
+         "texto": "Declaran la sequía: el agua de riego se recorta, la comida sube y a los negocios les cuesta más llenar. En los comedores sociales piden garrafas de agua.",
+         "mientras": [{"que": "seco"}, {"que": "sequia_campo"}, {"que": "comida", "valor": 15}, {"que": "negocios", "valor": -8}]},
+        {"nombre": "cortes de agua", "dias": 2, "dias_max": 3, "sonido": "notificacion",
+         "texto": "Cortes de agua en toda la comarca: por la tarde los grifos no dan nada. La comida está más cara que nunca y la gente sale menos.",
+         "hacer": [{"que": "animo", "valor": -3}],
+         "mientras": [{"que": "seco"}, {"que": "sequia_campo"}, {"que": "comida", "valor": 30}, {"que": "negocios", "valor": -15}, {"que": "peatones", "valor": -20}]},
+        {"nombre": "por fin llueve", "dias": 1, "sonido": "trueno",
+         "texto": "El cielo se cierra y por fin llueve. En las calles la gente se moja a propósito.",
+         "hacer": [{"que": "llover"}, {"que": "animo", "valor": 4}],
+         "mientras": [{"que": "comida", "valor": 5}]}
+      ]
+    },
+    {
+      "id": "brote_gripe",
+      "nombre": "Brote de gripe",
+      "si": [{"que": "estacion", "op": "!=", "valor": "verano"}, {"que": "dia", "op": ">=", "valor": 8}],
+      "probabilidad": 3,
+      "espera_dias": 40,
+      "fases": [
+        {"nombre": "primeros casos", "dias": 2, "sonido": "tos",
+         "texto": "En los hospitales hablan de más gripe de la normal. Allí ponen la vacuna por poco dinero.",
+         "mientras": [{"que": "contagio", "dato": "gripe", "valor": 3, "salvo_marca": "vacuna_gripe"}]},
+        {"nombre": "media ciudad en cama", "dias": 3, "dias_max": 4, "sonido": "tos",
+         "texto": "La gripe se extiende: media ciudad está en cama, hay menos gente por la calle y los negocios lo notan.",
+         "mientras": [{"que": "contagio", "dato": "gripe", "valor": 10, "salvo_marca": "vacuna_gripe"}, {"que": "peatones", "valor": -35}, {"que": "trafico", "valor": -15}, {"que": "negocios", "valor": -12}]},
+        {"nombre": "va a menos", "dias": 2, "sonido": "evento",
+         "texto": "El brote de gripe va a menos: se ven otra vez caras conocidas por la calle.",
+         "hacer": [{"que": "marca", "texto": "vacuna_gripe", "valor": ""}],
+         "mientras": [{"que": "peatones", "valor": -10}, {"que": "negocios", "valor": -4}]}
+      ]
+    },
+    {
+      "id": "ola_robos",
+      "nombre": "Ola de robos",
+      "si": [{"que": "dia", "op": ">=", "valor": 8}],
+      "probabilidad": 3,
+      "espera_dias": 35,
+      "texto_fin": "Se acaba la ola de robos: la policía da por detenida a la cuadrilla y la calle vuelve a lo de siempre.",
+      "fases": [
+        {"nombre": "varios robos en una semana", "dias": 2, "sonido": "sirena_lejana",
+         "texto": "Van tres tiendas robadas en una semana. Los comerciantes echan el cierre antes.",
+         "mientras": [{"que": "negocios", "valor": -5}]},
+        {"nombre": "la policía en la calle", "dias": 3, "dias_max": 4, "sonido": "sirena_lejana",
+         "texto": "La ola de robos va a más y la policía saca más patrullas a la calle. En la comisaría buscan vecinos para hacer la ronda con ellos.",
+         "mientras": [{"que": "patrullas", "valor": 2}, {"que": "negocios", "valor": -10}, {"que": "peatones", "valor": -15}]},
+        {"nombre": "cercan a la cuadrilla", "dias": 1, "dias_max": 2, "sonido": "sirena_lejana",
+         "texto": "La policía cree tener cercada a la cuadrilla de los robos. Hay controles y patrullas por todas partes.",
+         "mientras": [{"que": "patrullas", "valor": 3}, {"que": "negocios", "valor": -5}]}
+      ]
+    },
+    {
+      "id": "marea_roja",
+      "nombre": "Marea roja",
+      "si": [{"que": "estacion", "op": "!=", "valor": "invierno"}, {"que": "dia", "op": ">=", "valor": 8}],
+      "probabilidad": 3,
+      "espera_dias": 40,
+      "texto_fin": "El agua vuelve a estar limpia: se acabó la marea roja.",
+      "fases": [
+        {"nombre": "una mancha en el agua", "dias": 2, "sonido": "temporal_ola",
+         "texto": "El agua amanece teñida de rojo junto a la costa: es un alga. Los peces pican menos.",
+         "mientras": [{"que": "pesca", "valor": 40}]},
+        {"nombre": "peces muertos en la orilla", "dias": 3, "dias_max": 4, "sonido": "temporal_ola",
+         "texto": "La marea roja llega a la orilla: huele a pescado muerto, casi no pica nada y el pescado sube. En los puntos de pesca pagan por ayudar a limpiar.",
+         "mientras": [{"que": "pesca", "valor": 120}, {"que": "comida", "valor": 10}, {"que": "peatones", "valor": -10}]},
+        {"nombre": "la corriente se la lleva", "dias": 2, "sonido": "evento",
+         "texto": "Cambia la corriente y la marea roja empieza a irse. Los peces vuelven poco a poco.",
+         "mientras": [{"que": "pesca", "valor": 30}]}
+      ]
+    }
+  ],
+  "acciones_lugar": [
+    {"id": "vacuna_gripe", "texto": "Vacunarte contra la gripe", "tipo": "hospital", "ayuda": "Mientras dure el brote de gripe, no te la contagian.",
+     "si": [{"que": "fase", "dato": "brote_gripe", "op": ">=", "valor": 1}, {"que": "fase", "dato": "brote_gripe", "op": "<=", "valor": 2}], "precio": 15, "horas": 0.5, "frecuencia": "dias", "espera_dias": 20,
+     "sonido": "curar", "mensaje": "Un pinchazo en el brazo y a esperar un rato sentad[o|a], por si acaso. Este brote de gripe ya no va contigo.",
+     "hacer": [{"que": "marca", "texto": "vacuna_gripe", "valor": "si"}]},
+    {"id": "agua_sequia", "texto": "Comprar y repartir garrafas de agua", "tipo": "ong", "ayuda": "Sube tu prestigio y la confianza del barrio.",
+     "si": [{"que": "fase", "dato": "sequia", "op": ">=", "valor": 2}, {"que": "fase", "dato": "sequia", "op": "<=", "valor": 3}], "precio": 25, "horas": 2, "frecuencia": "dias", "espera_dias": 2,
+     "sonido": "donativo", "mensaje": "Subes garrafas a pisos sin ascensor hasta que te duelen los brazos. Una señora te da un vaso de la que le acabas de llevar.",
+     "hacer": [{"que": "prestigio", "valor": 2}, {"que": "confianza_barrio", "valor": 3}, {"que": "comunidad"}, {"que": "animo", "valor": 3}]},
+    {"id": "ronda_vecinos", "texto": "Hacer la ronda con los vecinos", "tipo": "comisaria", "ayuda": "Sube tu prestigio y la confianza del barrio, pero en la calle, tu fama baja un poco.",
+     "si": [{"que": "fase", "dato": "ola_robos", "op": ">=", "valor": 2}, {"que": "estrellas", "valor": 0}], "horas": 3, "frecuencia": "dias", "espera_dias": 2,
+     "sonido": "sirena_lejana", "mensaje": "Tres horas dando vueltas con un silbato y un termo de café. No pasa nada, que es de lo que se trata.",
+     "hacer": [{"que": "prestigio", "valor": 2}, {"que": "confianza_barrio", "valor": 3}, {"que": "comunidad"}, {"que": "fama", "valor": -1}]},
+    {"id": "limpiar_orilla", "texto": "Ayudar a limpiar la orilla", "tipo": "pesca", "ayuda": "Pagan 40 euros por la faena.",
+     "si": [{"que": "fase", "dato": "marea_roja", "valor": 2}], "horas": 4, "frecuencia": "dias", "espera_dias": 1,
+     "sonido": "temporal_ola", "mensaje": "Cuatro horas de rastrillo y sacos, con un pañuelo en la nariz. El olor te acompaña a casa.",
+     "hacer": [{"que": "dinero", "valor": 40}, {"que": "prestigio", "valor": 1}, {"que": "animo", "valor": -2}]}
+  ]
+}

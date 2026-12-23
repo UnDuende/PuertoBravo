@@ -633,7 +633,9 @@
    "capacidad": "reglas",
    "contrato": "anfitrion",
    "sistemas": [
-    "reglas"
+    "reglas",
+    "sucesos_fases",
+    "acciones_lugar"
    ],
    "estado": "online",
    "version_cambio": "",

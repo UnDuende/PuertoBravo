@@ -191,7 +191,7 @@ class Clima:
         return self.cl_valor("viento")
 
     def cl_pesca(self):
-        return self.cl_valor("pesca")
+        return self.cl_valor("pesca") * self.sis.fases.factor("pesca")      # y con la marea roja, más (sucesos_fases.py)
 
     def cl_ferry_cerrado(self):
         """La frase de por qué no sale el ferry hoy, o cadena vacía si sale."""
@@ -233,15 +233,16 @@ class Clima:
         if hoy in TIEMPOS and random.random() * 100 < AJ("prevision_pct"):
             ident = hoy
         ident = ident or self.cl_sortear()
-        if ident:
+        if ident and not (TIEMPOS[ident]["lluvia"] and self.sis.fases.seco()):      # lo que se esperaba antes de la sequía
             self.cl_empezar(ident)
 
     def cl_posibles(self):
         est = self.cl_nombre_estacion()
         clave = "peso_" + {"otoño": "otono"}.get(est, est)
         out = []
+        seco = self.sis.fases.seco()                             # en una sequía no llueve (sucesos_fases.py)
         for t in TIEMPOS.values():
-            if t["temporal"] and not self.cfg["temporales"]:
+            if (t["temporal"] and not self.cfg["temporales"]) or (seco and t["lluvia"]):
                 continue
             peso = t.get(clave, 0.0)
             if peso > 0:

@@ -10,11 +10,10 @@ from juego import mundo as M
 from juego import policia_mapa, reparto
 from juego import cifrado
 from juego import rutas
-from juego import vigia
 from juego import venta_lugares
 from juego.mundo_abierto import FORMATO_MODS
 
-from . import comprobar_ambito, comprobar_misiones
+from . import comprobar_ambito, comprobar_misiones, comprobar_reglas
 from .esquema import ESQUEMAS, SECCIONES
 from .esquema_ambito import todos_los_campos
 
@@ -329,6 +328,7 @@ class Catalogo:
                  "categoria_truco": ("categorias_trucos", b.get("categorias_trucos", [])),
                  "categoria_lugar": ("categorias_lugar", b.get("categorias_lugar", [])),
                  "sala_espectaculo": ("salas_espectaculo", b.get("salas_espectaculo", [])), "personaje": ("personajes", b.get("personajes", [])),
+                 "suceso_fases": ("sucesos_fases", b.get("sucesos_fases", [])),
                  "entorno_naturaleza": ("entornos_naturaleza", b.get("entornos_naturaleza", [])),
                  "entorno_suceso": ("entornos_suceso", b.get("entornos_suceso", [])),
                  "plano_constructor": ("planos_constructor", b.get("planos_constructor", [])), "constructora": ("constructoras", b.get("constructoras", [])),
@@ -715,7 +715,7 @@ def comprobar(mod, cat):
         if isinstance(pe.get("edad"), (int, float)) and pe["edad"] < 18:
             errores.append(tr('Personas, «{get}»: tiene que ser una persona adulta, de 18 años o más.').format(get=(pe.get('id', ''))))
     comprobar_misiones.comprobar(mod, cat, avisos)              # las que se exigen en círculo y los requisitos que no existen (PR 292)
-    _comprobar_reglas(mod, cat, errores, avisos)
+    comprobar_reglas.comprobar(mod, cat, errores, avisos)       # las reglas, los sucesos por fases y las acciones de los sitios
     comprobar_ambito.campos_sin_uso(mod, SECCIONES, avisos)     # lo que el juego no lee (issue 176)
     comprobar_ambito.choques(mod, SECCIONES, avisos, mod.ruta)  # lo que otro mod también cambia para todo el juego (issue 173)
     comprobar_ambito.pisadas(mod, cat, avisos, mod.ruta)        # lo que sustituye del juego o pone también otro mod (issues 180 y 182)
@@ -760,22 +760,3 @@ def listar_mods():
 def activar_mod(nombre, activo):
     from juego import gestor_mods
     return gestor_mods.activar(nombre, activo)
-
-
-def _comprobar_reglas(mod, cat, errores, avisos):
-    """Las reglas del mundo (1.8.6): que su evento exista (uno del juego o uno que lance otra regla), que lo que miran y lo que
-    hacen sea de la lista, y que los sitios del GPS existan."""
-    todas = list(cat.base.get("reglas", [])) + list(mod.secciones.get("reglas", []))
-    propios = {str(e.get("texto")) for r in todas for e in (r.get("hacer") or []) if e.get("que") == "evento" and e.get("texto")}
-    lugares = {l.get("id") for m in cat.base.get("mapas", []) for l in m.get("lugares", [])} | {l.get("id") for l in mod.secciones.get("lugares", [])}
-    for r in mod.secciones.get("reglas", []):
-        donde = tr('Reglas del mundo, «{i}»').format(i=r.get("id", tr("sin nombre")))
-        if r.get("cuando") not in vigia.EVENTOS and r.get("cuando") not in propios:
-            errores.append(tr('{donde}: el evento «{e}» no existe y ninguna regla lo lanza: no se cumplirá nunca.').format(donde=donde, e=r.get("cuando")))
-        if not r.get("hacer"):
-            avisos.append(tr('{donde}: no hace nada.').format(donde=donde))
-        for e in r.get("hacer") or []:
-            if e.get("que") == "gps" and e.get("valor") and e["valor"] not in lugares:
-                errores.append(tr('{donde}: el sitio «{l}» del GPS no existe.').format(donde=donde, l=e["valor"]))
-            if e.get("que") == "evento" and e.get("texto") == r.get("cuando"):
-                avisos.append(tr('{donde}: se lanza a sí misma; se para a los tres saltos.').format(donde=donde))

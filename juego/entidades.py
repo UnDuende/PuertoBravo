@@ -47,6 +47,7 @@ from .estado_emergencias_campo import EstadoEmergenciasCampo
 from .estado_farmacia_clinica import EstadoFarmaciaClinica
 from .estado_criptas import EstadoCriptas
 from .estado_ring_calle import EstadoRingCalle
+from .estado_reglas import EstadoAccionesLugar, EstadoSucesosFases
 from .subsistemas import Estado
 
 
@@ -122,6 +123,8 @@ class Jugador:
         self.bajos_fondos = EstadoBajosFondos()       # la cara nueva, condenas por otro, recursos, infiltrados (bajos_fondos.py, issue 143)
         self.robo_casas = EstadoRoboCasas()           # robar en casas con sigilo (robo_casas.py, issue 143)
         self.reglas_mundo = EstadoReglasMundo()       # las reglas del mundo de los datos y los mods (reglas.py, issues 146 a 148)
+        self.sucesos_fases = EstadoSucesosFases()     # los sucesos que duran varios días (sucesos_fases.py)
+        self.acciones_lugar = EstadoAccionesLugar()   # las acciones de los sitios que has hecho (acciones_lugar.py)
         self.familia_prota = EstadoFamiliaProta()     # tu madre, tus hermanos y tus primos (familia_prota.py, issue 141)
         self.alquiler = EstadoAlquiler()              # lo que tienes alquilado (alquileres.py, issue 141)
         self.metas = EstadoMetas()                    # metas de vida y resúmenes (metas.py, issue 141)

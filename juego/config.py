@@ -386,6 +386,9 @@ POR_DEFECTO = {
     "rehenes": True,               # rehenes y escudo humano (combate_mas.py, issue 143)
     "remates": True,               # remates contra lo que hay alrededor (combate_mas.py)
     "aturdidoras": True,           # la pistola aturdidora en la armería (defensa.py, issue 143)
+    "sucesos_fases": "normales",   # los sucesos que duran varios días: normales | pocos | muchos | no (sucesos_fases.py)
+    "sucesos_fases_efecto": "normal",   # cuánto se notan: normal | suave (la mitad) | nada (solo se cuentan)
+    "acciones_lugar": True,        # las acciones de los sitios escritas en los datos y en los mods (acciones_lugar.py)
     "reglas_mundo": True,          # las reglas del mundo de los datos y los mods: cuándo, si, qué pasa (reglas.py, issues 146 a 148)
     "familia_prota": True,         # tu familia: madre, hermanos y primos en los pueblos (familia_prota.py, issue 141)
     "alquileres": True,            # alquilar coche, bici, scooter o moto de agua (alquileres.py, issue 141)
@@ -990,6 +993,8 @@ OPCIONES = {
     "maquinaria_campo": ["normal", "tranquila", "no"],
     "emergencias_campo": ["normal", "pocas", "no"],
     "criptas": ["normal", "suave", "no"],
+    "sucesos_fases": ["normales", "pocos", "muchos", "no"],
+    "sucesos_fases_efecto": ["normal", "suave", "nada"],
     "ring_calle": ["normal", "suave", "no"],
     "proteccion_consecuencias": ["normales", "suaves", "duras", "ninguna"],
     "encargos_riesgo": ["normal", "bajo", "alto"],

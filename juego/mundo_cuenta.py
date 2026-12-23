@@ -59,9 +59,10 @@ class MundoCuenta(Narrador, Clima, Fiestas, Periodico, Cronica):
 
     def mc_patrullas(self):
         """Patrullas de más ahora y aquí: el verano, las fiestas y las noticias de «la policía vigilará»."""
+        n = self.sis.fases.patrullas()                           # una ola de robos, y lo demás que dura días (sucesos_fases.py)
         if not self.azar_activo() and not getattr(self, "mc_forzado", False):
-            return 0
-        return max(0, self.cl_patrullas() + self.fi_patrullas() + self.pe_patrullas())
+            return max(0, n)
+        return max(0, n + self.cl_patrullas() + self.fi_patrullas() + self.pe_patrullas())
 
     def actualizar_mundo_cuenta(self, dt):
         self.nar_paso(dt)

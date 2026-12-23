@@ -171,18 +171,35 @@ class AguaCampo(Subsistema):
         st, f = self.st, self.fuerza()
         if self.p.lluvia:
             st.sin_lluvia = 0
-            if st.sequia:
+            if st.sequia and not st.sequia_suceso:
                 st.sequia = False
                 self.p.decir(AJ.frase("frases_sequia_fin"))
             return
         if est != "verano":
             st.sin_lluvia = int(st.sin_lluvia or 0) + 1
         if not st.sequia and f and int(st.sin_lluvia) >= AJ.entero("sequia_dias") and self._azar.random() * 100 < AJ("sequia_pct") * f:
-            st.sequia = True
-            st.dotacion = int(self.dotacion() * (1.0 - AJ("sequia_corte") / 100.0))
-            self._stat("sequias")
+            self._declarar()
             self.p.son("notificacion", cat="interfaz")
             self.p.decir(AJ.frase("frases_sequia", dias=int(st.sin_lluvia)))
+
+    def _declarar(self):
+        st = self.st
+        dotacion = self.dotacion()                               # antes de declararla: la concesión de una estación nueva ya viene recortada si la hay
+        st.sequia = True
+        st.dotacion = int(dotacion * (1.0 - AJ("sequia_corte") / 100.0))
+        self._stat("sequias")
+
+    def sequia_del_suceso(self, hay):
+        """La sequía de un suceso por fases (sucesos_fases.py) es la misma: si ya la había, pasa a ser la suya, y acaba con él.
+        Con los desastres del campo apagados, no llega aquí."""
+        st = self.st
+        if hay and not st.sequia_suceso and self.fuerza():
+            st.sequia_suceso = True
+            if not st.sequia:
+                self._declarar()
+        elif not hay and st.sequia_suceso:
+            st.sequia_suceso = st.sequia = False
+            st.sin_lluvia = 0
 
     def _valor_frutal(self, f, x):
         return int(x.get("n", 0) or 0) * cultivo.num(f, "kg", 10) * cultivo.num(f, "precio_kg", 1)
