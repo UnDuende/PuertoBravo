@@ -1258,12 +1258,10 @@
       "bien": "La losa ni se mueve. Pasas al otro lado.",
       "mal": "La losa se hunde y metes la pierna hasta la rodilla entre los cascotes: pierdes {dano} de salud.",
       "sonidos": [
-        "cripta_losa",
-        "pico_roca"
+        "cripta_losa"
       ],
       "sonidos_salta": [
-        "cripta_losa_cae",
-        "derrumbe"
+        "cripta_losa_cae"
       ],
       "dano_min": 6,
       "dano_max": 14
@@ -1342,12 +1340,10 @@
         "Sin premio en dinero: parte de las piezas salió de las tumbas sin permiso."
       ],
       "sonidos_frotar": [
-        "restaurar_frotar",
-        "lima_unas"
+        "restaurar_frotar"
       ],
       "sonidos_estropeada": [
-        "restaurar_rompe",
-        "vitrina"
+        "restaurar_rompe"
       ]
     }
   ],

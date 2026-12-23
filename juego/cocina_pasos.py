@@ -26,7 +26,7 @@ AJ = Ajustes("cocina_pasos", {
     "punto_minimo": 3, "punto_maximo": 7, "margen_punto": 2, "se_quema": 5,
 }, {
     "pasos_no": ["cortar", "sazonar"], "pasos_freir": ["cortar", "fuego", "sazonar", "punto"], "pasos_hervir": ["cortar", "fuego", "sazonar", "punto"],
-    "sonidos_sal": ["paso_arena0"], "sonidos_punto": ["campanilla"],
+    "sonidos_sal": ["echar_sal"], "sonidos_punto": ["campanilla"],
     "frases_bien": [tr("Bien."), tr("Eso es."), tr("Perfecto.")],
     "frases_mal": [tr("No ha quedado muy fino."), tr("Regular."), tr("Se podía hacer mejor.")],
     "frases_dejar": [tr("Lo dejas para otro momento. No has gastado nada.")],
