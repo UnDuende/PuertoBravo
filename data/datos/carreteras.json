@@ -236,6 +236,160 @@
       ]
     }
   ],
+  "ajuste_carretera_vida": [
+    {
+      "id": "general",
+      "aviso_km": 1.2,
+      "aviso_frenada": 1.8,
+      "reaccion_s": 6,
+      "suceso_reaccion_s": 3,
+      "linea_km": 0.2,
+      "parado_vel": 4,
+      "separacion_km": 1,
+      "mucha_cada_km": 10,
+      "paso_tren_pct": 65,
+      "tren_llega_min": 8,
+      "tren_llega_max": 25,
+      "tren_pasa_s": 9,
+      "cruce_coches_min": 3,
+      "cruce_coches_max": 5,
+      "cruce_cada_s": 2.2,
+      "cruce_hueco_s": 10,
+      "cruce_oir_s": 2,
+      "cruce_peligro_s": 0.8,
+      "multa_barrera": 300,
+      "puntos_barrera": 3,
+      "multa_stop": 150,
+      "puntos_stop": 2,
+      "dano_barrera": 12,
+      "dano_tren": 70,
+      "dano_cruce": 45,
+      "cambia_tiempo_pct": 8,
+      "trueno_min_s": 20,
+      "trueno_max_s": 60,
+      "frente_poco": 0.4,
+      "frente_mucho": 2.5,
+      "frente_autovia_s": 0.12,
+      "autobus_pct": 12,
+      "moto_pct": 12,
+      "vol_agua": 0.5,
+      "vol_tunel": 0.45,
+      "vol_lluvia": 0.55,
+      "vol_lluvia_cabina": 0.4,
+      "vol_limpia": 0.25,
+      "vol_noche": 0.3,
+      "vol_tiempo": 0.8,
+      "vol_campana": 0.6,
+      "vol_tren": 0.8,
+      "vol_cruce": 0.6,
+      "vol_frente": 0.45,
+      "vol_frente_autovia": 0.15,
+      "frases_puente": [
+        "Cruzas {nombre}. Abajo corre el agua.",
+        "Pasas por {nombre}, con el río debajo."
+      ],
+      "frases_tunel": [
+        "Entras en {nombre}: {km}. Enciendes las luces.",
+        "Se cierra el eco: entras en {nombre}, {km}."
+      ],
+      "frases_tunel_sale": [
+        "Sales del túnel.",
+        "Se abre el cielo: el túnel queda atrás."
+      ],
+      "frases_paso_libre": [
+        "{nombre} a {km}: las barreras están levantadas y no viene ningún tren."
+      ],
+      "frases_paso_cerrado": [
+        "{nombre} a {km}: suena la campana y bajan las barreras. Frena y para antes de llegar."
+      ],
+      "frases_paso_piloto": [
+        "{nombre} a {km}: bajan las barreras. El piloto para y espera a que pase el tren."
+      ],
+      "frases_paso_espera": [
+        "Paras ante la barrera. El tren está al llegar."
+      ],
+      "frases_paso_tren": [
+        "Ahí viene el tren."
+      ],
+      "frases_paso_sube": [
+        "Pasa el último vagón y suben las barreras: puedes seguir."
+      ],
+      "frases_paso_barrera": [
+        "¡Te llevas la barrera por delante!"
+      ],
+      "frases_paso_choque": [
+        "¡El tren golpea tu vehículo de refilón y te saca al arcén!"
+      ],
+      "frases_cruce": [
+        "{nombre} a {km}: tienes que parar en la línea. Pasan coches a toda marcha."
+      ],
+      "frases_cruce_piloto": [
+        "{nombre} a {km}. El piloto para en la línea y espera un hueco."
+      ],
+      "frases_cruce_linea": [
+        "Paras en la línea. Escucha los coches y espera un hueco."
+      ],
+      "frases_cruce_hueco": [
+        "Hay hueco: puedes pasar."
+      ],
+      "frases_cruce_cierra": [
+        "Vienen más coches: espera."
+      ],
+      "frases_cruce_choque": [
+        "¡Un coche que cruzaba te embiste de lado!"
+      ],
+      "frases_para_solo": [
+        "Frenas en seco justo a tiempo.",
+        "Clavas los frenos justo delante. Por poco."
+      ],
+      "frases_lejos": [
+        "Has parado lejos: quedan {metros}. Acércate despacio."
+      ],
+      "frases_sin_arcen": [
+        "Aquí no hay arcén donde apartarse. Espera a pasar {nombre}."
+      ],
+      "frases_llueve": [
+        "Empieza a llover: el asfalto mojado alarga la frenada."
+      ],
+      "frases_escampa": [
+        "Deja de llover."
+      ],
+      "frases_anochece": [
+        "Se hace de noche. Enciendes las luces.",
+        "Cae la noche sobre la carretera: enciendes los faros."
+      ],
+      "frases_amanece": [
+        "Amanece sobre la carretera.",
+        "Empieza a clarear: ya es de día."
+      ],
+      "nombres_puente": [
+        "el puente del río",
+        "el puente viejo",
+        "el viaducto del barranco"
+      ],
+      "nombres_tunel": [
+        "el túnel de la carretera",
+        "el túnel del cerro"
+      ],
+      "nombres_paso_nivel": [
+        "el paso a nivel",
+        "el paso a nivel del apeadero"
+      ],
+      "nombres_cruce": [
+        "el cruce con otra carretera",
+        "el cruce de las rutas"
+      ],
+      "nombres_autobus": [
+        "un autobús",
+        "un autobús de línea",
+        "un autocar"
+      ],
+      "nombres_moto": [
+        "una moto",
+        "una moto a toda marcha"
+      ]
+    }
+  ],
   "ajuste_trailer": [
     {
       "id": "general",
@@ -474,6 +628,25 @@
           "en": 0.8,
           "desc": "Mesas de piedra bajo los pinos, aseos y el rumor del mar al fondo."
         }
+      ],
+      "elementos": [
+        {
+          "tipo": "puente",
+          "nombre": "el puente del Marjal",
+          "en": 0.12,
+          "largo": 0.8
+        },
+        {
+          "tipo": "tunel",
+          "nombre": "el túnel del Acantilado",
+          "en": 0.42,
+          "largo": 1.2
+        },
+        {
+          "tipo": "paso_nivel",
+          "nombre": "el paso a nivel de la Cala",
+          "en": 0.91
+        }
       ]
     },
     {
@@ -530,6 +703,20 @@
           "en": 0.9,
           "desc": "Una venta de carretera con mesas corridas y olor a guiso."
         }
+      ],
+      "elementos": [
+        {
+          "tipo": "puente",
+          "nombre": "el viaducto de los Molinos",
+          "en": 0.35,
+          "largo": 0.8
+        },
+        {
+          "tipo": "tunel",
+          "nombre": "el túnel del Encinar",
+          "en": 0.58,
+          "largo": 1.4
+        }
       ]
     },
     {
@@ -574,6 +761,30 @@
           "en": 0.85,
           "desc": "Aparcamiento grande para camiones, con aseos y almendros."
         }
+      ],
+      "elementos": [
+        {
+          "tipo": "paso_nivel",
+          "nombre": "el paso a nivel de las Salinas",
+          "en": 0.1
+        },
+        {
+          "tipo": "cruce",
+          "nombre": "el cruce de la carretera vieja",
+          "en": 0.3
+        },
+        {
+          "tipo": "puente",
+          "nombre": "el puente de la Ría",
+          "en": 0.57,
+          "largo": 1.0
+        },
+        {
+          "tipo": "tunel",
+          "nombre": "el túnel de la Punta",
+          "en": 0.75,
+          "largo": 1.0
+        }
       ]
     },
     {
@@ -617,6 +828,25 @@
           "nombre": "la Venta del Llano",
           "en": 0.75,
           "desc": "Comida casera y café, con la radio puesta."
+        }
+      ],
+      "elementos": [
+        {
+          "tipo": "puente",
+          "nombre": "el puente de los Juncos",
+          "en": 0.3,
+          "largo": 1.0
+        },
+        {
+          "tipo": "tunel",
+          "nombre": "el túnel de la Loma",
+          "en": 0.65,
+          "largo": 1.5
+        },
+        {
+          "tipo": "cruce",
+          "nombre": "el cruce de los Silos",
+          "en": 0.9
         }
       ]
     },
@@ -675,6 +905,31 @@
           "en": 0.85,
           "desc": "Un rellano con fuente de agua fría y sitio para los camiones."
         }
+      ],
+      "elementos": [
+        {
+          "tipo": "cruce",
+          "nombre": "el cruce de las Eras",
+          "en": 0.07
+        },
+        {
+          "tipo": "puente",
+          "nombre": "el puente del Barranco Hondo",
+          "en": 0.2,
+          "largo": 0.6
+        },
+        {
+          "tipo": "tunel",
+          "nombre": "el túnel del Cuervo",
+          "en": 0.5,
+          "largo": 1.8
+        },
+        {
+          "tipo": "puente",
+          "nombre": "el puente de la Mina",
+          "en": 0.92,
+          "largo": 0.5
+        }
       ]
     },
     {
@@ -719,6 +974,24 @@
           "nombre": "el Refugio del Pastor",
           "en": 0.75,
           "desc": "Una casa de piedra donde sirven queso, pan y café de puchero."
+        }
+      ],
+      "elementos": [
+        {
+          "tipo": "puente",
+          "nombre": "el puente de madera del arroyo",
+          "en": 0.12,
+          "largo": 0.3
+        },
+        {
+          "tipo": "paso_nivel",
+          "nombre": "el paso a nivel del tren de la mina",
+          "en": 0.24
+        },
+        {
+          "tipo": "cruce",
+          "nombre": "el cruce de los Pinos",
+          "en": 0.64
         }
       ]
     }

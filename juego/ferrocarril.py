@@ -25,7 +25,7 @@ import random
 
 import pygame
 
-from . import mundo as M
+from . import ferrocarril_sucesos as SUC, mundo as M
 from .ajustes import Ajustes
 from .menus import Menu, Opcion
 
@@ -115,7 +115,7 @@ MODELOS_SERIE = [
 ]
 TIPOS_MODELO = ("tren", "tranvia", "mercancias")
 TIPOS_LINEA = ("pasajeros", "mercancias", "tranvia")
-TIPOS_SUCESO = ("animal", "mareo", "senal_averiada", "retraso")
+TIPOS_SUCESO = ("animal", "mareo", "senal_averiada", "retraso") + SUC.TIPOS        # los últimos, en ferrocarril_sucesos.py
 MODELO_DE_LINEA = {"pasajeros": "tren", "mercancias": "mercancias", "tranvia": "tranvia"}
 TITULO = "ferroviario"           # la licencia que piden las líneas que no dicen otra
 MODELOS = {}
@@ -500,22 +500,23 @@ def _colores(R, rng, modo, prob, t_rojo, tranvia=False):
             a["estado"] = "amarillo"
 
 
-def plan_sucesos(R, tipo_linea, modo, rng):
-    """Lo que va a pasar en el trayecto, sorteado entre los sucesos de los datos que valen para esta línea."""
+def plan_sucesos(R, tipo_linea, modo, rng, cfg):
+    """Lo que va a pasar en el trayecto, sorteado entre los sucesos de los datos que valen para esta línea y las opciones."""
     con_viajeros = modo == "trabajo" and tipo_linea != "mercancias"
     vale = []
     for x in SUCESOS:
         if not x.get({"pasajeros": "en_tren", "mercancias": "en_mercancias", "tranvia": "en_tranvia"}[tipo_linea], True):
             continue
-        if x["tipo"] in ("mareo", "retraso") and not con_viajeros:
+        if x["tipo"] in ("mareo", "retraso") and not con_viajeros or not SUC.vale(x, cfg, con_viajeros):
             continue
         vale.append(x)
     out = []
     largo = R["largo"]
     if not vale or largo < 200:
         return out
-    for _ in range(AJ.entero("sucesos_max")):
-        if rng.random() * 100 >= AJ("suceso_prob"):
+    maximo, prob = SUC.cuantos(cfg, AJ.entero("sucesos_max"), AJ("suceso_prob"))
+    for _ in range(maximo):
+        if rng.random() * 100 >= prob:
             continue
         pesos = [max(0.0, _num(x, "peso", 10)) for x in vale]
         if sum(pesos) <= 0:
@@ -535,6 +536,9 @@ def plan_sucesos(R, tipo_linea, modo, rng):
                 continue
             sg.update(estado="averiada", t_rojo=None)
             e["senal"] = sg
+        elif x["tipo"] in SUC.TIPOS:
+            if not SUC.preparar(e, R, out, rng):
+                continue
         elif x["tipo"] == "retraso":
             st = next((st for st in R["paradas"][1:-1] if st["s"] > s and st["para"]), None)
             if st is None:
@@ -576,6 +580,7 @@ class Cabina:
     """La cabina de un tren o de un tranvía. Se abre parado en el andén de salida."""
     pausa_mundo = True
     botones_mando = BOTONES
+    metros_txt = staticmethod(metros_txt)
 
     def __init__(self, p, servicio):
         self.p, self.app = p, p.app
@@ -590,6 +595,7 @@ class Cabina:
         self.viajeros = self.modo == "trabajo" and not self.mercancias
         self.rng = servicio.get("rng") or random.Random()
         self.sucesos = servicio.get("sucesos", [])
+        self.vivos = SUC.Vivos(self)
         self.largo = self.mod["largo"]
         self.vmax = self.mod["vel_max"] / 3.6
         tipo = "tranvia" if self.tranvia else "mercancias" if self.mercancias else "tren"
@@ -701,6 +707,7 @@ class Cabina:
                 c.parar()
         self.canales = []
         self.paso_c = None
+        self.vivos.callar()
 
     # ------------------------------------------------------------- lo que se pregunta
     def v_kmh(self):
@@ -791,6 +798,7 @@ class Cabina:
         for e in self.sucesos:
             if e["tipo"] == "animal" and e["estado"] == "en_via" and e["s_obs"] > self.s:
                 cosas.append((e["s_obs"] - self.s, e["animal"] + tr(" en la vía")))
+        cosas += self.vivos.delante()
         st = self.proxima()
         if st is not None and st["s"] - self.s > 0:
             cosas.append((st["s"] - self.s, tr("el andén de {nombre}").format(nombre=st["nombre"])))
@@ -805,7 +813,7 @@ class Cabina:
                    "{esp} es el freno de emergencia; parado, otra pulsación lo quita. {h} toca la bocina, o la campana del tranvía: tócala antes de cada paso a nivel y si hay algo en la vía. "
                    "{p} abre y cierra las puertas, con el vehículo parado en el andén. {a} da el aviso de la próxima parada por megafonía. {intro} dice la velocidad, el límite, el manipulador, la próxima parada y cómo vas de horario; "
                    "{w}, solo la velocidad y el límite; {tab}, lo que viene por delante; {t}, la hora y el horario. {ini} llama al puesto de mando: para pedir paso ante una señal averiada, "
-                   "avisar de un viajero que se encuentra mal o repetir el último aviso. {esc} abre el menú de la cabina, para bajarte. "
+                   "avisar de un viajero que se encuentra mal o de una pelea a bordo, o repetir el último aviso; con una pelea, {a} pide calma por megafonía. {esc} abre el menú de la cabina, para bajarte. "
                    "El juego te avisa de las señales, los límites, las curvas, los pasos a nivel y el andén. Hay que parar con la cabeza del tren en la marca del andén: "
                    "si te pasas o te quedas corto, los viajeros se quejan. Con las puertas abiertas no hay tracción. Pasar una señal en rojo, o ir muy por encima del límite, hace frenar al sistema de seguridad. "
                    "Al terminar se cobra la paga, con extras por llegar a la hora y por una marcha suave, y descuentos por las quejas y las faltas.").format(
@@ -893,6 +901,7 @@ class Cabina:
 
     def _bocina(self):
         self.app.son(self.mod["bocina"], vol=0.9)
+        self.vivos.bocina()
         for pn in self.R["pasos"]:
             d = pn["s"] - self.s
             if AJ("bocina_cerca") <= d <= AJ("bocina_lejos"):
@@ -954,6 +963,7 @@ class Cabina:
                     self._queja(None, callar=True)
                     texto += " " + _hueco(_frase_de(e["def"] if e else {}, "frases_sin_aviso", tr("Nadie esperaba al viajero que se encontraba mal: sus acompañantes protestan.")), estacion=st["nombre"])
                 st["mareo"] = False
+            texto += self.vivos.al_abrir(st)
             if not final:
                 self.app.son("megafonia_tren", vol=0.45, tono=0.85)
                 destino = self.R["paradas"][-1]["nombre"]
@@ -963,6 +973,8 @@ class Cabina:
     def _megafonia(self):
         if not self.viajeros:
             return self.decir(tr("No llevas viajeros: no hace falta anunciar nada."), True)
+        if self.vivos.pedir_calma():
+            return
         st = self.proxima_para()
         if st is None:
             return self.decir(tr("No queda ninguna parada por anunciar."), True)
@@ -982,6 +994,8 @@ class Cabina:
                 return self.decir(tr("Puesto de mando: para antes ante la señal averiada y vuelve a llamar."), True)
             sg["permiso"] = True
             return self.aviso_importante(AJ.frase("frases_mando_paso", limite=AJ.entero("averiada_limite")))
+        if self.vivos.avisar_mando():
+            return
         e = next((e for e in self.sucesos if e["tipo"] == "mareo" and e["estado"] == "activo" and not e.get("avisado")), None)
         if e is not None:
             st = self.proxima_para()
@@ -1089,9 +1103,10 @@ class Cabina:
 
     def _avisar(self, cosa, d, texto, tono=None):
         """Dice algo que viene cuando el tren cruza la distancia de aviso, una vez lejos y otra cerca."""
-        for umbral in (self.aviso, self.aviso_cerca):
+        lejos = self.aviso * self.vivos.factor_aviso(self.s + d)      # en la niebla, lo que viene se ve más tarde
+        for umbral in (lejos, self.aviso_cerca):
             if d <= umbral and umbral not in cosa["avisos"]:
-                cosa["avisos"].update(u for u in (self.aviso, self.aviso_cerca) if u >= d)
+                cosa["avisos"].update(u for u in (lejos, self.aviso_cerca) if u >= d)
                 if tono is not None:
                     self.app.son("aviso_senal", vol=0.5, tono=tono)
                 self.aviso_importante(texto(d))
@@ -1417,6 +1432,7 @@ class Cabina:
                 e["estado"] = "dicho"
                 if e["tipo"] == "senal_averiada" and x.get("frases"):
                     self.aviso_importante(_hueco(_frase_de(x, "frases", ""), distancia=metros_txt(e["senal"]["s"] - self.s)))
+        self.vivos.actualizar(dt)
 
     def _policia(self, dt):
         sg = next((sg for sg in self.R["senales"] if not sg["pasada"] and sg["policia"] and sg["estado"] == "rojo" and 0 < sg["s"] - self.s < 300), None)
@@ -1673,9 +1689,10 @@ def empezar_oferta(p, o, l):
         R = recorrido_tranvia(p, x, p.mundo.via_marca(l), o["n"], "trabajo", rng)
     else:
         R = recorrido_tren(p, x, o["ruta"], "trabajo", rng)
-    horario(R, R["modelo"], AJ("contrarreloj_factor") / 100.0 if o["contrarreloj"] else 1.0)
+    sucesos = plan_sucesos(R, x.get("tipo", "pasajeros"), "trabajo", rng, p.app.cfg)
+    horario(R, R["modelo"], AJ("contrarreloj_factor") / 100.0 if o["contrarreloj"] else 1.0)      # ya con los límites de la niebla y las obras
     sv = {"modo": "trabajo", "linea": x, "R": R, "rng": rng, "contrarreloj": o["contrarreloj"], "carga": o.get("carga", ""),
-          "sucesos": plan_sucesos(R, x.get("tipo", "pasajeros"), "trabajo", rng)}
+          "sucesos": sucesos}
     _al_juego(p)
     p.app.abrir(Cabina(p, sv))
 
@@ -1690,7 +1707,7 @@ def empezar_deposito(p, linea, ruta, l):
         R = recorrido_tranvia(p, linea, s0 if s0 is not None else 0.0, None, "deposito", rng)
     else:
         R = recorrido_tren(p, linea, ruta, "deposito", rng)
-    sv = {"modo": "deposito", "linea": linea, "R": R, "rng": rng, "sucesos": plan_sucesos(R, linea.get("tipo", "pasajeros"), "deposito", rng)}
+    sv = {"modo": "deposito", "linea": linea, "R": R, "rng": rng, "sucesos": plan_sucesos(R, linea.get("tipo", "pasajeros"), "deposito", rng, p.app.cfg)}
     _al_juego(p)
     p.app.abrir(Cabina(p, sv))
 
@@ -1858,7 +1875,7 @@ def robar_cercano(p, cerca_veh=None):
         p.delito(AJ("robo_puntos"), tr("robo de un tranvía"), siempre=True)
         if m.policia:
             p.poner_busqueda(max(p.j.estrellas, AJ.entero("robo_busqueda")))
-        sv = {"modo": "robo", "linea": linea, "R": R, "rng": rng, "sucesos": plan_sucesos(R, "tranvia", "robo", rng), "tranvia_mundo": t}
+        sv = {"modo": "robo", "linea": linea, "R": R, "rng": rng, "sucesos": plan_sucesos(R, "tranvia", "robo", rng, p.app.cfg), "tranvia_mundo": t}
         p.app.abrir(Cabina(p, sv))
         return True
     if not t["parado"]:
@@ -1879,6 +1896,6 @@ def robar_cercano(p, cerca_veh=None):
     p.delito(AJ("robo_puntos"), tr("robo de un tren"), siempre=True)
     if m.policia:
         p.poner_busqueda(max(p.j.estrellas, AJ.entero("robo_busqueda")))
-    sv = {"modo": "robo", "linea": linea, "R": R, "rng": rng, "sucesos": plan_sucesos(R, linea.get("tipo", "pasajeros"), "robo", rng)}
+    sv = {"modo": "robo", "linea": linea, "R": R, "rng": rng, "sucesos": plan_sucesos(R, linea.get("tipo", "pasajeros"), "robo", rng, p.app.cfg)}
     p.app.abrir(Cabina(p, sv))
     return True

@@ -6,7 +6,7 @@ tráiler o mueven por avión, los retenes y las trastiendas (juego/contrabando_p
 Añade además a la ficha de los vehículos las marcas «tráiler» y «solo sin conexión», y deja ver la clase especial de un
 monumento (la central de cargas y el parque de rampas)."""
 from juego.i18n import tr
-from juego import carretera, carretera_a_pie, contrabando_pesado, parque_rampas
+from juego import carretera, carretera_a_pie, carretera_entorno, contrabando_pesado, parque_rampas
 
 
 def c(k, e, t="texto", ayuda="", **kw):
@@ -223,6 +223,73 @@ _LISTAS_PIE = {
     "sonidos_paso_arcen": (tr("Sonidos de los pasos en el arcén"), tr("Nombres de sonido, uno por línea.")),
     "ambiente_noche": (tr("Ambiente de noche"), tr("El nombre de un sonido en bucle: de noche suena en lugar del ambiente del tramo.")),
 }
+_G_ENT = tr("Avisar con tiempo")
+_G_PN = tr("Los pasos a nivel")
+_G_CRU = tr("Los cruces")
+_G_ESP = tr("Saltárselos")
+_G_CIE = tr("El tiempo y la noche")
+_G_FRE = tr("Los que vienen de frente")
+_G_VOL = tr("Volúmenes")
+_NUM_VIDA = {
+    "aviso_km": (tr("Kilómetros a los que se avisa de un paso a nivel o un cruce, como poco"), _G_ENT, tr("Si corres o pesas más, se avisa antes."), 0.2, 10),
+    "aviso_frenada": (tr("Veces la frenada que se da de aviso"), _G_ENT, tr("Con uno, lo justo para parar con el pedal a fondo."), 1, 10),
+    "reaccion_s": (tr("Segundos de más para oír el aviso y reaccionar"), _G_ENT, "", 0, 30),
+    "suceso_reaccion_s": (tr("Y en los sucesos de la carretera"), _G_ENT, tr("Unas obras, un animal."), 0, 30),
+    "linea_km": (tr("Kilómetros antes de la línea en que vale haber parado"), _G_ENT, tr("Son kilómetros de la carretera, que pasan deprisa."), 0.02, 2),
+    "parado_vel": (tr("Kilómetros por hora por debajo de los que cuenta como parar"), _G_ENT, "", 0.5, 30),
+    "separacion_km": (tr("Kilómetros entre una cosa y otra, como poco"), _G_ENT, "", 0.2, 20),
+    "mucha_cada_km": (tr("Con «muchos», una cosa más cada tantos kilómetros"), _G_ENT, tr("Con cero, ninguna más."), 0, 200),
+    "paso_tren_pct": (tr("Probabilidad de que venga un tren"), _G_PN, _PCT, 0, 100),
+    "tren_llega_min": (tr("Segundos que tarda el tren desde que baja la barrera, como poco"), _G_PN, "", 2, 120),
+    "tren_llega_max": (tr("Y como mucho"), _G_PN, "", 2, 300),
+    "tren_pasa_s": (tr("Segundos que tarda en pasar"), _G_PN, "", 1, 60),
+    "cruce_coches_min": (tr("Coches que pasan antes de un hueco, como poco"), _G_CRU, "", 1, 50),
+    "cruce_coches_max": (tr("Y como mucho"), _G_CRU, "", 1, 50),
+    "cruce_cada_s": (tr("Segundos entre coche y coche"), _G_CRU, "", 0.3, 30),
+    "cruce_hueco_s": (tr("Segundos que dura el hueco"), _G_CRU, tr("Si ya has arrancado, te espera."), 2, 120),
+    "cruce_oir_s": (tr("Segundos que se oye llegar un coche"), _G_CRU, "", 0.5, 20),
+    "cruce_peligro_s": (tr("Segundos antes y después de pasar un coche en que chocas con él"), _G_CRU, "", 0.1, 5),
+    "multa_barrera": (tr("Multa por saltarte la barrera"), _G_ESP, "", 0, 100000),
+    "puntos_barrera": (tr("Puntos del carné por la barrera"), _G_ESP, "", 0, 12),
+    "multa_stop": (tr("Multa por no parar en un cruce"), _G_ESP, "", 0, 100000),
+    "puntos_stop": (tr("Puntos del carné por el cruce"), _G_ESP, "", 0, 12),
+    "dano_barrera": (tr("Daño al llevarte la barrera"), _G_ESP, "", 0, 1000),
+    "dano_tren": (tr("Daño del golpe con el tren"), _G_ESP, "", 0, 1000),
+    "dano_cruce": (tr("Daño del golpe en un cruce"), _G_ESP, "", 0, 1000),
+    "cambia_tiempo_pct": (tr("Probabilidad de que empiece o deje de llover en cada tramo"), _G_CIE, _PCT, 0, 100),
+    "trueno_min_s": (tr("Segundos entre truenos, como poco"), _G_CIE, "", 2, 600),
+    "trueno_max_s": (tr("Y como mucho"), _G_CIE, "", 2, 1200),
+    "frente_poco": (tr("Tráfico de frente con «poco»"), _G_FRE, tr("Uno es lo normal."), 0.05, 1),
+    "frente_mucho": (tr("Tráfico de frente con «mucho»"), _G_FRE, tr("Uno es lo normal."), 1, 20),
+    "frente_autovia_s": (tr("Los que se oyen por segundo al otro lado de una autovía"), _G_FRE, tr("Multiplica al tráfico del tramo."), 0, 5),
+    "autobus_pct": (tr("De los que no son camiones, cuántos son autobuses"), _G_FRE, _PCT, 0, 100),
+    "moto_pct": (tr("Y cuántos son motos"), _G_FRE, _PCT, 0, 100),
+    "vol_agua": (tr("El agua bajo un puente"), _G_VOL, "", 0, 1), "vol_tunel": (tr("El túnel"), _G_VOL, "", 0, 1),
+    "vol_lluvia": (tr("La lluvia con las ventanillas bajadas"), _G_VOL, "", 0, 1), "vol_lluvia_cabina": (tr("La lluvia con las ventanillas subidas"), _G_VOL, "", 0, 1),
+    "vol_limpia": (tr("El limpiaparabrisas"), _G_VOL, "", 0, 1), "vol_noche": (tr("La noche"), _G_VOL, "", 0, 1),
+    "vol_tiempo": (tr("El tiempo especial: niebla, viento"), _G_VOL, "", 0, 1), "vol_campana": (tr("La campana del paso a nivel"), _G_VOL, "", 0, 1),
+    "vol_tren": (tr("El tren que cruza"), _G_VOL, "", 0, 1), "vol_cruce": (tr("Los coches del cruce"), _G_VOL, "", 0, 1),
+    "vol_frente": (tr("Los que vienen de frente"), _G_VOL, "", 0, 1), "vol_frente_autovia": (tr("Los del otro lado de la autovía"), _G_VOL, "", 0, 1),
+}
+_FRASES_VIDA = {
+    "frases_puente": (tr("Al cruzar un puente"), "{nombre}, {km}"), "frases_tunel": (tr("Al entrar en un túnel"), "{nombre}, {km}"), "frases_tunel_sale": (tr("Al salir del túnel"), ""),
+    "frases_paso_libre": (tr("Un paso a nivel sin tren"), "{nombre}, {km}"), "frases_paso_cerrado": (tr("Bajan las barreras y conduces tú"), "{nombre}, {km}"),
+    "frases_paso_piloto": (tr("Bajan las barreras y va el piloto"), "{nombre}, {km}"), "frases_paso_espera": (tr("Paras ante la barrera"), ""),
+    "frases_paso_tren": (tr("Llega el tren"), ""), "frases_paso_sube": (tr("Suben las barreras"), ""), "frases_paso_barrera": (tr("Te llevas la barrera"), ""),
+    "frases_paso_choque": (tr("Te golpea el tren"), ""), "frases_cruce": (tr("Un cruce y conduces tú"), "{nombre}, {km}"),
+    "frases_cruce_piloto": (tr("Un cruce y va el piloto"), "{nombre}, {km}"), "frases_cruce_linea": (tr("Paras en la línea"), ""), "frases_cruce_hueco": (tr("Hay hueco"), ""),
+    "frases_cruce_cierra": (tr("Se acaba el hueco"), ""), "frases_cruce_choque": (tr("Chocas en el cruce"), ""), "frases_para_solo": (tr("Con «suave», se para solo"), ""),
+    "frases_lejos": (tr("Has parado antes de tiempo"), "{metros}"), "frases_sin_arcen": (tr("No hay arcén donde apartarse"), "{nombre}"), "frases_llueve": (tr("Empieza a llover"), ""),
+    "frases_escampa": (tr("Deja de llover"), ""), "frases_anochece": (tr("Se hace de noche"), ""), "frases_amanece": (tr("Se hace de día"), ""),
+}
+_UNO = tr("Con su artículo, uno por línea.")
+_LISTAS_VIDA = {
+    "nombres_puente": (tr("Nombres de los puentes de más"), _UNO), "nombres_tunel": (tr("Nombres de los túneles de más"), _UNO),
+    "nombres_paso_nivel": (tr("Nombres de los pasos a nivel de más"), _UNO), "nombres_cruce": (tr("Nombres de los cruces de más"), _UNO),
+    "nombres_autobus": (tr("Cómo se dice un autobús que viene de frente"), _UNO), "nombres_moto": (tr("Cómo se dice una moto que viene de frente"), _UNO),
+}
+_ELEMENTOS = [("puente", tr("Puente: se oye el agua")), ("tunel", tr("Túnel: retumba y calla la lluvia")), ("paso_nivel", tr("Paso a nivel: a veces pasa un tren y hay que esperar")),
+              ("cruce", tr("Cruce: hay que parar y salir cuando hay hueco"))]
 _MOMENTOS = [("", tr("A cualquier hora")), ("dia", tr("Solo de día")), ("noche", tr("Solo de noche"))]
 _G_CES = tr("Esconder mercancía")
 _G_RET = tr("Los retenes")
@@ -303,7 +370,7 @@ _RETENES = [("barato", tr("Se arregla con un soborno pequeño")), ("sospecha", t
 _ENTEROS = ("trailer_precio", "ofertas", "cancelar_multa", "multa_sobrepeso", "puntos_sobrepeso", "multa_bascula", "puntos_bascula", "multa_vertido",
             "sobrepeso_pct", "bascula_abierta_pct", "control_pct", "empresa_pct", "radio_entrega", "carga_minutos", "tanda_segundos", "premio_salto",
             "premio_record", "entrada", "vel_parada", "dano_frontal", "cafe_precio", "comida_precio", "autonomia_km", "hallazgos_n", "multa",
-            "multa_pct", "lejos_max", "esconder_minutos", "reten_pct", "regateo_pct", "registro_pct", "registro_sospecha_pct",
+            "cruce_coches_min", "cruce_coches_max", "multa_barrera", "puntos_barrera", "multa_stop", "puntos_stop", "multa_pct", "lejos_max", "esconder_minutos", "reten_pct", "regateo_pct", "registro_pct", "registro_sospecha_pct",
             "registro_control_pct", "saltar_pct", "saltar_busqueda", "pillado_multa", "pillado_gravedad", "abandonar_busqueda", "deuda_pct",
             "avion_entregas", "avion_ofertas", "avion_soborno", "avion_generoso", "avion_nuevo_pide", "avion_parte_pct", "avion_multa", "avion_busqueda",
             "trastienda_precio", "trastienda_tope", "trastienda_lote", "trastienda_multa", "blandos_reten_pct", "duros_reten_pct", "blandos_duro_pct",
@@ -337,6 +404,13 @@ _HACIA = [("N", tr("Norte")), ("E", tr("Este")), ("S", tr("Sur")), ("O", tr("Oes
 ESQUEMAS = {
     "ajuste_carretera": {"titulo": tr("Las carreteras: números y frases"), "resumen": lambda d: tr("Compresión {n}").format(n=d.get("compresion", 8)),
                          "campos": _campos(carretera.AJ, _NUM_CARRETERA, _FRASES_CARRETERA, _LISTAS_CARRETERA)},
+    "ajuste_carretera_vida": {"titulo": tr("Lo que se oye por la carretera: números y frases"), "resumen": lambda d: tr("Tren en un {n} por ciento de los pasos a nivel").format(n=d.get("paso_tren_pct", 65)),
+                              "campos": _campos(carretera_entorno.AJE, _NUM_VIDA, _FRASES_VIDA, _LISTAS_VIDA)},
+    "elemento_de_carretera": {"titulo": tr("Puente, túnel, paso a nivel o cruce"), "resumen": lambda d: f"{d.get('nombre', '?')} ({d.get('tipo', '?')})", "campos": [
+        c("tipo", tr("Qué es"), "opcion", ops=_ELEMENTOS, req=True, defecto="puente"),
+        c("nombre", tr("Cómo se dice"), ayuda=tr("Con su artículo: el puente viejo.")),
+        c("en", tr("Dónde empieza"), "decimal", tr("De 0, la salida, a 1, la llegada. Un paso a nivel o un cruce solo sale donde hay un carril por sentido y lejos de las paradas."), minimo=0.01, maximo=0.99, defecto=0.5),
+        c("largo", tr("Kilómetros que mide"), "decimal", tr("Solo un puente o un túnel."), minimo=0.1, maximo=20, defecto=0.8, si=lambda d: d.get("tipo") not in ("paso_nivel", "cruce"))]},
     "ajuste_trailer": {"titulo": tr("Los tráileres y los encargos de carga: números y frases"),
                        "resumen": lambda d: tr("Tráiler a {n} euros").format(n=d.get("trailer_precio", 32000)), "campos": _campos(carretera.AJT, _NUM_TRAILER, _FRASES_TRAILER)},
     "ajuste_carretera_pie": {"titulo": tr("A pie junto a la carretera: números y frases"),
@@ -391,7 +465,8 @@ ESQUEMAS = {
         c("de", tr("Desde la localidad"), "ref", ref="mapa", req=True, defecto="puerto_bravo"),
         c("a", tr("Hasta la localidad"), "ref", ref="mapa", req=True, defecto="villaseca", ayuda=tr("Vale para los dos sentidos: a la vuelta, los tramos van al revés.")),
         c("tramos", tr("Tramos"), "lista", tr("En orden, desde la salida."), sub="tramo_de_carretera", req=True),
-        c("paradas", tr("Paradas"), "lista", sub="parada_de_carretera")]},
+        c("paradas", tr("Paradas"), "lista", sub="parada_de_carretera"),
+        c("elementos", tr("Puentes, túneles, pasos a nivel y cruces"), "lista", sub="elemento_de_carretera")]},
     "suceso_carretera": {"titulo": tr("Suceso en la carretera"), "resumen": lambda d: d.get("texto", "?")[:70], "campos": [
         c("id", tr("Identificador"), req=True),
         c("tipo", tr("Qué pasa"), "opcion", ops=_SUCESOS, req=True, defecto="animal"),
@@ -440,6 +515,7 @@ ESQUEMAS = {
         c("pista", tr("Dónde está"), "largo")]},
 }
 SECCIONES = [("ajuste_carretera", tr("Las carreteras: números y frases"), "ajuste_carretera"),
+             ("ajuste_carretera_vida", tr("Las carreteras: puentes, pasos a nivel, tiempo y tráfico de frente"), "ajuste_carretera_vida"),
              ("tramos_carretera", tr("Las carreteras: tipos de tramo"), "tramo_carretera"),
              ("carreteras", tr("Las carreteras entre localidades"), "carretera"),
              ("sucesos_carretera", tr("Las carreteras: sucesos"), "suceso_carretera"),

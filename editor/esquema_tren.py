@@ -1,6 +1,7 @@
 """Esquema del editor para conducir el tren y el tranvía: los números y las frases, los modelos, las líneas con sus paradas,
 límites y horarios, y los sucesos de la vía."""
 from juego.i18n import tr
+from juego.ferrocarril_sucesos import AJS, TIPOS
 from juego.ferrocarril import AJ, TIPOS_LINEA, TIPOS_MODELO
 
 
@@ -110,7 +111,7 @@ _NUMEROS = {
     "robo_espera": (tr("Segundos parado ante una de ellas hasta que llega la policía"), tr("Robo"), "", 1, 600),
     "robo_policia_estacion": (tr("Estaciones con la policía esperando, por ciento"), tr("Robo"), "", 0, 100),
 }
-_ENTEROS = ("curvas_min", "curvas_max", "pasos_min", "pasos_max", "tranvia_paradas_min", "tranvia_paradas_max", "vueltas_libre", "viajeros_min", "viajeros_max", "puntos",
+_ENTEROS = ("pocos_max", "muchos_max", "curvas_min", "curvas_max", "pasos_min", "pasos_max", "tranvia_paradas_min", "tranvia_paradas_max", "vueltas_libre", "viajeros_min", "viajeros_max", "puntos",
             "ofertas", "multa_rojo", "multa_exceso", "multa_paso", "sucesos_max", "robo_busqueda")
 # clave: (etiqueta, pestaña, huecos)
 _FRASES = {
@@ -158,7 +159,36 @@ _FRASES = {
 }
 
 
-def _campos_ajuste():
+_G_CUA, _G_NIE, _G_OBR, _G_PER, _G_PEL = tr("Cuántos salen"), tr("La niebla"), tr("Las obras"), tr("Alguien en un paso a nivel"), tr("La pelea a bordo")
+_NUM_SUCESOS = {
+    "pocos_max": (tr("Con «pocos», sucesos por trayecto como mucho"), _G_CUA, tr("Con los normales, valen los números de Tren y tranvía."), 0, 20),
+    "pocos_prob": (tr("Con «pocos», probabilidad de cada uno, por ciento"), _G_CUA, "", 0, 100),
+    "muchos_max": (tr("Con «muchos», sucesos por trayecto como mucho"), _G_CUA, "", 0, 20),
+    "muchos_prob": (tr("Con «muchos», probabilidad de cada uno, por ciento"), _G_CUA, "", 0, 100),
+    "separacion_m": (tr("Metros entre un suceso de la vía y otro, como poco"), _G_CUA, "", 0, 5000),
+    "parada_lejos_m": (tr("Metros a los que quedan de una estación, como poco"), _G_CUA, "", 0, 5000),
+    "parada_lejos_tranvia_m": (tr("Y de una parada de tranvía"), _G_CUA, "", 0, 500),
+    "niebla_limite": (tr("Límite en la niebla, en tren"), _G_NIE, tr("Kilómetros por hora."), 5, 300), "niebla_limite_tranvia": (tr("Y en tranvía"), _G_NIE, "", 5, 100),
+    "niebla_largo": (tr("Metros que ocupa, en tren"), _G_NIE, "", 50, 20000), "niebla_largo_tranvia": (tr("Y en tranvía"), _G_NIE, "", 10, 5000),
+    "niebla_aviso": (tr("Lo que baja la distancia de los avisos dentro de ella"), _G_NIE, tr("Con uno, se avisa como siempre."), 0.35, 1),
+    "niebla_resta": (tr("Lo que resta de marcha suave no tocar la bocina"), _G_NIE, "", 0, 100),
+    "obras_limite": (tr("Límite en las obras, en tren"), _G_OBR, tr("Kilómetros por hora."), 5, 300), "obras_limite_tranvia": (tr("Y en tranvía"), _G_OBR, "", 5, 100),
+    "obras_largo": (tr("Metros que ocupan, en tren"), _G_OBR, "", 20, 20000), "obras_largo_tranvia": (tr("Y en tranvía"), _G_OBR, "", 10, 5000),
+    "obras_multa": (tr("Sanción por no avisar a los obreros"), _G_OBR, "", 0, 10000),
+    "persona_aparta_pct": (tr("Probabilidad de que se aparte con la bocina, por ciento"), _G_PER, "", 0, 100),
+    "persona_espera_s": (tr("Segundos parado delante hasta que se aparta"), _G_PER, "", 0.5, 120), "persona_oye_m": (tr("Metros a los que oye la bocina"), _G_PER, "", 50, 5000),
+    "persona_vel": (tr("Kilómetros por hora a los que llegar sin falta"), _G_PER, "", 1, 60), "persona_multa": (tr("Sanción por no frenar"), _G_PER, "", 0, 10000),
+    "pelea_s": (tr("Segundos hasta que tiran del freno de alarma"), _G_PEL, "", 5, 600), "pelea_calma_pct": (tr("Probabilidad de que baste con pedir calma, por ciento"), _G_PEL, "", 0, 100),
+    "vol_niebla": (tr("Volumen de la niebla"), _G_NIE, "", 0, 1), "vol_obras": (tr("Volumen de las obras"), _G_OBR, "", 0, 1), "vol_pelea": (tr("Volumen de la pelea"), _G_PEL, "", 0, 1),
+}
+_FRASES_SUCESOS = {
+    "frases_niebla_sin": (tr("Has entrado sin tocar la bocina"), _G_NIE, ""), "frases_niebla_fin": (tr("Sales de la niebla"), _G_NIE, ""),
+    "frases_obras_aparta": (tr("Los obreros se apartan"), _G_OBR, ""), "frases_obras_sin": (tr("No les has avisado"), _G_OBR, ""), "frases_obras_fin": (tr("Acaban las obras"), _G_OBR, ""),
+    "frases_mando_pelea": (tr("El puesto de mando manda a la policía"), _G_PEL, "{estacion}"),
+}
+
+
+def _campos_ajuste(AJ=AJ, _NUMEROS=_NUMEROS, _FRASES=_FRASES):
     campos = [c("id", tr("Identificador"), req=True, defecto="general", ayuda=tr("Déjalo en general: solo se usa el primero."))]
     for k, serie in AJ._n.items():
         e, grupo, ayuda, minimo, maximo = _NUMEROS[k]
@@ -176,11 +206,16 @@ NOMBRES_TIPO_LINEA = {"pasajeros": tr("Tren de viajeros, entre localidades"), "m
 _es_tren = lambda d: d.get("tipo", "pasajeros") != "tranvia"           # noqa: E731
 _es_tranvia = lambda d: d.get("tipo") == "tranvia"                     # noqa: E731
 _es_animal = lambda d: d.get("tipo") == "animal"                       # noqa: E731
+_es_persona = lambda d: d.get("tipo") == "persona_paso"                # noqa: E731
+_se_aparta = lambda d: d.get("tipo") in ("animal", "persona_paso")     # noqa: E731
+_es_pelea = lambda d: d.get("tipo") == "pelea"                         # noqa: E731
 
 ESQUEMAS = {
     "ajuste_ferro": {"titulo": tr("Tren y tranvía: números y frases"),
                      "resumen": lambda d: tr('Límite del tren, {a}; del tranvía, {b}; manipulador de {c} puntos').format(a=d.get("limite_tren", 120), b=d.get("limite_tranvia", 50), c=d.get("puntos", 4)),
                      "campos": _campos_ajuste()},
+    "ajuste_sucesos_tren": {"titulo": tr("Sucesos del tren: números y frases"), "resumen": lambda d: tr("Con «muchos», hasta {n} por trayecto").format(n=d.get("muchos_max", 5)),
+                            "campos": _campos_ajuste(AJS, _NUM_SUCESOS, _FRASES_SUCESOS)},
     "modelo_tren": {"titulo": tr("Tren o tranvía: cómo va"), "resumen": lambda d: tr('{n}: {v} kilómetros por hora, {l} metros').format(n=d.get("nombre", d.get("id", "?")), v=d.get("vel_max", "?"), l=d.get("largo", "?")), "campos": [
         c("id", tr("Identificador"), req=True, ayuda=tr("Con el de uno del juego (regional, tranvia o mercancias), tu mod cambia ese.")),
         c("nombre", tr("Nombre"), req=True, ayuda=tr("Como se dice en la cabina: «Tren regional eléctrico».")),
@@ -230,25 +265,36 @@ ESQUEMAS = {
         c("nombre", tr("Nombre"), req=True, ayuda=tr("Solo para el editor.")),
         c("tipo", tr("Qué pasa"), "opcion", tr("Al cambiarlo aparecen los campos propios de ese tipo."), req=True, recarga=True, defecto="animal",
           ops=[("animal", tr("Un animal en la vía: bocina o frenar")), ("mareo", tr("Un viajero se encuentra mal: avisar al puesto de mando")),
-               ("senal_averiada", tr("Una señal averiada: parar y pedir paso")), ("retraso", tr("Retraso en el andén: recuperar tiempo"))]),
+               ("senal_averiada", tr("Una señal averiada: parar y pedir paso")), ("retraso", tr("Retraso en el andén: recuperar tiempo")),
+               ("niebla", tr("Niebla: límite más bajo y tocar la bocina")), ("obras", tr("Obras en la vía: límite bajo y avisar con la bocina")),
+               ("persona_paso", tr("Alguien en un paso a nivel: bocina, o parar y esperar")), ("pelea", tr("Pelea a bordo: pedir calma o avisar al puesto de mando"))]),
         c("peso", tr("Cuánto sale"), "entero", tr("Entre los que valen para el trayecto, se sortea con estos pesos."), minimo=0, maximo=1000, defecto=10),
         c("en_tren", tr("En los trenes de viajeros"), "si_no", defecto=True),
         c("en_mercancias", tr("En los de mercancías"), "si_no", tr("Un mareo o un retraso en el andén necesitan viajeros."), defecto=True),
         c("en_tranvia", tr("En el tranvía"), "si_no", defecto=True),
         c("animales", tr("Animales"), "textos", tr("Uno por línea, como se dicen: «una vaca»."), si=_es_animal),
-        c("sonido", tr("Sonido al verlo"), "ref", ref="sonido", si=_es_animal),
+        c("quienes", tr("Quién está en el paso a nivel"), "textos", tr("Uno por línea, como se dicen: «una ciclista»."), si=_es_persona),
+        c("paso", tr("Nombre del paso a nivel, si no hay otro por delante"), ayuda=tr("Con su artículo: el camino viejo."), si=_es_persona),
+        c("sonido", tr("Sonido"), "ref", tr("De un animal o de alguien en un paso a nivel, el que suena al verlo; de la niebla, las obras y la pelea, uno en bucle."), ref="sonido",
+          si=lambda d: _es_animal(d) or d.get("tipo") in TIPOS),
         c("segundos", tr("Segundos de retraso"), "entero", minimo=1, maximo=600, si=lambda d: d.get("tipo") == "retraso"),
-        c("frases", tr("Lo que se dice"), "textos", tr("Una por línea; se dice una al azar. Huecos: {animal}, {distancia}, {vagon}, {estacion} y {segundos}, según el suceso."), grupo=tr("Frases")),
-        c("frases_ido", tr("El animal se va"), "textos", "{animal}", si=_es_animal, grupo=tr("Frases")),
-        c("frases_quieto", tr("No se va con la bocina"), "textos", "{animal}", si=_es_animal, grupo=tr("Frases")),
+        c("frases", tr("Lo que se dice"), "textos", tr("Una por línea; se dice una al azar. Huecos: {animal}, {distancia}, {limite}, {quien}, {nombre}, {vagon}, {estacion} y {segundos}, según el suceso."), grupo=tr("Frases")),
+        c("frases_ido", tr("Se aparta de la vía"), "textos", tr("Huecos: {animal} o {quien}."), si=_se_aparta, grupo=tr("Frases")),
+        c("frases_quieto", tr("No se va con la bocina"), "textos", tr("Huecos: {animal} o {quien}."), si=_se_aparta, grupo=tr("Frases")),
         c("frases_golpe", tr("Lo arrollas"), "textos", "{animal}", si=_es_animal, grupo=tr("Frases")),
         c("frases_despacio", tr("Llegas despacio hasta él"), "textos", "{animal}", si=_es_animal, grupo=tr("Frases")),
         c("frases_ambulancia", tr("Le atienden en la estación"), "textos", si=lambda d: d.get("tipo") == "mareo", grupo=tr("Frases")),
-        c("frases_sin_aviso", tr("No avisaste"), "textos", si=lambda d: d.get("tipo") == "mareo", grupo=tr("Frases")),
+        c("frases_susto", tr("No frenas y se aparta en el último segundo"), "textos", "{quien}", si=_es_persona, grupo=tr("Frases")),
+        c("frases_calma", tr("Pides calma y basta"), "textos", si=_es_pelea, grupo=tr("Frases")),
+        c("frases_sin_calma", tr("Pides calma y no basta"), "textos", si=_es_pelea, grupo=tr("Frases")),
+        c("frases_policia", tr("La policía sube en la parada"), "textos", "{estacion}", si=_es_pelea, grupo=tr("Frases")),
+        c("frases_alarma", tr("Tiran del freno de alarma"), "textos", si=_es_pelea, grupo=tr("Frases")),
+        c("frases_sin_aviso", tr("No avisaste"), "textos", si=lambda d: d.get("tipo") in ("mareo", "pelea"), grupo=tr("Frases")),
     ]},
 }
 SECCIONES = [("ferrocarril", tr("Tren y tranvía: números y frases"), "ajuste_ferro"), ("trenes", tr("Trenes y tranvías: cómo va cada uno"), "modelo_tren"),
-             ("lineas_tren", tr("Líneas de tren y de tranvía: paradas, límites y horarios"), "linea_tren"), ("sucesos_tren", tr("Sucesos de la vía"), "suceso_tren")]
+             ("lineas_tren", tr("Líneas de tren y de tranvía: paradas, límites y horarios"), "linea_tren"), ("sucesos_tren", tr("Sucesos de la vía"), "suceso_tren"),
+             ("ajuste_sucesos_tren", tr("Sucesos del tren: números y frases"), "ajuste_sucesos_tren")]
 
 
 def aplicar(esquemas, secciones):

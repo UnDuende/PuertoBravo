@@ -243,6 +243,10 @@ PALANCAS_AYUDA = {
              tr("En la cabina de un tren o de un tranvía: {rt} o cruceta arriba, más tracción; {lt} o cruceta abajo, menos tracción y freno; pulsar la palanca izquierda, freno de emergencia; "
              "{x}, la bocina; {y}, las puertas; {rb}, la megafonía; {lb}, el puesto de mando; {a}, cómo vas; cruceta izquierda, lo que viene; cruceta derecha, la velocidad; "
              "pulsar la palanca derecha, el horario; {b}, el menú de la cabina; y {vista}, la ayuda"),
+             tr("Conduciendo la carretera entre localidades: {rt}, o cruceta o palanca arriba, acelera mientras lo mantienes; {lt}, o cruceta o palanca abajo, frena; "
+             "cruceta izquierda y derecha, cambiar de carril; {x}, el piloto automático; {y}, acelerar el viaje; {lb}, la bocina; {rb}, la emisora siguiente; "
+             "pulsar la palanca izquierda, cómo estás; pulsar la palanca derecha, la hora y el día; el panel táctil o el botón extra, parar en la próxima parada; "
+             "{a}, cómo va el viaje; {b}, el menú, con lo demás; y {vista}, la ayuda"),
              tr("Trabajando de mecánico: {a}, lo que toca; la cruceta, las cuatro pruebas (arriba, el motor; derecha, la calle; abajo, la diagnosis; izquierda, mirar, y ya montado, repasar el vano); "
              "{lb}, las herramientas; {lt}, las piezas; {rt}, el elevador; {rb}, decir la avería; pulsar la palanca izquierda, lo que dijo el cliente; "
              "pulsar la palanca derecha, devolver la herramienta a su sitio; el panel táctil o el botón extra, el banco; {x}, cómo vas; {y}, repetir; "
@@ -790,6 +794,11 @@ class Mando:
                 if self.t_rep <= 0 and d in (K.K_UP, K.K_DOWN):
                     self.t_rep = 0.14
                     self._tecla(d)
+            pedales = getattr(app.pila[-1], "pedales_mando", None) if app.pila else None
+            if pedales:                                          # conducir la carretera: los pedales se mantienen pisados
+                quiero |= {pedales[b] for b in self.pulsados if b in pedales}
+                if d in (K.K_UP, K.K_DOWN):
+                    quiero.add(d)
         elif ctx == "pie":
             p = app.pila[-1]
             mag = math.hypot(lx, ly)

@@ -3,6 +3,7 @@ no cabe más.
 
 Cada módulo da las suyas con opciones(si_no, lista_p, D), como los del campo (opciones_campo.py), y se apunta en la lista
 de su sección. Salen al final de ella, en el orden en que se leen aquí."""
+from . import carretera_entorno, ferrocarril_sucesos
 from .i18n import tr
 
 
@@ -10,7 +11,7 @@ def _por_seccion():
     """{título de la sección: módulos}. Los títulos son los mismos textos con que menus_opciones.py abre cada una."""
     return {
         tr("Voz"): (),
-        tr("Movimiento y conducción"): (),
+        tr("Movimiento y conducción"): (carretera_entorno, ferrocarril_sucesos),
         tr("Orientación y avisos"): (),
         tr("Combate y dificultad"): (),
         tr("La calle: gente, policía y bandas"): (),
