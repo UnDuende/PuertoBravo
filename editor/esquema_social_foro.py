@@ -292,6 +292,8 @@ ESQUEMAS = {
         c("tipos_local", tr("Tipos de local tomado que le sirven"), "textos", tr("Uno por línea: bar, taberna, taller... Los locales que has tomado de estos tipos, se los puedes regalar.")),
         c("modelos", tr("Vehículos que le sirven"), "refs", tr("Sin marcar ninguno, cualquier coche o moto de tus garajes."), ref="modelo"),
         c("cumplido", tr("Lo que dice su ficha cuando se cumple"), ayuda=tr("Con mayúscula: «Tiene su propio bar». Si fue con un negocio, se añade cuál.")),
+        c("oficio", tr("Su oficio desde que se cumple"), ayuda=tr("Vacío, sigue con el de siempre. Con mayúscula y sin punto: sustituye a la primera frase de su ficha y es lo que "
+                                                                 "contesta si se le pregunta. Huecos: {o}, que es «a» en ella, y {h:él|ella}: «Dueñ{o} de su propio bar».")),
         c("plazo", tr("A corto o a largo plazo"), "opcion", tr("Solo para describirlo."), ops=[("corto", tr("Corto")), ("largo", tr("Largo"))], defecto="largo"),
         c("cualquiera", tr("Lo puede soñar cualquiera"), "si_no", tr("A quien no tiene sueños en sus datos le tocan uno o dos de estos, siempre los mismos.")),
     ]},

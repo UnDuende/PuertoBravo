@@ -303,8 +303,8 @@
     }
   ],
   "suenos": [
-    {"id": "bar_propio", "nombre": "tener su propio bar", "tipo": "negocio", "dinero": 12000, "negocios": ["bar_puerto"], "tipos_local": ["bar", "taberna"], "cumplido": "Tiene su propio bar", "plazo": "largo", "cualquiera": true},
-    {"id": "taller_propio", "nombre": "montar su propio taller", "tipo": "negocio", "dinero": 15000, "negocios": ["taller_poligono"], "tipos_local": ["taller"], "cumplido": "Tiene su propio taller", "plazo": "largo"},
+    {"id": "bar_propio", "nombre": "tener su propio bar", "tipo": "negocio", "dinero": 12000, "negocios": ["bar_puerto"], "tipos_local": ["bar", "taberna"], "cumplido": "Tiene su propio bar", "oficio": "Dueñ{o} de su propio bar", "plazo": "largo", "cualquiera": true},
+    {"id": "taller_propio", "nombre": "montar su propio taller", "tipo": "negocio", "dinero": 15000, "negocios": ["taller_poligono"], "tipos_local": ["taller"], "cumplido": "Tiene su propio taller", "oficio": "Dueñ{o} de su propio taller", "plazo": "largo"},
     {"id": "coche_propio", "nombre": "tener un coche propio, aunque sea viejo", "tipo": "vehiculo", "dinero": 3000, "modelos": [], "cumplido": "Ya tiene coche propio", "plazo": "corto", "cualquiera": true},
     {"id": "moto_propia", "nombre": "tener una moto para ir a trabajar", "tipo": "vehiculo", "dinero": 1800, "modelos": ["moto", "scooter", "trail", "chopper"], "cumplido": "Va a trabajar en su moto", "plazo": "corto", "cualquiera": true},
     {"id": "universidad", "nombre": "estudiar en la universidad", "tipo": "estudios", "dinero": 4500, "cumplido": "Estudia en la universidad", "plazo": "largo", "cualquiera": true},
@@ -313,12 +313,12 @@
     {"id": "viaje_familia", "nombre": "ir a ver a su familia al otro lado del mar", "tipo": "viaje", "dinero": 1200, "cumplido": "Ha ido a ver a su familia", "plazo": "corto", "cualquiera": true},
     {"id": "deudas", "nombre": "quitarse de encima las deudas", "tipo": "dinero", "dinero": 2500, "cumplido": "Ya no debe nada a nadie", "plazo": "corto", "cualquiera": true},
     {"id": "barco_propio", "nombre": "tener una barca propia", "tipo": "dinero", "dinero": 6000, "cumplido": "Ya tiene su barca", "plazo": "largo"},
-    {"id": "disco_grabar", "nombre": "grabar un disco con sus canciones", "tipo": "dinero", "dinero": 2800, "cumplido": "Ha grabado su disco", "plazo": "corto"},
-    {"id": "tienda_ropa", "nombre": "abrir su propia tienda de ropa", "tipo": "negocio", "dinero": 14000, "negocios": [], "tipos_local": ["ropa", "tienda"], "cumplido": "Tiene su propia tienda", "plazo": "largo"},
-    {"id": "restaurante", "nombre": "abrir su propio restaurante", "tipo": "negocio", "dinero": 18000, "negocios": [], "tipos_local": ["comida", "pizzeria"], "cumplido": "Tiene su propio restaurante", "plazo": "largo"},
-    {"id": "gimnasio_propio", "nombre": "tener su propio gimnasio de boxeo", "tipo": "negocio", "dinero": 16000, "negocios": [], "tipos_local": ["gimnasio", "club_deportivo"], "cumplido": "Tiene su propio gimnasio", "plazo": "largo"},
+    {"id": "disco_grabar", "nombre": "grabar un disco con sus canciones", "tipo": "dinero", "dinero": 2800, "cumplido": "Ha grabado su disco", "oficio": "Vive de sus canciones, con un disco en la calle", "plazo": "corto"},
+    {"id": "tienda_ropa", "nombre": "abrir su propia tienda de ropa", "tipo": "negocio", "dinero": 14000, "negocios": [], "tipos_local": ["ropa", "tienda"], "cumplido": "Tiene su propia tienda", "oficio": "Dueñ{o} de su propia tienda de ropa", "plazo": "largo"},
+    {"id": "restaurante", "nombre": "abrir su propio restaurante", "tipo": "negocio", "dinero": 18000, "negocios": [], "tipos_local": ["comida", "pizzeria"], "cumplido": "Tiene su propio restaurante", "oficio": "Dueñ{o} de su propio restaurante", "plazo": "largo"},
+    {"id": "gimnasio_propio", "nombre": "tener su propio gimnasio de boxeo", "tipo": "negocio", "dinero": 16000, "negocios": [], "tipos_local": ["gimnasio", "club_deportivo"], "cumplido": "Tiene su propio gimnasio", "oficio": "Dueñ{o} de su propio gimnasio de boxeo", "plazo": "largo"},
     {"id": "casa_reformada", "nombre": "terminar de arreglar su casa", "tipo": "dinero", "dinero": 5000, "cumplido": "Ha terminado de arreglar su casa", "plazo": "largo"},
-    {"id": "doctorado", "nombre": "terminar el doctorado sin pasar hambre", "tipo": "estudios", "dinero": 3000, "cumplido": "Ha terminado el doctorado", "plazo": "largo"}
+    {"id": "doctorado", "nombre": "terminar el doctorado sin pasar hambre", "tipo": "estudios", "dinero": 3000, "cumplido": "Ha terminado el doctorado", "oficio": "{h:Doctor|Doctora} por la universidad, donde ahora da clase", "plazo": "largo"}
   ],
   "dormir_calle": [
     {

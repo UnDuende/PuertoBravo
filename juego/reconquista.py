@@ -743,7 +743,7 @@ class Reconquista:
         if self.guerra and self.guerra.get("rec"):
             self.guerra_retirada(callar=True)
         self._rec_cerrar_asalto()
-        if bid in j.territorios and self.truco_proteger_barrio():  # con el truco, el barrio aguanta (trucos.py)
+        if bid in j.territorios and (self.truco_proteger_barrio() or self.sis.prision_fuera.aguanta_barrio(bid, banda)):  # con el truco, o los tuyos si estás en la cárcel
             return
         if bid in j.territorios:
             j.territorios.remove(bid)

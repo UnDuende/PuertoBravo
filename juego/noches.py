@@ -21,7 +21,7 @@ import random
 from . import contenido
 from .ajustes import Ajustes, hueco
 from .i18n import tr
-from . import encuentros, pareja_se_entera as PSE, sistemas
+from . import encuentros, guardar_escaso, pareja_se_entera as PSE, sistemas
 
 AJ = Ajustes("ajustes_noches", {
     "afinidad_noche": 5, "afinidad_preferida": 9, "articulo_animo": 6, "articulo_afinidad": 4,
@@ -29,7 +29,7 @@ AJ = Ajustes("ajustes_noches", {
     "afinidad_no_gusto": 3, "afinidad_respeto": 2, "afinidad_parar_preguntando": 2, "afinidad_deseo": 1, "afinidad_deseo_cumplido": 4,
     "preguntar_afinidad": 45, "propone_pct": 25, "propone_afinidad": 55, "ambiente_pct": 85,
     "peso_encanta": 25, "peso_curiosidad": 45, "peso_no": 30, "contacto_encanta": 2, "contacto_curiosidad": 3, "contacto_no": 2,
-    "minutos_ir_juntos": 240,
+    "minutos_ir_juntos": 240, "hora_manana": 8, "hora_tarde": 16,
 }, {
     "tipos_hotel": ["hotel"], "ambientes_playa": ["amb_playa"],
     "frases_ir_juntos": [tr("Para pasar la noche, id juntos a {donde}: te lo marco en el GPS. {n} va contigo; al llegar, desde su ficha, empieza la noche.")],
@@ -220,18 +220,29 @@ def ir_juntos(p, pers, det):
     return False
 
 
+def horas_hasta_la_manana(p, horas):
+    """(las horas que pasan de verdad, si amanecéis juntos): una noche que empieza por la tarde o de madrugada dura al menos
+    hasta la mañana (hora_manana); de día, solo las horas de su tipo. Antes, empezando a las seis de la tarde, la mañana
+    eran las dos de la madrugada. En un servidor el reloj es de todos y no se mueve."""
+    reloj = p.reloj % 1440
+    manana, tarde = AJ("hora_manana") * 60, AJ("hora_tarde") * 60
+    if p.en_servidor or manana <= reloj < tarde:
+        return horas, p.en_servidor
+    return max(float(horas), ((manana - reloj) % 1440) / 60.0), True
+
+
 def despues_de_la_noche(p, pid, det):
     """Por la mañana, cada uno a lo suyo: quien iba contigo se despide y vuelve a su vida. Y si era la casa que compartes con tu
-    pareja y estaba en casa, os encuentra (con la opción de arriesgarse). La quedada que teníais para más tarde queda hecha:
-    se llama al empezar la noche, así que nunca llega a ser un plantón."""
-    j = p.j
-    encuentros.ya_juntos(p, pid)
+    pareja y estaba en casa, os encuentra (con la opción de arriesgarse). Si el sitio cuenta para guardar, se guarda y se dice."""
     if det.get("sitio") == "casa" and _de_tu_pareja(p, det.get("lugar"), pid) and p.pareja_en_casa():
         pers = p.persona_social(pid) or {}
         asunto = {"dia": p.dia, "min": int(PSE.ahora(p)), "mapa": p.mundo.id, "pid": pid, "quien": pers.get("nombre", ""), "tipo": "noche"}
         PSE.descubrir(p, asunto, "en_casa")
     if p.acompanante and p.acompanante.get("pid") == pid:
         sistemas.terminar_paseo(p, AJ.frase("frases_manana"))
+    guardado = guardar_escaso.al_dormir(p, det.get("lugar"))     # con el modo exigente, dormir aquí guarda, como en la cama
+    if guardado:
+        p.decir(guardado.strip())
 
 
 def _en_hora(a, h):

@@ -53,7 +53,7 @@ TIPOS = ("dinero", "negocio", "vehiculo", "estudios", "viaje")
 
 SUENOS_SERIE = [
     {"id": "bar_propio", "nombre": tr("tener su propio bar"), "tipo": "negocio", "dinero": 12000, "negocios": ["bar_puerto"], "tipos_local": ["bar", "taberna"],
-     "cumplido": tr("Tiene su propio bar"), "cualquiera": True},
+     "cumplido": tr("Tiene su propio bar"), "oficio": tr("Dueñ{o} de su propio bar"), "cualquiera": True},
     {"id": "coche_propio", "nombre": tr("tener un coche propio, aunque sea viejo"), "tipo": "vehiculo", "dinero": 3000, "cumplido": tr("Ya tiene coche propio"), "cualquiera": True},
     {"id": "universidad", "nombre": tr("estudiar en la universidad"), "tipo": "estudios", "dinero": 4500, "cumplido": tr("Estudia en la universidad"), "cualquiera": True},
     {"id": "viaje_japon", "nombre": tr("hacer un viaje a Japón"), "tipo": "viaje", "dinero": 3500, "cumplido": tr("Ha hecho el viaje a Japón de su vida"), "cualquiera": True},
@@ -77,11 +77,11 @@ def configurar(datos):
             dinero = 1000
         SUENOS[str(x["id"])] = {"id": str(x["id"]), "nombre": str(x["nombre"]), "tipo": x.get("tipo") if x.get("tipo") in TIPOS else "dinero",
                                 "dinero": dinero, "negocios": _lista_txt(x.get("negocios")), "tipos_local": _lista_txt(x.get("tipos_local")),
-                                "modelos": _lista_txt(x.get("modelos")), "cumplido": str(x.get("cumplido") or x["nombre"]),
+                                "modelos": _lista_txt(x.get("modelos")), "cumplido": str(x.get("cumplido") or x["nombre"]), "oficio": str(x.get("oficio") or ""),
                                 "plazo": "corto" if x.get("plazo") == "corto" else "largo", "cualquiera": bool(x.get("cualquiera"))}
     if not SUENOS:
         for x in SUENOS_SERIE:
-            SUENOS[x["id"]] = dict({"negocios": [], "tipos_local": [], "modelos": [], "plazo": "largo"}, **x)
+            SUENOS[x["id"]] = dict({"oficio": "", "negocios": [], "tipos_local": [], "modelos": [], "plazo": "largo"}, **x)
 
 
 def activo(p):
@@ -115,6 +115,30 @@ def negocio_propio(p, pers):
             if l is not None and lid not in p.j.propiedades and lid not in p.j.locales:
                 return l
     return None
+
+
+def oficio_de(p, pers):
+    """A qué se dedica desde que cumplió su sueño, si ese sueño le cambió el oficio (campo «oficio» del sueño); si no, "".
+    Con varios, el último. Antes la ficha seguía diciendo su empleo de siempre (foro 1381)."""
+    if not pers or p.en_servidor:
+        return ""
+    fichas = p.sf().get("suenos")
+    e = fichas.get(pers.get("id")) if isinstance(fichas, dict) else None
+    for c in reversed(e.get("cumplidos") or [] if isinstance(e, dict) else []):
+        oficio = (SUENOS.get(c.get("id")) or {}).get("oficio")
+        if oficio:
+            return _h(oficio, pers)
+    return ""
+
+
+def desc_de(p, pers):
+    """Quién es, como lo dice su ficha: la primera frase es a qué se dedica, y con el sueño cumplido, su oficio de ahora."""
+    desc = str(pers.get("desc") or "")
+    oficio = oficio_de(p, pers)
+    if not oficio:
+        return desc
+    resto = desc.partition(". ")[2].strip()
+    return f"{oficio}. {resto}".strip()
 
 
 def limpiar_regalados(p):

@@ -1425,6 +1425,36 @@
    "version": "1.8.7",
    "entrada": "En el móvil, Tratos sucios; y en el casino, la cita con quien lo manda",
    "prueba": "pruebas/test_232_infiltrado_abogado_casino.py"
+  },
+  {
+   "id": "prision_fuera",
+   "nombre": "Lo tuyo mientras estás en la cárcel",
+   "modulo": "prision_fuera",
+   "motivo": "en un servidor la detención la lleva el servidor y no hay condenas que se cumplan por días. Se juega en tu partida, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.9",
+   "entrada": "Al salir de la cárcel, y en Opciones, Lo tuyo mientras estás en la cárcel",
+   "prueba": "pruebas/test_carcel_fuera.py"
+  },
+  {
+   "id": "fin_cita",
+   "nombre": "Al acabar una cita: seguir juntos, acompañar o despedirse",
+   "modulo": "fin_cita",
+   "motivo": "en un servidor no hay citas con la gente de tu vida social. Se juega en tu partida, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.9",
+   "entrada": "Al terminar una cita",
+   "prueba": "pruebas/test_fin_cita.py"
+  },
+  {
+   "id": "vida_en_casa",
+   "nombre": "La vida en casa: los hermanos, los antojos del embarazo y las invitaciones de tu pareja",
+   "modulo": "vida_en_casa",
+   "motivo": "en un servidor no hay hijos ni convivencia: tu familia está en tu partida, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.9",
+   "entrada": "En el móvil, Tu familia",
+   "prueba": "pruebas/test_vida_en_casa.py"
   }
  ]
 }

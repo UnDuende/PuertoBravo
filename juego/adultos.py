@@ -12,6 +12,7 @@ import random
 
 from . import gente as G
 from . import mundo as M
+from . import suenos
 from . import vida_protagonista as VP
 from .ajustes import Ajustes
 
@@ -397,12 +398,13 @@ class Adultos:
                     j.animo += 3
                     if random.random() < 0.12:
                         self.dar_dinero(random.randint(20, 80), tr('{nombre} te ha dejado un detalle en casa').format(nombre=(p['nombre'])))
-                if r["afinidad"] < 30 and not self.sep_separar(pid, "desgaste"):      # casados: os separáis (divorcio.py)
+                if r["afinidad"] < 30 and not self.sis.prision_fuera.aguanta_pareja(pid) and not self.sep_separar(pid, "desgaste"):      # casados: os separáis (divorcio.py)
                     self.marcar_ruptura(r)
                     r.pop("compromiso", None)
                     j.pareja = ""
                     self.son("ruptura", cat="interfaz")
                     self.cambiar_animo(-25, tr('{nombre} te ha dejado').format(nombre=(p['nombre'])))
+                    self.decir(self.sis.prision_fuera.motivo_ruptura(r))      # y por qué, que antes no se decía (prision_fuera.py)
             elif dias >= 4 and r["estado"] != "ex":
                 r["afinidad"] = max(0, r["afinidad"] - 1)
         j.animo = max(0.0, min(100.0, j.animo))
@@ -460,6 +462,9 @@ class Adultos:
                           (" " + tr('Rompisteis {hace}.').format(hace=hace(r["ruptura_dia"])) if r.get("ruptura_dia") is not None else ""))
         else:
             partes.append(tr('{yo} es alguien que conoces de tu vida: {txt}.').format(yo=yo, txt=self.afinidad_txt(r)))
+        oficio = suenos.oficio_de(self, self.persona_social(pid))
+        if oficio:                                               # cumplió su sueño: ya no trabaja donde antes
+            partes.append(tr("A qué te dedicas ahora: {oficio}.").format(oficio=oficio))
         return " ".join(x for x in partes if x)
 
     def hielo_ex(self, r):

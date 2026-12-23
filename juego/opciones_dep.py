@@ -289,7 +289,7 @@ FOTO = ("dificultad", "velocidad_juego", "tiempo_extra", "reflejos_solos", "punt
         "suenos_eroticos", "suenos_humedos", "drogas_voluntad", "marli", "marli_protecciones", "marli_llamadas", "marli_rumores", "marli_coqueteo", "historias_delicadas", "marli_reloj",
         "plantilla_oficina", "licitaciones", "charla_pasajeros", "puesto_mercado",
         "rescates_graves", "rescates_reconocen", "juicios_orales", "juicios_revision", "informante_prensa", "informante_calle", "periodismo", "furgon_blindado", "estilos_juego", "estilos_intensidad",
-        "adicciones_pareja", "pareja_complice", "conocidos_mas", "padrinos", "pareja_altibajos", "pareja_infiel", "pareja_banda", "pareja_oficio",
+        "adicciones_pareja", "pareja_complice", "conocidos_mas", "padrinos", "pareja_altibajos", "pareja_infiel", "pareja_banda", "pareja_oficio", "carcel_fuera", "fin_cita", "vida_en_casa", "embarazo_mimos", "pareja_invita",
         "conservera", "bosque", "maquinaria_campo", "criptas", "ring_calle", "silvicultura", "litoral", "acuicultura_cuidados",
         "atropello_escena", "policia_ordenes", "policia_conductor_marcha", "policia_companero_ayuda", "policia_arma_servicio", "policia_pruebas", "policia_patrulla_operacion",      # 1.8.8: la escena del atropello (PR 226) y de agente (foro)
         "caza_calidad", "encargos_caza", "rastreo_caza", "caza_mayor", "caza_embestidas", "caza_trofeos", "caza_guisos", "caza_furtiva",
