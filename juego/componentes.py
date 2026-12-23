@@ -23,10 +23,11 @@ Cómo funciona:
 import json
 import os
 import shutil
+import stat
 import urllib.parse
 import zipfile
 
-from . import VERSION, actualizador as A, registro, rutas
+from . import VERSION, actualizador as A, registro, rutas, rutas_audio
 from .i18n import es, tr
 
 ARCHIVO = "componentes.json"
@@ -159,7 +160,7 @@ def _archivos_presentes(archivos):
     y se vuelva a activar en contra de lo que elegiste."""
     if not isinstance(archivos, list) or not archivos:
         return False
-    raiz = rutas.base()
+    raiz = rutas_audio.sistema(rutas.base())                     # con la ruta larga: en una carpeta muy honda, lo instalado también está
     for rel in archivos:
         if not isinstance(rel, str):
             return False
@@ -405,6 +406,32 @@ def _comprobar_zip(z, tipo):
     return miembros
 
 
+def _quitar(ruta):
+    """Borra un archivo del juego, aunque esté marcado como de solo lectura (una carpeta copiada de un CD o de una copia de
+    seguridad): Windows no deja borrar uno así, y sin esto se quedaba para siempre. No toca los permisos de nadie."""
+    try:
+        os.remove(ruta)
+    except PermissionError:
+        os.chmod(ruta, stat.S_IREAD | stat.S_IWRITE)
+        os.remove(ruta)
+
+
+def _anterior(destino):
+    """Dónde se aparta el archivo de ahora mientras se pone el nuevo. Si quedó un resto de otra vez y no se deja borrar, con
+    otro número: un resto no puede impedir que el componente se actualice nunca más (foro 1378, 1.8.9)."""
+    libre = None
+    for n in range(1, 10):
+        ruta = destino + ".anterior" + (str(n) if n > 1 else "")
+        if os.path.exists(ruta):
+            try:
+                _quitar(ruta)
+            except OSError as e:
+                registro.info("componentes", "Un resto de otra actualización no se deja borrar", ruta=ruta, motivo=str(e))
+                continue
+        libre = libre or ruta
+    return libre or destino + ".anterior"
+
+
 def _poner_todo_o_nada(nuevos):
     """Pone los archivos ya escritos al lado (.nuevo) en su sitio, todos o ninguno (1.8.5, PR 109). Primero aparta los
     actuales (.anterior): si alguno está en uso, como una voz que está sonando, Windows no deja moverlo, se devuelve lo
@@ -415,9 +442,7 @@ def _poner_todo_o_nada(nuevos):
     try:
         for _, destino in nuevos:
             if os.path.exists(destino):
-                anterior = destino + ".anterior"
-                if os.path.exists(anterior):
-                    os.remove(anterior)
+                anterior = _anterior(destino)
                 os.replace(destino, anterior)
                 apartados.append((destino, anterior))
     except OSError as e:
@@ -425,7 +450,10 @@ def _poner_todo_o_nada(nuevos):
             try:
                 os.replace(anterior, d)
             except OSError:
-                pass
+                registro.excepcion("componentes", "No se pudo devolver a su sitio un archivo apartado")
+        registro.info("componentes", "Un archivo no se deja cambiar", archivo=destino, motivo=str(e))
+        if getattr(e, "winerror", None) not in A._EN_USO:       # no es que esté en uso: se dice lo que ha pasado de verdad
+            raise A.error_de_disco(e, tr("cambiar el archivo {archivo}").format(archivo=os.path.basename(destino or ""))) from e
         raise A.ErrorActualizacion(tr("Un archivo del componente está en uso, seguramente una voz que está sonando: {archivo}. No se ha cambiado nada. "
                                       "Espera un momento y vuelve a intentarlo, o reinicia el juego.").format(archivo=os.path.basename(destino or ""))) from e
     puestos = []
@@ -447,9 +475,9 @@ def _poner_todo_o_nada(nuevos):
         raise
     for _, anterior in apartados:
         try:
-            os.remove(anterior)
-        except OSError:
-            pass
+            _quitar(anterior)
+        except OSError as e:                                     # la próxima vez se vuelve a intentar
+            registro.info("componentes", "Se queda un resto de la versión anterior", ruta=anterior, motivo=str(e))
 
 
 def instalar(c, progreso=None, cancelado=None, abrir=None):
@@ -469,6 +497,7 @@ def instalar(c, progreso=None, cancelado=None, abrir=None):
                 destino = os.path.realpath(os.path.join(raiz, *partes))
                 if not destino.startswith(raiz + os.sep):
                     raise A.ErrorFirma(tr("El componente contiene rutas no permitidas. No se instala."))
+                destino = rutas_audio.sistema(destino)          # comprobada la ruta, se escribe con la larga de Windows
                 if m.is_dir():
                     os.makedirs(destino, exist_ok=True)
                     continue
@@ -478,9 +507,11 @@ def instalar(c, progreso=None, cancelado=None, abrir=None):
                     continue                    # misma versión: repón solo lo ausente, sin pisar ediciones locales
                 os.makedirs(os.path.dirname(destino), exist_ok=True)
                 tmp = destino + ".nuevo"
+                if os.path.exists(tmp):                          # un resto de otra vez
+                    _quitar(tmp)
                 with z.open(m) as origen, open(tmp, "wb") as f:
+                    nuevos.append((tmp, destino))                # antes de copiar: si se llena el disco, también se limpia
                     shutil.copyfileobj(origen, f, 1024 * 1024)
-                nuevos.append((tmp, destino))
         _poner_todo_o_nada(nuevos)
     except zipfile.BadZipFile:
         raise A.ErrorFirma(tr("El componente está dañado.")) from None
@@ -501,11 +532,11 @@ def instalar(c, progreso=None, cancelado=None, abrir=None):
         if ".." in b or not any(b.startswith(p) for p in TIPOS[c.tipo]):
             continue
         r = os.path.realpath(os.path.join(raiz, *b.split("/")))
-        if r.startswith(raiz + os.sep) and os.path.isfile(r):
+        if r.startswith(raiz + os.sep) and os.path.isfile(rutas_audio.sistema(r)):
             try:
-                os.remove(r)
-            except OSError:
-                pass
+                _quitar(rutas_audio.sistema(r))
+            except OSError as e:
+                registro.info("componentes", "Un archivo retirado no se deja borrar", ruta=r, motivo=str(e))
     _apuntar(c.id, c.version, [m.filename.replace("\\", "/") for m in miembros if not m.is_dir()])
     return tr("{nombre} instalado, versión {version}.").format(nombre=c.nombre, version=c.version)
 

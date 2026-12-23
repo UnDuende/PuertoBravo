@@ -311,20 +311,40 @@ def elegir_categorias(app, al_cambiar=None):
     return m
 
 
+def _fallo_txt(c, e):
+    """Qué componente no se ha podido instalar, por su nombre, y por qué."""
+    motivo = str(e) if isinstance(e, C.A.ErrorActualizacion) else tr("Ha pasado algo que el juego no esperaba. Está en el registro de la sesión.")
+    return tr("{nombre} no se ha instalado. {motivo}").format(nombre=c.nombre, motivo=motivo)
+
+
 def instalar(app, cuales, publicados=None):
-    """Instala uno o varios componentes, uno tras otro, con su progreso. Al terminar dice qué ha quedado y si hay que reiniciar."""
-    estado = {"hechos": [], "reiniciar": False}
+    """Instala uno o varios componentes, uno tras otro, con su progreso. Al terminar dice qué ha quedado y si hay que reiniciar.
+    Si uno no se deja, se ponen los demás y al final se dice cuál ha sido y por qué (foro 1378, 1.8.9)."""
+    estado = {"hechos": [], "reiniciar": False, "fallos": []}
     while publicados is not None and app.pila and getattr(app.pila[-1], "es_componentes", False):
         app.cerrar(app.pila[-1])          # la lista (y la categoría) se rehacen al terminar, con lo que quede: no se vuelve a leer la de antes
 
     def trabajo(tarea):
+        sin_red = 0
         for i, c in enumerate(cuales, 1):
             if tarea.cancelada:
                 break
 
             def progreso(hecho, total, c=c, i=i):
                 tarea.estado = (tr("{i} de {n}, {nombre}: ").format(i=i, n=len(cuales), nombre=c.nombre) if len(cuales) > 1 else "") + texto_progreso(hecho, total)
-            frase = C.instalar(c, progreso=progreso, cancelado=lambda: tarea.cancelada, abrir=_abrir(app))
+            try:
+                frase = C.instalar(c, progreso=progreso, cancelado=lambda: tarea.cancelada, abrir=_abrir(app))
+            except C.A.Cancelado:
+                raise
+            except Exception as e:
+                registro.excepcion("componentes", "Un componente no se ha podido instalar", id=c.id, version=c.version)
+                estado["fallos"].append(_fallo_txt(c, e))
+                sin_red = sin_red + 1 if isinstance(e, C.A.ErrorRed) else 0
+                if sin_red == 2 and i < len(cuales):            # dos seguidos sin conexión: los demás irían igual, y se tardaría mucho
+                    estado["fallos"].append(tr("No se ha probado con los demás, porque no hay conexión."))
+                    break
+                continue
+            sin_red = 0
             registro.info("componentes", "Componente instalado", id=c.id, version=c.version)
             estado["hechos"].append(frase)
             estado["reiniciar"] = estado["reiniciar"] or C.reinicio_necesario(c)
@@ -333,7 +353,7 @@ def instalar(app, cuales, publicados=None):
         return estado
 
     def fin(r, error):
-        hechos = estado["hechos"]
+        hechos, fallos = estado["hechos"], estado["fallos"]
         if estado.get("sonidos"):
             try:
                 app.recargar_sonidos()
@@ -342,7 +362,11 @@ def instalar(app, cuales, publicados=None):
         if error is not None:
             app.son("error")
             motivo = str(error) if isinstance(error, C.A.ErrorActualizacion) else tr("No se pudo instalar el componente.")
-            app.decir(" ".join(hechos + [motivo]), True)
+            app.decir(" ".join(hechos + fallos + [motivo]), True)
+            return
+        if fallos:                                               # lo que ha fallado, lo primero: es lo que hay que saber
+            app.son("error")
+            app.decir(" ".join(fallos + hechos), True)
             return
         app.son("guardado")
         fin_txt = tr(" Se nota la próxima vez que abras el juego.") if estado["reiniciar"] else ""
