@@ -2,12 +2,12 @@
 a nivel y lo que se cruza (carretera_entorno.py); barrer, fregar, quitar el polvo y los platos (casa_limpia.py); la sal y
 el altavoz de la ventanilla (tiendas_casa.json); los hermanos que juegan o se pelean y el baño (vida_comun.json); la losa
 que se tantea con el bastón y el taller donde se restaura (museos.json, criptas_museo.py); los avisos de urgencia y de
-contestar (avisar.py); la sequía, la marea roja y la vacuna (reglas_mundo.json) y el intermitente con una bombilla fundida.
+contestar (avisar.py); el avión que cruza el cielo (calle_cielo.json); la sequía, la marea roja y la vacuna (reglas_mundo.json) y el intermitente con una bombilla fundida.
 
 Pensados para auriculares: casi todo cae por debajo de los 5500 Hz, sin silbidos y con los extremos suaves.
 Los bucles se hacen en redondo: el ruido se filtra dando la vuelta y cada golpe que se sale por el final sigue por el
 principio, así que no hay nada que fundir en la costura.
-Cada uno con su propio generador de azar (semillas 21946 a 21971), para no mover el ruido de los demás sonidos."""
+Cada uno con su propio generador de azar (semillas 21946 a 21972), para no mover el ruido de los demás sonidos."""
 import numpy as np
 
 from .sintesis_base import PI2, SR, _bordes, _decae, _filtro, _norm, _poner, _seno, _t, _voz_nino
@@ -339,6 +339,19 @@ def _tunel_dentro():
     return _norm(_filtro(v, 40, 1400), 0.5)
 
 
+def _avion_cielo():
+    """Un avión de pasajeros muy alto, oído desde el suelo (en bucle): el rumor ancho y grave de los reactores, que el aire
+    hace ir y venir, sin el silbido de cerca, que no llega."""
+    r = np.random.default_rng(21972)
+    d = 8.0
+    v = 0.7 * _ruido(r, d, 70, 240) * _vaiven(d, 2, 0.25) + 0.6 * _ruido(r, d, 180, 620) * _vaiven(d, 3, 0.35, 1.3)
+    v += 0.22 * _ruido(r, d, 500, 1500) * _vaiven(d, 5, 0.45, 2.4)
+    for f, g in ((96, 0.2), (143, 0.16), (212, 0.1)):                                            # los reactores, desafinados entre sí
+        v += g * _ruido(r, d, f * 0.97, f * 1.03) * _vaiven(d, 3, 0.4, f)
+    eco = np.roll(v, int(SR * 0.021)) * 0.4                                                     # lo que rebota en el suelo
+    return _norm(_filtro(v + eco, 60, 1600), 0.5)
+
+
 def _tunel_boca():
     """La boca del túnel: el golpe de aire que empuja el coche y se cierra detrás."""
     r = np.random.default_rng(21961)
@@ -502,6 +515,6 @@ def _sonidos_viaje_casa():
             "fregar_suelo": _fregar_suelo(), "quitar_polvo": _quitar_polvo(), "fregar_platos": _fregar_platos(), "echar_sal": _echar_sal(),
             "altavoz_ventanilla": _altavoz_ventanilla(), "hermanos_pelea": _hermanos_pelea(), "hermanos_juegan": _hermanos_juegan(),
             "bano_nino": _bano_nino(), "puente_agua": _puente_agua(), "puente_junta": _puente_junta(), "tunel_dentro": _tunel_dentro(),
-            "tunel_boca": _tunel_boca(), "barrera_baja": _barrera_baja(), "barrera_sube": _barrera_sube(), "barrera_rota": _barrera_rota(),
+            "tunel_boca": _tunel_boca(), "avion_cielo": _avion_cielo(), "barrera_baja": _barrera_baja(), "barrera_sube": _barrera_sube(), "barrera_rota": _barrera_rota(),
             "tren_cruza": _tren_cruza(), "coche_pasa": _coche_pasa(), "limpiaparabrisas": _limpiaparabrisas(), "cripta_losa": _cripta_losa(),
             "cripta_losa_cae": _cripta_losa_cae(), "restaurar_frotar": _restaurar_frotar(), "restaurar_rompe": _restaurar_rompe()}

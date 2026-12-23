@@ -25,9 +25,9 @@ AJ = Ajustes("cielo_ambiente", {
 
 # Los de serie: lo mismo que trae calle_cielo.json, por si los datos son antiguos.
 SERIE = (
-    {"id": "avion_pasajeros", "nombre": tr("Avión de pasajeros"), "sonido": "avion", "velocidad": 75, "altura": 90, "volumen": 80, "tono": 0.75, "peso": 5,
+    {"id": "avion_pasajeros", "nombre": tr("Avión de pasajeros"), "sonido": "avion_cielo", "velocidad": 75, "altura": 90, "volumen": 80, "tono": 1.0, "peso": 5,
      "frase": tr("Un avión de pasajeros cruza el cielo, muy alto, hacia el {hacia}.")},
-    {"id": "avion_carga", "nombre": tr("Avión de carga"), "sonido": "avion", "velocidad": 60, "altura": 70, "volumen": 95, "tono": 0.6, "peso": 2,
+    {"id": "avion_carga", "nombre": tr("Avión de carga"), "sonido": "avion_cielo", "velocidad": 60, "altura": 70, "volumen": 95, "tono": 0.82, "peso": 2,
      "frase": tr("Un avión de carga pasa pesado y ronco hacia el {hacia}.")},
     {"id": "avioneta", "nombre": tr("Avioneta"), "sonido": "motor_avioneta", "velocidad": 45, "altura": 45, "volumen": 80, "tono": 1.0, "peso": 4,
      "frase": tr("Una avioneta pasa zumbando hacia el {hacia}.")},

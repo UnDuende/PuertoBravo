@@ -2,7 +2,7 @@
 
 Grabaciones reales para pasos, puertas, armas, golpes, cristales, coche, lluvia, agua y monedas.
 
-Trae los 965 sonidos del juego: 268 son grabaciones reales descargadas y 697 son el sonido
+Trae los 966 sonidos del juego: 269 son grabaciones reales descargadas y 697 son el sonido
 original del juego, para los que no hay una grabación libre que encaje o que conviene no tocar
 (balizas, tonos, semáforos, radar y firmas de los lugares: de ellos depende orientarse sin ver).
 Todos proceden de colecciones con licencia CC0 (dominio público): se pueden usar, modificar y
@@ -128,6 +128,7 @@ QUÉ SONIDO SALE DE DÓNDE
   arranque.flac: Car_Engine_Start_Up.ogg, de Car Sound Effects Pack. Dura 1,82 segundos.
   ascenso.flac: sboe.wav, de hyper ultra fanfare. Dura 1,60 segundos.
   avion.flac: avion.ogg, de Freesound, grabaciones CC0 de gecop, Bidone, ccovi, 16HPanskaWillheimova_Sara, TRP, Fission9, swordofkings128, TicAshfield y freemaster2. Dura 8,00 segundos.
+  avion_cielo.flac: avion_despegue.ogg, de Freesound, grabaciones CC0 de gecop, Bidone, ccovi, 16HPanskaWillheimova_Sara, TRP, Fission9, swordofkings128, TicAshfield y freemaster2. Dura 8,00 segundos.
   avion_despegue.flac: avion_despegue.ogg, de Freesound, grabaciones CC0 de gecop, Bidone, ccovi, 16HPanskaWillheimova_Sara, TRP, Fission9, swordofkings128, TicAshfield y freemaster2. Dura 8,00 segundos.
   bajo_agua.flac: bajo_agua.ogg, de Freesound, grabaciones CC0 de gecop, Bidone, ccovi, 16HPanskaWillheimova_Sara, TRP, Fission9, swordofkings128, TicAshfield y freemaster2. Dura 8,00 segundos.
   bajon.flac: ghostbreath.flac, de ghost breath. Dura 1,60 segundos.

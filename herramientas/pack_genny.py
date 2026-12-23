@@ -1763,6 +1763,8 @@ r("puente_junta", [sfx("hit", dur=0.12, tone=85, crunch=0.3, at=t, gain=g) for t
   + [sfx("knock", count=1, surface="metal", force=0.4, seed=516 + i, at=t, gain=0.35, fx=[lp(1500)]) for i, t in enumerate((0.0, 0.16))], fx=[lp(3000)], dur=0.4)
 r("tunel_dentro", [sfx("tire_roll", dur=7.3, speed=0.5, gain=0.6, fx=[lp(900)]), sfx("noise", dur=7.3, color="brown", gain=0.3, fx=[lp(350)]), sfx("noise", dur=7.3, color="pink", gain=0.6, fx=[bp(230, 2.0)])],
   fx=[rev(0.25, 0.8), hp(70)], dur=7.0, loop=0.3)
+r("avion_cielo", [sfx("tire_roll", dur=8.3, speed=0.4, gain=0.9, fx=[lp(380)]), sfx("tire_roll", dur=8.3, speed=0.8, gain=0.9, fx=[bp(480, 0.6)])], fx=[rev(0.3, 0.9), hp(150), lp(1300)],
+  dur=8.0, loop=0.3)
 r("tunel_boca", [sfx("whoosh", dur=0.6, low=90, high=700, direction="down"), sfx("hit", dur=0.3, tone=55, crunch=0.1, at=0.05, gain=0.7, fx=[lp(400)])], fx=[lp(2000)], dur=0.8)
 r("barrera_baja", [sfx("sweep_down", start=230, end=150, dur=1.5, wave="saw", gain=0.45, fx=[lp(800), trem(11.0, 0.25), fade(0.05, 0.05)]), sfx("noise", dur=1.5, color="pink", gain=0.12, fx=[bp(900, 0.8)]),
                    sfx("knock", count=1, surface="metal", force=0.6, seed=518, at=1.55, gain=0.6, fx=[lp(2000)]), sfx("hit", dur=0.2, tone=95, crunch=0.2, at=1.55, gain=0.7)], fx=[lp(3500)], dur=2.0)

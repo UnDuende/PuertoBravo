@@ -476,6 +476,7 @@ VIAJE_CASA = {
                      ("@6-short-water-splashes", _AGUA6 + "6", {"lo": 130, "dur": 1.1, "hi": 4500, "fundido": 0.4}, 1.5, 0.5)]}),
                  "puente_agua": ("V2", "sfx100v2_loop_water_02", {"bucle": 8.0, "desde": 0.3, "hi": 2200}),
                  "puente_junta": ("K", "impactPlate_heavy_001", {"lo": 60, "dur": 0.14, "fundido": 0.05, "veces": (0.0, 0.15)}),
+                 "avion_cielo": ("FS162", "avion_despegue", {"bucle": 8.0, "desde": 3.0, "lo": 60, "hi": 1500}),
                  "tunel_boca": _LATIGAZO,
                  "barrera_rota": ("@100-cc0-metal-and-wood-sfx", _MADERA_ROTA + "1", {"hi": 5000, "mezcla": [
                      ("BF", "bfh1_metal_hit_05", {"hi": 4500}, 0.04, 0.5), ("BF", "bfh1_wood_falling_02", {"hi": 4500}, 0.5, 0.4)]}),
@@ -495,6 +496,7 @@ VIAJE_CASA = {
                         ("WAT", "splash_03", {"lo": 130, "hi": 4500}, 0.45, 0.8), ("WAT", "splash_07", {"lo": 130, "hi": 4500, "fundido": 0.3}, 1.1, 0.8), ("@6-short-water-splashes", _AGUA6 + "6", {"lo": 130, "dur": 0.9, "hi": 4500, "fundido": 0.4}, 1.6, 0.4)]}),
                     "puente_agua": ("WAT", "loop_water_02", {"bucle": 6.7, "desde": 0.05, "hi": 1800}),
                     "puente_junta": ("BF", "bfh1_metal_hit_05", {"dur": 0.14, "fundido": 0.06, "hi": 3500, "veces": (0.0, 0.15)}),
+                    "avion_cielo": ("FS162", "avion", {"bucle": 8.0, "desde": 26.0, "lo": 75, "hi": 1000}),
                     "tunel_boca": _LATIGAZO,
                     "barrera_rota": ("@100-cc0-metal-and-wood-sfx", _MADERA_ROTA + "2", {"hi": 3000, "mezcla": [
                         ("BF", "bfh1_metal_hit_03", {"hi": 4000}, 0.03, 0.45), ("BF", "bfh1_wood_falling_01", {"dur": 0.6, "hi": 3500}, 0.4, 0.4)]}),

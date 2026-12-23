@@ -1094,7 +1094,7 @@ BUCLES |= {"ring_clandestino"}                                       # el públi
 BUCLES |= {"grava_ruedas"}                                           # las ruedas en un camino de terracería (issue 156)
 BUCLES |= {"tiempo_niebla", "tiempo_levante", "tiempo_calor", "tiempo_temporal", "tiempo_gota_fria",      # el tiempo y las fiestas (1.8.3, clima.py y fiestas.py)
            "fiesta_hogueras", "fiesta_barcos", "fiesta_carnaval", "fiesta_feria", "fiesta_verbena"}
-BUCLES |= {"intermitente_rapido", "puente_agua", "tunel_dentro", "tren_cruza", "limpiaparabrisas"}      # la carretera (carretera_entorno.py) y el taller
+BUCLES |= {"intermitente_rapido", "puente_agua", "tunel_dentro", "tren_cruza", "limpiaparabrisas", "avion_cielo"}      # la carretera, el taller y el cielo
 
 
 def es_bucle(nombre):

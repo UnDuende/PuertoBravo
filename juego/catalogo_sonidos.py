@@ -266,6 +266,7 @@ SONIDOS = {
         ("motor_helicoptero", tr("Helicóptero"), tr("Las palas de un helicóptero en el que vas tú.")),
         ("motor_avioneta", tr("Avioneta"), tr("El zumbido de la hélice de una avioneta.")),
         ("avion", tr("Avión de pasajeros"), tr("Vas de viaje en avión: el zumbido de la cabina en vuelo.")),
+        ("avion_cielo", tr("Un avión que cruza el cielo"), tr("Un rumor grave y ancho que llega de muy arriba, pasa y se aleja: un avión de pasajeros o de carga cruza el cielo. Es ambiente.")),
         ("avion_despegue", tr("Despegue del avión"), tr("El avión acelera por la pista y despega.")),
         ("tren", tr("Tren"), tr("Vas de viaje en tren: el vagón en marcha, con el traqueteo de los raíles.")),
         ("tren_silbato", tr("Silbato del tren"), tr("El tren sale de la estación, o pita para que dejes libre la vía. Conduciendo un tren, es su bocina.")),

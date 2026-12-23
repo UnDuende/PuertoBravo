@@ -7,15 +7,15 @@ import os
 import numpy as np
 import pytest
 
-from juego import avisar, carretera_entorno as E, casa_limpia as CL, catalogo_sonidos as cat, cocina_pasos, criptas_museo, rutas, sintesis
+from juego import avisar, carretera_entorno as E, casa_limpia as CL, catalogo_sonidos as cat, cielo_ambiente, cocina_pasos, criptas_museo, rutas, sintesis
 from juego import sintesis_viaje_casa, ventanilla_comida
 
 DURACION = {"intermitente_rapido": 0.8, "suceso_sequia": 3.0, "suceso_marea_roja": 3.0, "vacuna": 1.5, "aviso_urgente": 0.8, "aviso_contestar": 0.6,
             "barrer_casa": 2.0, "fregar_suelo": 2.5, "quitar_polvo": 1.5, "fregar_platos": 2.5, "echar_sal": 0.3, "altavoz_ventanilla": 1.0,
             "hermanos_pelea": 2.0, "hermanos_juegan": 2.6, "bano_nino": 2.6, "puente_agua": 9.0, "puente_junta": 0.4, "tunel_dentro": 7.0,
             "tunel_boca": 0.8, "barrera_baja": 2.0, "barrera_sube": 2.0, "barrera_rota": 1.0, "tren_cruza": 7.0, "coche_pasa": 0.8,
-            "limpiaparabrisas": 2.0, "cripta_losa": 0.4, "cripta_losa_cae": 1.0, "restaurar_frotar": 1.0, "restaurar_rompe": 0.6}
-BUCLES = {"intermitente_rapido", "puente_agua", "tunel_dentro", "tren_cruza", "limpiaparabrisas"}
+            "limpiaparabrisas": 2.0, "cripta_losa": 0.4, "cripta_losa_cae": 1.0, "restaurar_frotar": 1.0, "restaurar_rompe": 0.6, "avion_cielo": 8.0}
+BUCLES = {"intermitente_rapido", "puente_agua", "tunel_dentro", "tren_cruza", "limpiaparabrisas", "avion_cielo"}
 PACKS = [os.path.join(rutas.base(), "data", "sonidos", n) for n in ("por_defecto", "alternativo", "envolvente", "realista", "retro")]
 PACKS += [os.path.join(rutas.base(), "componentes_extra", n, "pack") for n in ("sonidos_genny", "sonidos_modelado_fisico", "sonidos_alquimia")]
 
@@ -81,4 +81,8 @@ def test_el_juego_y_sus_datos_los_usan():
     assert {"hermanos_pelea", "hermanos_juegan", "bano_nino"} <= set(_sonidos(comun))
     assert ["cripta_losa"] in _sonidos(museos, "sonidos") and ["cripta_losa_cae"] in _sonidos(museos, "sonidos_salta")
     assert criptas_museo.AJ.lista("sonidos_frotar") == ["restaurar_frotar"] and criptas_museo.AJ.lista("sonidos_estropeada") == ["restaurar_rompe"]
+    aviones = {a["id"]: a for a in _datos("calle_cielo.json")["aparatos_cielo"]}
+    assert aviones["avion_pasajeros"]["sonido"] == aviones["avion_carga"]["sonido"] == "avion_cielo"
+    assert aviones["avion_carga"]["tono"] < aviones["avion_pasajeros"]["tono"]                      # el de carga, algo más grave
+    assert {a["id"]: (a["sonido"], a["tono"]) for a in cielo_ambiente.SERIE} == {k: (a["sonido"], a["tono"]) for k, a in aviones.items()}
     assert "intermitente_rapido" in _sonidos(_datos("talleres.json"), "sonido_vista")

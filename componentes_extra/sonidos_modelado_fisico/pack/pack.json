@@ -3,7 +3,7 @@
   "descripcion": "Todos los sonidos del juego calculados por modelado físico, sin grabaciones: motores con sus cilindros y su escape, disparos con su onda de boca, golpes según su material, agua con sus burbujas y salas con su eco. Con variaciones de los sonidos que más se repiten. Pack extendido: disparos y explosiones oídos de lejos y desde dentro de un local, y pitido de oídos tras un estallido cercano.",
   "autor": "Generado para Puerto Bravo por modelado físico",
   "licencia": "Generado por código; el mismo que los sonidos de serie del juego",
-  "sonidos": 965,
+  "sonidos": 966,
   "variaciones": 192,
   "tipo": "extendido",
   "extendidos": 32,
