@@ -767,16 +767,16 @@ class Estilos(Subsistema):
     def _pendiente(self, d, texto, avisar=True):
         self.st.pendientes = list(self.st.pendientes) + [dict(d, dia=self.p.dia)]
         if avisar and texto:
-            self.p.son("movil_vibra", cat="interfaz", vol=0.6)
+            self.p.sis.avisador.avisar(_may(texto), "contestar")
             self.p.sis.movil.peticion(_may(texto), self.nombre, d["tipo"])
-            self.p.decir(_may(texto))
 
-    def abrir_peticion(self, ref):
-        """Intro en Notificaciones, sobre algo que te pide tu estilo."""
+    def abrir_peticion(self, ref, al_resolver=None):
+        """Desde el móvil, sobre algo que te pide tu estilo. False si ya no espera respuesta."""
         x = next((x for x in self.st.pendientes if x.get("tipo") == ref), None)
         if x is None:
-            return self.p.app.decir(tr("Eso ya no espera respuesta."), True)
-        estilos_menus.decidir(self, x)
+            return False
+        estilos_menus.decidir(self, x, al_resolver=al_resolver)
+        return True
 
     def resolver(self, x, si):
         """Lo que decides de algo pendiente: si, que sí (aceptar el soborno, ayudar a la primera persona...), o no."""

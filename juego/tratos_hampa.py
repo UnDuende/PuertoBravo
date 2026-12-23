@@ -538,9 +538,8 @@ class TratosHampa(Subsistema):
             trabajo = azar.choice(AJ.lista("trabajos_favor"))
             c["favor"], c["favor_dia"] = {"trabajo": trabajo, "hasta": p.dia + AJ.entero("favor_plazo")}, None
             texto = _may(AJ.frase("frases_casino_favor", rng=azar, quien=self.quien(), trabajo=trabajo, dia=p.fecha_txt(c["favor"]["hasta"])))
+            p.sis.avisador.avisar(texto, "contestar", vol=0.7)
             p.sis.movil.peticion(texto, self.nombre, "favor")
-            p.son("movil", cat="interfaz", vol=0.7)
-            p.decir(texto)
         if int(c.get("deuda", 0)) > 0 and p.dia > int(c.get("deuda_hasta", 0)):
             j = self.j
             quita = min(int(c["deuda"]), max(0, j.dinero) + max(0, j.banco))
@@ -630,12 +629,14 @@ class TratosHampa(Subsistema):
         return " ".join(partes)
 
     def abrir_peticion(self, ref, al_resolver=None):
-        """Intro en una notificación que pide respuesta (movil_vivo.py)."""
+        """Desde una notificación que pide respuesta (movil_vivo.py). False si ya no la espera."""
         if ref == "favor" and self.casino().get("favor"):
-            return self.menu_favor()
-        if ref == "topo" and self.topo():
-            return self.menu_topo()
-        self.p.decir(tr("Eso ya no espera respuesta."), True)
+            self.menu_favor()
+        elif ref == "topo" and self.topo():
+            self.menu_topo()
+        else:
+            return False
+        return True
 
     # ================================================================== golpes contra la policía
     def golpe_motivo(self):

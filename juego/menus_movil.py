@@ -5,7 +5,7 @@ from .i18n import tr
 import math
 from .combate import ayuda_arma, ficha_corta
 from .menus import Menu, Opcion
-from . import decisiones_pendientes, menus_campo, menus_clasificaciones, menus_gestion_locales, vida_honrada
+from . import decisiones_pendientes, menus_campo, menus_clasificaciones, menus_gestion_locales, perfil_juego, vida_honrada
 
 
 GRUPOS_MOVIL = ("ahora", "moverse", "tu", "gente", "calle", "ciudad", "final")
@@ -457,7 +457,8 @@ def movil(p, aparato="movil", enchufe=None):
                   Opcion(tr("Clasificaciones"), lambda: menus_clasificaciones.en_partida(p),
                          ayuda=tr("Sin conexión, la clasificación de las partidas de este ordenador, con la de ahora; en un servidor, la del servidor, con tu sitio en ella. "
                                   "Cada tabla con lo que mide y su desempate, y la ficha de cada uno con Intro."))]
-        return ordenar_movil(lista)
+        return perfil_juego.sin_lo_apagado(p, ordenar_movil(lista))
+
     def ops_y_llamada():
         return por_categorias(p, todas, lambda: menu)
 

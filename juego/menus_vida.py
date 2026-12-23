@@ -1,6 +1,6 @@
 """Menús de la elección de personaje y de la vida honrada: oficina de empleo, academias y voluntariado."""
 from .i18n import tr
-from . import genero, reparto
+from . import genero, perfil_juego, reparto
 from .menus import EntradaTexto, Menu, Opcion
 from .trabajos import NOMBRE_TRABAJO
 from . import universidad, vida_honrada
@@ -44,6 +44,7 @@ def elegir_personaje(app):
                   ayuda=tr("Empiezas la partida con este personaje y sus ventajas.") if pj.get("genero") in genero.GENEROS else tr("Después eliges si te hablan en masculino o en femenino.")) for pj in datos]
     ops.append(Opcion(tr("Crear tu propio personaje"), lambda: crear_personaje(app),
                       ayuda=tr("Le pones nombre y apellido, eliges si te hablan en masculino o en femenino, repartes ocho niveles entre las cuatro habilidades y escoges con qué empiezas.")))
+    ops.append(perfil_juego.opcion_al_empezar(app))
     ops.append(Opcion(tr("Volver"), lambda: app.cerrar(m)))
     m = Menu(app, tr("Elige tu personaje"), ops, intro=tr("Cada personaje puede traer su propia historia y su propio sitio de inicio. Si no los trae, empiezas la historia de siempre. La última opción te deja crear el tuyo"))
     app.abrir(m)

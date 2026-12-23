@@ -1858,7 +1858,7 @@ class Honrado:
     # ------------------------------------------------------------------ pareja apta para todos: compromiso y boda
     def vida_sentimental(self):
         """¿Hay relaciones sentimentales? Con el contenido para adultos, o con la opción apta para todos."""
-        return self.modo_adulto() or bool(self.cfg["pareja_familiar"])
+        return bool(self.cfg["pareja_familiar"]) or (self.modo_adulto() and self.cfg["perfil_juego"] != "accion")
 
     def hon_estado_pareja(self):
         """«», «prometidos» o «casados», de tu pareja actual."""

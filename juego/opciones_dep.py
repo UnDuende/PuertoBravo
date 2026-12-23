@@ -316,7 +316,8 @@ FOTO = ("dificultad", "velocidad_juego", "tiempo_extra", "reflejos_solos", "punt
         "pareja_se_entera", "cafeina", "venta_casas", "inquilinos_trato", "tope_ingresos", "embarazo_imprevisto", "celos_pareja", "planes_amigos",
         "permitir_trucos", "trucos_amigos", "aliados_policia", "busqueda_laboratorio", "atracos_noche", "desarmar", "familia_ritmo", "familia_tiempo", "familia_cuidados",
         "epoca_presente", "ventanillas", "taxi_llaves", "grua_llaves", "aficiones_material", "instituto", "permiso_salir",
-        "ganaderia", "retirada_veterinaria", "ganado_aprovechar", "apicultura", "riesgos_campo", "campo_vida", "casa_rural", "campo_conflictos", "campo_crimen", "servicios_rurales", "emergencias_campo", "farmacia_clinica")
+        "ganaderia", "retirada_veterinaria", "ganado_aprovechar", "apicultura", "riesgos_campo", "campo_vida", "casa_rural", "campo_conflictos", "campo_crimen", "servicios_rurales", "emergencias_campo", "farmacia_clinica",
+        "perfil_juego", "perfil_previo")
 
 
 def foto(cfg):
@@ -372,7 +373,7 @@ def poner(app, guardadas):
     """Pone las opciones de juego de la partida. Devuelve las que ha cambiado."""
     claves = diferencias(app.cfg, guardadas)
     for k in claves:
-        app.cfg[k] = guardadas[k]
+        app.cfg.v[k] = guardadas[k]              # tal cual, sin volver a aplicar su perfil: el resto de lo guardado ya viene como estaba
     if claves:
         app.cfg.guardar()
     return claves

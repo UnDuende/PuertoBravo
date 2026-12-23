@@ -452,8 +452,10 @@ class Mente:
     def mv_al_sonar(self, nombre, xy=None, kw=None):
         """Lo que pasa se oye: los sonidos del juego dicen qué te estresa y qué te calma, qué te mancha la ropa, y cuándo
         habla una voz en un momento clave. Lo llama Partida.son."""
-        if nombre == "movil" and getattr(self, "sis", None) is not None and getattr(self, "j", None) is not None:
-            return self.sis.movil.al_sonar(kw if kw is not None else {})      # tu tono y tu modo, y lo que llega queda apuntado (movil_vivo.py)
+        if getattr(self, "sis", None) is not None and getattr(self, "j", None) is not None:
+            suena = self.sis.avisador.al_sonar(nombre, kw if kw is not None else {})      # tu tono y tu modo, el sonido de lo urgente, y lo que llega queda apuntado (avisar.py)
+            if nombre == "movil" or suena:
+                return suena
         if not nombre or getattr(self, "j", None) is None or self.en_servidor:
             return
         self.sis.sonido_mas.al_sonar(nombre, xy, kw)             # la enciclopedia, los subtítulos y el oído (sonido_mas.py, 1.8.6)

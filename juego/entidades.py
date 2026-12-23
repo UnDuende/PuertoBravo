@@ -45,12 +45,17 @@ from .estado_maquinaria_campo import EstadoMaquinariaCampo
 from .estado_servicios_rurales import EstadoServiciosRurales
 from .estado_emergencias_campo import EstadoEmergenciasCampo
 from .estado_farmacia_clinica import EstadoFarmaciaClinica
+from .estado_avisos_movil import EstadoContestado, EstadoMovimientos
+from .cuentas import Cuenta
 from .estado_criptas import EstadoCriptas
 from .estado_ring_calle import EstadoRingCalle
 from .subsistemas import Estado
 
 
 class Jugador:
+    dinero = Cuenta("dinero")           # lo que llevas y lo del banco: números normales, pero cada cambio se puede oír (cuentas.py)
+    banco = Cuenta("banco")
+
     def __init__(self):
         self.x = 0.0
         self.y = 0.0
@@ -66,6 +71,8 @@ class Jugador:
         self.presente = EstadoPresente()  # el día en que dejaste el presente para ir a otra época (presente_pausa.py, foro 965)
         self.votar = EstadoVotar()       # tu voto y la mesa electoral en las elecciones de ahora (votar.py, issue 114)
         self.bano = EstadoBano()         # las ganas de ir al baño (bano.py, issue 114)
+        self.movimientos = EstadoMovimientos()   # los últimos movimientos de tu dinero (dinero_movimientos.py)
+        self.contestado = EstadoContestado()     # lo que has contestado en «Por contestar» (por_contestar.py)
         self.muelle = EstadoMuelle()     # lo que has dicho hoy en lo que publican los tuyos (muelle_gente.py, foro 979)
         self.esquiva = EstadoEsquiva()   # lo tuyo con la persona que no se deja conquistar (esquiva.py, foro 999 a 1001)
         self.joyas = EstadoJoyas()       # las joyas que llevas puestas y las que has regalado (joyas_puestas.py, foro 1012)

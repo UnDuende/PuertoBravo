@@ -35,7 +35,7 @@ CONDICIONES = {
 }
 # Lo que puede hacer un efecto: «que», y «valor» o «texto».
 EFECTOS = {
-    "decir": tr("decir un texto"), "sonido": tr("hacer sonar un sonido"), "notificar": tr("mandar un aviso al móvil"),
+    "decir": tr("decir un texto"), "sonido": tr("hacer sonar un sonido"), "notificar": tr("mandar un aviso al móvil"), "pedir_fiesta": tr("tu pareja te pide ir juntos a la fiesta de ahora, y se puede contestar"),
     "dinero": tr("dar o quitar dinero de lo que llevas"), "banco": tr("dar o quitar dinero del banco"), "animo": tr("subir o bajar el ánimo"),
     "prestigio": tr("subir o bajar el prestigio"), "fama": tr("subir o bajar la fama en la calle"), "salud": tr("subir o bajar la salud"),
     "busqueda": tr("subir o bajar la búsqueda de la policía"), "marca": tr("poner una marca (valor: lo que vale; vacío la quita)"),
@@ -111,7 +111,8 @@ class Reglas(Subsistema):
         simples = {"dinero": lambda: j.dinero, "banco": lambda: j.banco, "estrellas": lambda: j.estrellas, "fama": lambda: j.reputacion,
                    "prestigio": lambda: j.ciudadania, "animo": lambda: j.animo, "salud": lambda: j.salud, "en_vehiculo": lambda: j.veh is not None,
                    "modelo": lambda: (j.veh.modelo or {}).get("id") if j.veh else "", "banda": lambda: j.banda, "barrios": lambda: len(j.territorios or []),
-                   "pareja": lambda: bool(j.pareja), "hijos": lambda: len((j.familia or {}).get("hijos") or []), "dia": lambda: p.dia,
+                   "pareja": lambda: bool(j.pareja) and p.vida_sentimental(),
+                   "hijos": lambda: len((j.familia or {}).get("hijos") or []) if p.cfg["perfil_juego"] != "accion" else 0, "dia": lambda: p.dia,
                    "enfermo": lambda: bool((getattr(j, "salud_vida", None) and j.salud_vida.enferma) or False),
                    "dos_ruedas": lambda: bool(j.veh is not None and dos_ruedas(j.veh.modelo))}
         if que in simples:
@@ -164,6 +165,8 @@ class Reglas(Subsistema):
             elif que == "notificar" and texto:
                 p.son("movil", cat="interfaz", vol=0.6)
                 p.decir(texto)
+            elif que == "pedir_fiesta" and texto:
+                p.sis.avisador.avisar(texto, "contestar" if p.sis.por_contestar.pedir_fiesta() else "normal")
             elif que == "dinero":
                 contenido.ingreso(p, "reglas", n)                 # en un servidor con las reglas en privado, se justifica
                 j.dinero = max(0, int(j.dinero + n))

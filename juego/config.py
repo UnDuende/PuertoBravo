@@ -7,6 +7,9 @@ import zlib
 from . import VERSION, rutas
 
 POR_DEFECTO = {
+    "perfil_juego": "gusto",       # cómo quieres jugar: gusto | accion | completa (perfil_juego.py). La primera: al importar opciones, las demás van encima
+    "perfil_previo": {},           # lo que había antes de poner el perfil: {opción: [antes, la del perfil]}
+    "perfil_esconde": True,        # con «solo acción», el móvil esconde lo apagado
     "vol_maestro": 0.8,
     "vol_efectos": 1.0,
     "vol_ambiente": 0.6,
@@ -762,6 +765,10 @@ POR_DEFECTO = {
     "portatil_bateria": "normal",  # la batería del portátil: normal | larga | corta | no
     "portatil_perdida": "normal",  # te pueden robar el portátil (en la calle durmiendo o en casa): normal | a_menudo | no
     "cocina_vacia": "come",        # Intro en la cocina de casa sin nada guardado: come | menu (menus_cocina.usar_cocina, PR 255)
+    "dinero_sin_decir": "no_dichos",   # si se te va dinero y nadie ha dicho cuánto: no_dichos | todos | no (dinero_movimientos.py)
+    "avisos_importantes": "todo",       # lo urgente y lo que espera respuesta: todo (sonido propio y vibración) | sonido | vibracion | no (avisar.py)
+    "urgentes_siempre": False,          # lo urgente suena aunque el móvil esté en no molestar
+    "avisos_donde": True,               # cuando alguien te pide algo, decir que se contesta en Por contestar (por_contestar.py)
     "movil_categorias": "lista",   # el móvil y el portátil: lista | categorias | categorias_ahora (issue 254, menus_movil.por_categorias)
     "caza_pistas": True,           # cazarrecompensas: los vecinos dan pistas y la zona del GPS se estrecha con el tiempo (1.8.3, recompensas.py)
     "radio_coches": True,          # en un servidor, oír floja la emisora del juego que lleva el vehículo de otro jugador que está cerca
@@ -861,6 +868,9 @@ OPCIONES = {
     "epoca_misiones": ["epoca", "todas"],
     "epoca_presente": ["pausa", "sigue"],
     "aparatos_reparto": ["los_dos", "recomendado"],
+    "dinero_sin_decir": ["no_dichos", "todos", "no"],
+    "avisos_importantes": ["todo", "sonido", "vibracion", "no"],
+    "perfil_juego": ["gusto", "accion", "completa"],
     "movil_categorias": ["lista", "categorias", "categorias_ahora"],
     "cocina_vacia": ["come", "menu"],
     "portatil_bateria": ["normal", "larga", "corta", "no"],
@@ -1111,7 +1121,9 @@ OPCIONES = {
 # Lo que no es una preferencia: no sale en «Lo que has cambiado» ni entre las opciones nuevas, ni se exporta ni se importa.
 PRIVADAS = ("idioma", "servidores", "red_nombre", "red_ultima", "red_puerto", "act_url", "ia_url_otro", "ia_modelo_otro", "ia_servicio",
             "tutorial_visto", "asistente_visto", "fallo_avisado", "comp_sin_interes", "emisora", "radar_filtro", "salida_sonido", "salida_extra",
-            "aprender_pack", "entrada_compatible_puesta", "opciones_nuevas", "opciones_version")
+            "aprender_pack", "entrada_compatible_puesta", "opciones_nuevas", "opciones_version", "perfil_previo")
+# Opciones que al ponerse hacen algo más que guardar su valor: {clave: función(cfg, valor)}. Se apunta el módulo de cada una.
+AL_CAMBIAR = {}
 
 
 class Config:
@@ -1204,4 +1216,7 @@ class Config:
         return self.v[k]
 
     def __setitem__(self, k, val):
-        self.v[k] = val
+        if k in AL_CAMBIAR:
+            AL_CAMBIAR[k](self, val)
+        else:
+            self.v[k] = val

@@ -1,0 +1,761 @@
+{
+  "ajuste_movimientos": [
+    {
+      "id": "general",
+      "guardados": 100,
+      "espera": 2.5,
+      "aviso_min": 5,
+      "aviso_repetir": 45,
+      "aviso_juntos": 3,
+      "frase_max": 160,
+      "frases_sin_decir": [
+        "Menos {euros}: {motivo}."
+      ],
+      "frases_mas_sin_decir": [
+        "Y otros gastos más: están en el móvil, en Últimos movimientos de tu dinero."
+      ]
+    }
+  ],
+  "conceptos_dinero": [
+    {
+      "id": "multas",
+      "nombre": "Una multa",
+      "modulos": [],
+      "funciones": [
+        "cobrar_multa",
+        "imp_multa",
+        "_multa",
+        "pagar_multa"
+      ]
+    },
+    {
+      "id": "sitio",
+      "nombre": "",
+      "modulos": [
+        "menus_lugar",
+        "menus_lugares",
+        "menus_extra",
+        "sistemas",
+        "compra",
+        "vestuario",
+        "menus_capo",
+        "mochila",
+        "farmacia_clinica",
+        "peinado",
+        "ropa_usada",
+        "loteria",
+        "dependiente"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "casa",
+      "nombre": "Tus casas y tu despensa",
+      "modulos": [
+        "venta_casa",
+        "mudanza",
+        "domicilio",
+        "casa_encargo",
+        "antiguo_dueno"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "inquilinos",
+      "nombre": "Tus inquilinos",
+      "modulos": [
+        "alquiler",
+        "inquilinos_trato"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "alquileres",
+      "nombre": "Alquilar un vehículo",
+      "modulos": [
+        "alquileres",
+        "taxi_alquilado"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "vehiculos",
+      "nombre": "Tus vehículos: seguro, chófer, combustible y arreglos",
+      "modulos": [
+        "misvehiculos",
+        "combustible",
+        "realismo",
+        "tuneo",
+        "desgaste",
+        "vehiculos_mas",
+        "vehiculos_calle",
+        "robo_vehiculos",
+        "coche_pareja",
+        "motos",
+        "parque_rampas",
+        "prestamo_vehiculos"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "fraude",
+      "nombre": "El seguro",
+      "modulos": [
+        "fraude_seguro"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "volar",
+      "nombre": "Vuelos y saltos",
+      "modulos": [
+        "vuelo",
+        "vuelo_pantalla",
+        "escuelas",
+        "acrobacias",
+        "pecios"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "barco",
+      "nombre": "Tu barco",
+      "modulos": [
+        "astillero"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "banco",
+      "nombre": "El banco: intereses, plazos fijos y préstamos",
+      "modulos": [
+        "plazos_fijos",
+        "banco_intereses"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "bolsa",
+      "nombre": "La bolsa",
+      "modulos": [
+        "bolsa",
+        "extras3"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "cuentas",
+      "nombre": "Facturas, impuestos y cobros de tus cuentas",
+      "modulos": [
+        "honrado"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "negocios",
+      "nombre": "Tus negocios",
+      "modulos": [
+        "negocios_mas",
+        "negocios_vida",
+        "negocios_vivos",
+        "clientela",
+        "gestion_locales",
+        "afluencia",
+        "plantilla_oficina",
+        "licitaciones",
+        "produccion_legal",
+        "puesto_mercado",
+        "locales",
+        "sitios_abandonados",
+        "tragaperras",
+        "seguridad_privada",
+        "llamar_encargado",
+        "funeraria_propia",
+        "carpinteria_ataudes",
+        "ceder",
+        "constructor"
+      ],
+      "funciones": [
+        "_cobrar_negocios",
+        "repartir_ingresos_negocios"
+      ]
+    },
+    {
+      "id": "campo",
+      "nombre": "Tu granja y el campo",
+      "modulos": [
+        "ganaderia",
+        "ganado_aprovecha",
+        "apicultura",
+        "agronomia",
+        "agroindustria",
+        "agua_campo",
+        "huerto",
+        "sanidad_cultivos",
+        "certificacion_campo",
+        "despensa_campo",
+        "maquinaria_campo",
+        "riesgos_campo",
+        "campo_vida",
+        "servicios_rurales",
+        "emergencias_campo",
+        "bosque",
+        "silvicultura",
+        "campo_conflictos"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "mar",
+      "nombre": "La pesca y el mar",
+      "modulos": [
+        "acuicultura",
+        "conservera",
+        "litoral",
+        "pesca_mas",
+        "limpieza"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "caza",
+      "nombre": "La caza",
+      "modulos": [
+        "caza_mayor",
+        "encargos_caza",
+        "rastreo_caza",
+        "caza_furtiva"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "trabajo",
+      "nombre": "Tu trabajo",
+      "modulos": [
+        "trabajos",
+        "trabajos_mundo",
+        "menus_trabajos_mundo",
+        "faenas",
+        "ferrocarril",
+        "vida",
+        "oficios_jugados",
+        "asignaturas",
+        "carretera",
+        "carretera_viaje",
+        "recados",
+        "emergencias",
+        "periodismo",
+        "sepulturero",
+        "juicios_orales",
+        "grabaciones",
+        "rituales",
+        "charla_pasajeros",
+        "agente",
+        "agente_servicio",
+        "academia_policia",
+        "policia_equipo",
+        "policia_bandas",
+        "policia_pruebas",
+        "reserva_policia",
+        "recompensas",
+        "informante"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "taller",
+      "nombre": "El taller y los arreglos",
+      "modulos": [
+        "talleres",
+        "menus_taller",
+        "mecanico_mas",
+        "taller_restaurar",
+        "taller_red",
+        "taller_modelos"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "joyeria",
+      "nombre": "La joyería",
+      "modulos": [
+        "joyeria",
+        "menus_joyeria",
+        "joyas_puestas"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "banda",
+      "nombre": "Tu banda",
+      "modulos": [
+        "banda_propia",
+        "banda_viva",
+        "banda_tareas",
+        "banda_negocios",
+        "banda_heridos",
+        "arsenal_banda",
+        "ascensos",
+        "sedes_banda",
+        "asociacion_bandas",
+        "botin_companeros",
+        "funeraria",
+        "detenidos",
+        "coaliciones"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "bandas",
+      "nombre": "Tratos con las bandas",
+      "modulos": [
+        "pactos",
+        "conspiraciones",
+        "proteccion_barrios",
+        "guerra",
+        "reconquista"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "calle",
+      "nombre": "La vida en la calle",
+      "modulos": [
+        "atracos",
+        "robo_casas",
+        "furgon_blindado",
+        "golpes",
+        "golpes_red",
+        "bajos_fondos",
+        "imperio",
+        "contrabando_pesado",
+        "menus_contrabando",
+        "campo_crimen",
+        "carreras_ilegales",
+        "duelos",
+        "ring_calle",
+        "criptas",
+        "caos",
+        "tratos_hampa",
+        "estilos",
+        "policia_golpes",
+        "disfraces",
+        "defensa",
+        "combate",
+        "heridas",
+        "tactica",
+        "contactos_carcel",
+        "capo",
+        "suenos_noche_mundo"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "justicia",
+      "nombre": "Abogados, juicios y cárcel",
+      "modulos": [
+        "justicia",
+        "menus_justicia",
+        "pruebas_crimen",
+        "testigos",
+        "vigilancia"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "poder",
+      "nombre": "Favores y política",
+      "modulos": [
+        "poder",
+        "politica",
+        "alcaldia",
+        "alcaldia_red",
+        "votar",
+        "grupos_ciudad",
+        "rumores"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "familia",
+      "nombre": "Tu familia",
+      "modulos": [
+        "familia",
+        "familia_peligro",
+        "familia_prota",
+        "ninera",
+        "ropa_hijos"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "pareja",
+      "nombre": "Tu pareja",
+      "modulos": [
+        "convivencia",
+        "pareja_altibajos",
+        "pareja_complice",
+        "divorcio",
+        "adicciones_pareja"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "gente",
+      "nombre": "Tu gente: citas, regalos y préstamos",
+      "modulos": [
+        "encuentros",
+        "amistades",
+        "conocidos_mas",
+        "suenos",
+        "social_foro",
+        "social_red",
+        "reacciones",
+        "charla",
+        "llevar_conocido"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "noche",
+      "nombre": "Salir de noche",
+      "modulos": [
+        "adultos",
+        "menus_adultos",
+        "adultos_ciudad",
+        "intimidad",
+        "laboratorio"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "salud",
+      "nombre": "Médicos y medicinas",
+      "modulos": [
+        "salud",
+        "enfermedades_cronicas",
+        "vida_mas",
+        "mente"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "cuidarte",
+      "nombre": "Cuidarte",
+      "modulos": [
+        "menus_vida_prot",
+        "vida_protagonista",
+        "bano"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "animales",
+      "nombre": "Tus animales",
+      "modulos": [
+        "perros",
+        "mascotas",
+        "mascotas_mas",
+        "mascotas_hogar",
+        "menus_animales"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "ocio",
+      "nombre": "Juegos, deporte y espectáculos",
+      "modulos": [
+        "ocio",
+        "ocio_mesa",
+        "ocio_poquer",
+        "ocio_juegos",
+        "mesa",
+        "bingo",
+        "karaoke",
+        "torneos",
+        "deportes",
+        "estadio",
+        "menus_estadio",
+        "grada",
+        "espectaculos",
+        "biblioteca",
+        "pantallas"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "cultura",
+      "nombre": "Museos, iglesias y fiestas",
+      "modulos": [
+        "menus_museo",
+        "menus_iglesia",
+        "fiestas",
+        "fiestas_mas",
+        "iglesias",
+        "museos"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "ciudad",
+      "nombre": "Cosas de la ciudad",
+      "modulos": [
+        "ciudad_mas",
+        "periodico",
+        "extras2",
+        "mundo_vida",
+        "dormir_calle",
+        "portatil",
+        "sonido_mas",
+        "orientacion",
+        "agresion_social",
+        "vida_sigue",
+        "extras",
+        "mundo_abierto",
+        "clima"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "misiones",
+      "nombre": "Misiones y encargos",
+      "modulos": [
+        "misiones",
+        "historia_mas",
+        "marli_historia",
+        "marli_menus",
+        "reglas",
+        "avisos_juego"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "carnes",
+      "nombre": "Carnés y licencias",
+      "modulos": [
+        "carnes"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "viajes",
+      "nombre": "Taxis y viajes",
+      "modulos": [
+        "menus_movil"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "movil",
+      "nombre": "Una estafa por teléfono",
+      "modulos": [
+        "movil_vivo"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "linea",
+      "nombre": "Jugar con amigos",
+      "modulos": [
+        "online",
+        "enlinea",
+        "contenido_red",
+        "contenido_arbitro",
+        "arsenal_red"
+      ],
+      "funciones": []
+    },
+    {
+      "id": "trucos",
+      "nombre": "Trucos",
+      "modulos": [
+        "trucos",
+        "trucos_mundo",
+        "menus_trucos"
+      ],
+      "funciones": []
+    }
+  ],
+  "ajuste_avisos_movil": [
+    {
+      "id": "general",
+      "volumen": 0.8,
+      "urgente_grave": 1,
+      "urgente_agudo": 1,
+      "urgente_ms": 500,
+      "contestar_grave": 0.2,
+      "contestar_agudo": 0.7,
+      "contestar_ms": 220
+    }
+  ],
+  "clases_aviso": [
+    {
+      "id": "urgente",
+      "avisos": [
+        "robo_vehiculos.rb_intento",
+        "ninera._hora_llega",
+        "detenidos.det_detener",
+        "estilos.al_publicar",
+        "informante._al_dia",
+        "sistemas.sucesos_territorio",
+        "sedes_banda._al_dia",
+        "locales._represalia"
+      ],
+      "sonidos": [
+        "fp_aviso",
+        "fp_secuestro",
+        "amenaza_barrio"
+      ]
+    },
+    {
+      "id": "contestar",
+      "avisos": [
+        "alcaldia.dia_alcaldia",
+        "banda_viva._nuevo_aviso",
+        "clientela._llamada",
+        "coche_pareja.cp_dia",
+        "encuentros.avisar_llamada",
+        "esquiva._prueba_al_dia",
+        "poder._po_testigo_nuevo",
+        "policia_bandas.dia_policia_bandas",
+        "tratos_hampa._casino_dia"
+      ],
+      "sonidos": []
+    }
+  ],
+  "ajuste_por_contestar": [
+    {
+      "id": "general",
+      "mirar_cada": 3,
+      "fiesta_minutos": 60,
+      "rechazar_cumple": 1,
+      "rechazar_pareja": 1,
+      "frases_donde": [
+        "Contéstalo en el móvil, en Por contestar."
+      ],
+      "frases_fiesta_si": [
+        "Quedas con {n} en {lugar}. Te lo marco en el GPS."
+      ],
+      "frases_fiesta_no": [
+        "{n}: «Otra vez será. Pásalo bien».",
+        "{n} lo entiende. Ya habrá otra fiesta."
+      ],
+      "frases_cumple_si": [
+        "Le dices que cuente contigo. El día de su cumpleaños, llama a su puerta: {casa}."
+      ],
+      "frases_cumple_no": [
+        "Le dices que no puedes. {n} te lo agradece: mejor saberlo."
+      ],
+      "frases_pareja_no": [
+        "Le dices que ahora no puede ser. {n} pone mala cara, pero prefiere que se lo digas."
+      ]
+    }
+  ],
+  "perfiles_juego": [
+    {
+      "id": "gusto",
+      "nombre": "a mi gusto",
+      "desc": "No cambia nada. Si tenías puesto otro perfil, cada opción vuelve a como estaba."
+    },
+    {
+      "id": "accion",
+      "nombre": "solo acción",
+      "valores": [
+        "pareja_familiar: no",
+        "red_social_movil: no",
+        "muelle_gente: no",
+        "persona_esquiva: no",
+        "citas_vuelven: nunca",
+        "llevar_conocidos: no",
+        "planes_amigos: no",
+        "conocidos_mas: no",
+        "padrinos: no",
+        "gustos_cumples: no",
+        "suenos_gente: no",
+        "prestar_coche: no",
+        "prestar_coche_pide: nunca",
+        "celos_pareja: nunca",
+        "pareja_altibajos: no",
+        "pareja_infiel: no",
+        "pareja_complice: no",
+        "pareja_banda: no",
+        "pareja_oficio: no",
+        "adicciones_pareja: no",
+        "mudanza_pareja: no",
+        "relaciones: no",
+        "tu_casa: no",
+        "salidas: no",
+        "aficiones: no",
+        "directo: no",
+        "fans_prensa: no",
+        "inquilinos_trato: apagado",
+        "marli_llamadas: no",
+        "familia_prota: no",
+        "tener_hijos: no",
+        "embarazo_imprevisto: no",
+        "familia_cuidados: nada",
+        "familia_peligro: nunca",
+        "ninera: no",
+        "instituto: no",
+        "permiso_salir: no",
+        "ropa_hijos: no",
+        "salidas_hijos: no",
+        "hijos_adultos: no",
+        "granja: no",
+        "acuicultura: no",
+        "conservera: no",
+        "litoral: no",
+        "bosque: no",
+        "silvicultura: no",
+        "agronomia: no",
+        "sanidad_cultivos: no",
+        "ayuda_cultivos: no",
+        "huerto: no",
+        "frutales: no",
+        "agroindustria: no",
+        "registro_productos: no",
+        "certificacion_campo: no",
+        "merma_campo: no",
+        "agua_riego: no",
+        "desastres_campo: no",
+        "despensa_campo: no",
+        "ganaderia: no",
+        "retirada_veterinaria: no",
+        "maquinaria_campo: no",
+        "ganado_aprovechar: no",
+        "apicultura: no",
+        "riesgos_campo: no",
+        "campo_vida: no",
+        "casa_rural: no",
+        "servicios_rurales: no",
+        "emergencias_campo: no",
+        "campo_conflictos: no",
+        "campo_crimen: no",
+        "encargos_caza: no",
+        "sucesos_campo: nunca",
+        "vida_realista: no",
+        "ir_al_bano: no",
+        "cafeina: apagado",
+        "enfermedades: no",
+        "cronicas: no",
+        "estres: no",
+        "sueno_calidad: no",
+        "ropa_olor: no",
+        "peinarse: no",
+        "envejecer: no",
+        "cuerpo_cambia: no"
+      ],
+      "desc": "Misiones, coches, bandas y policía. Se apagan la vida social, la familia, el campo y las necesidades, y sus aplicaciones se esconden del móvil. No se borra nada de tu partida."
+    },
+    {
+      "id": "completa",
+      "nombre": "vida completa",
+      "valores": [
+        "vida_realista: sí",
+        "tener_hijos: sí"
+      ],
+      "enciende": "accion",
+      "desc": "Todo encendido: la vida social, la familia, los hijos, el campo, el hambre y el sueño."
+    }
+  ]
+}
