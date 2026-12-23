@@ -320,7 +320,7 @@ FOTO = ("dificultad", "velocidad_juego", "tiempo_extra", "reflejos_solos", "punt
         "suenos_gente", "suenos_orgullo", "suenos_nuevos", "suenos_plazo", "dormir_calle", "dormir_calle_riesgo", "dormir_calle_donde", "contactos_carcel", "contactos_carcel_favores",
         "golpe_reconocimiento", "disfraces", "duelos_navaja", "oficio_detective", "sitios_abandonados", "fraude_seguro", "recados_vecinos",
         "rituales_oficio", "asignaturas_sueltas", "carreras_ilegales", "carreras_riesgo", "joyeria", "joyeria_seguridad", "joyeria_investigacion",
-        "constructor", "constructor_inspecciones", "constructor_tiempo", "constructor_precios",
+        "constructor", "constructor_inspecciones", "constructor_tiempo", "constructor_precios", "constructor_descarga",
         "voces_interiores", "estres", "diario_personal", "gustos_cumples", "ropa_olor", "ropa_sangre", "ropa_arreglos", "puerta_sucio", "limpiar_casa", "cocina_pasos", "ventanilla_comida", "peinarse", "envejecer", "muerte_permanente", "muerte_permanente_relevo", "fans_prensa",
         "testigos", "rivales", "pruebas_crimen", "rumores_calle", "conspiraciones", "familia_peligro", "secuestro_hijos", "precios_receptador", "localizador_receptadores", "vigilancia_fondo", "grupos_ciudad",
         "secretos_favores", "politica_municipal", "alcaldia", "alcaldia_campana", "alcaldia_crisis", "alcaldia_asuntos", "alcaldia_corrupcion", "alcaldia_sin_elecciones", "aparatos_reparto", "portatil_bateria", "portatil_perdida",

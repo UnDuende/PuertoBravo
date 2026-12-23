@@ -64,6 +64,8 @@
       "plazas_banda_casilla": 0.5,
       "escondite_estrellas": 4,
       "escondite_horas": 3,
+      "descarga_metros": 25,
+      "descarga_minutos": 2,
       "cambio_uso_pct": 25,
       "sin_certificado_ingresos_pct": 60,
       "averia_ingresos_pct": 10,
@@ -181,6 +183,14 @@
       ],
       "frases_robar_material": [
         "Saltas la valla a oscuras y cargas {n} unidades de {material} en el vehículo. Nadie te ha visto, de momento."
+      ],
+      "frases_descarga_obreros": [
+        "Paras junto a la obra, silbas y la cuadrilla descarga sin que te bajes: {material}.",
+        "Los obreros ya esperan con las carretillas. Descargan {material} mientras sigues al volante."
+      ],
+      "frases_descarga_tu": [
+        "Te bajas, descargas en la obra {material} y vuelves a subir.",
+        "Bajas, abres la caja y dejas en la obra {material}. Te sacudes el polvo y vuelves al volante."
       ],
       "frases_robar_pillado": [
         "Se enciende un foco y ladra un perro: el vigilante de la obra te ha visto cargar material. Llama a la policía."

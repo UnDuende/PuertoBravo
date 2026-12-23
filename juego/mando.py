@@ -302,7 +302,7 @@ MENU_ACCIONES = [
     (tr("Paracaídas: saltar del aparato o abrirlo"), K.K_s, S, "ambos", "paracaidas",
      tr("Volando a buena altura en un helicóptero o una avioneta, saltas: hay que pulsarlo dos veces, porque el aparato se pierde. En caída libre, abre el paracaídas; también lo abre el botón de interactuar."), False),
     (tr("Manguera del camión de bomberos, gancho de la grúa o camilla de la ambulancia"), K.K_x, 0, "coche", None,
-     tr("En un camión de bomberos abre o cierra la manguera; en una grúa engancha el coche parado de delante o de detrás, y otra vez lo suelta; en una ambulancia despliega y recoge la camilla."), False),
+     tr("En un camión de bomberos abre o cierra la manguera; en una grúa engancha el coche parado de delante o de detrás, y otra vez lo suelta; en una ambulancia despliega y recoge la camilla; con materiales cargados, los descarga junto a tu obra."), False),
     (tr("Hablar y dar órdenes a quien va contigo en el vehículo"), K.K_j, S, "coche", None,
      tr("Con tu pareja o quien te acompaña, la conversación de siempre; con tu banda y tus guardaespaldas, órdenes: cubrirte, disparar por la ventanilla, no disparar, agacharse, bajarse a esperar o la policía."), False),
     (tr("Estado del vehículo"), K.K_w, S, "coche", None, tr("Cómo está el vehículo en el que vas: su estado, sus mejoras, el combustible y las averías."), False),

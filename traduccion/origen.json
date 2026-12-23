@@ -4297,8 +4297,6 @@
 ": búsqueda de nivel {estrellas}. Si te cogen ahora, la multa rondaría los {coste_multa} euros.": [
 "juego/sistemas.py"
 ],
-": solo caben {n}; cargas esa parte por {e} y dejas el resto para otro viaje": ["juego/menus_constructor.py"],
-"No cabía todo: para otro viaje quedan {m}.": ["juego/constructor.py"],
 ": caben {n} más": [
 "juego/menus_constructor.py"
 ],
@@ -4385,6 +4383,9 @@
 ],
 ": sin hacer": [
 "juego/menus_lugar.py"
+],
+": solo caben {n}; cargas esa parte por {e} y dejas el resto para otro viaje": [
+"juego/menus_constructor.py"
 ],
 ": subió de categoría": [
 "juego/menus_estadio.py"
@@ -9458,6 +9459,12 @@
 "Al descargar": [
 "editor/esquema_carretera.py"
 ],
+"Al descargar con la X, si lo hacen los obreros": [
+"editor/esquema_constructor.py"
+],
+"Al descargar con la X, si lo haces tú": [
+"editor/esquema_constructor.py"
+],
 "Al despedir": [
 "editor/esquema_vida_honrada.py"
 ],
@@ -10791,6 +10798,9 @@
 "juego/teclado.py",
 "editor/esquema_agenda_ayudas.py"
 ],
+"Al volante de tu vehículo de carga, parado junto a tu obra, la X descarga los materiales sin entrar en el menú de la parcela. Con normal, que es lo de serie, si hay obreros y es de día descargan ellos y no te bajas; si no, te bajas, descargas y vuelves a subir, y pasan unos minutos. Con al momento, se descarga igual, pero sin que pase el tiempo. Con no, se descarga desde el menú de la parcela.": [
+"juego/descarga_obra.py"
+],
 "Al volante sacas un cinco por ciento más de velocidad.": [
 "juego/habilidades_mas.py",
 "data/datos/evolucion.json",
@@ -10805,7 +10815,10 @@
 "Al volante, hay un vehículo delante: pita más rápido y más agudo cuanto más cerca está. También es el pitido de frío o caliente al buscar tesoros.": [
 "juego/catalogo_sonidos.py"
 ],
-"Al volante, la X abre la manguera de un camión de bomberos, engancha o suelta un coche con una grúa y, en una ambulancia, despliega y recoge la camilla.": [
+"Al volante, junto a tu obra, con la X": [
+"data/datos/contenido_en_linea.json"
+],
+"Al volante, la X abre la manguera de un camión de bomberos, engancha o suelta un coche con una grúa, despliega y recoge la camilla de una ambulancia y, con materiales cargados, los descarga junto a tu obra.": [
 "juego/vehiculos_calle.py"
 ],
 "Al volante, pararse cuando pasa algo cerca": [
@@ -18009,6 +18022,9 @@
 ],
 "Bajas {vehiculo} de la grúa y quitas la cadena.": [
 "data/datos/vehiculos_calle.json"
+],
+"Bajas, abres la caja y dejas en la obra {material}. Te sacudes el polvo y vuelves al volante.": [
+"data/datos/constructor.json"
 ],
 "Bajo de los Meros": [
 "data/datos/mapas/mar.json",
@@ -46986,8 +47002,15 @@
 "data/datos/foro_banda.json",
 "data/datos/foro_banda.json"
 ],
+"Descargar en la obra con la X": [
+"juego/descarga_obra.py"
+],
 "Descargar lo que llevas: {c}": [
 "juego/menus_constructor.py"
+],
+"Descargar los materiales en tu obra con la X": [
+"data/datos/contenido_en_linea.json",
+"data/datos/contenido_en_linea.json"
 ],
 "Descargas en el almacén": [
 "editor/esquema_imperio.py"
@@ -68553,7 +68576,7 @@
 "En un brazo": [
 "editor/esquema_evolucion.py"
 ],
-"En un camión de bomberos abre o cierra la manguera; en una grúa engancha el coche parado de delante o de detrás, y otra vez lo suelta; en una ambulancia despliega y recoge la camilla.": [
+"En un camión de bomberos abre o cierra la manguera; en una grúa engancha el coche parado de delante o de detrás, y otra vez lo suelta; en una ambulancia despliega y recoge la camilla; con materiales cargados, los descarga junto a tu obra.": [
 "juego/mando.py"
 ],
 "En un centro de estética": [
@@ -84040,6 +84063,9 @@
 "juego/banda_propia.py",
 "data/datos/banda_propia.json"
 ],
+"Ha pasado un minuto.": [
+"juego/descarga_obra.py"
+],
 "Ha pasado una inspección por uno de tus negocios: golpes de nudillos en la puerta, papeles y un sello. Si ha encontrado algo, lo tienes en el móvil, en Vida, reputación y consecuencias.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -85444,6 +85470,9 @@
 "Han pasado {n} cosas esta noche. Las oyes en el móvil, en Parte de la noche.": [
 "juego/avisos_juego.py",
 "data/datos/evolucion.json"
+],
+"Han pasado {n} minutos.": [
+"juego/descarga_obra.py"
 ],
 "Han rematado a {n} en el suelo. Es una baja de los tuyos.": [
 "juego/banda_heridos.py",
@@ -100013,6 +100042,9 @@
 "data/datos/constructor.json",
 "data/datos/constructor.json"
 ],
+"La más cercana, {n}, está a {d}.": [
+"juego/descarga_obra.py"
+],
 "La música amansa a las fieras. A mi jefe, no.": [
 "juego/respuestas_datos1.py"
 ],
@@ -110851,6 +110883,9 @@
 "Llevas {k} kilos en {n} piezas: vas {p} de {t}. Quedan {s} segundos.": [
 "juego/torneos.py"
 ],
+"Llevas {m}. Para descargar con la X, para junto a tu obra.": [
+"juego/descarga_obra.py"
+],
 "Llevas {n}": [
 "juego/informante.py"
 ],
@@ -120260,6 +120295,9 @@
 "juego/ferrocarril_sucesos.py",
 "data/datos/ferrocarril.json"
 ],
+"Los obreros ya esperan con las carretillas. Descargan {material} mientras sigues al volante.": [
+"data/datos/constructor.json"
+],
 "Los oficios de la noche: solo salen con el contenido para adultos activado.": [
 "editor/esquema_evolucion.py"
 ],
@@ -125324,6 +125362,9 @@
 "Metros a los que se da por llegado": [
 "editor/esquema_golpes_oficios.py"
 ],
+"Metros a los que se descarga en la obra con la X": [
+"editor/esquema_constructor.py"
+],
 "Metros a los que se dice que el herido se levanta": [
 "editor/esquema_vehiculos_calle.py"
 ],
@@ -127195,6 +127236,9 @@
 ],
 "Minutos que lleva": [
 "editor/esquema_talleres.py"
+],
+"Minutos que lleva descargar diez unidades": [
+"editor/esquema_constructor.py"
 ],
 "Minutos que lleva hacerla": [
 "editor/esquema_tiendas_casa.py"
@@ -132593,6 +132637,9 @@
 ],
 "No caben más árboles": [
 "editor/esquema_bosque.py"
+],
+"No cabía todo: para otro viaje quedan {m}.": [
+"juego/constructor.py"
 ],
 "No cambia nada.": [
 "juego/asistente.py",
@@ -141688,6 +141735,9 @@
 "Para el vehículo antes de apagar el motor.": [
 "juego/conduccion.py"
 ],
+"Para el vehículo para descargar.": [
+"juego/descarga_obra.py"
+],
 "Para el vehículo primero.": [
 "juego/realismo.py",
 "juego/vehiculos_mas.py"
@@ -143249,6 +143299,12 @@
 "Paras en seco y le preguntas si está bien. {n} respira, te sonríe y te da las gracias. Acabáis la noche abrazados, sin más.": [
 "juego/noches.py",
 "data/datos/noches.json"
+],
+"Paras junto a la obra y la cuadrilla descarga sin que te bajes: {material}.": [
+"juego/constructor.py"
+],
+"Paras junto a la obra, silbas y la cuadrilla descarga sin que te bajes: {material}.": [
+"data/datos/constructor.json"
 ],
 "Paras justo en la marca.": [
 "juego/ferrocarril.py",
@@ -181122,6 +181178,10 @@
 "Te bajas en {nombre}.": [
 "juego/ferrocarril.py"
 ],
+"Te bajas, descargas en la obra {material} y vuelves a subir.": [
+"juego/constructor.py",
+"data/datos/constructor.json"
+],
 "Te bajas.": [
 "juego/online.py"
 ],
@@ -201873,6 +201933,9 @@
 "data/datos/vida.json",
 "data/datos/vida.json"
 ],
+"Una persona sola. Con obreros se reparte entre ellos.": [
+"editor/esquema_constructor.py"
+],
 "Una persona única en el mundo, mujer u hombre según lo que te atrae, muy difícil de encontrar y de ganarse. Se oye hablar de ella al principio; sale pocos días, a uno de sus sitios caros a unas horas, y si entras en ese sitio a esa hora la ves. Cada encuentro es una escena: la verdad, el silencio a tiempo y cumplir lo que dices acercan; los piropos, las prisas y las mentiras alejan, y a veces deja de verse unos días. Además tienes que ser alguien en la ciudad: misiones completadas, dinero, propiedades y fama. Con su número entra en tu vida social, con citas, la noche, la boda y la familia, pero todo cuesta más, te pone a prueba citándote a una hora exacta y, si rompéis, se va para siempre. Con difícil, que es lo de serie, como está pensada; con normal, sale más a menudo y pide la mitad; con muy difícil, sale menos y pide más; con no, no existe. Va con la vida sentimental.": [
 "juego/esquiva.py"
 ],
@@ -214743,6 +214806,7 @@
 "juego/mente.py"
 ],
 "al momento": [
+"juego/descarga_obra.py",
 "juego/menus_opciones.py"
 ],
 "al momento, como antes": [
@@ -222914,7 +222978,7 @@
 "en tu programa": [
 "juego/menus_alcaldia.py"
 ],
-"en un camión de bomberos, abre o cierra la manguera: apaga los fuegos y los vehículos en llamas que tengas cerca y empapa a quien pase; el depósito se llena en el parque de bomberos. En una grúa, engancha el coche que tengas al lado, a unos metros a la redonda, y otra pulsación lo suelta; si hay varios, eliges cuál: en un taller te pagan el servicio y en un desguace te lo compran. En una ambulancia, despliega la camilla para subir o bajar al herido, sin parar del todo, y otra pulsación la recoge. Si estás demasiado lejos, se dice dónde está lo que buscas. El margen se cambia en Opciones, Movimiento y conducción": [
+"en un camión de bomberos, abre o cierra la manguera: apaga los fuegos y los vehículos en llamas que tengas cerca y empapa a quien pase; el depósito se llena en el parque de bomberos. En una grúa, engancha el coche que tengas al lado, a unos metros a la redonda, y otra pulsación lo suelta; si hay varios, eliges cuál: en un taller te pagan el servicio y en un desguace te lo compran. En una ambulancia, despliega la camilla para subir o bajar al herido, sin parar del todo, y otra pulsación la recoge. Con materiales de construcción cargados, parado junto a tu obra, los descarga. Si estás demasiado lejos, se dice dónde está lo que buscas. El margen se cambia en Opciones, Movimiento y conducción": [
 "juego/ayuda.py"
 ],
 "en un entierro, en orden": [
@@ -222951,6 +223015,9 @@
 "data/datos/contenido_en_linea.json"
 ],
 "en un servidor no hay hijos ni convivencia: tu familia está en tu partida, sin conexión.": [
+"data/datos/contenido_en_linea.json"
+],
+"en un servidor no hay modo constructor, porque construir cambia el mapa de todos. Se juega en tu partida, sin conexión.": [
 "data/datos/contenido_en_linea.json"
 ],
 "en un servidor tu gente son los demás jugadores, y el botín y la policía los lleva el servidor. Allí, si quien lo lleva los enciende, se juegan los golpes grandes con tu grupo o tu banda de jugadores, desde la puerta de un local con caja o el banco; y el atraco de siempre también.": [
@@ -231569,6 +231636,9 @@
 "no, sin compañía": [
 "juego/policia_equipo.py"
 ],
+"no, solo desde el menú de la parcela": [
+"juego/descarga_obra.py"
+],
 "no, solo el aviso": [
 "juego/sucesos_volante.py"
 ],
@@ -231668,6 +231738,7 @@
 "juego/criptas.py",
 "juego/dependiente.py",
 "juego/desarme.py",
+"juego/descarga_obra.py",
 "juego/emergencias_campo.py",
 "juego/esquiva.py",
 "juego/gente_conocida.py",
@@ -241563,6 +241634,7 @@
 "juego/menus_juego.py"
 ],
 "{NOMBRE}. Cargando, espera un momento.": [
+"juego/app.py",
 "juego/app.py"
 ],
 "{NOMBRE}. Menú principal": [

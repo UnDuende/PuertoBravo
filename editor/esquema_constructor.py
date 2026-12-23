@@ -62,6 +62,8 @@ _NUMEROS = {
     "portes_base": (tr("Portes del camión del almacén, fijo"), _G_TRA, "", 0, 100000),
     "portes_unidad": (tr("Y por cada unidad de material"), _G_TRA, "", 0, 1000),
     "entrega_dias": (tr("Días que tarda el camión del almacén"), _G_TRA, "", 0, 30),
+    "descarga_metros": (tr("Metros a los que se descarga en la obra con la X"), _G_TRA, "", 5, 200),
+    "descarga_minutos": (tr("Minutos que lleva descargar diez unidades"), _G_TRA, tr("Una persona sola. Con obreros se reparte entre ellos."), 0.1, 60),
     "robo_material_riesgo": (tr("Probabilidad de que te vea el vigilante al robar material, por ciento"), _G_TRA, "", 0, 100),
     "robo_material_puntos": (tr("Puntos de búsqueda si te ve"), _G_TRA, "", 0, 1000),
     "robo_material_max": (tr("Unidades que te llevas como mucho en un robo"), _G_TRA, "", 1, 1000),
@@ -96,7 +98,7 @@ _NUMEROS = {
     "sencillo": (tr("Multiplicador de problemas con el modo sencillo"), _G_OPC, "", 0, 10),
     "exigente": (tr("Multiplicador de problemas con el modo exigente"), _G_OPC, "", 0, 10),
 }
-_DECIMALES = ("trabajo_casilla", "inspeccion_pocas", "inspeccion_muchas", "jornada_tu", "jornada_horas", "habilidad_jornada", "peon_horas", "portes_unidad",
+_DECIMALES = ("trabajo_casilla", "inspeccion_pocas", "inspeccion_muchas", "jornada_tu", "jornada_horas", "habilidad_jornada", "peon_horas", "descarga_minutos", "portes_unidad",
               "incendio_pct", "incendio_chapuza", "seguro_milesimas", "plazas_banda_casilla", "escondite_horas", "tiempo_rapido", "tiempo_lento",
               "precios_baratos", "precios_caros", "sencillo", "exigente")
 _FRASES = {
@@ -131,6 +133,8 @@ _FRASES = {
     "frases_jornada": (tr("Al acabar una jornada en tu obra"), "{tarea}, {avance}, {hora}"),
     "frases_peon": (tr("Al acabar una jornada de peón"), "{euros}, {hora}"),
     "frases_robar_material": (tr("Al robar material de otra obra"), "{n}, {material}"),
+    "frases_descarga_obreros": (tr("Al descargar con la X, si lo hacen los obreros"), "{material}"),
+    "frases_descarga_tu": (tr("Al descargar con la X, si lo haces tú"), "{material}"),
     "frases_robar_pillado": (tr("Si te ve el vigilante"), ""),
     "frases_averia": (tr("Cuando aparece una avería"), "{edificio}, {averia}, {euros}"),
     "frases_incendio": (tr("Un incendio en tu edificio"), "{edificio}, {euros}"),

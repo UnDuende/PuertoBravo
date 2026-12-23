@@ -23,7 +23,7 @@ from . import opciones_serie as serie      # si cada opción es nueva, está cam
 from . import suenos_noche, tiempo_real, voluntad      # los sueños al dormir, el tiempo real y las sustancias que quitan la voluntad
 from . import marli      # Marli, la curandera de Fuentefría, y su historia
 from . import vida_honrada      # la Oficina de Empleo, las licitaciones, lo que se oye trabajando y el puesto del mercado
-from . import vida_civica, estilos, gestion_locales, casino_juegos, naturaleza, casa_encargo, coaliciones, asociacion_bandas, sucesos_entorno      # los rescates graves, los juicios orales y el informante del periódico; los estilos de juego
+from . import vida_civica, estilos, gestion_locales, casino_juegos, naturaleza, casa_encargo, descarga_obra, coaliciones, asociacion_bandas, sucesos_entorno      # los rescates graves, los juicios orales y el informante del periódico; los estilos de juego
 from . import adicciones_pareja, agresion_social, amistades, conocidos_mas, menus_capo, menus_familia, padrinos, pareja_altibajos, pareja_banda, pareja_complice      # las relaciones que se tuercen o se estrechan (foro)
 from . import aspecto_gente, peinado, plazos_fijos, ropa_usada      # cómo es la gente (issue 213); peinarse y la ropa gastada; los plazos fijos del banco (issue 258)
 from . import vehiculos_calle    # el atropello con escena (PR 226)
@@ -1733,7 +1733,7 @@ def opciones(app, abrir=True, construir=False):
         seccion(tr("Las épocas: viajar en el tiempo"), epocas.opciones(lista_p, si_no, D),
                 tr("Para las localidades de otra época, como New Calder en 1929: lo que llevas encima al cruzar, lo que dice la gente de lo que no es de su época, "
                    "lo que pagan los coleccionistas en el presente y lo que te cuenta el diario al llegar.")),
-        seccion(tr("Modo constructor: construir lo tuyo"), constructor.opciones(lista_p, si_no, D) + casa_encargo.opciones(si_no, D),
+        seccion(tr("Modo constructor: construir lo tuyo"), constructor.opciones(lista_p, si_no, D) + descarga_obra.opciones(lista_p, D) + casa_encargo.opciones(si_no, D),
                 tr("Comprar o alquilar una parcela, dibujar el plano de oído, el permiso de obra y el inspector, construir con una constructora, con obreros o con tus manos, "
                    "y usar lo construido: vivir, alquilar pisos, abrir un negocio o esconder a tu banda. Cuánto viene el inspector, lo que tardan las obras y los precios.")),
         seccion(tr("El móvil y el portátil"), portatil.opciones(lista_p, si_no, D) + [decisiones_pendientes.opcion_movil(si_no)],

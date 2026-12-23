@@ -684,6 +684,7 @@ POR_DEFECTO = {
     "constructor": "normal",       # modo constructor: normal, sencillo, exigente o no (1.8.4, issue 91, constructor.py)
     "constructor_inspecciones": "normal",  # el inspector en las obras sin permiso: normal, pocas, muchas o nunca (constructor.py)
     "constructor_tiempo": "normal",  # lo que tardan las obras y los permisos: normal, rapido o lento (constructor.py)
+    "constructor_descarga": "normal",  # descargar en la obra con la X, desde la cabina: normal, momento o no (descarga_obra.py)
     "constructor_precios": "normales",  # lo que cuesta construir y lo que rinde: normales, baratos o caros (constructor.py)
     # la mente y la vida que sigue (1.8.3, mente.py y vida_sigue.py)
     "voces_interiores": "clave",   # las voces interiores y los pensamientos: no, clave (solo en momentos clave) o siempre (mente.py)
@@ -1024,6 +1025,7 @@ OPCIONES = {
     "constructor": ["normal", "sencillo", "exigente", "no"],
     "constructor_inspecciones": ["normal", "pocas", "muchas", "nunca"],
     "constructor_tiempo": ["normal", "rapido", "lento"],
+    "constructor_descarga": ["normal", "momento", "no"],
     "constructor_precios": ["normales", "baratos", "caros"],
     "voces_interiores": ["clave", "siempre", "no"],
     "estres": ["suave", "fuerte", "no"],

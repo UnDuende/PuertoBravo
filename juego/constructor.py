@@ -46,7 +46,7 @@ AJ = Ajustes("constructor", {
     "soborno_inspector_pct": 50, "soborno_inspector_riesgo": 30,
     "obrero_jornal": 70, "obreros_max": 8, "obrero_calidad": 70, "vigilante_jornal": 50, "robo_obra_pct": 8, "robo_obra_parte": 30,
     "jornada_tu": 2, "jornada_horas": 6, "habilidad_jornada": 2, "compas_golpes": 8, "peon_paga": 75, "peon_horas": 6,
-    "portes_base": 60, "portes_unidad": 1, "entrega_dias": 1,
+    "portes_base": 60, "portes_unidad": 1, "entrega_dias": 1, "descarga_metros": 25, "descarga_minutos": 2,
     "robo_material_riesgo": 30, "robo_material_puntos": 40, "robo_material_max": 30, "noche_desde": 22, "noche_hasta": 6,
     "oficina_abre": 8, "oficina_cierra": 20,
     "defecto_pct": 40, "averias_max": 4, "incendio_pct": 0.3, "incendio_chapuza": 3, "incendio_dano": 30,
@@ -88,6 +88,8 @@ AJ = Ajustes("constructor", {
     "frases_jornada": [tr("Una jornada en la obra: {tarea}. La obra avanza un {avance} por ciento. Son las {hora}.")],
     "frases_peon": [tr("Una jornada de peón en la obra de la promotora. Te pagan {euros} euros. Son las {hora}.")],
     "frases_robar_material": [tr("Saltas la valla a oscuras y cargas {n} unidades de {material} en el vehículo.")],
+    "frases_descarga_obreros": [tr("Paras junto a la obra y la cuadrilla descarga sin que te bajes: {material}.")],
+    "frases_descarga_tu": [tr("Te bajas, descargas en la obra {material} y vuelves a subir.")],
     "frases_robar_pillado": [tr("Se enciende un foco y ladra un perro: el vigilante de la obra te ha visto. Llama a la policía.")],
     "frases_averia": [tr("En {edificio} aparece un problema: {averia}. Arreglarlo cuesta unos {euros} euros.")],
     "frases_incendio": [tr("Fuego en {edificio}: un cortocircuito y humo por las ventanas. Los daños son de {euros} euros.")],
@@ -1542,8 +1544,8 @@ def comprar_material(p, pid, pedido, entrega):
     return True
 
 
-def descargar(p, pid):
-    """Descargas en tu obra lo que llevas en el vehículo."""
+def descargar(p, pid, texto=""):
+    """Descargas en tu obra lo que llevas en el vehículo. `texto`: lo que se dice, si no es lo de siempre (descarga_obra.py)."""
     pr = proyecto(p, pid)
     o = (pr or {}).get("obra")
     st = estado(p)
@@ -1561,7 +1563,7 @@ def descargar(p, pid):
     st["carga"] = {}
     st["robado_carga"] = 0
     p.son("camion_descarga", cat="interfaz", vol=0.7)
-    p.decir(tr("Descargas en la obra: {m}.").format(m=txt), True)
+    p.decir(texto or tr("Descargas en la obra: {m}.").format(m=txt), True)
     return True
 
 

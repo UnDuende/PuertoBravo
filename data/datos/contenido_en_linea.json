@@ -1476,6 +1476,16 @@
    "prueba": "pruebas/test_carcel_fuera.py"
   },
   {
+   "id": "descarga_obra",
+   "nombre": "Descargar los materiales en tu obra con la X",
+   "modulo": "descarga_obra",
+   "motivo": "en un servidor no hay modo constructor, porque construir cambia el mapa de todos. Se juega en tu partida, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.9",
+   "entrada": "Al volante, junto a tu obra, con la X",
+   "prueba": "pruebas/test_184_constructor.py"
+  },
+  {
    "id": "fin_cita",
    "nombre": "Al acabar una cita: seguir juntos, acompañar o despedirse",
    "modulo": "fin_cita",

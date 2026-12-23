@@ -1059,7 +1059,7 @@ class VehiculosCalle:
                 g.vel = tope
 
     def vc_tecla_x(self):
-        """La X al volante: la manguera en un camión de bomberos, el gancho en una grúa y la camilla en una ambulancia."""
+        """La X al volante: la manguera en un camión de bomberos, el gancho en una grúa, la camilla en una ambulancia y la carga en tu obra."""
         v = self.j.veh
         if es_manguera(v):
             self.vc_alternar_manguera()
@@ -1067,8 +1067,9 @@ class VehiculosCalle:
             self.vc_grua()
         elif v is not None and (v.modelo.get("trabajo") == "ambulancia" or v.modelo.get("id") == "ambulancia"):
             self.camilla_x()                                     # la camilla de la ambulancia (trabajos.py, 1.8.3)
-        else:
-            self.decir(tr("Al volante, la X abre la manguera de un camión de bomberos, engancha o suelta un coche con una grúa y, en una ambulancia, despliega y recoge la camilla."), True)
+        elif not self.sis.descarga_obra.con_la_x(v):             # los materiales, en tu obra (descarga_obra.py, 1.8.9)
+            self.decir(tr("Al volante, la X abre la manguera de un camión de bomberos, engancha o suelta un coche con una grúa, despliega y recoge la camilla de una ambulancia "
+                          "y, con materiales cargados, los descarga junto a tu obra."), True)
 
     # ================================================================ el coche atropella a un peatón
     @staticmethod
