@@ -770,6 +770,7 @@ POR_DEFECTO = {
     "reconectar_minutos": 10,      # cuánto se le espera como mucho
     "notas_jugadores": "todas",    # en un servidor, oír las notas que dejan otros jugadores: todas, valoradas o nunca (1.8.3, social_red.py)
     "ecos_caidas": True,           # en un servidor, oír el eco de quien ha caído cerca hace poco (1.8.3, social_red.py)
+    "encargos_avisos": "mios",     # en un servidor, oír los encargos entre jugadores: todos, mios (solo los tuyos) o nunca (1.8.9, encargos_red.py)
     "radio_pirata": "completa",    # en un servidor, la radio pirata (boletín y sucesos de temporada): completa, corta o nunca (1.8.3)
     "contenido_en_linea": "todo",  # en un servidor, lo de sin conexión que quieres jugar: todo lo que el servidor tenga | basico | a_medida (contenido.py)
     **{"en_linea_" + _c: True for _c in ("vida", "oficios", "negocios", "clientela", "pesca", "delitos", "historias", "azar", "ciudad", "fiestas",
@@ -933,6 +934,7 @@ OPCIONES = {
     "dormir_calle_donde": ["todo", "calle", "coche"],
     "contactos_carcel_favores": ["normal", "pocas", "a_menudo", "nunca"],
     "notas_jugadores": ["todas", "valoradas", "nunca"],
+    "encargos_avisos": ["todos", "mios", "nunca"],
     "radio_pirata": ["completa", "corta", "nunca"],
     "golpe_reconocimiento": ["no", "si"],
     "disfraces": ["normal", "suave", "atentos", "no"],

@@ -6,7 +6,8 @@
 - El fondo mutuo: los jugadores aportan a un fondo común; quien cae recibe una ayuda de él, con un tope.
 - Padrinos: un jugador veterano se ofrece; uno nuevo le pide padrino y, al emparejarse, los dos cobran una ayuda.
 - Contratos con depósito: uno ofrece a otro jugador un dinero por un encargo de la lista; el servidor lo guarda en depósito.
-  Cuando quien encarga lo da por hecho, se paga; si lo anula antes de que se acepte, vuelve.
+  Cuando quien encarga lo da por hecho, se paga; si lo anula antes de que se acepte, vuelve. Desde la 1.8.9 los lleva
+  encargos.py, con sus plazos, junto a los encargos para cualquiera; aquí queda el mensaje de siempre.
 - Subastas: alguien subasta un artículo de la lonja; los demás pujan con depósito (al que superan se le devuelve). Al
   cerrar, el artículo va a quien más pujó y el dinero a quien subastó.
 - Las normas del servidor: quien lo lleva escribe sus normas (opción normas_servidor) y se leen al entrar.
@@ -23,8 +24,7 @@ from .idioma import es, tr
 NOMBRES_ALIANZA = ("Los del Muelle", "La Marisma", "Faro Norte", "Barrio Viejo Unido", "Las Gaviotas", "Los de Monteferro", "Cala Brava", "Puerto Libre")
 TITULARES = ("%s abre un negocio nuevo en el centro", "%s busca socios para un golpe limpio", "%s pide calma en las calles", "%s gana una carrera ilegal en el puerto",
              "%s dona dinero a las víctimas del temporal", "%s denuncia a la policía por abusos")
-ENCARGOS = ("llevar un paquete", "vigilar un local", "conducir en un golpe", "cubrir una entrega", "hacer de guardaespaldas")
-AJ = {"alianza_max": 12, "prensa_guardadas": 20, "fondo_ayuda": 500, "padrino_ayuda": 1000, "contrato_max": 50000, "subasta_horas": 2, "puja_min": 50}
+AJ = {"alianza_max": 12, "prensa_guardadas": 20, "fondo_ayuda": 500, "padrino_ayuda": 1000, "subasta_horas": 2, "puja_min": 50}
 
 
 class Comunidad:
@@ -50,10 +50,10 @@ class Comunidad:
     def comunidad_info(self, j):
         st = self._cm()
         return {"si": self._cm_si(), "normas": str(self.cfg.get("normas_servidor", "") or "")[:600], "nombres": list(NOMBRES_ALIANZA), "titulares": list(TITULARES),
-                "encargos": list(ENCARGOS), "fondo": int(st["fondo"]),
+                "encargos": [t[1] for t in self.encargos_def()["tipos"]], "fondo": int(st["fondo"]),
                 "alianzas": [{"id": k, "nombre": a["nombre"], "miembros": list(a["miembros"].values())} for k, a in st["alianzas"].items()],
                 "prensa": st["prensa"][-AJ["prensa_guardadas"]:],
-                "contratos": [c for c in st["contratos"] if j.cuenta in (c["de"], c["para"])],
+                "contratos": self.encargos_como_contratos(j),
                 "subastas": [dict(s, pujas=None) for s in st["subastas"]]}
 
     def _cm_enviar(self, j, **mas):
@@ -149,34 +149,7 @@ class Comunidad:
     def _so_m_cm_contrato(self, j, m):
         if not self._cm_si():
             return
-        st = self._cm()
-        accion = m.get("accion")
-        if accion == "ofrecer":
-            para = next((o for o in getattr(self, "jugadores", {}).values() if o.nombre == m.get("para") and o is not j), None)
-            try:
-                n, i = int(m.get("n")), int(m.get("i"))
-            except (TypeError, ValueError):
-                return
-            if para is None or not 1 <= n <= AJ["contrato_max"] or not 0 <= i < len(ENCARGOS):
-                return self._so_no(j, es("Ese contrato no se puede hacer."))
-            if not self._cobrar(j, n, es("el depósito de un contrato")):
-                return
-            st["contratos"].append({"id": self._cm_id(), "de": j.cuenta, "de_n": j.nombre, "para": para.cuenta, "para_n": para.nombre, "n": n, "que": ENCARGOS[i], "estado": "ofrecido"})
-            self._so_enviar(para, "cm_contrato", de=j.nombre, encargo=ENCARGOS[i], n=n)
-        else:
-            c = next((x for x in st["contratos"] if x["id"] == m.get("id")), None)
-            if c is None:
-                return
-            if accion == "aceptar" and c["para"] == j.cuenta and c["estado"] == "ofrecido":
-                c["estado"] = "aceptado"
-            elif accion == "hecho" and c["de"] == j.cuenta and c["estado"] == "aceptado":
-                st["contratos"].remove(c)
-                self._so_deber(c["para"], {"que": "dinero", "n": c["n"], "motivo": es("un contrato cumplido")})
-            elif accion == "anular" and c["de"] == j.cuenta and c["estado"] == "ofrecido":
-                st["contratos"].remove(c)
-                self._so_deber(c["de"], {"que": "dinero", "n": c["n"], "devuelto": 1, "motivo": es("el depósito de un contrato anulado")})
-                self._so_entregar(j)
-        self._so_guardar()
+        self.encargo_contrato(j, m)                             # desde la 1.8.9, son encargos entre jugadores (encargos.py)
         self._cm_enviar(j)
 
     # ------------------------------------------------------------------ subastas

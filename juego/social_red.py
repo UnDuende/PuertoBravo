@@ -21,6 +21,7 @@ from .i18n import tr, tr_servidor
 import math
 import random
 
+from . import encargos_red
 from .ajustes import Ajustes, hueco
 from .menus import Opcion
 
@@ -94,6 +95,7 @@ def configurar(datos):
     CAUSAS[:] = _validos(datos.get("notas_causas"), lambda x: str(x.get("texto", "")).strip(), CAUSAS_SERIE)
     ARTICULOS[:] = _validos(datos.get("lonja_articulos"), lambda x: x.get("clase") in CLASES and x.get("objeto"), ARTICULOS_SERIE)
     PRODUCTOS[:] = _validos(datos.get("mercado_productos"), lambda x: x.get("gancho"), PRODUCTOS_SERIE)
+    encargos_red.configurar(datos)
     SUCESOS[:] = _validos(datos.get("temporada_sucesos"), lambda x: x.get("efecto") in EFECTOS, SUCESOS_SERIE)
 
 
@@ -110,6 +112,7 @@ def para_servidor(datos):
         out["productos"] = [{k: x.get(k) for k in ("id", "nombre", "gancho", "min_pct", "max_pct", "referencia")} for x in PRODUCTOS]
         out["sucesos"] = [{k: x.get(k) for k in ("id", "nombre", "efecto", "valor", "minutos", "objetivo", "mapa", "lugares_tipo", "trabajos", "aporte_max",
                                                  "jugador_max", "anuncio", "fin_bien", "fin_mal")} for x in SUCESOS]
+        out.update(encargos_red.para_servidor())
         return out
     except (KeyError, TypeError, ValueError, AttributeError):
         return {}
@@ -218,16 +221,21 @@ class SocialRed:
     def _svm_social(self, m):
         d = self.so()
         que = str(m.get("que", ""))
+        if que in encargos_red.MENSAJES:
+            return self.sis.encargos_red.recibir(que, m)
         f = getattr(self, "_so_" + que, None) if que in MENSAJES else None
         if f is not None:
             f(d, m)
 
     def _svm_social_paga(self, m):
         """El servidor te paga lo de la lonja, te devuelve un depósito o te da un premio de temporada."""
-        from .i18n import tr_servidor
         n = max(0, int(m.get("n", 0)))
-        if n <= 0:
-            return
+        if n > 0:
+            self.cobro_red(n, m)
+            self.sv_guardar()
+
+    def cobro_red(self, n, m):
+        """Suma y dice lo que paga el servidor de parte de otro jugador (también el pago con número, de encargos_red.py)."""
         self.j.dinero += n
         if not m.get("devuelto"):
             self.j.stats["dinero_ganado"] = self.j.stats.get("dinero_ganado", 0) + n
@@ -236,7 +244,6 @@ class SocialRed:
         if m.get("espera"):
             texto += " " + _q(AJ_LONJA.frase("frases_espera"))
         self.decir(texto)
-        self.sv_guardar()
 
     def _so_cm(self, d, m):
         e = m.get("e")

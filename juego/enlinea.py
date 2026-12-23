@@ -38,8 +38,8 @@ SABE = ("rol", "radio", "pasajeros", "mis_vehiculos", "topes", "encargos",
         "talleres",
         # 1.8.3: la calle entre jugadores: notas y ecos, la lonja de encargos, el boletín económico y los sucesos de temporada
         "social",
-        # 1.8.6: lo que se juega en línea de lo que hay sin conexión, por perfiles (contenido.py; issues 154 y 155); y la alcaldía del servidor (alcaldia_red.py)
-        "contenido", "alcaldia")
+        # 1.8.6: lo que se juega en línea de lo que hay sin conexión, por perfiles (contenido.py; issues 154 y 155); la alcaldía del servidor (alcaldia_red.py); y los encargos entre jugadores (encargos_red.py, 1.8.9)
+        "contenido", "alcaldia", "encargos_jugadores")
 CANALES_ROL = {"ic": (tr("en personaje"), "chat_personaje"), "ooc": (tr("fuera de personaje"), "chat_fuera"), "yo": (tr("acción"), "chat_accion")}
 ORDENES_ROL = {"yo": "yo", "me": "yo", "ep": "ic", "ic": "ic", "fp": "ooc", "ooc": "ooc"}
 MAX_FICHA = 200

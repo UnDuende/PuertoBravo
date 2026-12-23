@@ -34,6 +34,7 @@ from .ciudad import Ciudad, liga_valida
 from .talleres import Talleres, talleres_validos
 from .social import Social
 from .comunidad import Comunidad
+from .encargos import Encargos
 from .contenido import AYUDA_CONTENIDO, Contenido, ORDENES_EN_CONTENIDO
 from .ajustes import AYUDA_AJUSTES, AjustesServidor, ORDENES_EN_AJUSTES
 from .clasificaciones import AYUDA_CLASIF, Clasificaciones, ORDENES_EN_CLASIF
@@ -71,8 +72,8 @@ FUNCIONES = ("vehiculos", "combate", "bandas", "barrios", "grupos", "propiedades
              "contenido",
              # cambiar las opciones del servidor desde el juego, para quien administra (issue 163)
              "ajustes",
-             # las clasificaciones y el Salón de la Fama (clasificaciones.py) y la alcaldía en línea (alcaldia.py), si quien lleva el servidor las enciende
-             "clasificaciones", "alcaldia")
+             # las clasificaciones y el Salón de la Fama (clasificaciones.py) y la alcaldía en línea (alcaldia.py), si quien lleva el servidor las enciende; y los encargos entre jugadores (encargos.py, 1.8.9)
+             "clasificaciones", "alcaldia", "encargos_jugadores")
 CANALES =("todos", "cerca", "banda", "priv", "grupo")
 CANALES_ROL = ("ic", "ooc", "yo")                 # en personaje, fuera de personaje y una acción
 # Órdenes que cualquiera puede escribir en el chat con una barra delante, también con un juego anterior a los canales de rol.
@@ -282,7 +283,7 @@ class Jugador:
 
 
 class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comunidad, Seguridad, Economia, Contenido, AjustesServidor, Clasificaciones,
-               MercadoPrecios, AlcaldiaServidor):
+               MercadoPrecios, AlcaldiaServidor, Encargos):
     def __init__(self, config=None, mundo=None, reloj_real=time.time):
         self.cfg = dict(CONFIG)
         self.cfg.update(config or {})
@@ -1520,6 +1521,7 @@ class Servidor(Bots, Trafico, Peatones, Policia, Ciudad, Talleres, Social, Comun
             else:
                 self.alm.poner(j.cuenta, partida=texto, dia_salida=self.dia, partida_juego=de)
                 j.gasto_pend, j.total_guardado = 0, self._dinero_de_partida(p)      # lo comprado hasta aquí ya está en el personaje
+                self.encargos_cobrado(j, p)                   # y lo que ha cobrado de otros jugadores (encargos.py, 1.8.9)
             if m.get("ya"):
                 self.alm.guardar()
                 self._enviar(j, {"t": "guardado"})

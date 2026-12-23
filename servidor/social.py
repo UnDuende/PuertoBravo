@@ -165,6 +165,7 @@ class Social:
         self.so_st["temporada"].setdefault("activo", None)
         self.so_st["temporada"].setdefault("programados", [])
         self.so_st["temporada"].setdefault("historial", [])
+        self.encargos_iniciar(st)         # los encargos entre jugadores y los pagos que faltan por cobrar (encargos.py, 1.8.9)
         self.so_ecos = []                 # donde ha caído alguien hace poco: solo en memoria
         self.so_oido = {}                 # cuenta -> lo que ya se le ha contado en esta vida del servidor
         self.so_t = {}                    # cuenta -> {qué: momento}: para no dejar que nadie lo llene todo
@@ -230,6 +231,7 @@ class Social:
         if not self._so_sabe(j):
             return
         self._so_enviar(j, "info", e=self.social_info(j))
+        self.encargos_entra(j)
         self._so_entregar(j)
 
     # ------------------------------------------------------------------ cada segundo
@@ -241,6 +243,7 @@ class Social:
         cambio = False
         if self._so_k % 30 == 0:
             cambio = self._so_caducar(ahora) or cambio
+            cambio = self.encargos_caducar(ahora) or cambio
         self.so_ecos = [e for e in self.so_ecos if ahora < e["fin"]]
         if self._so_k % 2 == 0:
             self._so_cercania()
@@ -516,7 +519,7 @@ class Social:
                 if parte < n:
                     quedan.append(dict(c, n=n - parte))
                 n = parte
-            self._enviar(j, {"t": "social_paga", "n": n, "motivo": c.get("motivo", ""), "devuelto": 1 if c.get("devuelto") else 0, "espera": bool(quedan)})
+            self._so_pagar(j, n, c.get("motivo", ""), 1 if c.get("devuelto") else 0, bool(quedan))
         if quedan:
             self.so_st["entregas"][str(j.cuenta)] = quedan
         else:

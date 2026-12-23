@@ -409,6 +409,17 @@ OPCIONES = (
        "momento y lo guarda en depósito; otro jugador lo cumple aunque no estén a la vez, y el servidor hace el cambio de una "
        "vez. Lo que no se cumple a tiempo, o se anula, vuelve a quien lo pidió. Con no, no hay lonja; los encargos que ya hay "
        "siguen guardados y vuelven cuando caducan."), SINO, "si"),
+    _o("encargos_jugadores", "social", tr("Encargos entre jugadores"),
+       tr("Con si, un jugador puede encargar a otro algo que hacer, de una lista: llevar un paquete, vigilar un local, conducir en un "
+       "golpe. El servidor le cobra la paga al momento y la guarda en depósito; otro jugador lo acepta y lo hace, y quien lo encargó lo "
+       "confirma para que cobre. Si nadie lo acepta, si no se hace a tiempo o si se retira antes de que lo acepten, el depósito vuelve "
+       "entero. Hace falta la versión 1.8.9 del juego o una posterior. Con no, no se dejan ni se aceptan más; los que ya hay se acaban "
+       "con sus plazos."), SINO, "si"),
+    _o("encargos_sin_respuesta", "social", tr("Encargos: si quien paga no contesta"),
+       tr("Qué se hace cuando un jugador dice que ha hecho un encargo y quien lo encargó no lo confirma ni lo rechaza en su plazo, que de "
+       "serie es de 72 horas. Con paga, cobra quien lo hizo; con devuelve, el depósito vuelve a quien lo encargó; con mitad, la mitad "
+       "para cada uno. Se dice a los dos. Un encargo ya aceptado se resuelve como estaba puesto al aceptarlo."), ELECCION, "paga",
+       valores=(("paga", tr("cobra quien lo hizo")), ("devuelve", tr("vuelve a quien lo encargó")), ("mitad", tr("la mitad para cada uno")))),
     _o("comunidad_jugadores", "social", tr("Comunidad de jugadores"),
        tr("Con si, desde el menú En línea los jugadores pueden fundar alianzas, publicar titulares en la prensa de los jugadores, aportar "
        "a un fondo mutuo que ayuda a quien cae, pedir u ofrecerse de padrino, hacer contratos con depósito y subastar artículos de la "

@@ -46,7 +46,8 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "ganaderia", "ganado_aprovecha", "apicultura", "riesgos_campo", "campo_vida", "campo_conflictos", "campo_crimen",
            "maquinaria_campo", "servicios_rurales", "emergencias_campo",      # la maquinaria de la granja; el voluntariado y las emergencias del pueblo
            "farmacia_clinica",      # el botiquín y las medicinas, encima de la salud
-           "peinado", "ropa_usada", "plazos_fijos")      # peinarse, y la ropa gastada: renovarla, arreglarla, tirarla o donarla      # la ganadería, la vida rural y lo malo del campo
+           "peinado", "ropa_usada", "plazos_fijos",
+           "encargos_red")      # peinarse, y la ropa gastada: renovarla, arreglarla, tirarla o donarla      # la ganadería, la vida rural y lo malo del campo
 
 _CLASES = []
 

@@ -2,7 +2,7 @@
 juego/social_red.py, que lo pasa al servidor, y servidor/social.py, que lo arbitra): las notas y los ecos, la lonja de
 encargos, el boletín económico del mercado negro y los sucesos de temporada."""
 from juego.i18n import tr
-from juego import social_red as S
+from juego import encargos_red as R, social_red as S
 
 
 def c(k, e, t="texto", ayuda="", **kw):
@@ -14,6 +14,7 @@ def c(k, e, t="texto", ayuda="", **kw):
 _G_NOT = tr("Las notas")
 _G_ECO = tr("Los ecos")
 _G_LON = tr("La lonja")
+_G_ENC = tr("Los encargos")
 _G_MER = tr("El mercado")
 _G_TEM = tr("La temporada")
 
@@ -46,6 +47,29 @@ _NUM_LONJA = {
 _FRASES_LONJA = {"frases_hecho": (tr("Al dejar un encargo"), "{n}, {articulo}, {precio}, {total}"), "frases_vendido": (tr("Al cumplir un encargo"), "{n}, {articulo}, {a}, {euros}"),
                  "frases_recibe": (tr("Al recibir lo que pediste"), "{n}, {articulo}, {de}"), "frases_devuelve": (tr("Si la entrega no vale"), "{n}, {articulo}"),
                  "frases_cobro": (tr("Al cobrar"), "{euros}, {motivo}"), "frases_espera": (tr("Si se pasa del tope por hora"), "")}
+_NUM_ENCARGOS = {
+    "por_jugador": (tr("Encargos puestos como mucho por jugador"), _G_ENC, "", 1, 20),
+    "aceptados_max": (tr("Encargos de otros aceptados a la vez como mucho"), _G_ENC, "", 1, 20),
+    "paga_min": (tr("Paga mínima, en euros"), _G_ENC, "", 1, 1000000),
+    "paga_max": (tr("Paga máxima, en euros"), _G_ENC, "", 1, 10000000),
+    "caduca_horas": (tr("Horas que espera a que alguien lo acepte"), _G_ENC, tr("Horas de verdad, no del juego. Pasadas, el depósito vuelve entero."), 1, 720),
+    "hacer_horas": (tr("Horas para hacerlo, desde que se acepta"), _G_ENC, tr("Pasadas, el depósito vuelve entero."), 1, 720),
+    "respuesta_horas": (tr("Horas para que conteste quien paga"), _G_ENC, tr("Pasadas, se resuelve como diga la opción del servidor: se paga, se devuelve o a medias."), 1, 720),
+    "minutos_minimos": (tr("Minutos que hay que esperar para darlo por hecho"), _G_ENC, tr("Para que nadie acepte y diga que está hecho al momento. Con cero, sin espera."), 0, 1440),
+    "rechazos_max": (tr("Veces que quien paga dice que no está hecho antes de cerrarse"), _G_ENC, tr("A la última, el depósito vuelve a quien lo encargó."), 1, 10),
+    "segundos_entre": (tr("Segundos de espera entre dos encargos"), _G_ENC, tr("Con cero, sin espera."), 0, 600),
+    "lista_max": (tr("Encargos de otros como mucho en la lista"), _G_ENC, "", 5, 200),
+}
+_H = "{que}, {de}, {quien}, {n}, {plazo}, {sin}"
+_FRASES_ENCARGOS = {
+    "frases_puesto": (tr("Al dejar uno"), _H), "frases_nuevo": (tr("Cuando otro deja uno para cualquiera"), _H), "frases_para_ti": (tr("Cuando te ofrecen uno a ti"), _H),
+    "frases_aceptas": (tr("Al aceptar uno"), _H), "frases_aceptado": (tr("Cuando aceptan el tuyo"), _H), "frases_dejas": (tr("Al dejar sin hacer uno aceptado"), _H),
+    "frases_dejado": (tr("Cuando dejan sin hacer el tuyo"), _H), "frases_dices_hecho": (tr("Al decir que está hecho"), _H), "frases_hecho": (tr("Cuando te dicen que el tuyo está hecho"), _H),
+    "frases_pagas": (tr("Al pagarlo"), _H), "frases_rechazas": (tr("Al decir que no está hecho"), _H), "frases_rechazado": (tr("Cuando te dicen que no está hecho"), _H),
+    "frases_cerrado": (tr("Cuando se cierra sin que cobres"), _H), "frases_vencido": (tr("Cuando se te pasa el plazo de hacerlo"), _H),
+    "frases_caducado": (tr("Cuando nadie acepta el tuyo a tiempo"), _H), "frases_pendiente": (tr("Al entrar, con uno por hacer"), _H),
+    "frases_sin_paga": (tr("Qué pasa si quien paga no contesta: se paga"), ""), "frases_sin_devuelve": (tr("Qué pasa si quien paga no contesta: se devuelve"), ""),
+    "frases_sin_mitad": (tr("Qué pasa si quien paga no contesta: a medias"), "")}
 _NUM_MERCADO = {
     "dia_boletin": (tr("Día de la semana del boletín"), _G_MER, tr("0 es el lunes; 6, el domingo."), 0, 6),
     "hora_boletin": (tr("Hora del juego del boletín"), _G_MER, "", 0, 23),
@@ -100,6 +124,12 @@ ESQUEMAS = {
         c("precio_min", tr("Precio mínimo de cada uno"), "entero", minimo=1, maximo=1000000, defecto=10),
         c("precio_max", tr("Precio máximo de cada uno"), "entero", minimo=1, maximo=1000000, defecto=100),
         c("cantidad_max", tr("Cuántos como mucho en un encargo"), "entero", minimo=1, maximo=999, defecto=10)]},
+    "ajuste_encargos_servidor": {"titulo": tr("Encargos entre jugadores: números y frases"),
+                                 "resumen": lambda d: tr("{a} por jugador, desde {b} euros").format(a=d.get("por_jugador", 3), b=d.get("paga_min", 100)),
+                                 "campos": _campos(R.AJ, _NUM_ENCARGOS, _FRASES_ENCARGOS)},
+    "encargo_tipo": {"titulo": tr("Lo que se puede encargar a otro jugador"), "resumen": lambda d: str(d.get("nombre", "?")), "campos": [
+        c("id", tr("Identificador"), req=True),
+        c("nombre", tr("Qué hay que hacer"), req=True, ayuda=tr("En minúscula, con el verbo delante: «llevar un paquete». Los jugadores no escriben nada: eligen de esta lista."))]},
     "ajuste_mercado_servidor": {"titulo": tr("Boletín económico: números y frases"),
                                 "resumen": lambda d: tr("Cada semana, a las {h}; los precios se mueven un {p} por ciento").format(h=d.get("hora_boletin", 9), p=d.get("paso_pct", 8)),
                                 "campos": _campos(S.AJ_MERCADO, _NUM_MERCADO, _FRASES_MERCADO)},
@@ -139,6 +169,8 @@ SECCIONES = [("notas_servidor", tr("Notas y ecos de los jugadores: números y fr
              ("notas_causas", tr("Cómo ha caído alguien, para su eco"), "nota_causa"),
              ("lonja_servidor", tr("Lonja de encargos: números y frases"), "ajuste_lonja_servidor"),
              ("lonja_articulos", tr("Lo que se puede pedir en la lonja"), "lonja_articulo"),
+             ("encargos_servidor", tr("Encargos entre jugadores: números y frases"), "ajuste_encargos_servidor"),
+             ("encargos_tipos", tr("Lo que se puede encargar a otro jugador"), "encargo_tipo"),
              ("mercado_servidor", tr("Boletín económico: números y frases"), "ajuste_mercado_servidor"),
              ("mercado_productos", tr("Productos del mercado negro"), "mercado_producto"),
              ("temporada_servidor", tr("Sucesos de temporada: números y frases"), "ajuste_temporada_servidor"),
