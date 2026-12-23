@@ -44,6 +44,7 @@ TECLAS = {
         ("F", tr("subir a un vehículo o bajarte. También a un tranvía parado en su parada o al tren parado en la estación, para llevártelo")),
         (tr("Mayúsculas F"), tr("en un servidor, sacar a otro jugador de su vehículo y quedártelo: tiene que ir despacio y estar a tu lado")),
         ("Q", tr("fija al enemigo más cercano; púlsala otra vez para pasar al siguiente. Mayúsculas Q fija a cualquiera")),
+        (tr("Alt Q"), tr("cambia a quién fija la Q: a todos los enemigos, solo a las bandas, solo a la policía o solo a los peatones. Mayúsculas Q sigue fijando a cualquiera")),
         (tr("Inicio"), tr("cómo va el enemigo fijado: entero, tocado, malherido, a punto de caer o huyendo, y a cuántos metros está")),
         (tr("Números del 1 al 9"), tr("eligen arma. La coma pasa a la siguiente y Mayúsculas coma a la anterior")),
         ("0", tr("guarda el arma que llevas en la mano y te quedas con los puños, sin perderla: así nadie te pregunta por ella al hablar. Otra pulsación la vuelve a sacar")),

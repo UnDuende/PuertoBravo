@@ -1926,6 +1926,8 @@ from . import esquema_sucesos_entorno  # noqa: E402  (dónde sale cada suceso ca
 esquema_sucesos_entorno.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_policia_equipo  # noqa: E402  (la policía: rendirse, el compañero de patrulla, la unidad que recoge, el rango y la cámara corporal; antes que el ámbito para que sus secciones también lo reciban)
 esquema_policia_equipo.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_calle_cielo  # noqa: E402  (los avisos a medias, el helicóptero que dispara, el cielo, los nombres de los peatones y cruzarte con quien conoces)
+esquema_calle_cielo.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_acuicultura  # noqa: E402  (la acuicultura: el estanque de engorde y sus especies)
 esquema_acuicultura.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_conservera  # noqa: E402  (el ahumadero y las conservas: el ajuste y las recetas)

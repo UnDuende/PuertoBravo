@@ -51,6 +51,18 @@ def como_depende(d):
     return Depende(*tuple(d))
 
 
+_APP = [None]
+
+
+def usar_app(app):
+    """La aplicación en marcha (app.py), para las opciones que abren un menú propio: opciones() no la recibe."""
+    _APP[0] = app
+
+
+def la_app():
+    return _APP[0]
+
+
 def marcar(o, clave=None, nombre=None, depende=None):
     """Apunta en una opción su clave, su nombre (sin el valor) y de qué depende."""
     o.clave = clave

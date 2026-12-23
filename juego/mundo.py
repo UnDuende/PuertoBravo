@@ -146,6 +146,9 @@ SECCIONES_FORO_183 = ("detenidos_banda", "astillero", "mejoras_barco", "espectac
 # Cansarse al correr, caerse de la moto, las puertas de los pasajeros y los eléctricos (aliento_motos.json): aliento.py, motos.py,
 # pasajeros.py y vehiculos_electricos.py
 SECCIONES_ALIENTO_MOTOS = ("aliento", "caidas_moto", "puertas_pasajeros", "vehiculos_electricos")
+# La calle, la policía y el cielo (calle_cielo.json, 1.8.9): los avisos de policía que se quedan a medias, el helicóptero que dispara, los
+# aparatos que cruzan el cielo, los nombres de los peatones y cruzarte con quien conoces
+SECCIONES_CALLE_CIELO = ("aviso_pendientes", "helicoptero_ataque", "cielo_ambiente", "aparatos_cielo", "nombres_gente", "gente_conocida")
 # Las ayudas de accesibilidad de la 1.8.3 (accesibilidad.json, accesibilidad.py): los números y las frases de la velocidad del
 # juego, el tiempo de más y los minijuegos de reflejos, y los perfiles de ayudas del asistente del primer arranque
 SECCIONES_ACCESIBILIDAD = ("accesibilidad", "perfiles_ayudas", "orientacion", "exploracion", "bordes", "volante", "copiloto", "amenazas", "mira")
@@ -620,6 +623,13 @@ def cargar_datos(con_mods=True, traducir=True):
         v = alm.get(clave, [])
         d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
     try:
+        cci = _leer_json(os.path.join(rutas.DATOS, "calle_cielo.json"))
+    except (OSError, ValueError):
+        cci = {}                                               # unos datos antiguos, sin el archivo: la calle y el cielo valen lo de serie
+    for clave in SECCIONES_CALLE_CIELO:
+        v = cci.get(clave, [])
+        d[clave] = [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
+    try:
         mvd = _leer_json(os.path.join(rutas.DATOS, "mente_vida.json"))
     except (OSError, ValueError):
         mvd = {}                                               # unos datos antiguos, sin el archivo: la mente y la vida que sigue valen lo de serie
@@ -906,7 +916,7 @@ def cargar_datos(con_mods=True, traducir=True):
     if con_mods and os.path.isdir(rutas.MODS):
         from . import cifrado
         secciones_mod = ("armas", "objetos", "vehiculos", "carreras", "misiones", "comidas", "personajes") + SECCIONES_VIDA + gente.SECCIONES[1:] + SECCIONES_PRIVADAS + SECCIONES_FERROCARRIL + SECCIONES_OCIO + SECCIONES_ACUSTICA + SECCIONES_LIMPIEZA + SECCIONES_IGLESIAS + SECCIONES_ESTADIO + SECCIONES_TRABAJOS_MUNDO + SECCIONES_MUSEOS + SECCIONES_JUSTICIA + SECCIONES_TALLERES + SECCIONES_TACTICA + SECCIONES_BANDA_PROPIA + SECCIONES_VEHICULOS_CALLE + SECCIONES_VIDA_PROT + SECCIONES_MEJORAS + SECCIONES_TRUCOS + SECCIONES_FORO_183 + SECCIONES_ALIENTO_MOTOS + SECCIONES_SERVIDOR_SOCIAL + SECCIONES_MENTE_VIDA + SECCIONES_ACCESIBILIDAD + SECCIONES_FORO_183C + SECCIONES_AGENDA_AYUDAS + SECCIONES_FAMILIA + SECCIONES_OCIO_MESA + SECCIONES_CRIMEN_MEMORIA + SECCIONES_MUNDO_CUENTA + SECCIONES_PODER + SECCIONES_GOLPES_OFICIOS + SECCIONES_MUDANZA + SECCIONES_FAMILIA_PELIGRO + SECCIONES_FAMILIA_VIDA + SECCIONES_SOCIAL_FORO + SECCIONES_FORO_BANDA + SECCIONES_JOYERIA + SECCIONES_CONSTRUCTOR + SECCIONES_ALCALDIA +SECCIONES_PORTATIL + SECCIONES_CAOS + SECCIONES_POLICIA_GOLPES + SECCIONES_VIDA_COTIDIANA + SECCIONES_INQUILINOS + SECCIONES_EVOLUCION + SECCIONES_CARRETERA + SECCIONES_CONTENIDO_EN_LINEA
-        secciones_mod += SECCIONES_CLASIFICACIONES
+        secciones_mod += SECCIONES_CLASIFICACIONES + SECCIONES_CALLE_CIELO
         secciones_mod += SECCIONES_SUENOS_NOCHE + SECCIONES_MARLI + SECCIONES_VIDA_HONRADA + SECCIONES_VIDA_CIVICA + SECCIONES_ESTILOS + SECCIONES_ALMACENES + SECCIONES_RELACIONES + SECCIONES_NATURALEZA
         nombres = sorted(os.listdir(rutas.MODS))
         choques = choques_mods.Choques()                         # de dónde viene cada entrada, para avisar de lo que se pisa (issues 180 y 182)
@@ -1168,6 +1178,7 @@ def configurar_modulos(d):
     from . import foro_banda, proteccion_barrios, prestamo_vehiculos, tareas_grupo, antiguo_dueno, reserva_policia, duracion_dia, policia_equipo, academia_policia, policia_dureza      # noqa: F401  (tu banda y tu placa, 1.8.3: apuntan sus ajustes al cargarse)
     from . import contrabando_pesado                           # noqa: F401  (el contrabando en los tráileres: apunta sus ajustes al cargarse)
     from . import agronomia, sanidad_cultivos, registro_productos, certificacion_campo, agua_campo     # noqa: F401  (el campo: apuntan sus ajustes al cargarse)
+    from . import aviso_pendientes, cielo_ambiente, gente_conocida, helicoptero_ataque, nombres_gente      # noqa: F401  (la calle y el cielo: apuntan sus ajustes al cargarse)
     ajustes.configurar_todos(d)
     from . import acustica                                       # cómo suena el mundo: grupos, ecos, suelas, lluvia y locales
     acustica.configurar(d)

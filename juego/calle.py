@@ -84,7 +84,7 @@ def voz_tono(p):
 
 def quien(p, minuscula=False):
     f = getattr(p, "ficha", None)
-    if f and f.get("presentado") and f.get("nombre"):
+    if f and (f.get("presentado") or getattr(p, "nombre_tuyo", False)) and f.get("nombre"):
         return f["nombre"]
     t = tr("Una mujer") if genero_de(p) == "m" else tr("Un hombre")
     return t.lower() if minuscula else t
@@ -428,6 +428,9 @@ class Calle:
     # ------------------------------------------------------------------ 3. peatones que hablan entre ellos
     def pareja_de_paseo(self, p):
         """A veces la gente pasea de dos en dos: quien acaba de salir a la calle lleva a alguien al lado."""
+        if self.sis.gente_conocida.al_salir(p):                  # es alguien que conoces (gente_conocida.py): va a lo suyo
+            return None
+        self.sis.nombres_gente.al_salir(p)                       # o lleva uno de los nombres de tu lista (nombres_gente.py)
         if random.random() >= aj("parejas") / 100.0:
             return None
         q = Persona("civil", 0, 0)
@@ -435,6 +438,7 @@ class Calle:
         q.u = p.u - 1.4 * p.sentido
         self._pos_perimetro(q)
         self.personas.append(q)
+        self.sis.nombres_gente.al_salir(q)
         return q
 
     def _charla_peatones(self, dt):
@@ -885,6 +889,7 @@ class Calle:
                 if h["t_megafono"] <= 0:
                     h["t_megafono"] = random.uniform(22, 38)
                     self._heli_voz(tr("Helicóptero de la policía: ") + random.choice(LISTAS["megafono"]))
+            self.sis.helicoptero_ataque.actualizar(h, dt)        # y con la búsqueda al máximo, dispara (helicoptero_ataque.py)
         elif h["estado"] == "busca":
             h["t_busca"] -= dt
             a_la_vista = not oculto and math.hypot(x - h["centro"][0], y - h["centro"][1]) < radio * 2

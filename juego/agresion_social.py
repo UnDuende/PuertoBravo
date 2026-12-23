@@ -176,6 +176,22 @@ class AgresionSocial(Subsistema):
         p.cambiar_animo(-AJ.entero("animo_muerte"))
         p.decir(frase("frases_muere", pers), True)
 
+    def en_la_calle(self, pid, pers, muere=False):
+        """Le has atacado a pie, al cruzártelo por la calle (gente_conocida.py). El delito, los testigos y la ambulancia los pone
+        el combate, como con cualquiera; aquí, lo que queda de lo vuestro."""
+        p = self.p
+        r = self._fin_relacion(pid, muerte=muere)
+        if muere:
+            st = self.j.agresion_social
+            st.muertos[pid] = {"nombre": pers.get("nombre", ""), "dia": p.dia}
+            st.miedo.pop(pid, None)
+            self.j.stats["conocidos_muertos"] = self.j.stats.get("conocidos_muertos", 0) + 1
+        else:
+            r["afinidad"] = max(0, int(r.get("afinidad", 0)) - AJ.entero("afinidad_herida"))
+            self.j.agresion_social.miedo[pid] = p.dia
+            p.son("ruptura", cat="interfaz")
+        p.cambiar_animo(-AJ.entero("animo_muerte" if muere else "animo_herida"))
+
 
 def opciones(lista_p, depende):
     """La opción, en Vida, reputación y consecuencias, con las demás de que te lleve alguien que conoces (menus_opciones.py)."""

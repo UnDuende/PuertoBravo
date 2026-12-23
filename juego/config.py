@@ -504,6 +504,13 @@ POR_DEFECTO = {
     "coches_obstaculo": True,      # a pie, los vehículos parados no se atraviesan: se chocan como una pared de chapa, con aviso antes
     "bomberos_acuden": True,       # los restos de un vehículo que revienta arden un rato y acude un camión de bomberos a apagarlos
     "bomberos_manguera": True,     # de bombero, o en un camión de bomberos, el fuego al que acudes sigue hasta que lo apagas tú con la manguera (1.8.3)
+    "helicoptero_dispara": True,   # ese helicóptero también dispara, avisando antes, según policia_dureza (helicoptero_ataque.py, foro)
+    "fijar_filtro": "todos",       # a quién fija la Q: todos | bandas | policia | peatones; Alt Q lo cambia (fijar_filtro.py, foro)
+    "cielo_ambiente": "normal",    # aviones y helicópteros que cruzan el cielo, solo de oído: no | pocos | normal | muchos (cielo_ambiente.py, foro)
+    "cielo_avisos": "primera",     # decir qué aparato pasa: primera | siempre | no
+    "nombres_peatones": "no",      # peatones con los nombres de tu lista: no | pocos | mitad | todos (nombres_gente.py, issue 304)
+    "nombres_lista": [],           # esa lista: [{"n": nombre, "g": "h", "m" o ""}]
+    "conocidos_calle": "normal",   # cruzarte por la calle con gente que conoces: no | pocas | normal | muchas (gente_conocida.py, issue 304)
     "helicoptero_policia": False,  # con el nivel de búsqueda más alto, un helicóptero te localiza desde el aire
     "ventaja_mision": True,        # tras ser detenido o caer, al volver a un tramo de despistar a la policía, unos segundos antes de que te busquen
     "controles_pinchos": True,     # con mucha búsqueda, la policía corta la calle por delante con un control y tira bandas de pinchos (persecucion.py)
@@ -733,6 +740,7 @@ POR_DEFECTO = {
     "policia_suspension_dias": 3,  # días de suspensión de empleo y sueldo (con curso, la mitad)
     "policia_caducan": "normal",   # los apercibimientos caducan: nunca | lento | normal | rapido (vida.json, policia_oficio)
     "policia_rigor": "normal",     # el rigor de asuntos internos: normal | estricto | tolerante (1.8.4, foro, agente.py)
+    "policia_aviso_plazo": "normal",   # cerrar solo un aviso con sospechosos que no avanza: no | largo | normal | corto (aviso_pendientes.py, foro)
     "policia_refuerzos": True,     # de servicio, pedir refuerzos por la emisora (agente_servicio.py)
     "policia_traslado": "unidad",  # los detenidos: unidad (se los lleva una unidad) | tu (los llevas tú a comisaría)
     "policia_taquilla": True,      # la taquilla de la comisaría: uniforme y dotación del turno
@@ -842,6 +850,12 @@ OPCIONES = {
     "policia_pruebas": ["pruebas", "armas", "no"],
     "policia_denuncias": ["pocas", "normal", "muchas"],
     "policia_academia": ["directo", "corta", "normal", "larga"],
+    "policia_aviso_plazo": ["no", "largo", "normal", "corto"],
+    "fijar_filtro": ["todos", "bandas", "policia", "peatones"],
+    "cielo_ambiente": ["no", "pocos", "normal", "muchos"],
+    "cielo_avisos": ["primera", "siempre", "no"],
+    "nombres_peatones": ["no", "pocos", "mitad", "todos"],
+    "conocidos_calle": ["no", "pocas", "normal", "muchas"],
     "policia_dureza": ["suave", "normal", "dura", "implacable"],
     "policia_sobornos": ["normal", "pocos", "muchos", "nunca"],
     "policia_represalias": ["normal", "pocas", "muchas", "nunca"],

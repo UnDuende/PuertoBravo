@@ -342,6 +342,8 @@ def donde_txt(p, pers):
     """Dónde anda ahora, dicho para la ficha."""
     if retenida(p, pers):
         return p.fp_retenido_txt()
+    if p.sis.gente_conocida.al_lado(pers["id"]):
+        return tr("Os habéis cruzado por la calle y está a tu lado.")
     l = base(p, pers)
     nom = p.nombre_lugar(l) if l is not None else tr("su sitio")
     if sin_otro_sitio(p, pers):                                  # se ha mudado contigo desde otra localidad (foro 907)
@@ -378,6 +380,8 @@ def juntos(p, pers):
         return False
     if p.acompanante and p.acompanante.get("pid") == pid:
         return True
+    if p.sis.gente_conocida.al_lado(pid):
+        return True                                              # te la has cruzado por la calle y la tienes al lado (gente_conocida.py)
     if junto_a_su_coche(p, pers):
         return True                                              # te lleva o te recoge en su coche, y vas en él o a su lado
     aqui = p.lugar_cercano(16)

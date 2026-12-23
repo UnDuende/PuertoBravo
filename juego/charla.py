@@ -108,6 +108,8 @@ class Charla:
                 return
             self.decir(self.motivo_no_hablar() or tr("No tienes a nadie al lado para hablar. Acércate a alguien: el radar, con Tabulador, te dice quién hay cerca."), True)
             return
+        if self.sis.gente_conocida.hablar(q):                    # alguien que conoces y te has cruzado (gente_conocida.py)
+            return
         f = ficha(q)
         if f["ofendido"]:
             self.son("rechazo", cat="interfaz")
