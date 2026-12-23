@@ -44,7 +44,10 @@
         "peinado",
         "ropa_usada",
         "loteria",
-        "dependiente"
+        "dependiente",
+        "cesta_ropa",
+        "ventanilla_comida",
+        "acciones_lugar"
       ],
       "funciones": []
     },
@@ -56,7 +59,8 @@
         "mudanza",
         "domicilio",
         "casa_encargo",
-        "antiguo_dueno"
+        "antiguo_dueno",
+        "casa_limpia"
       ],
       "funciones": []
     },
@@ -173,7 +177,8 @@
         "funeraria_propia",
         "carpinteria_ataudes",
         "ceder",
-        "constructor"
+        "constructor",
+        "recuperar_regalo"
       ],
       "funciones": [
         "_cobrar_negocios",
@@ -237,6 +242,7 @@
         "menus_trabajos_mundo",
         "faenas",
         "ferrocarril",
+        "ferrocarril_sucesos",
         "vida",
         "oficios_jugados",
         "asignaturas",
@@ -384,7 +390,8 @@
         "familia_peligro",
         "familia_prota",
         "ninera",
-        "ropa_hijos"
+        "ropa_hijos",
+        "vida_en_casa"
       ],
       "funciones": []
     },
@@ -492,7 +499,8 @@
         "fiestas",
         "fiestas_mas",
         "iglesias",
-        "museos"
+        "museos",
+        "criptas_museo"
       ],
       "funciones": []
     },
@@ -561,7 +569,8 @@
         "enlinea",
         "contenido_red",
         "contenido_arbitro",
-        "arsenal_red"
+        "arsenal_red",
+        "encargos_red"
       ],
       "funciones": []
     },
@@ -743,7 +752,14 @@
         "ropa_olor: no",
         "peinarse: no",
         "envejecer: no",
-        "cuerpo_cambia: no"
+        "cuerpo_cambia: no",
+        "fin_cita: no",
+        "pareja_invita: no",
+        "vida_en_casa: no",
+        "embarazo_mimos: no",
+        "cocina_pasos: no",
+        "limpiar_casa: no",
+        "puerta_sucio: no"
       ],
       "desc": "Misiones, coches, bandas y policía. Se apagan la vida social, la familia, el campo y las necesidades, y sus aplicaciones se esconden del móvil. No se borra nada de tu partida."
     },
@@ -752,10 +768,13 @@
       "nombre": "vida completa",
       "valores": [
         "vida_realista: sí",
-        "tener_hijos: sí"
+        "tener_hijos: sí",
+        "cocina_pasos: sencillo",
+        "limpiar_casa: suave",
+        "puerta_sucio: suave"
       ],
       "enciende": "accion",
-      "desc": "Todo encendido: la vida social, la familia, los hijos, el campo, el hambre y el sueño."
+      "desc": "Todo encendido: la vida social, la familia, los hijos, el campo, el hambre y el sueño, y también cocinar por pasos y limpiar la casa."
     }
   ]
 }
