@@ -53,35 +53,35 @@ AJ = Ajustes("clima", {
 }, cero=("dias_estacion", "cambia_variado", "cambia_muy", "prevision_pct", "ola_dano", "calado_pct", "saqueo_pct", "garaje_pct", "garaje_dano",
          "inflar_pillado_pct", "inflar_multa", "carterista_min", "carterista_max"))
 
-# Cada tiempo: {"id", "nombre" (en minúscula), "cielo" (lo que dice la T), "anuncio" y "fin" (al empezar y al acabar),
+# Cada tiempo: {"id", "nombre" (en minúscula), "cielo" (lo que dice la T), "anuncio" y "fin" (al empezar y al acabar), "anuncio_corto" (con los avisos cortos),
 # "sonido" y "vol" (su fondo en bucle), "lluvia" (si llueve: el asfalto mojado y la lluvia de siempre), "temporal" (solo
 # con la opción de temporales), "peso_primavera"... (cuánto sale en cada estación), "horas_min" y "horas_max", "vista"
 # (lo que ven la policía y los testigos: 1 es lo normal), "sed", "viento" (golf, paracaídas y vuelo), "pesca" (lo que
 # tardan en picar), "peatones", "trafico", "ferry_cierra", "mar_peligro", "inunda" (gota fría), "sirena" (la del ferry)}
 TIEMPOS_SERIE = [
-    {"id": "lluvia", "nombre": tr("lluvia"), "cielo": tr("Llueve."), "anuncio": [tr("Empieza a llover. El asfalto mojado alarga las frenadas.")],
+    {"id": "lluvia", "nombre": tr("lluvia"), "cielo": tr("Llueve."), "anuncio": [tr("Empieza a llover. El asfalto mojado alarga las frenadas.")], "anuncio_corto": [tr("Empieza a llover.")],
      "fin": [tr("Deja de llover.")], "sonido": "", "vol": 0.0, "lluvia": True,
      "peso_primavera": 30, "peso_verano": 8, "peso_otono": 35, "peso_invierno": 30, "horas_min": 2, "horas_max": 7,
      "vista": 0.9, "sed": 1.0, "viento": 1.2, "pesca": 1.0, "peatones": 0.8, "trafico": 1.0},
-    {"id": "niebla", "nombre": tr("niebla"), "cielo": tr("Hay niebla espesa: se ve muy poco."), "anuncio": [tr("Entra la niebla desde el mar. Se ve muy poco: la policía y los testigos tampoco ven bien.")],
+    {"id": "niebla", "nombre": tr("niebla"), "cielo": tr("Hay niebla espesa: se ve muy poco."), "anuncio": [tr("Entra la niebla desde el mar. Se ve muy poco: la policía y los testigos tampoco ven bien.")], "anuncio_corto": [tr("Entra la niebla.")],
      "fin": [tr("La niebla se levanta.")], "sonido": "tiempo_niebla", "vol": 0.35, "sirena": True,
      "peso_primavera": 15, "peso_verano": 5, "peso_otono": 25, "peso_invierno": 25, "horas_min": 2, "horas_max": 6,
      "vista": 0.55, "sed": 1.0, "viento": 0.6, "pesca": 1.1, "peatones": 0.85, "trafico": 0.85},
-    {"id": "levante", "nombre": tr("levante"), "cielo": tr("Sopla levante, fuerte y racheado."), "anuncio": [tr("Se levanta el viento de levante. Sopla fuerte: el mar se riza, en el golf y en el aire se nota, y los peces no pican.")],
+    {"id": "levante", "nombre": tr("levante"), "cielo": tr("Sopla levante, fuerte y racheado."), "anuncio": [tr("Se levanta el viento de levante. Sopla fuerte: el mar se riza, en el golf y en el aire se nota, y los peces no pican.")], "anuncio_corto": [tr("Se levanta el levante.")],
      "fin": [tr("Amaina el levante.")], "sonido": "tiempo_levante", "vol": 0.35,
      "peso_primavera": 20, "peso_verano": 25, "peso_otono": 15, "peso_invierno": 10, "horas_min": 3, "horas_max": 10,
      "vista": 1.0, "sed": 1.15, "viento": 2.2, "pesca": 1.8, "peatones": 0.8, "trafico": 1.0},
-    {"id": "calor", "nombre": tr("calor"), "cielo": tr("Hace un calor sofocante."), "anuncio": [tr("Aprieta el calor. Bebe agua: a mediodía la gente se refugia a la sombra.")],
+    {"id": "calor", "nombre": tr("calor"), "cielo": tr("Hace un calor sofocante."), "anuncio": [tr("Aprieta el calor. Bebe agua: a mediodía la gente se refugia a la sombra.")], "anuncio_corto": [tr("Aprieta el calor.")],
      "fin": [tr("Corre algo de brisa: el calor afloja.")], "sonido": "tiempo_calor", "vol": 0.3, "sombra": True,
      "peso_primavera": 10, "peso_verano": 45, "peso_otono": 5, "peso_invierno": 0, "horas_min": 4, "horas_max": 10,
      "vista": 1.0, "sed": 1.8, "viento": 0.5, "pesca": 1.2, "peatones": 1.0, "trafico": 1.0},
     {"id": "temporal", "nombre": tr("temporal en la costa"), "cielo": tr("Hay temporal en la costa: el mar está bravo."), "temporal": True,
-     "anuncio": [tr("Temporal en la costa: las olas saltan por encima del espigón. Capitanía cierra el puerto y no sale ningún ferry; navegar ahora es peligroso.")],
+     "anuncio": [tr("Temporal en la costa: las olas saltan por encima del espigón. Capitanía cierra el puerto y no sale ningún ferry; navegar ahora es peligroso.")], "anuncio_corto": [tr("Temporal en la costa.")],
      "fin": [tr("El temporal amaina. El ferry vuelve a salir.")], "sonido": "tiempo_temporal", "vol": 0.45, "lluvia": True, "costa": True,
      "peso_primavera": 6, "peso_verano": 2, "peso_otono": 12, "peso_invierno": 14, "horas_min": 4, "horas_max": 12,
      "vista": 0.8, "sed": 1.0, "viento": 2.6, "pesca": 3.0, "peatones": 0.6, "trafico": 0.8, "ferry_cierra": True, "mar_peligro": True},
     {"id": "gota_fria", "nombre": tr("gota fría"), "cielo": tr("Gota fría: las calles están inundadas."), "temporal": True,
-     "anuncio": [tr("¡Gota fría! Cae una tromba de agua y las calles se inundan. Los coches se calan en los charcos, los garajes cogen agua, y en las tiendas inundadas el agua se lleva el género.")],
+     "anuncio": [tr("¡Gota fría! Cae una tromba de agua y las calles se inundan. Los coches se calan en los charcos, los garajes cogen agua, y en las tiendas inundadas el agua se lleva el género.")], "anuncio_corto": [tr("¡Gota fría!")],
      "fin": [tr("Deja de diluviar. El agua de las calles empieza a bajar.")], "sonido": "tiempo_gota_fria", "vol": 0.45, "lluvia": True, "inunda": True,
      "peso_primavera": 3, "peso_verano": 0, "peso_otono": 10, "peso_invierno": 2, "horas_min": 3, "horas_max": 6,
      "vista": 0.75, "sed": 1.0, "viento": 1.5, "pesca": 2.0, "peatones": 0.4, "trafico": 0.5},
@@ -92,13 +92,13 @@ TIEMPOS = {t["id"]: dict(t) for t in TIEMPOS_SERIE}
 # "peatones", "trafico", "comida" (lo que multiplica los precios de comer), "patrullas" (de más), "carteristas" (por
 # ciento cada rato entre la gente), "playa" (gente en los barrios de playa: 1 es lo normal), "ambiente" (frase de la T)}
 ESTACIONES_SERIE = [
-    {"id": "primavera", "nombre": tr("primavera"), "anuncio": [tr("Empieza la primavera: los naranjos huelen a azahar y las terrazas se llenan otra vez.")],
+    {"id": "primavera", "nombre": tr("primavera"), "anuncio": [tr("Empieza la primavera: los naranjos huelen a azahar y las terrazas se llenan otra vez.")], "anuncio_corto": [tr("Empieza la primavera.")],
      "ambiente": tr("Es primavera."), "peatones": 1.05, "trafico": 1.0, "comida": 1.0, "patrullas": 0, "carteristas": 0, "playa": 1.0},
-    {"id": "verano", "nombre": tr("verano"), "anuncio": [tr("Empieza el verano: llegan los turistas, abren los chiringuitos y la playa se llena. Hay más carteristas y más policía.")],
+    {"id": "verano", "nombre": tr("verano"), "anuncio": [tr("Empieza el verano: llegan los turistas, abren los chiringuitos y la playa se llena. Hay más carteristas y más policía.")], "anuncio_corto": [tr("Empieza el verano.")],
      "ambiente": tr("Es verano: la ciudad está llena de turistas."), "peatones": 1.35, "trafico": 1.15, "comida": 1.15, "patrullas": 1, "carteristas": 12, "playa": 1.6},
-    {"id": "otoño", "nombre": tr("otoño"), "anuncio": [tr("Empieza el otoño: se van los turistas y vuelven las lluvias.")],
+    {"id": "otoño", "nombre": tr("otoño"), "anuncio": [tr("Empieza el otoño: se van los turistas y vuelven las lluvias.")], "anuncio_corto": [tr("Empieza el otoño.")],
      "ambiente": tr("Es otoño."), "peatones": 1.0, "trafico": 1.0, "comida": 1.0, "patrullas": 0, "carteristas": 0, "playa": 0.8},
-    {"id": "invierno", "nombre": tr("invierno"), "anuncio": [tr("Empieza el invierno: la costa se queda vacía y los chiringuitos echan el cierre.")],
+    {"id": "invierno", "nombre": tr("invierno"), "anuncio": [tr("Empieza el invierno: la costa se queda vacía y los chiringuitos echan el cierre.")], "anuncio_corto": [tr("Empieza el invierno.")],
      "ambiente": tr("Es invierno: la costa está vacía."), "peatones": 0.85, "trafico": 0.95, "comida": 0.95, "patrullas": 0, "carteristas": 0, "playa": 0.35},
 ]
 ESTACIONES = {e["id"]: dict(e) for e in ESTACIONES_SERIE}
@@ -121,7 +121,7 @@ def _textos(v):
 
 def _tiempo(t, serie):
     out = {"id": str(t["id"]), "nombre": str(t.get("nombre") or t["id"]), "cielo": str(t.get("cielo") or ""), "sonido": str(t.get("sonido") or ""),
-           "anuncio": _textos(t.get("anuncio")), "fin": _textos(t.get("fin"))}
+           "anuncio": _textos(t.get("anuncio")), "anuncio_corto": _textos(t.get("anuncio_corto")), "fin": _textos(t.get("fin"))}
     for k in _NUM_TIEMPO:
         out[k] = max(0.0, _num(t.get(k), _num((serie or {}).get(k), 1.0 if k in ("vista", "sed", "viento", "pesca", "peatones", "trafico") else 0.0)))
     for k in _SI_NO_TIEMPO:
@@ -138,7 +138,7 @@ def configurar(datos):
     lista = [e for e in (datos.get("estaciones_ciudad") or []) if isinstance(e, dict) and e.get("id")]
     ESTACIONES.clear()
     for e in (lista or ESTACIONES_SERIE):
-        d = {"id": str(e["id"]), "nombre": str(e.get("nombre") or e["id"]), "anuncio": _textos(e.get("anuncio")), "ambiente": str(e.get("ambiente") or "")}
+        d = {"id": str(e["id"]), "nombre": str(e.get("nombre") or e["id"]), "anuncio": _textos(e.get("anuncio")), "anuncio_corto": _textos(e.get("anuncio_corto")), "ambiente": str(e.get("ambiente") or "")}
         for k in _NUM_ESTACION:
             d[k] = max(0.0, _num(e.get(k), 1.0 if k in ("peatones", "trafico", "comida", "playa") else 0.0))
         ESTACIONES[d["id"]] = d
@@ -265,7 +265,7 @@ class Clima:
         if anunciar:
             self.son("trueno" if t["lluvia"] else (t["sonido"] or "evento"), cat="ambiente", vol=0.6)
             if t["anuncio"]:
-                self.decir(random.choice(t["anuncio"]))
+                self.sis.avisos_voz.corto(random.choice(t["anuncio"]), random.choice(t["anuncio_corto"] or [""]), prioridad="secundario")
         if t["inunda"]:
             self._cl_garajes()
         self.pe_apuntar("tiempo", que=ident) if hasattr(self, "pe_apuntar") else None
@@ -280,7 +280,7 @@ class Clima:
             self.lluvia = False
         if ficha and ficha["fin"]:
             self.son("pajaro", cat="ambiente")
-            self.decir(random.choice(ficha["fin"]))
+            self.sis.avisos_voz.corto(random.choice(ficha["fin"]), prioridad="secundario")
 
     def cl_prevision(self, dia=None):
         """El tiempo que se espera un día (el de mañana, si no se dice): lo que sale en el periódico y lo que más probable
@@ -317,7 +317,7 @@ class Clima:
             return
         if d.get("estacion") not in (None, e["id"]) and e["anuncio"]:
             self.son("evento", cat="interfaz", vol=0.5)
-            self.decir(random.choice(e["anuncio"]))
+            self.sis.avisos_voz.corto(random.choice(e["anuncio"]), random.choice(e["anuncio_corto"] or [""]), prioridad="secundario")
         d["estacion"] = e["id"]
         if self.cl_activo():
             self.cl_prevision()
@@ -400,7 +400,7 @@ class Clima:
         self.app.vibrar(0.6, 0.6, 300)
         if not getattr(self, "_cl_avisado_mar", False):
             self._cl_avisado_mar = True
-            self.decir(AJ.frase("frases_mar_peligro"))
+            self.decir(AJ.frase("frases_mar_peligro"), prioridad="urgente")
         else:
             self.decir(AJ.frase("frases_ola"))
 

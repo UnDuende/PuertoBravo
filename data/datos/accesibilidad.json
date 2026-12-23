@@ -332,5 +332,19 @@
         "Apuntas a mano: la A y la D giran la mira, y el clic va más deprisa y más agudo al acercarte al blanco. Con el doble toque, dispara."
       ]
     }
+  ],
+  "voz_avisos": [
+    {
+      "id": "general",
+      "letras_segundo": 18,
+      "frase_minima": 0.6,
+      "normal_espera": 6,
+      "secundario_caduca": 12,
+      "secundario_silencio": 0.8,
+      "cerca_metros": 40,
+      "velocidad_prisa": 3,
+      "peligro_metros": 40,
+      "repetir_segundos": 4
+    }
   ]
 }

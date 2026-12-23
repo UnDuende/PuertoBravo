@@ -866,6 +866,9 @@
       "anuncio": [
         "Empieza a llover. El asfalto mojado alarga las frenadas."
       ],
+      "anuncio_corto": [
+        "Empieza a llover."
+      ],
       "fin": [
         "Deja de llover."
       ],
@@ -891,6 +894,9 @@
       "cielo": "Hay niebla espesa: se ve muy poco.",
       "anuncio": [
         "Entra la niebla desde el mar. Se ve muy poco: la policía y los testigos tampoco ven bien."
+      ],
+      "anuncio_corto": [
+        "Entra la niebla."
       ],
       "fin": [
         "La niebla se levanta."
@@ -918,6 +924,9 @@
       "anuncio": [
         "Se levanta el viento de levante. Sopla fuerte: el mar se riza, en el golf y en el aire se nota, y los peces no pican."
       ],
+      "anuncio_corto": [
+        "Se levanta el levante."
+      ],
       "fin": [
         "Amaina el levante."
       ],
@@ -942,6 +951,9 @@
       "cielo": "Hace un calor sofocante.",
       "anuncio": [
         "Aprieta el calor. Bebe agua: a mediodía la gente se refugia a la sombra."
+      ],
+      "anuncio_corto": [
+        "Aprieta el calor."
       ],
       "fin": [
         "Corre algo de brisa: el calor afloja."
@@ -969,6 +981,9 @@
       "temporal": true,
       "anuncio": [
         "Temporal en la costa: las olas saltan por encima del espigón. Capitanía cierra el puerto y no sale ningún ferry; navegar ahora es peligroso."
+      ],
+      "anuncio_corto": [
+        "Temporal en la costa."
       ],
       "fin": [
         "El temporal amaina. El ferry vuelve a salir."
@@ -1000,6 +1015,9 @@
       "anuncio": [
         "¡Gota fría! Cae una tromba de agua y las calles se inundan. Los coches se calan en los charcos, los garajes cogen agua, y en las tiendas inundadas el agua se lleva el género."
       ],
+      "anuncio_corto": [
+        "¡Gota fría!"
+      ],
       "fin": [
         "Deja de diluviar. El agua de las calles empieza a bajar."
       ],
@@ -1028,6 +1046,9 @@
       "anuncio": [
         "Empieza la primavera: los naranjos huelen a azahar y las terrazas se llenan otra vez."
       ],
+      "anuncio_corto": [
+        "Empieza la primavera."
+      ],
       "ambiente": "Es primavera.",
       "peatones": 1.05,
       "trafico": 1,
@@ -1041,6 +1062,9 @@
       "nombre": "verano",
       "anuncio": [
         "Empieza el verano: llegan los turistas, abren los chiringuitos y la playa se llena. Hay más carteristas y más policía."
+      ],
+      "anuncio_corto": [
+        "Empieza el verano."
       ],
       "ambiente": "Es verano: la ciudad está llena de turistas.",
       "peatones": 1.35,
@@ -1056,6 +1080,9 @@
       "anuncio": [
         "Empieza el otoño: se van los turistas y vuelven las lluvias."
       ],
+      "anuncio_corto": [
+        "Empieza el otoño."
+      ],
       "ambiente": "Es otoño.",
       "peatones": 1,
       "trafico": 1,
@@ -1069,6 +1096,9 @@
       "nombre": "invierno",
       "anuncio": [
         "Empieza el invierno: la costa se queda vacía y los chiringuitos echan el cierre."
+      ],
+      "anuncio_corto": [
+        "Empieza el invierno."
       ],
       "ambiente": "Es invierno: la costa está vacía.",
       "peatones": 0.85,

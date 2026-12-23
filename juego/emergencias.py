@@ -240,7 +240,9 @@ class EscenaRescate(Faena):
     # ------------------------------------------------------------- las teclas
     def tecla_propia(self, k):
         if self.ocupado > 0:
-            return self.decir(AJ.frase("frases_ocupado"), True)
+            if self.p.sis.avisos_voz.toca("ocupado", self.t):
+                self.app.decir(AJ.frase("frases_ocupado"), True, guardar=False)      # sale con cada tecla: ni una detrás de otra ni en el historial
+            return
         if k in (IZQ, DER, ARR, ABA):
             return self._mover(k)
         if k == pygame.K_SPACE or k in INTRO:

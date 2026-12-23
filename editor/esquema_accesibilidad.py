@@ -3,9 +3,9 @@ los números, las listas y las frases de la velocidad del juego, el tiempo de m�
 auriculares; y los perfiles de ayudas que ofrece el asistente del primer arranque. También la orientación (la baliza de
 frente, los cuatro lados, la exploración, los bordes, el botín y las demás balizas: juego/orientacion.py), el volante (el
 carril, la cuenta atrás, la frenada y el copiloto: juego/volante.py) y el combate de oído (el golpe que viene, quién te
-apunta y la mira a mano: juego/amenazas.py)."""
+apunta y la mira a mano: juego/amenazas.py). Y los turnos de la voz con prisa y los avisos cortos (juego/voz_turnos.py)."""
 from juego.i18n import tr
-from juego import accesibilidad, amenazas, orientacion, volante
+from juego import accesibilidad, amenazas, orientacion, volante, voz_turnos
 
 
 def c(k, e, t="texto", ayuda="", **kw):
@@ -109,7 +109,20 @@ _G_MIR = tr("La mira a mano")
 _PESO = tr("Con cero, no sale nunca. Cuenta más lo que pesa más y lo que está más cerca.")
 
 # sección: {clave: (etiqueta, grupo, ayuda, mínimo, máximo)}
+_G_TUR = tr("Con prisa")
+_G_COR = tr("Hablar menos")
 _NUM_NUEVOS = {
+    "voz_avisos": {
+        "letras_segundo": (tr("Letras por segundo que se calcula que lee el lector"), _G_TUR, tr("El juego no sabe cuándo acaba de hablar un lector de pantalla: lo calcula por lo larga que es la frase. Más alto, para lectores rápidos."), 5, 80),
+        "frase_minima": (tr("Segundos que dura como poco una frase"), _G_TUR, "", 0.1, 5),
+        "normal_espera": (tr("Segundos que espera como mucho un aviso normal"), _G_TUR, tr("Después se dice igual, detrás de lo que esté sonando: un aviso normal no se pierde nunca."), 0, 60),
+        "secundario_caduca": (tr("Segundos que vale un aviso secundario que espera"), _G_TUR, tr("Pasados, se queda solo en el historial."), 0, 120),
+        "secundario_silencio": (tr("Segundos de silencio antes de decir un aviso secundario"), _G_TUR, "", 0, 10),
+        "velocidad_prisa": (tr("Velocidad desde la que conducir cuenta como prisa, en metros por segundo"), _G_TUR, "", 0, 60),
+        "peligro_metros": (tr("Metros a los que un enemigo cuenta como prisa"), _G_TUR, "", 0, 200),
+        "cerca_metros": (tr("Con los avisos cortos, metros a los que algo está cerca"), _G_COR, tr("La ambulancia, los bomberos y tus guardaespaldas solo hablan a menos de estos metros."), 0, 500),
+        "repetir_segundos": (tr("Segundos antes de repetir lo que sale con cada tecla"), _G_COR, tr("Como los ánimos de un rescate mientras haces algo."), 0, 60),
+    },
     "orientacion": {
         "frente_grados": (tr("Grados a cada lado que cuentan como de frente"), _G_BAL, tr("Con 20, el segundo tono suena si el punto está a menos de 20 grados de hacia donde miras."), 2, 90),
         "frente_retraso": (tr("Segundos entre la baliza y el segundo tono"), _G_BAL, tr("Con cero, suenan a la vez."), 0, 1),
@@ -267,6 +280,8 @@ _NUEVAS = [
      lambda d: tr("Aviso {a} segundos antes del golpe").format(a=d.get("golpe_aviso", 0.55))),
     ("mira", amenazas.AJM, tr("Combate: apuntar a mano"),
      lambda d: tr("La mira gira {a} grados").format(a=d.get("paso_grados", 5))),
+    ("voz_avisos", voz_turnos.AJ, tr("La voz: los avisos cortos y lo importante primero"),
+     lambda d: tr("Un aviso secundario espera {a} segundos").format(a=d.get("secundario_caduca", 12))),
 ]
 
 ESQUEMAS = {

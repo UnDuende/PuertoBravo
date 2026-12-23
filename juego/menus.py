@@ -285,13 +285,13 @@ class Dialogo:
             if self.canal is not None:
                 self._como = "grabada"
                 if voces.leer_subtitulo(self.app.cfg, grabada):
-                    self.app.decir(frase, True)      # el doblaje y, con la opción, el texto también con tu lector (1.8.4, foro)
+                    self.app.decir(frase, True, entero=frase)      # el doblaje y, con la opción, el texto también con tu lector (1.8.4, foro)
                 else:
                     self.app.voz.mostrar(frase)      # la voz es la grabación; el texto va al braille y al historial
                 return
         self._como = "sapi" if getattr(self.app.voz, "sapi", False) else "lector"
         self._estimada = self.LECTOR_BASE + len(frase) / self.LECTOR_LETRAS
-        self.app.decir(frase, True)
+        self.app.decir(frase, True, entero=dicha)      # la historia se dice entera también con poco detalle: «Recuerda lo que te dije» no es una instrucción
 
     def _sapi_hablando(self):
         f = getattr(self.app.voz, "hablando", None)

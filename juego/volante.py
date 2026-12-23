@@ -160,7 +160,7 @@ class Volante:
             return
         if "cuenta_giro" not in self.j.recordado:
             self.j.recordado.append("cuenta_giro")
-            self.decir(AJ.frase("frases_cuenta"))
+            self.decir(AJ.frase("frases_cuenta"), prioridad="urgente")
         lado = 0.7 if giro > 0 else -0.7
         self.son("tono_cuenta_giro", pan=lado, vol=AJ("cuenta_vol"), tono=1.5 if hecho == 3 else 1.0, cat="interfaz")
 
@@ -278,9 +278,9 @@ class Volante:
         if not c["presentado"]:
             c["presentado"] = True
             if c["nombre"] != (AJC.frase("nombre_generico") or tr("Copiloto")):
-                self.decir(AJC.frase("frases_empieza", n=c["nombre"]))
+                self.decir(AJC.frase("frases_empieza", n=c["nombre"]), prioridad="secundario")
         c["t"] = self.t
-        self.decir(f"{c['nombre']}: {texto}")
+        self.decir(f"{c['nombre']}: {texto}", prioridad="urgente")
 
     def _copiloto(self, v, dt):
         if not self.copiloto_activo():

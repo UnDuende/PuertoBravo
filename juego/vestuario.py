@@ -15,7 +15,7 @@ from .i18n import tr
 import random
 
 from .ajustes import Ajustes
-from . import grada
+from . import grada, i18n
 
 _ESTILOS = [tr("calle=de calle"), tr("deporte=deportivo"), tr("elegante=elegante"), tr("trabajo=de trabajo"), tr("fiesta=de fiesta"),
             tr("playa=de playa"), tr("abrigo=abrigado"), tr("tactica=táctico")]
@@ -62,6 +62,15 @@ def _datos(p, seccion):
 def prenda(p, nombre):
     n = (nombre or "").lower()
     return next((x for x in _datos(p, "prendas") if x["nombre"].lower() == n), None)
+
+
+def ropa_txt(p):
+    """La ropa que llevas, para decirla en mitad de una frase: con minúscula al principio y los nombres propios como son
+    («camiseta del Atlético Bravo»). El jugador la guarda entera en minúsculas."""
+    pr = prenda(p, p.j.ropa)
+    if pr is None:
+        return p.j.ropa or ""
+    return pr["nombre"] if i18n.actual() == "de" else pr["nombre"][:1].lower() + pr["nombre"][1:]
 
 
 def calzado(p, nombre):

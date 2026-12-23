@@ -1178,7 +1178,7 @@ class EnLinea:
         if llueve != self.lluvia:
             self.lluvia = llueve
             self.son("trueno" if llueve else "pajaro", cat="ambiente")
-            self.decir(tr("Empieza a llover. El asfalto mojado alarga las frenadas.") if llueve else tr("Deja de llover."))
+            self.sis.avisos_voz.corto(tr("Empieza a llover. El asfalto mojado alarga las frenadas.") if llueve else tr("Deja de llover."), prioridad="secundario")
         if dia != self.dia:
             self.dia_nuevo(dia)                                  # como al pasar la medianoche sin conexión (partida.py)
         desfase = float(getattr(self, "tr_hora_desfase", 0.0) or 0.0)

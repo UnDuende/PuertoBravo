@@ -148,7 +148,7 @@ SECCIONES_FORO_183 = ("detenidos_banda", "astillero", "mejoras_barco", "espectac
 SECCIONES_ALIENTO_MOTOS = ("aliento", "caidas_moto", "puertas_pasajeros", "vehiculos_electricos")
 # Las ayudas de accesibilidad de la 1.8.3 (accesibilidad.json, accesibilidad.py): los números y las frases de la velocidad del
 # juego, el tiempo de más y los minijuegos de reflejos, y los perfiles de ayudas del asistente del primer arranque
-SECCIONES_ACCESIBILIDAD = ("accesibilidad", "perfiles_ayudas", "orientacion", "exploracion", "bordes", "volante", "copiloto", "amenazas", "mira")
+SECCIONES_ACCESIBILIDAD = ("accesibilidad", "perfiles_ayudas", "orientacion", "exploracion", "bordes", "volante", "copiloto", "amenazas", "mira", "voz_avisos")
 # Lo que contaron los jugadores tras la 1.8.2, tercera tanda (foro_183c.json, foro_183c.py, 1.8.3): la pareja en su coche, las órdenes
 # a quien va contigo, tus aliados y la policía, el laboratorio que arde sin ti, el bombero, la camilla, la boda religiosa y tus dos bandas
 SECCIONES_FORO_183C = ("foro_183c",)

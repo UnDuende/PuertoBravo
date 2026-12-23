@@ -557,7 +557,8 @@ def datos_del_juego(app):
     except Exception:
         pass
     secciones.append((tr("Voz"), {"salida": motor, "voz de Windows forzada": "sí" if app.cfg["voz_sapi"] else "no",
-                                  "radio de la policía": app.cfg["voz_canal_policia"], "GPS": app.cfg["voz_canal_gps"]}))
+                                  "radio de la policía": app.cfg["voz_canal_policia"], "GPS": app.cfg["voz_canal_gps"],
+                                  "cruces, avisos y combate": ", ".join(app.cfg["voz_canal_" + c] for c in ("cruces", "avisos", "combate")), "lo importante primero": app.cfg["voz_prioridad"]}))
     mez = app.mez
     envolvente = bool(getattr(mez, "envolvente", False))
     sonido_ = {"motor": tr("envolvente, OpenAL Soft") + (tr(", binaural") if getattr(mez, "binaural", False) else tr(", sin binaural")) if envolvente else "clásico",
