@@ -66,7 +66,8 @@ def _es_clase(*clases):
 ESQUEMAS = {
     "info": {"titulo": tr("Datos del mod"), "campos": [
         c("nombre", tr("Nombre del mod"), req=True, ayuda=tr("El nombre con el que se conoce tu mod.")),
-        c("autor", tr("Autor")),
+        c("autor", tr("Autor"), ayuda=tr("Quién ha hecho el mod. Se lee en su ficha, dentro del juego, en Opciones, Mods.")),
+        c("voces", tr("Voces hechas por"), ayuda=tr("Quién ha grabado o generado las voces del mod, si las trae. Se lee también en su ficha.")),
         c("version", tr("Versión"), defecto="1.0"),
         c("sin_conexion", tr("Solo se juega sin conexión"), "si_no", tr("Con sí, lo que trae el mod (sus localidades, lugares, misiones, armas y vehículos) no se lleva a los servidores en línea "
           "ni cambia la huella del mundo: en un servidor no se puede ir a sus localidades ni empezar sus misiones, y el juego lo dice. Es lo que hace Rocaviva.")),
