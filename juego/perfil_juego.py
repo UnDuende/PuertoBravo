@@ -15,13 +15,13 @@ from .menus import Opcion
 _APAGAR = {
     # la gente
     "pareja_familiar": False, "red_social_movil": False, "muelle_gente": False, "persona_esquiva": "no", "citas_vuelven": "nunca", "llevar_conocidos": "no",
-    "planes_amigos": False, "conocidos_mas": False, "padrinos": False, "gustos_cumples": False, "suenos_gente": False, "prestar_coche": False,
+    "planes_amigos": False, "conocidos_mas": False, "conocidos_calle": "no", "padrinos": False, "gustos_cumples": False, "suenos_gente": False, "prestar_coche": False,
     "prestar_coche_pide": "nunca", "celos_pareja": "nunca", "pareja_altibajos": "no", "pareja_infiel": "no", "pareja_complice": "no", "pareja_banda": "no",
-    "pareja_oficio": "no", "adicciones_pareja": "no", "mudanza_pareja": "no", "relaciones": False, "tu_casa": False, "salidas": False, "aficiones": False,
+    "pareja_oficio": "no", "fin_cita": "no", "pareja_invita": "no", "adicciones_pareja": "no", "mudanza_pareja": "no", "relaciones": False, "tu_casa": False, "salidas": False, "aficiones": False,
     "directo": False, "fans_prensa": False, "inquilinos_trato": "apagado", "marli_llamadas": False,
     # la familia
     "familia_prota": False, "tener_hijos": False, "embarazo_imprevisto": "no", "familia_cuidados": "nada", "familia_peligro": "nunca", "ninera": "no",
-    "instituto": "no", "permiso_salir": "no", "ropa_hijos": False, "salidas_hijos": "no", "hijos_adultos": "no",
+    "instituto": "no", "permiso_salir": "no", "ropa_hijos": False, "salidas_hijos": "no", "hijos_adultos": "no", "vida_en_casa": "no", "embarazo_mimos": "no",
     # el campo
     "granja": False, "acuicultura": "no", "conservera": "no", "litoral": "no", "bosque": "no", "silvicultura": "no", "agronomia": False, "sanidad_cultivos": "no",
     "ayuda_cultivos": False, "huerto": False, "frutales": False, "agroindustria": False, "registro_productos": False, "certificacion_campo": False,
@@ -30,14 +30,14 @@ _APAGAR = {
     "servicios_rurales": False, "emergencias_campo": "no", "campo_conflictos": "no", "campo_crimen": "no", "encargos_caza": False, "sucesos_campo": "nunca",
     # las necesidades y el cuerpo
     "vida_realista": False, "ir_al_bano": "no", "cafeina": "apagado", "enfermedades": "no", "cronicas": False, "estres": "no", "sueno_calidad": False,
-    "ropa_olor": "no", "peinarse": "no", "envejecer": "no", "cuerpo_cambia": False,
+    "ropa_olor": "no", "peinarse": "no", "envejecer": "no", "cuerpo_cambia": False, "cocina_pasos": "no", "limpiar_casa": "no", "puerta_sucio": "no",
 }
 _SERIE = [
     {"id": "gusto", "nombre": tr("a mi gusto"), "desc": tr("No cambia nada. Si tenías puesto otro perfil, cada opción vuelve a como estaba.")},
     {"id": "accion", "nombre": tr("solo acción"), "valores": _APAGAR,
      "desc": tr("Misiones, coches, bandas y policía. Se apagan la vida social, la familia, el campo y las necesidades, y sus aplicaciones se esconden del móvil. No se borra nada de tu partida.")},
-    {"id": "completa", "nombre": tr("vida completa"), "valores": {"vida_realista": True, "tener_hijos": True}, "enciende": "accion",
-     "desc": tr("Todo encendido: la vida social, la familia, los hijos, el campo, el hambre y el sueño.")},
+    {"id": "completa", "nombre": tr("vida completa"), "valores": {"vida_realista": True, "tener_hijos": True, "cocina_pasos": "sencillo", "limpiar_casa": "suave", "puerta_sucio": "suave"}, "enciende": "accion",
+     "desc": tr("Todo encendido: la vida social, la familia, los hijos, el campo, el hambre y el sueño, y también cocinar por pasos y limpiar la casa.")},
 ]
 PERFILES = {}
 

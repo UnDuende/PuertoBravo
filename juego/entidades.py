@@ -11,6 +11,7 @@ from .estado_votar import EstadoVotar
 from .estado_bano import EstadoBano
 from .estado_muelle import EstadoMuelle
 from .estado_esquiva import EstadoEsquiva
+from .estado_gente_conocida import EstadoGenteConocida
 from .estado_carretera import EstadoCarretera, EstadoContrabando
 from .estado_contenido import EstadoContenido
 from .ficha_partida import EstadoFichaPartida
@@ -170,6 +171,7 @@ class Jugador:
         self.puesto_mercado = EstadoPuestoMercado()  # tu puesto en el mercado y tu equipo (puesto_mercado.py)
         self.policia_equipo = EstadoPoliciaEquipo()  # de agente: quién patrulla contigo, la cámara corporal, informes y denuncias (policia_equipo.py)
         self.policia_pruebas = EstadoPoliciaPruebas()      # de agente: las pruebas que llevas para entregar en la comisaría (policia_pruebas.py)
+        self.gente_conocida = EstadoGenteConocida()        # con quién de los que conoces te has cruzado hoy (gente_conocida.py)
         self.agresion_social = EstadoAgresionSocial()      # quien de tu vida social murió a tus manos o te tiene miedo (agresion_social.py)
         self.emergencias = EstadoEmergencias()  # las guardias de emergencias y los barrios que te conocen (emergencias.py)
         self.juicios = EstadoJuicios()  # tu carrera en la sala: defensa, fiscal o juez (juicios_orales.py)

@@ -1049,8 +1049,8 @@ class Partida(PoliciaGolpes, Suplantacion, Conduccion,Combate, Misiones, Trabajo
             __import__("juego.aprender_teclas", fromlist=["x"]).abrir(self)      # cada tecla dice lo que hace, sin hacerlo (1.8.3)
         elif k == pygame.K_F1:
             mj.ayuda_teclas(self.app, "coche" if j.veh else "pie", bool(getattr(ev, "mando", False)))      # con el mando, primero el mando
-        elif ev.mod & pygame.KMOD_ALT and self.sis.radio_propia.tecla_alt(k):
-            pass                                                 # Alt R, Alt punto y Alt coma: la radio y tu música (radio_propia.py)
+        elif ev.mod & pygame.KMOD_ALT and (self.sis.radio_propia.tecla_alt(k) or self.sis.fijar_filtro.tecla_alt(k)):
+            pass                                                 # Alt R, Alt punto y Alt coma: la radio y tu música (radio_propia.py); Alt Q: a quién fija la Q (fijar_filtro.py)
         elif k == pygame.K_c:
             self.donde(mayus)
         elif k == pygame.K_v:

@@ -6,7 +6,7 @@ import sys
 import pygame
 
 from . import NOMBRE, VERSION, rutas
-from . import menus_juego, mundo, opciones_propias, packs, registro, sintesis
+from . import menus_juego, mundo, opciones_dep, opciones_propias, packs, registro, sintesis
 from .audio import Mezclador
 from .config import Config
 from .mando import Mando
@@ -105,6 +105,7 @@ class App:
         self.voz = Voz(self.cfg["voz_sapi"], muda=pruebas)
         self.voz.cfg = self.cfg                             # para la opción del historial
         from . import voces as _voces
+        opciones_dep.usar_app(self)                         # para las opciones que abren su propio menú
         _voces.usar_config(self.cfg)                        # el idioma de las voces grabadas sale de las opciones
         if not pruebas:
             from . import voces
@@ -275,6 +276,9 @@ class App:
                 deseada = p.estado_musica()
         self.ambiente.actualizar(dt, deseada, self.cfg["vol_ambiente_musical"] * 0.7)
         self.radio.actualizar(dt)
+        if self.radio.aviso:
+            texto, self.radio.aviso = self.radio.aviso, ""
+            self.decir(texto)
 
     def vibrar(self, grave, agudo, ms):
         self.mando.vibrar(grave, agudo, ms)

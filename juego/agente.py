@@ -874,8 +874,8 @@ class Agente:
                 self._aviso_fin(AJ.frase("frases_tarde" if a["fase"] == "ir" else "frases_escapa"), pagar=False)
                 return
         else:                                                    # ya estabas en ello: si te marchas, el aviso se da por perdido
-            foco = [(s.x, s.y) for s in a["sospechosos"] if not s.muerto] or ([(a["veh"].x, a["veh"].y)] if a.get("veh") is not None else [a["lugar_xy"]])
-            if min(math.hypot(fx - x, fy - y) for fx, fy in foco) > AJ("abandono_metros") and not self.sis.policia_servicio.sostiene(a):
+            foco = [(s.x, s.y) for s in a["sospechosos"] if not s.muerto] or ([(a["veh"].x, a["veh"].y)] if a.get("veh") is not None else [])
+            if foco and min(math.hypot(fx - x, fy - y) for fx, fy in foco) > AJ("abandono_metros") and not self.sis.policia_servicio.sostiene(a):
                 self._aviso_fin(AJ.frase("frases_abandono"), pagar=False)
                 return
         if tipo in ("robo", "pelea"):
@@ -944,6 +944,7 @@ class Agente:
                 s.perdido = True                                 # para quien patrulla contigo, si le perseguía (patrulla_ordenes.py)
                 self.decir(tr('{nombre} se ha perdido de vista.').format(nombre=(s.nombre)))
         self._seguir_huidos(a, x, y, dt)
+        self.sis.aviso_pendientes.actuar(a, dt)                  # quién falta, lo que dice la O, el GPS y el cierre si no avanza (aviso_pendientes.py)
         if not a["sospechosos"]:
             if a["abatidos"] and not a["detenidos"]:
                 self._aviso_fin(AJ.frase("frases_abatido"))
