@@ -84,22 +84,22 @@
     {
       "id": "avion_pasajeros",
       "nombre": "Avión de pasajeros",
-      "sonido": "avion",
+      "sonido": "avion_cielo",
       "velocidad": 75,
       "altura": 90,
       "volumen": 80,
-      "tono": 0.75,
+      "tono": 1.0,
       "peso": 5,
       "frase": "Un avión de pasajeros cruza el cielo, muy alto, hacia el {hacia}."
     },
     {
       "id": "avion_carga",
       "nombre": "Avión de carga",
-      "sonido": "avion",
+      "sonido": "avion_cielo",
       "velocidad": 60,
       "altura": 70,
       "volumen": 95,
-      "tono": 0.6,
+      "tono": 0.82,
       "peso": 2,
       "frase": "Un avión de carga pasa pesado y ronco hacia el {hacia}."
     },

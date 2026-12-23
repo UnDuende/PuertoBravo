@@ -16,7 +16,7 @@ from . import menus_lugar as ML
 AJ = Ajustes("ventanilla_comida", {"aguanta_dias": 1, "recargo_pct": 0}, {
     "frases_saludo": [tr("«Buenas, dime qué te pongo», dice una voz por el altavoz."), tr("Se abre la ventanilla: «¿Qué va a ser?».")],
     "frases_servir": [tr("Sale un brazo con la bolsa, todavía caliente: «Que aproveche».")],
-    "sonidos_abrir": ["ventanilla_baja"], "sonidos_dar": ["caja"], "sonidos_cerrar": ["ventanilla_sube"],
+    "sonidos_abrir": ["altavoz_ventanilla"], "sonidos_dar": ["caja"], "sonidos_cerrar": ["ventanilla_sube"],
 }, cero=("aguanta_dias", "recargo_pct"))
 
 

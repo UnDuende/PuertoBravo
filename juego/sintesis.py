@@ -33,8 +33,9 @@ from .sintesis_prensa import _sonidos_prensa  # noqa: F401
 from .sintesis_monte import _sonidos_monte  # noqa: F401
 from .sintesis_cuidados import _sonidos_cuidados  # noqa: F401
 from .sintesis_granja import _sonidos_granja  # noqa: F401
+from .sintesis_viaje_casa import _sonidos_viaje_casa  # noqa: F401
 
-VERSION_CACHE = 77
+VERSION_CACHE = 78
 
 
 def _noqueado():
@@ -1081,6 +1082,7 @@ def generar(semilla=7):
     S.update(_sonidos_monte())                                  # el campo, la caza, la pesca y el ring clandestino (1.8.9)
     S.update(_sonidos_cuidados())                               # el peine, el secador, el zurcido y la ropa que se dona (1.8.9)
     S.update(_sonidos_granja())                                 # la granja, el monte y el litoral: el corral, las colmenas, el heno... (1.8.9)
+    S.update(_sonidos_viaje_casa())                             # la carretera, las tareas de casa, los hermanos, las criptas y los avisos del móvil
     return S
 
 
@@ -1092,6 +1094,7 @@ BUCLES |= {"ring_clandestino"}                                       # el públi
 BUCLES |= {"grava_ruedas"}                                           # las ruedas en un camino de terracería (issue 156)
 BUCLES |= {"tiempo_niebla", "tiempo_levante", "tiempo_calor", "tiempo_temporal", "tiempo_gota_fria",      # el tiempo y las fiestas (1.8.3, clima.py y fiestas.py)
            "fiesta_hogueras", "fiesta_barcos", "fiesta_carnaval", "fiesta_feria", "fiesta_verbena"}
+BUCLES |= {"intermitente_rapido", "puente_agua", "tunel_dentro", "tren_cruza", "limpiaparabrisas", "avion_cielo"}      # la carretera, el taller y el cielo
 
 
 def es_bucle(nombre):

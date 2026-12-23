@@ -204,7 +204,7 @@
    "hasta": 21,
    "cuidado": 6,
    "carino": 0,
-   "sonido": "sonajero",
+   "sonido": "bano_nino",
    "frases": [
     "{quien} baña a {n}. Hay más agua en el suelo que en la bañera.",
     "{quien} mete a {n} en la bañera con un barquito de goma. No hay quien l{lo} saque."
@@ -339,7 +339,7 @@
    "cuidado": 2,
    "carino": 1,
    "hermanos": 4,
-   "sonido": "nino_risa",
+   "sonido": "hermanos_juegan",
    "frases": [
     "{n} y {m} montan una cabaña con las mantas del salón. Para entrar hay contraseña."
    ]
@@ -357,7 +357,7 @@
    "carino": 1,
    "hermanos": 4,
    "salud": 1,
-   "sonido": "nino_risa",
+   "sonido": "hermanos_juegan",
    "frases": [
     "{n} y {m} juegan al escondite por toda la casa. {n} se ríe siempre antes de que le encuentren."
    ]
@@ -410,7 +410,7 @@
    "cuidado": 0,
    "carino": 1,
    "hermanos": 4,
-   "sonido": "nino_risa",
+   "sonido": "hermanos_juegan",
    "frases": [
     "{n} y {m} ensayan un baile en el pasillo. Va para largo."
    ]
@@ -428,7 +428,7 @@
    "cuidado": 0,
    "carino": 0,
    "hermanos": -6,
-   "sonido": "casa_pareja_enfado",
+   "sonido": "hermanos_pelea",
    "frases": [
     "{n} y {m} se pelean a gritos por el mando de la tele."
    ]
@@ -445,7 +445,7 @@
    "cuidado": 0,
    "carino": 0,
    "hermanos": -6,
-   "sonido": "casa_pareja_enfado",
+   "sonido": "hermanos_pelea",
    "frases": [
     "Se ha roto un juguete. {n} dice que ha sido {m}, y {m}, que ha sido {n}."
    ]
@@ -462,7 +462,7 @@
    "cuidado": 0,
    "carino": 0,
    "hermanos": -7,
-   "sonido": "casa_pareja_enfado",
+   "sonido": "hermanos_pelea",
    "frases": [
     "{m} ha entrado en el cuarto de {n} sin llamar. Se oye el portazo desde la calle."
    ]
@@ -480,7 +480,7 @@
    "cuidado": 0,
    "carino": 0,
    "hermanos": -5,
-   "sonido": "casa_pareja_enfado",
+   "sonido": "hermanos_pelea",
    "frases": [
     "Quedaba un trozo de tarta. {n} y {m} lo querían los dos, y ahora no se hablan."
    ]
@@ -516,7 +516,7 @@
    "carino": 1,
    "hermanos": 5,
    "salud": 1,
-   "sonido": "nino_risa",
+   "sonido": "hermanos_juegan",
    "frases": [
     "{m} sujeta la bici de {n} calle abajo, y la suelta sin decírselo. Va sol{o}."
    ]

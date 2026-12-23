@@ -103,7 +103,7 @@ ESQUEMAS = {
     "aparato_cielo": {"titulo": tr("Aparato que cruza el cielo"), "resumen": lambda d: d.get("nombre") or d.get("id", ""), "campos": [
         c("id", tr("Identificador"), req=True),
         c("nombre", tr("Nombre"), req=True),
-        c("sonido", tr("Sonido"), "ref", tr("Suena en bucle mientras pasa."), ref="sonido", req=True, defecto="avion"),
+        c("sonido", tr("Sonido"), "ref", tr("Suena en bucle mientras pasa."), ref="sonido", req=True, defecto="avion_cielo"),
         c("velocidad", tr("Metros por segundo"), "entero", minimo=1, maximo=400, defecto=60),
         c("altura", tr("Altura a la que se le oye, en metros"), "entero", minimo=1, maximo=1000, defecto=60),
         c("volumen", tr("Volumen, por ciento"), "entero", minimo=1, maximo=100, defecto=80),

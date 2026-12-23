@@ -27,15 +27,13 @@ AJ = Ajustes("casa_limpia", {
 }, cero=("animo_sucia", "animo_limpia", "pareja_sucia", "pareja_limpia", "servicio_minimo", "servicio_por_punto", "servicio_horas"))
 
 TAREAS = [
-    {"id": "barrer", "nombre": tr("Barrer el suelo"), "por_dia": 14, "minutos": 20, "sonido": "pie_arrastra", "frase": tr("Barres de una punta a otra, también debajo del sofá.")},
-    {"id": "fregar", "nombre": tr("Fregar el suelo"), "por_dia": 9, "minutos": 25, "sonido": "salpicadura", "frase": tr("Friegas el suelo y abres las ventanas para que seque.")},
-    {"id": "polvo", "nombre": tr("Quitar el polvo"), "por_dia": 7, "minutos": 15, "sonido": "peine_pelo", "cerrada": True, "frase": tr("Pasas el trapo por los muebles y las estanterías.")},
-    {"id": "cocina", "nombre": tr("Limpiar la cocina y los platos"), "por_dia": 18, "minutos": 20, "sonido": "plato_servido", "frase": tr("Friegas los platos y dejas la encimera sin una miga.")},
+    {"id": "barrer", "nombre": tr("Barrer el suelo"), "por_dia": 14, "minutos": 20, "sonido": "barrer_casa", "frase": tr("Barres de una punta a otra, también debajo del sofá.")},
+    {"id": "fregar", "nombre": tr("Fregar el suelo"), "por_dia": 9, "minutos": 25, "sonido": "fregar_suelo", "frase": tr("Friegas el suelo y abres las ventanas para que seque.")},
+    {"id": "polvo", "nombre": tr("Quitar el polvo"), "por_dia": 7, "minutos": 15, "sonido": "quitar_polvo", "cerrada": True, "frase": tr("Pasas el trapo por los muebles y las estanterías.")},
+    {"id": "cocina", "nombre": tr("Limpiar la cocina y los platos"), "por_dia": 18, "minutos": 20, "sonido": "fregar_platos", "frase": tr("Friegas los platos y dejas la encimera sin una miga.")},
     {"id": "bano", "nombre": tr("Limpiar el baño"), "por_dia": 11, "minutos": 20, "sonido": "cisterna", "frase": tr("Dejas el baño como para una visita.")},
     {"id": "basura", "nombre": tr("Sacar la basura"), "por_dia": 25, "minutos": 5, "sonido": "basura_bolsa", "frase": tr("Cierras la bolsa y la bajas al contenedor.")},
 ]
-# Sonidos propios que un pack puede traer; mientras no estén, suena el que dicen los datos de la tarea.
-SONIDOS_PROPIOS = {"barrer": "barrer_casa", "fregar": "fregar_suelo", "polvo": "quitar_polvo", "cocina": "fregar_platos"}
 
 
 def _num(d, k, serie=0.0):
@@ -118,10 +116,8 @@ class CasaLimpia(Subsistema):
 
     # ------------------------------------------------------------------ limpiar
     def _suena(self, tarea):
-        propio = SONIDOS_PROPIOS.get(tarea["id"])
-        nombre = propio if propio in self.p.app.mez.sonidos else tarea.get("sonido")
-        if nombre:
-            self.p.son(nombre, cat="interfaz", vol=0.6)
+        if tarea.get("sonido"):
+            self.p.son(tarea["sonido"], cat="interfaz", vol=0.6)
 
     def _en_orden(self, cid):
         """Lo que gana quien deja la casa en orden: ánimo y, si vive con alguien, que se lo agradezcan. Una vez al día."""

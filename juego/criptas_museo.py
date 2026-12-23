@@ -47,7 +47,7 @@ AJ = Ajustes("criptas_museo", {
     "frases_coleccion": [tr("¡Colección completa: {coleccion}! El museo le pone una vitrina con tu nombre.")],
     "frases_coleccion_premio": [tr("El patronato te da un premio de {euros}.")],
     "frases_coleccion_sin_premio": [tr("Sin premio en dinero: parte de las piezas salió de las tumbas sin permiso.")],
-    "sonidos_frotar": ["restaurar_frotar", "lima_unas"], "sonidos_estropeada": ["restaurar_rompe", "vitrina"],
+    "sonidos_frotar": ["restaurar_frotar"], "sonidos_estropeada": ["restaurar_rompe"],
 }, cero=("permiso_precio", "permiso_veto_dias", "recompensa_pct", "recompensa_restaurada_pct", "recompensa_estropeada_pct", "restaurada_prestigio",
          "restaurar_precio", "restaurar_horas"))
 MODOS_RESTAURAR = ("oido", "dicho", "encargo", "no")

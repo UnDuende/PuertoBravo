@@ -70,7 +70,7 @@
         "punto"
       ],
       "sonidos_sal": [
-        "paso_arena0"
+        "echar_sal"
       ],
       "sonidos_punto": [
         "campanilla"
@@ -129,7 +129,7 @@
       "nombre": "Barrer el suelo",
       "por_dia": 14,
       "minutos": 20,
-      "sonido": "pie_arrastra",
+      "sonido": "barrer_casa",
       "frase": "Barres de una punta a otra, también debajo del sofá."
     },
     {
@@ -137,7 +137,7 @@
       "nombre": "Fregar el suelo",
       "por_dia": 9,
       "minutos": 25,
-      "sonido": "salpicadura",
+      "sonido": "fregar_suelo",
       "frase": "Friegas el suelo y abres las ventanas para que seque."
     },
     {
@@ -145,7 +145,7 @@
       "nombre": "Quitar el polvo",
       "por_dia": 7,
       "minutos": 15,
-      "sonido": "peine_pelo",
+      "sonido": "quitar_polvo",
       "cerrada": true,
       "frase": "Pasas el trapo por los muebles y las estanterías."
     },
@@ -154,7 +154,7 @@
       "nombre": "Limpiar la cocina y los platos",
       "por_dia": 18,
       "minutos": 20,
-      "sonido": "plato_servido",
+      "sonido": "fregar_platos",
       "frase": "Friegas los platos y dejas la encimera sin una miga."
     },
     {
@@ -216,7 +216,7 @@
         "Sale un brazo con la bolsa, todavía caliente: «Que aproveche»."
       ],
       "sonidos_abrir": [
-        "ventanilla_baja"
+        "altavoz_ventanilla"
       ],
       "sonidos_dar": [
         "caja"

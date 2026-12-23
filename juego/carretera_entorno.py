@@ -72,16 +72,9 @@ ESPERAS = ("realista", "suave", "no")
 TIEMPO = ("completo", "oir", "no")
 FRENTE = ("normal", "poco", "mucho", "no")
 DE_ESPERAR = ("paso_nivel", "cruce")
-# Cada sonido, con el que suena mientras el pack no tenga el suyo ("" es ninguno).
-SONIDOS = {"puente": ("puente_agua", "lugar_rio"), "junta": ("puente_junta", "suspension"), "tunel": ("tunel_dentro", "rodadura"), "boca": ("tunel_boca", "puente_eco"),
-           "barrera_baja": ("barrera_baja", "puertas_cerrar"), "barrera_sube": ("barrera_sube", "puertas_abrir"), "barrera_rota": ("barrera_rota", "choque_leve"),
-           "tren": ("tren_cruza", "tren"), "pasa": ("coche_pasa", ""), "limpia": ("limpiaparabrisas", "")}
-
-
-def sonido(app, clave):
-    """El sonido de esa clave que tiene el pack: el suyo o, si falta, el que se le parece. "" si no hay ninguno."""
-    mez = app.mez
-    return next((n for n in SONIDOS[clave] if n and (n in mez.sonidos or n in mez.diferidos)), "")
+# Cómo suena cada cosa del camino.
+SONIDOS = {"puente": "puente_agua", "junta": "puente_junta", "tunel": "tunel_dentro", "boca": "tunel_boca", "barrera_baja": "barrera_baja",
+           "barrera_sube": "barrera_sube", "barrera_rota": "barrera_rota", "tren": "tren_cruza", "pasa": "coche_pasa", "limpia": "limpiaparabrisas"}
 
 
 def factor_frente(p):
@@ -272,18 +265,16 @@ class Entorno:
                 return
             rel = min(1.0, self.vj.vel / 90.0)
             if tunel:
-                self._bucle("tunel", sonido(self.app, "tunel"), AJE("vol_tunel") * (0.3 + 0.7 * rel), tono=0.75)
+                self._bucle("tunel", SONIDOS["tunel"], AJE("vol_tunel") * (0.3 + 0.7 * rel))
             else:
-                self._bucle("puente", sonido(self.app, "puente"), AJE("vol_agua") * (1.0 if self.fuera() else 0.5))
+                self._bucle("puente", SONIDOS["puente"], AJE("vol_agua") * (1.0 if self.fuera() else 0.5))
 
     def fuera(self):
         """¿Se oye lo de fuera? Con las ventanillas bajadas o en un vehículo que no las tiene."""
         return self.vj.abiertas() or not VE.con_ventanillas(self.vj.v)
 
     def _golpe(self, clave, vol, pan=0.0):
-        n = sonido(self.app, clave)
-        if n:
-            self.app.son(n, vol=vol, pan=pan)
+        self.app.son(SONIDOS[clave], vol=vol, pan=pan)
 
     def _pitar(self, gap, dt):
         """El pitido grave que se acelera al acercarse a la barrera o a la línea."""
@@ -338,7 +329,7 @@ class Entorno:
             if not e["dicho_tren"] and e["t"] >= e["llega"] - 3:
                 e["dicho_tren"] = True
                 self.app.son("tren_silbato", vol=0.6, pan=-0.7)
-                self._pasa(sonido(self.app, "tren"), AJE("tren_pasa_s") + 3, AJE("vol_tren"), -0.9, 0.9)
+                self._pasa(SONIDOS["tren"], AJE("tren_pasa_s") + 3, AJE("vol_tren"), -0.9, 0.9)
                 if e.get("parado"):
                     vj.decir(AJE.frase("frases_paso_tren"))
             if e["t"] >= e["llega"] + AJE("tren_pasa_s"):
@@ -447,7 +438,7 @@ class Entorno:
         cielo = modo != "no" and not tunel
         lluvia = cielo and p.lluvia
         self._bucle("lluvia", "lluvia" if lluvia and fuera else "lluvia_cabina" if lluvia else "", AJE("vol_lluvia" if fuera else "vol_lluvia_cabina"))
-        self._bucle("limpia", sonido(self.app, "limpia") if lluvia and VE.con_ventanillas(vj.v) else "", AJE("vol_limpia"))
+        self._bucle("limpia", SONIDOS["limpia"] if lluvia and VE.con_ventanillas(vj.v) else "", AJE("vol_limpia"))
         self._bucle("noche", "amb_noche" if cielo and noche else "", AJE("vol_noche") * (1.0 if fuera else 0.25))
         especial = p.cl_tiempo() if cielo else None
         suena = especial is not None and especial["sonido"] and not especial.get("costa")      # el temporal de la costa es del mar
