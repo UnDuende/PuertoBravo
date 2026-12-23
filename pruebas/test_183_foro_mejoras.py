@@ -300,6 +300,31 @@ def test_el_astillero_monta_mejoras_que_se_notan_y_van_con_el_barco(robot):
     assert nuevo["astillero"] == b["astillero"] and nuevo["salud"] == 50.0 and p.j.barco_actual is None
 
 
+def test_el_astillero_repara_los_golpes_aunque_el_casco_este_al_maximo(robot):
+    p = _partida(robot)
+    tope = p.modelos["lancha"]["salud"] * 1.75
+    l, emb, b = _barco(p, astillero={"casco": 3}, salud=tope / 4)
+    _ir(robot, p, l.id, hora=11 * 60)
+    p.j.dinero = 100000
+    menus_juego.lugar(p, l)
+    _elegir(robot, "El astillero: mejorar tu barco")
+    _elegir(robot, b["nombre"])
+    coste = p.ast_coste_reparar(b)
+    assert coste > 0
+    assert "está al 25 por ciento" in next(o.texto for o in robot.app.pila[-1].opciones if o.texto.startswith("Reparar los golpes"))
+    reloj = p.reloj
+    _elegir(robot, "Reparar los golpes del casco")
+    assert b["salud"] == tope and p.j.dinero == 100000 - coste and p.reloj > reloj
+    assert p.j.stats["reparaciones_barco"] == 1 and "como nuevo" in robot.dicho()
+    # ya entero: no se cobra nada otra vez
+    _elegir(robot, "Reparar los golpes del casco: está como nuevo")
+    assert p.j.dinero == 100000 - coste and p.j.stats["reparaciones_barco"] == 1
+    # cuanto más tocado, más cuesta
+    b["salud"] = tope / 2
+    medio = p.ast_coste_reparar(b)
+    assert 0 < medio < coste
+
+
 def test_barco_con_combustible_gasta_reposta_y_remolque(robot):
     p = _partida(robot)
     p.cfg["combustible"] = True

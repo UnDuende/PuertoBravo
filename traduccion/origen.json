@@ -32193,6 +32193,9 @@
 "Con mayúscula: «Tiene su propio bar». Si fue con un negocio, se añade cuál.": [
 "editor/esquema_social_foro.py"
 ],
+"Con medio casco, la mitad. Si sabes mecánica, menos.": [
+"editor/esquema_foro_183.py"
+],
 "Con medio lote, la mitad. Con cero, el agua no se ensucia.": [
 "editor/esquema_acuicultura.py"
 ],
@@ -86558,6 +86561,9 @@
 "Horas que tarda en volver": [
 "editor/esquema_foro_banda.py"
 ],
+"Horas que tarda la reparación de un barco": [
+"editor/esquema_foro_183.py"
+],
 "Horas que tarda un lavado": [
 "editor/esquema_mente_vida.py"
 ],
@@ -110229,6 +110235,9 @@
 "Lo que cuesta certificar la gestión del bosque": [
 "editor/esquema_silvicultura.py"
 ],
+"Lo que cuesta como mínimo reparar un barco": [
+"editor/esquema_foro_183.py"
+],
 "Lo que cuesta como poco una asistencia en carretera": [
 "editor/esquema_talleres.py"
 ],
@@ -110399,6 +110408,9 @@
 ],
 "Lo que cuesta reparar tú tu vehículo, por ciento de lo que te cobran": [
 "editor/esquema_talleres.py"
+],
+"Lo que cuesta reparar un barco destrozado, por ciento de su precio": [
+"editor/esquema_foro_183.py"
 ],
 "Lo que cuesta reparar un vehículo destrozado del todo, por ciento de lo que vale": [
 "editor/esquema_caos.py"
@@ -114702,6 +114714,9 @@
 ],
 "Lo saca de tu garaje. Cuando despidas al chófer, el vehículo se queda contigo, en la calle.": [
 "juego/misvehiculos.py"
+],
+"Lo sacan al varadero y le arreglan los golpes contra las rocas, los muelles y otros barcos. Cuanto más tocado está, más cuesta.": [
+"juego/astillero.py"
 ],
 "Lo seguro: queda a medio camino entre lo de ahora y lo justo.": [
 "juego/menus_contrato.py"
@@ -157189,6 +157204,12 @@
 "Reparar el pinchazo y equilibrar": [
 "data/datos/talleres.json"
 ],
+"Reparar los golpes del casco: está al {n} por ciento, {e}": [
+"juego/astillero.py"
+],
+"Reparar los golpes del casco: está como nuevo": [
+"juego/astillero.py"
+],
 "Reparar tu vehículo": [
 "data/datos/trucos.json",
 "data/datos/trucos.json"
@@ -159602,6 +159623,10 @@
 ],
 "Sacan mineral a escondidas y lo bajan en un volquete de la cantera. Está aparcado en el Taller, cargado hasta arriba.": [
 "data/mods/penas_altas.json"
+],
+"Sacan {barco} al varadero, lijan los golpes y le dan resina nueva. A las {hora} está de vuelta en su amarre, como nuevo.": [
+"juego/astillero.py",
+"data/datos/foro_183.json"
 ],
 "Sacan {barco} del agua con la grúa y se ponen con {mejora}. A las {hora} está de vuelta en su amarre, con {mejora} de nivel {nivel}.": [
 "juego/astillero.py",
@@ -188678,6 +188703,9 @@
 ],
 "Un barco pequeño. Para salir yo sol{o}, sin nadie.": [
 "juego/respuestas_datos2.py"
+],
+"Un barco reparado": [
+"editor/esquema_foro_183.py"
 ],
 "Un barco tira basura": [
 "editor/esquema_limpieza.py"
@@ -235208,6 +235236,9 @@
 "{banda}: ¿{barrio}, por las buenas? Te damos {euros} euros y aquí no ha pasado nada.": [
 "juego/pactos.py",
 "data/datos/vida.json"
+],
+"{barco} está como nuevo: no hay nada que reparar.": [
+"juego/astillero.py"
 ],
 "{barco}, amarrado en {lugar}: {n} mejoras": [
 "juego/astillero.py"

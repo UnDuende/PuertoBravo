@@ -64,6 +64,9 @@ _NUMEROS = {
         "remolque_litros": (tr("Litros que te dejan al remolcarte"), _G_GASOLEO, "", 0, 10000),
         "sonar_peces_pct": (tr("Cuánto más salen los peces de más valor con el sonar, por ciento"), _G_PESCA, "", 0, 1000),
         "obra_horas": (tr("Horas que tarda cada mejora"), _G_PESCA, "", 0, 48),
+        "reparar_base": (tr("Lo que cuesta como mínimo reparar un barco"), _G_PESCA, "", 0, 1000000),
+        "reparar_pct": (tr("Lo que cuesta reparar un barco destrozado, por ciento de su precio"), _G_PESCA, tr("Con medio casco, la mitad. Si sabes mecánica, menos."), 0, 1000),
+        "reparar_horas": (tr("Horas que tarda la reparación de un barco"), _G_PESCA, "", 0, 48),
     },
     "espectaculos": {
         "plan_dias": (tr("Días por delante que se ven en la cartelera y se puede quedar"), _G_CARTELERA, "", 1, 60),
@@ -103,6 +106,7 @@ _FRASES = {
         "frases_entrar": (tr("Al entrar en el astillero"), ""), "frases_montada": (tr("Una mejora montada"), "{barco}, {mejora}, {nivel} y {hora}"),
         "frases_lleno": (tr("Se llena el depósito"), "{barco}, {litros} y {euros}"), "frases_seco": (tr("Te quedas sin gasóleo en el mar"), ""),
         "frases_remolque": (tr("El remolque de Salvamento"), "{lugar} y {litros}"), "frases_sonar": (tr("El sonar encuentra peces"), ""),
+        "frases_reparado": (tr("Un barco reparado"), "{barco} y {hora}"),
     },
     "espectaculos": {
         "frases_taquilla": (tr("La taquilla"), "{sala}, {funcion} y {hora}"), "frases_publico": (tr("Entras en la sala"), "{sala}"),

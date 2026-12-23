@@ -142,6 +142,9 @@
    "remolque_litros": 20,
    "sonar_peces_pct": 60,
    "obra_horas": 2,
+   "reparar_base": 60,
+   "reparar_pct": 10,
+   "reparar_horas": 1,
    "lugares": [
     "nautica_pb",
     "sl_nautica",
@@ -167,6 +170,9 @@
    "frases_sonar": [
     "La ecosonda pita: hay un banco de peces justo debajo.",
     "La ecosonda marca peces a poca profundidad."
+   ],
+   "frases_reparado": [
+    "Sacan {barco} al varadero, lijan los golpes y le dan resina nueva. A las {hora} está de vuelta en su amarre, como nuevo."
    ]
   }
  ],
