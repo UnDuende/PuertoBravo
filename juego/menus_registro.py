@@ -66,8 +66,8 @@ def opciones(app):
     from . import informe_fallo
     m = Menu(app, tr("Registro para informar de fallos"), [
         Opcion(tr("Preparar un informe de fallo"), lambda: informe_fallo.menu(app),
-               ayuda=tr("Eliges la sesión en la que falló el juego y la comprime él solo en un ZIP, sin datos personales, en la carpeta data, informes_fallo. "
-                        "Te dice el nombre, copia su ruta y abre en tu navegador la página para contar el fallo en GitHub y adjuntarlo. No envía nada por su cuenta.")),
+               ayuda=tr("Eliges la sesión en la que falló el juego, cuentas qué estabas haciendo y qué pasó, y la comprime él solo en un ZIP, sin datos personales, en la carpeta data, informes_fallo. "
+                        "Copia su ruta y te deja abrir GitHub con lo que has escrito, para que adjuntes el archivo. No envía nada por su cuenta.")),
         serie.marcar(app, Opcion(lambda: tr("Tras un cierre inesperado, ofrecer preparar el informe") + ": " + (tr("sí") if app.cfg["informe_tras_fallo"] else tr("no")), ajuste=tras_fallo,
                ayuda=tr("Con sí, que es lo de serie, si el juego se cierra por un error, al volver a abrirlo te pregunta una vez si preparas el informe de aquel fallo. "
                         "Con no, no pregunta: lo preparas cuando quieras desde aquí. Se cambia con las flechas izquierda y derecha.")), "informe_tras_fallo"),

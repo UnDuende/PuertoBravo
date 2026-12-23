@@ -420,16 +420,29 @@ a { color: #9fd0ff; }
 <li><code>temporada</code> dice el estado y la lista de sucesos. <code>temporada lanzar cargamento 30</code> lanza ese suceso durante treinta minutos; sin los minutos, los de los datos. <code>temporada programar cerco_puerto 21:30</code> lo deja para esa hora de tu reloj, y detrás puedes poner los minutos. <code>temporada parar</code> acaba el que está en marcha, y <code>temporada quitar</code> anula los programados.</li>
 </ul>
 <h3>La calle entre jugadores: notas, ecos, lonja, boletín y temporada</h3>
-<p>Desde la 1.8.3, el servidor lleva cinco cosas que comparten todos los jugadores. Cada una se enciende o se apaga en la configuración, en Calle, mercado y temporada, y se aplica sin reiniciar.</p>
+<p>Desde la 1.8.3, el servidor lleva cinco cosas, y desde la 1.8.9 seis, que comparten todos los jugadores. Cada una se enciende o se apaga en la configuración, en Calle, mercado y temporada, y se aplica sin reiniciar.</p>
 <ul>
 <li>Las notas: un jugador deja donde está una nota hecha con una o dos frases de una lista cerrada, como Cuidado: policía o Buen escondite; no hay texto libre. Quien pasa cerca la oye y la valora. Caducan solas a los dos días, cada jugador tiene unas pocas, y las que varios valoran mal desaparecen.</li>
 <li>Los ecos: donde cae un jugador queda unos minutos un eco que dice qué le pasó: otro jugador, la policía, el agua, un accidente o la calle.</li>
 <li>La lonja de encargos: un jugador pide objetos o mercancías a un precio, y otro los cumple aunque no estén a la vez.</li>
+<li>Los encargos entre jugadores, desde la 1.8.9: dentro de la lonja, un jugador encarga algo que hacer, de una lista, y deja la paga en depósito; otro lo acepta y lo hace, y quien paga lo confirma.</li>
 <li>El boletín económico: los precios del mercado negro de todos dependen de lo que vende cada uno, y cada lunes del juego la radio pirata lee el boletín.</li>
 <li>Los sucesos de temporada: los lanzas tú, desde el panel o con la orden <code>temporada</code>. Los de serie son un cerco en el puerto, un cargamento que interceptar, una fiesta con prima en los repartos, una redada de noche y una huelga de autobuses. Los anuncia la radio pirata al empezar y al acabar, y tienen efecto de verdad: en un cerco, la búsqueda de la policía sube antes; un cargamento se lo queda el primero que lo intercepta, a su lado; en una fiesta, los trabajos de la lista pagan una prima.</li>
 </ul>
 <p>Hace falta el juego 1.8.3 o posterior: el servidor anuncia que lo tiene, y cada juego dice si lo sabe. A un juego anterior no se le manda nada de esto, salvo los anuncios de la radio pirata y el boletín, que le llegan como un aviso de los de siempre. Lo que necesita, las frases, los artículos y los sucesos, lo trae el mundo del juego en una sección que no entra en la huella, así que no cambia el mundo del servidor; si no viene, el servidor usa la copia de serie que trae.</p>
 <p>El servidor lo valida todo. Las notas solo llevan frases de la lista, y cada cuenta vota una vez. Los ecos solo llevan causas de la lista, uno cada veinte segundos por jugador, y la causa «otro jugador» solo la pone el servidor. En la lonja, el servidor cobra el depósito con su propio registro del dinero, comprueba el artículo, la cantidad y el precio, y hace el cambio de una sola vez: el dinero sale del depósito y nunca se crea, y lo que entrega quien cumple se le devuelve si no vale. El cargamento solo se intercepta a su lado.</p>
+<h4>Los encargos entre jugadores</h4>
+<p>El servidor no puede saber si alguien ha llevado un paquete o ha vigilado un local, así que lo que guarda es el dinero y los plazos. De serie, y en horas de verdad:</p>
+<ul>
+<li>Un encargo espera 48 horas a que alguien lo acepte. Si nadie lo hace, o si quien lo dejó lo retira antes, el depósito vuelve entero.</li>
+<li>Quien lo acepta tiene 24 horas para hacerlo. Mientras tanto no se puede retirar. Si no lo hace, el depósito vuelve entero.</li>
+<li>Cuando dice que está hecho, quien paga tiene 72 horas para confirmarlo o rechazarlo. Rechazado una vez, vuelve a la calle con plazo nuevo; a la segunda se cierra y el depósito vuelve.</li>
+<li>Si no contesta, se resuelve como diga <code>encargos_sin_respuesta</code>: <code>paga</code>, que es lo de serie; <code>devuelve</code>, o <code>mitad</code>. Un encargo ya aceptado se resuelve con lo que hubiera puesto al aceptarlo.</li>
+<li>Cada jugador puede tener tres puestos y dos aceptados, de 100 a 50.000 euros. Estos números, los plazos y la lista de lo que se encarga vienen con el mundo del juego y se cambian con el editor de mods.</li>
+</ul>
+<p>El tiempo que el servidor esté parado más de diez minutos se suma a los plazos. Con <code>encargos_jugadores = no</code> no se dejan ni se aceptan más, y los que ya hay se acaban con sus plazos. Lo que se cobra respeta <code>lonja_tope_hora</code>.</p>
+<p>El dinero nunca se crea ni se paga dos veces: el encargo sale de la lista y el pago se apunta en el mismo guardado, y cada pago lleva su número, que espera apuntado hasta que llega el personaje guardado que lo ha cobrado. Si la conexión se corta por medio, se vuelve a mandar y no se cobra otra vez. Esto vale cuando el servidor lleva el dinero, con <code>economia = si</code>; con <code>no</code>, lo que lleva cada uno lo dice su juego, como en todo lo demás.</p>
+<p>A un juego anterior a la 1.8.9 no se le manda nada de esto, salvo lo que se le encarga a él: lo ve como un contrato de la comunidad, que es lo que eran, y lo acepta y lo paga como siempre. Los contratos que hubiera guardados pasan solos a encargos al arrancar.</p>
 
 <h2 id="versiones">17. Jugar con versiones distintas del juego</h2>
 <p>En tu servidor pueden jugar juntas personas con versiones distintas del juego. No se echa a nadie por ir por detrás ni por ir por delante: solo se rechaza por versión si tú lo pides, con la versión mínima. Y a partir de ahí, todos lo más igualados posible.</p>
@@ -705,7 +718,7 @@ a { color: #9fd0ff; }
 <li>La dirección de red de quien se conecta solo se anota en el registro, y solo se ve en el panel, si pones <code>registro_ip = si</code>. De serie, no.</li>
 <li>Los mensajes del chat no se guardan, tampoco los de los canales de rol. La frase de ficha que escribe cada jugador sí, con su cuenta, y se borra con ella.</li>
 <li>De la radio de los vehículos solo pasa por el servidor el nombre corto de una emisora del juego, y no se guarda.</li>
-<li>Desde la 1.8.3, la calle entre jugadores: las notas, los encargos de la lonja con sus depósitos y sus entregas pendientes, los precios del mercado negro y los sucesos de temporada se guardan en los datos del servidor, y sobreviven a reinicios y cortes. Cada nota lleva el nombre de quien la dejó, y se borra sola al caducar. Los ecos de los que caen solo viven en memoria y no se guardan.</li>
+<li>Desde la 1.8.3, la calle entre jugadores: las notas, los encargos de la lonja con sus depósitos y sus entregas pendientes, desde la 1.8.9 los encargos entre jugadores, los pagos que faltan por cobrar y cuántos ha cumplido y pagado cada uno, los precios del mercado negro y los sucesos de temporada se guardan en los datos del servidor, y sobreviven a reinicios y cortes. Cada nota lleva el nombre de quien la dejó, y se borra sola al caducar. Los ecos de los que caen solo viven en memoria y no se guardan.</li>
 <li>Desde la 1.8.6, con el contenido en línea encendido: la auditoría de las liquidaciones de cada jugador (la fuente, lo declarado, lo aceptado, lo recortado y las anomalías), que se borra sola pasados los días de <code>auditoria_dias</code>; y, en su cuenta, el libro de lo privado: los negocios propios que ha comprado, las misiones de las Historias ya cobradas, sus anomalías y lo retenido. Las escenas privadas en marcha se guardan para poder recuperarlas tras un corte.</li>
 <li>La contraseña de entrada, si la usas, está escrita en <code>servidor.conf</code>: no compartas ese archivo.</li>
 <li>Si llevas un servidor abierto a desconocidos, eres responsable de sus datos: dilo a tu gente y borra la cuenta de quien te lo pida. Se hace con el botón Borrar la cuenta, en la pestaña Cuentas del panel, o con la orden <code>borrarcuenta</code> y el nombre.</li>
@@ -1605,6 +1618,24 @@ a { color: #9fd0ff; }
 <ul>
 <li>Valores: si o no.</li>
 <li>De serie: <code>si</code>.</li>
+<li>Se aplica sin reiniciar el servidor.</li>
+</ul>
+<h4>Encargos entre jugadores: <code>encargos_jugadores</code></h4>
+<p>Con si, un jugador puede encargar a otro algo que hacer, de una lista: llevar un paquete, vigilar un local, conducir en un golpe. El servidor le cobra la paga al momento y la guarda en depósito; otro jugador lo acepta y lo hace, y quien lo encargó lo confirma para que cobre. Si nadie lo acepta, si no se hace a tiempo o si se retira antes de que lo acepten, el depósito vuelve entero. Hace falta la versión 1.8.9 del juego o una posterior. Con no, no se dejan ni se aceptan más; los que ya hay se acaban con sus plazos.</p>
+<ul>
+<li>Valores: si o no.</li>
+<li>De serie: <code>si</code>.</li>
+<li>Se aplica sin reiniciar el servidor.</li>
+</ul>
+<h4>Encargos: si quien paga no contesta: <code>encargos_sin_respuesta</code></h4>
+<p>Qué se hace cuando un jugador dice que ha hecho un encargo y quien lo encargó no lo confirma ni lo rechaza en su plazo, que de serie es de 72 horas. Con paga, cobra quien lo hizo; con devuelve, el depósito vuelve a quien lo encargó; con mitad, la mitad para cada uno. Se dice a los dos. Un encargo ya aceptado se resuelve como estaba puesto al aceptarlo.</p>
+<ul>
+<li>Valores:<ul>
+<li><code>paga</code>: cobra quien lo hizo.</li>
+<li><code>devuelve</code>: vuelve a quien lo encargó.</li>
+<li><code>mitad</code>: la mitad para cada uno.</li>
+</ul></li>
+<li>De serie: <code>paga</code>.</li>
 <li>Se aplica sin reiniciar el servidor.</li>
 </ul>
 <h4>Comunidad de jugadores: <code>comunidad_jugadores</code></h4>

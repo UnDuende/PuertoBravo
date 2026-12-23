@@ -103,6 +103,7 @@ POR_DEFECTO = {
     "opciones_partida": "avisar",  # al cargar una partida, sus opciones de juego: avisar | recuperar (ponerlas) | no (1.8.3, opciones_dep.py)
     "opciones_marcas": "nuevas",   # en Opciones, decir al final de cada opción si es nueva, si está cambiada o de serie: nuevas | cambiadas | todas | no (opciones_serie.py)
     "opciones_nuevas": [],         # las claves de las opciones que no estaban en las opciones guardadas por la versión que jugabas antes (opciones_serie.py)
+    "act_fuente_revisada": False,  # ya se ha pasado, una sola vez, de «servidor», que era lo de serie hasta la 1.8.8, a «ambas»
     "opciones_version": "",        # la versión del juego con la que se apuntaron las opciones nuevas
     "opciones_propias": False,     # cada partida con sus propias opciones de juego, sin tocar las generales (opciones_propias.py)
     "guardado_por_ranura": True,
@@ -772,6 +773,7 @@ POR_DEFECTO = {
     "reconectar_minutos": 10,      # cuánto se le espera como mucho
     "notas_jugadores": "todas",    # en un servidor, oír las notas que dejan otros jugadores: todas, valoradas o nunca (1.8.3, social_red.py)
     "ecos_caidas": True,           # en un servidor, oír el eco de quien ha caído cerca hace poco (1.8.3, social_red.py)
+    "encargos_avisos": "mios",     # en un servidor, oír los encargos entre jugadores: todos, mios (solo los tuyos) o nunca (1.8.9, encargos_red.py)
     "radio_pirata": "completa",    # en un servidor, la radio pirata (boletín y sucesos de temporada): completa, corta o nunca (1.8.3)
     "contenido_en_linea": "todo",  # en un servidor, lo de sin conexión que quieres jugar: todo lo que el servidor tenga | basico | a_medida (contenido.py)
     **{"en_linea_" + _c: True for _c in ("vida", "oficios", "negocios", "clientela", "pesca", "delitos", "historias", "azar", "ciudad", "fiestas",
@@ -781,7 +783,7 @@ POR_DEFECTO = {
     "red_ultima": "",              # última dirección a la que te uniste
     "comp_auto": True,             # buscar componentes nuevos al arrancar: idiomas, voces, packs... (solo avisa)
     "act_auto": True,              # buscar una versión nueva al arrancar (solo avisa)
-    "act_fuente": "servidor",      # servidor | github | ambas | personalizada
+    "act_fuente": "ambas",         # servidor | github | ambas | personalizada. De serie, el servidor y GitHub: si uno no contesta, el otro (1.8.9)
     "act_url": "",                 # dirección de version.json para la fuente personalizada
 }
 
@@ -935,6 +937,7 @@ OPCIONES = {
     "dormir_calle_donde": ["todo", "calle", "coche"],
     "contactos_carcel_favores": ["normal", "pocas", "a_menudo", "nunca"],
     "notas_jugadores": ["todas", "valoradas", "nunca"],
+    "encargos_avisos": ["todos", "mios", "nunca"],
     "radio_pirata": ["completa", "corta", "nunca"],
     "golpe_reconocimiento": ["no", "si"],
     "disfraces": ["normal", "suave", "atentos", "no"],
@@ -1116,7 +1119,7 @@ OPCIONES = {
 # Lo que no es una preferencia: no sale en «Lo que has cambiado» ni entre las opciones nuevas, ni se exporta ni se importa.
 PRIVADAS = ("idioma", "servidores", "red_nombre", "red_ultima", "red_puerto", "act_url", "ia_url_otro", "ia_modelo_otro", "ia_servicio",
             "tutorial_visto", "asistente_visto", "fallo_avisado", "comp_sin_interes", "emisora", "radar_filtro", "salida_sonido", "salida_extra",
-            "aprender_pack", "entrada_compatible_puesta", "opciones_nuevas", "opciones_version")
+            "aprender_pack", "entrada_compatible_puesta", "opciones_nuevas", "opciones_version", "act_fuente_revisada")
 
 
 class Config:
@@ -1135,6 +1138,7 @@ class Config:
             origen = next((base + e for e in (".json", rutas.EXT_CONFIG) if os.path.exists(base + e)), origen)
         if not os.path.exists(origen):
             self.v["opciones_version"] = VERSION      # la primera vez: las opciones de serie, y ninguna es nueva
+            self.v["act_fuente_revisada"] = True
             return
         try:
             datos = cifrado.leer_json(origen)
@@ -1148,9 +1152,20 @@ class Config:
             for k, ops in OPCIONES.items():
                 if self.v[k] not in ops:
                     self.v[k] = POR_DEFECTO[k]
+            self._revisar_fuente()
             self._apuntar_nuevas(datos)
         except (OSError, ValueError, zlib.error) as e:
             self._apartar_danado(origen, e)
+
+    def _revisar_fuente(self):
+        """Hasta la 1.8.8 las actualizaciones se buscaban de serie solo en el servidor, y el archivo guarda siempre todas las
+        opciones: sin esto, quien ya jugaba se quedaría para siempre sin GitHub cuando el servidor no contesta. Se pasa una
+        sola vez de «servidor» a «ambas»; GitHub y la dirección personalizada, que hay que elegirlas a mano, no se tocan, y
+        quien vuelva a elegir «servidor» lo conserva. La firma se comprueba igual venga de donde venga."""
+        if not self.v["act_fuente_revisada"]:
+            self.v["act_fuente_revisada"] = True
+            if self.v["act_fuente"] == "servidor":
+                self.v["act_fuente"] = "ambas"
 
     def _apuntar_nuevas(self, datos):
         """Las opciones que no estaban en el archivo son las que ha traído esta versión: el archivo se guarda siempre con
@@ -1196,7 +1211,7 @@ class Config:
 
     # Lo que es tuyo y no una preferencia: no se toca al restablecer las opciones de serie.
     CONSERVAR = ("idioma", "servidores", "red_nombre", "red_ultima", "act_url", "ia_url_otro", "ia_modelo_otro", "ia_servicio", "tutorial_visto",
-                "asistente_visto", "fallo_avisado", "entrada_compatible_puesta", "opciones_nuevas", "opciones_version")
+                "asistente_visto", "fallo_avisado", "entrada_compatible_puesta", "opciones_nuevas", "opciones_version", "act_fuente_revisada")
 
     def restablecer(self):
         """Todas las opciones como vienen de serie, menos lo de CONSERVAR."""

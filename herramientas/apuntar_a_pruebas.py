@@ -5,7 +5,7 @@
 
 Cambia solo dos opciones de esa copia, las mismas que se cambian a mano en Opciones, Actualizaciones: de dónde se
 actualiza (una dirección personalizada) y cuál es esa dirección. El resto de sus opciones no se toca. Con la palabra
-normal al final, la deja otra vez buscando en el servidor del juego.
+normal al final, la deja otra vez buscando donde viene de serie, en el servidor del juego y en GitHub.
 
 Sirve para probar que una versión se actualiza bien antes de publicarla: se sube con
 herramientas\\publicar.py prueba, y la copia apuntada aquí es la única que la ve.
@@ -18,6 +18,7 @@ sys.path.insert(0, RAIZ)
 
 from herramientas.publicar import SUB_PRUEBAS          # noqa: E402
 from juego import actualizador as A, cifrado          # noqa: E402
+from juego.config import POR_DEFECTO                  # noqa: E402
 
 URL = A.URL_SERVIDOR.rsplit("/", 1)[0] + "/" + SUB_PRUEBAS + "/version.json"
 
@@ -34,13 +35,13 @@ def main():
         datos = cifrado.leer_json(ruta)
     except (OSError, ValueError):
         datos = {}
-    datos["act_fuente"] = "servidor" if normal else "personalizada"
+    datos["act_fuente"] = POR_DEFECTO["act_fuente"] if normal else "personalizada"
     datos["act_url"] = "" if normal else URL
     cifrado.escribir_json(ruta, datos, cifrado=ruta.endswith(".pbc"), sangria=2)
     vuelta = cifrado.leer_json(ruta)
     assert vuelta["act_fuente"] == datos["act_fuente"] and vuelta["act_url"] == datos["act_url"]
     print("Hecho en", ruta)
-    print("Se actualiza desde:", "el servidor del juego" if normal else URL)
+    print("Se actualiza desde:", "donde viene de serie, el servidor del juego y GitHub" if normal else URL)
     return 0
 
 

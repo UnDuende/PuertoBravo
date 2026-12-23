@@ -1,8 +1,8 @@
 """El informe de un fallo en un paso (versión 1.8.3).
 
-«Preparar un informe de fallo» comprime la carpeta de una sesión de data/logs en un ZIP, lo deja en data/informes_fallo, lo
-dice, copia su ruta al portapapeles y abre en el navegador la página de incidencias de GitHub para adjuntarlo. No envía
-nada por su cuenta: quien juega lo adjunta si quiere. El registro ya va sin datos personales (registro.py); el
+«Preparar un informe de fallo» pregunta qué pasó (1.8.9), comprime la carpeta de una sesión de data/logs en un ZIP, lo deja en data/informes_fallo, lo
+dice, copia su ruta al portapapeles y da a elegir: abrir en el navegador la página de incidencias de GitHub, con lo contado
+ya escrito, para adjuntarlo; abrir su carpeta; o copiar la ruta otra vez. No envía nada por su cuenta: quien juega lo adjunta si quiere. El registro ya va sin datos personales (registro.py); el
 fallo_grave.log de la sesión en curso, que Python escribe sin pasar por el filtro, se limpia al meterlo en el ZIP.
 
 Está en Opciones, Registro para informar de fallos, y tras un cierre inesperado: al volver a abrir el juego, si la sesión
@@ -16,10 +16,14 @@ import webbrowser
 import zipfile
 
 from . import registro, rutas
-from .menus import Menu, Opcion
+from .menus import EntradaTexto, Menu, Opcion
 
 DONDE_ENVIAR = "https://github.com/hxebolax/PuertoBravo/issues"
 CARPETA = "informes_fallo"
+QUE_PASO = "que_paso.txt"                    # lo que cuenta quien juega, dentro del ZIP: así no se pierde aunque se envíe por otro sitio
+QUE_MAXIMO = 1500                            # letras que se pueden escribir
+LETRAS_MINIMAS = 15                          # con menos no se ha contado nada
+DIRECCION_MAXIMA = 7000                      # GitHub no acepta direcciones más largas de unos 8.000 caracteres
 MARCA_FALLO = "El juego se ha cerrado por un error inesperado"     # lo que app._registrar_error deja en errores.log
 
 
@@ -62,8 +66,8 @@ def ultimo_fallo():
     return None
 
 
-def preparar(ruta_sesion, destino=None):
-    """Comprime la carpeta de una sesión. Devuelve la ruta del ZIP, o None si no se pudo."""
+def preparar(ruta_sesion, destino=None, que=""):
+    """Comprime la carpeta de una sesión, con lo que se ha contado de lo que pasó. Devuelve la ruta del ZIP, o None si no se pudo."""
     if not ruta_sesion or not os.path.isdir(ruta_sesion):
         return None
     destino = destino or carpeta()
@@ -83,21 +87,30 @@ def preparar(ruta_sesion, destino=None):
                         z.writestr(dentro, "\n".join(registro.limpiar(l) for l in f.read().splitlines()))
                 else:
                     z.write(origen, dentro)
+            if que:
+                z.writestr(os.path.basename(ruta_sesion) + "/" + QUE_PASO, que + "\n")
         return ruta_zip
     except OSError:
         return None
 
 
-def direccion_incidencia(archivo=""):
-    """La página para abrir una incidencia nueva, con el título y la plantilla; sin datos personales.
+def direccion_incidencia(archivo="", que=""):
+    """La página para abrir una incidencia nueva, con el título y lo que se ha contado; sin datos personales.
 
-    Desde la 1.8.6 (issue 152) la plantilla ya no dice «Adjunto el informe» como si fuera solo: dice qué archivo hay que
-    adjuntar y cómo, porque llegaban incidencias con la plantilla vacía y sin el ZIP, y sin él no se sabe qué falló."""
+    Desde la 1.8.6 (issue 152) dice qué archivo hay que adjuntar y cómo, porque llegaban incidencias con la plantilla vacía y
+    sin el ZIP, y sin él no se sabe qué falló. Desde la 1.8.9 lo que pasó ya va escrito: lo pregunta el juego."""
     from . import VERSION
-    cuerpo = tr("Qué estaba haciendo cuando falló:\n\nQué pasó:\n\nEl informe del fallo hay que adjuntarlo aquí: arrastra a este cuadro el archivo {a}, de la carpeta data, "
-                "informes_fallo, o pulsa el botón para adjuntar archivos, debajo del cuadro, y pega su ruta, que el juego ya ha copiado. "
-                "Sin el archivo no se puede saber qué falló.").format(a=archivo or "ZIP")
-    return DONDE_ENVIAR + "/new?" + urllib.parse.urlencode({"title": tr("Fallo en la versión {v}").format(v=VERSION), "body": cuerpo})
+    adjuntar = tr("Falta adjuntar aquí el informe del fallo, y sin él no se puede saber qué falló: arrastra a este cuadro el archivo {a}, de la carpeta data, informes_fallo, "
+                  "o pulsa el botón para adjuntar archivos, debajo del cuadro, y pega su ruta, que el juego ya ha copiado.").format(a=archivo or "ZIP")
+
+    def direccion(texto):
+        cuerpo = tr("Qué estaba haciendo y qué pasó:") + "\n\n" + texto + "\n\n" + adjuntar + "\n"
+        return DONDE_ENVIAR + "/new?" + urllib.parse.urlencode({"title": tr("Fallo en la versión {v}").format(v=VERSION), "body": cuerpo})
+    d, n = direccion(que), len(que)
+    while len(d) > DIRECCION_MAXIMA and n > 100:                 # las tildes y otras letras ocupan más en la dirección
+        n = n * 9 // 10
+        d = direccion(que[:n].rstrip() + tr("... (sigue en {archivo}, dentro del informe)").format(archivo=QUE_PASO))
+    return d
 
 
 def copiar_ruta(ruta):
@@ -113,9 +126,69 @@ def copiar_ruta(ruta):
         return False
 
 
-def preparar_y_decir(app, ruta_sesion, abrir_web=True):
-    """Prepara el informe, lo dice, copia su ruta y abre la página de incidencias. Devuelve la ruta del ZIP o None."""
-    ruta = preparar(ruta_sesion)
+def basta(texto):
+    """¿Cuenta algo lo que se ha escrito? Unas pocas palabras: un «no va», unas letras al azar o nada no sirven para arreglar
+    un fallo. En los idiomas que escriben una palabra con uno o dos signos, como el chino, con menos basta."""
+    letras = [c for c in str(texto or "").lower() if c.isalnum()]
+    return sum(3 if ord(c) > 0x2E80 else 1 for c in letras) >= LETRAS_MINIMAS and len(set(letras)) >= 5
+
+
+def contar(app, ruta_sesion, escrito=""):
+    """Lo primero, qué pasó, con las palabras de quien juega (1.8.9): llegaban incidencias con la plantilla vacía y sin el
+    archivo. Sin contarlo no se prepara; Escape lo deja sin hacer."""
+    def hecho(texto):
+        if not basta(texto):
+            app.son("error")
+            contar(app, ruta_sesion, texto)
+            app.decir(tr("Hace falta un poco más: cuenta qué estabas haciendo y qué pasó, aunque sea en una frase. Sin eso no se puede arreglar."), True)
+            return
+        preparar_y_decir(app, ruta_sesion, que=texto)
+    app.abrir(EntradaTexto(app, tr("¿Qué estabas haciendo y qué pasó?"), hecho, inicial=escrito, maximo=QUE_MAXIMO,
+                           ayuda=tr("Cuéntalo con tus palabras: dónde estabas, qué pulsaste, qué esperabas y qué pasó. Por ejemplo: «Iba en el coche, entré en el garaje y el juego se cerró». "
+                                    "Va al principio del aviso y dentro del archivo, y tú lo ves antes de enviarlo. No escribas datos personales.")))
+
+
+def _abrir_github(app, ruta, que):
+    archivo = os.path.basename(ruta)
+    if not app.pruebas:
+        copiar_ruta(ruta)                                       # por si se ha copiado otra cosa entre medias
+        try:
+            abierto = webbrowser.open(direccion_incidencia(archivo, que))
+        except (webbrowser.Error, OSError):
+            registro.excepcion("registro", "No se pudo abrir el navegador para contar el fallo")
+            abierto = False
+        if not abierto:
+            app.son("error")
+            app.decir(tr("No se ha podido abrir el navegador. La página es {d}.").format(d=DONDE_ENVIAR), True)
+            return
+    app.decir(tr("Se abre GitHub con lo que has escrito. Antes de enviarlo, adjunta el archivo: pulsa el botón de adjuntar archivos y pega la ruta con Control V."), True)
+
+
+def _abrir_carpeta(app, ruta):
+    if not app.pruebas:
+        try:
+            os.startfile(os.path.dirname(ruta))
+        except (OSError, AttributeError):
+            app.son("error")
+            app.decir(tr("No se ha podido abrir la carpeta. Está en data, {c}.").format(c=CARPETA), True)
+            return
+    app.decir(tr("Se abre la carpeta con el archivo {a}.").format(a=os.path.basename(ruta)), True)
+
+
+def _copiar(app, ruta):
+    if app.pruebas or copiar_ruta(ruta):
+        app.son("menu_ajuste")
+        app.decir(tr("Ruta copiada. Pégala en el cuadro del nombre del archivo."), True)
+    else:
+        app.son("error")
+        app.decir(tr("No se ha podido copiar la ruta. El archivo está en data, {c}.").format(c=CARPETA), True)
+
+
+def preparar_y_decir(app, ruta_sesion, que=""):
+    """Prepara el informe, copia su ruta y abre un menú que dice que falta adjuntarlo. El navegador no se abre solo: taparía
+    el aviso, que es lo que se perdía. Devuelve la ruta del ZIP o None."""
+    que = registro.limpiar(que).strip()
+    ruta = preparar(ruta_sesion, que=que)
     if not ruta:
         app.son("error")
         app.decir(tr("No se ha podido preparar el informe: no se puede escribir en la carpeta data."), True)
@@ -127,13 +200,18 @@ def preparar_y_decir(app, ruta_sesion, abrir_web=True):
         a=os.path.basename(ruta), c=CARPETA)
     if copiado:
         texto += " " + tr("Su ruta está copiada: al adjuntar, pégala en el cuadro del nombre del archivo.")
-    if abrir_web and not app.pruebas:
-        try:
-            webbrowser.open(direccion_incidencia(os.path.basename(ruta)))
-            texto += " " + tr("Se abre en tu navegador la página para contar el fallo en GitHub: cuenta qué hacías y adjunta el archivo. También vale enviarlo por Mastodon.")
-        except Exception:
-            pass
-    app.decir(texto, True)
+    ops = []
+    if que:
+        ops.append(Opcion(tr("Abrir GitHub con lo que has escrito, para adjuntar el archivo y enviarlo"), lambda: _abrir_github(app, ruta, que), callado=True,
+                          ayuda=tr("Abre tu navegador con el aviso ya escrito. Falta que adjuntes tú el archivo: el juego no puede hacerlo por ti. "
+                                   "Pulsa el botón de adjuntar archivos, pega la ruta con Control V, pulsa Intro y, cuando esté subido, envía el aviso.")))
+    ops += [Opcion(tr("Abrir la carpeta donde está el archivo"), lambda: _abrir_carpeta(app, ruta), callado=True,
+                   ayuda=tr("Para adjuntarlo desde ahí o enviarlo de otra manera, por ejemplo por Mastodon.")),
+            Opcion(tr("Copiar otra vez la ruta del archivo"), lambda: _copiar(app, ruta), callado=True,
+                   ayuda=tr("La ruta se pega en el cuadro del nombre del archivo al adjuntarlo.")),
+            Opcion(tr("Terminar"), lambda: app.cerrar(m), ayuda=tr("El archivo se queda en la carpeta data, {c}, para cuando quieras.").format(c=CARPETA))]
+    m = Menu(app, texto + " " + tr("Falta adjuntar el archivo: sin él no se puede saber qué falló"), ops)
+    app.abrir(m)
     return ruta
 
 
@@ -163,11 +241,17 @@ def menu(app):
     def hacer(ruta):
         def f():
             app.cerrar(m)
-            preparar_y_decir(app, ruta)
+            contar(app, ruta)
         return f
+
+    def solo_archivo():
+        app.cerrar(m)
+        preparar_y_decir(app, next((r for _, r, fallo in lista if fallo), lista[0][1]))
     ops = [Opcion(_nombre_sesion(n, fallo, ruta == actual), hacer(ruta),
-                  ayuda=tr("Comprime esta sesión en un ZIP en la carpeta data, {c}, y abre la página para contar el fallo. No envía nada solo.").format(c=CARPETA))
+                  ayuda=tr("Te pregunta qué pasó, comprime esta sesión en un ZIP en la carpeta data, {c}, y te deja abrir la página para contarlo. No envía nada solo.").format(c=CARPETA))
            for n, ruta, fallo in lista]
+    ops.append(Opcion(tr("Solo preparar el archivo, sin contar nada ni abrir GitHub"), solo_archivo,
+                      ayuda=tr("Para enviarlo tú de otra manera. Comprime la sesión más reciente que se cerró por un fallo o, si no hay ninguna, la última.")))
     m = Menu(app, tr("Preparar un informe de fallo: elige la sesión"), ops,
              intro=tr("La primera es la más reciente. Si el juego se cerró, elige la que dice que se cerró por un fallo"))
     app.abrir(m)
@@ -196,12 +280,12 @@ def ofrecer_tras_fallo(app):
 
     def si():
         app.cerrar(m)
-        preparar_y_decir(app, ruta)
+        contar(app, ruta)
 
     def no():
         app.cerrar(m)
     m = Menu(app, antes + tr("La última vez el juego se cerró por un error. ¿Preparas un informe del fallo para ayudar a arreglarlo?"), [
-        Opcion(tr("Sí, preparar el informe"), si, ayuda=tr("Comprime el registro de aquella sesión, sin datos personales, en la carpeta data, {c}, y abre la página para contarlo en GitHub. "
+        Opcion(tr("Sí, preparar el informe"), si, ayuda=tr("Te pregunta qué pasó, comprime el registro de aquella sesión, sin datos personales, en la carpeta data, {c}, y te deja abrir la página para contarlo en GitHub. "
                                                             "No se envía nada solo.").format(c=CARPETA)),
         Opcion(tr("Ahora no"), no, ayuda=tr("No vuelve a preguntar por este fallo. El informe se prepara cuando quieras en Opciones, Registro para informar de fallos.")),
     ])

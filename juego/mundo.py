@@ -180,7 +180,7 @@ SECCIONES_MUNDO_CUENTA = ("narrador_sucesos", "narradores", "periodico_diario", 
 SECCIONES_PODER = ("poder", "personas_poder", "caracteres_poder", "favores_poder", "politica", "programas_poder", "ordenanzas_poder")
 # La calle entre jugadores en un servidor (servidor_social.json, 1.8.3): las notas y los ecos, la lonja de encargos, el
 # boletín económico del mercado negro y los sucesos de temporada (social_red.py; los arbitra servidor/social.py)
-SECCIONES_SERVIDOR_SOCIAL = ("notas_servidor", "notas_frases", "notas_causas", "lonja_servidor", "lonja_articulos", "mercado_servidor",
+SECCIONES_SERVIDOR_SOCIAL = ("notas_servidor", "notas_frases", "notas_causas", "lonja_servidor", "lonja_articulos", "encargos_servidor", "encargos_tipos", "mercado_servidor",
                              "mercado_productos", "temporada_servidor", "temporada_sucesos")
 # Golpes, oficios y encargos (golpes_oficios.json, 1.8.3): el reconocimiento antes del golpe, sus puntos, planes y objetivos;
 # los disfraces y uniformes; los duelos a navaja y sus rivales; las grabaciones por capas y los casos del detective; los

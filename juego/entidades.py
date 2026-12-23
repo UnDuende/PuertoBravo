@@ -4,6 +4,7 @@ import math
 import random
 
 from .estado_loteria import EstadoLoteria
+from .estado_encargos_red import EstadoEncargosRed
 from .estado_deterioro import EstadoDeterioro
 from .presente_pausa import EstadoPresente
 from .estado_votar import EstadoVotar
@@ -64,6 +65,7 @@ class Jugador:
         self.barco_actual = None    # barco con el que has zarpado (None si es alquilado o robado)
         self.pescado = []           # [{"nombre", "valor"}]
         self.loteria = EstadoLoteria()   # la lotería: boletos, bote y sorteos (estado_loteria.py; issue 102, 1.8.5)
+        self.encargos_red = EstadoEncargosRed()   # los pagos cobrados de otros jugadores en un servidor (encargos_red.py, 1.8.9)
         self.presente = EstadoPresente()  # el día en que dejaste el presente para ir a otra época (presente_pausa.py, foro 965)
         self.votar = EstadoVotar()       # tu voto y la mesa electoral en las elecciones de ahora (votar.py, issue 114)
         self.bano = EstadoBano()         # las ganas de ir al baño (bano.py, issue 114)

@@ -235,6 +235,125 @@
       "cantidad_max": 20
     }
   ],
+  "encargos_servidor": [
+    {
+      "id": "general",
+      "por_jugador": 3,
+      "aceptados_max": 2,
+      "paga_min": 100,
+      "paga_max": 50000,
+      "caduca_horas": 48,
+      "hacer_horas": 24,
+      "respuesta_horas": 72,
+      "minutos_minimos": 3,
+      "rechazos_max": 2,
+      "segundos_entre": 10,
+      "lista_max": 40,
+      "frases_puesto": [
+        "Dejas el encargo: {que}, por {n}. El servidor guarda la paga en depósito. Si nadie lo acepta en {plazo}, te la devuelve entera."
+      ],
+      "frases_nuevo": [
+        "{de} deja un encargo entre jugadores: {que}, por {n}."
+      ],
+      "frases_para_ti": [
+        "{de} te ofrece un encargo: {que}, por {n}. Está en la lonja, en Encargos con depósito."
+      ],
+      "frases_aceptas": [
+        "Aceptas el encargo de {de}: {que}, por {n}. Tienes {plazo} para hacerlo. Al acabar, dilo en Encargos con depósito. {sin}"
+      ],
+      "frases_aceptado": [
+        "{quien} acepta tu encargo: {que}. Tiene {plazo} para hacerlo. Cuando diga que está hecho, confírmalo tú. {sin}"
+      ],
+      "frases_dejas": [
+        "Dejas el encargo de {de}. Queda libre para otro."
+      ],
+      "frases_dejado": [
+        "{quien} deja tu encargo: {que}. Vuelve a estar libre, y tu depósito sigue guardado."
+      ],
+      "frases_dices_hecho": [
+        "Le dices a {de} que está hecho. Tiene {plazo} para confirmarlo. {sin}"
+      ],
+      "frases_hecho": [
+        "{quien} dice que ha hecho tu encargo: {que}, por {n}. Confírmalo o recházalo antes de {plazo}. {sin}"
+      ],
+      "frases_pagas": [
+        "Confirmas el encargo de {quien}. El servidor le paga los {n} del depósito."
+      ],
+      "frases_rechazas": [
+        "Le dices a {quien} que todavía no está hecho. Tiene {plazo} para acabarlo. Si lo vuelves a rechazar, se cierra y te devuelven el depósito."
+      ],
+      "frases_rechazado": [
+        "{de} dice que su encargo todavía no está hecho: {que}. Tienes {plazo} para acabarlo y volver a decirlo."
+      ],
+      "frases_cerrado": [
+        "Se cierra sin cobrar el encargo de {de}: {que}. El depósito ha vuelto a quien lo encargó."
+      ],
+      "frases_vencido": [
+        "Se te ha pasado el plazo del encargo de {de}: {que}. El depósito vuelve a quien lo encargó."
+      ],
+      "frases_caducado": [
+        "Nadie ha aceptado tu encargo a tiempo: {que}. Te devuelven los {n}."
+      ],
+      "frases_pendiente": [
+        "Tienes pendiente el encargo de {de}: {que}, por {n}. Te quedan {plazo}."
+      ],
+      "frases_sin_paga": [
+        "Si quien paga no contesta en su plazo, se paga."
+      ],
+      "frases_sin_devuelve": [
+        "Si quien paga no contesta en su plazo, el depósito vuelve a quien lo encargó."
+      ],
+      "frases_sin_mitad": [
+        "Si quien paga no contesta en su plazo, va la mitad para cada uno."
+      ]
+    }
+  ],
+  "encargos_tipos": [
+    {
+      "id": "paquete",
+      "nombre": "llevar un paquete"
+    },
+    {
+      "id": "vigilar",
+      "nombre": "vigilar un local"
+    },
+    {
+      "id": "conducir",
+      "nombre": "conducir en un golpe"
+    },
+    {
+      "id": "entrega",
+      "nombre": "cubrir una entrega"
+    },
+    {
+      "id": "guardaespaldas",
+      "nombre": "hacer de guardaespaldas"
+    },
+    {
+      "id": "vehiculo",
+      "nombre": "traer un vehículo"
+    },
+    {
+      "id": "mision",
+      "nombre": "ayudar en una misión"
+    },
+    {
+      "id": "guia",
+      "nombre": "enseñar la ciudad a quien empieza"
+    },
+    {
+      "id": "viaje",
+      "nombre": "acompañar en un viaje largo"
+    },
+    {
+      "id": "carrera",
+      "nombre": "correr una carrera"
+    },
+    {
+      "id": "rescate",
+      "nombre": "venir a buscar a alguien que se ha quedado tirado"
+    }
+  ],
   "mercado_servidor": [
     {
       "id": "general",

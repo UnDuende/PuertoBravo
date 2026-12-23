@@ -3,9 +3,10 @@
 En En línea, La calle, «Comunidad del servidor»: las normas que ha escrito quien lo lleva; las alianzas (fundar una con un
 nombre de la lista, unirte o salir); la prensa de los jugadores (titulares de plantilla con tu nombre, que oyen todos); el
 fondo mutuo (aportas, y quien cae recibe una ayuda); padrinos (ofrecerte o pedir uno: al emparejaros, los dos cobráis una
-ayuda); contratos con depósito con otro jugador; y subastas de artículos de la lonja, puja a puja. Todo lo arbitra el
+ayuda); contratos con depósito con otro jugador (desde la 1.8.9, los encargos de encargos_red.py); y subastas de artículos de la lonja, puja a puja. Todo lo arbitra el
 servidor: aquí solo se pide y se enseña.
 """
+from . import encargos_red
 from .i18n import tr, tr_servidor
 from .menus import Menu, Opcion
 
@@ -53,15 +54,18 @@ def menu(p):
             Opcion(tr("Ofrecerte de padrino"), pedir("cm_padrino", accion="ofrecer"), ayuda=tr("Cuando alguien nuevo pida padrino, os emparejan y los dos cobráis una ayuda.")),
             Opcion(tr("Pedir un padrino"), pedir("cm_padrino", accion="pedir"), ayuda=tr("Para jugadores nuevos. Una vez."))]), ayuda=tr("Veteranos que ayudan a los nuevos.")))
         contratos = e.get("contratos") or []
-        out.append(Opcion(tr("Contratos: {n}").format(n=len(contratos)), lista(tr("Tus contratos"), lambda: [
-            Opcion(tr("{de} a {para}: {q}, {n} euros, {e}").format(de=c["de_n"], para=c["para_n"], q=tr_servidor(c["que"]), n=c["n"], e=c["estado"]),
-                   pedir("cm_contrato", accion=("hecho" if c["estado"] == "aceptado" else "aceptar" if c.get("para_n") == p.j.nombre else "anular"), id=c["id"]),
-                   ayuda=tr("Intro: si te lo ofrecen, lo aceptas; si es tuyo y está aceptado, lo das por hecho y se paga; si nadie lo ha aceptado, lo anulas.")) for c in contratos] + [
-            Opcion(tr("Ofrecer un contrato a {n}").format(n=r), lista(tr("¿Qué encargo?"), lambda r=r: [
-                Opcion(tr("{q}, por {n} euros").format(q=tr_servidor(q), n=n), pedir("cm_contrato", accion="ofrecer", para=r, i=i, n=n), ayuda=tr("El dinero queda en depósito."))
-                for i, q in enumerate(e.get("encargos") or []) for n in (500, 2000)]), ayuda=tr("A un jugador que está dentro."))
-            for r in sorted({getattr(x, "nombre", "") for x in getattr(p, "remotos", {}).values() if getattr(x, "nombre", "")})]),
-                          ayuda=tr("Encargos pagados con depósito entre jugadores.")))
+        if p.sis.encargos_red.activo():                          # desde la 1.8.9, los contratos son encargos entre jugadores
+            out.append(encargos_red.opcion(p))
+        else:
+            out.append(Opcion(tr("Contratos: {n}").format(n=len(contratos)), lista(tr("Tus contratos"), lambda: [
+                Opcion(tr("{de} a {para}: {q}, {n} euros, {e}").format(de=c["de_n"], para=c["para_n"], q=tr_servidor(c["que"]), n=c["n"], e=c["estado"]),
+                       pedir("cm_contrato", accion=("hecho" if c["estado"] == "aceptado" else "aceptar" if c.get("para_n") == p.j.nombre else "anular"), id=c["id"]),
+                       ayuda=tr("Intro: si te lo ofrecen, lo aceptas; si es tuyo y está aceptado, lo das por hecho y se paga; si nadie lo ha aceptado, lo anulas.")) for c in contratos] + [
+                Opcion(tr("Ofrecer un contrato a {n}").format(n=r), lista(tr("¿Qué encargo?"), lambda r=r: [
+                    Opcion(tr("{q}, por {n} euros").format(q=tr_servidor(q), n=n), pedir("cm_contrato", accion="ofrecer", para=r, i=i, n=n), ayuda=tr("El dinero queda en depósito."))
+                    for i, q in enumerate(e.get("encargos") or []) for n in (500, 2000)]), ayuda=tr("A un jugador que está dentro."))
+                for r in sorted({getattr(x, "nombre", "") for x in getattr(p, "remotos", {}).values() if getattr(x, "nombre", "")})]),
+                              ayuda=tr("Encargos pagados con depósito entre jugadores.")))
         subastas = e.get("subastas") or []
         out.append(Opcion(tr("Subastas: {n}").format(n=len(subastas)), lista(tr("Subastas"), lambda: [
             Opcion(tr("{a}, de {de}: puja {n} euros{q}").format(a=tr_servidor(s["art_nombre"]), de=s["nombre"], n=s["puja"], q=(tr(", de {q}").format(q=s["quien_n"]) if s.get("quien_n") else "")),

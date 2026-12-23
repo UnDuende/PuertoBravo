@@ -257,7 +257,7 @@ def _elegir(robot, texto):
 def test_menu_de_actualizaciones(robot):
     app = robot.app
     cfg = app.cfg
-    assert cfg["act_fuente"] == "servidor" and cfg["act_auto"] is True
+    assert cfg["act_fuente"] == "ambas" and cfg["act_auto"] is True
     _elegir(robot, "Opciones")
     _elegir(robot, "Actualizaciones")
     m = app.pila[-1]
@@ -268,7 +268,7 @@ def test_menu_de_actualizaciones(robot):
     for _ in range(4):
         robot.tecla(pygame.K_RIGHT)
         vistas.append(cfg["act_fuente"])
-    assert vistas == ["github", "ambas", "personalizada", "servidor"]
+    assert vistas == ["personalizada", "servidor", "github", "ambas"]
     # dirección personalizada: solo https
     _elegir(robot, "Dirección personalizada")
     for c in "http://x.example/version.json":
