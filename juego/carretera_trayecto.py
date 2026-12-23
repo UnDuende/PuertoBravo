@@ -22,8 +22,9 @@ TECLAS_VIAJE = (pygame.K_n, pygame.K_p, pygame.K_f, pygame.K_h, pygame.K_ESCAPE)
 
 
 def ritmo(vj):
-    """Cuántas veces más deprisa pasa el camino que conduciendo; con los viajes reales, a escala real."""
-    return 1.0 if tiempo_real.viajes_reales(vj.app.cfg, getattr(vj.p, "en_servidor", False)) else max(1.0, AJ("trayecto_ritmo"))
+    """Cuántas veces más deprisa pasa el camino que conduciendo; con los viajes reales, a escala real, y al pasar un puente,
+    un túnel, un paso a nivel o un cruce, igual que conduciendo, para que se oigan."""
+    return 1.0 if tiempo_real.viajes_reales(vj.app.cfg, getattr(vj.p, "en_servidor", False)) or vj.entorno.pide_ritmo() else max(1.0, AJ("trayecto_ritmo"))
 
 
 def velocidad(vj, t):
@@ -55,6 +56,7 @@ def ayuda_txt(vj):
               "los tramos, las paradas, los kilómetros y el tiempo que queda. Intro llega ya, con el tiempo y el combustible de lo que falta, salvo con la "
               "policía buscándote; una báscula abierta con el tráiler cargado o un retén te paran antes. La N acelera el viaje, la P pide parar en la "
               "próxima parada, la F se aparta al arcén para bajarte a explorar, Mayúsculas P sube y baja las ventanillas y la H es la bocina. "
+              "La T dice la hora y el día, la V cómo estás y la R cambia de emisora. "
               "El Tabulador te da el volante para conducir tú. Escape abre el menú del viaje, y cualquier otra tecla dice cómo vas.").format(destino=vj.mapa.nombre)
 
 
@@ -70,6 +72,7 @@ def estado_txt(vj):
         partes.append(tr("Viaje acelerado."))
     if vj.ventanillas_ok():
         partes.append(tr("Ventanillas bajadas: entra el aire de fuera.") if vj.abiertas() else tr("Ventanillas subidas."))
+    partes.append(vj.entorno.estado_txt())
     partes.append(vj.p.combustible_txt(vj.v).strip())
     if vj.p.sis.carretera.encargo():
         partes.append(vj.p.sis.carretera.encargo_txt())

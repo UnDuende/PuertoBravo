@@ -371,6 +371,12 @@ POR_DEFECTO = {
     "contrabando_avion": True,     # cargamentos por avión desde tu almacén, sobornando a los agentes de la pista
     "trastiendas": True,           # trastiendas ocultas en tus negocios para guardar cajas del almacén
     "banda_confianza": True,       # si pierdes la mercancía de una banda, se fía menos de ti y te reclama una parte
+    "carretera_vida": "normal",    # puentes, túneles, pasos a nivel y cruces en las carreteras: normal | poca | mucha | no (carretera_entorno.py)
+    "carretera_esperas": "realista",   # parar ante las barreras y en los cruces: realista | suave (sin golpes ni multas) | no
+    "carretera_tiempo": "completo",    # la lluvia, la noche y el tiempo en la carretera: completo | oir (sin alargar la frenada) | no
+    "carretera_frente": "normal",  # el tráfico que viene de frente: normal | poco | mucho | no
+    "tren_sucesos": "normal",      # cuántas cosas pasan al conducir el tren o el tranvía: normal | pocos | muchos | no (ferrocarril_sucesos.py)
+    "tren_sucesos_graves": True,   # entre ellas, gente en un paso a nivel y peleas a bordo
     "carretera_bajarse": True,     # en la carretera, apartarse al arcén y bajarse a explorar a pie (carretera_a_pie.py)
     "carretera_bajarse_multa": True,   # si te alejas mucho y tardas, una patrulla multa el vehículo mal parado
     "carretera_ventanillas": True, # las ventanillas se bajan también en la carretera, y entonces se oye más de fuera
@@ -1109,6 +1115,11 @@ OPCIONES = {
     "carretera_conducir": ["preguntar", "siempre", "viaje", "nunca"],
     "carretera_largo": ["normal", "larga", "muy_larga"],
     "carretera_trafico": ["normal", "poco", "mucho", "sin"],
+    "carretera_vida": ["normal", "poca", "mucha", "no"],
+    "carretera_esperas": ["realista", "suave", "no"],
+    "carretera_tiempo": ["completo", "oir", "no"],
+    "carretera_frente": ["normal", "poco", "mucho", "no"],
+    "tren_sucesos": ["normal", "pocos", "muchos", "no"],
     "trailer_peso": ["realista", "suave", "no"],
     "retenes": ["normal", "blandos", "duros", "sin"],
     "contenido_en_linea": ["todo", "basico", "a_medida"],

@@ -2,8 +2,9 @@
 
 - Las carreteras: al tomar una salida en un vehículo, la carretera se puede conducir de verdad (carretera_viaje.py), con
   sus tramos (autovía de varios carriles, nacional, puertos de montaña, cerros y caminos de terracería), el tráfico, los
-  sucesos y las paradas: áreas de descanso, gasolineras para tráileres, básculas, miradores y ventas. Aquí se arma la ruta
-  de cada carretera a partir de los datos.
+  sucesos y las paradas: áreas de descanso, gasolineras para tráileres, básculas, miradores y ventas. Los puentes, los
+  túneles, los pasos a nivel, los cruces, el tiempo y el tráfico de frente están en carretera_entorno.py. Aquí se arma la
+  ruta de cada carretera a partir de los datos.
 - El tráiler: un vehículo con caja (marca «trailer» en vehiculos.json) que se compra en las centrales de cargas. Motor
   diésel, bocina de aire, freno de aire al soltar el pedal y el pitido de la marcha atrás. Lo que carga pesa: acelera y
   frena peor, y en las subidas y las bajadas se nota.
@@ -126,6 +127,8 @@ AJT = Ajustes("ajuste_trailer", {
 TIPOS_CARGA = ("normal", "fragil", "refrigerada", "peligrosa")
 TIPOS_PARADA = ("descanso", "gasolinera", "bascula", "mirador", "venta")
 TIPOS_SUCESO = ("obras", "animal")
+TIPOS_ELEMENTO = ("puente", "tunel", "paso_nivel", "cruce")      # lo que hay por el camino (carretera_entorno.py)
+LARGO_ELEMENTO = {"puente": 0.8, "tunel": 1.2, "paso_nivel": 0.0, "cruce": 0.0}      # kilómetros, si los datos no los dicen
 FIRMES = ("asfalto", "tierra")
 CONDUCIR = ("preguntar", "siempre", "viaje", "nunca")
 LARGOS = ("normal", "larga", "muy_larga")
@@ -177,6 +180,10 @@ def nombre_tipo_carga(tipo):
 def nombre_parada(tipo):
     return {"descanso": tr("área de descanso"), "gasolinera": tr("gasolinera para tráileres"), "bascula": tr("báscula"),
             "mirador": tr("mirador"), "venta": tr("venta de carretera")}.get(tipo, tr("parada"))
+
+
+def nombre_elemento(tipo):
+    return {"puente": tr("el puente"), "tunel": tr("el túnel"), "paso_nivel": tr("el paso a nivel"), "cruce": tr("el cruce")}.get(tipo, "")
 
 
 def carriles_txt(n):
@@ -248,7 +255,20 @@ def _generada(de, a, tipos):
                {"tipo": rng.choice(("descanso", "mirador", "venta")), "en": 0.75}]
     for q in paradas:
         q.setdefault("nombre", rng.choice(AJ.lista("nombres_" + q["tipo"])))
-    return {"id": f"{de}-{a}", "nombre": tr("la carretera"), "de": de, "a": a, "tramos": tramos, "paradas": paradas}
+    elementos = [{"tipo": "puente", "en": 0.15}, {"tipo": "paso_nivel", "en": 0.4}]
+    return {"id": f"{de}-{a}", "nombre": tr("la carretera"), "de": de, "a": a, "tramos": tramos, "paradas": paradas, "elementos": elementos}
+
+
+def _elementos(c, al_reves, km):
+    """Los puentes, los túneles, los pasos a nivel y los cruces de una carretera: dónde empieza cada uno, en km, y lo que mide."""
+    out = []
+    for x in c.get("elementos", []):
+        if not isinstance(x, dict) or x.get("tipo") not in TIPOS_ELEMENTO:
+            continue
+        en = min(0.99, max(0.01, _num(x.get("en"), 0.5)))
+        largo = 0.0 if x["tipo"] in ("paso_nivel", "cruce") else max(0.1, _num(x.get("largo"), LARGO_ELEMENTO[x["tipo"]]))
+        out.append({"tipo": x["tipo"], "km": km * (1.0 - en) - largo if al_reves else km * en, "largo": largo, "nombre": str(x.get("nombre") or nombre_elemento(x["tipo"]))})
+    return sorted(out, key=lambda x: x["km"])
 
 
 def ruta(datos, de, a, km, dia=0):
@@ -285,7 +305,8 @@ def ruta(datos, de, a, km, dia=0):
         abierta = q["tipo"] == "bascula" and random.Random(f"bascula:{nombre}:{dia}").random() * 100 < AJT("bascula_abierta_pct")
         paradas.append({"km": km * en, "tipo": q["tipo"], "nombre": nombre, "desc": str(q.get("desc") or ""), "abierta": abierta})
     paradas.sort(key=lambda q: q["km"])
-    return {"id": str(c.get("id") or ""), "nombre": str(c.get("nombre") or tr("la carretera")), "km": km, "tramos": tramos, "paradas": paradas}
+    return {"id": str(c.get("id") or ""), "nombre": str(c.get("nombre") or tr("la carretera")), "km": km, "tramos": tramos, "paradas": paradas,
+            "elementos": _elementos(c, al_reves, km)}
 
 
 def sucesos(datos):

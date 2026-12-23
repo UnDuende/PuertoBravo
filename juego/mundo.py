@@ -258,7 +258,7 @@ SECCIONES_EVOLUCION = ("joyas_puestas", "arsenal_banda", "taller_modelos", "mode
 SECCIONES_INQUILINOS = ("inquilinos_trato", "personalidades_inquilino", "perfiles_inquilino", "sucesos_inquilino")
 # Las carreteras entre localidades, los tráileres y su contrabando, el parque de rampas y lo que se encuentra a pie junto a la carretera
 # (carreteras.json, issues 156 y 166)
-SECCIONES_CARRETERA = ("ajuste_carretera", "ajuste_trailer", "tramos_carretera", "carreteras", "sucesos_carretera", "cargas_trailer",
+SECCIONES_CARRETERA = ("ajuste_carretera", "ajuste_carretera_vida", "ajuste_trailer", "tramos_carretera", "carreteras", "sucesos_carretera", "cargas_trailer",
                        "ajuste_parque_rampas", "rampas_parque", "ajuste_carretera_pie", "hallazgos_carretera", "ajuste_contrabando_trailer", "alijos", "retenes")
 # Los sueños al dormir, las sustancias que quitan la voluntad y el tiempo real (suenos_noche.json; suenos_noche.py, voluntad.py y tiempo_real.py)
 SECCIONES_SUENOS_NOCHE = ("ajuste_suenos_noche", "suenos_noche", "ruidos_despertar", "giros_sueno", "ajuste_voluntad", "ajuste_tiempo_real")
@@ -323,7 +323,7 @@ SECCIONES_PRIVADAS = tuple(clave for _, claves in ARCHIVOS_PRIVADOS for clave in
 # que no te dejan entrar con mala pinta y la comida por la ventanilla del coche
 SECCIONES_TIENDAS_CASA = ("cesta_ropa", "calzado_gasto", "cocina_pasos", "casa_limpia", "tareas_casa", "puerta_sucio", "ventanilla_comida")
 # Conducir el tren y el tranvía (ferrocarril.json): números y frases, los modelos, las líneas con sus paradas y horarios, y los sucesos
-SECCIONES_FERROCARRIL = ("ferrocarril", "trenes", "lineas_tren", "sucesos_tren")
+SECCIONES_FERROCARRIL = ("ferrocarril", "trenes", "lineas_tren", "sucesos_tren", "ajuste_sucesos_tren")
 
 
 CLAVES_SIN_CONEXION = ("mapas", "lugares", "misiones", "armas", "vehiculos")
