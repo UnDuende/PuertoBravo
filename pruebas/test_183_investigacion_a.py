@@ -127,6 +127,8 @@ def test_el_asistente_entero_con_la_prueba_de_auriculares(robot):
     assert app.cfg["vol_maestro"] == pytest.approx(0.7)
     _elegir(robot, "Siguiente paso")
     assert "paso 5 de 6" in _cima(robot).titulo
+    _elegir(robot, "A mi gusto")
+    assert "paso 6 de 6" in _cima(robot).titulo and app.cfg["perfil_juego"] == "gusto"
     _elegir(robot, "Todas las ayudas")
     assert app.cfg["dificultad"] == "facil" and app.cfg["tiempo_extra"] == 150 and "Perfil Todas las ayudas puesto" in robot.dicho()
     assert "Control F1" in robot.dicho()
