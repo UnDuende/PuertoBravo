@@ -159,6 +159,15 @@ def test_las_novedades_en_chino_estan_y_al_dia():
     assert "达尼" not in zh.replace("达尼亚", "")
 
 
+def test_las_novedades_en_vietnamita_y_en_ingles_van_al_dia():
+    """Desde la 1.8.9 (issue 157) las novedades se escriben también en vietnamita: la última versión, con los mismos puntos."""
+    def primero(cod):
+        t = open(os.path.join(RAIZ, "data", "docs", f"novedades_{cod}.html"), encoding="utf-8").read().split("<h2>")[1]
+        return re.search(r"(\d+\.\d+\.\d+)</h2>", t).group(1), t.count("<li>")
+    for cod in ("en", "vi"):
+        assert primero(cod) == primero("es"), cod
+
+
 class _Documento(HTMLParser):
     def __init__(self):
         super().__init__()

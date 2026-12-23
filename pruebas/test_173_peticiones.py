@@ -157,10 +157,10 @@ def test_la_policia_y_la_ambulancia_no_rodean_la_manzana_para_siempre(robot):
     assert not p.no_se_acerca(w, 200.0, 60)                 # lejos: sigue buscando el camino
 
 
-def test_las_novedades_solo_en_espanol_ingles_y_chino():
+def test_las_novedades_solo_en_espanol_ingles_chino_y_vietnamita():
     original = i18n.actual
     try:
-        for cod, esperado in (("es", "es"), ("en", "en"), ("vi", "en"), ("pt", "en"), ("zh", "zh"), ("ru", "en"), ("pl", "en"), ("de", "en")):
+        for cod, esperado in (("es", "es"), ("en", "en"), ("vi", "vi"), ("pt", "en"), ("zh", "zh"), ("ru", "en"), ("pl", "en"), ("de", "en")):
             i18n.actual = lambda c=cod: c
             assert i18n.idioma_novedades() == esperado
     finally:

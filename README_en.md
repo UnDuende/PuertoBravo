@@ -497,7 +497,7 @@ The protection uses a key that is inside the program itself. It prevents casual 
 
 The game updates by reading a `version.json` file signed with Ed25519. The source (the server, GitHub, both or a custom address) only decides where it is downloaded from: what gets installed must be signed with the publisher's private key, whose public key is in `juego/actualizador.py`.
 
-1. Raise `VERSION` in `juego/__init__.py` and add the release notes at the top of `data/docs/novedades_es.html`, `data/docs/novedades_en.html` and `data/docs/novedades_zh.html`.
+1. Raise `VERSION` in `juego/__init__.py` and add the release notes at the top of `data/docs/novedades_es.html`, `data/docs/novedades_en.html`, `data/docs/novedades_zh.html` and `data/docs/novedades_vi.html`.
 2. Run `compilar.bat`.
 3. Test the update before publishing it: `.venv\Scripts\python.exe herramientas\publicar.py prueba` uploads it to the server's `pruebas` subfolder, without touching the published version; `herramientas\apuntar_a_pruebas.py "folder of a copy"` makes that copy of the game update from there (with `normal` at the end, it points it back), and `herramientas\probar_actualizacion.py` runs the whole test, end to end, on a duplicate of a copy.
 4. Run `publicar.bat`. It creates in `dist\publicar` the file `PuertoBravo_v<version>.zip` and its signed `version.json`, and copies both to the folder written in `publicar_destino.txt`, which is the server's web folder.

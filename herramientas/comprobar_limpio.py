@@ -63,7 +63,7 @@ def comprobar(raiz):
                       ("data", "docs", "teclas_es.html"), ("data", "docs", "cambiar_sonidos_es.html"), ("data", "docs", "editor_mods_es.html"),
                       ("data", "docs", "novedades_es.html"), ("data", "docs", "servidor_es.html"),
                       ("data", "docs", "manual_en.html"), ("data", "docs", "teclas_en.html"), ("data", "docs", "cambiar_sonidos_en.html"),
-                      ("data", "docs", "editor_mods_en.html"), ("data", "docs", "novedades_en.html"), ("data", "docs", "servidor_en.html"),
+                      ("data", "docs", "editor_mods_en.html"), ("data", "docs", "novedades_en.html"), ("data", "docs", "novedades_vi.html"), ("data", "docs", "servidor_en.html"),
                       ("data", "idiomas", "en", "textos.json"), ("PuertoBravoServidor.exe",), ("PuertoBravoServidorPanel.exe",),
                       ("lib", "servidor", "mundo.json"), ("lib", "servidor", "opciones.pyc"), ("lib", "panel_servidor"), ("data", "sonidos", "por_defecto"), ("data", "sonidos", "realista"), ("data", "sonidos", "alternativo"), ("data", "sonidos", "retro"),
                       ("data", "radio"), ("data", "musica"), ("lib", "numpy"), ("lib_antiguo", "numpy"), ("lib", "soft_oal.dll"), ("LICENCIA_OpenAL_Soft.txt",)) + tuple(("data", "mods", m) for m in MODS_DE_SERIE):

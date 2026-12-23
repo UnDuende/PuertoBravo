@@ -120,7 +120,7 @@ El flujo está en el README («Traducir el juego»). Las instrucciones para quie
 
 ## Al terminar un cambio
 
-- Lo que note el jugador va en las novedades (`data/docs/novedades_es.html`, `_en` y `_zh`) y en el manual, en todos sus
+- Lo que note el jugador va en las novedades (`data/docs/novedades_es.html`, `_en`, `_zh` y `_vi`) y en el manual, en todos sus
   idiomas; una opción nueva, también en la guía del editor si tiene datos.
 - Pasa las pruebas de lo que has tocado y `pruebas/test_arquitectura.py`.
 - Nada de publicar, subir ni hacer push sin que lo pidan.

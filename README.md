@@ -485,7 +485,7 @@ La protección usa una clave que va dentro del propio programa. Evita la edició
 
 El juego se actualiza leyendo un archivo `version.json` firmado con Ed25519. La fuente (el servidor, GitHub, ambos o una dirección personalizada) solo decide de dónde se descarga: lo que se instala tiene que estar firmado con la clave privada de quien publica, cuya clave pública va en `juego/actualizador.py`.
 
-1. Sube `VERSION` en `juego/__init__.py` y añade las novedades al principio de `data/docs/novedades_es.html`, `data/docs/novedades_en.html` y `data/docs/novedades_zh.html`.
+1. Sube `VERSION` en `juego/__init__.py` y añade las novedades al principio de `data/docs/novedades_es.html`, `data/docs/novedades_en.html`, `data/docs/novedades_zh.html` y `data/docs/novedades_vi.html`.
 2. Ejecuta `compilar.bat`.
 3. Prueba la actualización antes de publicarla: `.venv\Scripts\python.exe herramientas\publicar.py prueba` la sube a la subcarpeta `pruebas` del servidor, sin tocar la versión publicada; `herramientas\apuntar_a_pruebas.py "carpeta de una copia"` hace que esa copia del juego se actualice desde allí (con `normal` al final, la devuelve), y `herramientas\probar_actualizacion.py` hace la prueba entera, de principio a fin, sobre un duplicado de una copia.
 4. Ejecuta `publicar.bat`. Crea en `dist\publicar` el archivo `PuertoBravo_v<versión>.zip` y su `version.json` firmado, y los copia a la carpeta escrita en `publicar_destino.txt`, que es la carpeta web del servidor.

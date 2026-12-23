@@ -377,7 +377,7 @@ A proteção utiliza uma chave que fica dentro do próprio programa. Impede a ed
 
 O jogo é atualizado lendo um arquivo `version.json` assinado com Ed25519. A fonte (o servidor, GitHub, ambos ou um endereço personalizado) apenas decide de onde será baixado: o que estiver instalado deve ser assinado com a chave privada do editor, cuja chave pública está em `juego/actualizador.py`.
 
-1. Insira `VERSION` em `juego/__init__.py` e adicione as notas de versão na parte superior de `data/docs/novedades_es.html`, `data/docs/novedades_en.html` e `data/docs/novedades_zh.html` (as novidades ficam em espanhol, inglês e chinês).
+1. Insira `VERSION` em `juego/__init__.py` e adicione as notas de versão na parte superior de `data/docs/novedades_es.html`, `data/docs/novedades_en.html`, `data/docs/novedades_zh.html` e `data/docs/novedades_vi.html` (as novidades ficam em espanhol, inglês, chinês e vietnamita).
 2. Execute `compilar.bat`.
 3. Execute `publicar.bat`. Ele cria em `dist\publicar` o arquivo `PuertoBravo_v<versión>.zip` e seu `version.json` assinado, e os copia para a pasta escrita em `publicar_destino.txt`, que é a pasta web do servidor.
 4. Para GitHub, crie a versão `v<versión>` e carregue esses mesmos dois arquivos.
