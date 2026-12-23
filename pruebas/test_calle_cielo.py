@@ -341,3 +341,11 @@ def test_tu_ex_dolido_te_corta(robot, datos_de_serie):
     texto = gc.saludar(q)
     from juego.encuentros import AJ
     assert texto in [f.replace("{n}", "Lucía Ferrer") for f in AJ.lista("frases_hielo_charla")] and r["afinidad"] == 30 and gc.quien_txt(q) == "Lucía Ferrer, tu ex"
+
+
+def test_tus_nombres_no_van_en_el_informe_de_fallos(app):
+    """El registro promete que no lleva los nombres que escribes: solo cuántos hay en la lista."""
+    from juego import registro
+    app.cfg["nombres_lista"] = [{"n": "Zutanito", "g": "h"}]
+    opciones = registro.datos_del_juego(app)[-1][1]
+    assert "Zutanito" not in repr(opciones) and opciones["nombres para los peatones"] == 1

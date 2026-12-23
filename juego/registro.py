@@ -38,7 +38,7 @@ MAX_SESIONES = 5
 MAX_BYTES = 4 * 1024 * 1024          # al pasar de aquí, sesion.log se parte en dos y se conserva la mitad reciente
 CADA_ESTADO = 15.0                   # segundos entre fotos del estado de la partida
 # opciones que no se copian a sistema.txt
-OPCIONES_PRIVADAS = ("red_nombre", "red_ultima", "act_url", "vol_sonidos")
+OPCIONES_PRIVADAS = ("red_nombre", "red_ultima", "act_url", "vol_sonidos", "nombres_lista")
 
 _candado = threading.RLock()
 _sesion = None                       # carpeta de la sesión, o None si el registro está apagado
@@ -594,5 +594,6 @@ def datos_del_juego(app):
     opciones = {k: v for k, v in sorted(app.cfg.v.items()) if k not in OPCIONES_PRIVADAS}
     opciones["sonidos con volumen retocado"] = len(app.cfg.v.get("vol_sonidos") or {})
     opciones["nombre propio en la red"] = "sí" if app.cfg.v.get("red_nombre") else "no"
+    opciones["nombres para los peatones"] = len(app.cfg.v.get("nombres_lista") or [])
     secciones.append((tr("Opciones"), opciones))
     return secciones
