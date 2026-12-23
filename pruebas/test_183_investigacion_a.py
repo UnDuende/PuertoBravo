@@ -457,6 +457,12 @@ def _logs(tmp_path, monkeypatch):
     return raiz
 
 
+def _contar(robot):
+    """Desde la 1.8.9, lo primero es contar qué pasó."""
+    _cima(robot).texto = "Entré en el garaje y se cerró"
+    robot.tecla(pygame.K_RETURN)
+
+
 def test_el_informe_comprime_la_sesion_y_no_envia_nada(robot, tmp_path, monkeypatch):
     raiz = _logs(tmp_path, monkeypatch)
     abiertas = []
@@ -471,7 +477,7 @@ def test_el_informe_comprime_la_sesion_y_no_envia_nada(robot, tmp_path, monkeypa
     url = IF.direccion_incidencia()
     assert url.startswith(IF.DONDE_ENVIAR + "/new?") and "title=" in url
     cuerpo = urllib.parse.parse_qs(urllib.parse.urlparse(IF.direccion_incidencia("informe.zip")).query)["body"][0]
-    assert "informe.zip" in cuerpo and "adjuntarlo aquí" in cuerpo                 # dice qué archivo adjuntar y cómo (issue 152)
+    assert "informe.zip" in cuerpo and "adjuntar aquí" in cuerpo                 # dice qué archivo adjuntar y cómo (issue 152)
 
 
 def test_tras_un_cierre_inesperado_lo_ofrece_una_vez(robot, tmp_path, monkeypatch):
@@ -481,7 +487,10 @@ def test_tras_un_cierre_inesperado_lo_ofrece_una_vez(robot, tmp_path, monkeypatc
     m = _cima(robot)
     assert "se cerró por un error" in m.titulo and app.cfg["fallo_avisado"] == "2026-12-01_11-00-00_juego"
     _elegir(robot, "Sí, preparar")
-    assert os.listdir(tmp_path / "informes") and len(app.pila) == 1
+    _contar(robot)
+    assert os.listdir(tmp_path / "informes")
+    _elegir(robot, "Terminar")
+    assert len(app.pila) == 1
     IF.ofrecer_tras_fallo(app)
     assert len(app.pila) == 1                                          # por el mismo fallo, no vuelve a preguntar
     app.cfg["fallo_avisado"] = ""
@@ -509,6 +518,7 @@ def test_el_menu_del_registro_prepara_el_informe(robot, tmp_path, monkeypatch):
     opciones = [o.texto for o in _cima(robot).opciones]
     assert any("se cerró por un fallo" in t for t in opciones) and any("del editor de mods" in t for t in opciones)
     _elegir(robot, "Sesión del 2026-12-01 a las 11:00:00, se cerró")
+    _contar(robot)
     assert os.listdir(tmp_path / "informes")
 
 
