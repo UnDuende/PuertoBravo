@@ -106,6 +106,9 @@ def main():
     n = 0
     for quien in quienes:
         esp = rep["personajes"].get(quien)
+        if esp is None and quien in antes and os.path.exists(os.path.join(DESTINO, VOCES, antes[quien] + ".safetensors")):
+            salida["personajes"][quien] = antes[quien]           # comparte la voz de otro, y está apuntado solo en data/phonon (los mods de la 1.8.9)
+            continue
         if esp is None:
             print("sin voz en el reparto:", quien)
             continue

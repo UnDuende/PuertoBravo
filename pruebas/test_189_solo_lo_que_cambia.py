@@ -551,8 +551,8 @@ def test_sin_sitio_en_el_disco_se_dice_antes_de_empezar(menu):
     m = menu
     libre = C.espacio(m.info, str(m.programa))
     assert libre < A.espacio_para_descargar(m.info, str(m.programa))                                            # con lo que cambia hace falta menos
-    assert A.problema_para_descargar(m.info, str(m.programa), libre=libre + 1, escribible=True, completa=False) == ""
-    assert A.problema_para_descargar(m.info, str(m.programa), libre=libre - 1, escribible=True, completa=False)
+    assert A.problema_para_descargar(m.info, str(m.programa), libre=libre + 1, escribible=True, necesario=libre) == ""
+    assert A.problema_para_descargar(m.info, str(m.programa), libre=libre - 1, escribible=True, necesario=libre)
     # cabe el paquete, pero no la completa: si el paquete falla, se dice, y no se llena el disco
     m.app.act_libre, m.app.act_escribible = libre + 1, True
     m.red.archivos.pop(m.cambios)

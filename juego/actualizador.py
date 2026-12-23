@@ -1183,16 +1183,13 @@ def copias_del_juego(tareas=None):
     return max(1, sum(1 for t in tareas if str(t).lower() == EJECUTABLE.lower()))
 
 
-def problema_para_descargar(info, programa=None, libre=None, escribible=None, completa=True):
+def problema_para_descargar(info, programa=None, libre=None, escribible=None, necesario=None):
     """Antes de descargar: si no se va a poder escribir o no va a caber, se dice ya. Cadena vacía si todo está bien.
-    Con `completa` False, el sitio que se mira es el que pide el paquete con solo lo que cambia."""
+    `necesario` son los bytes que hacen falta, si no es la versión completa (actualizacion_cambios.espacio)."""
     programa = programa or carpeta_programa()
     if not (carpeta_escribible(programa) if escribible is None else escribible):
         return SIN_PERMISO + " " + A_MANO
-    if not completa:
-        from . import actualizacion_cambios
-        return _falta_sitio(actualizacion_cambios.espacio(info, programa), programa, libre)
-    return _falta_sitio(espacio_para_descargar(info, programa), programa, libre)
+    return _falta_sitio(espacio_para_descargar(info, programa) if necesario is None else necesario, programa, libre)
 
 
 def problemas_para_instalar(nueva, programa=None, libre=None, tareas=None, servidores=None, copias=None):

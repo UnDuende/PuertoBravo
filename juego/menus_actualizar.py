@@ -165,7 +165,7 @@ def ofrecer(app, info):
             app.son("error")
             app.decir(tr("Estás jugando desde el código fuente: la versión nueva solo se instala sola en el juego compilado."), True)
             return
-        falta = "" if app.pruebas and not hasattr(app, "act_libre") else A.problema_para_descargar(info, libre=getattr(app, "act_libre", None), escribible=getattr(app, "act_escribible", None), completa=not solo_cambios)
+        falta = "" if app.pruebas and not hasattr(app, "act_libre") else A.problema_para_descargar(info, libre=getattr(app, "act_libre", None), escribible=getattr(app, "act_escribible", None), necesario=C.espacio(info) if solo_cambios else None)
         if falta:                                                # no va a caber, o no se va a poder escribir: mejor saberlo antes de descargar nada
             registro.aviso("actualizar", "No se puede descargar la versión nueva", version=info.version, motivo=falta[:60])
             app.son("error")
@@ -288,7 +288,7 @@ def _con_los_cambios(app, info, tarea, progreso, trabajo_dir):
     if tarea.cancelada:
         raise A.Cancelado(tr("Cancelado."))
     A.limpiar()
-    falta = "" if app.pruebas and not hasattr(app, "act_libre") else A.problema_para_descargar(info, libre=getattr(app, "act_libre", None), escribible=getattr(app, "act_escribible", None), completa=True)
+    falta = "" if app.pruebas and not hasattr(app, "act_libre") else A.problema_para_descargar(info, libre=getattr(app, "act_libre", None), escribible=getattr(app, "act_escribible", None))
     if falta:
         raise A.ErrorDisco(falta)
     tarea.decir(tr("No ha podido ser solo con lo que cambia. Descargo la versión completa: {megas} megas.").format(megas=megas(info.tamano)))

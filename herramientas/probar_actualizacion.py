@@ -19,6 +19,7 @@ Opciones:
   --url DIRECCION       dirección del version.json. De serie, la de la subcarpeta de pruebas del servidor.
   --codigo ETIQUETA     usa el actualizador de esa etiqueta de git (por ejemplo v1.6.3) en lugar del actual.
   --desde VERSION       la versión que se supone instalada. De serie, la que diga el LEEME del duplicado.
+  --local CARPETA CLAVE sirve la versión desde una carpeta de este equipo, firmada con una clave de prueba (su clave pública).
   --completa            descarga la versión completa aunque haya un paquete con solo lo que cambia desde la instalada.
   --por-partes          es un fallo si no se ha usado ese paquete (desde la 1.8.9).
   --conservar           no borra el duplicado al terminar, para mirarlo a mano.
@@ -46,6 +47,41 @@ rutas.base = lambda: copia
 rutas.DATA = os.path.join(copia, "data")
 from juego import actualizador as A
 A.carpeta_programa = lambda: copia
+if os.environ.get("PB_ENSAYO"):          # --local: en vez de internet, una carpeta de este equipo servida con trozos, como el servidor de verdad
+    import threading, urllib.request
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    class Servidor(BaseHTTPRequestHandler):
+        def do_GET(self):
+            ruta = os.path.join(os.environ["PB_ENSAYO"], os.path.basename(self.path))
+            if not os.path.isfile(ruta):
+                return self.send_error(404)
+            total = os.path.getsize(ruta)
+            rango = self.headers.get("Range")
+            ini, fin = 0, total - 1
+            if rango:
+                a, b = rango.split("=")[1].split("-")
+                ini, fin = int(a), min(int(b or total - 1), total - 1)
+            self.send_response(206 if rango else 200)
+            if rango:
+                self.send_header("Content-Range", "bytes %d-%d/%d" % (ini, fin, total))
+            self.send_header("Content-Length", str(fin - ini + 1))
+            self.end_headers()
+            with open(ruta, "rb") as f:
+                f.seek(ini)
+                quedan = fin - ini + 1
+                while quedan > 0:
+                    trozo = f.read(min(quedan, 1 << 20))
+                    self.wfile.write(trozo)
+                    quedan -= len(trozo)
+        def log_message(self, *a):
+            pass
+    servidor = ThreadingHTTPServer(("127.0.0.1", 0), Servidor)
+    threading.Thread(target=servidor.serve_forever, daemon=True).start()
+    def abrir_local(direccion, tiempo=30, desde=0, hasta=None):
+        cabeceras = {"Range": "bytes=%d-%s" % (desde, "" if hasta is None else hasta)} if desde or hasta is not None else {}
+        return urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:%d/%s" % (servidor.server_port, direccion.rsplit("/", 1)[1]), headers=cabeceras), timeout=tiempo)
+    A.abrir_red = abrir_local
+    A.CLAVES_PUBLICAS = (os.environ["PB_ENSAYO_CLAVE"],)
 info = A.comprobar("personalizada", url, version_actual=desde)
 if info is None:
     print(json.dumps({"error": "no hay versión más nueva que la " + desde}))
@@ -176,7 +212,11 @@ def main():
     with open(conductor, "w", encoding="utf-8") as f:
         f.write(CONDUCTOR)
     t0 = time.time()
-    r = subprocess.run([sys.executable, conductor, arbol, copia, opciones["--url"], desde] + [a for a in args if a == "--completa"], capture_output=True, text=True, cwd=temporal)
+    entorno = dict(os.environ)
+    if "--local" in args:
+        k = args.index("--local")
+        entorno["PB_ENSAYO"], entorno["PB_ENSAYO_CLAVE"] = os.path.abspath(args[k + 1]), args[k + 2]
+    r = subprocess.run([sys.executable, conductor, arbol, copia, opciones["--url"], desde] + [a for a in args if a == "--completa"], capture_output=True, text=True, cwd=temporal, env=entorno)
     linea = next((x for x in reversed(r.stdout.splitlines()) if x.startswith("{")), "")
     if r.returncode != 0 or not linea:
         print(r.stdout[-2000:], r.stderr[-3000:])

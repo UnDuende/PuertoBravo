@@ -28,7 +28,7 @@ import urllib.error
 import zipfile
 
 from . import actualizador as A
-from . import registro
+from . import gestor_mods, registro
 from .i18n import tr
 
 LISTA = "_cambios.json"
@@ -236,7 +236,6 @@ def _copiar(origen, destino):
 
 def componer(nueva, info, programa, abrir, cancelado=None, estado=None):
     """Con el paquete ya extraído en `nueva`, deja ahí lo que el instalador necesita. Devuelve cuentas para el registro."""
-    from . import gestor_mods
     ruta_lista = os.path.join(nueva, LISTA)
     archivos, trae = leer_lista(ruta_lista, info.parche)
     os.remove(ruta_lista)
