@@ -52,6 +52,8 @@ data/mods/*
 !data/mods/rocaviva.json
 !data/mods/new_calder.json
 !data/mods/tierra_mansa.json
+!data/mods/san_damian.json
+!data/mods/nadie_salio_del_muelle.json
 !data/mods/LEEME_mods.txt
 !data/mods/README_mods_en.txt
 !data/mods/README_mods_vi.txt

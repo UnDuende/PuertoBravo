@@ -1,0 +1,65 @@
+{
+ "id": "mod-san_damian",
+ "tipo": "mod",
+ "nombre": "San Damián, la ciudad del asfalto",
+ "nombres": {
+  "en": "San Damián, la ciudad del asfalto",
+  "pl": "San Damián, la ciudad del asfalto",
+  "pt": "San Damián, la ciudad del asfalto",
+  "ru": "San Damián, la ciudad del asfalto",
+  "vi": "San Damián, la ciudad del asfalto",
+  "zh": "San Damián, la ciudad del asfalto"
+ },
+ "descripcion": "San Damián es una ciudad de costa que vive del puerto, de las salinas y del asfalto. No es tan grande como Puerto Bravo y no perdona: en La Chumbera y en El Muelle Viejo manda quien tiene algo que perder, y en El Ensanche y La Alameda viven los que prefieren no enterarse. Tiene diez barrios y tres bandas que se reparten las calles. Tiene policía propia, casino, mercado, centro comercial, central de cargas, aeropuerto y estación de tren. La campaña son once misiones y la presenta entera. Se juega sin conexión y en un servidor.",
+ "descripciones": {
+  "en": "San Damián is a coastal city that lives off the port, the salt flats and the asphalt. It isn't as big as Puerto Bravo and it doesn't forgive: in La Chumbera and El Muelle Viejo the ones in charge are the ones with something to lose, and in El Ensanche and La Alameda live the people who prefer not to know. It has ten neighbourhoods and three gangs dividing the streets. It has its own police force, a casino, a market, a shopping centre, a freight depot, an airport and a railway station. The campaign is eleven missions and shows you all of it. Playable offline and on a server.",
+  "pl": "San Damián to nadmorskie miasto, które żyje z portu, salin i asfaltu. Nie jest tak duże jak Puerto Bravo i nie wybacza: w La Chumbera i El Muelle Viejo rządzi ten, kto ma coś do stracenia, a w Ensanche i La Alameda mieszkają ci, którzy wolą nie wiedzieć. Ma dziesięć dzielnic i trzy gangi dzielące się ulicami. Ma własną policję, kasyno, targ, centrum handlowe, centrum przeładunkowe, lotnisko i dworzec kolejowy. Kampania to jedenaście misji i pokazuje całe miasto. Gra się offline i na serwerze.",
+  "pt": "San Damián é uma cidade costeira que vive do porto, das salinas e do asfalto. Não é tão grande quanto Puerto Bravo e não perdoa: na La Chumbera e no Muelle Viejo manda quem tem algo a perder, e no Ensanche e na Alameda moram os que preferem não saber. Tem dez bairros e três facções que dividem as ruas. Tem polícia própria, cassino, mercado, shopping, central de cargas, aeroporto e estação de trem. A campanha são onze missões e mostra a cidade inteira. Joga-se offline e num servidor.",
+  "ru": "Сан-Дамиан — прибрежный город, который живёт портом, соляными прудами и асфальтом. Он не такой большой, как Пуэрто-Браво, и ничего не прощает: в Ла-Чумбере и Старом порту командует тот, кому есть что терять, а в Энсанче и Ла-Аламеде живут те, кто предпочитает не знать. В нём десять районов и три банды, которые делят улицы. Есть своя полиция, казино, рынок, торговый центр, грузовой терминал, аэропорт и вокзал. Кампания: одиннадцать миссий, и она показывает город целиком. Играется без подключения к сети и на сервере.",
+  "vi": "San Damián là một thành phố ven biển sống nhờ cảng, nhờ ruộng muối và nhờ mặt đường nhựa. Nó không lớn bằng Puerto Bravo và không tha thứ: ở La Chumbera và bến cảng cũ, kẻ ra lệnh là kẻ có thứ để mất, còn ở Ensanche và La Alameda sống những người thà không biết. Thành phố có mười khu phố và ba băng đảng chia nhau các con phố. Thành phố có cảnh sát riêng, sòng bạc, chợ, trung tâm thương mại, trung tâm hàng hóa, sân bay và ga tàu. Chiến dịch gồm mười một nhiệm vụ và giới thiệu toàn bộ thành phố. Chơi được cả ngoại tuyến và trên máy chủ.",
+  "zh": "圣达米安是一座靠港口、盐田和柏油路活着的海滨城市。它没有波多布拉沃那么大，也从不原谅人：在琼贝拉和老码头，说了算的是那些输不起的人；在恩桑切和阿拉梅达，住的是宁愿不知道的人。它有十个街区和三个分街而治的帮派。它有自己的警察、赌场、市场、购物中心、货运中心、机场和火车站。战役共十一关，把整座城市介绍一遍。可以离线玩，也可以上服务器。"
+ },
+ "archivos": [
+  {
+   "origen": "../../data/mods/san_damian.json",
+   "destino": "data/mods/san_damian.pbm",
+   "proteger": true
+  },
+  {
+   "origen": "../../traduccion/en/mods/san_damian.json",
+   "destino": "data/idiomas/en/mods/san_damian.json"
+  },
+  {
+   "origen": "../../traduccion/pl/mods/san_damian.json",
+   "destino": "data/idiomas/pl/mods/san_damian.json"
+  },
+  {
+   "origen": "../../traduccion/pt/mods/san_damian.json",
+   "destino": "data/idiomas/pt/mods/san_damian.json"
+  },
+  {
+   "origen": "../../traduccion/ru/mods/san_damian.json",
+   "destino": "data/idiomas/ru/mods/san_damian.json"
+  },
+  {
+   "origen": "../../traduccion/vi/mods/san_damian.json",
+   "destino": "data/idiomas/vi/mods/san_damian.json"
+  },
+  {
+   "origen": "../../traduccion/zh/mods/san_damian.json",
+   "destino": "data/idiomas/zh/mods/san_damian.json"
+  },
+  {
+   "carpeta": "../../data/voces/san_damian_es",
+   "destino": "data/voces/san_damian_es"
+  },
+  {
+   "carpeta": "../../data/voces/san_damian_en",
+   "destino": "data/voces/san_damian_en"
+  },
+  {
+   "carpeta": "../../data/voces/san_damian_pl",
+   "destino": "data/voces/san_damian_pl"
+  }
+ ]
+}
