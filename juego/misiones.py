@@ -430,7 +430,8 @@ class Misiones:
             return
         v = ms.get("veh")
         if v is not None and v is not self.j.veh:
-            if tipo != "robar" and not paso_seguro(ms["def"]["pasos"], ms["paso"]):      # ya lo tenías y aún hay que entregarlo
+            if tipo != "robar" and not paso_seguro(ms["def"]["pasos"], ms["paso"]) and next(
+                    (q["tipo"] for q in ms["def"]["pasos"][ms["paso"]:] if q["tipo"] in ("robar", "entregar")), "") == "entregar":      # y aún hay que entregarlo (el que solo sirve para moverse, no; PR 308)
                 self.fallar_mision(tr("Has dejado atrás el vehículo de la misión."))
                 return
             ms["veh"] = None

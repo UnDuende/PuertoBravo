@@ -170,6 +170,10 @@ def _jugar_mision(robot, m):
                 robot.frames(3)
         elif tipo == "policia":
             robot.frames(3)
+            if ms.get("policia_en") is not None:                 # la policía de este paso tarda en llegar («retraso»): la espera, de golpe
+                assert j.estrellas == 0 and p.mision is ms, f"{m['id']}: con la policía de camino, el paso no se cumple solo"
+                ms["policia_en"] = p.t
+                robot.frames(3)
             assert j.estrellas >= 1
             p.limpiar_busqueda()
         elif tipo == "practica":                                 # los tutoriales que comprueban lo que haces (1.7.1)
