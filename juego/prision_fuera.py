@@ -83,6 +83,10 @@ class PrisionFuera(Subsistema):
         p = self.p
         return not p.en_servidor and grado(p) != "dura" and bool(p.jus_preso())
 
+    def congelada(self):
+        """¿Estás dentro y nada baja? Tampoco cae nadie de los tuyos defendiendo un barrio (reconquista.py)."""
+        return self.protege() and grado(self.p) == "congelada"
+
     # ------------------------------------------------------------------ entrar, cada medianoche y salir
     def _foto(self):
         p, j = self.p, self.j

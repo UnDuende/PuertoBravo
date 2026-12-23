@@ -318,6 +318,10 @@ class BajosFondos(Subsistema):
         if not self.activo("infiltrados") or not hasattr(p, "banda_fichas"):
             st.infiltrado = {}
             return
+        if p.sis.prision_fuera.congelada():                      # dentro y con lo tuyo como estaba: el infiltrado también espera
+            if st.infiltrado:
+                st.infiltrado["desde"] = int(st.infiltrado.get("desde", p.dia)) + 1
+            return
         fichas = p.banda_fichas() if p.j.banda else []
         inf = st.infiltrado
         if inf:

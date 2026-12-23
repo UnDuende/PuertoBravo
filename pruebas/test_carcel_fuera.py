@@ -78,6 +78,29 @@ def test_congelada_no_baja_nada_y_dura_como_antes(robot):
     assert p.j.pareja == "" and "sin saber de ti" in " ".join(robot.app.voz.historial)      # y se dice por qué
 
 
+@pytest.mark.parametrize("grado,quedan", [("congelada", 8), ("dura", 7)])
+def test_congelada_nadie_cae_defendiendo_un_barrio(robot, grado, quedan):
+    from juego.reconquista import AJ
+    p = _preso(robot, 30, carcel_fuera=grado)
+    p.rec()["asalto"] = {"barrio": p.j.territorios[0], "nombre": "el barrio", "bandas": ["Los de enfrente"], "fuerza": 5000}
+
+    class SinSuerte(random.Random):
+        def random(self):
+            return 0.0
+    assert AJ("baja_prob") > 0
+    p.sis.prision_fuera.aguanta_barrio = lambda barrio, banda: True       # aquí solo se mira quién cae
+    p._rec_calculo("gente", SinSuerte())
+    assert p.j.banda == quedan
+
+
+def test_congelada_el_infiltrado_espera_a_que_salgas(robot):
+    p = _preso(robot, 40, carcel_fuera="congelada")
+    st = p.sis.bajos_fondos.st()
+    st.infiltrado = {"id": p.banda_fichas()[0]["id"], "desde": p.dia}
+    _dias(robot, p, 25)
+    assert p.j.banda == 8 and p.dia - st.infiltrado["desde"] == 0
+
+
 def test_avisa_antes_de_dejarte_y_se_guarda(robot):
     p = partida(robot)
     p.j.pareja = PID
