@@ -1,0 +1,3875 @@
+{
+ "info": {
+  "nombre": "San Damián, la ciudad del asfalto",
+  "autor": "Josué",
+  "version": "1.0",
+  "descripcion": "San Damián es una ciudad de costa que vive del puerto, de las salinas y del asfalto. No es tan grande como Puerto Bravo y no perdona: en La Chumbera y en El Muelle Viejo manda quien tiene algo que perder, y en El Ensanche y La Alameda viven los que prefieren no enterarse. Tiene diez barrios y tres bandas que se reparten las calles. Tiene policía propia, casino, mercado, centro comercial, central de cargas, aeropuerto y estación de tren. La campaña son once misiones y la presenta entera. Se juega sin conexión y en un servidor.",
+  "formato": 2,
+  "id": "san_damian-86f00ff6"
+ },
+ "lugares": [
+  {
+   "id": "sd_salida_mf",
+   "nombre": "Salida este, carretera de San Damián",
+   "tipo": "salida",
+   "mapa": "monteferro",
+   "bloque": [
+    5,
+    3
+   ],
+   "lado": "E",
+   "pos": 36,
+   "desc": "La carretera que baja de la sierra a la costa, hacia San Damián: noventa y cinco kilómetros de curvas, pinares y camiones.",
+   "a_mapa": "san_damian",
+   "a_lugar": "sd_salida",
+   "km": 95,
+   "horas": 1.7
+  },
+  {
+   "id": "sd_muelle_mar",
+   "nombre": "Muelle de San Damián, desde el mar",
+   "tipo": "muelle",
+   "mapa": "mar",
+   "xy": [
+    1700,
+    1430
+   ],
+   "desc": "La dársena de San Damián vista desde el agua: los pantalanes, la lonja y las grúas del muelle viejo.",
+   "a_mapa": "san_damian",
+   "a_lugar": "sd_embarcadero"
+  }
+ ],
+ "misiones": [
+  {
+   "id": "sd01",
+   "titulo": "El autobús de las siete",
+   "capitulo": 90,
+   "contacto": "Marisa Cuadrado",
+   "lugar": "sd_estacion",
+   "resumen": "Bajas del autobús en San Damián con una dirección escrita en un papel y una ciudad que no conoces. Marisa, la secretaria del ayuntamiento, te espera en la estación.",
+   "pasos": [
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Narrador",
+       "El autobús te deja en la Estación de autobuses de San Damián a las siete de la mañana. Huele a gasóleo, a café recalentado y a sal. Al fondo se oyen las grúas del puerto."
+      ],
+      [
+       "Marisa",
+       "¿Tú eres Dani? Soy Marisa, la secretaria del ayuntamiento. Me han dicho que vienes a trabajar y que no preguntas mucho. Aquí eso es un currículum."
+      ],
+      [
+       "Dani",
+       "Vengo a lo que haya."
+      ],
+      [
+       "Marisa",
+       "Pues empieza por el bar del puerto, la Taberna El Garete. Pregunta por Onofre y dile que vienes de mi parte. Y no te fíes de nadie que te ofrezca dinero el primer día."
+      ]
+     ]
+    },
+    {
+     "tipo": "ir",
+     "texto": "Ve a la Taberna El Garete, en el Muelle Viejo, y pregunta por Onofre.",
+     "lugar": "sd_taberna_garete"
+    },
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Narrador",
+       "La taberna huele a fritanga y a humedad. En la barra, tres hombres de espaldas dejan de hablar en cuanto entras."
+      ],
+      [
+       "Onofre",
+       "Tú eres a quien manda Marisa. Siéntate y no mires a nadie. En esta ciudad, mirar ya es meterse en algo."
+      ],
+      [
+       "Dani",
+       "¿Y qué hay que hacer para ganarse el pan?"
+      ],
+      [
+       "Onofre",
+       "Primero, saber dónde estás. Esto es el Muelle Viejo, y manda el Garete. Un barrio más arriba, La Chumbera, mandan los Escorpiones. Y en la Ría y las Salinas, los Culebras. Tres familias, un solo puerto, y todos quieren su parte."
+      ],
+      [
+       "Onofre",
+       "Mañana te doy un recado. Hoy camina, mira y no te metas en líos."
+      ]
+     ]
+    }
+   ],
+   "recompensa": {
+    "dinero": 250
+   }
+  },
+  {
+   "id": "sd02",
+   "titulo": "Un recado del Garete",
+   "capitulo": 90,
+   "contacto": "Onofre",
+   "lugar": "sd_taberna_garete",
+   "requiere": [
+    "sd01"
+   ],
+   "resumen": "Onofre te manda llevar una furgoneta cargada desde el muelle hasta la lonja sin que se entere nadie. El primer trabajo de verdad y el primer aviso.",
+   "pasos": [
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Onofre",
+       "Hay una furgoneta aparcada en el muelle, junto a la caseta. Está abierta y lleva cajas que no son de pescado. Llévala a la lonja y no la abras."
+      ],
+      [
+       "Dani",
+       "¿Y si me para la policía?"
+      ],
+      [
+       "Onofre",
+       "No te para. Y si te para, no sabes nada. Aquí todo el mundo sabe nada."
+      ]
+     ]
+    },
+    {
+     "tipo": "robar",
+     "texto": "Sube a la furgoneta aparcada en el Muelle de Descarga. Está abierta.",
+     "lugar": "sd_muelle",
+     "modelo": "furgoneta",
+     "nombre": "la furgoneta del Garete",
+     "abierto": true
+    },
+    {
+     "tipo": "policia",
+     "texto": "Una patrulla ha visto la furgoneta. Despístala antes de llegar a la lonja.",
+     "nivel": 1
+    },
+    {
+     "tipo": "entregar",
+     "texto": "Lleva la furgoneta a la Lonja de Pescado, en el Muelle Viejo, y aparca detrás. No la destroces por el camino.",
+     "lugar": "sd_lonja",
+     "salud_min": 30
+    },
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Narrador",
+       "Dejas la furgoneta detrás de la lonja. Un hombre con delantal de hule firma un papel sin mirarte y se la lleva sin decir nada."
+      ],
+      [
+       "Onofre",
+       "Bien hecho. Aquí se aguanta callando. Toma, y mañana te llamo."
+      ]
+     ]
+    }
+   ],
+   "recompensa": {
+    "dinero": 500
+   }
+  },
+  {
+   "id": "sd03",
+   "titulo": "La ronda de los Escorpiones",
+   "capitulo": 90,
+   "contacto": "Onofre",
+   "lugar": "sd_taberna_garete",
+   "requiere": [
+    "sd02"
+   ],
+   "resumen": "En La Chumbera los Escorpiones cobran a los del Ferial. Onofre quiere saber cuánto y a quién, y para eso hay que escuchar sin que te vean.",
+   "pasos": [
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Onofre",
+       "Los Escorpiones están apretando a los del Ferial. Necesito saber cuánto cobran y a quién, y para eso hay que escuchar desde cerca."
+      ],
+      [
+       "Dani",
+       "¿Y si me ven?"
+      ],
+      [
+       "Onofre",
+       "Entonces corres. Pero escucha primero: en el recinto ferial, detrás de la caseta, hay una ventana que da al despacho. Ponte ahí y no respires."
+      ]
+     ]
+    },
+    {
+     "tipo": "vigilar",
+     "texto": "Ponte detrás de la caseta del Recinto Ferial y escucha la conversación.",
+     "lugar": "sd_feria",
+     "segundos": 45,
+     "resultado": "Oyes lo suficiente: cobran cien euros a cada puesto y el doble a los del aparcamiento."
+    },
+    {
+     "tipo": "sigilo",
+     "texto": "Sal de allí sin que te vean. Agáchate con la X y no corras.",
+     "lugar": "sd_feria",
+     "guardias": 3
+    },
+    {
+     "tipo": "recoger",
+     "texto": "Coge la libreta de la caseta antes de irte. Está encima de la mesa.",
+     "lugar": "sd_feria",
+     "objeto": "la libreta de la caseta del ferial",
+     "tarda": 3
+    },
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Narrador",
+       "La libreta tiene dos columnas: lo que cobran y lo que entregan. Y un nombre que se repite en todas las páginas: Beltrán."
+      ],
+      [
+       "Onofre",
+       "Beltrán... el alcalde. Así que por eso nunca pasa nada en el Ferial. Guarda eso, que vale más que el dinero que llevas encima."
+      ]
+     ]
+    }
+   ],
+   "recompensa": {
+    "dinero": 550
+   }
+  },
+  {
+   "id": "sd04",
+   "titulo": "El pesquero que no volvió",
+   "capitulo": 90,
+   "contacto": "Doña Remedios",
+   "lugar": "sd_lonja",
+   "requiere": [
+    "sd03"
+   ],
+   "resumen": "Un pesquero no ha vuelto a puerto y la lonja está nerviosa. Doña Remedios te pide que mires en el muelle antes de que llegue la policía.",
+   "pasos": [
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Doña Remedios",
+       "Soy Remedios, la de la lonja. La Ramona salió anteanoche y no ha vuelto. La familia está en la lonja llorando y la policía dice que hay que esperar cuarenta y ocho horas."
+      ],
+      [
+       "Dani",
+       "¿Y qué quieres que haga?"
+      ],
+      [
+       "Doña Remedios",
+       "Mira en su amarre. Si hay algo raro, quiero saberlo antes que la Local."
+      ]
+     ]
+    },
+    {
+     "tipo": "ir",
+     "texto": "Baja al Muelle de Descarga y busca el amarre de la Ramona.",
+     "lugar": "sd_muelle"
+    },
+    {
+     "tipo": "recoger",
+     "texto": "Recoge el cuaderno del patrón, que está en el amarre.",
+     "lugar": "sd_muelle",
+     "objeto": "el cuaderno del patrón de la Ramona",
+     "tarda": 4
+    },
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Narrador",
+       "En la última página del cuaderno hay una anotación de otra letra: «carga en la boya, veinte cajas, pagado». Y una hora: las tres de la mañana."
+      ],
+      [
+       "Dani",
+       "La Ramona no se hundió. Hizo un porte de noche y alguien lo calló."
+      ]
+     ]
+    },
+    {
+     "tipo": "decision",
+     "texto": "Decide qué haces con el cuaderno del patrón.",
+     "clave": "pesquero",
+     "pregunta": "¿Qué haces con el cuaderno?",
+     "opciones": [
+      {
+       "texto": "Dárselo a Doña Remedios y dejar que la familia decida",
+       "dice": "Se lo llevas a Doña Remedios, que lo lee dos veces y lo guarda en el cajón de la caja.",
+       "dinero": 200,
+       "prestigio": 4
+      },
+      {
+       "texto": "Llevarlo al diario y que salga en el periódico",
+       "dice": "Se lo dejas al director de El Asfalto, que promete portada. Al día siguiente, medio puerto te mira mal y el otro medio te invita a café.",
+       "dinero": 300,
+       "fama": 3,
+       "prestigio": -3
+      }
+     ]
+    },
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Doña Remedios",
+       "Gracias, Dani. Aquí no olvidamos estas cosas. Si algún día necesitas algo en la lonja, ya sabes dónde estoy."
+      ]
+     ]
+    }
+   ],
+   "recompensa": {
+    "dinero": 600
+   }
+  },
+  {
+   "id": "sd11",
+   "titulo": "La cooperativa de Las Eras",
+   "capitulo": 90,
+   "contacto": "Milagros Heredia",
+   "lugar": "sd_cooperativa",
+   "requiere": [
+    "sd04"
+   ],
+   "resumen": "La cooperativa agrícola de Las Eras se ha quedado sin brazos y sin simiente. Milagros, la presidenta, te ofrece un jornal si la ayudas a sacar la cosecha adelante.",
+   "pasos": [
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Narrador",
+       "La cooperativa huele a tierra, a sacos de patata y a gasóleo de tractor. En el porche, una mujer con botas de agua apunta números en un cuaderno."
+      ],
+      [
+       "Milagros",
+       "Tú eres quien se mete en todo. Mira, te lo digo claro: me faltan brazos y me falta simiente. Si me echas una mano con la huerta, te doy jornal y te alquilo una parcela."
+      ],
+      [
+       "Dani",
+       "¿Y qué hay que hacer?"
+      ],
+      [
+       "Milagros",
+       "Primero, subir al mirador a ver cómo está el camino de la era. Luego, cargar los sacos del porche. Y si sale bien, hablamos de la parcela."
+      ]
+     ]
+    },
+    {
+     "tipo": "ir",
+     "texto": "Sube al Mirador de la Punta y mira el camino de la era desde arriba: el camino aguanta el tractor y lo que falta es simiente que llevar.",
+     "lugar": "sd_mirador"
+    },
+    {
+     "tipo": "recoger",
+     "texto": "Vuelve a la cooperativa y carga los sacos de simiente del porche.",
+     "lugar": "sd_cooperativa",
+     "objeto": "los sacos de simiente de la cooperativa",
+     "tarda": 4
+    },
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Milagros",
+       "Con esto tiramos hasta la cosecha. Desde hoy tienes tu jornal en la cooperativa y puedes alquilar una parcela para lo que quieras sembrar."
+      ],
+      [
+       "Narrador",
+       "Milagros te da la mano con la palma áspera y vuelve al cuaderno. En Las Eras ya te saludan por tu nombre."
+      ]
+     ]
+    }
+   ],
+   "recompensa": {
+    "dinero": 450,
+    "karma": 5
+   }
+  },
+  {
+   "id": "sd05",
+   "titulo": "Carrera por las calles del puerto",
+   "capitulo": 91,
+   "contacto": "Onofre",
+   "lugar": "sd_taberna_garete",
+   "requiere": [
+    "sd04"
+   ],
+   "resumen": "Los Escorpiones han retado al Garete a una carrera por las calles de San Damián. El que pierda deja el Ferial. Onofre te pone al volante.",
+   "pasos": [
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Onofre",
+       "Los Escorpiones nos han retado a una carrera. Si perdemos, dejamos el Ferial. Si ganamos, se callan un mes."
+      ],
+      [
+       "Dani",
+       "¿Y quién conduce?"
+      ],
+      [
+       "Onofre",
+       "Tú. Coge un coche y ponte en la parada de la calle del Garete, en La Ría. La vuelta es por la avenida del Mirador, la calle del Garete y la avenida de la Lonja. No hay reglas, pero hay semáforos."
+      ]
+     ]
+    },
+    {
+     "tipo": "carrera",
+     "texto": "Corre la vuelta por las calles de San Damián. Pasa por los cuatro puntos y vuelve a la salida.",
+     "lugar": "sd_tranvia_2",
+     "rivales": 3,
+     "velocidad": 14,
+     "puntos": [
+      "sd_tranvia_4",
+      "sd_tranvia_3",
+      "sd_tranvia_1",
+      "sd_tranvia_8"
+     ]
+    },
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Narrador",
+       "El coche de los Escorpiones llega dos calles por detrás. Baja el cristal y el conductor te mira sin decir nada."
+      ],
+      [
+       "Onofre",
+       "Ganamos. Y ahora vienen los problemas, porque los que pierden una carrera así no la olvidan."
+      ],
+      [
+       "Onofre",
+       "Esta noche te espero en el embarcadero. Hay una lancha amarrada que no es nuestra y hay que devolverla."
+      ]
+     ]
+    }
+   ],
+   "recompensa": {
+    "dinero": 800
+   }
+  },
+  {
+   "id": "sd06",
+   "titulo": "La lancha del Garete",
+   "capitulo": 91,
+   "contacto": "Onofre",
+   "lugar": "sd_embarcadero",
+   "requiere": [
+    "sd05"
+   ],
+   "resumen": "Una lancha ajena ha aparecido amarrada en la dársena y hay que devolverla antes de que su dueño la eche en falta. Por el agua y de noche.",
+   "pasos": [
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Onofre",
+       "Hay una lancha amarrada en la dársena que no es nuestra. Alguien la trajo de noche y se equivocó de pantalán."
+      ],
+      [
+       "Dani",
+       "¿Y qué hago con ella?"
+      ],
+      [
+       "Onofre",
+       "Devolverla. Está en el pantalán del embarcadero. Sácala a mar abierto, rodéala por la boya del este y tráela de vuelta sin que la vea la patrullera."
+      ],
+      [
+       "Onofre",
+       "La lancha es del hombre que nos deja trabajar el muelle. Si aparece en nuestro pantalán, la patrullera nos registra la nave y perdemos el amarre. Devuélvela y que la encuentren donde debe estar."
+      ]
+     ]
+    },
+    {
+     "tipo": "robar",
+     "texto": "Sube a la lancha amarrada en el Embarcadero de San Damián. Está abierta.",
+     "lugar": "sd_embarcadero",
+     "modelo": "lancha",
+     "nombre": "la lancha ajena",
+     "abierto": true
+    },
+    {
+     "tipo": "ir",
+     "texto": "Saca la lancha de la dársena, rodéala por la boya del este y déjala en la Terminal de ferry de San Damián, en el muelle viejo.",
+     "lugar": "sd_terminal_ferry"
+    },
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Narrador",
+       "Vuelves andando a la dársena. La lancha se queda en la Terminal de ferry, con el motor caliente un buen rato."
+      ],
+      [
+       "Narrador",
+       "En la orilla, un hombre con un impermeable amarillo te mira y apunta algo en un cuaderno."
+      ],
+      [
+       "Onofre",
+       "Ese es de los Culebras. Ya saben que trabajas para nosotros. A partir de hoy, no te muevas por la Ría sin los tuyos."
+      ]
+     ]
+    }
+   ],
+   "recompensa": {
+    "dinero": 900
+   }
+  },
+  {
+   "id": "sd07",
+   "titulo": "El soplón del Ensanche",
+   "capitulo": 91,
+   "contacto": "El director de El Asfalto",
+   "lugar": "sd_periodico",
+   "requiere": [
+    "sd06"
+   ],
+   "resumen": "Alguien pasa información a los Escorpiones desde dentro del ayuntamiento. El diario te da un nombre y tú tienes que seguirlo sin que se dé cuenta.",
+   "pasos": [
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Narrador",
+       "En la redacción de El Asfalto huele a café y a papel. El director te recibe con la manga subida y un cigarro apagado."
+      ],
+      [
+       "El director",
+       "Tenemos un nombre: Julián Olmedo, bedel del ayuntamiento. Sale a las tres de la tarde y se va al Ferial. Si me traes con quién habla, tengo portada."
+      ],
+      [
+       "Dani",
+       "¿Y qué gano yo?"
+      ],
+      [
+       "El director",
+       "Que no te nombre en la portada. Que ya es algo, en esta ciudad."
+      ]
+     ]
+    },
+    {
+     "tipo": "seguir",
+     "texto": "Sigue a Julián Olmedo desde el Ayuntamiento hasta donde vaya, sin acercarte a menos de seis metros.",
+     "lugar": "sd_ayuntamiento",
+     "limite": 240,
+     "destino": "sd_feria"
+    },
+    {
+     "tipo": "vigilar",
+     "texto": "Ponte cerca de la caseta del Ferial y escucha con quién habla.",
+     "lugar": "sd_feria",
+     "segundos": 40,
+     "resultado": "Habla con un hombre de los Escorpiones. Le da un sobre y le dice una fecha: el día de la subasta del puerto, cuando Beltrán se quede con la lonja."
+    },
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Julián",
+       "¡Tú! ¿Qué haces aquí? No, espera. Tú eres quien trabaja para Onofre."
+      ],
+      [
+       "Dani",
+       "Y tú el que trabaja para todos. ¿Cuánto te pagan por el sobre?"
+      ],
+      [
+       "Julián",
+       "Lo suficiente para pagar la casa. Mira, no me importa lo que hagas, pero no me nombres. Tengo dos hijas."
+      ]
+     ]
+    },
+    {
+     "tipo": "decision",
+     "texto": "Decide qué haces con el soplón.",
+     "clave": "soplon",
+     "pregunta": "¿Qué haces con Julián?",
+     "opciones": [
+      {
+       "texto": "Callarte y dejar que siga pasando información",
+       "dice": "Le dices que se vaya a casa y que no vuelva a hablar contigo. Al día siguiente, el sobre sale a la hora de siempre.",
+       "dinero": 150,
+       "banda": "Los Escorpiones",
+       "banda_puntos": 10
+      },
+      {
+       "texto": "Contárselo al diario y que salga su nombre",
+       "dice": "El Asfalto saca el nombre de Julián en portada. Al día siguiente, el ayuntamiento lo despide y medio Ensanche te mira distinto.",
+       "dinero": 400,
+       "fama": 4,
+       "prestigio": -4
+      }
+     ]
+    }
+   ],
+   "recompensa": {
+    "dinero": 700
+   }
+  },
+  {
+   "id": "sd08",
+   "titulo": "La guerra de los barrios",
+   "capitulo": 91,
+   "contacto": "Onofre",
+   "lugar": "sd_taberna_garete",
+   "requiere": [
+    "sd07"
+   ],
+   "resumen": "Los Escorpiones han quemado un camión del Garete y han pegado a dos estibadores. Onofre quiere respuesta, y quiere que la vea el barrio entero.",
+   "pasos": [
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Onofre",
+       "Anoche quemaron el camión de Ramírez y le partieron la cara a dos chavales del muelle. Esto ya no es una carrera ni una libreta. Esto es una guerra."
+      ],
+      [
+       "Dani",
+       "¿Y qué quieres, que vaya a por ellos?"
+      ],
+      [
+       "Onofre",
+       "Quiero que sepan que el Garete no se queda quieto. Están en el Ferial, en la caseta de detrás del tiovivo. Y luego traes aquí al chaval que les lleva las cuentas, que quiero hablar con él."
+      ]
+     ]
+    },
+    {
+     "tipo": "eliminar",
+     "texto": "Ve al Recinto Ferial y échales de la caseta. El que se rinda, déjalo.",
+     "lugar": "sd_feria",
+     "enemigos": [
+      {
+       "n": 3,
+       "clase": "sd_escorpion_pillo",
+       "tipo": "Pandillero de los Escorpiones"
+      },
+      {
+       "n": 1,
+       "clase": "sd_escorpion_mano",
+       "tipo": "El Escorpión",
+       "salud": 120,
+       "intimidar": true
+      }
+     ]
+    },
+    {
+     "tipo": "perseguir",
+     "texto": "El Escorpión ha salido corriendo en un coche. Coge el que está aparcado en la puerta del Ferial y no le pierdas de vista por las calles.",
+     "lugar": "sd_feria",
+     "limite": 180,
+     "modelo": "sedan"
+    },
+    {
+     "tipo": "escoltar",
+     "texto": "Vuelve a la caseta y lleva al chaval de las cuentas a la Taberna El Garete, en el Muelle Viejo, sin que le pase nada.",
+     "lugar": "sd_feria",
+     "limite": 300,
+     "destino": "sd_taberna_garete"
+    },
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Narrador",
+       "El chaval anda delante de ti con las manos en los bolsillos y no dice una palabra en todo el camino. Al llegar a la taberna, Onofre le pone una cerveza sin preguntar."
+      ],
+      [
+       "Onofre",
+       "Siéntate. No te vamos a hacer nada. Quiero que le digas a tu jefe que el Ferial se acabó, y que si quiere hablar, que venga él."
+      ]
+     ]
+    }
+   ],
+   "recompensa": {
+    "dinero": 1200
+   }
+  },
+  {
+   "id": "sd09",
+   "titulo": "Lo que esconde la dársena",
+   "capitulo": 92,
+   "contacto": "Doña Remedios",
+   "lugar": "sd_lonja",
+   "requiere": [
+    "sd08"
+   ],
+   "resumen": "En el desguace ha aparecido el motor de La Ramona, el pesquero que no volvió. Alguien lo vendió por piezas y alguien lo apuntó todo.",
+   "pasos": [
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Doña Remedios",
+       "Han traído al desguace un motor con el número de la Ramona borrado a radial. Y hay un libro de entradas con la fecha."
+      ],
+      [
+       "Dani",
+       "Entonces el que lo vendió está apuntado."
+      ],
+      [
+       "Doña Remedios",
+       "Sí. Y por eso no quiero que vaya la policía: en ese libro estamos todos los del puerto. Entra de noche y tráemelo a mí, sin enseñárselo a nadie."
+      ]
+     ]
+    },
+    {
+     "tipo": "sigilo",
+     "texto": "Entra en el Desguace El Ancla de noche y llega hasta la oficina sin que te oigan. Hay dos vigilantes.",
+     "lugar": "sd_desguace",
+     "guardias": 2
+    },
+    {
+     "tipo": "recoger",
+     "texto": "Coge el libro de entradas del desguace.",
+     "lugar": "sd_desguace",
+     "objeto": "el libro de entradas del desguace",
+     "tarda": 5
+    },
+    {
+     "tipo": "policia",
+     "texto": "Alguien ha llamado a la Local desde el desguace. Sal del Muelle Viejo antes de que te cojan con el libro.",
+     "nivel": 2,
+     "retraso": 12
+    },
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Narrador",
+       "El libro tiene una entrada de hace tres noches: «motor Ramona, 400 kilos, pagado en mano». Y al lado, un nombre que ya has visto en la libreta del Ferial."
+      ],
+      [
+       "Doña Remedios",
+       "Beltrán otra vez. Ese hombre lleva veinte años robando a esta ciudad desde un despacho."
+      ]
+     ]
+    }
+   ],
+   "recompensa": {
+    "dinero": 1500
+   }
+  },
+  {
+   "id": "sd10",
+   "titulo": "Quién manda en el asfalto",
+   "capitulo": 92,
+   "contacto": "Onofre",
+   "lugar": "sd_casino",
+   "requiere": [
+    "sd09"
+   ],
+   "resumen": "Con las dos libretas en la mano, San Damián se divide: o se le lleva todo al alcalde, o se le lleva a los Culebras. Y después hay que salir de la ciudad.",
+   "pasos": [
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Onofre",
+       "Tienes la libreta del Ferial y el libro del desguace. Con eso, en esta ciudad, o te forras o te matan. Elige bien y no me nombres."
+      ],
+      [
+       "Dani",
+       "¿Y tú qué harías?"
+      ],
+      [
+       "Onofre",
+       "Yo ya elegí hace treinta años, y mira cómo estoy. Pero si te sirve: el puerto no es de nadie, y por eso todos se lo reparten."
+      ]
+     ]
+    },
+    {
+     "tipo": "decision",
+     "texto": "Decide con quién acabas en San Damián.",
+     "clave": "final_sd",
+     "pregunta": "¿A quién le llevas la libreta y el libro?",
+     "opciones": [
+      {
+       "texto": "Llevarlos al alcalde y pedirle que se vaya",
+       "dice": "Subes al despacho del alcalde y dejas la libreta y el libro en su mesa. Beltrán no dice nada: firma su dimisión esa misma tarde. La subasta del puerto se cae con él.",
+       "dinero": 2000,
+       "prestigio": 15
+      },
+      {
+       "texto": "Llevárselos a los Culebras y cobrar",
+       "dice": "Los Culebras te pagan un sobre y te abren la puerta de la Ría. Desde hoy, en San Damián, todos saben tu nombre y ninguno te da la mano. La subasta del puerto se celebra el viernes y la lonja cambia de manos sin que nadie pregunte.",
+       "dinero": 3500,
+       "fama": 10,
+       "prestigio": -10,
+       "banda": "Los Culebras",
+       "banda_puntos": 30
+      }
+     ]
+    },
+    {
+     "tipo": "eliminar",
+     "texto": "Onofre te ha citado en el casino para despedirse. Los del Escorpión te están esperando en la puerta.",
+     "lugar": "sd_casino",
+     "enemigos": [
+      {
+       "n": 2,
+       "clase": "sd_escorpion_mano",
+       "tipo": "Pandillero veterano de los Escorpiones"
+      },
+      {
+       "n": 2,
+       "clase": "sd_escorpion_pillo",
+       "tipo": "Pandillero de los Escorpiones"
+      }
+     ]
+    },
+    {
+     "tipo": "ruta",
+     "texto": "Coge un coche en la puerta del casino y huye de San Damián: pasa por la gasolinera de Las Salinas y sal por la carretera de la sierra, hacia Monteferro.",
+     "puntos": [
+      "sd_gasolinera_salinas",
+      "sd_salida"
+     ]
+    },
+    {
+     "tipo": "dialogo",
+     "lineas": [
+      [
+       "Narrador",
+       "La carretera de la costa sube entre las salinas y la ciudad se queda atrás, con las luces del puerto encendidas. En el retrovisor, San Damián cabe en un espejo."
+      ],
+      [
+       "Dani",
+       "No he venido a quedarme. Pero esto no se ha acabado."
+      ]
+     ]
+    }
+   ],
+   "recompensa": {
+    "dinero": 2500,
+    "karma": 5
+   },
+   "final": "San Damián se queda atrás con las luces del puerto encendidas. Aquí no has venido a quedarte, pero esto no se ha acabado."
+  }
+ ],
+ "mapas": [
+  {
+   "id": "san_damian",
+   "nombre": "San Damián",
+   "tipo": "ciudad",
+   "avenidas": [
+    "Avenida del Muelle",
+    "Avenida de la Lonja",
+    "Avenida de los Astilleros",
+    "Avenida de la Sal",
+    "Avenida de la Estación",
+    "Avenida de San Damián",
+    "Avenida de la Alameda",
+    "Avenida del Mirador",
+    "Avenida de las Salinas",
+    "Camino del Aeropuerto"
+   ],
+   "calles": [
+    "Calle del Garete",
+    "Calle de la Chumbera",
+    "Calle de los Pescadores",
+    "Calle del Horno",
+    "Calle de la Cava",
+    "Calle del Barranco",
+    "Paseo de la Ría",
+    "Calle del Ferial"
+   ],
+   "barrios": [
+    {
+     "id": "sd_muelle_viejo",
+     "nombre": "El Muelle Viejo",
+     "i": [
+      0,
+      2
+     ],
+     "j": [
+      0,
+      1
+     ],
+     "ambiente": "amb_puerto",
+     "vehiculos": [
+      "furgoneta",
+      "camion",
+      "utilitario",
+      "grua",
+      "autobus"
+     ],
+     "banda": "Los del Garete",
+     "descripcion": "El Muelle Viejo: grúas viejas, naves de pesca y el olor a salitre y a gasóleo. Aquí se descarga de noche lo que no viene en el manifiesto, y los del Garete cobran por dejar atracar. Nadie llama a la policía por costumbre.",
+     "descripcion_conquistado": "El Muelle Viejo: grúas viejas, naves de pesca y olor a salitre. Hubo un tiempo en que los del Garete decidían quién atracaba aquí."
+    },
+    {
+     "id": "sd_ria",
+     "nombre": "La Ría",
+     "i": [
+      3,
+      5
+     ],
+     "j": [
+      0,
+      1
+     ],
+     "ambiente": "amb_puerto",
+     "vehiculos": [
+      "furgoneta",
+      "utilitario",
+      "moto",
+      "bici",
+      "autobus",
+      "autobus"
+     ],
+     "banda": "Los Culebras",
+     "descripcion": "La Ría: el mercado de abastos, los bazares, la casa de empeños y las calles estrechas donde huele a pescado frito y a lejía. De día es un hervidero; de noche, los Culebras hacen la ronda por las trastiendas.",
+     "descripcion_conquistado": "La Ría: el mercado, los bazares y las calles estrechas. Los Culebras ya no hacen la ronda por las trastiendas."
+    },
+    {
+     "id": "sd_caleta",
+     "nombre": "La Caleta",
+     "i": [
+      6,
+      8
+     ],
+     "j": [
+      0,
+      1
+     ],
+     "ambiente": "amb_playa",
+     "vehiculos": [
+      "utilitario",
+      "moto",
+      "todoterreno",
+      "descapotable",
+      "bici",
+      "heladero",
+      "autobus"
+     ],
+     "banda": "Los del Garete",
+     "descripcion": "La Caleta: la playa, el hotel, el chiringuito y el paseo marítimo. En verano se llena de turistas; en invierno, los del Garete venden en la arena lo que no venden en el muelle.",
+     "descripcion_conquistado": "La Caleta: la playa, el hotel y el paseo marítimo. Los del Garete ya no venden en la arena."
+    },
+    {
+     "id": "sd_chumbera",
+     "nombre": "La Chumbera",
+     "i": [
+      0,
+      2
+     ],
+     "j": [
+      2,
+      4
+     ],
+     "ambiente": "amb_ciudad",
+     "vehiculos": [
+      "utilitario",
+      "moto",
+      "furgoneta",
+      "quad",
+      "autobus"
+     ],
+     "banda": "Los Escorpiones",
+     "descripcion": "La Chumbera: bloques de ladrillo sin pintar, tendederos de fachada a fachada, el bar donde se cierra el trato y la iglesia donde el padre Casimiro sigue abriendo todos los días. Es el barrio más duro de San Damián y el que menos ayuda espera de nadie.",
+     "descripcion_conquistado": "La Chumbera: bloques de ladrillo sin pintar y tendederos de fachada a fachada. Los Escorpiones ya no mandan aquí."
+    },
+    {
+     "id": "sd_ensanche",
+     "nombre": "El Ensanche",
+     "i": [
+      3,
+      5
+     ],
+     "j": [
+      2,
+      4
+     ],
+     "ambiente": "amb_ciudad",
+     "vehiculos": [
+      "sedan",
+      "utilitario",
+      "furgoneta",
+      "moto",
+      "taxi",
+      "autobus",
+      "autobus",
+      "autobus"
+     ],
+     "banda": "Los Culebras",
+     "descripcion": "El Ensanche: el ayuntamiento, el banco, el hospital, el diario y los escaparates del centro comercial. Aquí se firman las licencias y se cobran las multas. Aquí también se dice «buenos días» a quien te acaba de arruinar. Los Culebras no ensucian la calle: tienen al del banco, al del centro comercial y al que vende los permisos.",
+     "descripcion_conquistado": "El Ensanche: el ayuntamiento, el banco, el hospital y los escaparates del centro comercial. Los Culebras ya no tienen aquí al del banco ni al del permiso."
+    },
+    {
+     "id": "sd_alameda",
+     "nombre": "La Alameda",
+     "i": [
+      6,
+      8
+     ],
+     "j": [
+      2,
+      4
+     ],
+     "ambiente": "amb_residencial",
+     "vehiculos": [
+      "sedan",
+      "todoterreno",
+      "utilitario",
+      "deportivo"
+     ],
+     "banda": "Los del Garete",
+     "descripcion": "La Alameda: chalés con verja, el parque con sus bancos y una funeraria que nunca tiene prisa. Aquí vive la gente que no quiere saber nada de lo que pasa dos barrios más abajo, y los del Garete entran en sus casas de noche, con el coche en la esquina y las luces apagadas.",
+     "descripcion_conquistado": "La Alameda: chalés con verja, el parque y una funeraria que nunca tiene prisa. Los del Garete ya no entran en estas casas de noche."
+    },
+    {
+     "id": "sd_salinas",
+     "nombre": "Las Salinas",
+     "i": [
+      0,
+      2
+     ],
+     "j": [
+      5,
+      6
+     ],
+     "ambiente": "amb_industrial",
+     "vehiculos": [
+      "camion",
+      "furgoneta",
+      "grua",
+      "todoterreno"
+     ],
+     "banda": "Los Culebras",
+     "descripcion": "Las Salinas: la gasolinera de camiones, las grúas, la chatarrería y las naves donde se trabaja de noche sin que nadie pregunte. El aire sabe a sal y a hierro.",
+     "descripcion_conquistado": "Las Salinas: la gasolinera de camiones, las grúas y la chatarrería. Los Culebras ya no cobran en las naves."
+    },
+    {
+     "id": "sd_ferial",
+     "nombre": "El Ferial",
+     "i": [
+      3,
+      5
+     ],
+     "j": [
+      5,
+      6
+     ],
+     "ambiente": "amb_ciudad",
+     "vehiculos": [
+      "utilitario",
+      "furgoneta",
+      "moto",
+      "camion",
+      "autobus",
+      "autobus"
+     ],
+     "banda": "Los Escorpiones",
+     "descripcion": "El Ferial: la estación de autobuses, la de tren, el recinto de las atracciones y los bares de mantel de papel. Los Escorpiones controlan la caseta, el aparcamiento y a quien se atreve a poner un puesto sin permiso.",
+     "descripcion_conquistado": "El Ferial: la estación, el recinto de las atracciones y los bares de mantel de papel. Los Escorpiones ya no controlan la caseta."
+    },
+    {
+     "id": "sd_mirador",
+     "nombre": "El Alto del Mirador",
+     "i": [
+      6,
+      8
+     ],
+     "j": [
+      5,
+      5
+     ],
+     "ambiente": "amb_parque",
+     "vehiculos": [
+      "utilitario",
+      "sedan",
+      "todoterreno",
+      "bici"
+     ],
+     "banda": "Los Escorpiones",
+     "descripcion": "El Alto del Mirador: casas bajas, pinos y el mirador desde el que se ve toda la bahía. Al otro lado de los pinos está el aeropuerto, y por eso aquí no duerme nadie bien. Los Escorpiones guardan entre los pinos lo que no puede esperar en un almacén.",
+     "descripcion_conquistado": "El Alto del Mirador: casas bajas, pinos y el mirador sobre la bahía. Los Escorpiones ya no guardan nada entre los pinos."
+    },
+    {
+     "id": "sd_eras",
+     "nombre": "Las Eras",
+     "i": [
+      6,
+      8
+     ],
+     "j": [
+      6,
+      6
+     ],
+     "ambiente": "amb_campo",
+     "vehiculos": [
+      "tractor",
+      "utilitario",
+      "todoterreno",
+      "bici"
+     ],
+     "banda": "Los Culebras",
+     "descripcion": "Las Eras: las afueras de San Damián por el norte, donde se acaba el asfalto. Huertas pequeñas, una era de trilla, el establo de la cooperativa y el camino que sube a la carretera. Aquí se trabaja de sol a sol y se conoce a todo el mundo por su nombre; los Culebras se llevan su parte de cada camión que sale cargado.",
+     "descripcion_conquistado": "Las Eras: las afueras donde se acaba el asfalto, las huertas, la era de trilla y el establo de la cooperativa. Los Culebras ya no se llevan parte de los camiones."
+    }
+   ],
+   "bloques": {
+    "4,3": "plaza",
+    "1,0": "muelle",
+    "2,0": "muelle",
+    "7,0": "arena",
+    "8,5": "hierba",
+    "6,6": "hierba",
+    "7,6": "hierba"
+   },
+   "trafico": 6,
+   "peatones": 6,
+   "policia": {
+    "densidad": 0.9,
+    "nivel_max": 5,
+    "retraso": 22,
+    "controles": true,
+    "helicoptero": true,
+    "perros": true,
+    "lanchas": true,
+    "especiales": true,
+    "jurisdiccion": "la Policía Local de San Damián",
+    "persecucion": "control",
+    "activa": true
+   },
+   "sucesos": [
+    "maletin",
+    "atraco",
+    "banda",
+    "te_siguen",
+    "sd_suceso_ajuste",
+    "sd_suceso_carga",
+    "sd_suceso_carterista",
+    "sd_suceso_persecucion"
+   ],
+   "vias": [
+    [
+     1,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     1,
+     6
+    ]
+   ],
+   "tren_eje": "H",
+   "tren_n": 7,
+   "lugares": [
+    {
+     "id": "sd_comisaria",
+     "nombre": "Comisaría de Distrito del Muelle",
+     "tipo": "comisaria",
+     "bloque": [
+      1,
+      1
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Una comisaría de dos plantas con las ventanas enrejadas y un banco de piedra en la puerta donde esperan los que vienen a denunciar y los que vienen a que no les denuncien."
+    },
+    {
+     "id": "sd_lonja",
+     "nombre": "Lonja de Pescado de San Damián",
+     "tipo": "pescaderia",
+     "bloque": [
+      0,
+      0
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Una nave con el suelo inclinado, hielo picado y una báscula que todo el mundo mira dos veces. A las cinco de la mañana se subasta el pescado a voces."
+    },
+    {
+     "id": "sd_muelle",
+     "nombre": "Muelle de Descarga",
+     "tipo": "muelle",
+     "bloque": [
+      2,
+      0
+     ],
+     "lado": "S",
+     "pos": 52,
+     "desc": "El muelle de los pesqueros: norays, cuerdas y cajas de poliespán apiladas. Aquí se descarga lo que trae la marea y lo que no trae."
+    },
+    {
+     "id": "sd_taberna_garete",
+     "nombre": "Taberna El Garete",
+     "tipo": "taberna",
+     "bloque": [
+      1,
+      0
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Un bar de suelo de baldosa, mesa de mármol y un cartel de hojalata de una marca que ya no existe. Aquí se sabe todo lo que pasa en el puerto antes de que pase."
+    },
+    {
+     "id": "sd_nautica",
+     "nombre": "Náutica Costa Brava",
+     "tipo": "nautica",
+     "bloque": [
+      2,
+      1
+     ],
+     "lado": "E",
+     "pos": 36,
+     "desc": "Velas, cabos, motores fueraborda y un mostrador con olor a grasa. Venden barcos y, si preguntas bien, te dicen cuál conviene para salir de noche.",
+     "embarcadero": "sd_embarcadero"
+    },
+    {
+     "id": "sd_embarcadero",
+     "nombre": "Embarcadero de San Damián",
+     "tipo": "embarcadero",
+     "bloque": [
+      0,
+      1
+     ],
+     "lado": "S",
+     "pos": 62,
+     "desc": "Pantalanes de madera sobre el agua tranquila de la dársena. Desde aquí se sale al mar abierto y se alquilan lanchas para el día.",
+     "a_mapa": "mar",
+     "a_lugar": "sd_muelle_mar"
+    },
+    {
+     "id": "sd_terminal_ferry",
+     "nombre": "Terminal de ferry de San Damián",
+     "tipo": "monumento",
+     "bloque": [
+      2,
+      1
+     ],
+     "lado": "O",
+     "pos": 36,
+     "desc": "Una nave con taquilla, una sala de espera con sillas de plástico y una rampa por la que entra el ferry. De aquí sale el barco a Puerto Bravo y aquí vuelve."
+    },
+    {
+     "id": "sd_casa_embarcadero",
+     "nombre": "Casa del pantalán",
+     "tipo": "casa",
+     "bloque": [
+      0,
+      1
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Una casa de dos plantas con el balcón sobre la dársena: desde la cocina se ven los pantalanes y las lanchas de alquiler. Tiene garaje para el coche y sitio para dejar la lancha al lado.",
+     "precio": 16000,
+     "garaje": 2
+    },
+    {
+     "id": "sd_casa_marina",
+     "nombre": "Piso del puerto deportivo",
+     "tipo": "casa",
+     "bloque": [
+      6,
+      1
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Un piso con terraza frente a los amarres de la marina, con los mástiles de los veleros a la vista y el ruido de las jarcias por la noche. Garaje pequeño y trastero para los aparejos.",
+     "precio": 21000,
+     "garaje": 1
+    },
+    {
+     "id": "sd_desguace",
+     "nombre": "Desguace El Ancla",
+     "tipo": "desguace",
+     "bloque": [
+      2,
+      1
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Montañas de chatarra, una prensa que gime y un perro que no ladra a nadie porque ya no le queda voz. Se compran piezas y se venden coches que nunca existieron."
+    },
+    {
+     "id": "sd_mercado",
+     "nombre": "Mercado de Abastos de la Ría",
+     "tipo": "mercado",
+     "bloque": [
+      3,
+      0
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Una nave de hierro con puestos de pescado, verdura y embutido, y un patio donde los mayoristas cargan a las seis. Los sábados se pone tan lleno que no se puede ni andar.",
+     "surtido": "mercado",
+     "vende": [
+      "botiquin",
+      "ganzua",
+      "walkman",
+      "escaner",
+      "pienso",
+      "semillas"
+     ]
+    },
+    {
+     "id": "sd_bazar",
+     "nombre": "Bazar Los Dos Hermanos",
+     "tipo": "bazar",
+     "bloque": [
+      4,
+      0
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Un bazar de todo a todo: cubos, pilas, cuchillos de cocina, ropa interior y lo que haga falta. Al fondo, una cortina y una máquina de tatuar.",
+     "surtido": "bazar",
+     "vende": [
+      "botiquin",
+      "ganzua",
+      "walkman",
+      "escaner",
+      "pienso",
+      "hacha",
+      "gas_pimienta",
+      "guitarra",
+      "camara_fotos",
+      "pinturas",
+      "semillas"
+     ]
+    },
+    {
+     "id": "sd_ferreteria",
+     "nombre": "Ferretería El Tornillo",
+     "tipo": "ferreteria",
+     "bloque": [
+      5,
+      0
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Cajones de clavos por medidas, sierras colgadas del techo y un hombre mayor que sabe dónde está cada cosa aunque lleve veinte años sin moverse del mostrador.",
+     "surtido": "sin_comida",
+     "vende": [
+      "botiquin",
+      "ganzua",
+      "walkman",
+      "escaner",
+      "pienso",
+      "hacha",
+      "gas_pimienta",
+      "guantes",
+      "radial",
+      "pinturas",
+      "semillas"
+     ]
+    },
+    {
+     "id": "sd_empenos",
+     "nombre": "Casa de Empeños La Dársena",
+     "tipo": "empenos",
+     "bloque": [
+      3,
+      1
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Una trastienda con relojes, cadenas y una caja fuerte pequeña. El dueño no pregunta de dónde sale nada, pero apunta la cara de quien lo trae."
+    },
+    {
+     "id": "sd_loteria",
+     "nombre": "Administración de Lotería La Suerte del Puerto",
+     "tipo": "loteria",
+     "bloque": [
+      4,
+      1
+     ],
+     "lado": "S",
+     "pos": 45,
+     "desc": "Un mostrador de cristal, décimos colgados con pinzas y una lista de números premiados que ya amarillea. Aquí se sueña barato y se cuenta la vida."
+    },
+    {
+     "id": "sd_ropa",
+     "nombre": "Tienda de Ropa La Percha",
+     "tipo": "ropa",
+     "bloque": [
+      5,
+      1
+     ],
+     "lado": "E",
+     "pos": 36,
+     "desc": "Ropa de trabajo, chándales y algún traje de rebaja en el escaparate. En el reservado del fondo cortan el pelo y arreglan barbas."
+    },
+    {
+     "id": "sd_gasolinera_ria",
+     "nombre": "Gasolinera de la Ría",
+     "tipo": "gasolinera",
+     "bloque": [
+      3,
+      1
+     ],
+     "lado": "S",
+     "pos": 62,
+     "desc": "Dos surtidores, un aire comprimido y una tienda pequeña con café de máquina. Está abierta cuando todo lo demás está cerrado.",
+     "surtidor": true,
+     "surtido": "gasolinera",
+     "precio_litro": 1.35,
+     "vende": [
+      "botiquin",
+      "ganzua",
+      "walkman",
+      "escaner",
+      "pienso"
+     ]
+    },
+    {
+     "id": "sd_bar_ria",
+     "nombre": "Bar Los Pescadores",
+     "tipo": "taberna",
+     "bloque": [
+      4,
+      1
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Un bar de barra de zinc y televisión muda, con la máquina del café siempre caliente. Aquí desayunan los que vuelven de la lonja y aquí se juegan la partida de dados de las once."
+    },
+    {
+     "id": "sd_pizzeria",
+     "nombre": "Pizzería La Cava",
+     "tipo": "pizzeria",
+     "bloque": [
+      1,
+      3
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Un horno de leña, dos mesas de mármol y una moto con la caja de reparto en la puerta. Hacen pizzas para llevar y reparten a domicilio por todo el barrio."
+    },
+    {
+     "id": "sd_restaurante_comida",
+     "nombre": "Casa Lola, comida casera",
+     "tipo": "comida",
+     "bloque": [
+      4,
+      2
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Un comedor con manteles de cuadros, menú del día en un pizarrón y una cocina que huele desde la calle. Aquí come la gente del Ensanche a la una en punto."
+    },
+    {
+     "id": "sd_chiringuito_espigon",
+     "nombre": "Chiringuito El Espigón",
+     "tipo": "taberna",
+     "bloque": [
+      7,
+      0
+     ],
+     "lado": "E",
+     "pos": 36,
+     "desc": "Un chiringuito de madera a pie de playa, con la barra mirando al agua y mesas de plástico sobre la arena. Sirve pescado frito, cerveza fría y café hasta que se pone el sol.",
+     "carta": "carta_chiringuito"
+    },
+    {
+     "id": "sd_hotel",
+     "nombre": "Hotel Costa de San Damián",
+     "tipo": "hotel",
+     "bloque": [
+      7,
+      0
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Un hotel de tres plantas con vistas al agua, toldos azules y un recepcionista que lleva la cuenta de quién entra con quién. Se puede dormir por noches.",
+     "precio_noche": 60
+    },
+    {
+     "id": "sd_chiringuito",
+     "nombre": "Chiringuito La Caleta",
+     "tipo": "comida",
+     "bloque": [
+      6,
+      0
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Mesas de plástico sobre la arena, sardinas a la brasa y una radio que no cambia nunca de emisora. En verano no hay sitio ni de pie.",
+     "carta": "carta_chiringuito"
+    },
+    {
+     "id": "sd_gimnasio",
+     "nombre": "Gimnasio Hierro y Sal",
+     "tipo": "gimnasio",
+     "bloque": [
+      8,
+      0
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Un bajo con un cuadrilátero de lona, sacos de boxeo remendados y pesas oxidadas. El entrenador fue boxeador y todavía se le nota en la nariz."
+    },
+    {
+     "id": "sd_bar_caleta",
+     "nombre": "Bar El Pescador",
+     "tipo": "taberna",
+     "bloque": [
+      8,
+      0
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Un bar con terraza de plástico frente a la playa, cañas de cerveza y raciones de boquerones. Por la mañana van los pescadores y por la tarde, los turistas con chanclas."
+    },
+    {
+     "id": "sd_taller",
+     "nombre": "Taller Nogueira",
+     "tipo": "taller",
+     "bloque": [
+      6,
+      1
+     ],
+     "lado": "E",
+     "pos": 36,
+     "desc": "Un taller de barrio con elevador, foso y un cartel de precios escrito a mano. Aquí te arreglan el coche y, si te fías, te lo arreglan sin preguntar de dónde viene."
+    },
+    {
+     "id": "sd_taxi",
+     "nombre": "Parada de taxis de la Caleta",
+     "tipo": "taxi",
+     "bloque": [
+      8,
+      1
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Cuatro coches blancos con la franja verde esperando junto al bordillo, y un cartel de «libre» que casi nunca está apagado.",
+     "vehiculo": "taxi"
+    },
+    {
+     "id": "sd_marina",
+     "nombre": "Marina de la Caleta",
+     "tipo": "negocio",
+     "bloque": [
+      6,
+      1
+     ],
+     "lado": "S",
+     "pos": 62,
+     "desc": "Pantalanes de alquiler, una oficina con el suelo de madera y amarres que se pagan por adelantado. Es un negocio: se puede comprar y sacar dinero de él.",
+     "precio": 88000,
+     "ingresos": 880,
+     "especial": "puerto_deportivo"
+    },
+    {
+     "id": "sd_armeria",
+     "nombre": "Armería El Cañón",
+     "tipo": "armeria",
+     "bloque": [
+      0,
+      2
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Una persiana a medio bajar, escopetas en la pared y un mostrador con cristal rayado. El dueño vende con licencia y, si no la tienes, te dice a quién preguntar."
+    },
+    {
+     "id": "sd_taberna_chumbera",
+     "nombre": "Bar La Chumbera",
+     "tipo": "taberna",
+     "bloque": [
+      1,
+      2
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Un bar oscuro con televisión sin sonido, dominó en una mesa y un cartel de «no se fía». Aquí se arreglan las cosas del barrio sin que salgan del barrio."
+    },
+    {
+     "id": "sd_lavanderia",
+     "nombre": "Lavandería San Damián",
+     "tipo": "negocio",
+     "bloque": [
+      2,
+      2
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Una lavandería con dos filas de lavadoras industriales, un mostrador con perchas y un cartel de precios. Lavan la ropa por 8 euros y la devuelven limpia en una hora.",
+     "precio": 20000,
+     "ingresos": 600
+    },
+    {
+     "id": "sd_banco_chumbera",
+     "nombre": "Banco de la Costa, sucursal Chumbera",
+     "tipo": "banco",
+     "bloque": [
+      2,
+      2
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Una oficina con dos cajeros, una cola de gente con papeles y un vigilante que mira el móvil. La sucursal que más atracos ha tenido de la ciudad.",
+     "cajero": true
+    },
+    {
+     "id": "sd_farmacia",
+     "nombre": "Farmacia La Chumbera",
+     "tipo": "farmacia",
+     "bloque": [
+      0,
+      3
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Una farmacia de barrio con el escaparate lleno de cremas y un letrero de guardia. Despachan recetas, consejos y alguna cosa que no es ni una cosa ni otra.",
+     "cajero": true
+    },
+    {
+     "id": "sd_ultramarinos",
+     "nombre": "Ultramarinos La Chumbera",
+     "tipo": "tienda",
+     "bloque": [
+      1,
+      3
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Una tienda pequeña con la fruta en cajas fuera, el pan en una cesta y un teléfono fijo que suena cuando alguien del barrio necesita algo.",
+     "surtido": "ultramarinos",
+     "vende": [
+      "botiquin",
+      "ganzua",
+      "walkman",
+      "escaner",
+      "pienso"
+     ]
+    },
+    {
+     "id": "sd_casa_chumbera",
+     "nombre": "Casa de la calle del Horno",
+     "tipo": "casa",
+     "bloque": [
+      2,
+      3
+     ],
+     "lado": "E",
+     "pos": 36,
+     "desc": "Dos plantas entre dos bloques, con un patio de cemento y un garaje con portón de chapa. El barrio es duro, pero la casa es tuya y tiene cerradura.",
+     "precio": 9500,
+     "garaje": 1
+    },
+    {
+     "id": "sd_lavado",
+     "nombre": "Lavadero de coches El Charco",
+     "tipo": "negocio",
+     "bloque": [
+      0,
+      4
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Túneles de lavado, mangueras a presión y un cartel de precios con la letra corrida. Un negocio que lava coches y, si hace falta, algo más.",
+     "precio": 17000,
+     "ingresos": 250,
+     "especial": "lavado"
+    },
+    {
+     "id": "sd_iglesia",
+     "nombre": "Iglesia de San Damián",
+     "tipo": "monumento",
+     "bloque": [
+      1,
+      4
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Una iglesia de piedra con una torre corta y un santo en la fachada al que le falta un brazo desde la guerra. Abre para misa y para los que necesitan hablar con alguien.",
+     "sonido": "lugar_iglesia"
+    },
+    {
+     "id": "sd_bar_chumbera",
+     "nombre": "Bar El Chumbo",
+     "tipo": "taberna",
+     "bloque": [
+      2,
+      3
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Un bar de barrio con la puerta abierta todo el día, la televisión puesta y una mesa de dominó que nunca está libre. Aquí se sabe quién ha entrado y quién ha salido antes que en la comisaría."
+    },
+    {
+     "id": "sd_casa_chumbera_2",
+     "nombre": "Piso de la calle del Barranco",
+     "tipo": "casa",
+     "bloque": [
+      2,
+      4
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Un tercero sin ascensor, con dos habitaciones, cocina de gas y una ventana que da a los tendederos. Barato y con vistas a todo el barrio.",
+     "precio": 7200,
+     "garaje": 0
+    },
+    {
+     "id": "sd_club_noria",
+     "nombre": "Club La Noria",
+     "tipo": "club",
+     "bloque": [
+      7,
+      1
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Un club con luces rojas, música alta y una barra donde se sirve hasta que amanece. Hay mesa de billar, reservados al fondo y un portero que decide quién entra."
+    },
+    {
+     "id": "sd_club_escorpion",
+     "nombre": "Sala El Escorpión",
+     "tipo": "club",
+     "bloque": [
+      2,
+      2
+     ],
+     "lado": "E",
+     "pos": 36,
+     "desc": "Un local sin cartel en la fachada, con la puerta de chapa y dos tipos en la acera. Dentro se baila, se bebe y se cierran tratos que no se cuentan al día siguiente."
+    },
+    {
+     "id": "sd_club_sotano",
+     "nombre": "El Sótano",
+     "tipo": "club",
+     "bloque": [
+      5,
+      2
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Un sótano de música electrónica al que se baja por una escalera de caracol. Entra poca luz y sale mucha gente a las cinco de la mañana."
+    },
+    {
+     "id": "sd_negocio_casino",
+     "nombre": "Casino Bahía",
+     "tipo": "negocio",
+     "bloque": [
+      4,
+      4
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Un casino pequeño y caro, con ruleta, blackjack y una caja que no cierra nunca. Es un negocio: se puede comprar y sacar dinero de él.",
+     "precio": 240000,
+     "ingresos": 2500,
+     "especial": "casino",
+     "casino": true
+    },
+    {
+     "id": "sd_negocio_recreativo",
+     "nombre": "Salón Recreativo El Recreo",
+     "tipo": "negocio",
+     "bloque": [
+      5,
+      1
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Un salón con máquinas, futbolín y un mostrador de chucherías. Se puede comprar: da dinero todas las noches y nunca falta gente.",
+     "precio": 21000,
+     "ingresos": 310,
+     "especial": "recreativo",
+     "recreativo": true
+    },
+    {
+     "id": "sd_casa_centro",
+     "nombre": "Piso del Ensanche, junto al ayuntamiento",
+     "tipo": "casa",
+     "bloque": [
+      3,
+      3
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Un piso reformado en la plaza del ayuntamiento, con balcón al reloj y ascensor. Se oye el pleno de los martes y los coches de la avenida, y se está a un paso de todo.",
+     "precio": 26000,
+     "garaje": 1
+    },
+    {
+     "id": "sd_casa_comisaria",
+     "nombre": "Piso de la calle de la Lonja",
+     "tipo": "casa",
+     "bloque": [
+      1,
+      1
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Un piso barato pegado a la comisaría: dos habitaciones, cocina pequeña y las ventanas al patio de los calabozos. La policía pasa por delante cada hora, para lo bueno y para lo malo.",
+     "precio": 11000,
+     "garaje": 0
+    },
+    {
+     "id": "sd_casa_oficinas",
+     "nombre": "Estudio de la Avenida de la Estación",
+     "tipo": "casa",
+     "bloque": [
+      4,
+      2
+     ],
+     "lado": "E",
+     "pos": 36,
+     "desc": "Un estudio de una sola habitación frente a la oficina de empleo y a dos calles del ayuntamiento. Reformado, con cocina americana y una ventana que da a la avenida.",
+     "precio": 18000,
+     "garaje": 1
+    },
+    {
+     "id": "sd_comisaria_central",
+     "nombre": "Comisaría Central de San Damián",
+     "tipo": "comisaria",
+     "bloque": [
+      4,
+      3
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "La comisaría central, frente al ayuntamiento: tres plantas, coches patrulla en la puerta y un mostrador de denuncias que no cierra nunca. Aquí está el despacho del comisario y la taquilla de los agentes."
+    },
+    {
+     "id": "sd_ayuntamiento",
+     "nombre": "Ayuntamiento de San Damián",
+     "tipo": "monumento",
+     "bloque": [
+      4,
+      3
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Un edificio de piedra con reloj, bandera y un mostrador de mármol donde se pide todo y se concede poco. Aquí se presenta uno a alcalde y aquí despacha el que manda."
+    },
+    {
+     "id": "sd_banco_central",
+     "nombre": "Banco de la Costa, oficina central",
+     "tipo": "banco",
+     "bloque": [
+      3,
+      3
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Una oficina con columnas, cajeros y un director con despacho propio. Aquí están las cuentas de media ciudad y las deudas de la otra media.",
+     "cajero": true
+    },
+    {
+     "id": "sd_juzgado",
+     "nombre": "Juzgado de San Damián",
+     "tipo": "monumento",
+     "bloque": [
+      3,
+      3
+     ],
+     "lado": "O",
+     "pos": 36,
+     "desc": "Un edificio de piedra con dos salas de vistas, un mostrador de registro y un pasillo con bancos donde esperan los abogados. Aquí se celebran los juicios por lo que pase en la ciudad."
+    },
+    {
+     "id": "sd_joyeria",
+     "nombre": "Joyería El Reloj de Oro",
+     "tipo": "joyeria",
+     "bloque": [
+      3,
+      3
+     ],
+     "lado": "E",
+     "pos": 36,
+     "desc": "Una joyería con las vitrinas blindadas, un timbre en la puerta y un joyero que atiende de traje. Compran oro, tasan relojes y tienen la caja fuerte detrás del mostrador.",
+     "seguridad": 3,
+     "joyero": "el señor Izquierdo"
+    },
+    {
+     "id": "sd_cine",
+     "nombre": "Cine San Damián",
+     "tipo": "cine",
+     "bloque": [
+      5,
+      3
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Un cine de dos salas con el suelo pegajoso, cartelera pintada a mano y palomitas en una máquina que suena como una locomotora."
+    },
+    {
+     "id": "sd_periodico",
+     "nombre": "Diario El Asfalto",
+     "tipo": "periodico",
+     "bloque": [
+      5,
+      3
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "La redacción del diario de la ciudad: mesas llenas de papeles, una máquina de café siempre encendida y un director que decide qué se cuenta y qué no."
+    },
+    {
+     "id": "sd_casino",
+     "nombre": "Gran Casino del Ensanche",
+     "tipo": "casino",
+     "bloque": [
+      3,
+      2
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Alfombras rojas, lámparas de araña y mesas de ruleta que no cierran hasta que amanece. Arriba, las máquinas tragaperras; abajo, la caja y los que deben dinero.",
+     "casino": true
+    },
+    {
+     "id": "sd_hospital",
+     "nombre": "Hospital de San Damián",
+     "tipo": "hospital",
+     "bloque": [
+      5,
+      2
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Un hospital de cuatro plantas con urgencias siempre llenas, un aparcamiento pequeño y un helipuerto en la azotea. Aquí curan lo que se puede curar."
+    },
+    {
+     "id": "sd_concesionario",
+     "nombre": "Concesionario Asfalto Motors",
+     "tipo": "concesionario",
+     "bloque": [
+      3,
+      4
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Una nave con los coches alineados y banderines de colores. Venden de todo, desde un utilitario hasta una furgoneta de carga, y financian a quien no pregunta mucho."
+    },
+    {
+     "id": "sd_centro_comercial",
+     "nombre": "Centro Comercial Los Arcos",
+     "tipo": "centro_comercial",
+     "bloque": [
+      5,
+      4
+     ],
+     "lado": "E",
+     "pos": 36,
+     "desc": "Un edificio de dos plantas con supermercado, tiendas, una cafetería y un aparcamiento de dos alturas. Aquí viene toda la ciudad a comprar el sábado por la mañana.",
+     "surtido": "supermercado",
+     "vende": [
+      "botiquin",
+      "ganzua",
+      "walkman",
+      "escaner",
+      "pienso",
+      "pinturas",
+      "camara_fotos"
+     ]
+    },
+    {
+     "id": "sd_empleo",
+     "nombre": "Oficina de Empleo del Ensanche",
+     "tipo": "empleo",
+     "bloque": [
+      4,
+      2
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Una sala con sillas de plástico, un tablón de ofertas y una funcionaria que llama a los números por megafonía. Aquí se buscan los trabajos honrados de la ciudad."
+    },
+    {
+     "id": "sd_central_cargas",
+     "nombre": "Central de Cargas de San Damián",
+     "tipo": "monumento",
+     "bloque": [
+      4,
+      4
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Un patio de maniobras con báscula, surtidor de gasóleo y una oficina con el mapa de las carreteras en la pared. Aquí se compra un tráiler y se cogen los encargos de transporte.",
+     "especial": "central_cargas"
+    },
+    {
+     "id": "sd_restaurante",
+     "nombre": "Restaurante El Faro de Levante",
+     "tipo": "negocio",
+     "bloque": [
+      3,
+      4
+     ],
+     "lado": "E",
+     "pos": 62,
+     "desc": "Manteles blancos, vistas al puerto y una cocina que se oye desde la mesa. Es un negocio redondo para quien pueda pagarlo.",
+     "precio": 42000,
+     "ingresos": 560,
+     "especial": "restaurante"
+    },
+    {
+     "id": "sd_aparcamiento",
+     "nombre": "Aparcamiento del Ensanche",
+     "tipo": "negocio",
+     "bloque": [
+      5,
+      4
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Un aparcamiento de dos plantas con barrera, cámaras y plazas pintadas de colores. Da dinero todos los días, aunque no protege los coches de nadie.",
+     "precio": 35000,
+     "ingresos": 1000
+    },
+    {
+     "id": "sd_centro_comercial_ropa",
+     "nombre": "Tienda de ropa Marea",
+     "tipo": "ropa",
+     "bloque": [
+      5,
+      4
+     ],
+     "lado": "S",
+     "pos": 45,
+     "desc": "La tienda de ropa del centro comercial: escaparates con maniquíes, probadores y una dependienta que te dice si te queda bien aunque no te quede bien."
+    },
+    {
+     "id": "sd_centro_comercial_farmacia",
+     "nombre": "Farmacia Los Arcos",
+     "tipo": "farmacia",
+     "bloque": [
+      5,
+      4
+     ],
+     "lado": "S",
+     "pos": 62,
+     "desc": "La farmacia del centro comercial, con mostrador de cristal y una fila de gente con recetas. Tiene cajero al lado.",
+     "cajero": true
+    },
+    {
+     "id": "sd_centro_comercial_bazar",
+     "nombre": "Bazar Los Arcos",
+     "tipo": "bazar",
+     "bloque": [
+      4,
+      4
+     ],
+     "lado": "E",
+     "pos": 36,
+     "desc": "Un bazar grande dentro del centro comercial: menaje, juguetes, disfraces y regalos de última hora. Tiene de todo menos lo que vienes buscando.",
+     "surtido": "bazar",
+     "vende": [
+      "botiquin",
+      "ganzua",
+      "walkman",
+      "escaner",
+      "pienso",
+      "hacha",
+      "gas_pimienta",
+      "guitarra",
+      "camara_fotos",
+      "pinturas",
+      "semillas"
+     ]
+    },
+    {
+     "id": "sd_casa_alameda",
+     "nombre": "Chalet de la Alameda",
+     "tipo": "casa",
+     "bloque": [
+      7,
+      3
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Un chalé con verja, jardín pequeño y garaje para dos coches. La casa más tranquila que puedes comprar en San Damián, si te llega el dinero.",
+     "precio": 42000,
+     "garaje": 2
+    },
+    {
+     "id": "sd_casa_atico",
+     "nombre": "Ático del Paseo de la Ría",
+     "tipo": "casa",
+     "bloque": [
+      8,
+      3
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Un ático con terraza, vistas al agua y ascensor con reja. Se oye el mar por la noche y no se oye nada más.",
+     "precio": 26000,
+     "garaje": 1
+    },
+    {
+     "id": "sd_parque_alameda",
+     "nombre": "Parque de la Alameda",
+     "tipo": "monumento",
+     "bloque": [
+      7,
+      4
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Un parque con árboles grandes, un estanque con patos y bancos de piedra. Por la mañana pasean los mayores y por la tarde entrenan los que corren."
+    },
+    {
+     "id": "sd_funeraria",
+     "nombre": "Funeraria La Última Parada",
+     "tipo": "negocio",
+     "bloque": [
+      8,
+      4
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Una casa de dos plantas con sala de velatorio, oficina que huele a flores y un garaje con el coche fúnebre. Un negocio serio y muy rentable.",
+     "precio": 55000,
+     "ingresos": 480,
+     "especial": "funeraria"
+    },
+    {
+     "id": "sd_gasolinera_salinas",
+     "nombre": "Gasolinera de las Salinas",
+     "tipo": "gasolinera",
+     "bloque": [
+      1,
+      5
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Surtidores de gasóleo para camiones, una báscula al lado y una tienda con café, bocadillos y aceite. Aquí paran los tráileres antes de salir a la carretera.",
+     "surtidor": true,
+     "surtido": "gasolinera",
+     "precio_litro": 1.29,
+     "vende": [
+      "botiquin",
+      "ganzua",
+      "walkman",
+      "escaner",
+      "pienso"
+     ]
+    },
+    {
+     "id": "sd_gruas",
+     "nombre": "Grúas San Damián",
+     "tipo": "negocio",
+     "bloque": [
+      0,
+      5
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Una nave con dos grúas en la puerta y una explanada llena de coches retirados que esperan a su dueño. El depósito municipal está detrás.",
+     "precio": 33000,
+     "ingresos": 400,
+     "especial": "gruas"
+    },
+    {
+     "id": "sd_bar_salinas",
+     "nombre": "Bar de la Sal",
+     "tipo": "taberna",
+     "bloque": [
+      0,
+      5
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Un bar de nave industrial con el suelo de cemento, café solo y bocadillos de tortilla a cualquier hora. Aquí desayunan los camioneros antes de salir a la carretera."
+    },
+    {
+     "id": "sd_chatarreria",
+     "nombre": "Chatarrería Las Salinas",
+     "tipo": "negocio",
+     "bloque": [
+      2,
+      5
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Montañas de chatarra, una radial que no para y coches que entran enteros y salen en piezas. Un negocio que nunca pregunta de dónde viene el hierro.",
+     "precio": 19000,
+     "ingresos": 230,
+     "especial": "desguace_robados"
+    },
+    {
+     "id": "sd_casa_nave",
+     "nombre": "Nave de la calle del Barranco",
+     "tipo": "casa",
+     "bloque": [
+      0,
+      6
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Una nave de dos alturas con oficina arriba y taller abajo, portón grande y patio de maniobras. Sirve de casa y de almacén a la vez.",
+     "precio": 13000,
+     "garaje": 5
+    },
+    {
+     "id": "sd_estacion",
+     "nombre": "Estación de autobuses de San Damián",
+     "tipo": "estacion",
+     "bloque": [
+      4,
+      5
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Seis dársenas, una taquilla y un bar con sillas fijas al suelo. De aquí salen autobuses a Puerto Bravo y a las demás localidades de la costa.",
+     "precio": 35,
+     "cajero": true
+    },
+    {
+     "id": "sd_tren",
+     "nombre": "Estación de tren de San Damián",
+     "tipo": "tren",
+     "bloque": [
+      5,
+      5
+     ],
+     "lado": "N",
+     "pos": 45,
+     "desc": "Una estación de ladrillo con reloj, dos andenes y el panel de salidas. De aquí salen los trenes a las demás localidades a las que se llega por tierra."
+    },
+    {
+     "id": "sd_feria",
+     "nombre": "Recinto Ferial de San Damián",
+     "tipo": "feria",
+     "bloque": [
+      3,
+      5
+     ],
+     "lado": "N",
+     "pos": 36,
+     "desc": "Una explanada con casetas, una noria desmontada y el cartel de las fiestas de agosto. Fuera de feria sirve para todo lo que no se puede hacer en el centro."
+    },
+    {
+     "id": "sd_casa_ferial",
+     "nombre": "Piso del Ferial",
+     "tipo": "casa",
+     "bloque": [
+      5,
+      6
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Un piso pequeño sobre un bar, con dos habitaciones y una cocina que da a la vía. Barato, ruidoso y cerca de todo.",
+     "precio": 8000,
+     "garaje": 1
+    },
+    {
+     "id": "sd_taberna_ferial",
+     "nombre": "Bar El Descarrilamiento",
+     "tipo": "taberna",
+     "bloque": [
+      3,
+      6
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Un bar de mantel de papel, raciones grandes y un tren de juguete que da vueltas por el techo. Los trabajadores del ferial desayunan aquí a las seis."
+    },
+    {
+     "id": "sd_academia",
+     "nombre": "Academia El Compás",
+     "tipo": "academia",
+     "bloque": [
+      4,
+      6
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Dos aulas con mesas de formica y un tablón de notas. Preparan para el carné, para la oposición y para lo que haga falta."
+    },
+    {
+     "id": "sd_mirador",
+     "nombre": "Mirador de la Punta",
+     "tipo": "monumento",
+     "bloque": [
+      7,
+      6
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Un mirador de piedra sobre la bahía, con barandilla y un cartel que explica lo que se ve. De noche es el sitio donde la gente va a hablar de lo que no se habla en casa."
+    },
+    {
+     "id": "sd_aeropuerto",
+     "nombre": "Aeropuerto de San Damián",
+     "tipo": "aeropuerto",
+     "bloque": [
+      8,
+      6
+     ],
+     "lado": "N",
+     "pos": 45,
+     "desc": "En las afueras, entre pinos: una terminal pequeña, una pista y un hangar. Salen aviones de pasajeros a las otras ciudades y se alquilan avionetas.",
+     "precio": 170,
+     "cajero": true
+    },
+    {
+     "id": "sd_cooperativa",
+     "nombre": "Cooperativa Agrícola Las Eras",
+     "tipo": "monumento",
+     "bloque": [
+      6,
+      6
+     ],
+     "lado": "E",
+     "pos": 36,
+     "desc": "Una nave de ladrillo con el tejado de uralita, una báscula de pesada y un porche con sacos apilados. Aquí se lleva la cosecha, se ficha el jornal y se alquila una parcela para trabajarla.",
+     "vehiculo": "tractor"
+    },
+    {
+     "id": "sd_aerodromo",
+     "nombre": "Aeródromo de Las Eras",
+     "tipo": "aeropuerto",
+     "bloque": [
+      8,
+      6
+     ],
+     "lado": "E",
+     "pos": 36,
+     "desc": "Una pista corta de tierra entre las huertas, una manga de viento y una caseta con un banco a la sombra. Llegan y salen avionetas de línea, y se alquilan avionetas y helicópteros para trayectos cortos.",
+     "precio": 120,
+     "aerodromo": true
+    },
+    {
+     "id": "sd_casa_mirador",
+     "nombre": "Casa del Mirador",
+     "tipo": "casa",
+     "bloque": [
+      6,
+      6
+     ],
+     "lado": "S",
+     "pos": 36,
+     "desc": "Una casa baja con jardín, dos habitaciones y un garaje con puerta automática. Se oye el mar y, de vez en cuando, un avión.",
+     "precio": 32000,
+     "garaje": 2
+    },
+    {
+     "id": "sd_helipuerto",
+     "nombre": "Helipuerto del Hospital",
+     "tipo": "helipuerto",
+     "bloque": [
+      5,
+      2
+     ],
+     "lado": "S",
+     "pos": 62,
+     "desc": "La pista de la azotea del hospital, con la H pintada y el viento que sube del puerto. Aquí aterrizan los traslados y los que no quieren bajar por la carretera.",
+     "precio": 210
+    },
+    {
+     "id": "sd_tranvia_1",
+     "nombre": "Parada de tranvía de la Calle del Garete, en El Muelle Viejo",
+     "tipo": "tranvia",
+     "bloque": [
+      1,
+      0
+     ],
+     "lado": "S",
+     "pos": 10,
+     "orden": 1,
+     "desc": "Una marquesina de hierro con un banco de madera, entre las naves del muelle y las grúas. El tranvía para aquí tocando la campana y sigue hacia el centro."
+    },
+    {
+     "id": "sd_tranvia_2",
+     "nombre": "Parada de tranvía de la Calle del Garete, en La Ría",
+     "tipo": "tranvia",
+     "bloque": [
+      4,
+      0
+     ],
+     "lado": "S",
+     "pos": 10,
+     "orden": 2,
+     "desc": "La parada está delante del mercado. A media mañana el banco no cabe de gente con bolsas y el tranvía tarda en arrancar."
+    },
+    {
+     "id": "sd_tranvia_3",
+     "nombre": "Parada de tranvía de la Calle del Garete, en La Caleta",
+     "tipo": "tranvia",
+     "bloque": [
+      7,
+      0
+     ],
+     "lado": "S",
+     "pos": 10,
+     "orden": 3,
+     "desc": "Una marquesina con el cristal rayado y arena en el suelo: aquí se espera de cara al mar, con el hotel a la espalda."
+    },
+    {
+     "id": "sd_tranvia_4",
+     "nombre": "Parada de tranvía de la Avenida del Mirador, en La Alameda",
+     "tipo": "tranvia",
+     "bloque": [
+      7,
+      3
+     ],
+     "lado": "O",
+     "pos": 10,
+     "orden": 4,
+     "desc": "Parada al pie de la avenida, entre las verjas de los chalés. Los que suben aquí van al mirador y vuelven andando."
+    },
+    {
+     "id": "sd_tranvia_5",
+     "nombre": "Parada de tranvía del Paseo de la Ría, en El Alto del Mirador",
+     "tipo": "tranvia",
+     "bloque": [
+      7,
+      5
+     ],
+     "lado": "N",
+     "pos": 10,
+     "orden": 5,
+     "desc": "La parada más alta de la línea, entre los pinos. Cuando llega el tranvía se oye la campana desde medio barrio."
+    },
+    {
+     "id": "sd_tranvia_6",
+     "nombre": "Parada de tranvía del Paseo de la Ría, en El Ferial",
+     "tipo": "tranvia",
+     "bloque": [
+      4,
+      5
+     ],
+     "lado": "N",
+     "pos": 10,
+     "orden": 6,
+     "desc": "Parada delante del recinto ferial, con el banco lleno los días de atracciones y los papeles del suelo los demás."
+    },
+    {
+     "id": "sd_tranvia_7",
+     "nombre": "Parada de tranvía del Paseo de la Ría, en Las Salinas",
+     "tipo": "tranvia",
+     "bloque": [
+      1,
+      5
+     ],
+     "lado": "N",
+     "pos": 10,
+     "orden": 7,
+     "desc": "Una marquesina con el hierro picado por la sal. Aquí bajan los que van a la gasolinera de camiones y a las naves."
+    },
+    {
+     "id": "sd_tranvia_8",
+     "nombre": "Parada de tranvía de la Avenida de la Lonja, en La Chumbera",
+     "tipo": "tranvia",
+     "bloque": [
+      1,
+      3
+     ],
+     "lado": "O",
+     "pos": 10,
+     "orden": 8,
+     "desc": "Parada en la esquina de la avenida, con el cartel de la línea medio arrancado. Es la que más se usa de La Chumbera."
+    },
+    {
+     "id": "sd_salida",
+     "nombre": "Salida norte, carretera de la sierra a Monteferro",
+     "tipo": "salida",
+     "bloque": [
+      2,
+      6
+     ],
+     "lado": "N",
+     "pos": 52,
+     "desc": "La carretera que sube de la costa a la sierra: noventa y cinco kilómetros de curvas, camiones y controles hasta Monteferro. Por ahí se va a Villaseca y, más allá, a Puerto Bravo.",
+     "a_mapa": "monteferro",
+     "a_lugar": "sd_salida_mf",
+     "km": 95,
+     "horas": 1.7
+    }
+   ]
+  }
+ ],
+ "iglesias": [
+  {
+   "id": "san_damian_iglesia",
+   "lugar": "sd_iglesia",
+   "cura": "el padre Casimiro",
+   "cura_genero": "h",
+   "cura_caracter": "seco",
+   "cura_desc": "El padre Casimiro Vera lleva cuarenta años en La Chumbera. Conoce a todo el barrio por su nombre, ha enterrado a media calle y no se calla lo que le cuentan.",
+   "abre": 8,
+   "cierra": 20,
+   "misas": [
+    "9:00",
+    "19:30"
+   ],
+   "misas_sabado": [
+    "19:30"
+   ],
+   "misas_domingo": [
+    "11:00"
+   ]
+  }
+ ],
+ "talleres_mapa": [
+  {
+   "id": "nogueira",
+   "lugar": "sd_taller",
+   "especialidad": "general",
+   "jefe": "Amador Nogueira",
+   "companero": "Rui",
+   "maquinas": [
+    "elevador",
+    "diagnosis"
+   ],
+   "clases": [
+    "pequena",
+    "grande"
+   ]
+  }
+ ],
+ "juzgados": [
+  {
+   "id": "san_damian",
+   "lugar": "sd_juzgado",
+   "nombre": "el Juzgado de San Damián"
+  }
+ ],
+ "sucesos": [
+  {
+   "id": "sd_suceso_ajuste",
+   "nombre": "Ajuste de cuentas en la calle",
+   "clase": "banda",
+   "violento": true,
+   "peso": 2,
+   "duracion": 240,
+   "premio": [
+    120,
+    320
+   ],
+   "aviso": "Dos tipos están pegando a un chaval contra una pared y un tercero les grita que se lo lleven al muelle. Uno lleva una barra.",
+   "enemigo": "sd_escorpion_pillo",
+   "cuantos": [
+    2,
+    3
+   ],
+   "armas": [
+    "navaja",
+    "bate",
+    "puno_americano"
+   ],
+   "salud": 70,
+   "gracias": "El chaval se levanta, te da las gracias y se va corriendo sin decir su nombre.",
+   "pierdes": "Se lo llevan calle abajo. Ya no hay nada que hacer.",
+   "mapas": [
+    "san_damian"
+   ]
+  },
+  {
+   "id": "sd_suceso_carga",
+   "nombre": "Carga caída en la acera",
+   "clase": "objeto",
+   "peso": 2,
+   "duracion": 120,
+   "premio": [
+    40,
+    90
+   ],
+   "aviso": "Un palé se ha caído de un camión y hay cajas abiertas por toda la acera. Alguien ha dejado una bolsa con herramientas al lado y, entre las cajas, asoma un botiquín de obra.",
+   "objeto": "un botiquín de obra",
+   "objeto_id": "botiquin",
+   "cantidad": 1,
+   "gracias": "Recoges lo que sirve y dejas el resto para el camión.",
+   "pierdes": "Llega el camión, carga todo y se va.",
+   "mapas": [
+    "san_damian"
+   ]
+  },
+  {
+   "id": "sd_suceso_carterista",
+   "nombre": "Carterista en el mercado",
+   "clase": "atraco",
+   "violento": true,
+   "peso": 2,
+   "duracion": 180,
+   "premio": [
+    60,
+    150
+   ],
+   "aviso": "Una mujer mayor grita en la puerta del mercado: le acaban de quitar el bolso. El que corre va hacia la calle del Horno.",
+   "victima": "una mujer del mercado",
+   "enemigo": "sd_culebra_aprendiz",
+   "cuantos": [
+    1,
+    1
+   ],
+   "armas": [
+    "navaja"
+   ],
+   "salud": 60,
+   "gracias": "Le devuelves el bolso a la mujer, que te besa en las dos mejillas y no te deja ir sin un euro.",
+   "pierdes": "El carterista se pierde entre los puestos y el bolso con él.",
+   "mapas": [
+    "san_damian"
+   ]
+  },
+  {
+   "id": "sd_suceso_persecucion",
+   "nombre": "Persecución por la avenida",
+   "clase": "banda",
+   "violento": true,
+   "peso": 1.5,
+   "duracion": 240,
+   "premio": [
+    200,
+    420
+   ],
+   "aviso": "Un coche viejo va a toda velocidad por la avenida, con dos tipos dentro y la puerta abollada. Detrás, muy lejos, suena una sirena.",
+   "enemigo": "sd_culebra_camello",
+   "cuantos": [
+    2,
+    2
+   ],
+   "armas": [
+    "revolver",
+    "pistola"
+   ],
+   "salud": 90,
+   "gracias": "El coche queda parado y los dos salen con las manos por delante. La patrulla llega un minuto después.",
+   "pierdes": "Se pierden calle abajo y la sirena se aleja detrás de ellos.",
+   "mapas": [
+    "san_damian"
+   ]
+  }
+ ],
+ "capitulos": {
+  "90": "San Damián: el autobús de las siete",
+  "91": "San Damián: la guerra de los barrios",
+  "92": "San Damián: lo que deja el mar"
+ },
+ "lineas_tren": [
+  {
+   "id": "regional_san_damian",
+   "nombre": "Regional de San Damián",
+   "tipo": "pasajeros",
+   "modelo": "regional",
+   "limite": 100,
+   "paradas": [
+    {
+     "mapa": "puerto_bravo"
+    },
+    {
+     "mapa": "villaseca",
+     "km": 18
+    },
+    {
+     "mapa": "monteferro",
+     "km": 30,
+     "limite": 70
+    },
+    {
+     "mapa": "san_damian",
+     "km": 95,
+     "limite": 90
+    }
+   ],
+   "salidas": [
+    "6:30",
+    "9:10",
+    "12:40",
+    "15:20",
+    "18:50",
+    "21:40"
+   ],
+   "pago_base": 110,
+   "pago_km": 12
+  },
+  {
+   "id": "mercancias_san_damian",
+   "nombre": "Mercancías de San Damián al puerto",
+   "tipo": "mercancias",
+   "modelo": "mercancias",
+   "limite": 75,
+   "paradas": [
+    {
+     "mapa": "san_damian"
+    },
+    {
+     "mapa": "monteferro",
+     "km": 95,
+     "limite": 60
+    },
+    {
+     "mapa": "villaseca",
+     "km": 30
+    },
+    {
+     "mapa": "puerto_bravo",
+     "km": 18,
+     "lugar": "emb_puerto",
+     "nombre": "Terminal de mercancías del puerto de Puerto Bravo"
+    }
+   ],
+   "cargas": [
+    "sal",
+    "pescado congelado",
+    "chatarra",
+    "cemento"
+   ],
+   "salidas": [
+    "5:10",
+    "11:30",
+    "17:20",
+    "23:10"
+   ],
+   "pago_base": 180,
+   "pago_km": 15
+  }
+ ],
+ "campos": [
+  {
+   "id": "sd_salinas_altas",
+   "nombre": "Cooperativa Agrícola Las Eras",
+   "lugar": "sd_cooperativa",
+   "jefe": "Milagros Heredia",
+   "mision_confianza": "sd11",
+   "empleo": "campo",
+   "parcela_precio": 80
+  }
+ ],
+ "faenas_campo": [
+  {
+   "id": "sd_arar_huerta",
+   "nombre": "Arar la huerta de Las Eras",
+   "tipo": "tractor",
+   "campo": "sd_salinas_altas",
+   "estaciones": [
+    "otoño",
+    "primavera"
+   ],
+   "confianza": true,
+   "desc": "Abrir los surcos de la huerta con el tractor de la cooperativa. El tractor va solo y tú lo llevas por el surco de oído.",
+   "jornal": 55,
+   "surcos": 4,
+   "largo": 80,
+   "paga_surco": 28
+  },
+  {
+   "id": "sd_varear",
+   "nombre": "Varear los olivos de la era",
+   "tipo": "recoleccion",
+   "campo": "sd_salinas_altas",
+   "estaciones": [
+    "invierno"
+   ],
+   "confianza": true,
+   "desc": "Varear los olivos con la vara larga y recoger la aceituna en el tendal. Hay que ir con cuidado de no partir las ramas nuevas.",
+   "jornal": 48,
+   "arboles": 4,
+   "euros_kg": 1.2,
+   "sonido": "varear",
+   "accion": "varear la rama",
+   "planta": "el olivo",
+   "plantas": "olivos en la era"
+  },
+  {
+   "id": "sd_sacos_coop",
+   "nombre": "Cargar los sacos de la cooperativa",
+   "tipo": "sacos",
+   "campo": "sd_salinas_altas",
+   "estaciones": [
+    "otoño",
+    "verano"
+   ],
+   "lluvia": true,
+   "desc": "Cargar los sacos de patata y de cebolla en el camión, del porche a la caja, uno detrás de otro.",
+   "jornal": 50,
+   "sacos": 12,
+   "euros_saco": 9
+  }
+ ],
+ "lineas_ferry": [
+  {
+   "id": "ferry_san_damian",
+   "nombre": "la línea del ferry de San Damián",
+   "barco": "Bahía de San Damián",
+   "origen": "ferry",
+   "destino": "sd_terminal_ferry",
+   "salidas": [
+    "07:30",
+    "11:30",
+    "15:30",
+    "19:30",
+    "23:30"
+   ],
+   "vueltas": [
+    "06:00",
+    "09:30",
+    "13:30",
+    "17:30",
+    "21:30"
+   ],
+   "minutos": 55,
+   "precio": 22,
+   "paga_marinero": 150,
+   "paga_patron": 330,
+   "metros": 2600,
+   "titulo": "patron",
+   "empleo": "naviera"
+  }
+ ],
+ "parcelas_constructor": [
+  {
+   "id": "sd_parcela_1",
+   "nombre": "Solar de la calle del Horno",
+   "sitio": "La Chumbera",
+   "mapa": "san_damian",
+   "junto": "sd_casa_chumbera",
+   "zona": "ciudad",
+   "suelo": "urbano",
+   "ancho": 4,
+   "fondo": 4,
+   "plantas_max": 4,
+   "usos": [
+    "vivienda",
+    "comercio"
+   ],
+   "precio": 14000,
+   "oficina": "sd_urbanismo",
+   "desc": "Un solar entre dos bloques, con la pared del vecino de medianera y un portón de chapa al fondo."
+  },
+  {
+   "id": "sd_parcela_2",
+   "nombre": "Solar del Ensanche",
+   "sitio": "El Ensanche",
+   "mapa": "san_damian",
+   "junto": "sd_ayuntamiento",
+   "zona": "ciudad",
+   "suelo": "urbano",
+   "ancho": 5,
+   "fondo": 4,
+   "plantas_max": 5,
+   "usos": [
+    "vivienda",
+    "comercio"
+   ],
+   "precio": 38000,
+   "oficina": "sd_urbanismo",
+   "desc": "Un solar grande en el centro, con salida a dos calles y los cimientos ya empezados de otra obra que se quedó a medias."
+  },
+  {
+   "id": "sd_parcela_3",
+   "nombre": "Parcela de la Caleta",
+   "sitio": "La Caleta",
+   "mapa": "san_damian",
+   "junto": "sd_chiringuito",
+   "zona": "costa",
+   "suelo": "urbano",
+   "ancho": 4,
+   "fondo": 3,
+   "plantas_max": 3,
+   "usos": [
+    "vivienda",
+    "comercio"
+   ],
+   "precio": 32000,
+   "oficina": "sd_urbanismo",
+   "desc": "Un terreno de arena apisonada a dos calles de la playa, con una palmera y una caseta vieja que habría que tirar."
+  },
+  {
+   "id": "sd_parcela_4",
+   "nombre": "Terreno de las Salinas",
+   "sitio": "Las Salinas",
+   "mapa": "san_damian",
+   "junto": "sd_gasolinera_salinas",
+   "zona": "ciudad",
+   "suelo": "industrial",
+   "ancho": 6,
+   "fondo": 5,
+   "plantas_max": 2,
+   "usos": [
+    "industria",
+    "comercio"
+   ],
+   "precio": 21000,
+   "oficina": "sd_urbanismo",
+   "desc": "Un terreno llano de tierra apisonada junto a la carretera, con valla de alambre y sitio de sobra para una nave y un patio de maniobras."
+  },
+  {
+   "id": "sd_parcela_5",
+   "nombre": "Finca del Alto del Mirador",
+   "sitio": "El Alto del Mirador",
+   "mapa": "san_damian",
+   "junto": "sd_casa_mirador",
+   "zona": "costa",
+   "suelo": "rustico",
+   "ancho": 5,
+   "fondo": 5,
+   "plantas_max": 3,
+   "usos": [
+    "vivienda"
+   ],
+   "precio": 26000,
+   "oficina": "sd_urbanismo",
+   "desc": "Una finca con pinos y vistas al mar, con el camino de acceso sin asfaltar y una era de piedra al lado."
+  },
+  {
+   "id": "sd_parcela_6",
+   "nombre": "Finca de Las Eras",
+   "sitio": "Las Eras",
+   "mapa": "san_damian",
+   "junto": "sd_cooperativa",
+   "zona": "campo",
+   "suelo": "rustico",
+   "ancho": 8,
+   "fondo": 6,
+   "plantas_max": 2,
+   "usos": [
+    "agricola",
+    "vivienda"
+   ],
+   "precio": 15000,
+   "oficina": "sd_urbanismo",
+   "desc": "Tierra de labor en las afueras, al lado de la cooperativa: ocho por seis casillas, con un pozo viejo, una alberca de riego y sitio de sobra para una granja con establo."
+  }
+ ],
+ "lugares_constructor": [
+  {
+   "id": "sd_urbanismo",
+   "nombre": "Oficina de Urbanismo de San Damián",
+   "tipo": "urbanismo",
+   "mapa": "san_damian",
+   "junto": "sd_ayuntamiento",
+   "desc": "Una oficina con el plano de la ciudad en la pared, mostrador de formica y una funcionaria que revisa licencias. Aquí se compran solares y se piden permisos de obra."
+  },
+  {
+   "id": "sd_materiales",
+   "nombre": "Almacén de Materiales El Firme",
+   "tipo": "materiales",
+   "mapa": "san_damian",
+   "junto": "sd_gasolinera_salinas",
+   "desc": "Naves con palés de ladrillo, sacos de cemento y andamios apilados. Te venden lo que haga falta para levantar una casa o un negocio."
+  }
+ ],
+ "carreteras": [
+  {
+   "id": "carretera_san_damian",
+   "nombre": "la carretera de la sierra a San Damián",
+   "de": "monteferro",
+   "a": "san_damian",
+   "tramos": [
+    {
+     "tipo": "puerto_baja",
+     "parte": 4,
+     "nombre": "el puerto de la sierra",
+     "nombre_vuelta": "la subida al puerto de la sierra"
+    },
+    {
+     "tipo": "nacional",
+     "parte": 4,
+     "nombre": "la carretera de la costa"
+    },
+    {
+     "tipo": "lomas_baja",
+     "parte": 2,
+     "nombre": "la bajada de las Salinas",
+     "nombre_vuelta": "la cuesta de las Salinas"
+    }
+   ],
+   "paradas": [
+    {
+     "tipo": "gasolinera",
+     "nombre": "la Estación de servicio El Garete",
+     "en": 0.3,
+     "desc": "Surtidores de gasóleo para camiones, una tienda con café y una barra donde se come de pie."
+    },
+    {
+     "tipo": "bascula",
+     "nombre": "la Báscula de la Costa",
+     "en": 0.5,
+     "desc": "Una plataforma de pesaje junto a la caseta de tráfico, con la luz encendida casi siempre."
+    },
+    {
+     "tipo": "descanso",
+     "nombre": "el Área de descanso Las Salinas",
+     "en": 0.65,
+     "desc": "Mesas de piedra bajo una pérgola, aseos y el rumor del agua en las balsas."
+    },
+    {
+     "tipo": "mirador",
+     "nombre": "el Mirador de la Bahía",
+     "en": 0.8,
+     "desc": "Una curva con barandilla desde la que se ven San Damián, el puerto y las salinas blancas."
+    },
+    {
+     "tipo": "venta",
+     "nombre": "la Venta del Kilómetro 90",
+     "en": 0.9,
+     "desc": "Una venta con porche, mesas corridas y huevos fritos a cualquier hora."
+    }
+   ]
+  }
+ ],
+ "gente": [
+  {
+   "id": "general",
+   "sustituir": true,
+   "nombres_h": [
+    "Agustín",
+    "Baldomero",
+    "Cándido",
+    "Damián",
+    "Eusebio",
+    "Fermín",
+    "Ginés",
+    "Hilario",
+    "Isidro",
+    "Joaquín",
+    "Lorenzo",
+    "Máximo",
+    "Nicasio",
+    "Pascual",
+    "Quirino",
+    "Ramiro",
+    "Saturnino",
+    "Teodoro",
+    "Ulpiano",
+    "Venancio",
+    "Wenceslao",
+    "Ximeno",
+    "Zacarías"
+   ],
+   "nombres_m": [
+    "Adela",
+    "Basilia",
+    "Carmela",
+    "Dolores",
+    "Encarnación",
+    "Filomena",
+    "Genoveva",
+    "Herminia",
+    "Isabelita",
+    "Josefa",
+    "Lucinda",
+    "Nieves",
+    "Obdulia",
+    "Piedad",
+    "Rosalía",
+    "Soledad",
+    "Trinidad",
+    "Virtudes",
+    "Zaira"
+   ],
+   "apellidos": [
+    "Aguilar",
+    "Barranco",
+    "Cabezas",
+    "Delgado",
+    "Escobar",
+    "Ferrer",
+    "Gaitán",
+    "Heredia",
+    "Izquierdo",
+    "Jaraba",
+    "Lozano",
+    "Manrique",
+    "Nogueira",
+    "Olmedo",
+    "Peralta",
+    "Quintero",
+    "Roldán",
+    "Salazar",
+    "Tovar",
+    "Urbina",
+    "Valcárcel",
+    "Zamora"
+   ],
+   "apodos": [
+    "el Garete",
+    "la Chumbera",
+    "el Salitre",
+    "el Tuerto",
+    "la Ría",
+    "el Asfalto",
+    "el de la Lonja",
+    "la Cava",
+    "el del Ferial",
+    "el Pesquero"
+   ],
+   "perros": [
+    "Chispa",
+    "Trueno",
+    "Canela",
+    "Moro",
+    "Bruto",
+    "Luna"
+   ],
+   "oficios": [
+    {
+     "nombre": "estibador",
+     "femenino": "estibadora",
+     "edad_min": 22,
+     "edad_max": 58,
+     "peso": 3
+    },
+    {
+     "nombre": "pescadero",
+     "femenino": "pescadera",
+     "edad_min": 20,
+     "edad_max": 65,
+     "peso": 3
+    },
+    {
+     "nombre": "camionero",
+     "femenino": "camionera",
+     "edad_min": 24,
+     "edad_max": 62,
+     "peso": 3
+    },
+    {
+     "nombre": "salazonero",
+     "femenino": "salazonera",
+     "edad_min": 20,
+     "edad_max": 60,
+     "peso": 2
+    },
+    {
+     "nombre": "gruista",
+     "femenino": "gruista",
+     "edad_min": 25,
+     "edad_max": 58,
+     "peso": 1.5
+    },
+    {
+     "nombre": "mecánico",
+     "femenino": "mecánica",
+     "edad_min": 20,
+     "edad_max": 60,
+     "peso": 2
+    },
+    {
+     "nombre": "tabernero",
+     "femenino": "tabernera",
+     "edad_min": 28,
+     "edad_max": 70,
+     "peso": 2
+    },
+    {
+     "nombre": "barrendero",
+     "femenino": "barrendera",
+     "edad_min": 30,
+     "edad_max": 65,
+     "peso": 1.5
+    },
+    {
+     "nombre": "funcionario",
+     "femenino": "funcionaria",
+     "edad_min": 25,
+     "edad_max": 64,
+     "peso": 2
+    },
+    {
+     "nombre": "enfermero",
+     "femenino": "enfermera",
+     "edad_min": 22,
+     "edad_max": 60,
+     "peso": 2
+    },
+    {
+     "nombre": "taxista",
+     "femenino": "taxista",
+     "edad_min": 25,
+     "edad_max": 68,
+     "peso": 1.5
+    },
+    {
+     "nombre": "marinero",
+     "femenino": "marinera",
+     "edad_min": 18,
+     "edad_max": 55,
+     "peso": 2.5
+    },
+    {
+     "nombre": "vendedor del mercado",
+     "femenino": "vendedora del mercado",
+     "edad_min": 25,
+     "edad_max": 70,
+     "peso": 2
+    },
+    {
+     "nombre": "periodista",
+     "femenino": "periodista",
+     "edad_min": 22,
+     "edad_max": 55,
+     "peso": 1
+    },
+    {
+     "nombre": "camarero",
+     "femenino": "camarera",
+     "edad_min": 18,
+     "edad_max": 50,
+     "peso": 3
+    },
+    {
+     "nombre": "vigilante",
+     "femenino": "vigilante",
+     "edad_min": 24,
+     "edad_max": 55,
+     "peso": 1.5
+    },
+    {
+     "nombre": "chatarrero",
+     "femenino": "chatarrera",
+     "edad_min": 30,
+     "edad_max": 65,
+     "peso": 1
+    },
+    {
+     "nombre": "maestro",
+     "femenino": "maestra",
+     "edad_min": 24,
+     "edad_max": 62,
+     "peso": 1
+    },
+    {
+     "nombre": "cocinero",
+     "femenino": "cocinera",
+     "edad_min": 20,
+     "edad_max": 60,
+     "peso": 2
+    },
+    {
+     "nombre": "jubilado",
+     "femenino": "jubilada",
+     "edad_min": 65,
+     "edad_max": 88,
+     "peso": 4
+    }
+   ],
+   "frases": [
+    "Aquí el que no corre, descarga.",
+    "En San Damián el dinero huele a salitre o no huele a nada.",
+    "¿Tú eres de los que vienen de Puerto Bravo? Se te nota en el acento.",
+    "No te metas en La Chumbera de noche, hazme caso.",
+    "Los del Garete cobran hasta por respirar cerca del agua.",
+    "En el Ferial todo tiene dueño, hasta los bancos.",
+    "Mi hijo dice que se va a buscar trabajo a Puerto Bravo. Ya lo decía mi padre.",
+    "Con lo que cuesta un café aquí ya comes en Puerto Bravo.",
+    "El tranvía siempre llega tarde, pero llega.",
+    "Cuidado con el Escorpión, que no perdona dos veces.",
+    "La lonja abre a las cinco. Si no estás, no comes.",
+    "Aquí en el Ensanche todos son muy señores hasta que se cierra la puerta.",
+    "El alcalde promete cada cuatro años lo mismo y luego se olvida.",
+    "¿Has visto el casino? Yo entré una vez y salí sin reloj.",
+    "En las Salinas nadie pregunta qué llevas en el camión.",
+    "Los del puerto dicen que el mar no se cierra nunca. Y es verdad.",
+    "Esta ciudad se hunde un poco más cada año y nadie hace nada.",
+    "Si ves a alguien correr por la Caleta, no preguntes: aparta.",
+    "Antes aquí había fábrica. Ahora hay cuatro bares y un descampado.",
+    "Lo que se ve en el muelle de noche no se cuenta en el muelle de día."
+   ],
+   "mapas": [
+    "san_damian"
+   ]
+  }
+ ],
+ "bandas": [
+  {
+   "id": "sd_garete",
+   "nombre": "Los del Garete",
+   "tipos": [
+    "sd_garete_chaval",
+    "sd_garete_estibador"
+   ],
+   "refuerzo": "sd_garete_estibador",
+   "callejero": "sd_garete_calle"
+  },
+  {
+   "id": "sd_escorpiones",
+   "nombre": "Los Escorpiones",
+   "tipos": [
+    "sd_escorpion_pillo",
+    "sd_escorpion_mano"
+   ],
+   "refuerzo": "sd_escorpion_mano",
+   "callejero": "sd_escorpion_calle"
+  },
+  {
+   "id": "sd_culebras",
+   "nombre": "Los Culebras",
+   "tipos": [
+    "sd_culebra_aprendiz",
+    "sd_culebra_camello"
+   ],
+   "refuerzo": "sd_culebra_camello",
+   "callejero": "sd_culebra_calle"
+  }
+ ],
+ "tipos_enemigo": [
+  {
+   "id": "sd_garete_chaval",
+   "nombre": "Pandillero",
+   "arma": "navaja",
+   "armas": [
+    "navaja",
+    "puno_americano",
+    "bate"
+   ],
+   "salud": 60,
+   "punteria": 0.35,
+   "frases": [
+    "¡Este es el barrio de los del Garete!",
+    "¡Aquí no se descarga sin pagar!",
+    "¡El muelle y La Caleta son nuestros!",
+    "¡Ni el aire de esta calle es tuyo!",
+    "¡Avisa a los tuyos, que esto es del Garete!"
+   ]
+  },
+  {
+   "id": "sd_garete_estibador",
+   "nombre": "Pandillero veterano",
+   "arma": "bate",
+   "armas": [
+    "bate",
+    "navaja",
+    "machete"
+   ],
+   "salud": 95,
+   "punteria": 0.42,
+   "vehiculo": "furgoneta",
+   "voz": "grave",
+   "frases": [
+    "¡Este barrio es de los del Garete y lo sabes!",
+    "Llevo veinte años cargando sacos. A ti te levanto con una mano.",
+    "¡Los del Garete no comparten ni la acera!",
+    "Esto se arregla en el agua.",
+    "¡En el muelle no se pregunta qué hay en la caja!"
+   ]
+  },
+  {
+   "id": "sd_escorpion_pillo",
+   "nombre": "Pandillero",
+   "arma": "puno_americano",
+   "armas": [
+    "puno_americano",
+    "navaja",
+    "bate"
+   ],
+   "salud": 65,
+   "punteria": 0.38,
+   "frases": [
+    "¡Este es el barrio de los Escorpiones!",
+    "¡Aquí no entra ni el aire sin permiso!",
+    "¡La Chumbera y el Ferial son nuestros!",
+    "¡Pregunta por ahí quién manda en esta calle!",
+    "¡Los Escorpiones no piden permiso: lo dan!"
+   ]
+  },
+  {
+   "id": "sd_escorpion_mano",
+   "nombre": "Pandillero veterano",
+   "arma": "pistola",
+   "armas": [
+    "pistola",
+    "revolver",
+    "bate"
+   ],
+   "salud": 100,
+   "punteria": 0.48,
+   "vehiculo": "moto",
+   "voz": "grave",
+   "frases": [
+    "¡Este barrio es de los Escorpiones!",
+    "El Escorpión manda saludos.",
+    "¡En este barrio se paga hasta el aire!",
+    "¡Del Ferial al Mirador, todo es nuestro!",
+    "Esto no es nada personal."
+   ]
+  },
+  {
+   "id": "sd_culebra_aprendiz",
+   "nombre": "Pandillero",
+   "arma": "navaja",
+   "armas": [
+    "navaja",
+    "machete",
+    "puno_americano"
+   ],
+   "salud": 70,
+   "punteria": 0.4,
+   "frases": [
+    "¡Este es el barrio de los Culebras!",
+    "¡Estás en la Ría, y no eres de aquí!",
+    "¡Los Culebras no comparten barrio!",
+    "¡Aquí se cobra hasta el saludo!",
+    "¡Voy a por ti, que me lo han dicho!"
+   ]
+  },
+  {
+   "id": "sd_culebra_camello",
+   "nombre": "Pandillero veterano",
+   "arma": "revolver",
+   "armas": [
+    "revolver",
+    "pistola",
+    "machete"
+   ],
+   "salud": 105,
+   "punteria": 0.5,
+   "vehiculo": "todoterreno",
+   "voz": "grave",
+   "frases": [
+    "¡Este barrio es de los Culebras!",
+    "En las Salinas no se pregunta qué hay en la caja.",
+    "La mercancía no se toca.",
+    "¡Del mercado al Ensanche, esto es nuestro!",
+    "Te vas a arrepentir de haber mirado."
+   ]
+  },
+  {
+   "id": "sd_garete_calle",
+   "nombre": "Pandillero del Garete",
+   "arma": "navaja",
+   "armas": [
+    "navaja",
+    "puno_americano"
+   ],
+   "salud": 60,
+   "punteria": 0.35,
+   "frases": [
+    "¡Este es el barrio de los del Garete!",
+    "¡Aquí no se pasa sin pagar!",
+    "¡El muelle y La Caleta son nuestros!",
+    "¡Este barrio es del Garete, y no eres de aquí!",
+    "¡Ni el aire de esta calle es tuyo!"
+   ]
+  },
+  {
+   "id": "sd_escorpion_calle",
+   "nombre": "Pandillero de los Escorpiones",
+   "arma": "puno_americano",
+   "armas": [
+    "puno_americano",
+    "navaja"
+   ],
+   "salud": 65,
+   "punteria": 0.38,
+   "frases": [
+    "¡Este es el barrio de los Escorpiones!",
+    "¡Aquí no entra ni el aire sin permiso!",
+    "¡La Chumbera y el Ferial son nuestros!",
+    "¡Pregunta por ahí quién manda en esta calle!",
+    "¡Los Escorpiones no piden permiso: lo dan!"
+   ]
+  },
+  {
+   "id": "sd_culebra_calle",
+   "nombre": "Pandillero de los Culebras",
+   "arma": "navaja",
+   "armas": [
+    "navaja",
+    "machete"
+   ],
+   "salud": 70,
+   "punteria": 0.4,
+   "frases": [
+    "¡Este es el barrio de los Culebras!",
+    "¡Estás en la Ría, y no eres de aquí!",
+    "¡Los Culebras no comparten barrio!",
+    "¡Aquí se cobra hasta el saludo!",
+    "¡Del mercado al Ensanche, esto es nuestro!"
+   ]
+  }
+ ],
+ "cartas": [
+  {
+   "id": "carta_chiringuito",
+   "nombre": "la carta del chiringuito",
+   "platos": [
+    {
+     "id": "boquerones",
+     "nombre": "Boquerones fritos",
+     "tipo": "comida",
+     "precio": 7,
+     "hambre": 35,
+     "salud": 5
+    },
+    {
+     "id": "sardinas",
+     "nombre": "Sardinas a la brasa",
+     "tipo": "comida",
+     "precio": 9,
+     "hambre": 45,
+     "salud": 8
+    },
+    {
+     "id": "calamares",
+     "nombre": "Calamares a la andaluza",
+     "tipo": "comida",
+     "precio": 8,
+     "hambre": 40
+    },
+    {
+     "id": "cerveza",
+     "nombre": "Caña de cerveza",
+     "tipo": "bebida",
+     "precio": 2,
+     "sed": 40
+    },
+    {
+     "id": "tinto",
+     "nombre": "Tinto de verano",
+     "tipo": "bebida",
+     "precio": 3,
+     "sed": 45
+    },
+    {
+     "id": "cafe",
+     "nombre": "Café solo",
+     "tipo": "bebida",
+     "precio": 1,
+     "sed": 10,
+     "cafeina": 1
+    }
+   ]
+  }
+ ],
+ "tomar_locales": [
+  {
+   "id": "general",
+   "duenos": [
+    "don Braulio",
+    "doña Etelvina",
+    "el señor Portillo",
+    "doña Amparo la de la sal",
+    "el tío Roque",
+    "los hermanos Espinosa",
+    "don Cipriano",
+    "Manuela la del muelle",
+    "el señor Berlanga",
+    "doña Casilda",
+    "la familia Peris",
+    "Paco el del ferry",
+    "doña Visitación",
+    "el señor Cifuentes",
+    "la señora Sagredo"
+   ],
+   "mapas": [
+    "san_damian"
+   ],
+   "sustituir": true
+  }
+ ],
+ "policia_persecucion": [
+  {
+   "id": "general",
+   "jurisdiccion_seg": 40,
+   "colores": [
+    "gris",
+    "blanco",
+    "negro",
+    "azul marino",
+    "rojo",
+    "verde"
+   ],
+   "nombres_perro": [
+    "Corsario",
+    "Bruma",
+    "Trueno",
+    "Chispa"
+   ],
+   "nombres_especial": [
+    "el furgón blindado de la Local",
+    "el Blindado de San Damián"
+   ],
+   "nombres_lancha": [
+    "la lancha de la Local",
+    "la patrullera del puerto"
+   ],
+   "frases_control": [
+    "¡Control de la Policía Local de San Damián a {metros}, en {calle}, {tramo}! Dos patrullas cruzan la calle. Desvíate antes de llegar o rómpelo a toda velocidad.",
+    "¡Atención: la Local ha cortado {calle}, {tramo}, a {metros}! Gira en el próximo cruce o pasa por encima, si te atreves."
+   ],
+   "frases_control_cerca": [
+    "Control a {metros}, en {calle}.",
+    "La Local, a {metros}, en {calle}."
+   ],
+   "frases_control_roto": [
+    "¡Rompes el control a toda velocidad! Los coches patrulla salen despedidos y el tuyo se lleva un buen golpe. La búsqueda sube."
+   ],
+   "frases_control_choque": [
+    "Te estrellas contra el control y te quedas clavado. ¡Los agentes salen a por ti! Da marcha atrás y busca otra calle."
+   ],
+   "frases_salidas": [
+    "La Local ha cortado las salidas de {localidad}: hay un control en cada carretera. Para salir tendrás que romperlo o despistarlos."
+   ],
+   "frases_salida_cerca": [
+    "Control de la Local en la salida hacia {destino}, a {metros}."
+   ],
+   "frases_salida_cortada": [
+    "{salida}: un control de la Policía Local corta la carretera. Rómpelo a toda velocidad o despístalos primero."
+   ],
+   "frases_pinchos": [
+    "¡Una patrulla tira una banda de pinchos en tu carril, a {metros}! Cámbiate de carril manteniendo la A, o gira.",
+    "¡Pinchos en tu carril, a {metros}! Pásate al otro carril o gira antes de llegar."
+   ],
+   "frases_pinchos_revienta": [
+    "¡Pisas los pinchos y revienta una rueda! El coche tira hacia un lado, frena peor y no pasa de media velocidad. Cámbiala en el taller o aguanta así."
+   ],
+   "frases_pinchos_aguanta": [
+    "Pasas por encima de los pinchos, pero tus neumáticos reforzados aguantan."
+   ],
+   "frases_perro": [
+    "¡Ladridos! La Local suelta a {perro}, un perro policía, que viene a por ti: {situar}. Corre, sube a un vehículo o métete en un edificio."
+   ],
+   "frases_perro_muerde": [
+    "¡{perro} te alcanza y te muerde la pierna! Vas más despacio un momento."
+   ],
+   "frases_perro_derriba": [
+    "¡{perro} se te echa encima y te tira al suelo!"
+   ],
+   "frases_perro_cansado": [
+    "{perro} jadea: se está cansando y ya no corre tanto."
+   ],
+   "frases_perro_pierde": [
+    "{perro} ha perdido tu rastro. Ya no le oyes."
+   ],
+   "frases_perro_puerta": [
+    "{perro} se queda ladrando en la puerta: te ha perdido."
+   ],
+   "frases_especial": [
+    "Llega {nombre}: agentes con casco y fusil, en un vehículo que aguanta mucho. {situar}."
+   ],
+   "frases_lancha": [
+    "¡Una lancha de la Local te persigue por el mar! {situar}. Aléjate a toda máquina."
+   ],
+   "frases_mar": [
+    "La Local no se olvida de ti en el agua: salen lanchas del puerto a buscarte. Aléjate hasta que te pierdan."
+   ],
+   "radio_vehiculo": [
+    "Central a todas las unidades: vehículo sospechoso, {vehiculo} de color {color}, circula hacia el {dir} por {calle}.",
+    "Unidad {unidad} a central: lo tenemos en {calle}, dirección {dir}. Va en {vehiculo}, color {color}."
+   ],
+   "radio_pie": [
+    "Central: sospechoso a pie, con {ropa}, se mueve hacia el {dir} por {calle}.",
+    "Unidad {unidad}: el sospechoso va a pie, hacia el {dir} por {calle}. Lleva {ropa}."
+   ],
+   "radio_quieto": [
+    "Unidad {unidad}: el sospechoso está parado en {calle}. Nos acercamos con precaución."
+   ],
+   "radio_sin_contacto": [
+    "Unidad {unidad}: hemos perdido el contacto visual. Último avistamiento en {calle}.",
+    "Central: nadie le ve. Que las unidades peinen {calle} y alrededores."
+   ],
+   "radio_perdido": [
+    "Central a todas las unidades: se suspende la búsqueda. Se nos ha escapado."
+   ],
+   "radio_control": [
+    "Central: unidades {unidad} y {unidad2}, monten un control en {calle}, {tramo}. Crucen los coches."
+   ],
+   "radio_control_roto": [
+    "¡Unidad {unidad}: ha roto el control de {calle}! ¡Sigue huyendo!"
+   ],
+   "radio_control_choque": [
+    "Unidad {unidad}: se ha estrellado contra el control de {calle}. Salimos a por él."
+   ],
+   "radio_control_levanta": [
+    "Central: levanten el control de {calle}. No ha pasado por ahí."
+   ],
+   "radio_salidas": [
+    "Central a todas las unidades: cerradas las salidas de {localidad}. Que nadie salga sin pasar el control."
+   ],
+   "radio_pinchos": [
+    "Unidad {unidad}: tiro la banda de pinchos en {calle}."
+   ],
+   "radio_pinchos_ok": [
+    "¡Unidad {unidad}: le hemos reventado una rueda! No llegará lejos."
+   ],
+   "radio_refuerzos": [
+    "Central: mandamos refuerzos hacia {calle}."
+   ],
+   "radio_perro": [
+    "Unidad canina en camino: {perro} va tras el sospechoso por {calle}."
+   ],
+   "radio_especial": [
+    "Central: sale la Unidad Especial en el furgón blindado, hacia {calle}."
+   ],
+   "radio_lancha": [
+    "Central a guardacostas: lancha patrullera tras el sospechoso, {donde}."
+   ],
+   "radio_helicoptero": [
+    "Central: el helicóptero despega. Rumbo a {calle}.",
+    "Helicóptero en el aire sobre San Damián. Busca al sospechoso por {calle}."
+   ],
+   "frases_jurisdiccion": [
+    "Aquí no hay policía que pueda seguirte: te has ido de su jurisdicción. Ya no te buscan."
+   ],
+   "frases_relevo": [
+    "Llegas a {destino} con la Local detrás: {jurisdiccion} toma el relevo. Nivel de búsqueda {nivel} de 5."
+   ],
+   "frases_control_frontera": [
+    "¡Control de {jurisdiccion} en la entrada de {destino}! Te estaban esperando. Nivel de búsqueda {nivel} de 5."
+   ],
+   "mapas": [
+    "san_damian"
+   ],
+   "sustituir": true
+  }
+ ],
+ "localidades_alcaldia": [
+  {
+   "id": "san_damian",
+   "politica": true,
+   "despacho": "sd_ayuntamiento",
+   "concejales": 21,
+   "prestigio": 45,
+   "firmas": 220,
+   "fianza": 2200,
+   "presupuesto": 6500,
+   "sueldo": 130,
+   "alcalde": {
+    "nombre": "Ricardo Beltrán",
+    "genero": "h"
+   },
+   "secretaria": {
+    "nombre": "Marisa Cuadrado",
+    "genero": "m"
+   },
+   "grupos": {
+    "comerciantes": 30,
+    "pescadores": 25,
+    "jovenes": 20,
+    "mayores": 20,
+    "mineros": 5
+   }
+  }
+ ],
+ "estudios_imagen": [
+  {
+   "id": "sd_peluqueria",
+   "lugar": "sd_ropa",
+   "nombre": "Peluquería La Percha",
+   "servicios": [
+    "pelo",
+    "barba"
+   ],
+   "precio_factor": 0.9,
+   "desc": "Dos sillones, un espejo grande y una radio puesta en la emisora de la ciudad. Cortan el pelo y arreglan barbas sin prisa."
+  },
+  {
+   "id": "sd_tatuajes",
+   "lugar": "sd_bazar",
+   "nombre": "Tatuajes El Ancla",
+   "servicios": [
+    "tatuaje"
+   ],
+   "precio_factor": 1.0,
+   "desc": "Al fondo del bazar, detrás de una cortina: una camilla, una máquina de tatuar y un álbum de dibujos que ha pasado por muchas manos."
+  },
+  {
+   "id": "sd_laser",
+   "lugar": "sd_centro_comercial_farmacia",
+   "nombre": "Clínica de láser Los Arcos",
+   "servicios": [
+    "laser",
+    "estetica"
+   ],
+   "precio_factor": 1.2,
+   "desc": "Una sala blanca con una camilla y una máquina de láser. Quitan tatuajes y hacen tratamientos de estética con cita."
+  }
+ ],
+ "perfiles_citas": [
+  {
+   "id": "sd_perfil_1",
+   "nombre": "Lucinda",
+   "edad": 28,
+   "genero": "m",
+   "le_gustan": "h",
+   "oficio": "camarera en el chiringuito",
+   "caracter": "hablador",
+   "estilo": "playa",
+   "bio": "Nacida en La Caleta, lleva siete veranos sirviendo mesas en el chiringuito de su tío. Le gustan el mar tranquilo, la cerveza fría y la gente que no presume."
+  },
+  {
+   "id": "sd_perfil_2",
+   "nombre": "Fermín",
+   "edad": 34,
+   "genero": "h",
+   "le_gustan": "m",
+   "oficio": "estibador del puerto",
+   "caracter": "seco",
+   "estilo": "trabajo",
+   "bio": "Descarga en el muelle desde los dieciocho. Habla poco, madruga mucho y no le gusta que le pregunten por el Garete."
+  },
+  {
+   "id": "sd_perfil_3",
+   "nombre": "Zaira",
+   "edad": 31,
+   "genero": "m",
+   "le_gustan": "todos",
+   "oficio": "periodista en El Asfalto",
+   "caracter": "amable",
+   "estilo": "elegante",
+   "bio": "Escribe de todo lo que pasa en San Damián y duerme poco. Le gustan las conversaciones largas y la gente que dice lo que piensa."
+  },
+  {
+   "id": "sd_perfil_4",
+   "nombre": "Ramiro",
+   "edad": 41,
+   "genero": "h",
+   "le_gustan": "todos",
+   "oficio": "mecánico en el taller Nogueira",
+   "caracter": "timido",
+   "estilo": "calle",
+   "bio": "Tiene las manos siempre negras de grasa y una colección de discos viejos. Los viernes se le encuentra en El Sótano, en la barra, sin hablar con nadie."
+  }
+ ],
+ "ropa_olor": [
+  {
+   "id": "general",
+   "lavanderia_precio": 8,
+   "lavado_horas": 1,
+   "lugares_lavanderia": [
+    "lavanderia",
+    "sd_lavanderia"
+   ],
+   "mapas": [
+    "san_damian"
+   ]
+  }
+ ],
+ "tipos_lugar": [
+  {
+   "tipo": "bazar",
+   "nombre": "Bazar",
+   "menu": "tienda",
+   "surtido": "bazar",
+   "categoria": "tiendas"
+  },
+  {
+   "tipo": "ferreteria",
+   "nombre": "Ferretería",
+   "menu": "tienda",
+   "surtido": "sin_comida",
+   "categoria": "tiendas"
+  },
+  {
+   "tipo": "mercado",
+   "nombre": "Mercado de abastos",
+   "menu": "tienda",
+   "surtido": "mercado",
+   "categoria": "tiendas"
+  },
+  {
+   "tipo": "gasolinera",
+   "nombre": "Gasolinera",
+   "menu": "tienda",
+   "surtido": "gasolinera",
+   "categoria": "tiendas"
+  },
+  {
+   "tipo": "centro_comercial",
+   "nombre": "Centro comercial",
+   "menu": "tienda",
+   "surtido": "supermercado",
+   "categoria": "tiendas"
+  }
+ ]
+}
