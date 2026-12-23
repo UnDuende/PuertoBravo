@@ -3,7 +3,7 @@ cómo se va. Antes desaparecía sin decir nada."""
 import pytest
 
 from ayudas import elegir, partida, texto
-from juego import encuentros, sistemas
+from juego import encuentros, fin_cita, sistemas
 
 
 def _cita(robot, pid="lucia", afinidad=60, **cfg):
@@ -27,7 +27,7 @@ def test_despedirse_dice_como_se_va(robot, pid):
     p, pers, _ = _cita(robot, pid)
     assert "¿Qué hacéis?" in robot.app.pila[-1].titulo and pers["nombre"] in robot.app.pila[-1].titulo
     elegir(robot, "Despediros")
-    assert robot.app.pila[-1] is p and p.acompanante is None and "se va en" in robot.dicho()
+    assert robot.app.pila[-1] is p and p.acompanante is None and any("se va " + m in robot.dicho() for m in fin_cita.AJ.lista("medios_dia"))
 
 
 def test_seguir_juntos_y_acompanarla(robot):

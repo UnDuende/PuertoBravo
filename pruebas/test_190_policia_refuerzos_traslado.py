@@ -37,7 +37,8 @@ def _robo(robot, p, n=2, plan="huye"):
     coms = [c for c in p.mundo.lugares.values() if c.tipo == "comisaria"]
     lejos = lambda q: min(math.hypot(q.x - c.x, q.y - c.y) for c in coms) > 200        # al lado de una comisaría, al detenido se le entrega allí mismo
     if not lejos(a["lugar"]):
-        l = next(q for q in p.mundo.lugares.values() if q.tipo == a["lugar"].tipo and lejos(q))
+        otros = [q for q in p.mundo.lugares.values() if lejos(q)]
+        l = next((q for q in otros if q.tipo == a["lugar"].tipo), None) or next(q for q in otros if q.tipo == "tienda")     # de ese tipo puede no haber otro
         a["lugar"], a["lugar_xy"] = l, (l.x, l.y)
     l = a["lugar"]
     p.j.x, p.j.y = p.mundo.punto_libre(l.x, l.y)

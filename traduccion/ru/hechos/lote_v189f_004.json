@@ -215,7 +215,7 @@
  "Por ciento, de 0 a 100. Con cero no empieza solo: lo empieza una regla o una acción con el efecto de empezar un suceso.": "В процентах, от 0 до 100. При нуле само не начинается: его запускает правило или действие с эффектом начала события.",
  "Por ejemplo, que llueva en una sequía. Vacío: van una detrás de otra.": "Например, чтобы во время засухи пошёл дождь. Пусто: идут одна за другой.",
  "Probabilidad de que empiece cada día": "Вероятность, что начнётся в любой день",
- "Queda también en las notificaciones del móvil. [o|a] cambia con tu protagonista.": "Остаётся и в уведомлениях телефона. [o|a] меняется в зависимости от вашего героя.",
+ "Queda también en las notificaciones del móvil. [o|a] cambia con tu protagonista.": "Остаётся и в уведомлениях телефона. [|а] меняется в зависимости от вашего героя.",
  "Qué enfermedad se contagia": "Какой болезнью заражаются",
  "Sale en el menú de todos los sitios de ese tipo. Si marcas sitios sueltos en el campo siguiente, mandan ellos.": "Появляется в меню всех мест этого типа. Если в следующем поле отметить отдельные места, важнее они.",
  "Salvo si está puesta esta marca": "Если только не стоит эта метка"

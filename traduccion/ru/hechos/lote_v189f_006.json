@@ -33,7 +33,7 @@
  "Volumen de la pelea": "Громкость драки",
  "Volumen de las obras": "Громкость работ",
  "Y de una parada de tranvía": "И от трамвайной остановки",
- " Huecos: {n}, el nombre; {o} cambia si es hombre o mujer; {el}, él o ella; [o|a], según seas protagonista hombre o mujer.": " Подстановки: {n} — имя; {o} меняется в зависимости от того, мужчина это или женщина; {el} — ним или ней; [o|a] — в зависимости от того, мужчина или женщина ваш герой.",
+ " Huecos: {n}, el nombre; {o} cambia si es hombre o mujer; {el}, él o ella; [o|a], según seas protagonista hombre o mujer.": " Подстановки: {n} — имя; {o} меняется в зависимости от того, мужчина это или женщина; {el} — ним или ней; [|а] — в зависимости от того, мужчина или женщина ваш герой.",
  " Los de esta frase: ": " Подстановки этой фразы: ",
  "A cada hijo.": "Каждому ребёнку.",
  "Acompañar": "Проводить",
