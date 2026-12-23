@@ -5,7 +5,7 @@ Además, cualquier archivo de audio que el jugador deje en la carpeta
 radio_usuario se convierte en la emisora «Mi música».
 """
 from .i18n import tr
-from . import registro, rutas, rutas_audio
+from . import registro, rutas, rutas_audio, sintesis
 import math
 import os
 import random
@@ -497,7 +497,6 @@ class Radio:
         self._hilo.start()
 
     def _preparar(self):
-        from .sintesis import escribir_wav
         for e in self.emisoras:
             if self.cancelado:
                 return
@@ -507,7 +506,7 @@ class Radio:
                 datos = componer(e["estilo"], e["bpm"], e["semilla"], e["tono"])
                 ruta = os.path.join(self.carpeta, e["id"] + ".wav")
                 try:
-                    escribir_wav(ruta, datos)
+                    sintesis.escribir_wav(ruta, datos)
                     self.pistas[e["id"]].append(ruta)
                 except Exception:
                     self.memoria[e["id"]] = datos
@@ -618,7 +617,6 @@ class Radio:
         jugador como se oye una radio desde fuera. None si esa emisora no es de las de serie o no está lista. Lee del
         disco: se llama desde un hilo aparte."""
         from .audio import apagar
-        from .sintesis import duracion_audio, leer_audio
         if ident not in self.comunes():
             return None
         ruta = self.pistas[ident][0]
@@ -627,9 +625,9 @@ class Radio:
                 d = np.asarray(self.memoria.get(ruta[8:]), dtype=np.float32)[:int(segundos * SR)]
                 d = d.mean(axis=1) if d.ndim == 2 else d
             else:
-                dur = duracion_audio(ruta)
+                dur = sintesis.duracion_audio(ruta)
                 desde = random.uniform(0.0, dur - segundos - 2.0) if dur > segundos + 8.0 else 0.0
-                d = leer_audio(ruta, mono=True, desde=desde, maximo=segundos)
+                d = sintesis.leer_audio(ruta, mono=True, desde=desde, maximo=segundos)
             if d is None or len(d) < SR:
                 return None
             d = apagar(normalizar_musica(np.array(d, dtype=np.float32), NIVEL_RADIO), 1500.0)
@@ -696,7 +694,6 @@ class Radio:
     def _pedir(self, ruta, desde=0.0):
         """Carga una canción en segundo plano. Empieza a sonar en cuanto está lista. Con `desde`, una canción larga empieza
         por el tramo en el que caen esos segundos."""
-        from .sintesis import audio_abierto, leer_de
         self._pedido += 1
         n = self._pedido
         self.pendiente = True
@@ -711,7 +708,7 @@ class Radio:
                     # una copia: el compresor y el limitador trabajan en el sitio, y la emisora compuesta se vuelve a usar
                     datos = normalizar_musica(np.array(datos, dtype=np.float32), NIVEL_RADIO) if datos is not None and len(datos) > 100 else None
                 else:
-                    with audio_abierto(ruta) as f:       # abierto una sola vez: en un MP3 de horas, cada vez cuesta
+                    with sintesis.audio_abierto(ruta) as f:       # abierto una sola vez: en un MP3 de horas, cada vez cuesta
                         dur = f.frames / float(f.samplerate)
                         if n != self._pedido:
                             return
@@ -724,7 +721,7 @@ class Radio:
                             larga = {"ruta": ruta, "trozo": 0, "total": total, "g": g, "base": base, "dur": dur}
                             datos = self._leer_trozo(larga, 0, f)
                         else:
-                            datos = leer_de(f, mono=False)
+                            datos = sintesis.leer_de(f, mono=False)
                             datos = normalizar_musica(datos, NIVEL_RADIO) if datos is not None and len(datos) > 100 else None
             except Exception:
                 registro.excepcion("sonido", "No se pudo leer una canción de la radio")
@@ -750,14 +747,13 @@ class Radio:
     def _ganancia_larga(self, dur, f, dejar):
         """El volumen de una canción larga se decide con ocho muestras de cinco segundos repartidas por toda ella,
         para que todos los tramos suenen al mismo nivel sin tener que leerla entera. `dejar()` dice si ya no interesa."""
-        from .sintesis import leer_de
         antes = IGUALAR["modo"] == "no"
         niveles, picos, pico = [], [], 0.0
         for k in range(8):
             if dejar():
                 return 1.0
             try:
-                m = leer_de(f, mono=False, desde=dur * (k + 0.5) / 8.0, maximo=5.0)
+                m = sintesis.leer_de(f, mono=False, desde=dur * (k + 0.5) / 8.0, maximo=5.0)
             except Exception:
                 continue
             if len(m) > 100:
@@ -774,9 +770,8 @@ class Radio:
 
     def _leer_trozo(self, larga, k, f=None):
         """Lee del disco solo el tramo k, ya nivelado y con los fundidos de sus extremos. Con `f`, del archivo ya abierto."""
-        from .sintesis import leer_audio, leer_de
         desde, maximo = larga.get("base", 0.0) + k * TROZO, TROZO + SOLAPE
-        d = leer_audio(larga["ruta"], mono=False, desde=desde, maximo=maximo) if f is None else leer_de(f, False, maximo, desde)
+        d = sintesis.leer_audio(larga["ruta"], mono=False, desde=desde, maximo=maximo) if f is None else sintesis.leer_de(f, False, maximo, desde)
         if d is None or len(d) < 100:
             return None
         if IGUALAR["modo"] == "no":
@@ -1128,12 +1123,11 @@ class MusicaAmbiente:
 
     def cargar_ahora(self, clave):
         """Lee una pieza y la deja lista para sonar, ya nivelada."""
-        from .sintesis import leer_audio
         ruta = self.rutas.get(clave)
         if clave in self.mez.sonidos or not ruta:
             return clave in self.mez.sonidos
         try:
-            datos = leer_audio(ruta, mono=False, maximo=MAX_PIEZA)       # una pieza de ambiente más larga se corta: no se carga entera
+            datos = sintesis.leer_audio(ruta, mono=False, maximo=MAX_PIEZA)       # una pieza de ambiente más larga se corta: no se carga entera
         except Exception:
             return False
         if len(datos) < 1000 or self.cancelado:

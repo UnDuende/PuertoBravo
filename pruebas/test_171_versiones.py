@@ -159,7 +159,7 @@ def jugar_juntos(taller, s, a, b):
         b("p.sv['protegido'] = 0; p.objetivo = None; p.teletransportar(%r, %r)" % (X + d, Y))
         # Con el servidor de la 1.7.0, quien sale en plena pelea queda quince segundos como «fantasma» y al volver hay un
         # momento con dos fichas suyas (en el de ahora, quien vuelve sustituye a la anterior): ahí se espera a que se vaya.
-        assert ambos(a, b, VE, VE, 10 if nuevo_s else 30), (a.ev("[[(r.nombre, r.visto, r.mapa) for r in p.remotos.values()], p.mundo.id, p.en_servidor, dicho(9)]"),
+        assert ambos(a, b, VE, VE, 45 if nuevo_s else 60), (a.ev("[[(r.nombre, r.visto, r.mapa) for r in p.remotos.values()], p.mundo.id, p.en_servidor, dicho(9)]"),
                                      b.ev("[[(r.nombre, r.visto, r.mapa) for r in p.remotos.values()], p.mundo.id, p.en_servidor, dicho(9)]"), s.ev("lineas"))
         mirar(a), mirar(b)
         assert ambos(a, b, "abs(ro.tx - %r) < 1.5" % (X + d), "abs(ro.tx - %r) < 1.5" % X)

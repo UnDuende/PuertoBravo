@@ -22,7 +22,9 @@ seco, se pide un remolque desde el móvil (Servicios, asistencia). Los números,
 datos (foro_183.json: astillero y mejoras_barco) y en el editor de mods. En un servidor en línea no hay astillero.
 """
 from . import contenido
+from .biblioteca import factor_taller
 from .i18n import tr
+from .iglesias import hora_dicha
 import math
 
 from .ajustes import Ajustes
@@ -274,7 +276,6 @@ class Astillero:
         self.pasar_horas(AJ("obra_horas"))
         st = self.j.stats
         st["mejoras_barco"] = st.get("mejoras_barco", 0) + 1
-        from .iglesias import hora_dicha
         return True, AJ.frase("frases_montada", barco=b.get("nombre") or b.get("modelo"), mejora=m["nombre"], nivel=n + 1, hora=hora_dicha(self.reloj))
 
     def ast_salud_max(self, b):
@@ -295,7 +296,6 @@ class Astillero:
         golpes = 1.0 - self.ast_estado(b)
         if golpes < 0.005:
             return 0
-        from .biblioteca import factor_taller
         mo = self.modelos.get(b.get("modelo")) or {}
         return max(1, int((AJ("reparar_base") + golpes * float(mo.get("precio", 0) or 0) * AJ("reparar_pct") / 100.0) * factor_taller(self)))
 
@@ -312,7 +312,6 @@ class Astillero:
         self.pasar_horas(AJ("reparar_horas"))
         st = self.j.stats
         st["reparaciones_barco"] = st.get("reparaciones_barco", 0) + 1
-        from .iglesias import hora_dicha
         return True, AJ.frase("frases_reparado", barco=nombre, hora=hora_dicha(self.reloj))
 
     def ast_capacidad(self, b):
