@@ -285,7 +285,7 @@ def menu(p):
 
     def ops():
         if s.lista is None:
-            return [Opcion(tr("Esperando al servidor...")), Opcion(tr("Volver"), lambda: app.cerrar(m))]
+            return [Opcion(tr("Esperando al servidor..."), ayuda=tr("La lista sale aquí en cuanto conteste el servidor.")), Opcion(tr("Volver"), lambda: app.cerrar(m))]
         out = []
         if s.info.get("si"):
             out.append(Opcion(tr("Dejar un encargo"), lambda: nuevo(p),
