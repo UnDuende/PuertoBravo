@@ -379,7 +379,7 @@ O jogo é atualizado lendo um arquivo `version.json` assinado com Ed25519. A fon
 
 1. Insira `VERSION` em `juego/__init__.py` e adicione as notas de versão na parte superior de `data/docs/novedades_es.html`, `data/docs/novedades_en.html`, `data/docs/novedades_zh.html` e `data/docs/novedades_vi.html` (as novidades ficam em espanhol, inglês, chinês e vietnamita).
 2. Execute `compilar.bat`.
-3. Execute `publicar.bat`. Ele cria em `dist\publicar` o arquivo `PuertoBravo_v<versión>.zip` e seu `version.json` assinado, e os copia para a pasta escrita em `publicar_destino.txt`, que é a pasta web do servidor.
+3. Execute `publicar.bat`. Ele cria em `dist\publicar` o arquivo `PuertoBravo_v<versión>.zip` e seu `version.json` assinado, e os copia para a pasta escrita em `publicar_destino.txt`, que é a pasta web do servidor. Também cria, a partir de cada uma das cinco últimas versões (da 1.8.9 em diante) cujo ZIP continue nessa pasta, um pacote só com o que muda, que também vai para a release do GitHub: não apague dali os ZIP recentes.
 4. Para GitHub, crie a versão `v<versión>` e carregue esses mesmos dois arquivos.
 
 A chave é criada apenas uma vez com `.venv\Scripts\python.exe herramientas\publicar.py clave` e é mantida em `herramientas\claves`. Essa pasta e `publicar_destino.txt` estão em `.gitignore`: a chave privada nunca deve estar no repositório ou no servidor. Mantenha uma cópia fora do computador. Se você bifurca o projeto e deseja publicar suas próprias versões, crie sua chave e altere, em `juego/actualizador.py`, a chave pública, o endereço do servidor e o repositório.
