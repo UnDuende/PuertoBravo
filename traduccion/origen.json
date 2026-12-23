@@ -4297,6 +4297,8 @@
 ": búsqueda de nivel {estrellas}. Si te cogen ahora, la multa rondaría los {coste_multa} euros.": [
 "juego/sistemas.py"
 ],
+": solo caben {n}; cargas esa parte por {e} y dejas el resto para otro viaje": ["juego/menus_constructor.py"],
+"No cabía todo: para otro viaje quedan {m}.": ["juego/constructor.py"],
 ": caben {n} más": [
 "juego/menus_constructor.py"
 ],

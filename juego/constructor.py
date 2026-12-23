@@ -35,6 +35,7 @@ import random
 
 from .i18n import tr
 from .ajustes import Ajustes, quien_es
+from .constructor_carga import parte_que_cabe
 
 AJ = Ajustes("constructor", {
     "metros_casilla": 20, "trabajo_casilla": 2, "equipo_empresa": 6, "obra_dias_min": 3,
@@ -1510,17 +1511,21 @@ def comprar_material(p, pid, pedido, entrega):
             p.app.son("error")
             p.decir(tr("Hace falta un vehículo de carga aquí al lado: una furgoneta, una pick-up o un camión."), True)
             return False
-        if carga_total(p) + unidades > cap:
+        parte = parte_que_cabe(falta_fase(pr) if pr and pr.get("obra") else {}, pedido, cap - carga_total(p))
+        if not parte:
             p.app.son("error")
             p.decir(tr("En {v} caben {c} unidades y ya llevas {n}.").format(v=v.nombre, c=cap, n=carga_total(p)), True)
             return False
-        if not p.pagar(total):
+        resto = {m: n - parte.get(m, 0) for m, n in pedido.items() if n > parte.get(m, 0)}      # más de lo que cabe: en otro viaje (1.8.9, foro)
+        pedido = parte
+        if not p.pagar(coste_materiales(p, pedido)):
             return False
         c = estado(p)["carga"]
         for m, n in pedido.items():
             c[m] = int(c.get(m, 0)) + n
         p.son("camion_descarga", cat="interfaz", vol=0.6)
-        p.decir(tr("Cargas {m} en {v}. Lleva la carga a tu obra y descárgala allí.").format(m=materiales_txt(pedido), v=v.nombre), True)
+        p.decir(tr("Cargas {m} en {v}. Lleva la carga a tu obra y descárgala allí.").format(m=materiales_txt(pedido), v=v.nombre)
+                + (" " + tr("No cabía todo: para otro viaje quedan {m}.").format(m=materiales_txt(resto)) if resto else ""), True)
         return True
     if pr is None or not pr.get("obra"):
         return False

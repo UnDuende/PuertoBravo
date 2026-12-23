@@ -1279,6 +1279,8 @@
 ": aquí te atienden": "：此处可办理业务",
 ": bajó de categoría": "：已降级",
 ": búsqueda de nivel {estrellas}. Si te cogen ahora, la multa rondaría los {coste_multa} euros.": "：通缉等级{estrellas}星。要是现在被抓，罚款大概在{coste_multa}欧元左右。",
+"No cabía todo: para otro viaje quedan {m}.": "没能全部装下：留到下一趟的有{m}。",
+": solo caben {n}; cargas esa parte por {e} y dejas el resto para otro viaje": "：只能装{n}；你花{e}装上这部分，其余的留到下一趟",
 ": caben {n} más": "：还能装{n}",
 ": como mucho a {lim} hasta la siguiente.": "：至下一路段前最高限速{lim}。",
 ": con almacén": "：有仓库",

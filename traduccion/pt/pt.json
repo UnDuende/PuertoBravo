@@ -1280,6 +1280,8 @@
 ": aquí te atienden": ": você é servido aqui",
 ": bajó de categoría": ": caiu de divisão",
 ": búsqueda de nivel {estrellas}. Si te cogen ahora, la multa rondaría los {coste_multa} euros.": ": nível de procurado {estrellas}. Se for apanhado agora, a multa rondará os {coste_multa} euros.",
+"No cabía todo: para otro viaje quedan {m}.": "Não coube tudo: para outra viagem ficam {m}.",
+": solo caben {n}; cargas esa parte por {e} y dejas el resto para otro viaje": ": só cabem {n}; você carrega essa parte por {e} e deixa o resto para outra viagem",
 ": caben {n} más": ": cabem mais {n}",
 ": como mucho a {lim} hasta la siguiente.": ": no máximo a {lim} até a próxima.",
 ": con almacén": ": com armazém",

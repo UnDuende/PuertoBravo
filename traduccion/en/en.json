@@ -1279,6 +1279,8 @@
 ": aquí te atienden": ": you're served here",
 ": bajó de categoría": ": relegated",
 ": búsqueda de nivel {estrellas}. Si te cogen ahora, la multa rondaría los {coste_multa} euros.": ": wanted level {estrellas}. If you get caught now, the fine would be around {coste_multa} euros.",
+"No cabía todo: para otro viaje quedan {m}.": "Not everything fit: left for another trip: {m}.",
+": solo caben {n}; cargas esa parte por {e} y dejas el resto para otro viaje": ": only {n} fit; you load that part for {e} and leave the rest for another trip",
 ": caben {n} más": ": {n} more fit",
 ": como mucho a {lim} hasta la siguiente.": ": at most {lim} until the next one.",
 ": con almacén": ": with warehouse",

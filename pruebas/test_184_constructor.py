@@ -459,7 +459,8 @@ def test_cargar_material_en_la_furgoneta_y_descargarlo_en_la_obra(robot, monkeyp
     monkeypatch.setattr(C, "vehiculo_carga", lambda partida: (Furgo(), 40))
     assert C.comprar_material(p, None, {"cemento": 10}, "cargar")
     assert C.estado(p)["carga"]["cemento"] == 10
-    assert not C.comprar_material(p, None, {"ladrillos": 35}, "cargar")      # no cabe
+    C.estado(p)["carga"]["ladrillos"] = 30
+    assert not C.comprar_material(p, None, {"ladrillos": 35}, "cargar")      # no cabe ni una más
     assert C.descargar(p, "par_pb_puerto")
     assert pr["obra"]["material"]["cemento"] == 10 and C.carga_total(p) == 0
 
@@ -690,3 +691,38 @@ def test_una_partida_vieja_sin_el_modo_carga(robot):
     assert st["proyectos"] == {} and st["habilidad"] == 0.0
     assert "cons_urbanismo_pb" in p.lugares
     _pasar_dia(p)
+
+
+def test_un_pedido_mayor_que_el_camion_se_carga_hasta_donde_cabe(robot, monkeypatch):
+    """Foro (1.8.9): con el camión vacío y un pedido de más de 120 unidades, decía que no cabía y a la vez que cabían 120."""
+    p = _partida(robot)
+    pr = _con_casa(p)
+    C.empezar_obra(p, "par_pb_puerto", "tu")
+
+    class Camion:
+        nombre = "el camión"
+        modelo = {"id": "camion"}
+    monkeypatch.setattr(C, "vehiculo_carga", lambda partida: (Camion(), 120))
+    pedido = {"cemento": 100, "ladrillos": 90}
+    antes = p.j.dinero
+    assert C.comprar_material(p, "par_pb_puerto", pedido, "cargar")
+    carga = dict(C.estado(p)["carga"])
+    assert C.carga_total(p) == 120 and all(carga[m] <= pedido[m] for m in carga)
+    assert p.j.dinero == antes - C.coste_materiales(p, carga)    # solo se paga lo que se carga
+    assert "para otro viaje quedan 70 " in robot.dicho()
+    antes = p.j.dinero
+    assert not C.comprar_material(p, "par_pb_puerto", pedido, "cargar") and p.j.dinero == antes      # lleno de verdad
+    assert C.descargar(p, "par_pb_puerto") and C.carga_total(p) == 0      # al entregar se vacía y vuelve a caber todo
+    assert C.comprar_material(p, "par_pb_puerto", {m: n - carga.get(m, 0) for m, n in pedido.items()}, "cargar")
+    assert C.carga_total(p) == 70 and pr["obra"]["material"] == carga
+
+
+def test_la_parte_que_cabe_empieza_por_la_fase_de_ahora(robot):
+    p = _partida(robot)
+    pr = _con_casa(p)
+    C.empezar_obra(p, "par_pb_puerto", "tu")
+    pr["obra"]["avance"] = pr["obra"]["total"] * (C._fases_tramos()[1][0] + 1e-6)
+    ya, todo = C.falta_fase(pr), C.falta_total(pr)
+    n = sum(ya.values())
+    assert n and C.parte_que_cabe(ya, todo, n) == ya
+    assert C.parte_que_cabe(ya, todo, 10 ** 6) == todo and C.parte_que_cabe({}, todo, 0) == {}

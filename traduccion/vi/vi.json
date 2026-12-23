@@ -1279,6 +1279,8 @@
 ": aquí te atienden": ": phục vụ tại đây",
 ": bajó de categoría": ": đã xuống hạng",
 ": búsqueda de nivel {estrellas}. Si te cogen ahora, la multa rondaría los {coste_multa} euros.": ": mức độ truy nã cấp {estrellas}. Nếu bị tóm lúc này, tiền phạt sẽ rơi vào khoảng {coste_multa} euro.",
+"No cabía todo: para otro viaje quedan {m}.": "Không chở hết được: còn lại cho chuyến sau: {m}.",
+": solo caben {n}; cargas esa parte por {e} y dejas el resto para otro viaje": ": chỉ chứa được {n}; bạn chất phần đó với giá {e} và để phần còn lại cho chuyến sau",
 ": caben {n} más": ": còn chứa được {n}",
 ": como mucho a {lim} hasta la siguiente.": ": tối đa {lim} cho đến đoạn tiếp theo.",
 ": con almacén": ": có nhà kho",

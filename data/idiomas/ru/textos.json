@@ -1275,6 +1275,8 @@
 ": aquí te atienden": ": здесь тебе служат",
 ": bajó de categoría": ": вылет в низший дивизион",
 ": búsqueda de nivel {estrellas}. Si te cogen ahora, la multa rondaría los {coste_multa} euros.": ": поиск уровня {estrellas}. Если вас поймают сейчас, штраф составит около {coste_multa} евро.",
+"No cabía todo: para otro viaje quedan {m}.": "Всё не поместилось: на следующий рейс остаётся {m}.",
+": solo caben {n}; cargas esa parte por {e} y dejas el resto para otro viaje": ": помещается только {n}; вы грузите эту часть за {e}, а остальное оставляете на следующий рейс",
 ": caben {n} más": ": помещается ещё {n}",
 ": como mucho a {lim} hasta la siguiente.": ": не больше {lim} до следующего.",
 ": con almacén": ": со складом",
